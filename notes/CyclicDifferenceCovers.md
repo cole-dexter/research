@@ -22,10 +22,12 @@ The sets for 169 and 171 are invariant under multiplication by 22 and 4 respecti
 
 For each row the Lean theorem asserts that the displayed list has the stated length, has distinct entries and contains two marks x and y with x − y = r for every r of type `Fin n`. The proof of `checkCover_sound` converts a successful finite search into those witnesses. The five closed computations use kernel reduction with the standard library in Lean 4.33.1. The axiom audit for each theorem listed only `propext` and `Quot.sound`.
 
-A k-element set has at most k(k − 1) nonzero ordered differences. Consequently Δ(n) is either 14 or 15 in all five cases, on the evidence of counting and the constructions here. Determining the exact values requires ruling out or constructing a set at the smaller size.
+The Lean theorem `countingBound` proves that a k-element set can represent at most k(k − 1) + 1 residues. It lists one zero and the differences of all pairs of distinct marks. The theorem `atLeastFourteen` then rules out k ≤ 13 for every modulus above 157. Consequently Δ(n) is either 14 or 15 in all five cases, on the evidence of counting and the constructions here. Determining the exact values requires ruling out or constructing a set at the smaller size. Both counting lemmas use only `propext`, `Classical.choice` and `Quot.sound`.
 
 Pegg’s 2025 list gives 14-mark covers at orders 144, 145, 147 and 148. Kamenetsky also gives a 15-mark cover at order 176. A witness at one order need not cover another because subtraction uses the specified modulus. [Pegg’s table](https://mathoverflow.net/a/498280) · [Kamenetsky’s construction](https://math.stackexchange.com/a/5087376)
 
 Wiedemann’s exhaustive table for cyclic groups ends at 133. Haanpää independently computed minimum difference covers of all finite abelian groups of orders through 127. Banakh and Gavrylkiv give broader results on Δ(n) and its asymptotics. [Haanpää, *Minimum Sum and Difference Covers of Abelian Groups*](https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html) · [Banakh and Gavrylkiv, *Difference Bases in Cyclic Groups*](https://arxiv.org/abs/1702.02631)
 
 To reproduce the kernel check from the repository root with Lean 4.33.1, run `lean -DwarningAsError=true proofs/CyclicDifferenceCovers.lean`. An independent enumeration of the ordered differences recovered respectively 164, 165, 167, 169 and 171 distinct residues. [Lean proof](../proofs/CyclicDifferenceCovers.lean)
+
+[Research pull request](https://github.com/cole-dexter/research/pull/3)
