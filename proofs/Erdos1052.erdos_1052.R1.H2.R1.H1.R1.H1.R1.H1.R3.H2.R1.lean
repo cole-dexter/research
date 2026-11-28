@@ -22,7 +22,7 @@ namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R3_H2_R1
 --   must_eleven : 19 not in P implies 11 in P   (total weight 1.98667 < 2)
 -- must_five was first proved by @ChristFollower873461 (in the reduction
 -- R1.H1.R1.H3.R2 of a sibling branch, not importable here); it is re-proved with
--- the weight table used for the other two. must_seven and must_eleven are new.
+-- the weight table used for the other two. must_eleven is new; must_seven also appears in upstream PR 46272.
 -- No congruence or sieve hypothesis on m is used. The step is thereby reduced
 -- to the two branches (5, 7, 19 all divide n) and (5, 7, 11 divide n, 19 does not).
 

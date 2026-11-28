@@ -54,8 +54,8 @@ The 3-adic budget (`budget_kernel3`) gives sum over leaves with 3 | q+1 of v_3(q
 ## Honest limitations
 
 - This is a reduction, not a proof of the step. H1 and H2 are still open uniform-bound statements; what is gained is three unconditional divisors in every remaining case.
-- `must_five` is not new: it was first proved by @ChristFollower873461 inside the reduction `...R1.H1.R1.H3.R2` (a sibling branch whose module cannot be imported from this step); it is re-proved here with a different weight table. `must_seven` and `must_eleven` are new. `must_eleven` is also the content of my other pushed reduction `...R1.H1.R1.H3.R2.H3.R1`.
-- `must_seven` (stated for m >= 10) proves outright the open step `...R1.H1.R1.H3.R2.H1` (2^20 | m, 5 | n, 7 not dividing n, conclude m <= A): that branch is empty. I did not hold that lease, so no proof file for it was made; the owner or another worker can take it through the desk and reuse the lemma.
+- `must_five` is not new: it was first proved by @ChristFollower873461 inside the reduction `...R1.H1.R1.H3.R2` (a sibling branch whose module cannot be imported from this step); it is re-proved here with a different weight table. `must_seven` is also not new: the same 7-forcing result is in @johnlong-dev's upstream PR 46272 (proof of the sibling step `...R1.H1.R1.H3.R2.H1`). Only `must_eleven` is new as far as we know. `must_eleven` is also the content of my other pushed reduction `...R1.H1.R1.H3.R2.H3.R1`.
+- The step `...R1.H1.R1.H3.R2.H1` (7 not dividing n) that `must_seven` would close is already covered by upstream PR 46272; nothing was submitted for it from here.
 - The margin for `must_eleven` is thin (1.98667 against 2).
 - The parent reduction file `reductions/...R1.H1.R3.lean` (merged upstream, PR 42479) was fetched from upstream main into the worktree to build the import; it is not part of this submission.
 - Upstream pull request must still be opened by the owner.
