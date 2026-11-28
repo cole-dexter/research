@@ -23,6 +23,6 @@
 
 | Worker | Problem / Step ID | Type | Status |
 |---|---|---|---|
-| Orchestrator | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2` | Reduction (`R1`) | Running final `tools/oma.sh check` pass |
+| Orchestrator | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2` | Reduction (`R1`) | **ACCEPTED** (`tools/oma.sh check`), pushed to `oma/...H2.R1`, mirrored in `proofs/` & `notes/` |
 | Worker 1 | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | Step proof / reduction | Active (queued on Lean check lock) |
 | Worker 2 | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Step proof / reduction | Active (queued on Lean check lock) |
