@@ -1,0 +1,47 @@
+# Reproducing the bounded-displacement certificates
+
+**Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
+
+The paper determines the minimum rational recurrence orders for OEIS A259780, A259781 and A259782. Each numerical lower bound is independently checkable with a C++20 compiler. The paper proves how the finite arithmetic implies minimality for derangements, including eventual recurrences. [Paper](../papers/bounded-displacement-recurrence-orders.md) · [Certificate files](../certificates/bounded-displacement)
+
+## Reproduce the finite calculations
+
+From the repository root, run the following in a POSIX shell. It regenerates the shifted-Hankel input by two different transfers and checks every coefficient of the Padé product modulo $x^{2d}$, followed by polynomial GCD. The first line of each certificate contains the coefficients of $P$, the second those of $Q$, both in ascending order.
+
+```sh
+set -eu
+src=certificates/bounded-displacement
+build=$(mktemp -d)
+c++ -O3 -std=c++20 "$src/transfer.cpp" -o "$build/transfer"
+c++ -O3 -std=c++20 "$src/paired_transfer.cpp" -o "$build/paired"
+c++ -O3 -std=c++20 "$src/check_fraction.cpp" -o "$build/check"
+for k in 7 8 9; do
+  case "$k" in
+    7) d=1780 ;;
+    8) d=6563 ;;
+    9) d=24566 ;;
+  esac
+  count=$((2*d+1))
+  "$build/transfer" "$k" "$count" "$build/terms$k"
+  "$build/paired" "$k" "$count" > "$build/check$k.txt"
+  cmp "$build/terms$k" "$build/check$k.txt"
+  "$build/check" "$build/terms$k" "$src/k$k-pade.txt" "$d"
+done
+```
+
+The final nonzero Euclidean remainders are 65,128, 48,484 and 19,044. Each is a unit modulo 65,521. For an additional width-seven check, run the direct determinant computation in the same shell.
+
+```sh
+c++ -O3 -std=c++20 "$src/hankel.cpp" -o "$build/hankel"
+"$build/hankel" "$build/terms7" 1780
+```
+
+Its output is 38,307 modulo 65,521. To regenerate a proposed certificate with NumPy, run `python3 "$src/pade.py" "$build/terms7" 1780 "$build/pade7.txt"` and compare that file with `k7-pade.txt`.
+
+## Lean verification
+
+The width-seven arithmetic module is self-contained in Lean 4.33.1 with its standard library. Its packed integers hold the complete 3,561-term list and the coefficients of $P,Q,U,V$. Kernel reduction verifies the modular product congruence, the Bézout identity $UP+VQ=1$ over the prime field, the degree and digit bounds, the numeric no-carry bound for 64-bit coefficient lanes, and trial-division residues through the square root of the modulus. The packed sequence and $P,Q$ values also agree byte-for-byte with the term generator and the text certificate when encoded as little-endian 64-bit residues. [Arithmetic module](../proofs/BoundedDisplacementSeven.lean)
+
+The field-generic Mathlib theorem `BoundedDisplacement.no_short_hankel_relation` proves the algebraic implication from the degree bounds, the two truncated polynomial identities and coprimality to vanishing of the putative short relation. The paper supplies the correspondence between permutations and the transfers, the interpretation of the packed arithmetic as field identities, and the linear-algebra deduction of exact rational recurrence order. The arithmetic at widths eight and nine was independently checked by the two C++ transfers and the C++ verifier. [Polynomial theorem](../proofs/BoundedDisplacementHankel.lean)
+
+Run `lean -M 1800 proofs/BoundedDisplacementSeven.lean` in the repository root using Lean 4.33.1. To check the field-generic theorem, use `lake env lean /absolute/path/to/proofs/BoundedDisplacementHankel.lean` from a Mathlib checkout with the dependencies built. We used commit `0df444a360eaa60ab8c11dca51a86af692955474`. [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
