@@ -81,6 +81,94 @@ def exponents (n : ℕ) : Finset ℕ := range (n + 1)
 /-- Fixed leading and constant coefficients allow only interior exponents to be absent. -/
 def interior (n : ℕ) : Finset ℕ := Ioo 0 n
 
+/-- If the holes are symmetric about n/2, the central coefficient reaches
+the support size and hence realizes the maximum. -/
+theorem centeredConstruction {n : ℕ} {H : Finset ℕ} (mirror : ∀ i ∈ H, n-i ∈ H) :
+    let A := exponents n \ H
+    squareCoeff A n = A.card ∧ ∀ s, squareCoeff A s ≤ A.card := by
+  let A := exponents n \ H
+  constructor
+  · apply Finset.card_filter_eq_iff.mpr
+    intro i hi
+    obtain ⟨inF, present⟩ := Finset.mem_sdiff.mp hi
+    have bound : i ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp inF)
+    refine ⟨bound, Finset.mem_sdiff.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩⟩
+    intro absent
+    have contradiction := mirror (n-i) absent
+    rw [show n-(n-i) = i by omega] at contradiction
+    exact present contradiction
+  · exact fun _ => Finset.card_le_card (Finset.filter_subset _ _)
+
+/-- A nonempty set of holes symmetric about (n+1)/2 makes the thickness
+exactly one less than the surviving support size. -/
+theorem offCenterConstruction {n : ℕ} {H : Finset ℕ} (inter : H ⊆ interior n)
+    (nonempty : H.Nonempty) (mirror : ∀ i ∈ H, n+1-i ∈ H) :
+    let A := exponents n \ H
+    squareCoeff A (n+1) + 1 = A.card ∧ ∀ s, squareCoeff A s < A.card := by
+  let F := exponents n
+  let A := F \ H
+  change squareCoeff A (n+1) + 1 = A.card ∧ ∀ s, squareCoeff A s < A.card
+  have inside : ∀ i ∈ H, 0 < i ∧ i < n := fun i hi => Finset.mem_Ioo.mp (inter hi)
+  have hsub : H ⊆ F := by
+    intro i hi
+    simpa [F, exponents] using Nat.lt_succ_of_lt (inside i hi).2
+  have window : activeSites F (n+1) = Icc 1 n := by
+    ext i
+    simp only [F, activeSites, exponents, Finset.mem_filter, Finset.mem_range, Finset.mem_Icc]
+    omega
+  have full : squareCoeff F (n+1) = n := by
+    change (activeSites F (n+1)).card = n
+    rw [window, Nat.card_Icc]
+    omega
+  have holeFull : squareCoeff H (n+1) = H.card := by
+    apply Finset.card_filter_eq_iff.mpr
+    intro i hi
+    exact ⟨by have := (inside i hi).2; omega, mirror i hi⟩
+  have windowContains : H ⊆ activeSites F (n+1) := by
+    rw [window]
+    intro i hi
+    have bounds := inside i hi
+    exact Finset.mem_Icc.mpr (by omega)
+  have damage := damage_identity F H (n+1) hsub
+  rw [Finset.inter_eq_right.mpr windowContains, full, holeFull] at damage
+  have cardA : A.card + H.card = n+1 := by
+    simpa [A, F, exponents] using Finset.card_sdiff_add_card_eq_card hsub
+  constructor
+  · change squareCoeff (F \ H) (n+1) + 1 = (F \ H).card
+    change (F \ H).card + H.card = n+1 at cardA
+    omega
+  · intro s
+    by_contra! fail
+    have eq : squareCoeff A s = A.card := le_antisymm
+      (Finset.card_le_card (Finset.filter_subset _ _)) fail
+    have symmetric : ∀ i ∈ A, i ≤ s ∧ s-i ∈ A := Finset.card_filter_eq_iff.mp eq
+    have zeroIn : 0 ∈ A := by
+      simp only [A, F, exponents, Finset.mem_sdiff, Finset.mem_range]
+      exact ⟨by omega, by intro hz; have := (inside 0 hz).1; omega⟩
+    have lastIn : n ∈ A := by
+      simp only [A, F, exponents, Finset.mem_sdiff, Finset.mem_range]
+      exact ⟨by omega, by intro hz; have := (inside n hz).2; omega⟩
+    have atZero := (symmetric 0 zeroIn).2
+    simp only [Nat.sub_zero, A, F, exponents, Finset.mem_sdiff, Finset.mem_range] at atZero
+    have center : s = n := by have := (symmetric n lastIn).1; omega
+    subst s
+    let x := H.max' nonempty
+    have hx : x ∈ H := H.max'_mem nonempty
+    have bound := (inside x hx).2
+    have reflected : n-x ∈ H := by
+      by_contra absent
+      have present : n-x ∈ A := Finset.mem_sdiff.mpr
+        ⟨Finset.mem_range.mpr (by omega), absent⟩
+      have back := (symmetric (n-x) present).2
+      have recover : n-(n-x) = x := by omega
+      rw [recover] at back
+      exact (Finset.mem_sdiff.mp back).2 hx
+    have next := mirror (n-x) reflected
+    have back : n+1-(n-x) = x+1 := by omega
+    rw [back] at next
+    have tooLarge : x+1 ≤ x := H.le_max' _ next
+    omega
+
 def largeAtSome (centers : Finset ℕ) (A : Finset ℕ) (k : ℕ) : Prop :=
   ∃ s ∈ centers, k ≤ squareCoeff A s
 
