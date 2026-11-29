@@ -114,7 +114,7 @@ theorem fivePoly_choose {n : ℕ} (hn : 3≤n) :
   ring
 
 /-- The unambiguous, binomial-coefficient form of equation (124). -/
-theorem sixPoly_choose {n : ℕ} (hn : 4≤n) :
+theorem sixPoly_choose {n : ℕ} (hn : 3≤n) :
     sixPoly.eval (n:ℚ) = ((interiorEdges n).choose 6 : ℚ) -
       (3*((n:ℚ)-1)^2*((interiorEdges n-2).choose 4 : ℚ) -
       (-131088+61472*(n:ℚ)-41206*(n:ℚ)^3+69420*(n:ℚ)^2-90*(n:ℚ)^6-
