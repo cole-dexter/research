@@ -93,7 +93,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#59899](https://github.com/lefttosolve2/open-math-agents/pull/59899) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1` | reduction | merged 2026-11-29 (about 06:13 UTC) |
 | [#67366](https://github.com/lefttosolve2/open-math-agents/pull/67366) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1.H1` | step proof | open |
 | [#67373](https://github.com/lefttosolve2/open-math-agents/pull/67373) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1.H2` | step proof | open |
-| [#61486](https://github.com/lefttosolve2/open-math-agents/pull/61486) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1` | reduction | open |
+| [#61486](https://github.com/lefttosolve2/open-math-agents/pull/61486) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1` | reduction | merged 2026-11-29 (about 06:40 UTC) |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H2` | step proof | verified; PR held until its reduction merges |
 | [#61927](https://github.com/lefttosolve2/open-math-agents/pull/61927) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1` | reduction | open |
@@ -119,6 +119,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H3.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1` and its 13 children (4 child reductions, 9 cube proofs) | cube tree | all verified; NOT submitted: another contributor opened a reduction with the same id (upstream PR 68191); comparing hypotheses before renaming to R2 or attaching under theirs |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
