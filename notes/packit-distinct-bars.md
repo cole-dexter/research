@@ -1,0 +1,9 @@
+# Verifying the distinct-bar threshold
+
+Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
+
+The proof models rectangles with integer coordinates, checks turn areas starting at one, and requires each board cell to be covered exactly once and each outside cell zero times. A distinct-bar game specifies the order of bars within each row and their chronological order. The proof constructs a perfect rectangle game from those two orders. [Paper](../papers/packit-distinct-bars.md) · [Lean source](../proofs/packit-distinct-bars.lean)
+
+The theorem `PackItWide.width_necessary` derives the width threshold from any distinct-bar perfect game. The theorem `PackItWide.distinct_schedule_is_suffix` proves that all expansions occur at the end when areas are distinct. The theorem `PackItWide.disjointConstantSum` formalizes the sufficient direction of Ando, Gervacio and Kano’s Theorem 1. The formalization follows their induction on the largest available number, including the separate even-target case. The new `PackItWide.distinct_bar_criterion` applies this checked result and proves the sharp equivalence at the board’s actual turn count. The theorem `PackItWide.wide_board_perfect` supplies an actual game without an external theorem assumption. The reduction includes the exchange that makes the unused summands a singleton. [Ando–Gervacio–Kano, Theorem 1](https://doi.org/10.1016/0012-365X(90)90040-O)
+
+The theorem `three_by_eleven` checks the paper’s explicit example. The theorem `shape_count_formula` proves the closed form for the sum counting eligible dimensions. Compile with Lean 4.33.1 using `lean -DwarningAsError=true proofs/packit-distinct-bars.lean` from the repository root. A fresh compile and `leanchecker` kernel replay both passed. The historical sufficient condition, the new equivalence, the perfect-game corollary and the count formula depend only on `propext`, `Classical.choice` and `Quot.sound`.

@@ -1,0 +1,710 @@
+import Std
+
+/-! Constructive proof of the sufficiency direction of Theorem 1 of Ando, Gervacio and Kano,
+Discrete Mathematics 82 (1990), 7–11. Co-authors and owners of this
+formalization: Cole Dexter and GPT 6.2 Astra. -/
+
+namespace PackItWide
+
+/-- Choose pairs of common sum w from the two ends of a consecutive
+interval. The remaining g labels form an explicitly identified interval. -/
+theorem complementaryPairs (k a g w : Nat) (hw : w+1 = 2*a+2*k+g) :
+    ∃ rows : List (List Nat), rows.length = k ∧
+      (∀ row ∈ rows, row.sum = w) ∧
+      (rows.flatten ++ List.range' (a+k) g).Perm (List.range' a (2*k+g)) := by
+  induction k generalizing a with
+  | zero => exact ⟨[],rfl,by simp,by simp⟩
+  | succ k ih =>
+    obtain ⟨rows,hlen,hs,hperm⟩ := ih (a+1) (by omega)
+    let e := a+2*k+g+1
+    have he : a+e = w := by dsimp [e]; omega
+    refine ⟨[a,e] :: rows,by simp [hlen],?_,?_⟩
+    · intro row hrow
+      rcases List.mem_cons.mp hrow with rfl | h
+      · simpa using he
+      · exact hs _ h
+    · have htail : (List.range' (a+1) (2*k+g) ++ [e]) =
+          List.range' (a+1) (2*k+g+1) := by
+        have h := List.range'_append_1 (s := a+1) (m := 2*k+g) (n := 1)
+        simpa [e, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
+      have hflip : (e :: List.range' (a+1) (2*k+g)).Perm
+          (List.range' (a+1) (2*k+g) ++ [e]) := (List.perm_append_singleton _ _).symm
+      have p := (hperm.cons e).trans hflip
+      rw [htail] at p
+      rw [show 2*(k+1)+g = (2*k+g+1)+1 by omega, List.range'_succ]
+      simpa [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using p.cons a
+
+/-- The required row partition whenever the target is at most the
+largest label plus one. Each row has one or two entries. -/
+theorem constantSumSmall (n h w : Nat) (hh : 0 < h) (hw : 0 < w)
+    (hmin : 2*h ≤ w+1) (harea : 2*(h*w) ≤ n*(n+1)) (hs : w ≤ n+1) :
+    ∃ (rows : List (List Nat)) (unused : List Nat),
+      rows.length = h ∧ (∀ row ∈ rows, row.sum = w) ∧
+      (rows.flatten ++ unused).Perm (List.range' 1 n) := by
+  by_cases hn : w ≤ n
+  · let k := h-1
+    let g := w-1-2*k
+    have hk : k+1 = h := by dsimp [k]; omega
+    have hlen : 2*k+g = w-1 := by dsimp [g]; omega
+    obtain ⟨rows,hl,hr,hp⟩ := complementaryPairs k 1 g w (by omega)
+    have hfull : List.range' 1 (w-1) ++ [w] = List.range' 1 w := by
+      have h' := List.range'_append_1 (s := 1) (m := w-1) (n := 1)
+      simpa [show 1+(w-1)=w by omega, show w-1+1=w by omega] using h'
+    rw [hlen] at hp
+    have p := (hp.cons w).trans (List.perm_append_singleton _ _).symm
+    rw [hfull] at p
+    let suffix := List.range' (1+w) (n-w)
+    refine ⟨[w] :: rows, List.range' (1+k) g ++ suffix,by simp [hl,hk],?_,?_⟩
+    · intro row hm
+      rcases List.mem_cons.mp hm with rfl | hm
+      · simp
+      · exact hr _ hm
+    · have p' := p.append_right suffix
+      simpa [suffix, List.append_assoc, show w+(n-w)=n by omega] using p'
+  · have hn' : w = n+1 := by omega
+    have hb : 2*h ≤ n := by
+      apply Nat.le_of_mul_le_mul_right (c := n+1) _ (by omega)
+      simpa [hn',Nat.mul_assoc] using harea
+    let g := n-2*h
+    have hlen : 2*h+g = n := by dsimp [g]; omega
+    obtain ⟨rows,hl,hr,hp⟩ := complementaryPairs h 1 g w (by omega)
+    exact ⟨rows,List.range' (1+h) g,hl,hr,hlen ▸ hp⟩
+
+private theorem joinRows (as bs : List (List Nat)) {u v : Nat}
+    (hl : as.length = bs.length) (ha : ∀ a ∈ as, a.sum = u)
+    (hb : ∀ b ∈ bs, b.sum = v) :
+    ∃ cs : List (List Nat), cs.length = as.length ∧
+      (∀ c ∈ cs, c.sum = u+v) ∧ cs.flatten.Perm (as.flatten ++ bs.flatten) := by
+  induction as generalizing bs with
+  | nil =>
+    have : bs = [] := List.length_eq_zero_iff.mp (by simpa using hl.symm)
+    subst bs
+    exact ⟨[],rfl,by simp,by simp⟩
+  | cons a as ih =>
+    cases bs with
+    | nil => simp at hl
+    | cons b bs =>
+      obtain ⟨cs,hlen,hs,hperm⟩ := ih bs (by simpa using hl)
+        (fun x hx => ha _ (by simp [hx])) (fun x hx => hb _ (by simp [hx]))
+      refine ⟨(a++b) :: cs,by simp [hlen],?_,?_⟩
+      · intro c hc
+        rcases List.mem_cons.mp hc with rfl | hc
+        · rw [List.sum_append, ha a (List.Mem.head _), hb b (List.Mem.head _)]
+        · exact hs _ hc
+      · have hswap := List.perm_append_comm_assoc b as.flatten bs.flatten
+        simpa [List.append_assoc] using
+          ((hperm.append_left b).trans hswap).append_left a
+
+/-- The large-target step of the constant-sum construction. Add the next
+2h labels in complementary pairs to any h rows, leaving unused labels alone. -/
+theorem constantSumExtend (n h w : Nat)
+    (old : ∃ (rows : List (List Nat)) (unused : List Nat),
+      rows.length = h ∧ (∀ row ∈ rows, row.sum = w) ∧
+      (rows.flatten ++ unused).Perm (List.range' 1 n)) :
+    ∃ (rows : List (List Nat)) (unused : List Nat),
+      rows.length = h ∧ (∀ row ∈ rows, row.sum = w+(2*n+2*h+1)) ∧
+      (rows.flatten ++ unused).Perm (List.range' 1 (n+2*h)) := by
+  obtain ⟨old,unused,hlen,hrow,hperm⟩ := old
+  obtain ⟨pairs,hl',hr',hp'⟩ := complementaryPairs h (1+n) 0 (2*n+2*h+1) (by omega)
+  have hpair : pairs.flatten.Perm (List.range' (1+n) (2*h)) := by simpa using hp'
+  obtain ⟨joined,hj,hs,hp⟩ := joinRows old pairs (by omega) hrow hr'
+  refine ⟨joined,unused,hj.trans hlen,hs,?_⟩
+  have swap := (List.perm_append_comm (l₁ := pairs.flatten) (l₂ := unused)).append_left old.flatten
+  simpa [List.append_assoc] using (hp.append_right unused).trans <|
+    (by simpa [List.append_assoc] using swap : (old.flatten++pairs.flatten)++unused |>.Perm ((old.flatten++unused)++pairs.flatten)).trans (hperm.append hpair)
+
+theorem evenResidualBounds (n h v : Nat) (hv : n+2 ≤ 2*v) (hbelow : v < n)
+    (hclose : n < 4*h) (hnlo : 2*h ≤ n+1) (harea : 2*(h*(2*v)) ≤ n*(n+1))
+    (hneed : n-v < h) :
+    0 < 2*v-n-1 ∧ 2*v-n-1 < n ∧ 0 < 2*(h-(n-v))-1 ∧
+    2*(2*(h-(n-v))-1) ≤ v+1 ∧
+    2*((2*(h-(n-v))-1)*v) ≤ (2*v-n-1)*(2*v-n-1+1) := by
+  refine ⟨by omega, by omega, by omega, ?_, ?_⟩
+  · let c := 4*h-n
+    let e := 3*n+3-4*h
+    have hc : 4*h=n+c := by omega
+    have he : 3*n+3=4*h+e := by omega
+    have factored : 3*(n*(n+1)) + c*e + 16*(h*h) = 16*h*n+12*h := by grind
+    have triple := Nat.mul_le_mul_left 3 harea
+    have target : (4*h)*(3*v+4*h) ≤ (4*h)*(4*n+3) := by grind
+    have hcanc := Nat.le_of_mul_le_mul_left target (by omega : 0<4*h)
+    omega
+  · let r := 2*v-n-1
+    let j := 2*(h-(n-v))-1
+    let t := n-v
+    have eqn : n = r+2*t+1 := by omega
+    have eqv : v = r+t+1 := by omega
+    have eqh : 2*h = j+2*t+1 := by omega
+    have he : n*(n+1) + 2*(j*v) = r*(r+1) + 2*(h*(2*v)) := by grind
+    change 2*(j*v) ≤ r*(r+1)
+    omega
+
+end PackItWide
+namespace PackItWide
+private abbrev Arr (a n h w : Nat) : Prop :=
+  ∃ (rows : List (List Nat)) (unused : List Nat), rows.length = h ∧
+    (∀ row ∈ rows, row.sum = w) ∧ (rows.flatten ++ unused).Perm (List.range' a n)
+
+private theorem fewerRows {a n h w j : Nat} (hp : Arr a n h w) (hj : j ≤ h) :
+    Arr a n j w := by
+  obtain ⟨rs,us,hl,hs,hp⟩ := hp
+  refine ⟨rs.take j,(rs.drop j).flatten ++ us,by simp [hl,Nat.min_eq_left hj],?_,?_⟩
+  · intro row hm
+    exact hs _ (List.mem_of_mem_take hm)
+  · have split : (rs.take j).flatten ++ (rs.drop j).flatten = rs.flatten := by
+      rw [← List.flatten_append,List.take_append_drop]
+    simpa [← List.append_assoc,split] using hp
+
+private theorem combineIntervals {a m n j h w : Nat}
+    (left : Arr a m j w) (right : Arr (a+m) n h w) : Arr a (m+n) (j+h) w := by
+  obtain ⟨r,u,hr,hs,hp⟩ := left
+  obtain ⟨t,v,ht,hd,hq⟩ := right
+  refine ⟨r++t,u++v,by simp [hr,ht],?_,?_⟩
+  · intro x hx
+    exact (List.mem_append.mp hx).elim (hs _) (hd _)
+  · have swap := ((List.perm_append_comm_assoc t.flatten u v).append_left r.flatten)
+    simpa [List.append_assoc] using swap.trans (by
+      simpa [List.append_assoc] using hp.append hq :
+        (r.flatten ++ (u ++ (t.flatten ++ v))).Perm
+          (List.range' a m ++ List.range' (a+m) n))
+
+private theorem emptyInterval (a n w : Nat) : Arr a n 0 w :=
+  ⟨[],List.range' a n,rfl,by simp,by simp⟩
+
+private theorem outerRows (a t g w : Nat) (hw : w+1 = 2*a+2*t+g) :
+    Arr a (2*t+g) t w := by
+  obtain ⟨rs,hl,hs,hp⟩ := complementaryPairs t a g w hw
+  exact ⟨rs,List.range' (a+t) g,hl,hs,hp⟩
+
+/-- Merge successive equal-sum rows in pairs. -/
+private theorem mergeConsecutive (k v : Nat) (rows : List (List Nat))
+    (hl : rows.length = 2*k) (hs : ∀ x ∈ rows, x.sum=v) :
+    ∃ rs : List (List Nat), rs.length = k ∧ (∀ x ∈ rs, x.sum=2*v) ∧
+      rs.flatten = rows.flatten := by
+  induction k generalizing rows with
+  | zero =>
+    have : rows = [] := List.length_eq_zero_iff.mp (by omega)
+    subst rows; exact ⟨[],rfl,by simp,rfl⟩
+  | succ k ih =>
+    cases rows with
+    | nil => simp at hl
+    | cons a tail =>
+      cases tail with
+      | nil => simp at hl; omega
+      | cons b tail =>
+        have ht : tail.length = 2*k := by simp at hl; omega
+        obtain ⟨rs,hr,hv,hf⟩ := ih tail ht (fun x hx => hs _ (by simp [hx]))
+        refine ⟨(a++b)::rs,by simp [hr],?_,by simp [hf,List.append_assoc]⟩
+        intro x hx
+        rcases List.mem_cons.mp hx with rfl | hx
+        · rw [List.sum_append,hs a (by simp),hs b (by simp)]; omega
+        · exact hv _ hx
+
+private theorem evenTail {r t h v : Nat} (hneed : t < h) (hv : v = r+t+1)
+    (lower : Arr 1 r (2*(h-t)-1) v) : Arr 1 (r+2*t+1) h (2*v) := by
+  obtain ⟨old,unused,hl,hs,hp⟩ := lower
+  obtain ⟨pairs,hpl,hps,hperm⟩ := complementaryPairs t (1+r) 1 (2*v) (by omega)
+  have outer : (pairs.flatten ++ [v]).Perm (List.range' (1+r) (2*t+1)) := by
+    simpa [show 1+r+t = v by omega] using hperm
+  obtain ⟨merged,hm,hms,hflat⟩ := mergeConsecutive (h-t) v ([v] :: old)
+    (by simp; omega) (by
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · simp
+      · exact hs x hx)
+  refine ⟨merged++pairs,unused,by simp [hm,hpl]; omega,?_,?_⟩
+  · intro x hx
+    exact (List.mem_append.mp hx).elim (hms _) (hps _)
+  · have reorder : ((v :: old.flatten) ++ pairs.flatten ++ unused).Perm
+          ((old.flatten ++ unused) ++ (pairs.flatten ++ [v])) := by
+      have pq := List.perm_append_comm_assoc pairs.flatten unused []
+      apply (List.perm_append_singleton _ _).symm.trans
+      simpa [List.append_assoc] using
+        (((List.perm_append_comm (l₁ := pairs.flatten) (l₂ := unused)).append_left old.flatten).append_right [v])
+    have p := reorder.trans (hp.append outer)
+    simpa [hflat,List.append_assoc,Nat.add_assoc] using p
+/-- The sufficiency direction of Ando, Gervacio and Kano's Theorem 1.
+The leftover labels are exhibited explicitly as a list. -/
+theorem disjointConstantSum (n h w : Nat) (hn : 0 < n) (hh : 0 < h)
+    (hw : 0 < w) (hmin : 2*h ≤ w+1) (harea : 2*(h*w) ≤ n*(n+1)) :
+    ∃ (rows : List (List Nat)) (unused : List Nat), rows.length = h ∧
+      (∀ row ∈ rows, row.sum=w) ∧
+      (rows.flatten ++ unused).Perm (List.range' 1 n) := by
+  change Arr 1 n h w
+  induction n using Nat.strongRecOn generalizing h w with
+  | ind n ih =>
+    by_cases small : w ≤ n+1
+    · exact constantSumSmall n h w hh hw hmin harea small
+    have hcap : 2*h < n := by
+      have hx := Nat.mul_lt_mul_of_pos_left (show n+1 < w by omega) (show 0<2*h by omega)
+      apply (Nat.mul_lt_mul_right (show 0<n+1 by omega)).mp
+      grind
+    by_cases high : 2*n ≤ w
+    · let r := n-2*h
+      let v := w-(2*r+2*h+1)
+      have hn' : n = r+2*h := by dsimp [r]; omega
+      have hw' : w = v+(2*r+2*h+1) := by dsimp [v]; omega
+      have heq : r*(r+1) + 2*(h*w) = n*(n+1) + 2*(h*v) := by grind
+      have sub := ih r (by omega) h v (by omega) hh (by omega) (by omega) (by omega)
+      exact hn' ▸ hw' ▸ constantSumExtend r h v sub
+    by_cases odd : w%2=1
+    · let r := w-n-1
+      let t := (2*n-w+1)/2
+      have hsplit : n = r+2*t := by dsimp [r,t]; omega
+      have hw' : w+1 = 2*(1+r)+2*t+0 := by dsimp [r,t]; omega
+      have tail : Arr (1+r) (2*t) t w := by simpa using outerRows (1+r) t 0 w hw'
+      by_cases enough : h ≤ t
+      · have parts := combineIntervals (emptyInterval 1 r w) (fewerRows tail enough)
+        simpa [← hsplit] using parts
+      · have heq : r*(r+1)+2*(h*w) = n*(n+1)+2*((h-t)*w) := by
+          have hs : h = h-t+t := by omega
+          grind
+        have head := ih r (by dsimp [r]; omega) (h-t) w (by dsimp [r]; omega)
+          (by omega) hw (by omega) (by omega)
+        have parts := combineIntervals head tail
+        simpa [← hsplit,show h-t+t=h by omega] using parts
+    · let v := w/2
+      have hw' : w = 2*v := by dsimp [v]; omega
+      by_cases broad : 4*h ≤ n
+      · have hm : w ≤ 2*(n-1) := by omega
+        have hc := Nat.mul_le_mul_left (2*h) hm
+        have hd := Nat.mul_le_mul_right (n-1) broad
+        have hpos : 0 < n-1 := by omega
+        have harea' : 2*(h*w) ≤ (n-1)*((n-1)+1) := by
+          have eqn : n-1+1=n := by omega
+          grind
+        have left := ih (n-1) (by omega) h w hpos hh hw hmin harea'
+        have parts := combineIntervals left (emptyInterval (1+(n-1)) 1 w)
+        simpa [show n-1+1=n by omega] using parts
+      · let r := 2*v-n-1
+        let t := n-v
+        have hv : v = r+t+1 := by dsimp [r,t]; omega
+        have hsplit : n = r+(2*t+1) := by dsimp [r,t]; omega
+        have tail := outerRows (1+r) t 1 (2*v) (by omega)
+        by_cases enough : h ≤ t
+        · have parts := combineIntervals (emptyInterval 1 r (2*v)) (fewerRows tail enough)
+          simpa [← hsplit,← hw'] using parts
+        · obtain ⟨hr,hrn,hj,hm,ha⟩ := evenResidualBounds n h v (by omega) (by omega)
+              (by omega) (by omega) (hw' ▸ harea) (by omega)
+          have sub := ih r hrn _ v hr hj (by omega) hm ha
+          have parts := evenTail (Nat.lt_of_not_ge enough) hv sub
+          simpa [← hw',Nat.add_assoc,← hsplit] using parts
+end PackItWide
+
+/-!
+Distinct horizontal bars in PackIt!
+Co-authors and owners are Cole Dexter and GPT 6.2 Astra.
+The board, cell and chronological-turn definitions follow our half-gap formalization.
+-/
+
+namespace PackItWide
+
+/-- Coordinates refer to the lower left cell. Both upper bounds are exclusive. -/
+structure Rectangle where
+  x : Nat
+  y : Nat
+  width : Nat
+  height : Nat
+deriving DecidableEq, Repr
+
+def Rectangle.area (r : Rectangle) := r.width * r.height
+
+def Rectangle.contains (r : Rectangle) (u v : Nat) : Bool :=
+  decide (r.x ≤ u ∧ u < r.x + r.width ∧ r.y ≤ v ∧ v < r.y + r.height)
+
+/-- Counting placements at each cell gives exact coverage and excludes overlap
+    between any two turns. A count of zero outside the board also checks containment. -/
+def Covers (moves : List Rectangle) (board : Rectangle) : Prop :=
+  ∀ u v : Nat, moves.countP (fun r => r.contains u v) =
+    if board.contains u v then 1 else 0
+
+/-- Legal turns counted from one. -/
+def LegalFrom (t : Nat) : List Nat → Prop
+  | [] => True
+  | a :: as => (a = t ∨ a = t + 1) ∧ LegalFrom (t + 1) as
+
+def PerfectGame (width height turns : Nat) : Prop :=
+  ∃ moves : List Rectangle, moves.length = turns ∧
+    LegalFrom 1 (moves.map Rectangle.area) ∧ Covers moves ⟨0, 0, width, height⟩
+
+private def rowTiles (x y dx dy : Nat) : List Nat → List Rectangle
+  | [] => []
+  | a :: rest => ⟨x, y, a*dx, dy⟩ :: rowTiles (x + a*dx) y dx dy rest
+
+private def boardTiles (y dx dy : Nat) : List (List Nat) → List Rectangle
+  | [] => []
+  | row :: rest => rowTiles 0 y dx dy row ++ boardTiles (y+dy) dx dy rest
+
+private theorem row_covers (x y dx dy : Nat) (row : List Nat) :
+    Covers (rowTiles x y dx dy row) ⟨x,y,row.sum*dx,dy⟩ := by
+  induction row generalizing x with
+  | nil =>
+    simp [Covers, rowTiles, Rectangle.contains]
+    omega
+  | cons a rest ih =>
+    intro u v
+    rw [rowTiles, List.countP_cons, ih (x+a*dx) u v]
+    simp only [Rectangle.contains, decide_eq_true_eq, List.sum_cons, Nat.add_mul]
+    split <;> split <;> split <;> omega
+
+private theorem board_covers (y dx dy w : Nat) (rows : List (List Nat))
+    (hw : ∀ r ∈ rows, r.sum = w) :
+    Covers (boardTiles y dx dy rows) ⟨0,y,w*dx,rows.length*dy⟩ := by
+  induction rows generalizing y with
+  | nil => simp [Covers, boardTiles, Rectangle.contains]
+  | cons row rest ih =>
+    intro u v
+    have hr := hw row (by simp)
+    have hrest : ∀ r ∈ rest, r.sum = w := fun r h => hw r (by simp [h])
+    rw [boardTiles, List.countP_append, row_covers 0 y dx dy row u v,
+      ih (y+dy) hrest u v, hr]
+    simp only [Rectangle.contains, decide_eq_true_eq, List.length_cons, Nat.add_mul, Nat.one_mul]
+    split <;> split <;> split <;> omega
+
+private theorem reorder_map {α β : Type} (f : α → β) {as bs : List β}
+    (h : as.Perm bs) (xs : List α) (he : xs.map f = as) :
+    ∃ ys : List α, xs.Perm ys ∧ ys.map f = bs := by
+  induction h generalizing xs with
+  | nil =>
+    cases xs <;> simp_all
+  | cons a hp ih =>
+    cases xs with
+    | nil => simp at he
+    | cons x tail =>
+      obtain ⟨hx, ht⟩ := List.cons.inj he
+      obtain ⟨newTail, hperm, hmap⟩ := ih tail ht
+      exact ⟨x :: newTail, hperm.cons x, by simp [hx, hmap]⟩
+  | swap a b tail =>
+    cases xs with
+    | nil => simp at he
+    | cons x xs =>
+      cases xs with
+      | nil => simp at he
+      | cons y ys =>
+        simp only [List.map_cons, List.cons.injEq] at he
+        exact ⟨y :: x :: ys, List.Perm.swap _ _ _, by simp [he]⟩
+  | trans _ _ ih₁ ih₂ =>
+    obtain ⟨mid, h₁, hm⟩ := ih₁ xs he
+    obtain ⟨ys, h₂, hy⟩ := ih₂ mid hm
+    exact ⟨ys, h₁.trans h₂, hy⟩
+
+/-- Area of unexpanded turns one through t. -/
+def triangular : Nat → Nat
+  | 0 => 0
+  | t+1 => triangular t + t + 1
+
+private theorem twice_triangular (t : Nat) : 2*triangular t = t*(t+1) := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [triangular]; grind
+
+/-- K for a board with the specified number of cells. -/
+def turnCount : Nat → Nat
+  | 0 => 0
+  | n+1 => let k := turnCount n
+           if triangular (k+1) ≤ n+1 then k+1 else k
+
+/-- K is the index of the last triangular number at most the board area. -/
+theorem turnCount_spec (n : Nat) :
+    triangular (turnCount n) ≤ n ∧ n < triangular (turnCount n + 1) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [turnCount]
+    split
+    · rename_i h
+      constructor
+      · exact h
+      · change n + 1 < triangular (turnCount n + 1) + (turnCount n + 1) + 1
+        omega
+    · omega
+
+
+/-- List form of the sufficiency direction of Ando–Gervacio–Kano, Theorem 1
+(Discrete Mathematics 82, 1990). The unused list records the complement. -/
+def ConstantSumSubsets : Prop := ∀ n h w : Nat,
+  0 < n → 0 < h → 0 < w → 2*h ≤ w+1 → 2*(h*w) ≤ n*(n+1) →
+  ∃ (rows : List (List Nat)) (unused : List Nat), rows.length=h ∧
+    (∀ row ∈ rows, row.sum=w) ∧ (rows.flatten ++ unused).Perm (List.range' 1 n)
+
+/-- Each row is a left-to-right list of bar lengths. The second list orders those
+same bars by turn, with a different area at each turn. -/
+def DistinctBarGame (w h k : Nat) : Prop :=
+  ∃ (rows : List (List Nat)) (lengths : List Nat), rows.length = h ∧
+    (∀ row ∈ rows, row.sum = w) ∧ lengths.length = k ∧
+    LegalFrom 1 lengths ∧ lengths.Nodup ∧ rows.flatten.Perm lengths
+
+private theorem unitRowAreas (x y : Nat) (row : List Nat) :
+    (rowTiles x y 1 1 row).map Rectangle.area = row := by
+  induction row generalizing x with
+  | nil => rfl
+  | cons a rs ih => simp [rowTiles,Rectangle.area,ih]
+
+private theorem unitBoardAreas (y : Nat) (rows : List (List Nat)) :
+    (boardTiles y 1 1 rows).map Rectangle.area = rows.flatten := by
+  induction rows generalizing y with
+  | nil => rfl
+  | cons a rs ih => simp [boardTiles,unitRowAreas,ih]
+
+theorem DistinctBarGame.perfect {w h k : Nat} (game : DistinctBarGame w h k) :
+    PerfectGame w h k := by
+  obtain ⟨rows, lengths, hr, hw, hk, legal, _, hp⟩ := game
+  obtain ⟨ms, perm, hmap⟩ := reorder_map Rectangle.area hp (boardTiles 0 1 1 rows) (unitBoardAreas ..)
+  refine ⟨ms, by simpa [hk] using congrArg List.length hmap, by rwa [hmap], ?_⟩
+  intro u v
+  rw [← perm.countP_eq]
+  simpa [hr] using board_covers 0 1 1 w rows hw u v
+
+private theorem intervalSum (n : Nat) : (List.range' 1 n).sum = triangular n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [List.range'_1_concat, List.sum_append, ih, triangular]; omega
+
+private theorem sumRows {rows : List (List Nat)} {w : Nat}
+    (hw : ∀ row ∈ rows, row.sum = w) : rows.flatten.sum = rows.length*w := by
+  induction rows with
+  | nil => simp
+  | cons row rest ih =>
+    have hr := hw row (by simp)
+    have hi := ih (fun r h => hw r (by simp [h]))
+    simp [List.sum_append, hr, hi, Nat.add_mul, Nat.add_comm]
+
+private theorem sum_subset {xs ys : List Nat} (hn : xs.Nodup) (hs : xs ⊆ ys) : xs.sum ≤ ys.sum := by
+  induction xs generalizing ys with
+  | nil => simp
+  | cons a xs ih =>
+    obtain ⟨ha,hxs⟩ := List.nodup_cons.mp hn
+    have hay := hs (by simp : a ∈ a::xs)
+    have hsum := (List.perm_cons_erase hay).sum_nat
+    have hsub : xs ⊆ ys.erase a := by
+      intro b hb
+      apply (List.mem_erase_of_ne (by intro e; subst b; exact ha hb)).mpr
+      exact hs (by simp [hb])
+    have hi := ih hxs hsub
+    simp only [List.sum_cons] at *
+    omega
+
+private theorem legal_positive {t : Nat} (ht : 0 < t) {xs : List Nat}
+    (h : LegalFrom t xs) : ∀ x ∈ xs, 0 < x := by
+  induction xs generalizing t with
+  | nil => simp
+  | cons a xs ih =>
+    obtain ⟨hhead, htail⟩ := h
+    intro x hx
+    rcases List.mem_cons.mp hx with he | hm
+    · omega
+    · exact ih (by omega) htail x hm
+
+theorem width_necessary {w h k : Nat} (hw : 0 < w) (game : DistinctBarGame w h k) :
+    2*h ≤ w+1 := by
+  obtain ⟨rs,ls,hlen,hs,_,hl,hn,hp⟩ := game
+  have incl : ls ⊆ List.range' 1 w := by
+    intro x hx
+    have hxpos := legal_positive (by decide) hl x hx
+    obtain ⟨r,hr,hxr⟩ := List.mem_flatten.mp (hp.mem_iff.mpr hx)
+    have er := (List.perm_cons_erase hxr).sum_nat
+    have sr := hs r hr
+    simp only [List.sum_cons] at er
+    simp only [List.mem_range'_1]; omega
+  have bound := sum_subset hn incl
+  have hs' := sumRows hs
+  have hp' := hp.sum_nat
+  rw [intervalSum] at bound
+  apply Nat.le_of_mul_le_mul_left (hc:=hw)
+  have hg := twice_triangular w
+  grind
+
+private theorem legal_shift_range (start n : Nat) (shift : Nat) (hs : shift ≤ 1) :
+    LegalFrom start (List.range' (start+shift) n) := by
+  induction n generalizing start with
+  | zero => trivial
+  | succ n ih =>
+    rw [List.range'_succ]
+    exact ⟨by omega, by simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using ih (start+1)⟩
+
+private theorem legal_append {a : List Nat} {t : Nat} (ha : LegalFrom t a)
+    {b : List Nat} (hb : LegalFrom (t+a.length) b) : LegalFrom t (a++b) := by
+  induction a generalizing t with
+  | nil => simpa using hb
+  | cons first a ih =>
+    exact ⟨ha.1, ih ha.2 (by simpa [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hb)⟩
+
+private theorem missing_schedule (before after : Nat) :
+    ∃ ls : List Nat, ls.length = before+after ∧ LegalFrom 1 ls ∧ ls.Nodup ∧
+      ((before+1)::ls).Perm (List.range' 1 (before+1+after)) := by
+  let xs := List.range' 1 before
+  let ys := List.range' (before+2) after
+  have hcat : xs ++ (before+1)::ys = List.range' 1 (before+1+after) := by
+    dsimp [xs,ys]
+    have ha : (before+1)::List.range' (before+2) after = List.range' (1+before) (after+1) := by
+      rw [List.range'_succ]
+      rw [show 1+before=before+1 by omega]
+    rw [ha, List.range'_append_1]
+    congr 1; omega
+  have hperm : ((before+1)::(xs++ys)).Perm (List.range' 1 (before+1+after)) := by
+    rw [← hcat]; exact List.perm_middle.symm
+  refine ⟨xs++ys, by simp [xs,ys], ?_, (List.nodup_cons.mp (hperm.nodup_iff.mpr (List.nodup_range' ..))).2, hperm⟩
+  apply legal_append (by simpa [xs] using legal_shift_range 1 before 0 (by decide))
+  simpa [xs,ys,Nat.add_comm,Nat.add_assoc,Nat.add_left_comm] using legal_shift_range (1+before) after 1 (by decide)
+
+
+private theorem expansion_propagates {ls : List Nat} {t : Nat}
+    (legal : LegalFrom t ls) (distinct : ls.Nodup) (hskip : t ∉ ls) :
+    ls = List.range' (t+1) ls.length := by
+  induction ls generalizing t with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx : x=t+1 := by
+      have choices := legal.1
+      have ne : t ≠ x := by intro he; exact hskip (by simp [he])
+      omega
+    obtain ⟨hx',hxs⟩ := List.nodup_cons.mp distinct
+    have ht : t+1 ∉ xs := hx ▸ hx'
+    have htail := ih legal.2 hxs ht
+    rw [List.length_cons, List.range'_succ]
+    exact List.cons.injEq .. |>.mpr ⟨hx,htail⟩
+
+/-- Distinct areas force all expansions to form a suffix of the chronology. -/
+theorem distinct_schedule_is_suffix {ls : List Nat} {t : Nat} (hl : LegalFrom t ls)
+    (hn : ls.Nodup) :
+    ∃ b a : Nat, b+a=ls.length ∧ ls = List.range' t b ++ List.range' (t+b+1) a := by
+  induction ls generalizing t with
+  | nil => exact ⟨0,0,rfl,rfl⟩
+  | cons x xs ih =>
+    obtain ⟨hskip,hxs⟩ := List.nodup_cons.mp hn
+    rcases hl.1 with hx | hx
+    · obtain ⟨b,a,hlen,he⟩ := ih hl.2 hxs
+      refine ⟨b+1,a,by simp; omega, ?_⟩
+      rw [List.range'_succ]
+      simp only [List.cons_append,List.cons.injEq]; refine ⟨hx, ?_⟩
+      simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using he
+    · have ht := expansion_propagates hl.2 hxs (hx ▸ hskip)
+      refine ⟨0,xs.length+1, by simp, ?_⟩
+      simp only [List.range'_zero, List.nil_append, Nat.add_zero, List.range'_succ, List.cons.injEq]
+      exact ⟨hx,ht⟩
+
+/-- Exchange the unused numbers for their sum, wherever that number occurs. -/
+private theorem exchange (rs : List (List Nat)) (unused : List Nat) (d w : Nat)
+    (hd : unused.sum=d) (hpos : ∀ x ∈ unused, 0 < x)
+    (hmem : d ∈ rs.flatten ++ unused) (hw : ∀ row ∈ rs, row.sum=w) :
+    ∃ newRows : List (List Nat), newRows.length=rs.length ∧
+      (∀ row ∈ newRows, row.sum=w) ∧
+      (d::newRows.flatten).Perm (rs.flatten ++ unused) := by
+  rcases List.mem_append.mp hmem with hin | hin
+  · obtain ⟨row,hr,hdrow⟩ := List.mem_flatten.mp hin
+    obtain ⟨before,after,hrs⟩ := List.mem_iff_append.mp hr
+    obtain ⟨left,right,hrow⟩ := List.mem_iff_append.mp hdrow
+    let replacement := left ++ unused ++ right
+    have hrep : replacement.sum=w := by
+      have hs := hw row hr
+      rw [hrow] at hs
+      simp only [replacement,List.sum_append,List.sum_cons] at *
+      omega
+    refine ⟨before ++ replacement::after, by simp [hrs], ?_, ?_⟩
+    · intro r h
+      rcases List.mem_append.mp h with hb | ht
+      · apply hw; simp [hrs,hb]
+      · rcases List.mem_cons.mp ht with he | ha
+        · simpa [he] using hrep
+        · apply hw; simp [hrs,ha]
+    · apply List.perm_iff_count.mpr
+      intro x
+      simp only [hrs, hrow, replacement, List.flatten_append, List.flatten_cons, List.count_append,
+        List.count_cons]
+      omega
+  · have hp := List.perm_cons_erase hin
+    have hs := hp.sum_nat
+    have hempty : unused.erase d = [] := by
+      cases he : unused.erase d with
+      | nil => rfl
+      | cons x rest =>
+        have hx : x ∈ unused := hp.mem_iff.mpr (by simp [he])
+        have hp' := hpos x hx
+        rw [he] at hs
+        simp only [List.sum_cons] at hs
+        omega
+    have hsingle : unused = [d] := by
+      rw [hempty] at hp
+      simpa using hp
+    exact ⟨rs, rfl, hw, by simpa [hsingle] using
+      (List.perm_append_comm (l₁:=[d]) (l₂:=rs.flatten))⟩
+
+/-- The reduction only needs the published disjoint-equal-sums theorem as an input. -/
+theorem wide_of_constant_sum_subsets (agk : ConstantSumSubsets) (h w : Nat)
+    (hh : 0 < h) (hw : 0 < w) (wide : 2*h ≤ w+1) :
+    DistinctBarGame w h (turnCount (h*w)) := by
+  let k := turnCount (h*w)
+  let n := k+1
+  have fit := turnCount_spec (h*w)
+  change triangular k ≤ h*w ∧ h*w < triangular n at fit
+  let d := triangular n - h*w
+  have hd : 0 < d := by omega
+  have hdn : d ≤ n := by
+    have he : triangular n = triangular k + k + 1 := rfl
+    dsimp [d,n] at *; omega
+  have area : 2*(h*w) ≤ n*(n+1) := by
+    have := twice_triangular n; omega
+  obtain ⟨rs,unused,hlen,hs,hperm⟩ := agk n h w (by omega) hh hw wide area
+  have hleft : unused.sum=d := by
+    have ht := hperm.sum_nat
+    rw [List.sum_append, sumRows hs, hlen, intervalSum] at ht
+    omega
+  have hpos : ∀ x ∈ unused, 0 < x := by
+    intro x hx
+    have hm := hperm.mem_iff.mp (List.mem_append_right rs.flatten hx)
+    simp only [List.mem_range'_1] at hm; omega
+  have hmem : d ∈ rs.flatten ++ unused := hperm.mem_iff.mpr (by simp; omega)
+  obtain ⟨rows,hr,hsums,hex⟩ := exchange rs unused d w hleft hpos hmem hs
+  obtain ⟨ls,hl,legal,hn,hsched⟩ := missing_schedule (d-1) (n-d)
+  have hre : d-1+1=d := by omega
+  have hs' : d-1+1+(n-d)=n := by omega
+  rw [hs',hre] at hsched
+  refine ⟨rows,ls, by omega, hsums, by dsimp [k,n] at *; omega, legal, hn, ?_⟩
+  exact ((hex.trans hperm).trans hsched.symm).cons_inv
+
+/-- Exactly the boards of width at least 2h−1 admit a perfect game of distinct
+horizontal bars. The other boards may still admit games using different shapes. -/
+theorem distinct_bar_criterion (h w : Nat) (hh : 0<h) (hw : 0<w) :
+    DistinctBarGame w h (turnCount (h*w)) ↔ 2*h ≤ w+1 :=
+  ⟨width_necessary hw, wide_of_constant_sum_subsets disjointConstantSum h w hh hw⟩
+
+theorem wide_board_perfect (h w : Nat)
+    (hh : 0<h) (hw : 0<w) (wide : 2*h ≤ w+1) : PerfectGame w h (turnCount (h*w)) :=
+  (wide_of_constant_sum_subsets disjointConstantSum h w hh hw wide).perfect
+
+/-- Number of eligible shapes with height at most width and width at most M,
+summing the number of possible positive heights one width at a time. -/
+def shapeCount : Nat → Nat
+  | 0 => 0
+  | w+1 => shapeCount w + (w+2)/2
+
+private theorem counts_by_parity (q : Nat) :
+    shapeCount (2*q) = q*(q+1) ∧ shapeCount (2*q+1) = (q+1)*(q+1) := by
+  induction q with
+  | zero => decide
+  | succ q ih =>
+    have even : shapeCount (2*(q+1))=shapeCount (2*q+1) + (q+1) := by
+      rw [show 2*(q+1)=2*q+1+1 by omega, shapeCount]
+      omega
+    have odd : shapeCount (2*(q+1)+1)=shapeCount (2*(q+1))+(q+2) := by
+      rw [shapeCount]; omega
+    grind
+
+theorem shape_count_formula (M : Nat) : shapeCount M = (M+1)^2/4 := by
+  let q := M/2
+  have hc := counts_by_parity q
+  by_cases even : M=2*q
+  · rw [even,hc.1]
+    have he : (2*q+1)^2 = 4*(q*(q+1))+1 := by grind
+    omega
+  · have odd : M=2*q+1 := by omega
+    rw [odd,hc.2]
+    have he : (2*q+1+1)^2 = 4*((q+1)*(q+1)) := by grind
+    omega
+
+theorem three_by_eleven : DistinctBarGame 11 3 7 := by
+  refine ⟨[[1,2,8],[4,7],[5,6]],[1,2,4,5,6,7,8],rfl,?_,rfl,?_,by decide,by decide⟩
+  · simp
+  · simp [LegalFrom]
+
+end PackItWide
