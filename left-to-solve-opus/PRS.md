@@ -52,3 +52,10 @@ Audit 10:18: none of our 36 open statement PRs has an older open rival statement
 a356639 #81935/#81939 (disproof, new counterexample at n=58) | a356810 #81941/#81942 | a308649 #82010/#82016 |
 parked on others' statements: a293756 #81780 (#81069) | a228781 #81973 (#81627, Mustonen's conjecture) | a342645 #81343 (#80620)
 HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-160530, a069884 (trivial literal falsity)
+## 10:50 UTC additions
+- a290694: parked proof #82240 on SudharsanAnimations' statement #81711 (Clausen/Stirling identity)
+- a039924: statement #69453 merged at 10:43. The proof was re-checked against main and the checker accepted it (commit c1d7de43bd). Reopen of #77510 requested.
+- HELD (weak statement): mo-327692 (#82081 by Genbox) formalizes only the k=2 case, which the question already solves.
+- NOT FEASIBLE (faithful but research-level): a270668, a264613, a226729, a299322, a333331
+- Review state (content/open_review.json, batch of 2026-11-28): 2,624 confirmed, 3,094 known, 723 flagged. The highest reviewed PR is ~#44k. Merge frontier ~#69.3k at 10:31.
+- Dispatched spn68-95 (138 statement-only PRs from 10:12-10:45) to 28 workers.
