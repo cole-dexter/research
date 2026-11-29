@@ -9,7 +9,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Lease id: `fb08ce76-1372-45a5-8373-c0e4d69e4600`
 - Branch: `oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H1` on the owner fork
   (commit `3f08a32947c11d1c4a4f1d3462064d4032c7754c`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/56313 (verdict pending)
 - File: `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H1.lean`
 
 ## Statement
