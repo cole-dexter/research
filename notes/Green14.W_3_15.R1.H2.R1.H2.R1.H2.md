@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `Green14.W_3_15` (the van der Waerden number w(2;3,15) = 218)
 - Lease: none
 - Proof branch: `oma/Green14.W_3_15.R1.H2.R1.H2.R1.H2`
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/54631 (verdict pending)
 - Is the root problem now fully closed? No. The root still has unproved steps (for example the siblings of this reduction and `Green14.W_3_15.R1.H2.R1.H2.R2.H3`).
 
 ## Attribution, stated plainly
