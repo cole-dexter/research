@@ -1,10 +1,12 @@
-# Which rectangular boards admit a perfect horizontal game of PackIt!?
+# An optimal width guarantee for perfect rectangular games of PackIt!
 
 Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
-**Theorem.** For positive integers $h,w$, the $h$-row, $w$-column board admits a perfect PackIt! game using horizontal bars if and only if $w\geq 2h-2$. If the lengths must also be pairwise distinct, the criterion is $w\geq 2h-1$.
+**Theorem.** Every positive $h$-row, $w$-column board with $w\geq2h-5$ admits a perfect PackIt! game. Five is the largest integer $c$ for which $w\geq2h-c$ guarantees a perfect game on every positive board.
 
-Either orientation of a rectangle may be chosen before applying these results. Every board meeting the horizontal threshold therefore admits a perfect game with unrestricted rectangles, whatever its expansion gap. Garrison, Heule and Subercaseaux’s Conjecture 6 concerns the full class of rectangular boards, and their Theorem 13 establishes existence on boards of size $2\times(n^2/2)$ for even $n$. [PackIt! paper, §§2 and 5](https://doi.org/10.4230/LIPIcs.FUN.2024.14)
+A perfect game using only horizontal bars exists exactly when $w\geq 2h-2$. Requiring the lengths also to be pairwise distinct gives the threshold $w\geq 2h-1$.
+
+Either orientation of a rectangle may be chosen before applying these results. The unrestricted guarantee applies at every expansion gap. Garrison, Heule and Subercaseaux’s Conjecture 6 concerns the full class of rectangular boards, and their Theorem 13 establishes existence on boards of size $2\times(n^2/2)$ for even $n$. [PackIt! paper, §§2 and 5](https://doi.org/10.4230/LIPIcs.FUN.2024.14)
 
 ## The area schedule
 
@@ -36,6 +38,17 @@ If $w\leq 2h-3$, this is strictly less than $hw$. Such a board therefore cannot 
 
 At the remaining boundary $w=2h-2$, the smaller board with $h-1=w/2$ rows meets the distinct-bar threshold. Its area $w^2/2$ lies between $T_{w-1}$ and $T_w$, with the upper inequality strict, so it takes exactly $w-1$ turns. Play that game on the first $h-1$ rows. On turn $w$, put a single unexpanded bar of length $w$ across the last row. This construction also covers the smallest boundary board, $2\times2$, with chronological lengths $2,2$. Together with the distinct-bar theorem, it proves that a perfect horizontal game exists exactly when $w\geq2h-2$.
 
+## The optimal additive guarantee for unrestricted rectangles
+
+**Theorem.** Every positive board with $w\geq 2h-5$ admits a perfect game. Among guarantees of the form $w\geq 2h-c$ for all positive $h,w$, the greatest integer $c$ is five.
+
+The horizontal classification handles $w\geq2h-2$. On the next three widths, use a strip of height two together with ordinary rows. A pair of entries in an ordinary row denotes bars of those lengths. The same placement may be ordered by its listed areas because the rectangles already partition the board.
+
+* **Odd widths $w=2q+1$.** For $q\geq1$, split the two-row strip into rectangles of widths $q$ and $q+1$. They have areas $w-1,w+1$. Add the $q-1$ ordinary rows $\{i,w-i\}$ for $2\leq i\leq q$. Those pairs use the integers $2,\ldots,w-2$. One further full-width row completes the board of height $q+2$, where $w=2h-3$. The chronological areas are $2,3,\ldots,w+1$, so every turn expands. Two full-width rows instead give height $q+3$, where $w=2h-5$. The areas are $2,3,\ldots,w,w,w+1$. Expand through turn $w-1$ and use ordinary areas on the last two turns. At $w=1$ the required boards of heights two and three are filled by one domino or by vertical bars of lengths one and two.
+* **Even widths $w=2q$.** For $q\geq2$, split the two-row strip into rectangles of widths $q-1$ and $q+1$, with areas $w-2$ and $w+2$. Place a full-width row and the $q-1$ ordinary rows $\{i,w-i\}$ for $1\leq i<q$. This fills a board of height $q+2$, where $w=2h-4$. The ordinary rows use $1,\ldots,w$ except $q$. Insert the additional area $w-2$ in the sorted list and append $w+2$. Moves before turn $q$ are unexpanded, moves $q$ through $w-3$ expand, moves $w-2$ through $w$ are unexpanded, and the last move expands. At $q=2$ the middle expansion interval is empty. The remaining $2\times3$ board fits vertical bars of lengths one and two in one column and a length-three bar in the other.
+
+For sharpness, Garrison, Heule and Subercaseaux give the $6\times6$ board. Its area is $36=T_8$, so all eight turns must be unexpanded. A rectangle of area seven has one side of length seven and cannot fit. This board meets $w=2h-6$ and defeats every guarantee with $c\geq6$. The formal theorem `optimal_additive_guarantee` proves the equivalence between the universal board guarantee and $c\leq5$. It leaves open which individual boards beyond the guaranteed region admit perfect games. [Original $6\times6$ obstruction, p. 14:5](https://doi.org/10.4230/LIPIcs.FUN.2024.14)
+
 ## A 3-by-11 example
 
 Here $K=7$, $g=5$, and $D=3$. Three disjoint pairs of sum 11 are $\{3,8\}$, $\{4,7\}$ and $\{5,6\}$, leaving $\{1,2\}$ unused. Exchanging that pair for 3 gives the following board.
@@ -54,4 +67,4 @@ Count each rectangular shape once by orienting it with $1\leq h\leq w\leq M$. At
 
 $$\sum_{w=1}^{M}\lceil w/2\rceil=\left\lfloor\frac{(M+1)^2}{4}\right\rfloor.$$
 
-Removing the distinctness restriction adds one height at every even width, namely $h=w/2+1$. Thus the number admitting a horizontal perfect game is $\lfloor(M+1)^2/4\rfloor+\lfloor M/2\rfloor$. There are $M(M+1)/2$ shapes in total, and the fraction approaches $1/2$ in both cases. This count is over rectangular shapes. The separate half-gap theorem applies to any shape satisfying $2g=K$. [Half-gap construction](https://github.com/cole-dexter/research/pull/2)
+Removing the distinctness restriction adds one height at every even width, namely $h=w/2+1$. Thus the number admitting a horizontal perfect game is $\lfloor(M+1)^2/4\rfloor+\lfloor M/2\rfloor$. There are $M(M+1)/2$ shapes in total, and the fraction approaches $1/2$ in both cases. These counts concern games of horizontal bars. The unrestricted guarantee also covers three adjacent widths. The separate half-gap theorem applies to any shape satisfying $2g=K$. [Half-gap construction](https://github.com/cole-dexter/research/pull/2)

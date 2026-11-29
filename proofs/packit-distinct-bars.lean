@@ -848,46 +848,47 @@ private theorem covered_area (w h : Nat) (moves : List Rectangle)
     simp only [List.countP_cons,List.map_cons,List.sum_cons]
     rw [boardSum_add,area_inside w h r hx hy,ih (fun s hs => inside s (by simp [hs])),Nat.add_comm]
 
+/-- Exact coverage puts the upper right cell of every positive-area rectangle
+inside the board. Summing the cell counts gives the board area. -/
+theorem perfect_geometry {w h : Nat} {moves : List Rectangle}
+    (legal : LegalFrom 1 (moves.map Rectangle.area)) (cov : Covers moves ⟨0,0,w,h⟩) :
+    (moves.map Rectangle.area).sum = h*w ∧
+    ∀ r ∈ moves, r.x+r.width ≤ w ∧ r.y+r.height ≤ h := by
+  have inside : ∀ r∈moves, r.x+r.width ≤ w ∧ r.y+r.height ≤ h := by
+    intro r hr
+    have pos := legal_positive (by decide : 0<1) legal r.area (List.mem_map.mpr ⟨r,hr,rfl⟩)
+    have hw : 0<r.width := Nat.pos_of_mul_pos_right pos
+    have hh : 0<r.height := Nat.pos_of_mul_pos_left pos
+    let u := r.x+r.width-1
+    let v := r.y+r.height-1
+    have own : r.contains u v = true := by simp [Rectangle.contains,u,v]; omega
+    have hit : 0 < moves.countP (fun s => s.contains u v) := List.countP_pos_iff.mpr ⟨r,hr,own⟩
+    rw [cov u v] at hit
+    split at hit
+    next cell =>
+      simp only [Rectangle.contains,decide_eq_true_eq,Nat.zero_add] at cell
+      dsimp [u,v] at cell
+      omega
+    next => omega
+  refine ⟨?_,inside⟩
+  rw [← covered_area w h moves inside]
+  have g := congrArg (boardSum w h) (funext (fun u => funext (cov u)))
+  rw [g,area_inside w h ⟨0,0,w,h⟩ (by simp) (by simp)]
+  exact Nat.mul_comm w h
+
 /-- A legal, cell-exact tiling by horizontal bars has the board's total
 area and every chronological bar has length at most the board width. -/
 theorem horizontal_geometry {w h : Nat} {moves : List Rectangle}
     (legal : LegalFrom 1 (moves.map Rectangle.area)) (bar : ∀ r ∈ moves, r.height=1)
     (cov : Covers moves ⟨0,0,w,h⟩) :
     (moves.map Rectangle.area).sum = h*w ∧ ∀ a ∈ moves.map Rectangle.area, a≤w := by
-  have pos {t : Nat} {xs : List Nat} (ht : 0<t) (hl : LegalFrom t xs) : ∀ a∈xs,0<a := by
-    induction xs generalizing t with
-    | nil => simp
-    | cons u xs ih =>
-      obtain ⟨head,tail⟩ := hl
-      intro a ha
-      rcases List.mem_cons.mp ha with rfl | mem
-      · omega
-      · exact ih (by omega) tail _ mem
-  have inside : ∀ r∈moves,r.x+r.width≤w ∧ r.y+r.height≤h := by
-    intro r hr
-    have ha := pos (by decide : 0<1) legal r.area (List.mem_map.mpr ⟨r,hr,rfl⟩)
-    have hb := bar r hr
-    simp only [Rectangle.area,hb,Nat.mul_one] at ha
-    let u := r.x+r.width-1
-    have own : r.contains u r.y = true := by simp [Rectangle.contains,u]; omega
-    have hit : 0 < moves.countP (fun s => s.contains u r.y) := List.countP_pos_iff.mpr ⟨r,hr,own⟩
-    rw [cov u r.y] at hit
-    split at hit
-    next cell =>
-      simp only [Rectangle.contains,decide_eq_true_eq,Nat.zero_add] at cell
-      dsimp [u] at cell
-      omega
-    next => omega
-  constructor
-  · rw [← covered_area w h moves inside]
-    have g := congrArg (boardSum w h) (funext (fun u => funext (cov u)))
-    rw [g,area_inside w h ⟨0,0,w,h⟩ (by simp) (by simp)]
-    exact Nat.mul_comm w h
-  · intro a ha
-    obtain ⟨r,hr,rfl⟩ := List.mem_map.mp ha
-    have inr := (inside r hr).1
-    simp only [Rectangle.area,bar r hr,Nat.mul_one]
-    omega
+  obtain ⟨total,inside⟩ := perfect_geometry legal cov
+  refine ⟨total,?_⟩
+  intro a ha
+  obtain ⟨r,hr,rfl⟩ := List.mem_map.mp ha
+  have bound := (inside r hr).1
+  simp only [Rectangle.area,bar r hr,Nat.mul_one]
+  omega
 
 end PackItWide
 
@@ -1026,5 +1027,283 @@ theorem horizontal_shape_count (M : Nat) :
       rw [horizontalShapeCount,shapeCount,ih]
       omega
   rw [hw,shape_count_formula]
+
+end PackItWide
+namespace PackItWide
+
+/-- Put horizontal bar rows below a two-row strip containing two rectangles. -/
+theorem mixed_row_covers (rows : List (List Nat)) (w a b : Nat)
+    (sum : ∀ row ∈ rows, row.sum=w) (ab : a+b=w) :
+    Covers (boardTiles 0 1 1 rows ++
+      [⟨0,rows.length,a,2⟩, ⟨a,rows.length,b,2⟩]) ⟨0,0,w,rows.length+2⟩ := by
+  intro u v
+  have cover := board_covers 0 1 1 w rows sum u v
+  simp only [Nat.mul_one] at cover
+  rw [List.countP_append,cover]
+  simp only [List.countP_cons,List.countP_nil,Rectangle.contains,Nat.zero_add,decide_eq_true_eq]
+  repeat' split
+  all_goals omega
+
+theorem mixedStripGame (w a b : Nat) (rows : List (List Nat)) (areas : List Nat)
+    (sum : ∀ row ∈ rows, row.sum=w) (ab : a+b=w)
+    (order : (rows.flatten ++ [2*a,2*b]).Perm areas) (legal : LegalFrom 1 areas) :
+    PerfectGame w (rows.length+2) areas.length := by
+  let tiles := boardTiles 0 1 1 rows ++
+    [⟨0,rows.length,a,2⟩,⟨a,rows.length,b,2⟩]
+  have tileAreas : tiles.map Rectangle.area = rows.flatten ++ [2*a,2*b] := by
+    simp [tiles,unitBoardAreas,Rectangle.area,Nat.mul_comm]
+  obtain ⟨moves,perm,ordered⟩ := reorder_map Rectangle.area order tiles tileAreas
+  refine ⟨moves,by simpa using congrArg List.length ordered, by rwa [ordered],?_⟩
+  intro u v
+  rw [← perm.countP_eq]
+  exact mixed_row_covers rows w a b sum ab u v
+
+/-- Both odd boundary lines use the same two-row strip. The Boolean inserts
+an additional full horizontal row after the first copy of the width. -/
+theorem odd_strip_perfect (a : Nat) (extra : Bool) :
+    PerfectGame (2*a+3) (a+3+extra.toNat) (2*a+3+extra.toNat) := by
+  let w := 2*a+3
+  obtain ⟨pairs,hlen,hsum,hperm⟩ := complementaryPairs a 2 0 w (by dsimp [w]; omega)
+  have order : pairs.flatten.Perm (List.range' 2 (2*a)) := by simpa using hperm
+  let singles : List (List Nat) := if extra then [[w],[w]] else [[w]]
+  let rows := pairs ++ singles
+  let low := 2*(a+1)
+  let high := 2*(a+2)
+  let areas := List.range' 2 (2*a) ++ low :: (singles.flatten ++ [high])
+  have sums : ∀ row ∈ rows,row.sum=w := by
+    intro row hr
+    rcases List.mem_append.mp hr with hp|hs
+    · exact hsum row hp
+    · cases extra <;> simp [singles] at hs <;> simp [hs]
+  have appendix : (singles.flatten ++ [low,high]).Perm (low::(singles.flatten ++ [high])) :=
+    List.perm_middle
+  have schedule : (rows.flatten ++ [low,high]).Perm areas := by
+    simpa only [rows,List.flatten_append,List.append_assoc,areas] using order.append appendix
+  have legal : LegalFrom 1 areas := by
+    apply legal_append (a:=List.range' 2 (2*a)) (legal_shift_range 1 (2*a) 1 (by decide))
+    cases extra <;> simp [singles,LegalFrom,low,high,w] <;> omega
+  have game := mixedStripGame w (a+1) (a+2) rows areas sums (by dsimp [w];omega) schedule legal
+  have height : rows.length+2 = a+3+extra.toNat := by
+    cases extra <;> simp [rows,singles,hlen] <;> omega
+  have turns : areas.length = 2*a+3+extra.toNat := by
+    cases extra <;> simp [areas,singles] <;> omega
+  rwa [height,turns] at game
+
+theorem one_by_two_domino : PerfectGame 1 2 1 := by
+  let r : Rectangle := ⟨0,0,1,2⟩
+  refine ⟨[r],rfl,by simp [r,LegalFrom,Rectangle.area],?_⟩
+  intro u v
+  simp [r,Rectangle.contains]
+
+theorem one_by_three_bars : PerfectGame 1 3 2 := by
+  let r : Rectangle := ⟨0,0,1,1⟩
+  let s : Rectangle := ⟨0,1,1,2⟩
+  refine ⟨[r,s],rfl,by simp [r,s,LegalFrom,Rectangle.area],?_⟩
+  intro u v
+  simp only [List.countP_cons,List.countP_nil,Rectangle.contains,r,s,Nat.zero_add,decide_eq_true_eq]
+  repeat' split
+  all_goals omega
+
+end PackItWide
+namespace PackItWide
+
+theorem odd_strip_at_turnCount (a : Nat) (extra : Bool) :
+    PerfectGame (2*a+3) (a+3+extra.toNat)
+      (turnCount ((a+3+extra.toNat)*(2*a+3))) := by
+  have exactTurns : turnCount ((a+3+extra.toNat)*(2*a+3)) = 2*a+3+extra.toNat := by
+    apply determineTurnCount
+    · have form := twice_triangular (2*a+3+extra.toNat)
+      cases extra <;> simp only [Bool.toNat_false, Bool.toNat_true] at * <;> grind
+    · have form := twice_triangular (2*a+3+extra.toNat+1)
+      cases extra <;> simp only [Bool.toNat_false, Bool.toNat_true] at * <;> grind
+  rw [exactTurns]
+  exact odd_strip_perfect a extra
+
+theorem odd_three_strip (a : Nat) : PerfectGame (2*a+3) (a+3)
+    (turnCount ((a+3)*(2*a+3))) := odd_strip_at_turnCount a false
+
+theorem odd_five_strip (a : Nat) : PerfectGame (2*a+3) (a+4)
+    (turnCount ((a+4)*(2*a+3))) := odd_strip_at_turnCount a true
+
+end PackItWide
+namespace PackItWide
+
+/-- At width 2h−4 a two-row strip supplies the two exceptional areas, and
+one-row bars fill the remaining rows. -/
+theorem even_strip_perfect (q : Nat) : PerfectGame (2*q+4) (q+4) (2*q+5) := by
+  let w := 2*q+4
+  let lo := List.range' 1 (q+1)
+  let mid := List.range' (q+3) q
+  let rowsWidth := 2*q+3
+  let duplicate := 2*q+2
+  let miss := q+2
+  obtain ⟨rows,hlen,sums,perm⟩ := complementaryPairs (q+1) 1 1 w (by dsimp [w]; omega)
+  have cat : lo ++ (miss :: (mid ++ [rowsWidth])) = List.range' 1 (2*(q+1)+1) := by
+    have hm : mid ++ [rowsWidth] = List.range' (q+3) (q+1) := by
+      rw [List.range'_concat]
+      simp [mid,rowsWidth,Nat.add_comm,Nat.mul_comm]
+      omega
+    rw [hm]
+    have hu : miss :: List.range' (q+3) (q+1) = List.range' (1+(q+1)) (q+2) := by
+      rw [List.range'_succ]
+      rw [show 1+(q+1)=q+2 by omega]; rfl
+    rw [hu]
+    dsimp [lo]
+    rw [List.range'_append_1]
+    congr 1 <;> omega
+  have rp : rows.flatten.Perm (lo ++ (mid ++ [rowsWidth])) := by
+    have z := (List.perm_append_singleton miss rows.flatten).symm
+    have hp : (rows.flatten ++ [miss]).Perm (List.range' 1 (2*(q+1)+1)) := by
+      simpa [miss,Nat.add_comm,Nat.add_assoc,Nat.add_left_comm] using perm
+    exact (z.trans (hp.trans (cat ▸ List.perm_middle))).cons_inv
+  let areas := lo ++ (mid ++ [duplicate,rowsWidth,w,w+2])
+  let rs := rows++[[w]]
+  have hs : ∀ row ∈ rs, row.sum=w := by
+    intro row hr
+    rcases List.mem_append.mp hr with hr | hr
+    · exact sums row hr
+    · simp only [List.mem_singleton] at hr
+      simp [hr]
+  have order : (rs.flatten ++ [2*(q+1),2*(q+3)]).Perm areas := by
+    have shuffle : [rowsWidth,w,duplicate,w+2].Perm [duplicate,rowsWidth,w,w+2] :=
+      List.perm_middle (l₁:=[rowsWidth,w]) (l₂:=[w+2])
+    have p := (rp.append_right [w,duplicate,w+2]).trans (by
+      simpa [List.append_assoc] using (shuffle.append_left mid).append_left lo)
+    simpa [rs,areas,duplicate,w,List.append_assoc,show 2*(q+1)=2*q+2 by omega,
+      show 2*(q+3)=2*q+4+2 by omega] using p
+  have legal : LegalFrom 1 areas := by
+    apply legal_append (a:=lo) (by simpa [lo] using legal_shift_range 1 (q+1) 0 (by decide))
+    apply legal_append (a:=mid)
+    · have time : 1+lo.length = q+2 := by simp [lo]; omega
+      rw [time]
+      exact legal_shift_range (q+2) q 1 (by decide)
+    · simp [lo,mid,duplicate,rowsWidth,w,LegalFrom]
+      omega
+  have g := mixedStripGame w (q+1) (q+3) rs areas hs (by dsimp [w]; omega) order legal
+  simpa [rs,areas,lo,mid,w,hlen,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm,
+    Nat.two_mul] using g
+
+theorem two_by_three_bars : PerfectGame 2 3 3 := by
+  let moves : List Rectangle := [⟨0,0,1,1⟩,⟨0,1,1,2⟩,⟨1,0,1,3⟩]
+  refine ⟨moves,rfl,by simp [moves,LegalFrom,Rectangle.area],?_⟩
+  intro u v
+  simp only [moves,List.countP_cons,List.countP_nil,Rectangle.contains,
+    Nat.zero_add,Nat.reduceAdd,decide_eq_true_eq]
+  repeat' split
+  all_goals omega
+
+end PackItWide
+namespace PackItWide
+
+theorem even_strip_canonical (a : Nat) :
+    PerfectGame (2*a+4) (a+4) (turnCount ((a+4)*(2*a+4))) := by
+  have t : turnCount ((a+4)*(2*a+4)) = 2*a+5 := by
+    apply determineTurnCount
+    · have h := twice_triangular (2*a+5)
+      grind
+    · have h := twice_triangular (2*a+5+1)
+      grind
+  rw [t]
+  exact even_strip_perfect a
+
+/-- The three mixed-rectangle strip families together with horizontal bars
+cover every positive board of width at least 2h−5. -/
+theorem additive_five_perfect (h w : Nat) (hh : 0<h) (hw : 0<w) (fit : 2*h ≤ w+5) :
+    PerfectGame w h (turnCount (h*w)) := by
+  by_cases horizontal : 2*h ≤ w+2
+  · exact horizontal_board_perfect h w hh hw horizontal
+  by_cases narrow₃ : 2*h = w+3
+  · by_cases small : h<3
+    · have he : h=2 := by omega
+      have we : w=1 := by omega
+      subst h; subst w; exact one_by_two_domino
+    · let a := h-3
+      have he : h=a+3 := by dsimp [a]; omega
+      have we : w=2*a+3 := by dsimp [a]; omega
+      rw [he,we]; exact odd_three_strip a
+  by_cases narrow₄ : 2*h = w+4
+  · by_cases small : h<4
+    · have he : h=3 := by omega
+      have we : w=2 := by omega
+      subst h; subst w; exact two_by_three_bars
+    · let a := h-4
+      have he : h=a+4 := by dsimp [a]; omega
+      have we : w=2*a+4 := by dsimp [a]; omega
+      rw [he,we]; exact even_strip_canonical a
+  · by_cases small : h<4
+    · have he : h=3 := by omega
+      have we : w=1 := by omega
+      subst h; subst w; exact one_by_three_bars
+    · let a := h-4
+      have he : h=a+4 := by dsimp [a]; omega
+      have we : w=2*a+3 := by dsimp [a]; omega
+      rw [he,we]; exact odd_five_strip a
+
+end PackItWide
+
+namespace PackItWide
+
+private theorem legal_minimum {t : Nat} {xs : List Nat} (legal : LegalFrom t xs) :
+    (List.range' t xs.length).sum ≤ xs.sum ∧
+    (xs.sum = (List.range' t xs.length).sum → xs = List.range' t xs.length) := by
+  induction xs generalizing t with
+  | nil => simp
+  | cons a xs ih =>
+    obtain ⟨head,tail⟩ := legal
+    obtain ⟨bound,forced⟩ := ih tail
+    simp only [List.length_cons,List.range'_succ,List.sum_cons]
+    refine ⟨by omega,?_⟩
+    intro eq
+    have first : a=t := by omega
+    have rest : xs.sum = (List.range' (t+1) xs.length).sum := by omega
+    subst a
+    exact congrArg (List.cons t) (forced rest)
+
+/-- On a triangular-area board turn m must have area exactly m. Every m up
+to the turn count therefore factors into two side lengths that fit the board. -/
+theorem triangular_game_requires_factors {w h k : Nat} (total : h*w=triangular k)
+    (game : PerfectGame w h k) (m : Nat) (hm : 1≤m) (hk : m≤k) :
+    ∃ a b : Nat, a≤w ∧ b≤h ∧ a*b=m := by
+  obtain ⟨moves, n, legal, cov⟩ := game
+  obtain ⟨board,inside⟩ := perfect_geometry legal cov
+  have length : (moves.map Rectangle.area).length = k := by simpa using n
+  have schedule : moves.map Rectangle.area = List.range' 1 k := by
+    have eq := (legal_minimum legal).2
+    rw [length,intervalSum] at eq
+    exact eq (board.trans total)
+  have used : m ∈ moves.map Rectangle.area := by
+    rw [schedule,List.mem_range'_1]
+    omega
+  obtain ⟨r,hr,area⟩ := List.mem_map.mp used
+  have ⟨a,b⟩ := inside r hr
+  exact ⟨r.width,r.height,by omega,by omega,area⟩
+
+/-- Formalization of the 6 by 6 example of Garrison, Heule and Subercaseaux
+(FUN 2024, p. 14:5). The board forces a seventh turn of area seven, whose rectangular
+factorizations both have one side longer than the board. -/
+theorem no_perfect_six_by_six : ¬PerfectGame 6 6 (turnCount 36) := by
+  have turns : turnCount 36 = 8 := determineTurnCount 36 8 (by decide) (by decide)
+  rw [turns]
+  intro game
+  obtain ⟨a,b,ha,hb,hab⟩ :=
+    triangular_game_requires_factors (by decide : 6*6=triangular 8) game 7 (by decide) (by decide)
+  have no_factor : ∀ i j : Fin 7, i.val*j.val ≠ 7 := by decide
+  exact no_factor ⟨a,by omega⟩ ⟨b,by omega⟩ hab
+
+end PackItWide
+
+namespace PackItWide
+
+/-- Five is the greatest additive slack in a guarantee with slope two.
+The counterexample for every larger slack is the same 6-by-6 board. -/
+theorem optimal_additive_guarantee (c : Nat) :
+    (∀ h w : Nat, 0<h → 0<w → 2*h ≤ w+c → PerfectGame w h (turnCount (h*w))) ↔ c≤5 := by
+  constructor
+  · intro guarantee
+    by_cases small : c≤5
+    · exact small
+    · exact False.elim (no_perfect_six_by_six (guarantee 6 6 (by decide) (by decide) (by omega)))
+  · intro small h w hh hw fit
+    exact additive_five_perfect h w hh hw (by omega)
 
 end PackItWide
