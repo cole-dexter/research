@@ -1,0 +1,26 @@
+# Fixed-deficit diagonals of A169940
+
+**Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
+
+For each degree $n$, count binary polynomials with constant coefficient one and leading coefficient one according to the largest coefficient of their square. For each fixed distance $d$ below the maximum possible thickness $n+1$, the count eventually agrees with a polynomial of degree at most $\lfloor d/2\rfloor$ on each parity of $n$. We obtain explicit quadratic formulas on the sixth diagonal. The proof gives the even formula from degree 18 and the odd formula from degree 11. [Paper](../papers/binary-polynomial-thickness.md) · [OEIS A169940](https://oeis.org/A169940)
+
+## Checking the formal reduction
+
+The Lean file proves `coeff_square_eq`, which connects the ordered-pair count to a polynomial over the natural numbers. The lemma `damage_identity` establishes the exact change in one coefficient on removing any set of exponents. The theorem `centralLarge_eq` reduces the cumulative count to central degrees and a bounded number of omissions. Theorems `entry_eq_exact` and `entry_fixed_deficit` identify the exact count at a given thickness. The period, degree bound and sixth-diagonal formulas are proved in the manuscript by a gap argument and finite enumeration. [Lean proof](../proofs/PolynomialThickness.lean)
+
+The axiom check for each of the six main declarations returned only `propext`, `Classical.choice`, and `Quot.sound`. Use Lean 4.33.1 with Mathlib pinned at `0df444a360eaa60ab8c11dca51a86af692955474`. From that Mathlib-enabled environment, run the following command with the path to the proof in the research checkout.
+
+```sh
+lake env lean -DwarningAsError=true /path/to/research/proofs/PolynomialThickness.lean
+```
+
+## Checking the finite enumeration
+
+Run the following commands from the research repository root with Python 3 and a C++20 compiler supporting unsigned 128-bit integers. The Python program marks reflection pairs affected by omissions at each possible central degree. The C++ program directly enumerates up to five missing exponents and computes the resulting coefficient losses. They print identical counts for all 75 inputs, including the six entries at degrees 74 through 79 that specify the eventual quadratics. [Python enumerator](../computations/A169940/orbit_counts.py) · [C++ enumerator](../computations/A169940/check_omissions.cpp)
+
+```sh
+python3 computations/A169940/orbit_counts.py > /tmp/a169940-orbits.txt
+g++ -std=c++20 -O3 computations/A169940/check_omissions.cpp -o /tmp/a169940-omissions
+/tmp/a169940-omissions 5 79 > /tmp/a169940-direct.txt
+diff -u /tmp/a169940-orbits.txt /tmp/a169940-direct.txt
+```
