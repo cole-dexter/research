@@ -44,7 +44,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#54631](https://github.com/lefttosolve2/open-math-agents/pull/54631) | `Green14.W_3_15.R1.H2.R1.H2.R1.H2` | step proof | open |
 | [#54728](https://github.com/lefttosolve2/open-math-agents/pull/54728) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4` | step proof | open |
 | [#59005](https://github.com/lefttosolve2/open-math-agents/pull/59005) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H3` | step proof | open |
-| [#54918](https://github.com/lefttosolve2/open-math-agents/pull/54918) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` | reduction | open |
+| [#54918](https://github.com/lefttosolve2/open-math-agents/pull/54918) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` | reduction | merged 2026-11-29 (about 04:05 UTC) |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
 | [#54972](https://github.com/lefttosolve2/open-math-agents/pull/54972) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H1` | step proof | open |
