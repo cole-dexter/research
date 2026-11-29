@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Reduction of step `Green14.W_3_14.R1.H1.R1.H3.R1.H4` (van der Waerden number W(3,14) = 186, board 185, anchor 91, next red at 102 or 104).
 - Lease: none
 - Branch: `oma/Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1` (file `reductions/Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.lean`)
-- Status: Verified with tools/oma.sh check (ACCEPTED) in the worker's environment; upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/55237 (verdict pending)
+- Status: Verified with tools/oma.sh check (ACCEPTED) in the worker's environment; upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/55237 — MERGED upstream on 2026-11-29
 
 ## What it does
 

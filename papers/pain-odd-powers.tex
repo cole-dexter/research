@@ -1,0 +1,929 @@
+\documentclass[11pt, reqno]{amsart}
+
+\usepackage[letterpaper, margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs, array, longtable}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!45!black, urlcolor=blue!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Shift-and-reverse maximizers for finite odd-convex permutation sums},
+  pdfauthor={Cole Dexter and Gemini 4 Neon}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title[Finite odd-convex permutation sums]{Shift-and-reverse maximizers for finite odd-convex permutation sums}
+
+\author{Cole Dexter}
+\address{Open Mathematics Research Repository}
+\email{\href{https://github.com/cole-dexter}{github.com/cole-dexter}}
+
+\author{Gemini 4 Neon}
+\address{Antigravity Research System}
+
+\thanks{Cole Dexter and Gemini 4 Neon (Antigravity) are the co-authors and owners of this work.}
+
+\date{November 29, 2026}
+
+\subjclass[2020]{Primary 05A05; Secondary 11B75, 90C05, 68V20}
+
+\keywords{Symmetric group, permutation displacements, odd power sums, shift-and-reverse permutations, linear programming duality, Pain's conjecture, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+For any odd function $\varphi\colon\Z\to\Q$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\sum_{k=1}^n\varphi(k-\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\le s\le\lfloor n/3\rfloor$, and with $s>0$ when $n\ge3$. Explicit dual potentials certify optimality on the finite assignment matrix. For every odd power $\varphi(t)=t^q$, the same permutation attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D.~C.~Blest's extremum and the four-factor formula recorded by V.~Jovovic. We also obtain a factored quintic evaluation for each shift. Lean~4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Displacement statistics of permutations $\sigma \in S_n$---measuring how far elements move from their natural positions---arise throughout combinatorics, probability, and rank statistics.
+Classical examples include Spearman's footrule $\sum_{k=1}^{n} |k - \sigma(k)|$ studied by Diaconis and Graham~\cite{DiaconisGraham1977} (see also Diaconis~\cite{Diaconis1988}), the generating function for total displacement~\cite{GuayPaquetPetersen2014}, and permutation depth~\cite{PetersenTenner2015}.
+Recently, Pain~\cite{Pain2026} investigated the extremal problem for the $q$-th power displacement sum
+\begin{equation}\label{eq:Fqn-def}
+  F_{q,n}(\sigma) \coloneqq \sum_{k=1}^{n} (k - \sigma(k))^q, \qquad \sigma \in S_n,
+\end{equation}
+for positive integers $q, n \ge 1$.
+
+When $q = 2r$ is even, the convexity of $t \mapsto t^{2r}$ on all of $\R$ implies via a classical pairwise exchange (rearrangement) argument that the order-reversing permutation $\sigma_{\mathrm{rev}}(k) = n + 1 - k$ achieves the global maximum of $F_{2r,n}(\sigma)$ over $S_n$; using Faulhaber's power-sum formulas~\cite{Knuth1993}, Pain~\cite[Theorem~1 and Section~2]{Pain2026} obtained closed-form expressions in terms of Bernoulli numbers (for instance, $n(n^2 - 1)/3$ for $q = 2$ and $n(3n^4 - 10n^2 + 7)/15$ for $q = 4$).
+
+When $q = 2r + 1 \ge 3$ is odd, the problem changes qualitatively: $t \mapsto t^q$ is odd, concave on $(-\infty, 0]$, and convex on $[0, \infty)$.
+In particular, $F_{q,n}(\sigma_{\mathrm{rev}}) = 0$, the pairwise exchange argument breaks down, and maximizing $F_{q,n}(\sigma)$ requires balancing a large number of small negative displacements against a smaller number of large positive displacements.
+To capture this trade-off, Pain~\cite[Section~3]{Pain2026} introduced the following family of permutations.
+
+\begin{definition}[Shift-and-reverse permutations]\label{def:shift-rev}
+For integers $n \ge 1$ and $0 \le s \le n$, the \emph{shift-and-reverse permutation} $\sigma_{n,s} \in S_n$ is defined by
+\[
+  \sigma_{n,s}(k) \coloneqq
+  \begin{cases}
+    k + s & \text{if } 1 \le k \le n - s, \\
+    n + 1 - k & \text{if } n - s + 1 \le k \le n.
+  \end{cases}
+\]
+In one-line notation, $\sigma_{n,s} = (1 + s, 2 + s, \dots, n, s, s - 1, \dots, 1)$.
+Note that $\sigma_{n,0}$ is the identity permutation and $\sigma_{n,n} = \sigma_{\mathrm{rev}}$.
+\end{definition}
+
+As verified in Lemma~\ref{lem:shift-rev-val}, the displacements $k - \sigma_{n,s}(k)$ consist of $n - s$ copies of $-s$ together with the $s$ values $n - 1 - 2r$ ($0 \le r \le s - 1$), giving
+\begin{equation}\label{eq:Fqn-shiftrev}
+  F_{q,n}(\sigma_{n,s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\,s^q.
+\end{equation}
+Pain~\cite[Sections~3.1--3.3]{Pain2026} reports computations for $q=3,5$ through $n=12$ and analyzes the limiting scaling $s/n$. In Section~3.3 he proposes maximizing over $1\le s\le\lfloor n/2\rfloor$ as a candidate for the global maximum magnitude for general odd $q$. We prove this assertion for every finite $n$ (allowing $s=0$ in the small cases) and strengthen the shift bound to $s\le\lfloor n/3\rfloor$.
+
+The finite cubic extremum predates Pain's article. Blest~\cite{Blest2000} studied sums of cubes of integer differences. His OEIS entry A049031, introduced in 1999, records one third of the cubic maximum and gives the maximizing shift $\lfloor(n+2)/4\rfloor$. The same entry credits Jovovic (2004) with the four-factor formula using $\lfloor(n+1)/4\rfloor$~\cite{A049031}. These shifts differ only when $n\equiv2\pmod4$, when both are optimal. Replacing a permutation by its inverse exchanges the two conventions for the sign of a difference.
+
+There is also a continuous optimal-transport antecedent. For uniform interval marginals and a smooth cost of the form $\psi(x+y)$ with a change from concavity to convexity, Iacò, Tichy and Thonhauser~\cite[Theorem~3.7]{ITT2015} give an optimal map and a dual certificate, drawing on work of Uckelmann~\cite{Uckelmann1997}. Their map is $\Gamma(x)=\beta-x$ below a threshold $\beta$ and $\Gamma(x)=x$ above it. Setting $\psi(t)=\varphi(t-1)$ and reflecting the second coordinate gives the shift $x\mapsto x+1-\beta$ on the first interval and the reversal $x\mapsto1-x$ on the second. The argument below works directly on each finite grid and requires only weak inequalities between successive differences.
+
+\begin{definition}[Odd-convex functions]\label{def:odd-convex}
+A function $\varphi : \Z \to \Q$ is called \emph{odd-convex} if:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item $\varphi(-t) = -\varphi(t)$ for all $t \in \Z$; and
+  \item its forward differences $\Delta(t) \coloneqq \varphi(t) - \varphi(t - 1)$ are non-decreasing for $t \ge 1$, that is, $\Delta(t) \le \Delta(t + 1)$ for all integers $t \ge 1$.
+\end{enumerate}
+\end{definition}
+
+For any $\varphi : \Z \to \Q$ and $n \ge 1$, we write
+\[
+  P_{\varphi,n}(\sigma) \coloneqq \sum_{k=1}^{n} \varphi(k - \sigma(k)), \qquad
+  G_{\varphi,n}(s) \coloneqq \sum_{r=0}^{s-1} \varphi(n - 1 - 2r) - (n - s)\,\varphi(s).
+\]
+Our four main theorems are as follows.
+
+\begin{theorem}[General Odd-Convex Permutation Maximum Theorem]\label{thm:general}
+Let $n \ge 1$ be an integer and let $\varphi : \Z \to \Q$ be any odd-convex function.
+Then there exists an integer $s$ with $0 \le s \le \lfloor n/3 \rfloor$ \textup{(}and $1 \le s \le \lfloor n/3 \rfloor$ whenever $n \ge 3$\textup{)} such that
+\[
+  \max_{\sigma \in S_n} P_{\varphi,n}(\sigma)
+  = P_{\varphi,n}(\sigma_{n,s})
+  = G_{\varphi,n}(s)
+  = \sum_{r=0}^{s-1} \varphi(n - 1 - 2r) - (n - s)\,\varphi(s).
+\]
+\end{theorem}
+
+Specializing Theorem~\ref{thm:general} to $\varphi(t) = t^q$ and invoking the inversion symmetry $F_{q,n}(\sigma^{-1}) = -F_{q,n}(\sigma)$ gives the bound for every odd power.
+
+\begin{theorem}[Maximum absolute odd-power displacement]\label{thm:pain}
+For every odd integer $q \ge 1$ and every integer $n \ge 1$, there exists an integer $s$ with $0 \le s \le \lfloor n/3 \rfloor$ such that for all $\sigma \in S_n$,
+\[
+  \bigl|F_{q,n}(\sigma)\bigr| \le F_{q,n}(\sigma_{n,s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\,s^q.
+\]
+\end{theorem}
+
+For $q=3$ the finite theorem recovers Blest's extremum~\cite{Blest2000}. The next calculation identifies all maximizing shifts and gives the four-factor expression recorded in A049031~\cite{A049031}.
+
+\begin{theorem}[Exact Closed Form for $q = 3$]\label{thm:cube}
+For every integer $n \ge 1$ and every $0 \le s \le n$,
+\begin{equation}\label{eq:cube-exact}
+  F_{3,n}(\sigma_{n,s}) = s(n - s - 1)(n - s)(n - s + 1) = 6s\binom{n - s + 1}{3}.
+\end{equation}
+Setting $s^* \coloneqq \lfloor (n + 1)/4 \rfloor$, for every $n \ge 1$ we have
+\[
+  \max_{\sigma \in S_n} \left|\sum_{k=1}^{n} (k - \sigma(k))^3\right|
+  = F_{3,n}(\sigma_{n,s^*})
+  = s^*(n - s^* - 1)(n - s^*)(n - s^* + 1).
+\]
+For $n=1,2$, every $s\in\{0,\ldots,n\}$ attains the value zero. For $n\ge3$, $s^*$ is the unique maximizing shift in this set unless $n\equiv2\pmod4$. In that case the two maximizing shifts are $(n-2)/4$ and $(n+2)/4$.
+\end{theorem}
+
+For $q = 5$, we obtain an analogous exact factored polynomial formula.
+
+\begin{theorem}[Exact Factored Formula for $q = 5$]\label{thm:fifth}
+For every integer $n \ge 1$ and every $0 \le s \le n$,
+\begin{equation}\label{eq:fifth-exact}
+  3\,F_{5,n}(\sigma_{n,s}) = s(n - s)\bigl((n - s)^2 - 1\bigr)\bigl(3(n - s)^2 + 10s^2 - 7\bigr).
+\end{equation}
+\end{theorem}
+
+\subsection*{Proof architecture and organization}
+The central obstacle in Pain's problem is that local pairwise swaps in $S_n$ can either increase or decrease $P_{\varphi,n}(\sigma)$ depending on the signs of the displacements, preventing a greedy exchange proof.
+Instead, we view $\max_{\sigma \in S_n} \sum_{k=1}^{n} \varphi(k - \sigma(k))$ as a maximum-weight perfect matching (linear assignment) problem on the complete bipartite graph $K_{n,n}$ with edge weights $W_{k,j} = \varphi(k - j)$.
+By linear programming weak duality, optimality of $\sigma_{n,s}$ follows immediately once we exhibit explicit dual vertex potentials $u_1, \dots, u_n, v_1, \dots, v_n \in \Q$ satisfying
+\[
+  u_k + v_j \ge \varphi(k - j) \quad \forall k, j \in \{1, \dots, n\},
+  \qquad\text{and}\qquad
+  \sum_{k=1}^{n} u_k + \sum_{j=1}^{n} v_j = G_{\varphi,n}(s).
+\]
+In Section~\ref{sec:prelim} we establish the discrete convexity properties of odd-convex functions and prove the unconditional range reduction $1 \le s \le \lfloor n/3 \rfloor$ for $n \ge 3$.
+In Section~\ref{sec:duality} we construct the dual parameters $(c, A, B)$ and potentials $(u_k, v_j)$ explicitly in closed form, verify complementary slackness, establish four-quadrant feasibility, and complete the proofs of Theorems~\ref{thm:general} and~\ref{thm:pain}.
+Section~\ref{sec:closed-forms} proves Theorems~\ref{thm:cube} and~\ref{thm:fifth}, tabulates exact maxima for $1 \le n \le 12$, and compares the quintic values with~\cite[p.~8]{Pain2026}.
+Finally, Section~\ref{sec:lean} lists the statements checked by Lean~4.33.1.
+
+\section{Odd-Convex Functions and Unconditional Range Reduction}\label{sec:prelim}
+
+Throughout this section, let $\varphi : \Z \to \Q$ be an odd-convex function with forward differences $\Delta(t) = \varphi(t) - \varphi(t - 1)$.
+
+\begin{lemma}[Basic properties and discrete secant inequality]\label{lem:odd-convex-basics}
+Let $\varphi : \Z \to \Q$ be odd-convex.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item $\varphi(0) = 0$.
+  \item For all integers $0 \le a \le b$, $\varphi(b) - \varphi(a) = \sum_{t=a+1}^{b} \Delta(t)$; in particular, $\varphi(m) = \sum_{t=1}^{m} \Delta(t)$ for all $m \ge 0$.
+  \item For all integers $1 \le a \le b$, $\Delta(a) \le \Delta(b)$.
+  \item \textup{(Discrete secant inequality.)} For all integers $0 \le a \le b$,
+  \begin{equation}\label{eq:secant}
+    b\,\varphi(a) \le a\,\varphi(b).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) follows immediately from $\varphi(-0) = -\varphi(0)$.
+Part~(ii) is a telescoping sum using $\varphi(0) = 0$, and part~(iii) follows from Definition~\ref{def:odd-convex}(ii) by induction on $b - a$.
+
+For~(iv), if $a = 0$ then both sides vanish by~(i).
+Suppose $1 \le a \le b$.
+Using~(ii), we write
+\[
+  b\,\varphi(a) - a\,\varphi(b)
+  = (b - a)\,\varphi(a) - a\bigl(\varphi(b) - \varphi(a)\bigr)
+  = (b - a)\sum_{t=1}^{a} \Delta(t) - a\sum_{t=a+1}^{b} \Delta(t).
+\]
+By~(iii), every summand in the first sum satisfies $\Delta(t) \le \Delta(a)$, whereas every summand in the second sum satisfies $\Delta(t) \ge \Delta(a)$.
+Therefore,
+\[
+  (b - a)\sum_{t=1}^{a} \Delta(t) \le (b - a)\,a\,\Delta(a) \le a\sum_{t=a+1}^{b} \Delta(t),
+\]
+which yields $b\,\varphi(a) \le a\,\varphi(b)$.
+\end{proof}
+
+\begin{lemma}[Odd powers are odd-convex]\label{lem:pow-odd-convex}
+For every odd integer $q \ge 1$, the map $\varphi_q(t) \coloneqq t^q$ is odd-convex.
+\end{lemma}
+
+\begin{proof}
+Since $q$ is odd, $(-t)^q = -t^q$ for all $t \in \Z$.
+For $t \ge 1$, the monotonicity condition $\Delta(t) \le \Delta(t + 1)$ is equivalent to
+\[
+  (t + 1)^q + (t - 1)^q - 2t^q \ge 0.
+\]
+We prove by induction on $m \ge 1$ that $(t + 1)^m + (t - 1)^m \ge 2t^m$ for all integers $t \ge 1$ (indeed for every integer $m \ge 1$).
+For $m = 1$, $(t + 1) + (t - 1) = 2t$.
+Assuming the inequality for $m \ge 1$, we use the algebraic identity
+\[
+  (t + 1)^{m+1} + (t - 1)^{m+1} - 2t^{m+1}
+  = t\bigl((t + 1)^m + (t - 1)^m - 2t^m\bigr) + \bigl((t + 1)^m - (t - 1)^m\bigr).
+\]
+Since $t \ge 1$, both terms on the right-hand side are non-negative (as $(t + 1)^m \ge (t - 1)^m \ge 0$ for $t \ge 1$), completing the induction.
+\end{proof}
+
+We now evaluate $P_{\varphi,n}$ on the shift-and-reverse permutations $\sigma_{n,s}$ and compute its discrete derivative in $s$.
+
+\begin{lemma}[Evaluation and step difference of \texorpdfstring{$G_{\varphi,n}$}{G(s)}]\label{lem:shift-rev-val}
+Let $\varphi : \Z \to \Q$ be odd-convex and let $n \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For every integer $0 \le s \le n$,
+  \[
+    P_{\varphi,n}(\sigma_{n,s}) = G_{\varphi,n}(s) \coloneqq \sum_{r=0}^{s-1} \varphi(n - 1 - 2r) - (n - s)\,\varphi(s).
+  \]
+  \item For every integer $0 \le s \le n - 1$,
+  \begin{equation}\label{eq:G-step}
+    G_{\varphi,n}(s + 1) - G_{\varphi,n}(s)
+    = \varphi(n - 2s - 1) + \varphi(s) - (n - s - 1)\,\Delta(s + 1).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), split the sum over $k \in \{1, \dots, n\}$ into $1 \le k \le n - s$ and $n - s + 1 \le k \le n$.
+On the first block, $k - \sigma_{n,s}(k) = -s$, contributing $(n - s)\varphi(-s) = -(n - s)\varphi(s)$ by oddness.
+On the second block, writing $k = n - r$ with $0 \le r \le s - 1$, we have $\sigma_{n,s}(n - r) = r + 1$, so $k - \sigma_{n,s}(k) = n - 1 - 2r$.
+Summing both blocks gives $G_{\varphi,n}(s)$.
+
+For~(ii), subtracting $G_{\varphi,n}(s)$ from $G_{\varphi,n}(s + 1)$ yields
+\begin{align*}
+  G_{\varphi,n}(s + 1) - G_{\varphi,n}(s)
+  &= \varphi(n - 1 - 2s) - (n - s - 1)\,\varphi(s + 1) + (n - s)\,\varphi(s) \\
+  &= \varphi(n - 2s - 1) + \varphi(s) - (n - s - 1)\bigl(\varphi(s + 1) - \varphi(s)\bigr),
+\end{align*}
+which is~\eqref{eq:G-step}.
+\end{proof}
+
+Pain's search uses $1\le s\le\lfloor n/2\rfloor$. The smallest displacement in its reversed block is $n-2s+1$, which is positive precisely when $2s\le n$ and nonnegative precisely when $2s\le n+1$. Within Pain's range, the following comparison reduces the search further.
+
+\begin{proposition}[Unconditional range reduction to \texorpdfstring{$1 \le s \le \lfloor n/3 \rfloor$}{1 <= s <= floor(n/3)}]\label{prop:range-reduction}
+Let $\varphi : \Z \to \Q$ be odd-convex and let $n \ge 3$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item $G_{\varphi,n}(0) = 0 \le G_{\varphi,n}(1)$.
+  \item If $s \ge 1$ satisfies $2s \le n < 3s$, then $G_{\varphi,n}(s) \le G_{\varphi,n}(s - 1)$.
+  \item There exists an integer $s$ with $1 \le s \le \lfloor n/3 \rfloor$ such that
+  \[
+    G_{\varphi,n}(s') \le G_{\varphi,n}(s) \qquad \text{for all } 0 \le s' \le \lfloor n/2 \rfloor.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $G_{\varphi,n}(0) = -n\varphi(0) = 0$.
+Since $n \ge 3$, Lemma~\ref{lem:odd-convex-basics}(ii)--(iii) gives
+\[
+  G_{\varphi,n}(1) = \varphi(n - 1) - (n - 1)\,\varphi(1) = \sum_{t=1}^{n-1} \bigl(\Delta(t) - \Delta(1)\bigr) \ge 0.
+\]
+
+For~(ii), let $s \ge 1$ satisfy $2s \le n < 3s$, and set $a \coloneqq n - 2s + 1$.
+Then $1 \le a \le s$ and $a + (s - 1) = n - s$.
+Applying~\eqref{eq:G-step} at $s - 1$ together with Lemma~\ref{lem:odd-convex-basics}(ii)--(iii) yields
+\begin{align*}
+  G_{\varphi,n}(s) - G_{\varphi,n}(s - 1)
+  &= \varphi(a) + \varphi(s - 1) - (n - s)\,\Delta(s) \\
+  &= \sum_{t=1}^{a} \bigl(\Delta(t) - \Delta(s)\bigr) + \sum_{t=1}^{s-1} \bigl(\Delta(t) - \Delta(s)\bigr) \le 0,
+\end{align*}
+since every index $t$ in both sums satisfies $1 \le t \le s$, so $\Delta(t) \le \Delta(s)$.
+
+For~(iii), choose a maximizer $s_0 \in \{0, 1, \dots, \lfloor n/2 \rfloor\}$ of $G_{\varphi,n}$.
+If $s_0 = 0$, we may replace $s_0$ by $s = 1 \le \lfloor n/3 \rfloor$ by~(i).
+If $s_0 > \lfloor n/3 \rfloor$, repeated application of~(ii) gives $G_{\varphi,n}(s_0) \le G_{\varphi,n}(s_0 - 1) \le \dots \le G_{\varphi,n}(\lfloor n/3 \rfloor)$, so $s = \lfloor n/3 \rfloor \ge 1$ is also a maximizer over $\{0, \dots, \lfloor n/2 \rfloor\}$.
+\end{proof}
+
+\section{Explicit Linear Programming Duality Certificate}\label{sec:duality}
+
+Throughout this section, fix an odd-convex function $\varphi : \Z \to \Q$, an integer $n \ge 3$, and a maximizer $s \in \{1, \dots, \lfloor n/3 \rfloor\}$ of $G_{\varphi,n}$ over $\{0, \dots, \lfloor n/2 \rfloor\}$ as guaranteed by Proposition~\ref{prop:range-reduction}(iii).
+For brevity we write $G(r) \coloneqq G_{\varphi,n}(r)$, and define the auxiliary quantities
+\begin{equation}\label{eq:aux-quantities}
+  S \coloneqq \varphi(n - 2s + 1) + \varphi(s), \quad
+  A_{\max} \coloneqq \Delta(n - 2s + 1), \quad
+  B_{\max} \coloneqq \Delta(n - 2s), \quad
+  D \coloneqq A_{\max} + B_{\max},
+\end{equation}
+together with $m \coloneqq n - s - 1 \ge 1$ (since $n \ge 3s \ge 3$, we have $n - s - 1 \ge 2s - 1 \ge 1$).
+Notice that $n - 2s \ge s \ge 1$, so $A_{\max}$ and $B_{\max}$ are well-defined with $B_{\max} \le A_{\max}$, and
+\begin{equation}\label{eq:S-minus-D}
+  S - D
+  = \varphi(n - 2s + 1) - \Delta(n - 2s + 1) - \Delta(n - 2s) + \varphi(s)
+  = \varphi(n - 2s - 1) + \varphi(s).
+\end{equation}
+
+\begin{definition}[Dual slope and transition parameters]\label{def:dual-params}
+Define $(c, A, B) \in \Q^3$ in two cases:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Case~1} ($S - D \ge m\,\Delta(s)$):
+  \[
+    c \coloneqq \frac{S - D}{m}, \qquad A \coloneqq A_{\max}, \qquad B \coloneqq B_{\max}.
+  \]
+  \item \textbf{Case~2} ($S - D < m\,\Delta(s)$):
+  \[
+    c \coloneqq \Delta(s), \qquad
+    A \coloneqq \min\bigl(A_{\max},\, S - (n - s)\,\Delta(s)\bigr), \qquad
+    B \coloneqq S - m\,\Delta(s) - A.
+  \]
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Dual parameter invariants]\label{prop:dual-params}
+With $n \ge 3$ and $s \in \{1, \dots, \lfloor n/3 \rfloor\}$ maximizing $G$ on $\{0, \dots, \lfloor n/2 \rfloor\}$, the parameters $(c, A, B)$ of Definition~\ref{def:dual-params} satisfy all seven relations:
+\begin{gather}
+  A + B + (n - s - 1)\,c = S = \varphi(n - 2s + 1) + \varphi(s), \label{eq:inv-sum} \\
+  \Delta(s) \le c \le \Delta(s + 1), \label{eq:inv-c} \\
+  c \le A \le A_{\max} = \Delta(n - 2s + 1), \qquad
+  c \le B \le B_{\max} = \Delta(n - 2s). \label{eq:inv-AB}
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+We first derive the left- and right-optimality bounds on $S$.
+Since $0 \le s - 1 \le \lfloor n/2 \rfloor$, optimality of $s$ gives $G(s) - G(s - 1) \ge 0$.
+By~\eqref{eq:G-step} at $s - 1$ and $\varphi(s - 1) = \varphi(s) - \Delta(s)$,
+\[
+  0 \le G(s) - G(s - 1) = \varphi(n - 2s + 1) + \varphi(s - 1) - (n - s)\,\Delta(s) = S - (n - s + 1)\,\Delta(s),
+\]
+so
+\begin{equation}\label{eq:left-opt}
+  S \ge (n - s + 1)\,\Delta(s) = (m + 2)\,\Delta(s).
+\end{equation}
+Next, we claim the right-optimality bound
+\begin{equation}\label{eq:right-opt}
+  S - D \le m\,\Delta(s + 1).
+\end{equation}
+Indeed, if $n = 3$, then $3s \le 3$ forces $s = 1$ and $m = 1$, so by~\eqref{eq:S-minus-D},
+\[
+  S - D = \varphi(0) + \varphi(1) = \Delta(1) \le \Delta(2) = m\,\Delta(s + 1).
+\]
+If $n \ge 4$, then $3s \le n$ implies $2(s + 1) \le n$, i.e., $s + 1 \le \lfloor n/2 \rfloor$; optimality of $s$ yields $G(s + 1) - G(s) \le 0$, which by~\eqref{eq:G-step} and~\eqref{eq:S-minus-D} is precisely~\eqref{eq:right-opt}.
+
+We also observe that whenever $n = 3s$, we have $n - 2s - 1 = s - 1$ and $m = 2s - 1 = (s - 1) + s$, so Lemma~\ref{lem:odd-convex-basics}(ii)--(iii) gives
+\begin{equation}\label{eq:3s-bound}
+  S - D = \varphi(s - 1) + \varphi(s)
+  = \sum_{t=1}^{s-1} \Delta(t) + \sum_{t=1}^{s} \Delta(t)
+  \le (s - 1)\,\Delta(s) + s\,\Delta(s) = m\,\Delta(s).
+\end{equation}
+Finally, since $n - 2s \ge s \ge 1$, Lemma~\ref{lem:odd-convex-basics}(iii) yields $\Delta(s) \le B_{\max} \le A_{\max}$.
+
+\smallskip
+\noindent\emph{Verification in Case~1} ($S - D \ge m\,\Delta(s)$).
+Here $A = A_{\max}$, $B = B_{\max}$, and $c = (S - D)/m$.
+Then $A + B + mc = D + (S - D) = S$, giving~\eqref{eq:inv-sum}.
+Dividing $m\,\Delta(s) \le S - D \le m\,\Delta(s + 1)$ (from the Case~1 hypothesis and~\eqref{eq:right-opt}) by $m > 0$ gives~\eqref{eq:inv-c}.
+For~\eqref{eq:inv-AB}, we need only check $c \le B_{\max}$ (since $B_{\max} \le A_{\max}$).
+If $n = 3s$, then~\eqref{eq:3s-bound} combined with $S - D \ge m\,\Delta(s)$ forces $c = \Delta(s) = \Delta(n - 2s) = B_{\max}$.
+If $n > 3s$, then $n - 2s \ge s + 1$, so $c \le \Delta(s + 1) \le \Delta(n - 2s) = B_{\max}$.
+
+\smallskip
+\noindent\emph{Verification in Case~2} ($S - D < m\,\Delta(s)$).
+Here $c = \Delta(s)$, $A = \min(A_{\max}, S - (n - s)\Delta(s))$, and $B = S - m\Delta(s) - A$.
+Equation~\eqref{eq:inv-sum} holds identically by definition of $B$, and~\eqref{eq:inv-c} holds because $\Delta(s) \le \Delta(s + 1)$.
+By~\eqref{eq:left-opt}, $S - (n - s)\Delta(s) \ge \Delta(s)$, and we already have $A_{\max} \ge B_{\max} \ge \Delta(s)$; hence $c = \Delta(s) \le A \le A_{\max}$.
+For $B$, since $A \le S - (n - s)\Delta(s) = S - (m + 1)\Delta(s)$, we obtain $B = S - m\Delta(s) - A \ge \Delta(s) = c$.
+Lastly, to verify $B \le B_{\max}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item if $A = A_{\max}$, then $B = S - m\Delta(s) - A_{\max} < D - A_{\max} = B_{\max}$ by the Case~2 condition $S - D < m\Delta(s)$;
+  \item if $A = S - (n - s)\Delta(s)$, then $B = (n - s - m)\Delta(s) = \Delta(s) \le B_{\max}$.
+\end{itemize}
+This completes the proof of all seven invariants.
+\end{proof}
+
+We now construct the explicit dual potentials $(u_k, v_j)$ on $K_{n,n}$.
+
+\begin{definition}[Explicit dual potentials]\label{def:potentials}
+Using $(c, A, B)$ from Definition~\ref{def:dual-params}, define $u_1, \dots, u_n \in \Q$ and $v_1, \dots, v_n \in \Q$ as follows:
+\begin{itemize}[leftmargin=1.5em]
+  \item For $n - s + 1 \le k \le n$ (writing $k = n - a$ with $0 \le a \le s - 1$):
+  \[
+    u_{n - a} \coloneqq \varphi(n - 1) - \sum_{i=0}^{a-1} \Delta(n - 1 - 2i).
+  \]
+  \item For $1 \le k \le n - s$:
+  \[
+    u_k \coloneqq u_{n - s + 1} - A - (n - s - k)\,c.
+  \]
+  \item For $1 \le j \le s$ (writing $j = b + 1$ with $0 \le b \le s - 1$):
+  \[
+    v_{b + 1} \coloneqq -\sum_{i=0}^{b-1} \Delta(n - 2 - 2i).
+  \]
+  \item For $s + 1 \le j \le n$:
+  \[
+    v_j \coloneqq v_s - B - (j - s - 1)\,c.
+  \]
+\end{itemize}
+\textup{(}In the Lean~4 formalization of Section~\ref{sec:lean}, the same potentials are indexed by $k_0 = k - 1, j_0 = j - 1 \in \mathrm{Fin}\,n$, which leaves all differences $k - j = k_0 - j_0$ invariant.\textup{)}
+\end{definition}
+
+The index set $\{1, \dots, n\}^2$ naturally partitions into four quadrants along the thresholds $k \le n - s$ and $j \le s$:
+\begin{align*}
+  Q_1 &\coloneqq \{1, \dots, n - s\} \times \{s + 1, \dots, n\}, &
+  Q_2 &\coloneqq \{1, \dots, n - s\} \times \{1, \dots, s\}, \\
+  Q_3 &\coloneqq \{n - s + 1, \dots, n\} \times \{s + 1, \dots, n\}, &
+  Q_4 &\coloneqq \{n - s + 1, \dots, n\} \times \{1, \dots, s\}.
+\end{align*}
+Notice that the graph of $\sigma_{n,s}$ lies entirely in $Q_1 \cup Q_4$: the shift pairs $(k, k + s)$ ($1 \le k \le n - s$) lie in $Q_1$, and the reversal pairs $(n - r, r + 1)$ ($0 \le r \le s - 1$) lie in $Q_4$.
+We next verify complementary slackness on both pieces and identify $u_k + v_j$ explicitly on $Q_1$.
+
+\begin{lemma}[Telescoping, Quadrant~1 formula, and complementary slackness]\label{lem:telescoping-and-cs}
+Define the affine function $L(d) \coloneqq -\varphi(s) + (d + s)\,c$ for $d \in \Z$.
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em]
+  \item For every integer $r \ge 0$ with $2r \le n - 1$,
+  \begin{equation}\label{eq:two-deltas}
+    \sum_{i=0}^{r-1} \bigl(\Delta(n - 1 - 2i) + \Delta(n - 2 - 2i)\bigr)
+    = \varphi(n - 1) - \varphi(n - 1 - 2r).
+  \end{equation}
+  In particular, for every $0 \le r \le s - 1$, $u_{n - r} + v_{r + 1} = \varphi(n - 1 - 2r)$.
+  \item For every $(k, j) \in Q_1$, $u_k + v_j = L(k - j)$.
+  In particular, for every $1 \le k \le n - s$, $u_k + v_{k + s} = -\varphi(s) = \varphi(-s)$.
+  \item The total dual objective matches $G(s)$:
+  \[
+    \sum_{k=1}^{n} u_k + \sum_{j=1}^{n} v_j = G(s).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), each summand satisfies
+\[
+  \Delta(n - 1 - 2i) + \Delta(n - 2 - 2i) = \varphi(n - 1 - 2i) - \varphi(n - 3 - 2i),
+\]
+so~\eqref{eq:two-deltas} telescopes by induction on $r$.
+For $0 \le r \le s - 1$, we have $2r \le 2s - 2 \le n - 1$, and Definition~\ref{def:potentials} gives
+\[
+  u_{n - r} + v_{r + 1}
+  = \varphi(n - 1) - \sum_{i=0}^{r-1} \bigl(\Delta(n - 1 - 2i) + \Delta(n - 2 - 2i)\bigr)
+  = \varphi(n - 1 - 2r).
+\]
+
+For~(ii), let $(k, j) \in Q_1$, so $1 \le k \le n - s$ and $s + 1 \le j \le n$.
+Applying part~(i) at $r = s - 1$ gives $u_{n - s + 1} + v_s = \varphi(n - 2s + 1)$.
+By Definition~\ref{def:potentials} and~\eqref{eq:inv-sum},
+\begin{align*}
+  u_k + v_j
+  &= (u_{n - s + 1} + v_s) - A - B - (n - s - k + j - s - 1)\,c \\
+  &= \varphi(n - 2s + 1) - \bigl(\varphi(n - 2s + 1) + \varphi(s) - (n - s - 1)\,c\bigr) - (n - 2s - 1 - k + j)\,c \\
+  &= -\varphi(s) + (k - j + s)\,c = L(k - j).
+\end{align*}
+Setting $j = k + s$ gives $u_k + v_{k + s} = L(-s) = -\varphi(s) = \varphi(-s)$.
+
+For~(iii), since $\sigma_{n,s}$ is a bijection on $\{1, \dots, n\}$, parts~(i) and~(ii) together with Lemma~\ref{lem:shift-rev-val}(i) give
+\[
+  \sum_{k=1}^{n} u_k + \sum_{j=1}^{n} v_j
+  = \sum_{k=1}^{n} \bigl(u_k + v_{\sigma_{n,s}(k)}\bigr)
+  = \sum_{k=1}^{n - s} \varphi(-s) + \sum_{r=0}^{s - 1} \varphi(n - 1 - 2r)
+  = G(s). \qedhere
+\]
+\end{proof}
+
+We now prove dual feasibility across all four quadrants in three clean lemmas.
+
+\begin{lemma}[Linear majorant on \texorpdfstring{$d \le n - 2s - 1$}{d <= n - 2s - 1}]\label{lem:linear-bound}
+Set $d_0 \coloneqq n - 2s - 1 \ge 0$.
+For every integer $d \le d_0$,
+\[
+  \varphi(d) \le L(d) = -\varphi(s) + (d + s)\,c.
+\]
+\end{lemma}
+
+\begin{proof}
+We consider three ranges for $d$.
+
+\smallskip
+\noindent\emph{Subcase~1: $d \le -s$.}
+Write $d = -(s + m')$ with $m' \ge 0$.
+By oddness of $\varphi$, Lemma~\ref{lem:odd-convex-basics}(ii)--(iii), and $c \le \Delta(s + 1)$ from~\eqref{eq:inv-c},
+\[
+  L(d) - \varphi(d)
+  = \varphi(s + m') - \varphi(s) - m'c
+  = \sum_{t = s + 1}^{s + m'} \bigl(\Delta(t) - c\bigr) \ge 0.
+\]
+
+\smallskip
+\noindent\emph{Subcase~2: $-s < d \le 0$.}
+Write $d = -a$ with $0 \le a < s$.
+By oddness of $\varphi$, Lemma~\ref{lem:odd-convex-basics}(ii)--(iii), and $\Delta(s) \le c$ from~\eqref{eq:inv-c},
+\[
+  L(d) - \varphi(d)
+  = (s - a)\,c - \bigl(\varphi(s) - \varphi(a)\bigr)
+  = \sum_{t = a + 1}^{s} \bigl(c - \Delta(t)\bigr) \ge 0.
+\]
+
+\smallskip
+\noindent\emph{Subcase~3: $0 < d \le d_0$.}
+In this subcase necessarily $d_0 \ge 1$.
+At the left endpoint $0$, Subcase~2 gives
+\[
+  L(0) = -\varphi(s) + s\,c = \sum_{t=1}^{s} \bigl(c - \Delta(t)\bigr) \ge 0.
+\]
+At the right endpoint $d_0$, since $d_0 + s = n - s - 1$,~\eqref{eq:inv-sum},~\eqref{eq:inv-AB}, and~\eqref{eq:S-minus-D} give
+\[
+  L(d_0)
+  = -\varphi(s) + (n - s - 1)\,c
+  = \varphi(n - 2s + 1) - A - B
+  \ge \varphi(n - 2s + 1) - A_{\max} - B_{\max}
+  = \varphi(d_0).
+\]
+Combining $L(0) \ge 0$, $L(d_0) \ge \varphi(d_0)$, and the discrete secant inequality $d_0\,\varphi(d) \le d\,\varphi(d_0)$ from Lemma~\ref{lem:odd-convex-basics}(iv), we obtain
+\[
+  d_0\,\varphi(d)
+  \le d\,\varphi(d_0) + (d_0 - d)\cdot 0
+  \le d\,L(d_0) + (d_0 - d)\,L(0)
+  = d_0\,L(d),
+\]
+where the last equality holds because $L$ is affine.
+Dividing by $d_0 > 0$ yields $\varphi(d) \le L(d)$.
+\end{proof}
+
+\begin{lemma}[Quadrant~4 feasibility]\label{lem:quad4}
+For every $(k, j) \in Q_4$ \textup{(}i.e., $n - s + 1 \le k \le n$ and $1 \le j \le s$\textup{)},
+\[
+  \varphi(k - j) \le u_k + v_j.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $k = n - a$ and $j = b + 1$ with $0 \le a, b \le s - 1$, so $k - j = n - 1 - a - b \ge n + 1 - 2s > 0$.
+
+If $a \le b$, we expand from the matched pair $(n - a, a + 1)$ using Lemma~\ref{lem:telescoping-and-cs}(i):
+\[
+  u_{n - a} + v_{b + 1}
+  = (u_{n - a} + v_{a + 1}) - \sum_{i = a}^{b - 1} \Delta(n - 2 - 2i)
+  = \varphi(n - 1 - 2a) - \sum_{i = a}^{b - 1} \Delta(n - 2 - 2i).
+\]
+On the other hand, by Lemma~\ref{lem:odd-convex-basics}(ii) and the index substitution $t = n - 1 - a - i$,
+\[
+  \varphi(n - 1 - 2a) - \varphi(n - 1 - a - b)
+  = \sum_{t = n - a - b}^{n - 1 - 2a} \Delta(t)
+  = \sum_{i = a}^{b - 1} \Delta(n - 1 - a - i).
+\]
+For every $a \le i \le b - 1$, we have $n - 2 - 2i \ge n - 2s \ge s \ge 1$ and $n - 2 - 2i < n - 1 - a - i$ (since $i \ge a$), whence $\Delta(n - 2 - 2i) \le \Delta(n - 1 - a - i)$ by Lemma~\ref{lem:odd-convex-basics}(iii).
+Summing over $i \in \{a, \dots, b - 1\}$ yields $\varphi(n - 1 - a - b) \le u_{n - a} + v_{b + 1}$.
+
+Symmetrically, if $b \le a$, we expand from the matched pair $(n - b, b + 1)$:
+\[
+  u_{n - a} + v_{b + 1}
+  = (u_{n - b} + v_{b + 1}) - \sum_{i = b}^{a - 1} \Delta(n - 1 - 2i)
+  = \varphi(n - 1 - 2b) - \sum_{i = b}^{a - 1} \Delta(n - 1 - 2i),
+\]
+while
+\[
+  \varphi(n - 1 - 2b) - \varphi(n - 1 - a - b)
+  = \sum_{i = b}^{a - 1} \Delta(n - 1 - b - i).
+\]
+For every $b \le i \le a - 1$, we have $1 \le n - 1 - 2i \le n - 1 - b - i$, so $\Delta(n - 1 - 2i) \le \Delta(n - 1 - b - i)$, and summing again gives $\varphi(n - 1 - a - b) \le u_{n - a} + v_{b + 1}$.
+\end{proof}
+
+\begin{proposition}[Full four-quadrant dual feasibility]\label{prop:dual-feasible}
+For all $k, j \in \{1, \dots, n\}$,
+\[
+  \varphi(k - j) \le u_k + v_j.
+\]
+\end{proposition}
+
+\begin{proof}
+We check each of the four quadrants $Q_1, Q_2, Q_3, Q_4$.
+
+\smallskip
+\noindent\emph{Quadrant~1} ($(k, j) \in Q_1$):
+Here $k \le n - s$ and $j \ge s + 1$, so $k - j \le n - 2s - 1 = d_0$.
+Lemma~\ref{lem:telescoping-and-cs}(ii) and Lemma~\ref{lem:linear-bound} give $u_k + v_j = L(k - j) \ge \varphi(k - j)$.
+
+\smallskip
+\noindent\emph{Quadrant~4} ($(k, j) \in Q_4$):
+This is precisely Lemma~\ref{lem:quad4}.
+
+\smallskip
+\noindent\emph{Quadrant~2} ($1 \le k \le n - s$ and $1 \le j \le s$):
+We split according to whether $k - j \le d_0$ or $k - j \ge n - 2s$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Low difference ($k - j \le n - 2s - 1$):}
+  Compare $v_j$ with $v_{s+1}$.
+  By Definition~\ref{def:potentials},
+  \[
+    v_j - v_{s+1} = B + \sum_{i = j - 1}^{s - 2} \Delta(n - 2 - 2i).
+  \]
+  There are $s - j$ terms in the sum, and for every $i \le s - 2$ we have $n - 2 - 2i \ge n - 2s + 2 \ge s + 2 > s + 1$, so $\Delta(n - 2 - 2i) \ge \Delta(s + 1) \ge c$ by~\eqref{eq:inv-c}.
+  Since also $B \ge c$ by~\eqref{eq:inv-AB}, we obtain $v_j - v_{s+1} \ge (s + 1 - j)\,c$.
+  Because $(k, s + 1) \in Q_1$, Lemma~\ref{lem:telescoping-and-cs}(ii) and Lemma~\ref{lem:linear-bound} yield
+  \[
+    u_k + v_j \ge (u_k + v_{s+1}) + (s + 1 - j)\,c = L(k - s - 1) + (s + 1 - j)\,c = L(k - j) \ge \varphi(k - j).
+  \]
+
+  \item \emph{High difference ($k - j \ge n - 2s$):}
+  Step down in $k$ from the Quadrant~4 pair $(n - s + 1, j) \in Q_4$.
+  By Definition~\ref{def:potentials} and Lemma~\ref{lem:quad4},
+  \[
+    u_k + v_j = (u_{n - s + 1} + v_j) - A - (n - s - k)\,c
+    \ge \varphi(n - s + 1 - j) - A - (n - s - k)\,c.
+  \]
+  By Lemma~\ref{lem:odd-convex-basics}(ii),
+  \[
+    \varphi(n - s + 1 - j) - \varphi(k - j)
+    = \Delta(n - s + 1 - j) + \sum_{t = k - j + 1}^{n - s - j} \Delta(t).
+  \]
+  Since $j \le s$, the top term satisfies $n - s + 1 - j \ge n - 2s + 1$, so $\Delta(n - s + 1 - j) \ge A_{\max} \ge A$ by~\eqref{eq:inv-AB}.
+  Each of the $n - s - k$ remaining terms has index $t \ge k - j + 1 \ge n - 2s + 1 \ge s + 1$ (as $3s \le n$), so $\Delta(t) \ge \Delta(s + 1) \ge c$ by~\eqref{eq:inv-c}.
+  Hence $\varphi(n - s + 1 - j) - \varphi(k - j) \ge A + (n - s - k)\,c$, giving $u_k + v_j \ge \varphi(k - j)$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Quadrant~3} ($n - s + 1 \le k \le n$ and $s + 1 \le j \le n$):
+Again we split at $d_0 = n - 2s - 1$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Low difference ($k - j \le n - 2s - 1$):}
+  Compare $u_k$ with $u_{n - s}$.
+  By Definition~\ref{def:potentials},
+  \[
+    u_k - u_{n - s} = A + \sum_{i = n - k}^{s - 2} \Delta(n - 1 - 2i).
+  \]
+  Each of the $k - (n - s + 1)$ summands has $n - 1 - 2i \ge n - 2s + 3 \ge s + 3 > s + 1$, so $\Delta(n - 1 - 2i) \ge \Delta(s + 1) \ge c$, and $A \ge c$ by~\eqref{eq:inv-AB}.
+  Thus $u_k - u_{n - s} \ge (k - n + s)\,c$.
+  Since $(n - s, j) \in Q_1$, Lemma~\ref{lem:telescoping-and-cs}(ii) and Lemma~\ref{lem:linear-bound} give
+  \[
+    u_k + v_j \ge (u_{n - s} + v_j) + (k - n + s)\,c = L(n - s - j) + (k - n + s)\,c = L(k - j) \ge \varphi(k - j).
+  \]
+
+  \item \emph{High difference ($k - j \ge n - 2s$):}
+  Step down in $j$ from the Quadrant~4 pair $(k, s) \in Q_4$.
+  By Definition~\ref{def:potentials} and Lemma~\ref{lem:quad4},
+  \[
+    u_k + v_j = (u_k + v_s) - B - (j - s - 1)\,c
+    \ge \varphi(k - s) - B - (j - s - 1)\,c.
+  \]
+  By Lemma~\ref{lem:odd-convex-basics}(ii),
+  \[
+    \varphi(k - s) - \varphi(k - j)
+    = \Delta(k - s) + \sum_{t = k - j + 1}^{k - s - 1} \Delta(t).
+  \]
+  Since $k \ge n - s + 1$, we have $k - s \ge n - 2s + 1 > n - 2s$, so $\Delta(k - s) \ge B_{\max} \ge B$ by~\eqref{eq:inv-AB}.
+  Each of the $j - s - 1$ remaining summands has $t \ge k - j + 1 \ge n - 2s + 1 \ge s + 1$, so $\Delta(t) \ge \Delta(s + 1) \ge c$.
+  Consequently $\varphi(k - s) - \varphi(k - j) \ge B + (j - s - 1)\,c$, and therefore $u_k + v_j \ge \varphi(k - j)$. \qedhere
+\end{itemize}
+\end{proof}
+
+We can now prove Theorems~\ref{thm:general} and~\ref{thm:pain} in just a few lines.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+If $n \in \{1, 2\}$, take $s = 0 = \lfloor n/3 \rfloor$.
+Then $P_{\varphi,n}(\sigma_{n,0}) = G_{\varphi,n}(0) = 0$.
+For $n = 1$, the unique permutation satisfies $P_{\varphi,1}(\mathrm{id}) = \varphi(0) = 0$; for $n = 2$, the identity gives $2\varphi(0) = 0$ and the transposition gives $\varphi(-1) + \varphi(1) = 0$ by oddness.
+
+If $n \ge 3$, Proposition~\ref{prop:range-reduction}(iii) furnishes $s \in \{1, \dots, \lfloor n/3 \rfloor\}$ maximizing $G_{\varphi,n}$ on $\{0, \dots, \lfloor n/2 \rfloor\}$.
+Let $(u_k, v_j)$ be the dual potentials of Definition~\ref{def:potentials}.
+For every permutation $\sigma \in S_n$, Proposition~\ref{prop:dual-feasible}, re-indexing $j = \sigma(k)$, Lemma~\ref{lem:telescoping-and-cs}(iii), and Lemma~\ref{lem:shift-rev-val}(i) give
+\[
+  P_{\varphi,n}(\sigma)
+  = \sum_{k=1}^{n} \varphi(k - \sigma(k))
+  \le \sum_{k=1}^{n} \bigl(u_k + v_{\sigma(k)}\bigr)
+  = \sum_{k=1}^{n} u_k + \sum_{j=1}^{n} v_j
+  = G_{\varphi,n}(s)
+  = P_{\varphi,n}(\sigma_{n,s}). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pain}]
+By Lemma~\ref{lem:pow-odd-convex}, $\varphi_q(t) = t^q$ is odd-convex for every odd integer $q \ge 1$.
+Applying Theorem~\ref{thm:general} to $\varphi_q$ gives $0 \le s \le \lfloor n/3 \rfloor$ such that $F_{q,n}(\tau) \le F_{q,n}(\sigma_{n,s})$ for all $\tau \in S_n$.
+Moreover, for any $\sigma \in S_n$, setting $j = \sigma(k)$ gives
+\[
+  F_{q,n}(\sigma^{-1})
+  = \sum_{j=1}^{n} \bigl(j - \sigma^{-1}(j)\bigr)^q
+  = \sum_{k=1}^{n} \bigl(\sigma(k) - k\bigr)^q
+  = -\sum_{k=1}^{n} \bigl(k - \sigma(k)\bigr)^q
+  = -F_{q,n}(\sigma),
+\]
+since $q$ is odd.
+Applying the upper bound to both $\tau = \sigma$ and $\tau = \sigma^{-1}$ yields
+\[
+  -F_{q,n}(\sigma_{n,s}) \le F_{q,n}(\sigma) \le F_{q,n}(\sigma_{n,s}),
+\]
+that is, $|F_{q,n}(\sigma)| \le F_{q,n}(\sigma_{n,s})$.
+\end{proof}
+
+\section{Exact Closed Forms for \texorpdfstring{$q = 3$}{q = 3} and \texorpdfstring{$q = 5$}{q = 5}}\label{sec:closed-forms}
+
+We now specialize~\eqref{eq:Fqn-shiftrev} to $q = 3$ and $q = 5$ to prove Theorems~\ref{thm:cube} and~\ref{thm:fifth}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cube}]
+First, we claim that for all integers $n$ and $k \ge 0$,
+\begin{equation}\label{eq:cube-partial-sum}
+  \sum_{r=0}^{k-1} (n - 1 - 2r)^3 = k(n - k)\bigl((n - k)^2 + k^2 - 1\bigr).
+\end{equation}
+For $k = 0$ both sides vanish.
+Assuming~\eqref{eq:cube-partial-sum} for $k$, a direct polynomial expansion verifies that
+\[
+  (k + 1)(n - k - 1)\bigl((n - k - 1)^2 + (k + 1)^2 - 1\bigr)
+  - k(n - k)\bigl((n - k)^2 + k^2 - 1\bigr)
+  = (n - 1 - 2k)^3,
+\]
+establishing~\eqref{eq:cube-partial-sum} by induction on $k$.
+Setting $k = s$ and subtracting $(n - s)s^3$ yields
+\begin{align*}
+  F_{3,n}(\sigma_{n,s})
+  &= s(n - s)\bigl((n - s)^2 + s^2 - 1\bigr) - (n - s)s^3 \\
+  &= s(n - s)\bigl((n - s)^2 - 1\bigr)
+  = s(n - s - 1)(n - s)(n - s + 1)
+  = 6s\binom{n - s + 1}{3},
+\end{align*}
+which proves~\eqref{eq:cube-exact}.
+
+To maximize $g(a) \coloneqq a(n - a - 1)(n - a)(n - a + 1)$ over $0 \le a \le n$, compute its forward difference:
+\begin{equation}\label{eq:cube-step}
+  g(a + 1) - g(a) = (n - a - 1)(n - a)(n - 4a - 2).
+\end{equation}
+Set $s^* \coloneqq \lfloor (n + 1)/4 \rfloor \le n$.
+For every integer $a$ with $0 \le a < s^*$, we have $a + 1 \le (n + 1)/4$, whence $4a + 2 \le n - 1 < n$, so $n - 4a - 2 > 0$ and $n - a - 1 \ge 0$; thus $g(a) \le g(a + 1)$ (strictly when $a \le n - 2$).
+Conversely, for every integer $a$ with $s^* \le a \le n - 1$, we have $4a + 4 > n + 1$, i.e., $n - 4a - 2 \le 0$, so $g(a + 1) \le g(a)$ by~\eqref{eq:cube-step}.
+Hence $g(a) \le g(s^*)$ for all $0 \le a \le n$, and Theorem~\ref{thm:pain} immediately implies
+\[
+  \max_{\sigma \in S_n} |F_{3,n}(\sigma)| = F_{3,n}(\sigma_{n,s^*}) = g(s^*).
+\]
+For $n=1,2$ the product defining $g$ vanishes at every admissible shift. For $n\ge3$, $g(n-1)=g(n)=0<g(1)$. On the remaining steps $0\le a\le n-2$ the first two factors in~\eqref{eq:cube-step} are positive. The difference therefore vanishes there exactly when $n=4a+2$, and it changes from positive to negative across the peak. This proves the claimed uniqueness and identifies both shifts in the tie case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fifth}]
+We first establish by induction on $k \ge 0$ the polynomial identity
+\begin{equation}\label{eq:fifth-partial-sum}
+  3\sum_{r=0}^{k-1} (n - 1 - 2r)^5
+  = k(n - k)\Bigl(3(n - k)^4 + 10(n - k)^2(k^2 - 1) + (k^2 - 1)(3k^2 - 7)\Bigr).
+\end{equation}
+For $k = 0$ both sides vanish, and the inductive step follows from the algebraic identity (verified directly by expansion, and checked symbolically by \code{ring} in Lean) that replacing $k$ by $k + 1$ in the right-hand side of~\eqref{eq:fifth-partial-sum} adds precisely $3(n - 1 - 2k)^5$.
+Setting $k = s$ and subtracting $3(n - s)s^5$, we simplify the inner factor:
+\begin{align*}
+  3\,F_{5,n}(\sigma_{n,s})
+  &= s(n - s)\Bigl(3(n - s)^4 + 10(n - s)^2(s^2 - 1) + (s^2 - 1)(3s^2 - 7) - 3s^4\Bigr) \\
+  &= s(n - s)\Bigl(3(n - s)^4 + (10s^2 - 10)(n - s)^2 - 10s^2 + 7\Bigr) \\
+  &= s(n - s)\bigl((n - s)^2 - 1\bigr)\bigl(3(n - s)^2 + 10s^2 - 7\bigr),
+\end{align*}
+which is~\eqref{eq:fifth-exact}.
+\end{proof}
+
+\begin{remark}[Asymptotic agreement with Pain~\cite{Pain2026}]
+Setting $s = \alpha n$ and letting $n \to \infty$, Theorem~\ref{thm:cube} gives $F_{3,n}(\sigma_{n, \alpha n}) \sim \alpha(1 - \alpha)^3 n^4$, whose maximum occurs at $\alpha^* = 1/4$ with leading coefficient $27/256 \approx 0.10547$, while Theorem~\ref{thm:fifth} gives
+\[
+  F_{5,n}(\sigma_{n, \alpha n})
+  \sim \frac{1}{3}\,\alpha(1 - \alpha)^3\bigl(3(1 - \alpha)^2 + 10\alpha^2\bigr)\,n^6
+  = \frac{1}{3}\,\alpha(1 - \alpha)^3\bigl(3 - 6\alpha + 13\alpha^2\bigr)\,n^6,
+\]
+whose maximum occurs at $\alpha^* \approx 0.274$ with leading coefficient $\approx 0.0815$.
+These two limiting ratios agree with Pain's analysis~\cite[Section~3]{Pain2026} and lie below the finite bound $1/3$. Equality $s/n=1/3$ occurs for $n=3$ and $q=3$.
+\end{remark}
+
+Table~\ref{tab:values} lists the exact optimal shifts and maxima for $q = 3$ and $q = 5$ across $1 \le n \le 12$, computed from Theorems~\ref{thm:cube} and~\ref{thm:fifth}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact optimal shift parameters and maximum displacement sums for $q = 3$ and $q = 5$ ($1 \le n \le 12$), alongside the unconditional upper bound $\lfloor n/3 \rfloor$ of Theorem~\ref{thm:general}.}
+\label{tab:values}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}r c c r c r@{}}
+\toprule
+$n$ & $\lfloor n/3 \rfloor$ & Optimal $s$ ($q=3$) & $\max |F_{3,n}|$ & Optimal $s$ ($q=5$) & $\max |F_{5,n}|$ \\
+\midrule
+$1$  & $0$ & $0,1$   & $0$     & $0,1$ & $0$ \\
+$2$  & $0$ & $0,1,2$ & $0$     & $0,1,2$ & $0$ \\
+$3$  & $1$ & $1$     & $6$     & $1$ & $30$ \\
+$4$  & $1$ & $1$     & $24$    & $1$ & $240$ \\
+$5$  & $1$ & $1$     & $60$    & $1$ & $1{,}020$ \\
+$6$  & $2$ & $1, 2$  & $120$   & $2$ & $3{,}240$ \\
+$7$  & $2$ & $2$     & $240$   & $2$ & $8{,}640$ \\
+$8$  & $2$ & $2$     & $420$   & $2$ & $19{,}740$ \\
+$9$  & $3$ & $2$     & $672$   & $2$ & $40{,}320$ \\
+$10$ & $3$ & $2, 3$  & $1{,}008$ & $3$ & $77{,}280$ \\
+$11$ & $3$ & $3$     & $1{,}512$ & $3$ & $138{,}600$ \\
+$12$ & $4$ & $3$     & $2{,}160$ & $3$ & $234{,}720$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Quintic values in Pain~\cite{Pain2026}]\label{rem:pain-typo}
+In the text of Section~3.2 of~\cite[p.~8]{Pain2026}, Pain briefly writes that the optimal parameter for $q = 5$ is $s = 2$ for $6 \le n \le 12$.
+However, Pain's own Table~2 on the same page---in complete agreement with Theorem~\ref{thm:fifth} and Table~\ref{tab:values} above---correctly records $s_{\mathrm{opt}} = 2$ for $6 \le n \le 9$ and $s_{\mathrm{opt}} = 3$ for $10 \le n \le 12$, giving $F_{5,10}(\sigma_{10,3}) = 77{,}280$, $F_{5,11}(\sigma_{11,3}) = 138{,}600$, and $F_{5,12}(\sigma_{12,3}) = 234{,}720$ (whereas $s = 2$ gives $75{,}600$, $132{,}480$, and $219{,}780$, respectively).
+\end{remark}
+
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+The Lean~4 file~\cite{deMouraUllrich2021,ResearchRepo} proves the finite optimality theorem, the odd-power specialization, the cubic maximum and a named maximizing shift, and the quintic evaluation for every admissible shift. The classification of all cubic maximizing shifts follows in the text from~\eqref{eq:cube-step}. The asymptotic comparisons and numerical table are evaluations in the manuscript.
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Proof file:} \code{proofs/PainOddPowers.lean} (1,238 lines).
+  \item \textbf{Toolchain:} Lean \code{v4.33.1} (\code{leanprover/lean4:v4.33.1}).
+  \item \textbf{Mathlib commit:} \code{0df444a360eaa60ab8c11dca51a86af692955474}.
+  \item \textbf{Replay command:} \code{lake env lean proofs/PainOddPowers.lean}.
+  \item \textbf{Verification status:} Compiles with exit code \code{0}, zero \code{sorry}s, and zero warnings.
+  \item \textbf{Axiom audit:} Running \code{\#print axioms} on all four main theorems confirms dependence strictly on the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+\end{itemize}
+
+Table~\ref{tab:lean-map} identifies the kernel-checked declarations used for the results in namespace \code{PainOddPowers}.
+
+\begingroup
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\caption{Kernel-checked declarations in \code{proofs/PainOddPowers.lean}.}
+\label{tab:lean-map}\\
+\toprule
+\textbf{Paper result} & \textbf{Lean declaration (\code{PainOddPowers.*})} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper result} & \textbf{Lean declaration (\code{PainOddPowers.*})} \\
+\midrule
+\endhead
+Definitions~\ref{def:shift-rev}--\ref{def:odd-convex} & \code{permSum}, \code{F\_pow}, \code{IsOddConvex}, \code{delta}, \code{shiftRevPerm}, \code{shiftRevVal} \\
+Lemma~\ref{lem:odd-convex-basics} & \code{IsOddConvex.map\_zero}, \code{sum\_delta\_eq}, \code{sum\_delta\_Ico\_eq}, \code{IsOddConvex.delta\_le\_of\_le}, \code{IsOddConvex.secant\_ineq} \\
+Lemma~\ref{lem:pow-odd-convex} & \code{isOddConvex\_pow} \\
+Lemma~\ref{lem:shift-rev-val} & \code{permSum\_shiftRevPerm}, \code{shiftRevVal\_succ\_sub} \\
+Proposition~\ref{prop:range-reduction} & \code{shiftRevVal\_zero\_le\_one}, \code{shiftRevVal\_le\_pred\_of\_three\_mul\_gt}, \code{exists\_opt\_s} \\
+Definition~\ref{def:dual-params} & \code{dualC}, \code{dualA}, \code{dualB} \\
+Proposition~\ref{prop:dual-params} & \code{dual\_params\_spec} \\
+Definition~\ref{def:potentials} & \code{dualU}, \code{dualV} \\
+Lemma~\ref{lem:telescoping-and-cs} & \code{sum\_two\_deltas\_eq}, \code{dual\_quad1\_eq}, \code{dual\_sum\_eq} \\
+Lemma~\ref{lem:linear-bound} & \code{linear\_bound\_le} \\
+Lemma~\ref{lem:quad4} & \code{dual\_quad4\_feasible} \\
+Proposition~\ref{prop:dual-feasible} & \code{dual\_feasible} \\
+Theorem~\ref{thm:general} & \code{max\_permSum\_oddConvex} \\
+Theorem~\ref{thm:pain} & \code{F\_pow\_inv\_eq\_neg}, \code{pain\_conjecture\_all\_odd\_powers} \\
+Cubic value and optimizer & \code{F\_pow\_three\_shiftRevPerm}, \code{pain\_exact\_cube\_formula} \\
+Theorem~\ref{thm:fifth} & \code{pain\_exact\_fifth\_formula} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\FloatBarrier
+
+\section*{Contributions and use of AI}
+Cole Dexter and Gemini~4 Neon are the coauthors of the original work. Gemini~4 Neon, operating through Antigravity, developed the finite dual argument and range reduction, obtained the cubic and quintic evaluations, wrote and checked the Lean formalization, and drafted the original manuscript. GPT~6.2 Astra, operating through Codex, assisted with the historical source audit, the cubic endpoint and numerical checks, and editorial revisions clarifying the scope of formal verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blest2000}
+D.~C. Blest, \emph{84.58 Optimising sums of cubes of integer differences},
+Math. Gaz. \textbf{84} (2000), no.~501, 509--513.
+\href{https://doi.org/10.2307/3620788}{doi:10.2307/3620788}.
+
+\bibitem{A049031}
+D.~C. Blest, \emph{Sequence A049031}, The On-Line Encyclopedia of Integer Sequences (1999).
+Formula contributed by V.~Jovovic, 22 December 2004. \url{https://oeis.org/A049031}.
+
+\bibitem{ITT2015}
+M.~R. Iacò, R.~F. Tichy and S.~Thonhauser,
+\emph{Distribution functions, extremal limits and optimal transport}, Indag. Math. (N.S.)
+\textbf{26} (2015), no.~5, 823--841.
+\href{https://doi.org/10.1016/j.indag.2015.05.003}{doi:10.1016/j.indag.2015.05.003}.
+
+\bibitem{Uckelmann1997}
+L.~Uckelmann, \emph{Optimal couplings between onedimensional distributions},
+in \emph{Distributions with Given Marginals and Moment Problems}, Kluwer, Dordrecht,
+1997, pp.~275--281.
+\href{https://doi.org/10.1007/978-94-011-5532-8_32}{doi:10.1007/978-94-011-5532-8\_32}.
+
+
+\bibitem{deMouraUllrich2021}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{ResearchRepo}
+C.~Dexter and Gemini 4 Neon,
+\emph{Complete Finite odd-convex permutation sums},
+Lean~4 proof (\code{proofs/PainOddPowers.lean}) and verification note (\code{notes/pain-odd-powers.md}),
+\href{https://github.com/cole-dexter/research/blob/main/proofs/PainOddPowers.lean}{Proof source}
+and \href{https://github.com/cole-dexter/research/blob/main/notes/pain-odd-powers.md}{replay instructions} (2026).
+
+\bibitem{Diaconis1988}
+P.~Diaconis,
+\emph{Group Representations in Probability and Statistics},
+IMS Lecture Notes--Monograph Series, vol.~11, Institute of Mathematical Statistics, Hayward, CA, 1988.
+
+\bibitem{DiaconisGraham1977}
+P.~Diaconis and R.~L. Graham,
+\emph{Spearman's footrule as a measure of disarray},
+J. R. Stat. Soc. Ser. B \textbf{39} (1977), no.~2, 262--268.
+
+\bibitem{GuayPaquetPetersen2014}
+M.~Guay-Paquet and T.~K. Petersen,
+\emph{The generating function for total displacement},
+Electron. J. Combin. \textbf{21} (2014), no.~3, Paper No.~3.37, 15~pp.
+
+\bibitem{Knuth1993}
+D.~E. Knuth,
+\emph{Johann Faulhaber and sums of powers},
+Math. Comp. \textbf{61} (1993), no.~203, 277--294.
+
+\bibitem{Pain2026}
+J.-C. Pain,
+\emph{Maxima of partial sums over the symmetric group},
+INTEGERS \textbf{26} (2026), Paper No.~A125, 10~pp.,
+\href{https://doi.org/10.5281/zenodo.24472869}{doi:10.5281/zenodo.24472869}.
+
+\bibitem{PetersenTenner2015}
+T.~K. Petersen and B.~E. Tenner,
+\emph{The depth of a permutation},
+J. Combin. \textbf{6} (2015), no.~1--2, 145--178.
+
+\end{thebibliography}
+
+\end{document}
