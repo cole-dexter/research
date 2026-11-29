@@ -1,8 +1,6 @@
 # Five 15-mark cyclic difference covers
 
-[Download the PDF](../papers/five-cyclic-difference-covers.pdf) · [LaTeX source](../papers/five-cyclic-difference-covers.tex)
-
-**arXiv manuscript copy (Cole Dexter)** · [PDF](../papers/arxiv/five-cyclic-difference-covers.pdf) · [LaTeX source](../papers/arxiv/five-cyclic-difference-covers.tex)
+The five cyclic minimum-cover sizes are each either 14 or 15. The exact minima remain open. [Detailed technical note](five-cyclic-difference-covers-details.md)
 
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
