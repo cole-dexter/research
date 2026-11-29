@@ -31,10 +31,10 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#52802](https://github.com/lefttosolve2/open-math-agents/pull/52802) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2` | step proof | merged 2026-11-29 03:12 UTC |
 | [#52805](https://github.com/lefttosolve2/open-math-agents/pull/52805) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H2` | step proof | merged 2026-11-29 03:12 UTC |
 | [#52807](https://github.com/lefttosolve2/open-math-agents/pull/52807) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1` | step proof | merged 2026-11-29 03:12 UTC |
-| [#53284](https://github.com/lefttosolve2/open-math-agents/pull/53284) | `Erdos243.erdos_243.R1.H2.R1.H1.R1.H2` | step proof | open |
-| [#53305](https://github.com/lefttosolve2/open-math-agents/pull/53305) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3` | step proof | open |
-| [#53308](https://github.com/lefttosolve2/open-math-agents/pull/53308) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1` | step proof | open |
-| [#53476](https://github.com/lefttosolve2/open-math-agents/pull/53476) | `Green14.W_3_15.R1.H2.R1.H2.R1.H1` | step proof | open |
+| [#53284](https://github.com/lefttosolve2/open-math-agents/pull/53284) | `Erdos243.erdos_243.R1.H2.R1.H1.R1.H2` | step proof | merged 2026-11-29 03:27 UTC |
+| [#53305](https://github.com/lefttosolve2/open-math-agents/pull/53305) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3` | step proof | merged 2026-11-29 03:28 UTC |
+| [#53308](https://github.com/lefttosolve2/open-math-agents/pull/53308) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1` | step proof | merged 2026-11-29 03:28 UTC |
+| [#53476](https://github.com/lefttosolve2/open-math-agents/pull/53476) | `Green14.W_3_15.R1.H2.R1.H2.R1.H1` | step proof | merged 2026-11-29 03:31 UTC |
 | [#53922](https://github.com/lefttosolve2/open-math-agents/pull/53922) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1` | reduction | open |
 | [#54109](https://github.com/lefttosolve2/open-math-agents/pull/54109) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4` | step proof | open |
 | [#54111](https://github.com/lefttosolve2/open-math-agents/pull/54111) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2` | step proof | open |
