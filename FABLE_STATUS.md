@@ -127,6 +127,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#74142](https://github.com/lefttosolve2/open-math-agents/pull/74142) | `oeis-a225147` | ROOT: own statement + proof (1171 lines, verified locally); proof is upstream PR [#74535](https://github.com/lefttosolve2/open-math-agents/pull/74535) | open; no other PR for this id; proof will adapt the merged proof of oeis-a156201 by another contributor, with credit |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.*` (21 files: 6 cube reductions, 15 cube proofs) | cube tree | all verified locally and on fork branches; waits on another contributor's reduction PR 67891 (identical hypotheses), then submitted level by level |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.*` (38 files: 12 cube reductions, 26 cube proofs) | cube tree | all verified locally and on fork branches; waits on another contributor's reduction PR 67907 (identical hypotheses), then submitted level by level |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H3.R1.*` (16 files: 4 cube reductions, 12 cube proofs) | cube tree | all verified locally and on fork branches; waits on another contributor's reduction PR 67924 (identical hypotheses), then submitted level by level |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
