@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `RamseyNumbers.ramsey_number_four_five` (R(4,5) = 25, McKay and Radziszowski 1995)
 - Lease: none
 - Proof branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H1` (file `proofs/<id>.lean`, 517,369 bytes, under the 512 KiB cap)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/54972 (verdict pending)
 - Root closed by this step? No. This is one of 50 gluing leaves of the degree-eight case (R1.H1). The root also needs
   the degree-ten and degree-twelve cases (R1.H2, R1.H3), which are far out of reach of this tree (see Limitations).
 
