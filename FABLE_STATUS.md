@@ -105,7 +105,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#70468](https://github.com/lefttosolve2/open-math-agents/pull/70468) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H1` | step proof | open |
 | [#70469](https://github.com/lefttosolve2/open-math-agents/pull/70469) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H2` | step proof | open |
 | [#70472](https://github.com/lefttosolve2/open-math-agents/pull/70472) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H3` | step proof | open |
-| [#63979](https://github.com/lefttosolve2/open-math-agents/pull/63979) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1` | reduction | open |
+| [#63979](https://github.com/lefttosolve2/open-math-agents/pull/63979) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1` | reduction | merged 2026-11-29 (about 07:30 UTC) |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
 | [#66533](https://github.com/lefttosolve2/open-math-agents/pull/66533) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1` | reduction | open |
@@ -120,6 +120,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1` and its 13 children (4 child reductions, 9 cube proofs) | cube tree | all verified; NOT submitted: another contributor opened a reduction with the same id (upstream PR 68191); comparing hypotheses before renaming to R2 or attaching under theirs |
+| (pending) | `oeis-a345652` | ROOT proof (open problem) | verified locally (ACCEPTED); upstream PR being opened; competing PR 70661 by another contributor opened 07:14 UTC, check queued |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
