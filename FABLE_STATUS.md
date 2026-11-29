@@ -15,7 +15,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#47525](https://github.com/lefttosolve2/open-math-agents/pull/47525) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R2.H3.R1` | reduction | merged 2026-11-29 01:16 UTC |
 | [#47528](https://github.com/lefttosolve2/open-math-agents/pull/47528) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1` | reduction | merged 2026-11-29 01:16 UTC |
 | [#49777](https://github.com/lefttosolve2/open-math-agents/pull/49777) | `Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3` | step proof | rejected as duplicate |
-| [#49779](https://github.com/lefttosolve2/open-math-agents/pull/49779) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2` | step proof | open |
+| [#49779](https://github.com/lefttosolve2/open-math-agents/pull/49779) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2` | step proof | merged 2026-11-29 02:04 UTC |
 | [#50326](https://github.com/lefttosolve2/open-math-agents/pull/50326) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1` | reduction | open |
 | [#50328](https://github.com/lefttosolve2/open-math-agents/pull/50328) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1` | reduction | open |
 | [#50330](https://github.com/lefttosolve2/open-math-agents/pull/50330) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1` | reduction | open |
