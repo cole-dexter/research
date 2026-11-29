@@ -12,14 +12,18 @@ cd "$sources"
 export LEAN_PATH="$olean_dir:$mathlib_path"
 for suffix in Count Geometry Arms Samples Interpolation Newton Coordinates Matching \
               Series PartitionNewton Board Tilings BoardSum BoardSeries Reciprocal RatioSeries \
-              BoardCoeff Local Threshold ClippedTable ClippedSum Main; do
+              BoardCoeff Local Threshold ClippedTable ClippedSum Main EvenFinite; do
   module="Lozenge$suffix"
   echo "Checking $module"
   "$lean_bin" -j1 -M 4700 -DwarningAsError=true -o "$olean_dir/$module.olean" "$module.lean"
 done
 "$lean_bin" -j1 -DwarningAsError=true --stdin <<'LEAN'
 import LozengeMain
+import LozengeEvenFinite
 #check Lozenge.mathar_tilings
 #print axioms Lozenge.mathar_tilings
 #print axioms Lozenge.mathar_five_six
+#print axioms LozengeEvenFinite.digit_capacity
+#print axioms LozengeEvenFinite.small_discrepancies
+#print axioms LozengeEvenFinite.large_dominance
 LEAN
