@@ -106,3 +106,7 @@ HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-16053
 - Fixed a race in repush.sh and livecheck.sh: both shared FETCH_HEAD in one checkout, so two pushes failed while being reported as successful. Both were redone and verified; nothing was reopened wrongly. The loops now use private refs and confirm every push with ls-remote.
 - Blocked: mo-378147 #90212 (main's statement is Tendsto-only; our disproof refutes the rejected conjunction version); a301483 and a386656 (older rival PRs exist).
 - Not filed: mo-24312 disproof (Y -> 2 over ZMod 4), checker accepted; the session classifier declined the filing request.
+## 14:10 UTC — eight open-problem proofs merged
+Profile: "0 open problems solved · 8 open problems with a proof accepted, statement being verified · 81 reduction steps".
+Merged: a225147 #74535, a092035 #74895, a371195 #75676, a205573 #75739, a328196 #75744, a059861 #75753, a239275 #75693, a244009 #75791. All six PRs reported as rejected this morning (no statement yet) were rescued by re-check commits pushed after their statements merged. Waiting for the maintainer's review batch (last batch 2026-11-28) to confirm.
+Loops moved to v3: they read main from the local git tree instead of raw.githubusercontent, which had started returning 429 errors.
