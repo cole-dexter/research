@@ -24,6 +24,6 @@
 | Worker | Problem / Step ID | Type | Status |
 |---|---|---|---|
 | Orchestrator (#1) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2` | Reduction (`R1`) | **PR OPEN** ([#48702](https://github.com/lefttosolve2/open-math-agents/pull/48702)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
-| Orchestrator (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` | Reduction (`R1`) | **ACCEPTED** (`tools/oma.sh check`), pushed to `oma/...H3.R1.H1.R1.H2.R1`, mirrored in `proofs/` & `notes/` (awaiting 1-click PR) |
-| Worker 1 (#1) | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | 3-way Reduction (`R1`) | **ACCEPTED** (`tools/oma.sh check`), pushed to `oma/...R2.H2.R1`, mirrored in `proofs/` & `notes/` (awaiting 1-click PR) |
+| Orchestrator (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` | Reduction (`R1`) | **PR OPEN** ([#51013](https://github.com/lefttosolve2/open-math-agents/pull/51013)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
+| Worker 1 (#1) | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | 3-way Reduction (`R1`) | **PR OPEN** ([#51003](https://github.com/lefttosolve2/open-math-agents/pull/51003)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
 | Worker 2 (#1) | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Reduction (`R1`, 5 pts) | **PR OPEN** ([#49303](https://github.com/lefttosolve2/open-math-agents/pull/49303)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
