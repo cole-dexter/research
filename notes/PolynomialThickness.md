@@ -24,3 +24,5 @@ g++ -std=c++20 -O3 computations/A169940/check_omissions.cpp -o /tmp/a169940-omis
 /tmp/a169940-omissions 5 79 > /tmp/a169940-direct.txt
 diff -u /tmp/a169940-orbits.txt /tmp/a169940-direct.txt
 ```
+
+[Research pull request](https://github.com/cole-dexter/research/pull/8)
