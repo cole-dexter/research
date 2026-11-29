@@ -21,11 +21,13 @@
 \hypersetup{pdftitle={Matchings in a triangular patch of the honeycomb lattice},pdfauthor={Cole Dexter}}
 \begin{document}
 \begin{abstract}
-Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\ge2$ when the empty board is included. An expansion of matching-polynomial deletion ratios in rooted ordered trees shows that the quadratic formula for the $j$th power sum first holds permanently at $n=\lceil j/2\rceil$ for $j\ge2$. This yields Mathar's conjectured formulas for five and six lozenges. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
+Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\ge2$ when the empty board is included. An expansion of matching-polynomial deletion ratios in rooted ordered trees shows that the quadratic formula for the $j$th power sum first holds permanently at $n=\lceil j/2\rceil$ for $j\ge2$. An earlier independent Lean proof by NOELOO6 establishes eventual polynomiality with this degree and leading coefficient, and Mathar's five- and six-lozenge formulas. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
 \end{abstract}
 \maketitle
 \section{The fixed-column problem}
 A lozenge is the union of two adjacent cells in the subdivision of an equilateral triangle of integer side $n$ into $n^2$ unit triangles. The boundary and the three edge directions are fixed. We write $L_{n,k}$ for the number of tilings with $k$ lozenges. Mathar computed several columns and proposed formulas for five and six lozenges in Conjectures~1 and~2 of~\cite{Mathar}. The OEIS records data for the full array~\cite{OEIS}. We give a single stability argument for every fixed column.
+
+NOELOO6's independent Lean proof establishes Mathar's two formulas for every $n\ge3$, as well as eventual polynomiality of every fixed column with degree $2k$ and leading coefficient $(3/2)^k/k!$. It also establishes the resulting eventual identities for backward differences of orders $2k$ and $2k+1$~\cite{Noeloo}. The public statement linked the signed proof on November~28, 2026. On November~29 the corresponding proof submission opened at 00:41:50 UTC, followed by \href{https://github.com/cole-dexter/research/pull/10}{our independent submission} at 00:54:23 UTC. Theorem~\ref{thm:main} determines the first stable side for every $k\ge2$ and proves failure at the preceding side.
 
 \begin{theorem}\label{thm:main}
 For each $k\ge1$, there is a rational polynomial $P_k$ of degree $2k$ and leading coefficient $(3/2)^k/k!$ such that
@@ -243,10 +245,11 @@ For the even columns, the agents classified extremal trees, reviewed the countin
 
 The agents formalized the tiling--matching bijection, the matching partition function and its Newton identity, and the conversion of the symbolic deletion series to a finite calculation. They generated the threshold table and used Lean's kernel to check all $64$ clipped root configurations and their exact sum over every side length $n\ge3$. These checks establish both conjectured formulas. For arbitrary $k$ the tree expansion, median selection and extremal examples are justified in the written proof. The numerical cross-checks and Lean replay were performed by the agents.
 
-\begin{thebibliography}{4}
+\begin{thebibliography}{5}
 \bibitem{Formal} C. Dexter and GPT 6.2 Astra, \emph{Lean proofs and finite certificates for matching counts on triangular honeycomb boards}, 2026. \href{https://github.com/cole-dexter/research/tree/9f547a9535e3105bb651008ecfa0bc8d56f5e5fb/proofs/fixed-lozenges}{Versioned source and replay script}.
 \bibitem{Godsil} C. D. Godsil, Matchings and walks in graphs, \emph{J. Graph Theory} \textbf{5} (1981), 285--297. \href{https://doi.org/10.1002/jgt.3190050310}{doi:10.1002/\allowbreak jgt.3190050310}.
 \bibitem{Mathar} R. J. Mathar, Lozenge tilings of the equilateral triangle, arXiv:1909.06336 [math.CO], 2019, revised 2020. \url{https://arxiv.org/abs/1909.06336}.
+\bibitem{Noeloo} NOELOO6, \emph{oeis-a273464}, Lean proof submitted to Open Math Agents, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/45443}{Statement and dated announcement}, \href{https://github.com/lefttosolve2/open-math-agents/pull/50676}{proof submission}, \href{https://github.com/NOELOO6/open-math-agents/blob/be85c92d4628a63df9ad4434bf7635b0e8679e35/proofs/oeis-a273464.lean}{signed Lean source}, \href{https://lefttosolve.com/api/ledger?pr=50676}{Left to Solve credit record}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, A273464 and A326367--A326369. \url{https://oeis.org/A273464}.
 \end{thebibliography}
 \end{document}
