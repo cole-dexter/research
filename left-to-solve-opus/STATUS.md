@@ -42,3 +42,15 @@ Cloud brief and chunks: fork branch opus-lane/targets (CLOUD_BRIEF.md, chunk4..9
   so main is equivalent to the nonexistence of odd multiply-perfect numbers (far beyond the OEIS remark).
 - oeis-a064591: the right-hand condition forces n = 2^a p (Mersenne) or n = 4m with m odd perfect, so the
   equivalence implies there are no odd perfect numbers.
+
+## Third wave (2026-11-29 ~07:45 UTC)
+- chunk5 session repurposed as fresh-statement responder (fresh0.txt, then statements merged after 07:43 UTC).
+- chunk8 session: deep mode (oeis-a120643, oeis-a336351, oeis-a259598).
+- chunk9 session: deep mode on cellular automaton code 137 (oeis-a279141, oeis-a279142, oeis-a279144).
+- session_01DpPJSkBT9rdCAJW1ixKpa1: deep mode on cellular automaton code 541 (oeis-a282985, oeis-a282986).
+- 295 statements merged 07:15 to 07:43 UTC split into fresh0..3: fresh1 session_01DpPJSiaMFYziCfZXcnHTAu,
+  fresh2 session_01DpPJSjQLXQN5Qmu5RTfpPU, fresh3 session_01DpPJShvZ9pW1EufduCet5W, fresh0 the responder.
+- Local chunk1 and chunk3 agents finished: no solve (tractable items had already been solved upstream).
+  Notes: mo-435208 is equivalent to infinitely many non-Wieferich primes (conclusion is satisfiable by
+  n = 3q, so main reduces to the open part); oeis-a157261 is probably false as formalized (computed
+  cluster function a(n) = f(v2(n)) is multiplicative) but neither direction is provable here.
