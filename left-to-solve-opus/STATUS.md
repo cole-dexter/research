@@ -166,3 +166,11 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
   PR #69537 ((-1)^(wt k - i + 2) truncates); NOT submitted (honesty rule); the conjecture itself holds there.
 - oeis-a247489: lost to timlantin proof PR #76204 (08:50 UTC).
 - Deep proof-only sessions: oeis-a054394 (session_01DpPJSi1CChfJ5E8B1kGJjz), oeis-a195204 (session_01DpPJSke4ooarrqovtX8pks).
+- 09:11 UTC owner opened: a387331 #77150; a391959 #77159/#77186; a392135 #77164/#77190; a358654 #77165/#77192;
+  a153010 #77167/#77196; a381932 #77169/#77197 (NOELOO6 statement PR #76715 came first with the same n=20 counterexample).
+- Rejections #75753 #75747 #75739 #75693 #75676 #74535 #73964 #72594 are all lint "no Lean statement yet" (proof
+  checked before its statement merged); PRs stay open, repush loop pushes a re-check commit after the merge.
+- New proof-only results, re-verified (tools/check.sh accepted): a308605 (merged stmt), a195204 (on #70519),
+  a039924 (#69453), a369802 (#69862), a365093 disproof (#69684; counterexample visible in the OEIS data).
+- a132827 disproof (on #71050) NOT submitted: formalization slip (formula row starts 1,2,4,5,6 vs data 1,2,4,5,7).
+- a324018 lost to SulkBash #76752; a323013/mo-513563 taken by SulkBash.
