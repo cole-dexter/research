@@ -83,9 +83,9 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#60956](https://github.com/lefttosolve2/open-math-agents/pull/60956) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H2` | step proof | open |
 | [#60959](https://github.com/lefttosolve2/open-math-agents/pull/60959) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H3` | step proof | open |
 | [#58852](https://github.com/lefttosolve2/open-math-agents/pull/58852) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1` | reduction | merged 2026-11-29 (about 05:28 UTC) |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1` | step proof | verified; PR held until its reduction merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H2` | step proof | verified; PR held until its reduction merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H3` | step proof | verified; PR held until its reduction merges |
+| [#65201](https://github.com/lefttosolve2/open-math-agents/pull/65201) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1` | step proof | open |
+| [#65207](https://github.com/lefttosolve2/open-math-agents/pull/65207) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H2` | step proof | open |
+| [#65211](https://github.com/lefttosolve2/open-math-agents/pull/65211) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H3` | step proof | open |
 | [#59536](https://github.com/lefttosolve2/open-math-agents/pull/59536) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
