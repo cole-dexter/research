@@ -70,6 +70,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H4` | step proof | verified; PR held until its reduction merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H2` | step proof | verified; PR held until reduction #55177 merges |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
