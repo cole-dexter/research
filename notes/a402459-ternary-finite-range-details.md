@@ -2,10 +2,6 @@
 
 **Co-authors and owners** are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
-[Journal-style PDF](a402459-ternary-finite-range.pdf) · [Standalone LaTeX source](a402459-ternary-finite-range.tex)
-
-[Single-author arXiv version (PDF)](arxiv/a402459-ternary-finite-range.pdf) · [arXiv LaTeX source](arxiv/a402459-ternary-finite-range.tex)
-
 Himesh Neupane asked whether a positive square written using only the ternary digits 0 and 1 can remain square when each digit increases by one. The OEIS entry reports a search through 16 digits. We exclude every digit length from 129 through 167 and every odd length from 169 through 255. Together with the earlier certified result through 128 digits, this excludes every length through 167 and every odd length through 255. The conjecture for all lengths remains open. [OEIS A402459](https://oeis.org/A402459) · [Earlier finite proofs](https://github.com/lefttosolve2/open-math-agents/pull/36859) · [Revised 128-digit proof](https://github.com/lefttosolve2/open-math-agents/pull/39226)
 
 The 83 new length checks have a common sharp cutoff. Every parity-compatible factor pair in the search interval produces a putative square with a digit 2 in its lowest **30 ternary places**. One pair at length 144 avoids the digit 2 in the lowest 29 places. The cutoff refers to this factor interval and this digit test.
