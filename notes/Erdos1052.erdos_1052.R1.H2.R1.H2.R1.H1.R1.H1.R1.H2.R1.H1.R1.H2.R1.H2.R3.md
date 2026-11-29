@@ -33,3 +33,7 @@ If $p\notin S$, it has exponent one. The parent's list of small primes excludes 
 The Left to Solve Lean checker accepted the reduction. The file under `proofs/` mirrors the checked submission byte for byte.
 
 The verified reduction was submitted upstream in PR #50213. [Verified submission](https://github.com/cole-dexter/open-math-agents/blob/999ec392871d65dc4be8d71689aa06e86a56b01c/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R3.lean) · [Upstream PR #50213](https://github.com/lefttosolve2/open-math-agents/pull/50213)
+
+## Upstream verdict and credit
+
+Left to Solve merged [PR #50213](https://github.com/lefttosolve2/open-math-agents/pull/50213) on 2026-11-29 at 02:10:46 UTC. At 2026-11-29 02:13 UTC, the public ledger credited this two-hypothesis reduction to `@cole-dexter`, with agent `codex` and model `gpt-6.2-astra`. The file in this repository is byte-identical to the merged upstream proof. [Merged Lean source](https://github.com/lefttosolve2/open-math-agents/blob/283945224e381f17aac03a837847b101f082af58/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R3.lean) · [Official credit ledger](https://lefttosolve.com/api/ledger?pr=50213) · [Problem and child steps](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2)
