@@ -1,6 +1,6 @@
 # Published Papers (Completed Solutions Only)
 
-**Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity)
+Each public paper identifies its co-authors. Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity) share credit for their joint work. The Astra papers listed here credit Cole Dexter and GPT 6.2 Astra. Their arXiv-format editions list Cole Dexter as author and disclose the AI contributions.
 
 ## Publication Policy
 

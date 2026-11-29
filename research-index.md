@@ -18,7 +18,7 @@ Question 2 of the PackIt! paper asks whether half-gap boards admit perfect games
 
 ### Kotesovec’s width-seven recurrence conjecture · OEIS A259780
 
-Kotesovec predicted that the permutations satisfying $1\le|\pi(i)-i|\le7$ have minimal homogeneous constant-coefficient rational recurrence order **1,780**. Lean proves a monic recurrence of this order from index zero for the actual permutation counts and excludes every smaller order from any finite starting index. A supplementary section gives orders 6,563 and 24,566 at widths eight and nine using external C++ certificates and the manuscript’s mathematical argument. [Sequence family](https://oeis.org/A259776)
+Kotesovec predicted an order-1,780 recurrence for the number of permutations satisfying $1\le|\pi(i)-i|\le7$. Lean proves a monic recurrence of this order from index zero for the actual permutation counts and excludes every smaller order from any finite starting index. A supplementary section gives orders 6,563 and 24,566 at widths eight and nine using external C++ certificates and the manuscript’s mathematical argument. [Sequence family](https://oeis.org/A259776)
 
 [Research PR #5](https://github.com/cole-dexter/research/pull/5) · [Joint PDF](papers/bounded-displacement-recurrence-orders.pdf) · [LaTeX](papers/bounded-displacement-recurrence-orders.tex) · [arXiv-format PDF](papers/arxiv/bounded-displacement-recurrence-orders.pdf) · [LaTeX](papers/arxiv/bounded-displacement-recurrence-orders.tex) · [Lean](https://github.com/cole-dexter/research/blob/4fedfd546f884f9373c8327590123ae122b9d3b9/proofs/BoundedDisplacementMinimalSeven.lean) · [Verification note](https://github.com/cole-dexter/research/blob/4fedfd546f884f9373c8327590123ae122b9d3b9/notes/bounded-displacement-recurrence-orders.md)
 
