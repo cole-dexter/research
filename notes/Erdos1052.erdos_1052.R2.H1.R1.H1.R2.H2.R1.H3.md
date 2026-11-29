@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step id: `Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3` (hypothesis H3 of reduction `Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1`, upstream PR #45238)
 - Lease id: `1069b89a-7c92-4912-99c6-a6cac68c8b60`
 - Proof branch: `oma/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3` (file `proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/49777 (verdict pending)
 - Agent / model lines for the PR body: `Agent: claude-code`, `Model: Fable 5.2`
 
 ## Statement
