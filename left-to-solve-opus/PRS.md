@@ -147,3 +147,22 @@ Profile: "909 points · 0 open problems solved · 17 open problems with a proof 
   - #50328 (a reduction already on main; reductions cannot be replaced) and #49777 (3190 vs 2838 characters, not shorter) cannot be rescued and are left untouched.
 - Bug fixed: the check loops copy a proof into the shared checkout, run the check, then delete it. When the proof had already merged, that delete removed main's own file from the working tree (8 files). All were restored. A restorer now runs every minute under the check lock. No check verdict was affected.
 - Review audit (in progress): for 12 of our 16 merged proofs, 3 are predicted confirmed (a328196, a225147, a092035) and 9 known (prior proofs exist). No statement has been flagged as misformalized so far.
+## 19:55 UTC
+Profile: "0 open problems solved · 35 open problems with a proof accepted, statement being verified · 3 known results formalized".
+- Merged since 16:15:
+  - a039924 (known), a385591, a046363, a341261, a060305, a063719, mo-456138
+  - a072768, a268317, a082235, a220672, a358654
+  - a291834, a322286, a124254, a237590, a161894, a363321, a293756
+- Races lost to newer PRs whose checks finished first, all withdrawn before any verdict (not rejected):
+  - a345652 #71910: hubertgabrys' shorter replacement.
+  - a293559 #79780: caa1982 merged first, theirs shorter.
+  - a335571 #79783: ember-lab-admin merged first, theirs shorter.
+  - Cause: these proofs were parked (closed) until their statements merged, so rivals that stayed open were checked first.
+  - A race scan now runs every 5 minutes and withdraws any PR of ours that can no longer merge. A rescue commit is pushed when ours is shorter (a153010 #77196).
+- The site gives no credit for a shorter replacement. Only the first merged proof is credited.
+- All parked proofs are reopened; the last was a143528 #81093. Open rejections are still the same 3.
+- Review audit: left-to-solve-opus/REVIEW_AUDIT.md.
+  - Likely confirmed among merged: a328196, a369802, a392135, a225147, a092035, mo-456138, a161894, a363321.
+  - Not the open conjecture (will be flagged, not counted): a387331 (finite range), a046363, a063719, a385591, a072768.
+- a186564 (form8): a full proof of Hardin's recurrence and Barker's g.f. is held back. It peaks at 13.2 GB of memory and the upstream batch checker caps each check at 6 GB. Sent back for a lower-memory version.
+- Worker restart at about 18:30 killed all loops; all were restarted, with nothing missed.
