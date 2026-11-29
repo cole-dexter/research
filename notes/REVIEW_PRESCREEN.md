@@ -284,3 +284,240 @@ Links: https://oeis.org/A225147, https://oeis.org/A156201, https://oeis.org/A156
 13. **oeis-a082235**: the same counterexample and argument are in A081847 (Robert Israel, 2018).
 
 Summary: 2–4 of the 13 look likely to be confirmed (a145053, a351899, and probably mo-456138 and a124254, subject to the literature checks). About 8 are likely to come back "known", trivial, or twin.
+
+---
+
+## Second batch (27 ids)
+
+Same method as the first batch, also on 2026-11-29: the merged statement and proof header (`upstream/main`), the OEIS JSON, the site record (`/api/problems/<id>`), the calibration verdicts in `content/open_review.json`, and a check of sibling A-numbers in `proofs/`. Proof sizes are line counts of `proofs/<id>.lean`. Proof dates are the last commit on `upstream/main` (`git log -1`, UTC), so they may be merge times rather than submission times.
+
+The same limits apply: no arXiv, MathOverflow or paywalled papers, and no full-text search of the external proof collections.
+
+Calibration precedents that decide many of the verdicts below:
+- **Entry's own data refutes the claim** → known: oeis-a327136, oeis-a077627.
+- **Finite computation that restates the data or b-file** → flagged as trivial: oeis-a126693.
+- **Dickson/Hypothesis-H remark proved by a few lines of algebra** → flagged as trivial: oeis-a277273.
+- **Sokal–Zeng S-fraction** → known: oeis-a079641, the sibling of a195204.
+- **AlphaProof Nexus proof of A237271 Conjecture 2** → known: oeis-a386993.
+- **Only part of a multi-conjecture entry stated** → flagged: oeis-a188571, oeis-a235804.
+
+### oeis-a167509: French number words, a(n) for n ≥ 10 has a repeated letter (43 lines)
+- **Statement:** for every n ≥ 10, the least k < 10^6 with `numLetters k = n` has `n < (french k).length`.
+- **Fidelity:** faithful. The French spelling rules are careful, and the cut-off at 10^6 is justified because every spelling from 1000 on contains "mille", which has a double l.
+- **Novelty:** none. The proof is `decide` over k < 1000 plus the "mille" remark, and the entry's own comment already notes that m and l first appear in "mille". The entry has keyword fini, so this is a finite check of finite data.
+- **Predicted verdict: AT RISK (trivial),** following the oeis-a126693 precedent.
+
+### oeis-a372864: k with A372720(k) = 0 form a proper subset of A361098 (258 lines)
+- **Statement:** for k > 1, g(k) = 0 implies k ∈ A361098, and some term of A361098 has g ≠ 0.
+- **Fidelity:** faithful. `InA361098` matches the entry's own description of A361098 (not a prime power, not squarefree, rad·A053669 < k, k/rad ≥ A119288). Excluding a(1) = 1 is justified.
+- **Novelty: twin.** A372972 (g(k) < 0) carries the identical conjecture text. ivillar merged a proof of it at 05:43 on 2026-11-29; ours is from 16:27. Both are the same f(k) ≤ k/rad(k) bookkeeping.
+- **Predicted verdict: AT RISK (twin).**
+
+### oeis-a341262: gaps of the complement of the Wythoff ceiling array are {2, 3, 5, 10, 13} (1093 lines)
+- **Statement:** the set of consecutive differences of `Nat.nth NotInArray` equals {2, 3, 5, 10, 13}.
+- **Fidelity:** faithful. W*(n,k) = F(k+1)⌈nφ⌉ + (n−1)F(k), the set is infinite (forced by the statement), and gap 2 occurs once (1 → 3).
+- **Novelty:** the entry has no proof. The proof is a genuine automatic-sequence argument: a fixed point of a 7-letter substitution refining Fibonacci, with all factors of length 14 checked by `decide`.
+- **Risks:**
+  - It is the companion of our own oeis-a341261, merged 4.5 hours earlier with the same coding ("the same coding as in the proof for A341262"). Expect reviewers to count one of the two as a twin.
+  - Kimberling-type Fibonacci-array claims are often settled with Walnut (Shallit and coauthors). A reviewer should search for "Wythoff ceiling array" or A341260 in the Walnut papers.
+- **Predicted verdict: LIKELY CONFIRMED,** discounted as a twin of a341261.
+
+### oeis-a228781: Mustonen, minpoly of S2(p) = Σ(−1)^(m−i) C(p,2i+1) x^i for odd primes p (235 lines)
+- **Statement:** `minpoly ℚ (S2 p) = mustonen p`, where S2(p) = (Σ_{k≤(p−1)/2} 2 sin(kπ/p))².
+- **Fidelity:** faithful. For odd p the distinct chord lengths are exactly 2 sin(kπ/p), the polynomial is monic, and the sign convention matches the example p(5,x) = x² − 10x + 5.
+- **Novelty:** classical ingredients.
+  - The sum telescopes to cot(π/(2p)), so S2(p) = tan²(((p−1)/2)·π/p).
+  - The polynomial Σ(−1)^i C(p,2i+1) y^i has the roots tan²(kπ/p) (the textbook identity behind the Basel-problem proof).
+  - Irreducibility is Eisenstein at p.
+- No proof is in the entry. Lang's arXiv:1210.1018 and Mustonen's paper should be checked, but the combination is routine.
+- **Predicted verdict: LIKELY CONFIRMED (routine),** with some risk of "known (classical)".
+
+### oeis-a293756: prime k-tuple (Dickson) ⇒ a(n) exists for all n (212 lines)
+- **Statement:** `KTuple → ∀ n, ∃ k, ω(k) = n ∧ Good k`. KTuple is the standard Dickson conjecture for linear forms c_i m + b_i with c_i ≥ 1 and no fixed prime divisor.
+- **Fidelity:** faithful, and Dickson is rendered in its usual form.
+- **Proof:** induction k → k·m.
+  - The forms are m, (k/d)m + d and dm + k/d for d | k.
+  - The forms have no fixed prime divisor. For q ∤ k this is shown by m ≡ −r/k with r a quadratic nonresidue mod q: a form vanishes iff r ≡ d². For q | k it is shown by squarefreeness.
+- **Novelty:** Pomerance (2017) stated the implication without proof, and the entry gives none. This is more than the "two lines of algebra" flagged for oeis-a277273, but a reviewer may still call it a routine Dickson argument. The implication is conditional, and Dickson's conjecture is open.
+- **Predicted verdict: LIKELY CONFIRMED,** with some risk of "trivial".
+
+### oeis-a291834: records of A252665 are products of the first primes, and 4 | a(n) for n > 1 (399 lines)
+- **Statement:** De Vlieger's conjectures 1 and 2. Every record position m has a prime-initial-segment support, and for m ≠ 1, minFac(m)² | m.
+- **Fidelity:** faithful. The hedged conjectures 3 and 4 ("generally") are rightly left out. A252665 is the literal count of 5-tuples. The site record's statement field is just the heading "Conjectures based on a(n) < 10^7:".
+- **Novelty:**
+  - Conjecture 1 is the one-line prime-swap argument, since the count depends only on the prime signature.
+  - Conjecture 2 needs a real comparison of factorization counts (exponents (1,e,…) against (2,e−1,…)).
+  - No proof is in the entry, and no twin is on the site.
+- **Predicted verdict: LIKELY CONFIRMED** (elementary, apparently new).
+
+### oeis-a322286: Erdős AP conjecture ⇒ Σ 1/n over {n : a(n) = r} converges (46 lines)
+- **Statement:** `ErdosAPConjecture → ∀ r ≥ 1, Summable (1/n on {a n = r})`.
+- **Fidelity:** faithful.
+- **Novelty:** none. Four equal values at positions in AP form a weakly increasing 4-AP, so each level set has no 4-AP, and the hypothesis applies directly. That is the whole 46-line proof, and the entry's preceding Szemerédi comment uses the same one-line idea.
+- **Predicted verdict: AT RISK (trivial).**
+
+### oeis-a237590: total parts after n stages = total 2-dense divisor sublists (125 lines)
+- **Statement:** Σ_{k≤n} sigmaParts k = Σ_{k≤n} blockCount k, with A237271 taken through Hoft's proved characterization.
+- **Fidelity:** fine.
+- **Novelty: known.** This is the partial-sum version of A237271 Conjecture 2. AlphaProof Nexus proved that conjecture for every n (`oeis_a237271_conjecture_2.lean`), and oeis-a386993 was ruled known on exactly that basis. The proof header says the per-k argument is adapted from the merged a386993 proof. It is also a "partial sums" twin.
+- **Predicted verdict: AT RISK (known),** close to certain.
+
+### oeis-a161894: record highly composite numbers c(n), n > 1, lie in A161812 (395 lines)
+- **Statement:** `InA161812 (c n)` for n > 1, where c(n) is the HCN at which τ and ω reach new records simultaneously.
+- **Fidelity: reinterpreted.** Read literally ("this sequence", i.e. a(n)), the claim is false on the entry's own data: a(3) = 2, a(5) = 12 and a(7) = 72 are not in A161812. The statement moves the claim to c(n). The reading is defensible, but a reviewer may instead rule "the literal claim is refuted by the data" (as for a327136) or call the statement a re-targeted claim.
+- **Novelty:** for c(n) the claim is mostly Ramanujan (1915). HCN exponents are non-increasing, and the trailing primes have exponent 1, with only finitely many exceptions (4 and 36). So the "equality occurs" part is classical, apart from small cases.
+- **Predicted verdict: AT RISK (misstated / known).**
+
+### oeis-a363321: Farey coincidences, a(n)/|F_n| → 0 (311 lines)
+- **Statement:** `Tendsto (a n / A005728 n) atTop (𝓝 0)`, with positions i where F_n(i) = i/(L−1).
+- **Fidelity:** faithful. It follows the Mathematica `Range[0,len−1]/(len−1)` and reproduces the data.
+- **Novelty:** none recorded, but the argument is short. A coincidence needs i/(L−1) to have reduced denominator ≤ n, so a(n) ≤ n·τ(L−1) = n^{1+o(1)}, against L ~ 3n²/π². The proof uses a τ(N) ≪ N^{1/4} bound (the `pow4_le_16` lemmas).
+- **Predicted verdict: LIKELY CONFIRMED (routine),** with some risk of "trivial" (compare oeis-a226224, confirmed as "Trivial").
+
+### oeis-a268317: Fibonacci-rectangle diagonal, row sums F(n+2)−1, half-voids differences C(F(n+1),2) (185 lines)
+- **Statement:** conjectures (iii) and (iv), for both triangles A268317 and A268318.
+- **Fidelity:** faithful (open-interior cell reading, checked against the data).
+- **Novelty: twin and classical.**
+  - A268318 carries the identical (iii)/(iv) comment. Aryan-Poonacha merged a proof at 15:21 on 2026-11-29; ours is from 15:41.
+  - The content is the textbook count: the diagonal of an a×b grid meets a + b − gcd(a,b) cells, and gcd(F(n),F(n+1)) = 1.
+- **Predicted verdict: AT RISK (twin / known).**
+
+### oeis-a220672: Lang's Chebyshev generalization of Melham, fifth powers (m = 2) (221 lines)
+- **Statement:** for each n ≥ 1 there is h ∈ ℤ[X] with deg h = 3n, H(2,n,x²) = h(x²) − 3z + 8z² + 4z³, and h(−1) = −14.
+- **Fidelity:** faithful, and the side claim h(i²) = −14 is included. It is computed in `RatFunc ℚ` with Mathlib's Chebyshev S.
+- **Novelty:** for fixed m = 2 this is a closed-form identity proved by induction, which is routine (the `DC` recurrence plus an invariant). Related merged work: oeis-a217475 (Melham's Fibonacci polynomials, weizj99, earlier the same day) is the x = i specialization. That is a sibling, not an identical claim. Melham-type conjectures for Fibonacci and Lucas numbers were attacked in the literature (Ozeki, Prodinger, Wang–Zhang); whether their Lucas-sequence methods cover Lang's Chebyshev form needs a check.
+- **Predicted verdict: UNCLEAR,** leaning confirmed as routine.
+
+### oeis-a358654: Kurkov's rewrite conjecture, rewrite(A247648(n)) = a(n) (484 lines)
+- **Statement:** the first conjecture only.
+- **Fidelity: partial.** The site record also lists the second conjecture, a(n) = A348366(A343152(n)), which is not stated. That matches the oeis-a188571 and oeis-a235804 flags.
+- **Novelty: twin.** A353654 carries the parallel rewrite conjecture (rewrite of 2·A247648(n−1)+1 = A353654(n) without trailing zeros). It was merged at 03:28 the same day, and a358654 is A025480 composed with A353654, so the claims are a step apart.
+- **Predicted verdict: AT RISK (twin / partial).**
+
+### oeis-a341261: twice-occurring numbers of the Wythoff ceiling array, gaps {3, 5, 10, 13} (1166 lines)
+- **Statement:** `{a(i+1) − a(i)} = {3, 5, 10, 13}`, where a lists the m with occ m = 2.
+- **Fidelity:** faithful.
+  - occ counts over [1,m]², which is justified because W ≥ n and W ≥ k.
+  - The entry's preceding assertion "no term occurs more than twice" is not in `main`. It is stated as a fact, not as the conjecture, and the proof outline establishes it anyway.
+- **Novelty:** the same genuine substitution argument as a341262. Of the pair this is the earlier proof (11:46), so it is the one less exposed to the twin discount. The same Walnut and Shallit literature caveat applies.
+- **Predicted verdict: LIKELY CONFIRMED.**
+
+### oeis-a385591: Hypothesis H ⇒ four polynomials prime infinitely often, and the sequence is infinite (151 lines)
+- **Statement:** `GenBunyakovsky → (infinitely many j) ∧ Set.Infinite S`.
+- **Fidelity:** faithful.
+- **Novelty:** none. With k = 35j+31: k−1 = 5(7j+6), k²+k+1 = 1225j²+2205j+993, k+1 = 35j+32, and k²−k+1 = 7(175j²+305j+133). Israel's remark is exactly this argument, and the rest is irreducibility and admissibility checks.
+- **Predicted verdict: AT RISK (trivial),** following the oeis-a277273 precedent.
+
+### oeis-a392135: 5-adic valuation of A391956, Smeets' self-similarity formula (196 lines)
+- **Statement:** both formulas. The where-clause is corrected to a(j·5^m) = j·a(5^m), the literal form fails at a(5) = 9 ≠ a(1) = 0, and the docstring says so.
+- **Fidelity:** good, with the honest correction. A391956 is taken through Kotesovec's product formula Π k^(4k−2n−1), which is a formula line, not a conjecture.
+- **Novelty: twin.** oeis-a392136 (exponent of 7, the identical formula with 7 in place of 5) was merged by ivillar at 04:53; ours is from 14:55. That is exactly the "other base" twin of VERIFY.md §3. With the product formula, the valuation sum is routine anyway.
+- **Predicted verdict: AT RISK (twin).**
+
+### oeis-a054394: Mathar's Motzkin-substitution g.f. (364 lines)
+- **Statement:** A(x)·D(z) = D(z) + z(1 − 2z + z² − z³), with z = xM(x).
+- **Fidelity: program as definition.** a(n) is the top-left entry of M_n^n for the production matrix of the entry's Mathematica program, not the permutation class. oeis-a054393's statement carries an explicit "REVIEW FLAG: program used as definition" for the same family.
+- **Novelty:** the family's generating functions come from Barcucci et al. (Discrete Math. 217, 2000), the paper the entry is from, and the a054391 statement cites a Mansour–Shattuck g.f. for its member. If the paper gives f_h(x) in closed form, Mathar's form follows by algebra. A reviewer must check the paper. Family siblings are already proved on the site (a054393 earlier the same day, a054391).
+- **Predicted verdict: AT RISK (known / definition).**
+
+### oeis-a369802: Eytzinger inversion count, a(n) = (A261692(n) − n)/2 (199 lines)
+- **Statement:** 2a(n) + n = A261692(n), with A261692 = partial sums of A261693.
+- **Fidelity:** faithful.
+  - The A261693 recursion (2k−1 at powers of 2, otherwise the previous count minus 2) is a transcription of the CA rules in A261692's comments.
+  - I checked the partial sums 1, 4, 5, 12, 17, 20, 21 against the data.
+  - The in-order traversal correctly models the layout.
+- **Novelty:** the entry has no proof, and there is no twin on the site. The proof is a clean recursive inversion count (`inv_insert`).
+- **Predicted verdict: LIKELY CONFIRMED** (routine but new).
+
+### oeis-a365093: a(m+n) ≤ a(m)·a(n), disproof at m = n = 14 (204 lines)
+- **Statement:** the conjecture. The proof is `OMA.disproof`, a certificate that a(28) > 2209 = a(14)².
+- **Fidelity:** faithful, and no misprint is exploited.
+- **Novelty: refuted by the entry's own DATA.** The DATA (offset 2) lists a(14) = 47 and a(28) = 2447 > 47². The disproof only certifies two listed terms. This is the oeis-a327136 / oeis-a077627 pattern ("the entry's own data already refutes it").
+- **Predicted verdict: AT RISK (known),** close to certain.
+
+### oeis-a308605: every value of A030057 is a value of A308605 (255 lines)
+- **Statement:** ∀ n ≥ 1, ∃ m ≥ 1 with A308605(m) = A030057(n).
+- **Fidelity:** faithful. "A supersequence of A030058" means that the values of A030057 are among the values of A308605.
+- **Novelty:** routine.
+  - For practical m, A308605(m) = σ(m) + 1, which is Marcus's comment in A030057.
+  - For non-practical n, Stewart's structure theorem (1954) gives A030057(n) = σ(m) + 1 for the largest practical "prefix" m of n.
+  - So the result is a short consequence of the classical characterization of practical numbers. The proof (`Practical`, `sig_mul_pow`) follows that route.
+- oeis-a030057 (Coleman's conjecture) is a different claim.
+- **Predicted verdict: UNCLEAR,** leaning confirmed-routine, with some risk of "known (Stewart)".
+
+### oeis-a195204: Bala's S-fraction for (e^z/(2−e^z))^x (212 lines)
+- **Statement:** the depth-(n+1) S-fraction coefficient equals P_n(x), with α_{2k+1} = 2(x+k) and α_{2k} = k.
+- **Fidelity:** faithful.
+- **Novelty: known.** P_n(x) = 2^n F_n(x, 1/2), where F_n(x,y) = Σ S(n,k)(y−1)^(n−k) x^(k) is the polynomial of Stieltjes' classical S-fraction, α_{2k−1} = x+k−1 and α_{2k} = ky (Sokal–Zeng, arXiv:2003.08192, Thm 2.1). With y = 1/2 and z → 2z this gives exactly Bala's coefficients. The sibling oeis-a079641 (the y = 2 case) was already ruled known on this basis.
+- **Predicted verdict: AT RISK (known),** close to certain.
+
+### oeis-a387331: a(n) > 0 for n ≤ 2000 with 8 ∤ n (2296 lines)
+- **Statement:** a finite claim.
+- **Fidelity:** faithful.
+- **Novelty:** none. The entry reports exactly this computation, and Cadena-Urzúa's b-file lists a(1..2000). The proof is a kernel certificate.
+- **Predicted verdict: AT RISK (known / trivial),** following the oeis-a126693 precedent.
+
+### oeis-a296361: Barker's g.f. and recurrence for monohedral disk tilings (341 lines)
+- **Statement:** both of Barker's claims, with a(n) defined by Howroyd's necklace formula a(n) = 2Σ_{i≤6} U(i, n(6−i)) and the PARI program.
+- **Fidelity: defined by a formula.** The tilings themselves (Haddley–Worsley) are never modelled. Howroyd's formula is a formula line, not marked as a conjecture, so this is not the circular loophole. But from it the rational g.f. is mechanical: each U(i, ·) is a quasi-polynomial in n. Reviewers flagged oeis-a124352 (agent-written definition) and oeis-a235804 ("immediate from the defining formula").
+- **Predicted verdict: AT RISK (trivial / definition).**
+
+### oeis-a239275: Curtz, a(n) = numerator of the binomial transform of A157779/(A001897 interleaved with 1) (212 lines)
+- **Statement:** a(n) = num(Σ C(n,k)·A157779(k)/d(k)).
+- **Fidelity:** faithful.
+- **Novelty:** routine.
+  - A157779(k)/d(k) = 2^k B_k(1/2), with the powers of 2 cancelling by von Staudt–Clausen.
+  - Σ C(n,k) 2^k B_k(1/2) = 2^n B_n(1) is the addition formula.
+  - The entry already records the related binomial-transform facts and Luschny's "2^n B(n, x/2+1/2) at x = 1". This is the Curtz pattern reviewers usually discount.
+- **Predicted verdict: AT RISK (trivial).**
+
+### oeis-a205573: Jeffery's Conjecture 1, M(n,j) = C(j, ⌊j/2⌋) for j ≤ 2n+1 (188 lines)
+- **Statement:** that claim plus pointwise row convergence.
+- **Fidelity: partial.** The site record lists Conjectures 1, 2 and 3; 2 (row g.f.s) and 3 (column g.f.s) are not stated, and the docstring admits it.
+- **Novelty: known and trivial.** A001405 already records (Adamson 2011, corrected 2012) that a(n) = (M^n)_{1,1} for the tridiagonal matrix with a single 1 on the diagonal. B_n is its (n+1)×(n+1) truncation, and closed walks of length ≤ 2n+1 never reach the cut.
+- **Predicted verdict: AT RISK (known / partial).**
+
+### oeis-a371195: Parekh et al., #{nonsingular Weierstrass equations over F_q} = q^5 − q^4 (238 lines)
+- **Statement:** for every finite field F, `Nat.card {W // W.IsElliptic} = q^5 − q^4`.
+- **Fidelity:** faithful. Equations are counted, not curves, and nonsingular means Δ ≠ 0. This holds in every characteristic, including 2 and 3.
+- **Novelty:** classical.
+  - The proof's bijection (a singular equation ↔ its unique singular point and a₁, a₂, giving q⁴ singular equations) is elementary.
+  - The count also follows from the mass formula: the transformation group has order (q−1)q³, and Σ_E 1/#Aut(E) = q.
+  - Both are standard in the point-counting literature (e.g. Howe 1993, Lenstra 1987 for short forms).
+- **Predicted verdict: AT RISK (known).**
+
+### oeis-a328196: Sloane's formulas for the first differences of A328190 (316 lines)
+- **Statement:**
+  - A lexicographically earliest admissible sequence exists.
+  - For every such f, the four formulas for f(n+1) − f(n) hold, with Sloane's offsets and ranges.
+- **Fidelity:** good, with one point to explain.
+  - `Admissible` also requires the first differences to be pairwise distinct. The OEIS name does not say this, but without it the earliest sequence would begin 1, 3, 5, not 1, 3, 7. The docstring argues this, and the check against 20000 terms backs it.
+  - The binary condition "ends in an odd number of 0's" is rendered as Odd(v₂(t)).
+- **Novelty:** strong. Sloane wrote in A328190 (Nov 2019) that S satisfies the constraints but "this is not yet a proof that S IS the lexicographically earliest such sequence". The proof supplies exactly that minimality (`cover`, `minimal`, `S_min`, `uniq`). It also settles the parallel A328190 conjecture, which has no proof on the site.
+- **Predicted verdict: LIKELY CONFIRMED.** This is the strongest of both batches.
+
+---
+
+## Combined ranking across both batches (most likely to be confirmed)
+
+1. **oeis-a328196**: proves the lexicographic minimality that Sloane explicitly said was missing (A328190, Nov 2019), so it settles a named open conjecture with a real argument.
+2. **oeis-a341261**: Kimberling's gap conjecture for the Wythoff ceiling array, proved by a substitution-coding argument and the first of our two Wythoff proofs. The reviewer needs to rule out a Walnut-era prior proof.
+3. **oeis-a145053**: faithful (the typo is read the right way), a substantive structural proof, and the sibling A145052 is already confirmed.
+4. **oeis-a291834**: De Vlieger's conjectures 1 and 2 on the record positions of A252665. Faithful, elementary but new, and the hedged conjectures 3 and 4 are rightly left out.
+5. **oeis-a293756**: Pomerance's unproved remark (k-tuple ⇒ infinite), done with a genuine admissibility argument (quadratic nonresidue choice). The reviewer must accept that it is more than a "Dickson remark".
+6. **oeis-a351899**: faithful and stronger than the weaker reading, elementary, and no prior proof is known.
+7. **oeis-a369802**: faithful (the CA rule is transcribed, the data checked), no prior proof, and no twin.
+8. **mo-456138**: faithful (the natural-subtraction loophole was checked numerically). It depends on nobody in the unread MO thread having already given the bijection.
+
+Next in line: a341262 (sound, but a twin of our own a341261), a124254 (Kruskal 2008 check), a363321 and a228781 (both confirmable as "routine", but short classical arguments), a220672 and a308605 (UNCLEAR).
+
+**Summary for batch 2:**
+- 8 of 27 are rated LIKELY CONFIRMED: a328196, a341261, a291834, a293756 and a369802, which are the strong ones; a341262, which is twin-discounted; and a363321 and a228781, which are routine and could be called trivial or classical.
+- 2 are UNCLEAR: a220672 and a308605.
+- 17 are likely to come back as known, trivial, twin or partial:
+  - **Twins of earlier proofs by other users the same day:** a372864, a392135, a268317, a358654.
+  - **Known:** a237590 (AlphaProof Nexus), a195204 (Sokal–Zeng), a365093 (refuted by its own data), a371195 (classical count), a161894 (Ramanujan, plus a reinterpreted claim), a054394 (Barcucci et al., plus a program used as definition).
+  - **Trivial or finite:** a322286, a385591, a387331, a167509, a239275, a296361.
+  - **Partial and known:** a205573.
+
+Across both batches, the confirmable core is roughly 10 of 40.
