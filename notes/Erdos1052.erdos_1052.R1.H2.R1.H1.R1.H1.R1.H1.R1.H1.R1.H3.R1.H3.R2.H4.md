@@ -8,7 +8,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
   tree of reductions of Erdős Problem #1052 (finiteness of unitary perfect numbers).
 - Lease id: `78ed79c7-f668-4201-8d93-45b97ccff236`
 - Branch: `oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4` on the owner fork
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/54728 (verdict pending)
 - File: `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4.lean`
 
 ## Statement
