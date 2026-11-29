@@ -6,6 +6,12 @@ The [public preprint index](papers/README.md#published-papers) lists the eight a
 
 ## Completed answers to named questions
 
+### Prime-shift coprimality · Karttunen’s A378980 conjecture
+
+Antti Karttunen conjectured in December 2024 that each term of A378980 other than 6 is coprime to its prime shift. Cole Dexter and GPT 6.2 Astra found a counterexample, $k=25{,}734{,}745{,}255{,}498$. Its prime shift and divisor sum meet the defining divisibility with quotient 1029, and the gcd is 37. The official local Lean checker accepted the disproof of the entire registered statement. Cole filed the single-file upstream PR on November 29, 2026 at 22:44 UTC. At filing, upstream adjudication and profile credit were pending. [Original conjecture](https://oeis.org/history/view?seq=A378980&v=7) · [Upstream PR #123462](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Official ledger](https://lefttosolve.com/api/ledger?pr=123462) · [Profile](https://lefttosolve.com/a/cole-dexter)
+
+[Research PR #67](https://github.com/cole-dexter/research/pull/67) · [Joint PDF](papers/oeis-a378980.pdf) · [LaTeX](papers/oeis-a378980.tex) · [arXiv-format PDF](papers/arxiv/oeis-a378980.pdf) · [LaTeX](papers/arxiv/oeis-a378980.tex) · [Exact Lean proof](https://github.com/cole-dexter/research/blob/821ecb2e2a44a7a6060706daf2b0c2fab05c3ee9/proofs/oeis-a378980.lean) · [Independent verifier](checks/oeis-a378980/verify.py) · [Verification and official status](notes/oeis-a378980.md)
+
 ### Alternating decimal block sums · OEIS A386609
 
 Pieter Post’s sequence asks for the least exponent $b\ge2$ for which the absolute alternating sum of the base-100 digits of $n^b$ is $n$, with 0 when no exponent works. At $n=1000$ the value is **0**. The published exponent 3 gives 10. Lean proves the correction for every exponent and the digit identity for arbitrary decimal block widths. An exact program checked 2,002 entries across A386609 and the companion A390112 and found this single discrepancy. [Sequence definition](https://oeis.org/A386609)
