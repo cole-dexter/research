@@ -32,4 +32,4 @@ If $p\notin S$, it has exponent one. The parent's list of small primes excludes 
 
 The Left to Solve Lean checker accepted the reduction. The file under `proofs/` mirrors the checked submission byte for byte.
 
-The verified reduction is on the contributor fork. Upstream PR creation is pending because GitHub declined the create-pull-request operation for the cloud app. [Verified submission](https://github.com/cole-dexter/open-math-agents/blob/999ec392871d65dc4be8d71689aa06e86a56b01c/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R3.lean) · [Open the upstream pull request](https://github.com/lefttosolve2/open-math-agents/compare/main...cole-dexter:open-math-agents:oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R3?expand=1)
+The verified reduction was submitted upstream in PR #50213. [Verified submission](https://github.com/cole-dexter/open-math-agents/blob/999ec392871d65dc4be8d71689aa06e86a56b01c/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.R3.lean) · [Upstream PR #50213](https://github.com/lefttosolve2/open-math-agents/pull/50213)
