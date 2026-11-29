@@ -121,6 +121,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1` and its 13 children (4 child reductions, 9 cube proofs) | cube tree | all verified; NOT submitted: another contributor opened a reduction with the same id (upstream PR 68191); comparing hypotheses before renaming to R2 or attaching under theirs |
 | [#71910](https://github.com/lefttosolve2/open-math-agents/pull/71910) | `oeis-a345652` | ROOT proof (open problem) | open; competing PR 70661 by another contributor was opened 07:14 UTC (ours 07:34 UTC), written independently |
+| [#72594](https://github.com/lefttosolve2/open-math-agents/pull/72594) | `oeis-a301483` | ROOT proof (open problem) | open; verified locally against the statement of upstream PR 18494 (another contributor's, passed but unmerged); will be rejected by lint until that statement merges, then needs a branch update to re-run; an earlier proof PR 39257 by another contributor is in the same position |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
