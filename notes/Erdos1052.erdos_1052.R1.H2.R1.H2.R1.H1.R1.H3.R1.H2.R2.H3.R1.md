@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Reduction id: `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1` (file `reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1.lean`)
 - Lease id: `a3aa2f22-e540-4106-8fb3-ac98a9901b8d`
 - Proof branch: `oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1`
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/50330 (verdict pending)
 
 ## Setting
 
