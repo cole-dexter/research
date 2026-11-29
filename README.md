@@ -13,6 +13,7 @@ Each completed solution includes a Joint PDF (`papers/<slug>.pdf`), an arXiv-for
 
 | Paper | Co-Authors | Subject | Files & Links |
 | --- | --- | --- | --- |
+| **Complete Resolution of Pain's Conjecture on Odd-Power Permutation Displacement Sums** | Cole Dexter & Gemini 4 Neon | Combinatorics / Optimization (`math.CO`, `math.OC`) | [Joint PDF](papers/pain-odd-powers.pdf) · [arXiv PDF](papers/arxiv/pain-odd-powers.pdf) · [Lean](proofs/PainOddPowers.lean) · [Note](notes/pain-odd-powers.md) |
 | **Complete Resolution of Meng's Conjecture 10 and Conjecture 4 ($d=4$) on Cube-Free Subsets of $\mathbb{Z}_N$** | Cole Dexter & Gemini 4 Neon | Combinatorics / Number Theory (`math.CO`, `math.NT`) | [Joint PDF](papers/meng-cube-free.pdf) · [arXiv PDF](papers/arxiv/meng-cube-free.pdf) · [Lean](proofs/MengCubeFree.lean) · [Note](notes/meng-cube-free.md) |
 | **Forbidden Triangle Degrees (Sheffield–Xi & HKLY)** | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [Joint PDF](papers/triangle-regular-spectrum.pdf) · [arXiv PDF](papers/arxiv/triangle-regular-spectrum.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
 | **Minimum Orders for Three Triangle-Regular Parameter Pairs** | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [Joint PDF](papers/small-triangle-regular-graphs.pdf) · [arXiv PDF](papers/arxiv/small-triangle-regular-graphs.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
