@@ -1,0 +1,96 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs}
+\usepackage[letterpaper,textwidth=5.85in,textheight=8.40in,centering]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Fifteen marks suffice for five cyclic difference covers},
+ pdfauthor={Cole Dexter and GPT 6.2 Astra},pdfsubject={Difference bases in finite cyclic groups}}
+\newtheorem{theorem}{Theorem}
+\title[Fifteen-mark cyclic difference covers]{Fifteen marks suffice for five\texorpdfstring{\\}{ }cyclic difference covers}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\date{November 28, 2026}
+\subjclass[2020]{05B10, 11B13}
+\keywords{Difference cover, difference basis, finite cyclic group}
+\begin{document}
+\begin{abstract}
+For each $n$ in $\{164,165,167,169,171\}$ we construct a set of fifteen residues modulo $n$ whose ordered differences represent every residue. These witnesses save one mark in each of the five rows of Savard's 2015 table. The elementary counting lower bound is fourteen throughout. We give the sets, the complete distributions of their nonzero difference multiplicities, and independently replayable Lean certificates.
+\end{abstract}
+\maketitle
+
+\section{Five upper bounds}
+Put $C_n=\mathbb Z/n\mathbb Z$. A \emph{difference cover}, also called a \emph{difference basis}, is a subset $D\subseteq C_n$ satisfying
+\[
+ D-D=\{x-y:x,y\in D\}=C_n .
+\]
+Write $\Delta(C_n)$ for the minimum possible cardinality of $D$.
+Equivalently, place the marks of $D$ on a circle of $n$ equally spaced positions. Every directed displacement must occur between two marks.
+
+The exact minimum has been studied computationally for small abelian groups \cite{haanpaa}, and general bounds for cyclic groups are given in \cite{bg}. Appendix~A of Savard's thesis \cite{savard} lists explicit covers for orders exceeding 128, including 16-mark sets at each of the five orders examined here.
+
+\begin{theorem}\label{thm:five}
+For $n\in\{164,165,167,169,171\}$ one has
+\[
+ 14\le \Delta(C_n)\le15.
+\]
+\end{theorem}
+
+\begin{proof}
+A set of $k$ elements yields $k(k-1)$ ordered differences $x-y$ with $x\ne y$. Every nonzero residue must occur among these, so $n-1\le k(k-1)$. At $k=13$ this permits only $n\le157$, which proves the lower bound. For the upper bound take the row of Table~\ref{tab:marks} for the chosen $n$. Its fifteen entries are distinct. The enumeration in Table~\ref{tab:counts}, described below, shows that all $n-1$ nonzero residues occur. The remaining residue is $x-x$ for any mark $x$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Representatives of the five covers in $[0,n-1]$.}\label{tab:marks}
+\centering\small
+\begin{tabular}{@{}r@{\quad}l@{}}
+\toprule
+$n$ & Marks\\
+\midrule
+164 & $2,20,28,51,57,66,71,87,90,131,132,134,144,148,159$\\
+165 & $3,13,15,18,58,63,75,81,94,119,127,128,141,148,152$\\
+167 & $4,32,58,62,70,83,103,105,116,123,132,133,139,142,147$\\
+169 & $1,2,3,6,13,22,31,39,44,66,100,117,123,132,146$\\
+171 & $0,1,4,16,38,43,57,64,85,95,114,139,152,163,169$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multiplicities and symmetries}
+For $r\ne0$ define $h_D(r)=\#\{(x,y)\in D^2:x-y=r\}$ and put $N_j=\#\{r\ne0:h_D(r)=j\}$. For any row of Table~\ref{tab:marks}, initialize $n$ counters to zero. For each ordered pair of distinct entries $x,y$, increment the counter at the least nonnegative residue of $x-y$. Counting the positive entries of each size in the resulting array gives Table~\ref{tab:counts}.
+
+\begin{table}[ht]
+\caption{Numbers of nonzero residues of each positive multiplicity.}\label{tab:counts}
+\centering
+\begin{tabular}{@{}r@{\qquad}rrrr@{\qquad}r@{}}
+\toprule
+$n$ & $N_1$ & $N_2$ & $N_3$ & $N_6$ & $\sum_{j>0}N_j$\\
+\midrule
+164 & 122 & 35 & 6 & 0 & 163\\
+165 & 120 & 42 & 2 & 0 & 164\\
+167 & 124 & 40 & 2 & 0 & 166\\
+169 & 132 & 30 & 6 & 0 & 168\\
+171 & 144 & 18 & 6 & 2 & 170\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All other positive multiplicities have count zero. In each row
+$\sum jN_j=15\cdot14=210$. The last column equals $n-1$, giving the coverage test in Theorem~\ref{thm:five}.
+
+Two rows can be recovered from small sets of generators. In $C_{169}$ take the orbits of $1,2,3,6,13$ under multiplication by $22$. Each orbit has three elements. In $C_{171}$ take the orbits of $0,1,38,57,114$ under multiplication by $4$. Their sizes are $1,9,3,1,1$, respectively. Searching unions of such orbits gave the two corresponding rows. For the remaining orders the search varied one mark at a time and scored the number of missing cyclic distances. The finite witnesses suffice for the proof independently of the search.
+
+\section{Formal verification}
+The \href{https://github.com/cole-dexter/research/blob/31b4133cc774a74963a698ccfc7ebc6d30d53baf/proofs/CyclicDifferenceCovers.lean}{versioned Lean source} contains Table~\ref{tab:marks} as five lists of elements of \texttt{Fin}~$n$. The checker searches for an ordered pair for each of the $n$ residues. Its soundness theorem, \texttt{checkCover\_sound}, produces the required witnesses. The five closed computations also certify the length and distinctness of the lists. The theorem \texttt{countingBound} proves the lower-bound inequality for every positive modulus. The file imports the standard library of Lean~4.33.1 and can be checked with
+\begin{center}\small\ttfamily lean -DwarningAsError=true proofs/CyclicDifferenceCovers.lean\end{center}
+
+The remaining question at each of the five orders is whether a 14-mark cover exists. The counting argument leaves each such order possible, and the witnesses above settle the 15-mark upper bounds.
+
+\begin{thebibliography}{9}
+\bibitem{bg} T.~O. Banakh and V.~M. Gavrylkiv, \href{https://doi.org/10.1142/S0219498819500816}{Difference bases in cyclic groups}, \emph{J. Algebra Appl.} \textbf{18} (2019), 1950081.
+\bibitem{haanpaa} H.~Haanp\"a\"a, \href{https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html}{Minimum sum and difference covers of abelian groups}, \emph{J. Integer Seq.} \textbf{7} (2004), Article 04.2.6.
+\bibitem{savard} A.~Savard, \href{https://adamsavard.com/static/html/UndergradThesis.pdf}{\emph{Difference Covers}}, undergraduate thesis, March 6, 2015, Appendix~A.
+\end{thebibliography}
+\end{document}

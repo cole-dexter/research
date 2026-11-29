@@ -1,5 +1,7 @@
 # Fifteen marks suffice for five cyclic difference covers
 
+[Download the PDF](five-cyclic-difference-covers.pdf) · [LaTeX source](five-cyclic-difference-covers.tex)
+
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 ## Abstract

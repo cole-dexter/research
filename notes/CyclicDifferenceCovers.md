@@ -1,5 +1,7 @@
 # Five 15-mark cyclic difference covers
 
+[Download the PDF](../papers/five-cyclic-difference-covers.pdf) · [LaTeX source](../papers/five-cyclic-difference-covers.tex)
+
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 Let Δ(n) denote the minimum number of marks in a subset D of the cyclic group of order n such that D − D contains every residue. We give 15-mark covers for n = 164, 165, 167, 169 and 171. In each case our witness uses one fewer mark than the corresponding entry in Appendix A of Adam Savard’s 2015 thesis. [Savard, *Difference Covers*](https://adamsavard.com/static/html/UndergradThesis.pdf)
