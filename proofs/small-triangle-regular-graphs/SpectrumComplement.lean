@@ -1,5 +1,8 @@
 import SpectrumBlocks
 
+/-! Complementation of regular neighborhood systems on isolated blocks.
+Co-authors and owners: Cole Dexter and GPT 6.2 Astra. -/
+
 namespace TriangleRegular
 open Finset
 variable {V : Type*} [DecidableEq V]

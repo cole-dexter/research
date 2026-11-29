@@ -1,6 +1,9 @@
 import SpectrumComplement
 import TriangleGraph
 
+/-! Triangle deficits in a graph and its complement on a block.
+Co-authors and owners: Cole Dexter and GPT 6.2 Astra. -/
+
 namespace TriangleRegular
 open Finset SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -62,29 +65,13 @@ theorem induced_complement_deficit {r c k : ℕ} (H : Finset V) (reg : IsTriangl
     (inside : ∀ x∈H, closedRow G x⊆H) (holes : ∀ x∈H,(H\closedRow G x).card=k) :
     let J := (G.induce (H : Set V))ᶜ
     (∀ x,J.degree x=k) ∧ ∀ x,2*(r.choose 2-c)+2*(k.choose 2-trianglesAt J x)=r*k := by
-  let J := (G.induce (H : Set V))ᶜ
-  let A := antiRows (closedRow G) H
-  let e := Function.Embedding.subtype (·∈(H : Set V))
-  have map_eq (x : (H : Set V)) : (closedRow J x).map e=A (e x) := map_anti_closed G H x
-  have self (v : V) : v∈closedRow G v := mem_insert_self _ _
-  have deg (x : (H : Set V)) : J.degree x=k := by
-    have eq := congrArg card (map_eq x)
-    rw [card_map,card_closedRow] at eq
-    change J.degree x+1=(antiRows (closedRow G) H x.val).card at eq
-    rw [anti_card self x.property,holes x.val x.property] at eq
-    omega
-  refine ⟨deg,?_⟩
+  obtain ⟨degree,counts⟩ := induced_complement_counts G H holes
+  refine ⟨degree,?_⟩
   intro x
-  have data := complement_defect_identity self (fun a b => closedRow_symm G b a)
-    (fun a _ => regular_card G reg a) holes inside x.property
+  have all := complement_defect_identity (rows:=closedRow G) (fun v => mem_insert_self v _)
+    (fun a b => closedRow_symm G b a) (fun v _ => regular_card G reg v) holes inside x.property
   have left : missing (closedRow G) (closedRow G x.val)=2*(r.choose 2-c) := regular_missing G reg _
-  have mapped := map_missing e (closedRow J) A map_eq (closedRow J x)
-  rw [map_eq] at mapped
-  have right : missing (closedRow J) (closedRow J x) = 2*(k.choose 2-trianglesAt J x) :=
-    closedRow_missing J k deg x
-  rw [left] at data
-  change 2*(r.choose 2-c)+missing A (A (e x))=r*k at data
-  rwa [mapped,right] at data
+  rwa [left,counts x] at all
 
 /-- Whole-graph form of the complement formula. -/
 theorem complement_deficit {r c k : ℕ} (reg : IsTriangleRegular G r c)
