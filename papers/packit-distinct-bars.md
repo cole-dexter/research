@@ -1,5 +1,9 @@
 # Perfect PackIt! games beyond the horizontal-bar threshold
 
+[Public preprint (PDF)](packit-distinct-bars.pdf) · [LaTeX source](packit-distinct-bars.tex)
+
+[arXiv-format manuscript (PDF)](arxiv/packit-distinct-bars.pdf) · [arXiv-format LaTeX source](arxiv/packit-distinct-bars.tex)
+
 Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
 **Theorem.** Let $w$ be a positive board width and put $q=\lfloor w/2\rfloor$. A perfect PackIt! game exists for every positive height
