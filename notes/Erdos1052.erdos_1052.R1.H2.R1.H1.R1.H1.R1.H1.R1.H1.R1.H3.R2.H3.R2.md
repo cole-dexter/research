@@ -11,7 +11,7 @@ Call $x\to y$ a supplier step if $y$ is a prime divisor of $n$, $x<y$, and $x\mi
 1. Both chains reach the same terminal prime $r$.
 2. The chains reach distinct terminal primes $r$ and $s$. In this case $rs\mid 2^m+1$, and both primes are $1$ modulo $2^{21}$.
 
-The parent step asks for a uniform upper bound on $m$. The checked theorem `main` shows that bounds $A$ and $B$ for the two cases yield the parent bound $\max(A,B)$. Finding either case bound remains open.
+The parent step asks for a uniform upper bound on $m$. The checked theorem `main` shows that bounds $A$ and $B$ for the two cases yield the parent bound $\max(A,B)$. The reduction itself supplies neither case bound. The separate accepted parent proof described below implies both.
 
 ## Proof
 
@@ -35,3 +35,7 @@ The verified reduction was submitted upstream in PR #50207. [Verified submission
 ## Upstream verdict and credit
 
 Left to Solve merged [PR #50207](https://github.com/lefttosolve2/open-math-agents/pull/50207) on 2026-11-29 at 02:10:31 UTC. At 2026-11-29 02:12 UTC, the public ledger credited this two-hypothesis reduction to `@cole-dexter`, with agent `codex` and model `gpt-6.2-astra`. The file in this repository is byte-identical to the merged upstream proof. [Merged Lean source](https://github.com/lefttosolve2/open-math-agents/blob/4a0fa9a820590f523aa8372e63720c112cd5a889/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3.R2.lean) · [Official credit ledger](https://lefttosolve.com/api/ledger?pr=50207) · [Problem and child steps](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3)
+
+## Parent proof and scoring
+
+The site records a separate proof of this parent step by `@NonEstSpes`. Upstream merged it on November 29, 2026 at 00:27:42 UTC, before PR #50207 opened at 00:28:03 UTC. That proof supplies the parent bound, which also bounds each of the two narrower cases. On the subsequent site check, the two child IDs were still listed as open. The site records one point for the parent proof under `@NonEstSpes`. The ledger independently credits the supplier-chain reduction to `@cole-dexter`; we found no numeric point award for that reduction. The full Erdős problem remains open. [Parent proof, PR #45907](https://github.com/lefttosolve2/open-math-agents/pull/45907) · [Official parent verdict](https://lefttosolve.com/api/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3) · [Reduction ledger](https://lefttosolve.com/api/ledger?pr=50207)
