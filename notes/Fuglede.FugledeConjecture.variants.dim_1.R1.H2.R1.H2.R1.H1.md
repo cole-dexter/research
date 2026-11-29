@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `Fuglede.FugledeConjecture.variants.dim_1` (Fuglede's spectral set conjecture in dimension 1; OPEN)
 - Lease: none
 - Proof branch: `oma/Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1` (file `proofs/Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/52050 (verdict pending)
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/52050 — MERGED upstream on 2026-11-29 02:54 UTC
 - Root closed by this step? No. The root is an open problem. This step is a known auxiliary theorem.
   Its sibling `H2` in the same reduction, and other steps higher in the tree, are still unproved.
   Nothing here is a claim about Fuglede's conjecture itself.

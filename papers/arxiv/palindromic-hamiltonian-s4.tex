@@ -22,7 +22,7 @@ There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ wh
 \maketitle
 
 \section{The count}
-For a word $w=(g_1,\ldots,g_\ell)$ over a group $G$, put $p_0=1$ and $p_i=p_{i-1}g_i$. The word is \emph{Hamiltonian} if $p_0,\ldots,p_\ell$ list every element of $G$ exactly once. It is \emph{palindromic} if $g_i=g_{\ell+1-i}$ for every $i$. Kagey asked for the number of such words in $S_4$, following a count of $12$ in $S_3$. He also asked how many remain after identifying words under the coordinatewise action of group automorphisms~\cite{kagey}. The starting partial product is fixed at the identity throughout.
+For a word $w=(g_1,\ldots,g_\ell)$ over a group $G$, put $p_0=1$ and $p_i=p_{i-1}g_i$. The word is \emph{Hamiltonian} if $p_0,\ldots,p_\ell$ list every element of $G$ exactly once. It is \emph{palindromic} if $g_i=g_{\ell+1-i}$ for every $i$. Kagey asked for the number of such words in $S_4$, following a count of $12$ in $S_3$. In a later comment, he asked how many remain after identifying words under the coordinatewise action of group automorphisms~\cite{kagey}. The starting partial product is fixed at the identity throughout.
 
 \begin{theorem}\label{thm:total}
 The number of palindromic Hamiltonian words in $S_4$ is $764{,}135{,}616$. The number up to automorphisms of $S_4$ is $31{,}838{,}984$. For a prescribed nonidentity terminal permutation the counts are given in Table~\ref{tab:terminal}.
@@ -44,7 +44,7 @@ Double transposition & 3 & 31,469,376 & 94,408,128\\
 \end{table}
 
 \section{Peeling equal outside letters}
-Fix a finite group $G$. For $S\subseteq G$ and $x,y\in G$, let $C_k(S;x,y)$ count palindromic words of length $2k+1$ whose walk from $x$ ends at $y$ and visits exactly $S$ without repetition. Whenever $x,y$ are not distinct members of $S$, put $C_k(S;x,y)=0$.
+Fix a finite group $G$. For $S\subseteq G$ and $x,y\in G$, let $C_k(S;x,y)$ count palindromic words of length $2k+1$ whose walk from $x$ ends at $y$ and visits exactly $S$ without repetition. If $x=y$ or either endpoint lies outside $S$, put $C_k(S;x,y)=0$.
 
 \begin{proposition}\label{prop:rec}
 For distinct $x,y\in S$ one has
@@ -65,7 +65,7 @@ Left translation preserves step labels. Hence we may normalize the first endpoin
 
 The two programs use opposite conventions for composing permutations. Inversion is an isomorphism from a group to its opposite and preserves cycle type in $S_4$, so the conventions give identical counts in each class.
 
-The program enumerates permutations in lexicographic one-line order, choosing the least permutation in each class. It encodes $S$ by a 24-bit mask. For each terminal class and each first letter it precomputes the permutation of bits induced by the translation and conjugation just described. A table caches each reachable count by the pair consisting of the terminal class and the mask with its constant identity bit omitted. At a two-vertex state the return value is one by~\eqref{eq:base}. Each recursion removes two vertices. With the four terminal representatives as roots the calculation visits $1{,}755{,}798$ distinct states of size greater than two and gives Table~\ref{tab:terminal}. Each Hamiltonian word has twelve independent positions in its palindromic step list, and no position can contain the identity. Thus $23^{12}<2^{64}$ bounds the total, all subproblem counts and the partial sums in the calculation.
+The program enumerates permutations in lexicographic one-line order, choosing the least permutation in each class. It encodes $S$ by a 24-bit mask. For each terminal class and each first letter it precomputes the permutation of bits induced by the translation and conjugation just described. A table caches each reachable count by the pair consisting of the terminal class and the mask with its constant identity bit omitted. At a two-vertex state the return value is one by~\eqref{eq:base}. Each recursion removes two vertices. With the four terminal representatives as roots the calculation visits $1{,}755{,}798$ distinct states of size greater than two and gives Table~\ref{tab:terminal}. The first twelve letters determine a length-23 palindrome, and a Hamiltonian word contains no identity letter. Thus $23^{12}<2^{64}$ bounds the total, all subproblem counts and the partial sums in the calculation.
 
 \section{Independent enumeration from the middle}
 For an independent check, fix the middle letter $h$. Translate the two central vertices to $1,h$, and grow the word outward. If the current left and right vertices are $a,b$, choosing an unused new left vertex $v$ forces the common new letter to be $v^{-1}a$. Consequently the new right vertex is $z=bv^{-1}a$. Make this extension exactly when $z$ is unused and $v\ne z$. After eleven extensions the walk covers $S_4$. If its final boundary vertices before translation are $a',b'$, its rooted terminal product is $(a')^{-1}b'$.
@@ -89,7 +89,7 @@ Double transposition & 0 & 14,215,808 & 17,253,568 & 0\\
 \caption{Counts for one specified middle letter and a terminal ranging over a class. One-cycles are suppressed in the column headings.}\label{tab:middle}
 \end{table}
 
-The zero entries follow from sign, since the sign of every paired letter occurs twice. There is a second check on the entries. Close the path by appending the inverse of its terminal product as a last step. In the resulting cyclic word the middle and closing positions are opposite, and the reflection through them fixes the cyclic order of letters up to reversal. Cutting at the other fixed position exchanges the middle and closing letters, then a translation restores the initial vertex to $1$. This operation is involutive on rooted step words and preserves Hamiltonicity. Inversion preserves cycle type in $S_4$, so the table becomes symmetric after each row is multiplied by its class size. The middle-edge program also reproduces the counts $1$ for $S_2$ and $12$ for $S_3$.
+The zero entries follow from sign, since the sign of every paired letter occurs twice. For a second check, write the palindrome as $u h u^{R}$, where $u^{R}$ is the reversal of $u$, and append the letter $c$ inverse to the terminal product. This closes the Hamiltonian path into a cycle. Deleting the edge labelled $h$ at the middle position and starting immediately after it gives the palindrome $u^{R}c u$. Left translation restores the initial vertex to $1$ and preserves the step labels. The new terminal product is $h^{-1}$, so the same operation recovers $u h u^{R}$. Inversion preserves cycle type in $S_4$, so the table becomes symmetric after each row is multiplied by its class size. The middle-edge program also reproduces the counts $1$ for $S_2$ and $12$ for $S_3$.
 
 \section{Automorphism orbits}
 An automorphism fixing a word fixes its partial products. For a Hamiltonian word these run through the whole group, so its stabilizer is trivial. Every orbit therefore has size $|\Aut(G)|$.
@@ -114,9 +114,9 @@ as co-authors and owners.
 \bibitem{kagey}
 P. Kagey, \emph{Counting Palindromic Hamiltonian sequences on $S_4$},
 Mathematics Stack Exchange, June 13, 2020.
-\url{https://math.stackexchange.com/q/3717562}.
+\url{https://math.stackexchange.com/q/3717562}. See also the author's \href{https://math.stackexchange.com/questions/3717562/#comment9281121_3717562}{comment of April~22, 2022}.
 \bibitem{archive}
 C. Dexter and GPT 6.2 Astra, \emph{Palindromic Hamiltonian words in the symmetric group on four letters}, computational and formal proof archive.
-\url{https://github.com/cole-dexter/research/pull/15}.
+\href{https://github.com/cole-dexter/research/blob/45f9e3a3bbc1d4d752535377cdea5f56e67d647f/notes/palindromic-hamiltonian-s4.md}{Versioned sources, outputs, and reproduction instructions}.
 \end{thebibliography}
 \end{document}

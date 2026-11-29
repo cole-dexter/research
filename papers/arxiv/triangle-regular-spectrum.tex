@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{5.85in}
+\setlength{\oddsidemargin}{.325in}
+\setlength{\evensidemargin}{.325in}
+\addtolength{\textheight}{.6in}
+\addtolength{\topmargin}{-.22in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dd}{\delta}
+\title[Forbidden triangle degrees]{Forbidden triangle degrees at deficits of order \texorpdfstring{$r^{3/2}$}{r to the three halves}}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 05C35; Secondary 05C07}
+\keywords{Regular graphs, triangle degree, induced neighborhoods, spectrum}
+\hypersetup{pdftitle={Forbidden triangle degrees at deficits of order r to the three halves},pdfsubject={Combinatorics (math.CO)},pdfkeywords={math.CO, combinatorics, extremal graph theory, triangle-regular graphs},pdfauthor={Cole Dexter}}
+\begin{document}
+\begin{abstract}
+Let $\spec(r)$ consist of the integers $c$ for which some finite nonempty $r$-regular graph has exactly $c$ triangles at every vertex. For all sufficiently large $r$, the smallest $c\in\{0,\ldots,\binom r2\}$ outside $\spec(r)$ has deficit $\binom r2-c$ of order $r^{3/2}$, answering a question of Sheffield and Xi for unrestricted graphs. For $r>0$, if $\dd=\binom r2-c$ is realized, then $2\dd$ lies at most $128(1+\lfloor\dd/r\rfloor)^2$ below some multiple of $r$. When this upper bound is smaller than $r$, the sharp bound is $0\le rx-2\dd\le x(x-1)$ with $x=\lceil2\dd/r\rceil$. Closed neighborhoods with large overlap form equivalence classes. Counting missing edges in a class shows why the integer multiple arises. Explicit forbidden values interlace with Cartesian-product examples. At the centers of the narrow bands, every connected realization is a balanced complete multipartite graph. For each sufficiently narrow band of index $k\ge2$, we exclude positive offsets below $k$ and characterize when offset $k$ occurs. For one family in the fifth band we give separate congruence criteria for unrestricted graphs and abelian Cayley graphs. For infinitely many degrees the parameters force every realization to lack vertex transitivity.
+\end{abstract}
+\maketitle
+\section{The unrestricted spectrum}
+All graphs are finite, simple and nonempty. A graph is $(r,c)$-triangle-regular when every vertex has degree $r$ and lies in exactly $c$ triangles. Equivalently, every open neighborhood induces $c$ edges. Write $B_r=\binom r2$ and $\spec(r)=\{c:\text{an $(r,c)$-triangle-regular graph exists}\}$. A connected component preserves both parameters, so restricting existence to connected graphs gives the same set.
+
+Caro, Lauri, Mifsud, Yuster and Zarb proved that every integer $0\le c\le r^2/2-5r^{3/2}$ is realized~\cite[Theorem~14(i)]{Caro}. Sheffield and Xi obtained a nonexistence interval immediately below $B_r$, and narrow bands for abelian Cayley graphs. They asked in \cite[\S1.1]{SX} whether some $c=B_r-\Omega(r^{3/2})$ is missing among arbitrary graphs and whether the remaining interval has a single threshold. More recently, Hak, Kozerenko, Lohvynov and Yarosh obtained exact restrictions near the maximum and characterized several Tur\'an graphs~\cite{HKLY}. We give a necessary band condition for arbitrary graphs and deduce missing values at the scale of the known existence bound.
+
+\begin{theorem}\label{thm:band}
+If $r>0$ and $c\in\spec(r)$, put $\dd=B_r-c$. There is an integer $x\ge0$ satisfying
+\[
+ 0\le rx-2\dd\le128\bigl(1+\lfloor\dd/r\rfloor\bigr)^2 .
+\]
+\end{theorem}
+\begin{theorem}\label{thm:missing}
+For every $r\ge4096$, put
+\[
+ t=\left\lfloor\frac{\sqrt r}{64}\right\rfloor,
+ \qquad D=\left\lfloor\frac{r(2t+1)}4\right\rfloor.
+\]
+Then $B_r-D\notin\spec(r)$, and $r\lfloor\sqrt r\rfloor/256\le D\le B_r$. In particular, if $c_{\min}(r)=\min(\{0,\ldots,B_r\}\setminus\spec(r))$, then
+\[
+ B_r-c_{\min}(r)=\Theta(r^{3/2}).
+\]
+\end{theorem}
+The doubled deficit makes the band condition integral for both parities of $r$. The proof uses neither a symmetry assumption nor a bound on the number of vertices.
+
+\section{Closed neighborhoods and their classes}
+Put $s=r+1$ and $S_v=N[v]$. Each row $S_v$ has $s$ elements. For rows set $d(u,v)=|S_u\setminus S_v|=s-|S_u\cap S_v|$. This is half of the symmetric-difference distance, and it satisfies the triangle inequality. Every missing edge in $S_v$ has both ends in $N(v)$, so there are exactly $\dd$ such edges. Consequently
+\begin{equation}\label{eq:loss}
+ \sum_{z\in S_v}d(v,z)=2\dd .
+\end{equation}
+Indeed, $d(v,z)=|S_v\setminus S_z|$ counts the nonneighbors of $z$ in $S_v$. Ben-Or, Coppersmith, Luby and Rubinfeld~\cite{BCLR} used an overlap-distance argument for translates of a group subset. We apply it to the rows of an arbitrary symmetric incidence relation. Sheffield and Xi derived their abelian-group estimate by Fourier analysis~\cite[\S4.2]{SX}.
+
+\begin{lemma}\label{lem:class}
+Suppose $100\dd\le s^2$ and set $A=\lfloor4\dd/s\rfloor$. The relation $u\sim v$ defined by $|S_u\cap S_v|>s/2$ is an equivalence relation. If $H$ is the class of $v$, then both $|S_v\setminus H|$ and $|H\setminus S_v|$ are at most $A$.
+\end{lemma}
+\begin{proof}
+For $p=|S_u\cap S_v|$, sum the triangle inequality $d(u,v)\le d(u,z)+d(z,v)$ over the common vertices $z$. Equation~\eqref{eq:loss} gives $p(s-p)\le4\dd$. If $p>s/2$, then $s-p\le8\dd/s$. Two successive related pairs therefore have endpoint distance at most $16\dd/s<s/2$. This proves transitivity. Reflexivity and symmetry follow from the definition.
+
+Each $z\in S_v\setminus H$ contributes at least $s/2$ to~\eqref{eq:loss}. Thus $|S_v\setminus H|\le4\dd/s$. To bound $H\setminus S_v$, count pairs $(z,w)$ with $z\in S_v$, $w\in S_z\setminus S_v$. By symmetry their number is $2\dd$. Each $w\in H\setminus S_v$ accounts for more than $s/2$ of the pairs because $|S_w\cap S_v|>s/2$. The bounds are integer-valued, so the floor is valid.
+\end{proof}
+
+\section{Counting the missing edges}
+For a vertex set $U$ write $m(U)$ for its number of unordered pairs of distinct nonadjacent vertices. Fix a class $H$, put $q=|H|$ and $M=m(H)$. For $v\in H$ let
+\[
+ X=S_v\cap H,\qquad Y=S_v\setminus H,\qquad Z=H\setminus S_v,
+ \qquad a=|Y|,\quad f=|Z|.
+\]
+Then $q+a=s+f$ and $a,f\le A$. Every $y\notin H$ has at most $A$ neighbors in $H$, since these are outside its own equivalence class.
+
+\begin{lemma}\label{lem:count}
+For every $v\in H$,
+\[
+ 0\le s a+M-\dd\le3A^2.
+\]
+If $3A^2<s$, then $a,f$ are constant on $H$, and $2M=qf$.
+\end{lemma}
+\begin{proof}
+The number of missing cross pairs from $X$ to $Y$ is $(s-a)a-e(X,Y)$, with $e(X,Y)\le aA$. Expanding $m(S_v)=\dd$ gives
+\[
+ sa+M-\dd=a^2+e(X,Y)-m(Y)+M-m(X).
+\]
+Here $m(Y)\le\binom a2\le a^2$. Every missing pair counted in $M-m(X)$ has an end in $Z$, and each such end misses at most $A$ vertices in $H$. Hence $0\le M-m(X)\le fA$. These estimates prove the first assertion.
+
+The terms $M$ and $\dd$ do not depend on $v$. If two outside counts $a$ in the same class differed, their multiples by $s$ would differ by at least $s$. They all lie in one interval of length $3A^2$. Thus $a$ is constant, and so is $f=q+a-s$. Each vertex of $H$ misses $f$ others there. Counting their incidences gives $2M=qf$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+Let $L=1+\lfloor\dd/r\rfloor$. If $r\le100L^2$, take $x=\lceil2\dd/r\rceil$, so $0\le rx-2\dd<r$. Otherwise $\dd<rL$, $100\dd<s^2$ and $A\le4L$. Also $3A^2\le48L^2< s$. Lemmas~\ref{lem:class} and~\ref{lem:count} apply. Write $E=sa+M-\dd$, so $0\le E\le3A^2$, and take $x=2a+f$. Substitution gives
+\[
+ 2\dd-rx=x+(f-a)f-2E.
+\]
+Since $x\le3A$ and $|(f-a)f|\le A^2$, the absolute error is at most $3A+7A^2\le124L^2$. To determine its sign, put $F=H\setminus S_v$ and let $e(F)$ denote the number of edges induced by $F$. Each vertex of $F$ misses $f$ vertices of $H$. Removing $F$ therefore removes $f^2-m(F)$ missing pairs, counting those internal to $F$ just once. This gives $m(X)=qf/2-f^2+m(F)$. The vertex $v\in X$ is adjacent to every vertex of $Y$, so there are at most $(s-a)a-a$ missing cross pairs. Bounding $m(Y)$ by $\binom a2$ and substituting $q=s+f-a$ gives
+\begin{equation}\label{eq:sharp}
+ 2\dd\le r(2a+f)-a(a+f+1)-2e(F).
+\end{equation}
+In particular $2\dd\le rx$.
+\end{proof}
+
+\begin{theorem}\label{thm:sharp}
+Put $L=1+\lfloor\dd/r\rfloor$. If $128L^2<r$ and $\dd$ is realized, then $x=\lceil 2\dd/r\rceil$ satisfies
+\[
+ 0\le rx-2\dd\le x(x-1).
+\]
+For every fixed $x\ge1$, each endpoint occurs for infinitely many degrees.
+\end{theorem}
+\begin{proof}
+For each class, the integer $2a+f$ places $r(2a+f)$ in the interval $[2\dd,2\dd+128L^2]$. Its length is less than $r$, so every class gives the same integer $x$. In particular, every exterior vertex has at most $x/2$ neighbors outside its own class, and hence in $H$. It follows that $2e(X,Y)\le ax$. The exact missing-pair count used above can be written as
+\[
+ rx-2\dd=af+2a^2-2a+2e(F)+2e(X,Y)-2m(Y).
+\]
+Use $2e(F)\le f(f-1)$ and $m(Y)\ge0$. The upper bound becomes $2af+4a^2-2a+f(f-1)$, at most $(2a+f)(2a+f-1)=x(x-1)$.
+
+For the endpoint $rx-2\dd=0$, take the complement of $m$ disjoint copies of $K_{x+1}$. Its degree is $(m-1)(x+1)$ and its deficit is $(m-1)\binom{x+1}{2}$. For the other endpoint use the complement of $m$ disjoint copies of $K_{x,x}$. Its degree is $2mx-x-1$. In the open neighborhood of a vertex, each of the other $m-1$ copies contributes $x^2$ missing edges, and none comes from its own copy. Thus $\dd=(m-1)x^2$, giving $rx-2\dd=x(x-1)$. Both families satisfy $128L^2<r$ for all sufficiently large $m$.
+\end{proof}
+
+\section{Missing values and realized neighbors}
+\begin{proof}[Proof of Theorem~\ref{thm:missing}]
+Write $z=\lfloor\sqrt r\rfloor$. Then $t=\lfloor z/64\rfloor\ge1$ and
+$32(t+1)\le64t\le z<64(t+1)\le128t$.
+As $4D\le r(2t+1)\le4D+3$, we have $rt\le2D$, which yields $rz\le256D$. Also $D\le rt\le B_r$, since $2t\le r-1$. The band half-width at $D$ is at most $128(t+1)^2\le r/8$. But $2D$ differs from the midpoint $r(t+1/2)$ by at most $3/2$, so it is at distance at least $r/2-3/2$ from any integer multiple of $r$. Theorem~\ref{thm:band} rules out $B_r-D$.
+
+The deficit of the smallest missing $c$ is at least $D$. On the other hand, the existence theorem of Caro et al.~\cite[Theorem~14(i)]{Caro} makes that deficit strictly less than $5r^{3/2}-r/2$. The two estimates give the stated order.
+\end{proof}
+\begin{corollary}\label{cor:interlace}
+If $k\ge0$ and $4096(k+1)^2\le r$, there is a forbidden deficit strictly between the two realized deficits $k(r-k)$ and $(k+1)(r-k-1)$.
+\end{corollary}
+\begin{proof}
+The Cartesian product $K_{r-k+1}\mathbin{\square} K_{k+1}$ is $r$-regular. The neighbors reached along each factor span a clique, and the two groups have no edges between them. Thus $c=\binom{r-k}2+\binom k2$ and the deficit is $k(r-k)$. The same argument with $k+1$ gives the other endpoint. These are the two-factor instances of the construction in~\cite[Theorem~14(i)]{Caro}.
+
+Take $D_k=rk+\lfloor r/4\rfloor$. It exceeds the first endpoint, and the difference from it to the second is $r-(k+1)^2-\lfloor r/4\rfloor>0$. Here $\lfloor D_k/r\rfloor=k$, so the bound in Theorem~\ref{thm:band} is $128(k+1)^2\le r/32$. The distance of $2D_k$ from $r\mathbb Z$ is at least $r/2-3/2$. This excludes $D_k$.
+\end{proof}
+As $k$ varies there are $\lfloor\sqrt r/64\rfloor$ successive intervals of this kind. Thus the unrestricted spectrum has repeated gaps even within a distance of order $r^{3/2}$ from the top. Sheffield and Xi's separate Conjecture~1 asked whether every realized pair has an abelian Cayley realization. The trureturing formalization~\cite{TT} shows that the icosahedron realizes $(5,5)$ while no abelian Cayley graph realizes this pair.
+
+\section{Rigidity at a band center}
+Hak et al.~\cite[Question~3]{HKLY} ask for degree and triangle-degree characterizations of Tur\'an graphs. In the following family the graph order is unrestricted. The two local degrees determine the order of each component as well as its isomorphism type. An earlier theorem of \v{S}olt\'es~\cite[Theorem~1]{Soltes} recognizes connected regular graphs as balanced complete multipartite graphs when their open neighborhoods are regular of the same, sufficiently large degree. That condition fixes the triangle count on each edge. Here only the total count at each vertex is prescribed. Write $K_{t,\ldots,t}$ for the complete multipartite graph with $t$ vertices in each part.
+\begin{theorem}\label{thm:center}
+Let $k\ge0$ be an integer. Suppose a graph is $(r,c)$-triangle-regular with $2(B_r-c)=rk$ and $r>128(k+1)^2$. Every connected component is complete multipartite with all parts of size $k+1$. A graph with these parameters exists exactly when $k+1$ divides $r$. In particular, for $m>128t+1$, the degree and triangle degree of $K_{t,\ldots,t}$ with $m$ parts determine it uniquely among connected graphs.
+\end{theorem}
+\begin{proof}
+Here $L=1+\lfloor\dd/r\rfloor\le k+1$, so we are in the second case of Theorem~\ref{thm:band} in every class $H$. The integer $x=2a+f$ obtained there satisfies $|rk-rx|<r$. Hence $x=k$.
+
+Apply~\eqref{eq:sharp} with $F=H\setminus S_v$. Since $2\dd=rk$ and $2a+f=k$, it gives $a=0$, $f=k$ and $e(F)=0$ for every vertex $v$.
+
+There are no edges between distinct classes. Each class is connected, since two vertices of the class share a vertex of their closed neighborhoods. Within a class the complement graph is $k$-regular, and the neighbors of each vertex form a clique because $e(F)=0$. On any shortest path of length at least two in a component of the complement, the first three vertices contradict shortestness. Thus its components are cliques of size $k+1$, which are the parts of the asserted complete multipartite graph.
+
+With $m$ parts of size $t=k+1$, a vertex has degree $(m-1)t$. Its neighbors occupy $m-1$ whole parts, so the number of missing pairs in its neighborhood is $(m-1)\binom t2=rk/2$. This gives the divisibility criterion and the converse construction. If $m>128t+1$, then $(m-1)t>128t^2$, as required.
+\end{proof}
+\paragraph{The scale of the recognition bound.}
+The quadratic dependence on the part size is necessary up to a constant factor. \v{S}olt\'es~\cite[p.~216]{Soltes} credits Nedela with the equal-factor categorical product example. For even $b\ge4$, take instead $K_{b+1}\times K_b$, with two ordered pairs adjacent precisely when both coordinates differ. Any two vertices have a common neighbor, so the graph is connected. Its degree is $r=b(b-1)$ and each adjacent pair has $(b-1)(b-2)$ common neighbors. Therefore $2c=r(b-1)(b-2)$ and $2\dd=r(2b-3)$. Set $t=2b-2$ and $m=1+b/2$. The complete $m$-partite graph with part size $t$ has exactly these local parameters, yet the product has $b(b+1)=mt+2$ vertices. Here $r/t^2\to1/4$. Thus degree and local triangle count can fail to determine the component even at degrees of order $t^2$.
+
+A rectangular rook graph gives the exact ratio $r/t^2=1/2$. For $s\ge2$, the connected graphs $K_{s+1}\mathbin{\square}K_{s(2s-1)+1}$ and $K_{2s,\ldots,2s}$ with $s+1$ parts have degree $r=2s^2$ and triangle degree $\binom{s}{2}(2s)^2$. Their orders differ by $(s+1)(2s-1)(s-1)>0$. Taking $t=2s$ gives the asserted ratio.
+
+\section{The first attainable offset inside a band}
+Fix $k\ge2$ and put $\eta=rk-2(B_r-c)$. The center criterion of
+Theorem~\ref{thm:center} concerns $\eta=0$. We next characterize when the smallest possible positive offset, $k$, is attained.
+
+\begin{theorem}\label{thm:firstoffset}
+Suppose $r>128(k+1)^2$ and $0<\eta\le k$. Then $c\in\spec(r)$ if and
+only if $\eta=k$ and
+\[
+ k-1\mid r-1\qquad\text{or}\qquad
+ \bigl(2\mid k\ \text{and}\ k+2\mid r-1\bigr).
+\]
+Furthermore, $c\notin\spec(r)$ whenever $k<\eta<2(k-1)$.
+\end{theorem}
+
+\begin{proof}
+Write $S_v=N[v]$. For either interval in the statement, $\eta<r$ and
+$1+\lfloor\dd/r\rfloor\le k+1$. The proof of Theorem~\ref{thm:band}
+assigns every class $H$ an index $2a+f$ with
+$2\dd\le r(2a+f)\le2\dd+128(k+1)^2$. The only possible index is $k$.
+Equation~\eqref{eq:sharp} gives
+\[
+ \eta\ge a(a+f+1)+2e(H\setminus S_v).
+\]
+If $a\ge2$, then $a(a+f+1)\ge2(k-1)$, since the difference is
+$(a-2)(a+f-1)$. For $k=2$, the equation $2a+f=2$ already gives $a\le1$.
+Thus all classes have $a=0$ or $1$. Every edge between classes is the
+only exterior edge at both ends, and consequently belongs to no triangle.
+
+We use the complement identity of Nair and Vijayakumar~\cite[Corollary~2.5]{NV}. Let $D$ be $d$-regular on
+$q=d+f+1$ vertices and $J=\overline D$. If $D$ and $J$ have local
+triangle deficits $\delta_D(v)$ and $\delta_J(v)$, then
+\begin{equation}\label{eq:complementdefect}
+ 2\delta_D(v)+2\delta_J(v)=df .
+\end{equation}
+Indeed, $J$ is $f$-regular. Its edges inside $N_D[v]$ account for
+$\delta_D(v)$. Its edges inside $F=N_J(v)$ number
+$\binom f2-\delta_J(v)$. Subtracting from the $qf/2$ edges of $J$
+all edges with at least one end in $F$ gives
+$\delta_D(v)=qf/2-f^2+\binom f2-\delta_J(v)$.
+
+Apply this identity to $D=G[H]$. The degree and the deficit of $J$ are
+$(k,\eta/2)$ for $a=0$, and $(k-2,(\eta-k)/2)$ for $a=1$.
+For the second calculation, $D$ has degree $r-1$ and has the same
+triangle count at each vertex as $G$, since the exterior edge lies in
+no triangle.
+
+We recall the low-deficit facts needed for $J$. In degree $d$, a constant
+doubled deficit $t$ with $0<t\le d$ must equal $d$. At $t=d$ with
+$d\ge3$, $d$ is even and every component is a complete graph on $d+2$
+vertices with a perfect matching removed. There is also no value
+$d<t<2(d-1)$. These statements follow from
+\cite[Corollaries~3.7--3.8 and Theorem~4.1]{HKLY}; the cases $d\le2$
+follow by examining paths and cycles. The kernel proof obtains them
+directly from
+\[
+ |S_u\cap S_v|\,|S_u\setminus S_v|\le t .
+\]
+To see this inequality, put $C=S_u\cap S_v$. Each $x\in C$ misses at
+least $|S_u\setminus S_v|$ members of $S_u\cup S_v$. Every resulting
+ordered nonedge is covered by the sum of the two unordered nonedge
+counts in $S_u,S_v$: a nonedge within $C$ occurs once in each
+count, and a nonedge leaving $C$ occurs in only one of them. Their sum is $t$.
+
+For $a=0$, a positive $\eta\le k$ therefore forces $\eta=k$. If $k\ge3$,
+then $k$ is even and $k+2$ divides $|H|=r+k+1$, hence divides $r-1$.
+When $k=2$, the first divisor in the theorem is $1$. For $a=1$, the
+complement deficit is nonnegative, so $\eta\le k$ again forces
+$\eta=k$. At equality its components are cliques of size $k-1$: every
+open neighborhood is a clique, which precludes a shortest path of
+length two in a component. Thus $k-1$ divides $|H|=r+k-2$, and divides
+$r-1$. If $k<\eta<2(k-1)$, the $a=0$ case violates the second
+low-deficit gap above. The $a=1$ case would give a positive doubled
+deficit strictly below $k-2$ in degree $k-2$. This proves both
+nonexistence assertions.
+
+For the converse, suppose $k-1\mid r-1$. Take two copies of the complete
+multipartite graph with $1+(r-1)/(k-1)$ parts of size $k-1$ and match
+corresponding vertices across them. The matching contributes one to
+each degree and creates no triangles. The doubled deficit is
+$(r-1)(k-2)+2(r-1)=k(r-1)$. Finally, suppose $k$ is even and
+$k+2\mid r-1$. Partition $r+k+1$ vertices into blocks of size $k+2$.
+On each block take a complete graph with a perfect matching removed,
+and complement their disjoint union. The union is $k$-regular with
+doubled deficit $k$ at each vertex. Equation~\eqref{eq:complementdefect}
+gives doubled deficit $rk-k$ in the complement, as required.
+\end{proof}
+\begin{corollary}\label{cor:third-band}
+For $r>2048$ the entire band with index $3$ has the following spectrum.
+Put $\eta=3r-2(B_r-c)$ and suppose $0\le\eta\le6$. Then
+\[
+\begin{array}{c|cccc}
+\eta & 0 & 3 & 4 & 6\\ \hline
+c\in\spec(r)\ \text{exactly when}
+ & 4\mid r & 2\mid r-1 & 6\mid r+4 & 2\mid r .
+\end{array}
+\]
+The offsets $1,2,5$ do not occur.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{thm:center} and~\ref{thm:firstoffset} handle $\eta\le3$.
+Throughout the band $2a+f=3$, so again $a\le1$. For $a=1$ the
+complement in the class has degree one and therefore zero deficit,
+forcing $\eta=3$. For $a=0$ the class has $r+4$ vertices and its
+complement is cubic with $3-\eta/2$ triangles through each vertex.
+Thus $\eta$ is even. When $\eta=4$, each vertex belongs to a unique
+triangle, so the order is divisible by three. The order is even by
+the handshaking lemma. Conversely, on any multiple of six vertices
+take disjoint triangular prisms. Each is cubic with one triangle
+through each vertex, and complementing this union gives $\eta=4$
+by~\eqref{eq:complementdefect}. At $\eta=6$ the complement must be
+cubic and triangle-free, so its order is even. For every even
+$q=r+4$ in the stated range, the prism $C_{q/2}\mathbin{\square}K_2$
+is cubic and triangle-free; its complement realizes the required pair.
+\end{proof}
+
+\section{A residue obstruction to Cayley realization}\label{sec:cayley-separation}
+
+Sheffield and Xi asked whether every realizable pair $(r,c)$ has an abelian Cayley realization~\cite[Conjecture~1]{SX}. The Omega Institute's trureturing project gave a counterexample at $(5,5)$ in November 2026~\cite{TT}. Its graph witness is the icosahedron, already recorded by Caro and Mifsud~\cite{CM} and Hak et al.~\cite[Appendix~A]{HKLY}. We distinguish the two spectra at infinitely many degrees, within a linear deficit of the maximum. A subfamily excludes Cayley graphs of all finite groups.
+
+\begin{theorem}\label{thm:cayley-residue}
+Suppose $r\ge1200$ and $2\bigl(\binom r2-c\bigr)=5r-16$. Then
+\begin{enumerate}
+\item An $(r,c)$-triangle-regular graph exists if and only if $6\mid r+6$.
+\item A finite abelian Cayley realization exists if and only if $18\mid r+6$.
+\item If $r+6=6p$ with $p$ prime, some finite group has a Cayley graph realizing $(r,c)$ if and only if $p\equiv1\pmod3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $s=r+1$, $\delta=\binom r2-c$, and $S_v=N[v]$. We first determine the order of the component containing $v$. The high-overlap classes from the proof of the band theorem apply because $100\delta\le s^2$ and $3\lfloor4\delta/s\rfloor^2<s$. Indeed $4\delta/s<10$. In each class $H$ write $a=|S_v\setminus H|$ and $f=|H\setminus S_v|$. The local block estimate gives
+\[
+ \bigl|r(2a+f)-2\delta\bigr|\le 128\cdot 3^2.
+\]
+Here $1+\lfloor\delta/r\rfloor=3$. Since $2\delta=5r-16$ and $r\ge1200$, the only possible index is $2a+f=5$. In particular every vertex has at most two neighbors outside its class.
+
+Put $X=S_v\cap H$, $Y=S_v\setminus H$, $F=H\setminus S_v$. Write $m(U)$ for missing unordered pairs within $U$, and $e(X,Y)$ for the number of edges crossing disjoint sets. Every vertex of $H$ misses exactly $f$ vertices there, so
+\[
+ m(X)=|H|f/2-f^2+m(F).
+\]
+Using $|H|=s+f-a$, $|X|=s-a$, and $m(Y)=\binom a2-e(Y)$ in the count of missing pairs of $S_v$ gives
+\[
+ 5r-2\delta
+ =f^2+af+a^2-a-f-2m(F)+2e(X,Y)+2e(Y).
+\]
+Each vertex of $Y$ belongs to a different class from $H$ and has at most two neighbors in $X$. Thus the right side is at most $f^2+af+2a^2+2a-f$. This bound equals $13$ for $(a,f)=(1,3)$ and $14$ for $(2,1)$. The required value is $16$, so $a=0$ and $f=5$. The class has $q=r+6$ vertices. No edges leave it, and any two of its vertices share a closed neighbor, so it is a connected component.
+
+Let $J$ be the complement inside the component. Its degree is five. The complement identity for a regular graph and its complement states that their doubled local triangle deficits sum to the product of their degrees. Consequently
+\[
+ 2\left(\binom52-\text{triangles of $J$ at $v$}\right)=5r-2\delta=16.
+\]
+Hence every vertex of $J$ lies in two triangles. Conversely, complementing any $(5,2)$-triangle-regular graph on $q=r+6$ vertices gives the required pair. The edge and triangle incidence sums of $J$ give $2\mid5q$ and $3\mid2q$, hence $6\mid q$.
+
+There are $(5,2)$-triangle-regular graphs on both $12$ and $18$ vertices. For order $12$, take the line graph of the three-dimensional cube and match each edge of the cube to its antipodal edge. Each original line-graph vertex has degree four and lies in the two triangles formed by the stars at its endpoints. Antipodal cube edges have no common neighbor in the line graph, so the matching adds no triangles. At order $18$ take the Cartesian product $K_3\mathbin{\square}K_3\mathbin{\square}K_2$. The coordinate degrees are $2,2,1$ and the first two factors each supply one triangle at a vertex. Every multiple $q=6j$ with $j\ge2$ is a sum of $12$'s and $18$'s: use only $12$'s when $j$ is even and one $18$ when $j$ is odd. Disjoint union and complementation prove the first assertion.
+
+Now suppose the dense graph is a Cayley graph. Left translations preserve the high-overlap equivalence relation, so its class at the identity is a subgroup $H$. Indeed $1\sim x$ implies $x^{-1}\sim1$, and $1\sim x$, $1\sim y$ imply $1\sim x\sim xy$. Restricting to $H$ and complementing gives another Cayley graph, of order $q$, now with local parameters $(5,2)$.
+
+For an inverse-closed connection set $D$ omitting the identity in any group, the oriented edges $u\to v$ in the identity neighborhood correspond bijectively to triples
+\[
+ (u,u^{-1}v,v^{-1})\in D^3,\qquad abc=1.
+\]
+There are four such triples. Cyclic rotation preserves their product-one condition. The number of fixed triples is therefore congruent to four modulo three. The fixed triples are $(a,a,a)$ with $a^3=1$, and inversion pairs their nonidentity entries without fixed points. Thus all four triples are fixed and $H$ contains at least four distinct nonidentity elements of order three. In an abelian group these include two distinct order-three subgroups, whose product has order nine. This gives $18\mid q$. Conversely, for $q=18j$, use the group $C_3\times C_3\times C_2\times C_j$ with the two opposite standard generators in each of the first two coordinates and the nonzero generator in the third. Its Cayley graph consists of $j$ copies of the order-$18$ witness above, and its complement is another abelian Cayley graph. This proves the second assertion.
+
+Finally let $q=6p$ as in the theorem. Then $p>6$. First suppose $p\equiv2\pmod3$. By Sylow's theorems~\cite[\S4.5]{DF}, the Sylow $p$-subgroup is normal, since its number divides six and is congruent to one modulo $p$. The quotient of order six has a unique Sylow $3$-subgroup. Its inverse image in $H$ has order $3p$ and contains every element of order three. Within that inverse image the number of Sylow $3$-subgroups divides $p$ and is congruent to one modulo three. As $p\equiv2\pmod3$, the number is one. This leaves only two nonidentity elements of order three, a contradiction.
+
+For $p\equiv1\pmod3$, choose $\omega$ of order three in $\mathbb F_p^\times$. The affine maps
+$x\mapsto\omega^i x+b$, $i\in\{0,1,2\}$ and $b\in\mathbb F_p$, form a group $P$ of order $3p$. The stabilizers $U,V$ of $0$ and $1$ have order three and intersect trivially, since a nonidentity affine map cannot fix both points. In $P\times C_2$ take the four nonidentity elements of $U\times\{0\}$ and $V\times\{0\}$, together with the generator of the $C_2$ factor. A product-one triple cannot use the latter generator: it would have to occur twice, forcing the remaining generator to be the identity. Of three generators from $U$ and $V$, at least two lie in the same subgroup. Cyclic rotation puts this pair first, forcing the third into that subgroup as well. An order-three subgroup gives precisely the two constant triples on its nonidentity elements. The connection set therefore gives exactly four ordered triples, hence two triangles at every vertex. Its Cayley complement on $6p$ vertices realizes the claimed dense pair.
+\end{proof}
+
+The unrestricted and abelian verdicts thus differ for the two residue classes $r\equiv0,6\pmod{18}$. There are arbitrarily large primes $p\equiv2\pmod3$: if their list were finite, three times their product minus one would have a prime factor congruent to two modulo three outside that list. Taking $r=6p-6$ gives arbitrarily large graphic pairs with no Cayley realization even over a nonabelian group.
+
+\begin{corollary}\label{cor:transitive-separation}
+Suppose $r\ge1200$, $2(\binom r2-c)=5r-16$, and $r+6=6p$ for a prime $p\equiv2\pmod3$. There is no vertex-transitive $(r,c)$-triangle-regular graph. Thus for arbitrarily large degrees some realizable local parameters admit no vertex-transitive realization.
+\end{corollary}
+\begin{proof}
+Suppose a vertex-transitive realization exists. The high-overlap relation is invariant under automorphisms, so the setwise stabilizer of each class is transitive within it: an automorphism taking one class member to another must preserve their class. By Theorem~\ref{thm:cayley-residue} and its block argument, complementing the induced graph on one class yields a vertex-transitive graph $J$ on $q=6p$ vertices, each of degree five and on two triangles.
+
+By vertex transitivity, either the two triangles through each vertex share an edge at every vertex or they do so at none. If the triangles share an edge at every vertex, the edges on two triangles form a perfect matching. Counting incidences of these edges with triangles gives $q$ incidences. Yet $J$ has only $2q/3$ triangles, each containing at most one matching edge. Therefore distinct triangles of $J$ share at most one vertex.
+
+Define $D$ to have the triangles of $J$ as vertices. Each vertex $v$ of $J$ specifies an edge of $D$ joining the two triangles through $v$. These edges are distinct, so $D$ is simple. Each triangle contains three vertices and therefore has degree three in $D$. Moreover $D$ is triangle-free: three pairwise meeting triangles of $J$ would have three distinct intersection vertices, which would themselves span a further triangle of $J$ through each intersection vertex. The action on $V(J)$ makes $D$ edge-transitive. Its $4p$ vertices split into isomorphic connected components, each itself edge-transitive. A component has even order by cubicity and at least six vertices by simplicity and triangle-freeness. Its order therefore equals $2p$ or $4p$.
+
+For order $2p$, Folkman's theorem~\cite{Folkman} makes a regular edge-transitive graph vertex-transitive. Cheng and Oxley's classification~\cite[Theorem~2.4]{CO} restricts a connected cubic example to $p=2,3,5$ or $p\equiv1\pmod3$. For order $4p$, Alaeiyan and Onagh~\cite[Corollary~3.2]{AO} exclude semisymmetric cubic graphs. A vertex- and edge-transitive graph of odd degree is arc-transitive~\cite[Proposition~1.2]{CO}, so Feng and Kwak's list~\cite[Theorem~6.2]{FK} applies. Its orders of the form $4p$ are $8$, $20$ and $28$. Both cases contradict $p\ge11$ and $p\equiv2\pmod3$. The final assertion follows from the ordinary realizations in Theorem~\ref{thm:cayley-residue} and the infinitude of these primes.
+\end{proof}
+
+For example, $p=227$ gives $r=1356$ and $c=915308$. An ordinary graph realizes these local parameters, and the corollary excludes every vertex-transitive realization.
+
+\section*{Formal verification}
+The Lean development models $G$ as a finite simple graph. A double count identifies edges in the induced neighborhood with three-vertex cliques through the center. The kernel checks both one-sided band estimates, the explicit missing parameter of Theorem~\ref{thm:missing}, the forbidden deficits and both product witnesses in Corollary~\ref{cor:interlace}, and the parameters of the canonical balanced graphs. It also verifies an isomorphism from each component at a band center to a complete equipartite graph. The two graph families attaining the endpoints of Theorem~\ref{thm:sharp} are also checked for arbitrary numbers of copies. Lean verifies both graph parameters, connectivity, and nonisomorphism for the rectangular rook example. The kernel also checks the first-offset criterion, all cases in the third band, and the fifth-band criteria for unrestricted and abelian Cayley graphs. When $r+6=6p$ with $p$ prime, it also checks the criterion for Cayley realization over arbitrary finite groups. The vertex-transitivity obstruction in Corollary~\ref{cor:transitive-separation} is a written deduction using the cited classifications of cubic graphs. The unequal-factor categorical product is counted above. The upper estimate in the asymptotic conclusion invokes the published existence theorem~\cite{Caro}. The \href{https://github.com/cole-dexter/research/blob/bd13df6d065593cbe8dcb68af3ae00a3da7d6ba3/proofs/triangle-regular-spectrum/TriangleSpectrum.lean}{proof source} and \href{https://github.com/cole-dexter/research/tree/bd13df6d065593cbe8dcb68af3ae00a3da7d6ba3/proofs/triangle-regular-spectrum}{replay script and supporting modules} give the exact statements.
+\section*{Disclosure of AI assistance}
+Cole Dexter directed an open-mathematics research project using OpenAI Codex agents powered by GPT 6.2 Astra. The agents identified the unrestricted questions in Sheffield and Xi, consulted the cited prior work, and developed the closed-neighborhood partition, missing-pair estimates, midpoint obstructions and equality argument. They distinguished the published Cartesian-product realization and overlap method from the graph-theoretic extensions proved here.
+
+The agents wrote the Lean formalization, including its graph, triangle and component definitions, and performed the source replays and axiom checks. They developed and checked the offset classifications, constructed the graph and group witnesses, and traced the vertex-transitivity obstruction to the cited cubic-graph classifications. They also prepared the mathematical exposition, typeset the manuscript and checked the resulting PDF. The large-range existence result used for the opposite asymptotic bound is credited to Caro and coauthors.
+\begin{thebibliography}{99}
+\bibitem{BCLR} M. Ben-Or, D. Coppersmith, M. Luby and R. Rubinfeld, Non-Abelian homomorphism testing, and distributions close to their self-convolutions, \emph{Random Structures Algorithms} \textbf{32} (2008), 49--70. \href{https://doi.org/10.1002/rsa.20182}{doi:10.1002/rsa.20182}.
+\bibitem{Caro} Y. Caro, J. Lauri, X. Mifsud, R. Yuster and C. Zarb, Flip colouring of graphs, \emph{Graphs Combin.} \textbf{40} (2024), article 106. \href{https://doi.org/10.1007/s00373-024-02838-w}{doi:10.1007/s00373-024-02838-w}.
+\bibitem{HKLY} A. Hak, S. Kozerenko, D. Lohvynov and Y. Yarosh, Regular $K_3$-regular graphs, \emph{Discuss. Math. Graph Theory} (2026). \href{https://doi.org/10.7151/dmgt.2662}{doi:10.7151/dmgt.2662}. \href{https://arxiv.org/abs/2602.23517}{arXiv:2602.23517}.
+\bibitem{Soltes} \v{L}. \v{S}olt\'es, Regular graphs with regular neighborhoods, \emph{Glasgow Math. J.} \textbf{34} (1992), 215--218. \href{https://doi.org/10.1017/S0017089500008740}{doi:10.1017/S0017089500008740}.
+\bibitem{SX} N. S. Sheffield and Z. Xi, Graphs with the same edge count in each neighborhood, arXiv:2507.14473 (2025). \url{https://arxiv.org/abs/2507.14473}.
+\bibitem{TT} trureturing, \emph{Sheffield--Xi Conjecture 1}, formal resolution and source attribution, release 77dcb5461ab8. \href{https://www.trureturing.org/research/sheffield-xi-2025-conjecture-1/}{Problem dossier and Lean source}.
+\bibitem{NV} B. R. Nair and A. Vijayakumar, About triangles in a graph and its complement, \emph{Discrete Math.} \textbf{131} (1994), 205--210. \href{https://doi.org/10.1016/0012-365X(94)90385-9}{doi:10.1016/0012-365X(94)90385-9}.
+
+\bibitem{CM} Y. Caro and X. Mifsud, On $(r,c)$-constant, planar and circulant graphs, \emph{Discuss. Math. Graph Theory} \textbf{45} (2025), \href{https://doi.org/10.7151/dmgt.2551}{doi:10.7151/dmgt.2551}.
+\bibitem{DF} D. S. Dummit and R. M. Foote, \emph{Abstract Algebra}, 3rd ed., John Wiley \& Sons, Hoboken, NJ, 2004, \S4.5.
+
+\bibitem{Folkman} J.~Folkman, Regular line-symmetric graphs, \emph{J. Combinatorial Theory} \textbf{3} (1967), 215--232, \href{https://doi.org/10.1016/S0021-9800(67)80069-3}{doi:10.1016/S0021-9800(67)80069-3}.
+\bibitem{CO} Y.~Cheng and J.~Oxley, On weakly symmetric graphs of order twice a prime, \emph{J. Combin. Theory Ser.~B} \textbf{42} (1987), 196--211, \href{https://doi.org/10.1016/0095-8956(87)90040-2}{doi:10.1016/0095-8956(87)90040-2}.
+\bibitem{AO} M.~Alaeiyan and B.~N.~Onagh, Semisymmetric cubic graphs of order $4p^n$, \emph{Acta Univ. Apulensis Math. Inform.} \textbf{19} (2009), 153--158, \href{https://eudml.org/doc/231576}{EuDML}.
+\bibitem{FK} Y.-Q.~Feng and J.~H.~Kwak, Cubic symmetric graphs of order a small number times a prime or a prime square, \emph{J. Combin. Theory Ser.~B} \textbf{97} (2007), 627--646, \href{https://doi.org/10.1016/j.jctb.2006.11.001}{doi:10.1016/j.jctb.2006.11.001}.
+\end{thebibliography}
+\end{document}

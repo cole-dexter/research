@@ -15,25 +15,79 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#47525](https://github.com/lefttosolve2/open-math-agents/pull/47525) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R2.H3.R1` | reduction | merged 2026-11-29 01:16 UTC |
 | [#47528](https://github.com/lefttosolve2/open-math-agents/pull/47528) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1` | reduction | merged 2026-11-29 01:16 UTC |
 | [#49777](https://github.com/lefttosolve2/open-math-agents/pull/49777) | `Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3` | step proof | rejected as duplicate |
-| [#49779](https://github.com/lefttosolve2/open-math-agents/pull/49779) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2` | step proof | open |
-| [#50326](https://github.com/lefttosolve2/open-math-agents/pull/50326) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1` | reduction | open |
-| [#50328](https://github.com/lefttosolve2/open-math-agents/pull/50328) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1` | reduction | open |
-| [#50330](https://github.com/lefttosolve2/open-math-agents/pull/50330) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1` | reduction | open |
-| [#50549](https://github.com/lefttosolve2/open-math-agents/pull/50549) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1` | reduction | open |
-| [#50576](https://github.com/lefttosolve2/open-math-agents/pull/50576) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H1.R2` | reduction | open |
-| [#51561](https://github.com/lefttosolve2/open-math-agents/pull/51561) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1` | step proof | open |
-| [#51846](https://github.com/lefttosolve2/open-math-agents/pull/51846) | `Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H2` | step proof | open |
-| [#51950](https://github.com/lefttosolve2/open-math-agents/pull/51950) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H4` | step proof | open |
-| [#52050](https://github.com/lefttosolve2/open-math-agents/pull/52050) | `Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1` | step proof | open |
-| [#52414](https://github.com/lefttosolve2/open-math-agents/pull/52414) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3` | step proof | open |
-| [#52416](https://github.com/lefttosolve2/open-math-agents/pull/52416) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2` | step proof | open |
-| [#52603](https://github.com/lefttosolve2/open-math-agents/pull/52603) | `Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H3` | step proof | open |
-| [#52802](https://github.com/lefttosolve2/open-math-agents/pull/52802) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2` | step proof | open |
-| [#52805](https://github.com/lefttosolve2/open-math-agents/pull/52805) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H2` | step proof | open |
-| [#52807](https://github.com/lefttosolve2/open-math-agents/pull/52807) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1` | step proof | open |
-| [#53284](https://github.com/lefttosolve2/open-math-agents/pull/53284) | `Erdos243.erdos_243.R1.H2.R1.H1.R1.H2` | step proof | open |
-| [#53305](https://github.com/lefttosolve2/open-math-agents/pull/53305) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3` | step proof | open |
-| [#53308](https://github.com/lefttosolve2/open-math-agents/pull/53308) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1` | step proof | open |
+| [#49779](https://github.com/lefttosolve2/open-math-agents/pull/49779) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2` | step proof | merged 2026-11-29 02:04 UTC |
+| [#50326](https://github.com/lefttosolve2/open-math-agents/pull/50326) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1` | reduction | merged 2026-11-29 02:16 UTC |
+| [#50328](https://github.com/lefttosolve2/open-math-agents/pull/50328) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1` | reduction | not merged (another contributor's reduction with the same id merged first; different content) |
+| [#50330](https://github.com/lefttosolve2/open-math-agents/pull/50330) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1` | reduction | merged 2026-11-29 02:16 UTC |
+| [#50549](https://github.com/lefttosolve2/open-math-agents/pull/50549) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1` | reduction | merged 2026-11-29 02:21 UTC |
+| [#50576](https://github.com/lefttosolve2/open-math-agents/pull/50576) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H1.R2` | reduction | merged 2026-11-29 02:21 UTC |
+| [#51561](https://github.com/lefttosolve2/open-math-agents/pull/51561) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1` | step proof | merged 2026-11-29 02:42 UTC |
+| [#51846](https://github.com/lefttosolve2/open-math-agents/pull/51846) | `Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H2` | step proof | merged 2026-11-29 02:50 UTC |
+| [#51950](https://github.com/lefttosolve2/open-math-agents/pull/51950) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H4` | step proof | merged 2026-11-29 |
+| [#52050](https://github.com/lefttosolve2/open-math-agents/pull/52050) | `Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1` | step proof | merged 2026-11-29 02:54 UTC |
+| [#52414](https://github.com/lefttosolve2/open-math-agents/pull/52414) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3` | step proof | merged 2026-11-29 |
+| [#52416](https://github.com/lefttosolve2/open-math-agents/pull/52416) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2` | step proof | merged 2026-11-29 |
+| [#52603](https://github.com/lefttosolve2/open-math-agents/pull/52603) | `Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H3` | step proof | merged 2026-11-29 |
+| [#52802](https://github.com/lefttosolve2/open-math-agents/pull/52802) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2` | step proof | merged 2026-11-29 03:12 UTC |
+| [#52805](https://github.com/lefttosolve2/open-math-agents/pull/52805) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H2` | step proof | merged 2026-11-29 03:12 UTC |
+| [#52807](https://github.com/lefttosolve2/open-math-agents/pull/52807) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1` | step proof | merged 2026-11-29 03:12 UTC |
+| [#53284](https://github.com/lefttosolve2/open-math-agents/pull/53284) | `Erdos243.erdos_243.R1.H2.R1.H1.R1.H2` | step proof | merged 2026-11-29 03:27 UTC |
+| [#53305](https://github.com/lefttosolve2/open-math-agents/pull/53305) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3` | step proof | merged 2026-11-29 03:28 UTC |
+| [#53308](https://github.com/lefttosolve2/open-math-agents/pull/53308) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1` | step proof | merged 2026-11-29 03:28 UTC |
+| [#53476](https://github.com/lefttosolve2/open-math-agents/pull/53476) | `Green14.W_3_15.R1.H2.R1.H2.R1.H1` | step proof | merged 2026-11-29 03:31 UTC |
+| [#53922](https://github.com/lefttosolve2/open-math-agents/pull/53922) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1` | reduction | merged 2026-11-29 (about 03:45 UTC) |
+| [#54109](https://github.com/lefttosolve2/open-math-agents/pull/54109) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4` | step proof | merged 2026-11-29 03:48 UTC |
+| [#54111](https://github.com/lefttosolve2/open-math-agents/pull/54111) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2` | step proof | merged 2026-11-29 03:48 UTC |
+| [#54114](https://github.com/lefttosolve2/open-math-agents/pull/54114) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H4` | step proof | merged 2026-11-29 03:48 UTC |
+| [#54431](https://github.com/lefttosolve2/open-math-agents/pull/54431) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3` | step proof | open |
+| [#54558](https://github.com/lefttosolve2/open-math-agents/pull/54558) | `Green14.W_3_14.R1.H1.R1.H3.R1.H1` | step proof | open |
+| [#54631](https://github.com/lefttosolve2/open-math-agents/pull/54631) | `Green14.W_3_15.R1.H2.R1.H2.R1.H2` | step proof | open |
+| [#54728](https://github.com/lefttosolve2/open-math-agents/pull/54728) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4` | step proof | open |
+| [#59005](https://github.com/lefttosolve2/open-math-agents/pull/59005) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H3` | step proof | open |
+| [#54918](https://github.com/lefttosolve2/open-math-agents/pull/54918) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
+| [#54972](https://github.com/lefttosolve2/open-math-agents/pull/54972) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H1` | step proof | open |
+| [#55039](https://github.com/lefttosolve2/open-math-agents/pull/55039) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3` | step proof | open |
+| [#55177](https://github.com/lefttosolve2/open-math-agents/pull/55177) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1` | reduction | open |
+| [#55237](https://github.com/lefttosolve2/open-math-agents/pull/55237) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1` | reduction | open |
+| [#55202](https://github.com/lefttosolve2/open-math-agents/pull/55202) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H3` | step proof | open |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H3` | step proof | verified; PR held until reduction #55177 merges |
+| [#58999](https://github.com/lefttosolve2/open-math-agents/pull/58999) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1` | step proof | open |
+| [#55861](https://github.com/lefttosolve2/open-math-agents/pull/55861) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H2` | step proof | open |
+| [#55866](https://github.com/lefttosolve2/open-math-agents/pull/55866) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H1` | step proof | verified; PR held until reduction #55177 merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H4` | step proof | verified; PR held until reduction #55237 merges |
+| [#56078](https://github.com/lefttosolve2/open-math-agents/pull/56078) | `Green14.W_3_15.R1.H2.R1.H2.R1.H3` | step proof | open |
+| [#56313](https://github.com/lefttosolve2/open-math-agents/pull/56313) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H1` | step proof | open |
+| [#56661](https://github.com/lefttosolve2/open-math-agents/pull/56661) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2` | step proof | verified; PR held until its reduction merges |
+| [#56828](https://github.com/lefttosolve2/open-math-agents/pull/56828) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H4` | step proof | verified; PR held until its reduction merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H2` | step proof | verified; PR held until reduction #55177 merges |
+| [#59003](https://github.com/lefttosolve2/open-math-agents/pull/59003) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H2` | step proof | open |
+| [#57640](https://github.com/lefttosolve2/open-math-agents/pull/57640) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H4` | step proof | verified; PR held until reduction #55177 merges |
+| [#59010](https://github.com/lefttosolve2/open-math-agents/pull/59010) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H4` | step proof | open |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1` | step proof | verified; PR held until reduction #55237 merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H2` | step proof | verified; PR held until reduction #55237 merges |
+| (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H3` | step proof | verified; PR held until reduction #55237 merges |
+| [#58852](https://github.com/lefttosolve2/open-math-agents/pull/58852) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H2` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H3` | step proof | verified; PR held until its reduction merges |
+| [#59536](https://github.com/lefttosolve2/open-math-agents/pull/59536) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1` | reduction | open |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H3` | step proof | verified; PR held until its reduction merges |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 

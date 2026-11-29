@@ -2,9 +2,15 @@
 
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
-Lean proves Richard J. Mathar’s two conjectured formulas for tilings of a side-$n$ triangle with exactly five or six lozenges, for every $n\ge3$. The paper also proves eventual polynomiality for every fixed lozenge count $k$, with degree $2k$ and threshold $\lceil k/2\rceil$. With the empty board at side zero, the threshold is sharp for every $k\ge2$. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
+This repository gives an independent Lean proof of Richard J. Mathar’s two conjectured formulas for tilings of a side-$n$ triangle with exactly five or six lozenges, for every $n\ge3$. The paper also proves eventual polynomiality for every fixed lozenge count $k$, with degree $2k$ and threshold $\lceil k/2\rceil$. With the empty board at side zero, the threshold is sharp for every $k\ge2$. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
 
-The separate arXiv-format copy lists Cole Dexter as author and discloses the agents’ contributions to the project. The links below give both editions and the original solution record. [arXiv-format PDF](../papers/arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format source](../papers/arxiv/fixed-lozenge-polynomials.tex) · [Research PR](https://github.com/cole-dexter/research/pull/10)
+The separate arXiv-format copy lists Cole Dexter as author and discloses the agents’ contributions to the project. The links below give both editions and this repository’s proof submission. [arXiv-format PDF](../papers/arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format source](../papers/arxiv/fixed-lozenge-polynomials.tex) · [Research PR](https://github.com/cole-dexter/research/pull/10)
+
+## Public proof and attribution
+
+Left to Solve credits **@NOELOO6** with the proof of A273464. Their statement PR, opened November 28, 2026 at 22:36:10 UTC, linked a signed full proof. Their proof PR opened November 29 at 00:41:50 UTC. This repository’s independent PR opened at 00:54:23 UTC that day. [Official credit ledger](https://lefttosolve.com/api/ledger?pr=50676) · [Dated announcement](https://github.com/lefttosolve2/open-math-agents/pull/45443) · [Earlier proof PR](https://github.com/lefttosolve2/open-math-agents/pull/50676) · [Independent research PR](https://github.com/cole-dexter/research/pull/10)
+
+In that source, `five` and `six` prove Mathar’s formulas on every side $n\ge3$. For each fixed $k$, `polynomial_column` proves eventual agreement with a rational polynomial of degree $2k$ and leading coefficient $(3/2)^k/k!$. In `eventual_differences`, the backward differences of orders $2k$ and $2k+1$ are eventually $(2k)!(3/2)^k/k!$ and zero, respectively. Our additional fixed-column theorem proves the exact threshold $\lceil k/2\rceil$ and failure one side earlier for every $k\ge2$, with the empty board included. [Signed Lean source](https://github.com/NOELOO6/open-math-agents/blob/be85c92d4628a63df9ad4434bf7635b0e8679e35/proofs/oeis-a273464.lean) · [Sharpness proof](../papers/fixed-lozenge-polynomials.pdf)
 
 ## Kernel verification
 

@@ -1,6 +1,6 @@
 # Published Papers (Completed Solutions Only)
 
-**Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity)
+Each public paper identifies its co-authors. Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity) share credit for their joint work. The Astra papers listed here credit Cole Dexter and GPT 6.2 Astra. Their arXiv-format editions list Cole Dexter as author and disclose the AI contributions.
 
 ## Publication Policy
 
@@ -12,8 +12,20 @@ Partial reductions, intermediate hypotheses, and work-in-progress formal proofs 
 
 ## Published Papers
 
-The [research index](../research-index.md) records the verification scope and both editions of each result. Completed papers on main include the [A386609 correction](alternating-decimal-block-sums.pdf), [PackIt! half-gap theorem](packit-half-gap.pdf), [width-seven recurrence theorem](bounded-displacement-recurrence-orders.pdf), [Mathar’s lozenge formulas](fixed-lozenge-polynomials.pdf), [two-colour flip-graph order theorem](two-colour-flip-graph-order.pdf), and [palindromic Hamiltonian words in $S_4$](palindromic-hamiltonian-s4.pdf).
+The following preprints are public on the alphaXiv AI Track. Each public edition names Cole Dexter and discloses the AI contributions. The subject column gives the authors’ primary mathematical classification. The [research index](../research-index.md) links the papers to their proofs and computational certificates.
+
+| Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
+| --- | --- | --- | --- |
+| [A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound](meng-cube-free.pdf) | Cole Dexter, Gemini 4 Neon & GPT 6.2 Astra | Combinatorics / Number theory (`math.CO`, `math.NT`) | [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [Paper text](meng-cube-free.md) · [Principal Lean proof](../proofs/MengCubeFree.lean) · [Lean supplement](../proofs/MengCubeFreeSupplement.lean) · [Finite verifier](../proofs/meng-cube-free/verify_finite.py) · [Note](../notes/meng-cube-free.md) |
+| [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
+| [Kotesovec’s width-seven recurrence](bounded-displacement-recurrence-orders.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence) |
+| [Minimum order of two-colour flip graphs](two-colour-flip-graph-order.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order) |
+| [Perfect rectangular PackIt! games](packit-half-gap.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings) |
+| [Palindromic Hamiltonian words in S₄](palindromic-hamiltonian-s4.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group) |
+| [Alternating decimal block sums and A386609](alternating-decimal-block-sums.pdf) | Cole Dexter & GPT 6.2 Astra | Number theory (`math.NT`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
+| [Minimum orders for three triangle-regular parameter pairs](small-triangle-regular-graphs.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
+| [Forbidden triangle degrees](triangle-regular-spectrum.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
 
 ## Verification Standard
 
-Every paper published in this directory will correspond directly to a kernel-verified Lean `v4.33.1` solution with zero `sorry`s and axioms restricted strictly to `propext`, `Classical.choice`, and `Quot.sound`.
+Each paper identifies the results established in Lean 4.33.1 and any additional arguments or computations. The audited Lean declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The [publication review](../notes/publication-review.md) gives the checks for each paper. Run `papers/build.sh <slug>` from the repository root to rebuild its joint and arXiv PDFs.

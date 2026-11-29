@@ -4,7 +4,9 @@
 
 [Download the paper (PDF)](fixed-lozenge-polynomials.pdf) · [LaTeX source](fixed-lozenge-polynomials.tex) · [arXiv-format PDF with AI disclosure](arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format LaTeX](arxiv/fixed-lozenge-polynomials.tex)
 
-Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We prove Richard J. Mathar’s Conjectures 1 and 2 for every $n\ge3$. The Lean theorem counts tilings that cover each unit triangle exactly once with either a singleton triangle or a lozenge. More generally, the rooted-tree proof below shows that every fixed column is eventually a polynomial in $n$. We determine the exact stabilization thresholds of the matching counts and of their quadratic power sums. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
+Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We give an independent proof of Richard J. Mathar’s Conjectures 1 and 2 for every $n\ge3$. The Lean theorem counts tilings that cover each unit triangle exactly once with either a singleton triangle or a lozenge. More generally, the rooted-tree proof below shows that every fixed column is eventually a polynomial in $n$. We determine the exact stabilization thresholds of the matching counts and of their quadratic power sums. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
+
+NOELOO6 published an earlier independent Lean proof of both formulas for every $n\ge3$, and of eventual polynomiality for every fixed $k$ with degree $2k$ and leading coefficient $(3/2)^k/k!$. Their proof also gives the eventual backward differences of orders $2k$ and $2k+1$. Left to Solve credits NOELOO6 for A273464. The additional result below is the exact first stable side $\lceil k/2\rceil$ for every $k\ge2$, including failure one side earlier. [Dated announcement](https://github.com/lefttosolve2/open-math-agents/pull/45443) · [Signed Lean proof](https://github.com/NOELOO6/open-math-agents/blob/be85c92d4628a63df9ad4434bf7635b0e8679e35/proofs/oeis-a273464.lean) · [Official credit](https://lefttosolve.com/api/ledger?pr=50676)
 
 ## The fixed-column theorem
 
@@ -14,13 +16,13 @@ $$L_{n,k}=P_k(n)\qquad\text{for every positive }n\ge\lceil k/2\rceil.$$
 
 With the empty board included, $P_k(\lceil k/2\rceil-1)\ne L_{\lceil k/2\rceil-1,k}$ for every $k\ge2$. For $k=1$, the formula also holds at side zero. The binomial coefficient $\binom{x}{2}$ in polynomial expressions below means $x(x-1)/2$ for all $x$.
 
-To prove this, use the bipartite graph whose vertices are the unit triangles and whose edges join triangles sharing a side. A $k$-edge matching specifies the $k$ lozenges uniquely. Give downward triangles the integer coordinates
+To prove this, let $G_n$ be the bipartite graph whose vertices are the unit triangles and whose edges join triangles sharing a side. A $k$-edge matching specifies the $k$ lozenges uniquely. Give downward triangles the integer coordinates
 
 $$D_n=\{(x,y):x,y\ge0,\ x+y\le n-2\}.$$
 
 The upward neighbors of $d\in D_n$ have coordinates $d+o$, with $o\in\{(0,0),(1,0),(0,1)\}$. Upward and downward triangles with the same coordinates are distinct. In particular, the board has $3\binom n2$ edges.
 
-Write $Z_G(t)=\sum_j m_j(G)t^j$ for the matching generating polynomial of any finite graph. Define the formal power series $R(G,v)=Z_{G-v}(-t)/Z_G(-t)$. Splitting according to the edge incident with $v$, if present, gives
+Write $Z_G(t)=\sum_j m_j(G)t^j$ for the matching generating polynomial of a finite graph $G$, where $m_j(G)$ counts the matchings of size $j$. Define the formal power series $R(G,v)=Z_{G-v}(-t)/Z_G(-t)$. Splitting according to the edge incident with $v$, if present, gives
 
 $$R(G,v)=\left(1-t\sum_{w\sim v}R(G-v,w)\right)^{-1}.$$
 
@@ -40,11 +42,11 @@ $$b(S)=\max_{p\in S}(p_x+p_y)-\min_{p\in S}p_x-\min_{p\in S}p_y.$$
 
 An integer translate fits when every downward coordinate is in $D_n$. Every upward coordinate is then on the board because it is adjacent to one of these downward coordinates. After shifting the two coordinate minima to zero, allowed translation vectors $(u,v)$ satisfy $u,v\ge0$ and $u+v\le n-2-b(S)$. The number of translates is $\binom{n-b(S)}2$ when $n\ge b(S)$, including the two zero values at $n=b(S),b(S)+1$. It is zero for smaller $n$ as well.
 
-Choose downward vertices $A,B,C$ of the abstract tree attaining respectively the minimum $x$, minimum $y$, and maximum $x+y$. Their three paths meet at a median $M$. The three arms from $M$ to $A,B,C$ have total length at most $j$. If $M$ is downward, the arms have even lengths. Each pair of edges can decrease $x$ or $y$, or increase $x+y$, by at most one. Summing the three bounds for $M_x-A_x$, $M_y-B_y$, and $(C_x+C_y)-(M_x+M_y)$ gives $b(S)\le j/2$. If $M$ is upward, the arms have odd lengths $2a+1,2b+1,2c+1$. Their first steps can decrease $x$ and $y$ by at most one and cannot increase $x+y$. The three bounds are now $a+1,b+1,c$, giving $b(S)\le(j+1)/2$. A repeated extremal vertex yields a downward median with a zero-length arm, already covered by the even case.
+Choose downward vertices $A,B,C$ of the abstract tree attaining respectively the minimum $x$, minimum $y$, and maximum $x+y$. The three pairwise paths in the tree share a unique vertex $M$, their median. The three arms from $M$ to $A,B,C$ have total length at most $j$. If $M$ is downward, the arms have even lengths. Each pair of edges can decrease $x$ or $y$, or increase $x+y$, by at most one. Summing the three bounds for $M_x-A_x$, $M_y-B_y$, and $(C_x+C_y)-(M_x+M_y)$ gives $b(S)\le j/2$. If $M$ is upward, the arms have odd lengths $2a+1,2b+1,2c+1$. Their first steps can decrease $x$ and $y$ by at most one and cannot increase $x+y$. The three bounds are now $a+1,b+1,c$, giving $b(S)\le(j+1)/2$. A repeated extremal vertex yields a downward median with a zero-length arm, already covered by the even case.
 
 Thus the polynomial $Q_j(n)$ is the sum over decorations of $\binom{n-b(S)}2$. To see sharpness for $j=2r$, a simple path starting downward and moving $r$ times from one downward cell to the next in direction $(1,0)$ has span $r$. For $j=2r+1\ge3$, take the three downward neighbors $(-1,0),(0,-1),(0,0)$ of the upward origin. Root the three-edge tree at $(-1,0)$ and extend its $(0,0)$ branch by $r-1$ positive horizontal jumps between downward cells. The span is $r+1$. At one side length below maximal span, every maximal decoration contributes $\binom{-1}2=1$ to the polynomial and zero to the graph count. All smaller decorations agree there. Positivity gives strict inequality. ∎
 
-Apply (1) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem 1. At $n=(k-1)/2$ for odd $k\ge3$, all lower indexed $q_j$ and matching counts have stabilized. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma 2 proves sharpness. ∎
+Apply (1) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem 1. At $n=(k-1)/2$ for odd $k\ge3$, $q_j(n)=Q_j(n)$ for $j<k$, and $L_{n,i}=P_i(n)$ for $1\le i<k$. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma 2 proves sharpness for odd columns. The even columns require the argument below.
 
 ### Why the even thresholds are sharp
 

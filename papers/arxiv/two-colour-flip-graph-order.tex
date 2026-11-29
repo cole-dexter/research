@@ -18,13 +18,13 @@
 \begin{document}
 \raggedbottom
 \begin{abstract}
-In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\delta=\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\delta)$ and $48$ times this expression. In particular, along families with unbounded $b$, linear order in $b+r$ holds uniformly exactly when the distance from the upper red-degree boundary is uniformly quadratic in $b$. At that boundary we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. For the smallest admissible pair we prove that $h(3,4)=14$, improving the previously published example of order $16$. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.
+In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\delta=\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\delta)$ and $48$ times this expression. Along any sequence with $b\to\infty$, we have $h(b,r)=\Theta(b+r)$ if and only if $\delta=\Omega(b^2)$. At the maximum red degree ($\delta=0$) we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. For the smallest admissible pair we prove that $h(3,4)=14$, improving the previously published example of order $16$. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.
 \end{abstract}
 \maketitle
 
 \section{Minimum realization order}
 
-All graphs are finite, simple, undirected and nonempty. For a graph whose edges are coloured blue or red, let $N_B(v)$ and $N_R(v)$ be the two sets of neighbours of $v$. Write $N[v]=\{v\}\cup N_B(v)\cup N_R(v)$ for its closed neighbourhood. A \emph{$(b,r)$-flip graph} has $|N_B(v)|=b$ and $|N_R(v)|=r$ for every $v$, with $b<r$. Moreover, the subgraph induced by each $N[v]$ has strictly more blue edges than red edges.
+All graphs are finite, simple, undirected and nonempty. For a graph whose edges are coloured blue or red, let $N_B(v)$ and $N_R(v)$ be the sets of blue and red neighbours of $v$, respectively. Write $N[v]=\{v\}\cup N_B(v)\cup N_R(v)$ for its closed neighbourhood. A \emph{$(b,r)$-flip graph} has $|N_B(v)|=b$ and $|N_R(v)|=r$ for every $v$, with $b<r$. Moreover, the subgraph induced by each $N[v]$ has strictly more blue edges than red edges.
 
 Caro, Lauri, Mifsud, Yuster and Zarb proved that such a graph exists exactly when
 \begin{equation}\label{eq:domain}
@@ -47,7 +47,7 @@ At the maximum red degree $r=\binom{b+1}{2}-1$, the exact value is
 \]
 \end{theorem}
 
-The lower estimate will come from bounding the average overlap of the closed blue stars centred at the red neighbours of a vertex. To match it, we build blue graphs with dense neighbourhoods in each fibre, then couple fibres using a regular bipartite red graph. The exact equality case follows from additional structure at $\delta=0$. We also determine the first interior value, $h(3,4)=14$ (Theorem~\ref{thm:small}). Figure~1 of \cite{caro} and Figure~1.1 of \cite{mifsud} give a $16$-vertex example and describe it as the smallest known. The exact order for general interior pairs remains open.
+The lower estimate will come from bounding the average overlap of the closed blue stars centred at the red neighbours of a vertex. To match it, we build blue graphs with dense neighbourhoods in each fibre, then couple fibres using a regular bipartite red graph. The exact equality case follows from additional structure at $\delta=0$. We also prove that $h(3,4)=14$ (Theorem~\ref{thm:small}). Figure~1 of \cite{caro} and Figure~1.1 of \cite{mifsud} give a $16$-vertex example and describe it as the smallest known. The exact order for general interior pairs remains open.
 
 \begin{corollary}\label{cor:regime}
 For any family of admissible pairs with $b\to\infty$, the estimate $h(b,r)=\Theta(b+r)$ holds with uniform constants if and only if $\delta=\Omega(b^2)$ along the family. If $\delta=o(b^2)$ then $h(b,r)/(b+r)\to\infty$. If $\delta=o(b)$ then $h(b,r)\sim r(b+1)$.
@@ -136,7 +136,7 @@ If $\delta=0$, every blue connected component is a blue $K_s$, or a $K_{s+1}$ wh
 \begin{proof}
 At $\delta=0$ all terms in \eqref{eq:slack} vanish. Thus $W=0$ and no triangle has two or more red edges. The blue neighbours of a vertex induce a complete graph in the two-colour graph. Inside any such clique the red edges form a matching.
 
-Suppose $a,u,v,d$ is a shortest blue path of length three. Choose a third blue neighbour $t$ of $u$ distinct from $a,v$, possible since $b\ge3$. The vertices $a,v$ are nonadjacent in blue, so they are matched red partners inside $N_B(u)$. Hence $t$ is joined in blue to both $a$ and $v$. Inside $N_B(v)$ the red partners $u,d$ force the third vertex $t$ to be joined in blue to $d$. The resulting blue path $a,t,d$ is shorter, a contradiction. Any longer shortest path contains a shortest three-edge subpath. Each blue component therefore has diameter at most two. Since $W=0$, each component induces a complete two-colour graph.
+Suppose $a,u,v,d$ is a shortest blue path of length three. Choose a third blue neighbour $t$ of $u$ distinct from $a,v$, possible since $b\ge3$. The vertices $a,v$ are nonadjacent in blue, so they are matched red partners inside $N_B(u)$. Hence $t$ is joined in blue to both $a$ and $v$. Inside $N_B(v)$ the red partners $u,d$ force the third vertex $t$ to be joined in blue to $d$. The resulting blue path $a,t,d$ is shorter, a contradiction. Any longer shortest path contains a shortest three-edge subpath. Each blue component therefore has diameter at most two. Since $W=0$, two vertices at blue distance two are adjacent in the two-colour graph. Thus each component induces a complete two-colour graph.
 
 Red edges inside this complete graph form a matching. Blue regularity forces each vertex to have the same internal red degree, either zero or one. These two cases give respectively the two components in the statement. Finally, two red neighbours of a vertex cannot lie in the same other component, as they would form a triangle with two red edges.
 \end{proof}
@@ -152,7 +152,7 @@ Equality is possible by Proposition~\ref{prop:cyclic}. It forces exactly $r+1$ c
 
 \section{A multipartite blue layer and a bipartite red layer}
 
-We now construct smaller graphs when the slack $\delta$ allows. The multipartite blue fibres give enough blue edges near each vertex while their independent parts provide large pools of red neighbours.
+We now construct smaller graphs when the slack $\delta$ allows. The multipartite blue fibres supply blue edges near each vertex. To obtain red neighbours we use vertices in parts with the same label on the opposite side.
 
 \begin{lemma}\label{lem:layers}
 Suppose $m,k\ge1$, $t\ge4$ is even, $0\le d=(t-1)m-b<2m$, and $km\ge r$. There is a blue/red graph on $2ktm$ vertices with degrees $(b,r)$ such that each closed neighbourhood contains exactly $r$ red edges and at least
@@ -196,11 +196,11 @@ Dividing by $3(s+2\delta)$ proves the result.
 The accompanying Lean 4 development checks the graph definitions, the two bounds, the linear-order criterion of Corollary~\ref{cor:regime}, the exact minimum and classification at the boundary, and the fourteen-vertex minimum of Theorem~\ref{thm:small} \cite{formal}. It represents the number of edges of an induced subgraph by its number of ordered incidences divided by two and proves agreement with the strict comparison in the definition above. Natural-number inequalities are stated after clearing positive denominators. Instructions in the archive identify the exact environment and the theorem corresponding to each result.
 
 \section*{Disclosure of AI assistance}
-GPT 6.2 Astra, operating through Codex agents, identified the published minimum-order question and led the derivation of the defect identity, overlap estimates, graph constructions and endpoint classification. The agents surveyed prior work, independently challenged the arguments, drafted and revised the manuscript, and wrote and ran the Lean formalization. The Lean kernel checked the finite inequalities, their explicit parameter-family growth criterion the endpoint claims and the exact $(3,4)$ minimum. The agents found the dihedral example and derived the improved lower bound by omitting the centre from the blue-star union.
+GPT 6.2 Astra, operating through Codex agents, identified the published minimum-order question and led the derivation of the defect identity, overlap estimates, graph constructions and endpoint classification. The agents surveyed prior work, independently challenged the arguments, drafted and revised the manuscript, and wrote and ran the Lean formalization. The Lean kernel checked the finite inequalities, the growth criterion, the endpoint classification and the exact $(3,4)$ minimum. The agents found the dihedral example and derived the improved lower bound by omitting the centre from the blue-star union.
 \begin{thebibliography}{9}
 \bibitem{caro} Y. Caro, J. Lauri, X. Mifsud, R. Yuster and C. Zarb, \emph{Flip colouring of graphs}, Graphs Combin. \textbf{40} (2024), Article 106, \href{https://doi.org/10.1007/s00373-024-02838-w}{doi:10.1007/s00373-024-02838-w}.
-\bibitem{mifsud} X. Mifsud, \emph{Flip colouring of graphs II}, Bull. Inst. Combin. Appl., \href{https://pages.mtu.edu/~kreher/BICA/Abstracts/BICA2025-05-Abstract.pdf}{article in press}. Full text \href{https://arxiv.org/abs/2401.02315}{arXiv:2401.02315}.
+\bibitem{mifsud} X. Mifsud, \emph{Flip colouring of graphs II}, \href{https://arxiv.org/abs/2401.02315}{arXiv:2401.02315} (2024), \href{https://pages.mtu.edu/~kreher/BICA/Forthcoming.html}{accepted for publication} in Bull. Inst. Combin. Appl.
 \bibitem{sheffield} N. S. Sheffield and Z. Xi, \emph{Graphs with the same edge count in each neighborhood}, 2025, \href{https://arxiv.org/abs/2507.14473}{arXiv:2507.14473}.
-\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimum order of two-colour flip graphs}, Lean 4 proofs and verification notes, 2026, \href{https://github.com/cole-dexter/research/blob/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/FlipGraphOrder.lean}{formal statements} and \href{https://github.com/cole-dexter/research/tree/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/flip-graph-order}{proof modules}.
+\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimum order of two-colour flip graphs}, Lean 4 proofs and verification notes, 2026, \href{https://github.com/cole-dexter/research/blob/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/FlipGraphOrder.lean}{formal statements}, \href{https://github.com/cole-dexter/research/tree/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/flip-graph-order}{proof modules} and \href{https://github.com/cole-dexter/research/blob/4ee198512f3df3fb7d5a92a56ccf92d7575fdb7c/notes/FlipGraphOrder.md}{verification instructions}.
 \end{thebibliography}
 \end{document}
