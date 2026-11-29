@@ -2,7 +2,7 @@
 
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
-[Download the paper (PDF)](fixed-lozenge-polynomials.pdf) · [LaTeX source](fixed-lozenge-polynomials.tex)
+[Download the paper (PDF)](fixed-lozenge-polynomials.pdf) · [LaTeX source](fixed-lozenge-polynomials.tex) · [arXiv-format PDF with AI disclosure](arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format LaTeX](arxiv/fixed-lozenge-polynomials.tex)
 
 Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We prove the five- and six-lozenge formulas proposed by Richard J. Mathar in Conjectures 1 and 2. More generally, every fixed column is eventually a polynomial in $n$. We give an explicit stability threshold and determine the exact threshold for an associated family of quadratic polynomials. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
 
