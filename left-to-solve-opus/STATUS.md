@@ -153,3 +153,11 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
   session_01DpPJSkbps2yneyqLoP3far, session_01DpPJSi6cQ2wXnHFAbyxjXu, session_01DpPJSitVv429G6s2vX1aKX,
   session_01DpPJShAu5nEAMJ4su9QzXU, session_01DpPJSgw1uPXAKZvj9SLNCs, session_01DpPJSfwcbiR7NtoHiAywtG,
   session_01DpPJShvxxbbLSjLpAJ7vhb.
+
+## 08:58 UTC
+- oeis-a387331 (responder): SOLVED against the merged statement (no competing PR), re-verified (81 s); owner link sent.
+- oeis-a358654 (form7) and oeis-a153010 (form1): FORMALIZED+SOLVED, re-verified; owner links sent.
+- oeis-a247489 (form11): formalized and proved, but SudharsanAnimations statement PR #75798 came first; porting
+  the proof to their statement (branch oma/oeis-a247489-sp).
+- oeis-a123725 (form6): formalized and proved, but max-otc #75893/#75900 opened first; not submitted.
+- PR opener session reported all ids already opened (owner opened them concurrently); no duplicates.
