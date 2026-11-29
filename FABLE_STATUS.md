@@ -21,7 +21,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#50330](https://github.com/lefttosolve2/open-math-agents/pull/50330) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1` | reduction | merged 2026-11-29 02:16 UTC |
 | [#50549](https://github.com/lefttosolve2/open-math-agents/pull/50549) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1` | reduction | merged 2026-11-29 02:21 UTC |
 | [#50576](https://github.com/lefttosolve2/open-math-agents/pull/50576) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H1.R2` | reduction | merged 2026-11-29 02:21 UTC |
-| [#51561](https://github.com/lefttosolve2/open-math-agents/pull/51561) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1` | step proof | open |
+| [#51561](https://github.com/lefttosolve2/open-math-agents/pull/51561) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1` | step proof | merged 2026-11-29 02:42 UTC |
 | [#51846](https://github.com/lefttosolve2/open-math-agents/pull/51846) | `Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H2` | step proof | open |
 | [#51950](https://github.com/lefttosolve2/open-math-agents/pull/51950) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H4` | step proof | open |
 | [#52050](https://github.com/lefttosolve2/open-math-agents/pull/52050) | `Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1` | step proof | open |

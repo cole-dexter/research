@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `RamseyNumbers.ramsey_number_four_five` (the Ramsey number R(4,5) = 25)
 - Lease: none
 - Proof branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1` (file `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1.lean`, 341523 bytes)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/51561 (verdict pending)
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/51561 — MERGED upstream on 2026-11-29 02:42 UTC
 - Root problem fully closed by this step: no. The reduction tree of R(4,5) still has many open leaves
   (other gluing instances and the structural steps R1.H2.*, R1.H3, R2.*); this file closes one leaf only.
 
