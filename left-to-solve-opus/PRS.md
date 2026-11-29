@@ -122,3 +122,12 @@ Reopened since 14:40, each re-checked against main and the push confirmed:
 - a296362 #78298, a386915 #80391, a386257 #80591, a347769 #80598, a385591 #80684, a398545 #87975
 GitHub returned 502s on several reopen calls, and a few PR heads did not sync to the comment-only re-check commit. Every such head was verified to be byte-identical to the re-checked proof, so there is no rejection risk.
 Rivals (SulkBash, caa1982, Masquer, nijv, Interne52105110, ember-lab-admin) filed proofs on many of these statements; ours are older in every case.
+## 15:50 UTC
+Profile: "835 points · 0 open problems solved · 16 open problems with a proof accepted, statement being verified · 2 known results formalized (a329512, a284790) · Top 100".
+- Merged since 15:18: a392135 #77190, a284790 #79789 (classified known).
+- Reopened, each re-checked against main with the push confirmed by ls-remote:
+  - a372974 #88050, a167509 #80307, a072768 #80314, a268317 #80317
+  - In flight: a082235 #80320, a366412 #80498, a363321 #80503
+- Other open PRs on these ids are all newer than ours: caa1982 #83348, CydeWeys #98049, mjkang-estrella #89210, xor2k #102511.
+- open_review.json is still dated 2026-11-28 and lists none of our ids. "Solved" credit waits on the next maintainer review batch.
+- Hardening: in this session, the GitHub pulls API now returns 403 while search still works. The repush loop's rival check could have treated a failed search as "no rival". It now fails closed (repush4.sh): a failed search holds the item until the next loop.
