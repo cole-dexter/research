@@ -1,6 +1,6 @@
 # Verifying the distinct-bar threshold
 
-Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
+Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra. [Research PR 6](https://github.com/cole-dexter/research/pull/6)
 
 The proof models rectangles with integer coordinates, checks turn areas starting at one, and requires each board cell to be covered exactly once and each outside cell zero times. A distinct-bar game specifies the order of bars within each row and their chronological order. The proof constructs a perfect rectangle game from those two orders. [Paper](../papers/packit-distinct-bars.md) · [Lean source](../proofs/packit-distinct-bars.lean)
 
