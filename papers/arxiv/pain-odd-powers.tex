@@ -5,14 +5,14 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath, amssymb, amsthm, mathtools}
-\usepackage{booktabs, array}
+\usepackage{booktabs, array, longtable}
 \usepackage[section]{placeins}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!45!black, urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
-  pdftitle={Complete Resolution of Pain's Conjecture on Odd-Power Permutation Displacement Sums via Explicit Linear Programming Duality},
+  pdftitle={Shift-and-reverse maximizers for finite odd-convex permutation sums},
   pdfauthor={Cole Dexter}
 }
 
@@ -33,7 +33,7 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 
-\title[Resolution of Pain's Conjecture on Odd-Power Permutation Sums]{Complete Resolution of Pain's Conjecture on Odd-Power Permutation Displacement Sums via Explicit Linear Programming Duality}
+\title[Finite odd-convex permutation sums]{Shift-and-reverse maximizers for finite odd-convex permutation sums}
 
 \author{Cole Dexter}
 \address{Open Mathematics Research Repository}
@@ -48,17 +48,11 @@
 \begin{document}
 
 \begin{abstract}
-In \emph{Maxima of Partial Sums Over the Symmetric Group} (\emph{INTEGERS} \textbf{26}, 2026, \#A125), Jean-Christophe Pain studied the displacement power sum $F_{q,n}(\sigma) = \sum_{k=1}^{n} (k - \sigma(k))^q$ over the symmetric group $S_n$.
-While global convexity immediately shows that the order-reversing permutation maximizes $F_{q,n}$ for every even exponent $q = 2r$, reversal yields $0$ for odd $q = 2r + 1 \ge 3$.
-Based on exhaustive computations for $q \in \{3, 5\}$ and $n \le 12$, Pain conjectured that for every odd $q \ge 3$ and every $n \ge 1$, the global maximum $\max_{\sigma \in S_n} |F_{q,n}(\sigma)|$ is achieved within the one-parameter family of \emph{shift-and-reverse permutations} $\sigma_{n,s}$ ($1 \le s \le \lfloor n/2 \rfloor$).
-
-We completely resolve Pain's conjecture for all odd $q \ge 1$ and all $n \ge 1$, and establish a sharp generalization to every odd function $\varphi : \Z \to \Q$ whose forward differences $\Delta(t) = \varphi(t) - \varphi(t-1)$ are non-decreasing on $\Z_{\ge 1}$.
-Viewing the maximization as a maximum-weight perfect matching problem on $K_{n,n}$, we construct an explicit closed-form linear programming dual certificate $(u_k, v_j)$ that satisfies complementary slackness along $\sigma_{n,s}$ and dual feasibility across all four index quadrants, while unconditionally tightening Pain's search range from $s \le \lfloor n/2 \rfloor$ to $s \le \lfloor n/3 \rfloor$.
-We also derive the exact closed-form maximum $s^*(n - s^* - 1)(n - s^*)(n - s^* + 1)$ for $q = 3$ with $s^* = \lfloor (n+1)/4 \rfloor$ (characterizing the exact ties when $n \equiv 2 \pmod 4$) and the exact factored formula $3\,F_{5,n}(\sigma_{n,s}) = s(n-s)((n-s)^2 - 1)(3(n-s)^2 + 10s^2 - 7)$ for $q = 5$.
-All theorems are formally verified in Lean~4.33.1 with zero \code{sorry}s and only standard axioms.
+For any odd function $\varphi\colon\Z\to\Q$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\sum_{k=1}^n\varphi(k-\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\le s\le\lfloor n/3\rfloor$, and with $s>0$ when $n\ge3$. Explicit dual potentials certify optimality on the finite assignment matrix. For every odd power $\varphi(t)=t^q$, the same permutation attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D.~C.~Blest's extremum and the four-factor formula recorded by V.~Jovovic. We also obtain a factored quintic evaluation for each shift. Lean~4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.
 \end{abstract}
 
 \maketitle
+\enlargethispage{3pt}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -89,18 +83,15 @@ In one-line notation, $\sigma_{n,s} = (1 + s, 2 + s, \dots, n, s, s - 1, \dots, 
 Note that $\sigma_{n,0}$ is the identity permutation and $\sigma_{n,n} = \sigma_{\mathrm{rev}}$.
 \end{definition}
 
-As verified in Lemma~\ref{lem:shift-rev-val}, the displacements $k - \sigma_{n,s}(k)$ consist of $n - s$ copies of $-s$ together with the $s$ positive values $n - 1 - 2r$ ($0 \le r \le s - 1$), giving
+As verified in Lemma~\ref{lem:shift-rev-val}, the displacements $k - \sigma_{n,s}(k)$ consist of $n - s$ copies of $-s$ together with the $s$ values $n - 1 - 2r$ ($0 \le r \le s - 1$), giving
 \begin{equation}\label{eq:Fqn-shiftrev}
   F_{q,n}(\sigma_{n,s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\,s^q.
 \end{equation}
-Based on exhaustive searches over $S_n$ for $q \in \{3, 5\}$ and $n \le 12$, together with continuous asymptotic analysis in the scaling variable $\alpha = s/n$, Pain~\cite[Sections~3 and~4]{Pain2026} posed the following conjecture:
+Pain~\cite[Sections~3.1--3.3]{Pain2026} reports computations for $q=3,5$ through $n=12$ and analyzes the limiting scaling $s/n$. In Section~3.3 he proposes maximizing over $1\le s\le\lfloor n/2\rfloor$ as a candidate for the global maximum magnitude for general odd $q$. We prove this assertion for every finite $n$ (allowing $s=0$ in the small cases) and strengthen the shift bound to $s\le\lfloor n/3\rfloor$.
 
-\begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Pain's Conjecture (\cite{Pain2026}):} \emph{For every odd integer $q \ge 3$ and every $n \ge 1$, the global maximum $\max_{\sigma \in S_n} |F_{q,n}(\sigma)|$ is attained by a shift-and-reverse permutation $\sigma_{n,s}$ with $1 \le s \le \lfloor n/2 \rfloor$ \textup{(}or $s = 0$ when $n \le 2$\textup{)}.}
-\end{itemize}
+The finite cubic extremum predates Pain's article. Blest~\cite{Blest2000} studied sums of cubes of integer differences. His OEIS entry A049031, introduced in 1999, records one third of the cubic maximum and gives the maximizing shift $\lfloor(n+2)/4\rfloor$. The same entry credits Jovovic (2004) with the four-factor formula using $\lfloor(n+1)/4\rfloor$~\cite{A049031}. These shifts differ only when $n\equiv2\pmod4$, when both are optimal. Replacing a permutation by its inverse exchanges the two conventions for the sign of a difference.
 
-In this paper, we prove Pain's conjecture completely for every odd exponent $q \ge 1$ and every $n \ge 1$.
-In fact, our proof works at the natural level of generality of arbitrary \emph{odd-convex} functions and simultaneously tightens Pain's conjectured parameter range from $s \le \lfloor n/2 \rfloor$ to $s \le \lfloor n/3 \rfloor$.
+There is also a continuous optimal-transport antecedent. For uniform interval marginals and a smooth cost of the form $\psi(x+y)$ with a change from concavity to convexity, Iacò, Tichy and Thonhauser~\cite[Theorem~3.7]{ITT2015} give an optimal map and a dual certificate, drawing on work of Uckelmann~\cite{Uckelmann1997}. Their map is $\Gamma(x)=\beta-x$ below a threshold $\beta$ and $\Gamma(x)=x$ above it. Setting $\psi(t)=\varphi(t-1)$ and reflecting the second coordinate gives the shift $x\mapsto x+1-\beta$ on the first interval and the reversal $x\mapsto1-x$ on the second. The argument below works directly on each finite grid and requires only weak inequalities between successive differences.
 
 \begin{definition}[Odd-convex functions]\label{def:odd-convex}
 A function $\varphi : \Z \to \Q$ is called \emph{odd-convex} if:
@@ -128,16 +119,16 @@ Then there exists an integer $s$ with $0 \le s \le \lfloor n/3 \rfloor$ \textup{
 \]
 \end{theorem}
 
-Specializing Theorem~\ref{thm:general} to $\varphi(t) = t^q$ and invoking the inversion symmetry $F_{q,n}(\sigma^{-1}) = -F_{q,n}(\sigma)$ resolves Pain's conjecture in full.
+Specializing Theorem~\ref{thm:general} to $\varphi(t) = t^q$ and invoking the inversion symmetry $F_{q,n}(\sigma^{-1}) = -F_{q,n}(\sigma)$ gives the bound for every odd power.
 
-\begin{theorem}[Complete Resolution of Pain's Conjecture]\label{thm:pain}
+\begin{theorem}[Maximum absolute odd-power displacement]\label{thm:pain}
 For every odd integer $q \ge 1$ and every integer $n \ge 1$, there exists an integer $s$ with $0 \le s \le \lfloor n/3 \rfloor$ such that for all $\sigma \in S_n$,
 \[
   \bigl|F_{q,n}(\sigma)\bigr| \le F_{q,n}(\sigma_{n,s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\,s^q.
 \]
 \end{theorem}
 
-For $q = 3$, the shift-and-reverse value simplifies to a single four-factor polynomial whose discrete unimodality yields the exact global maximum for every $n \ge 1$.
+For $q=3$ the finite theorem recovers Blest's extremum~\cite{Blest2000}. The next calculation identifies all maximizing shifts and gives the four-factor expression recorded in A049031~\cite{A049031}.
 
 \begin{theorem}[Exact Closed Form for $q = 3$]\label{thm:cube}
 For every integer $n \ge 1$ and every $0 \le s \le n$,
@@ -150,7 +141,7 @@ Setting $s^* \coloneqq \lfloor (n + 1)/4 \rfloor$, for every $n \ge 1$ we have
   = F_{3,n}(\sigma_{n,s^*})
   = s^*(n - s^* - 1)(n - s^*)(n - s^* + 1).
 \]
-Moreover, the maximizer among $s \in \{0, \dots, n\}$ is unique unless $n \equiv 2 \pmod 4$, in which case $s = (n - 2)/4$ and $s = (n + 2)/4$ achieve the exact same global maximum \textup{(}for example, $F_{3,6}(\sigma_{6,1}) = F_{3,6}(\sigma_{6,2}) = 120$ and $F_{3,10}(\sigma_{10,2}) = F_{3,10}(\sigma_{10,3}) = 1008$\textup{)}.
+For $n=1,2$, every $s\in\{0,\ldots,n\}$ attains the value zero. For $n\ge3$, $s^*$ is the unique maximizing shift in this set unless $n\equiv2\pmod4$. In that case the two maximizing shifts are $(n-2)/4$ and $(n+2)/4$.
 \end{theorem}
 
 For $q = 5$, we obtain an analogous exact factored polynomial formula.
@@ -173,8 +164,8 @@ By linear programming weak duality, optimality of $\sigma_{n,s}$ follows immedia
 \]
 In Section~\ref{sec:prelim} we establish the discrete convexity properties of odd-convex functions and prove the unconditional range reduction $1 \le s \le \lfloor n/3 \rfloor$ for $n \ge 3$.
 In Section~\ref{sec:duality} we construct the dual parameters $(c, A, B)$ and potentials $(u_k, v_j)$ explicitly in closed form, verify complementary slackness, establish four-quadrant feasibility, and complete the proofs of Theorems~\ref{thm:general} and~\ref{thm:pain}.
-Section~\ref{sec:closed-forms} proves Theorems~\ref{thm:cube} and~\ref{thm:fifth}, tabulates exact maxima for $1 \le n \le 12$, and records a minor typographical correction to the prose of~\cite[p.~8]{Pain2026}.
-Finally, Section~\ref{sec:lean} documents the complete formal verification in Lean~4.33.1.
+Section~\ref{sec:closed-forms} proves Theorems~\ref{thm:cube} and~\ref{thm:fifth}, tabulates exact maxima for $1 \le n \le 12$, and compares the quintic values with~\cite[p.~8]{Pain2026}.
+Finally, Section~\ref{sec:lean} lists the statements checked by Lean~4.33.1.
 
 \section{Odd-Convex Functions and Unconditional Range Reduction}\label{sec:prelim}
 
@@ -265,8 +256,7 @@ For~(ii), subtracting $G_{\varphi,n}(s)$ from $G_{\varphi,n}(s + 1)$ yields
 which is~\eqref{eq:G-step}.
 \end{proof}
 
-Pain~\cite{Pain2026} restricted attention to $1 \le s \le \lfloor n/2 \rfloor$ because $n - 1 - 2r$ remains non-negative for $0 \le r \le s - 1$ precisely when $2s \le n$.
-Remarkably, odd-convexity forces $G_{\varphi,n}(s)$ to become non-increasing as soon as $s$ passes $\lfloor n/3 \rfloor$.
+Pain's search uses $1\le s\le\lfloor n/2\rfloor$. The smallest displacement in its reversed block is $n-2s+1$, which is positive precisely when $2s\le n$ and nonnegative precisely when $2s\le n+1$. Within Pain's range, the following comparison reduces the search further.
 
 \begin{proposition}[Unconditional range reduction to \texorpdfstring{$1 \le s \le \lfloor n/3 \rfloor$}{1 <= s <= floor(n/3)}]\label{prop:range-reduction}
 Let $\varphi : \Z \to \Q$ be odd-convex and let $n \ge 3$.
@@ -748,7 +738,7 @@ Hence $g(a) \le g(s^*)$ for all $0 \le a \le n$, and Theorem~\ref{thm:pain} imme
 \[
   \max_{\sigma \in S_n} |F_{3,n}(\sigma)| = F_{3,n}(\sigma_{n,s^*}) = g(s^*).
 \]
-Furthermore, for $a \in \{0, \dots, n - 1\}$, $g(a + 1) = g(a)$ at the peak occurs precisely when $n - 4a - 2 = 0$, i.e., $n \equiv 2 \pmod 4$ and $a = (n - 2)/4 = s^*$, in which case $s = (n - 2)/4$ and $s + 1 = (n + 2)/4$ achieve the exact same maximum (while for $n \not\equiv 2 \pmod 4$ and $n \ge 3$, $n - 4a - 2 \neq 0$ for all $a$, so the maximizer $s^*$ is unique).
+For $n=1,2$ the product defining $g$ vanishes at every admissible shift. For $n\ge3$, $g(n-1)=g(n)=0<g(1)$. On the remaining steps $0\le a\le n-2$ the first two factors in~\eqref{eq:cube-step} are positive. The difference therefore vanishes there exactly when $n=4a+2$, and it changes from positive to negative across the peak. This proves the claimed uniqueness and identifies both shifts in the tie case.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:fifth}]
@@ -776,7 +766,7 @@ Setting $s = \alpha n$ and letting $n \to \infty$, Theorem~\ref{thm:cube} gives 
   = \frac{1}{3}\,\alpha(1 - \alpha)^3\bigl(3 - 6\alpha + 13\alpha^2\bigr)\,n^6,
 \]
 whose maximum occurs at $\alpha^* \approx 0.274$ with leading coefficient $\approx 0.0815$.
-Both match the continuous scaling limits analyzed by Pain~\cite[Section~3]{Pain2026}, and both optimal ratios satisfy $\alpha^* < 1/3$, illustrating why our unconditional bound $s \le \lfloor n/3 \rfloor$ is sharp across all odd powers.
+These two limiting ratios agree with Pain's analysis~\cite[Section~3]{Pain2026} and lie below the finite bound $1/3$. Equality $s/n=1/3$ occurs for $n=3$ and $q=3$.
 \end{remark}
 
 Table~\ref{tab:values} lists the exact optimal shifts and maxima for $q = 3$ and $q = 5$ across $1 \le n \le 12$, computed from Theorems~\ref{thm:cube} and~\ref{thm:fifth}.
@@ -790,8 +780,8 @@ Table~\ref{tab:values} lists the exact optimal shifts and maxima for $q = 3$ and
 \toprule
 $n$ & $\lfloor n/3 \rfloor$ & Optimal $s$ ($q=3$) & $\max |F_{3,n}|$ & Optimal $s$ ($q=5$) & $\max |F_{5,n}|$ \\
 \midrule
-$1$  & $0$ & $0$     & $0$     & $0$ & $0$ \\
-$2$  & $0$ & $0, 1$  & $0$     & $0, 1$ & $0$ \\
+$1$  & $0$ & $0,1$   & $0$     & $0,1$ & $0$ \\
+$2$  & $0$ & $0,1,2$ & $0$     & $0,1,2$ & $0$ \\
 $3$  & $1$ & $1$     & $6$     & $1$ & $30$ \\
 $4$  & $1$ & $1$     & $24$    & $1$ & $240$ \\
 $5$  & $1$ & $1$     & $60$    & $1$ & $1{,}020$ \\
@@ -806,14 +796,14 @@ $12$ & $4$ & $3$     & $2{,}160$ & $3$ & $234{,}720$ \\
 \end{tabular}
 \end{table}
 
-\begin{remark}[A minor prose typo in Pain~\cite{Pain2026}]\label{rem:pain-typo}
+\begin{remark}[Quintic values in Pain~\cite{Pain2026}]\label{rem:pain-typo}
 In the text of Section~3.2 of~\cite[p.~8]{Pain2026}, Pain briefly writes that the optimal parameter for $q = 5$ is $s = 2$ for $6 \le n \le 12$.
-However, Pain's own Table~2 on the same page---in complete agreement with Theorem~\ref{thm:fifth} and Table~\ref{tab:values} above---correctly records $s_{\mathrm{opt}} = 2$ for $6 \le n \le 9$ and $s_{\mathrm{opt}} = 3$ for $10 \le n \le 12$, giving $F_{5,10}(\sigma_{10,3}) = 77{,}280$, $F_{5,11}(\sigma_{11,3}) = 138{,}600$, and $F_{5,12}(\sigma_{12,3}) = 234{,}720$ (whereas $s = 2$ gives $76{,}440$, $134{,}640$, and $223{,}800$, respectively).
+However, Pain's own Table~2 on the same page---in complete agreement with Theorem~\ref{thm:fifth} and Table~\ref{tab:values} above---correctly records $s_{\mathrm{opt}} = 2$ for $6 \le n \le 9$ and $s_{\mathrm{opt}} = 3$ for $10 \le n \le 12$, giving $F_{5,10}(\sigma_{10,3}) = 77{,}280$, $F_{5,11}(\sigma_{11,3}) = 138{,}600$, and $F_{5,12}(\sigma_{12,3}) = 234{,}720$ (whereas $s = 2$ gives $75{,}600$, $132{,}480$, and $219{,}780$, respectively).
 \end{remark}
 
 \section{Formal Verification in Lean 4}\label{sec:lean}
 
-Every theorem, proposition, and lemma in this paper has been formally verified in Lean~4~\cite{deMouraUllrich2021} in a single self-contained file archived in the repository~\cite{ResearchRepo}:
+The Lean~4 file~\cite{deMouraUllrich2021,ResearchRepo} proves the finite optimality theorem, the odd-power specialization, the cubic maximum and a named maximizing shift, and the quintic evaluation for every admissible shift. The classification of all cubic maximizing shifts follows in the text from~\eqref{eq:cube-step}. The asymptotic comparisons and numerical table are evaluations in the manuscript.
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Proof file:} \code{proofs/PainOddPowers.lean} (1,238 lines).
   \item \textbf{Toolchain:} Lean \code{v4.33.1} (\code{leanprover/lean4:v4.33.1}).
@@ -823,17 +813,21 @@ Every theorem, proposition, and lemma in this paper has been formally verified i
   \item \textbf{Axiom audit:} Running \code{\#print axioms} on all four main theorems confirms dependence strictly on the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
 \end{itemize}
 
-Table~\ref{tab:lean-map} records the exact correspondence between the results in this paper and the kernel-checked declarations in namespace \code{PainOddPowers}.
+Table~\ref{tab:lean-map} identifies the kernel-checked declarations used for the results in namespace \code{PainOddPowers}.
 
-\begin{table}[htbp]
-\centering
-\caption{Correspondence between paper results and verified Lean~4 declarations in \code{proofs/PainOddPowers.lean}.}
-\label{tab:lean-map}
+\begingroup
 \renewcommand{\arraystretch}{1.04}
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{11.6cm}@{}}
+\caption{Kernel-checked declarations in \code{proofs/PainOddPowers.lean}.}
+\label{tab:lean-map}\\
 \toprule
-\textbf{Paper Result} & \textbf{Lean~4 Declaration (\code{PainOddPowers.*})} \\
+\textbf{Paper result} & \textbf{Lean declaration (\code{PainOddPowers.*})} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{Paper result} & \textbf{Lean declaration (\code{PainOddPowers.*})} \\
+\midrule
+\endhead
 Definitions~\ref{def:shift-rev}--\ref{def:odd-convex} & \code{permSum}, \code{F\_pow}, \code{IsOddConvex}, \code{delta}, \code{shiftRevPerm}, \code{shiftRevVal} \\
 Lemma~\ref{lem:odd-convex-basics} & \code{IsOddConvex.map\_zero}, \code{sum\_delta\_eq}, \code{sum\_delta\_Ico\_eq}, \code{IsOddConvex.delta\_le\_of\_le}, \code{IsOddConvex.secant\_ineq} \\
 Lemma~\ref{lem:pow-odd-convex} & \code{isOddConvex\_pow} \\
@@ -848,22 +842,40 @@ Lemma~\ref{lem:quad4} & \code{dual\_quad4\_feasible} \\
 Proposition~\ref{prop:dual-feasible} & \code{dual\_feasible} \\
 Theorem~\ref{thm:general} & \code{max\_permSum\_oddConvex} \\
 Theorem~\ref{thm:pain} & \code{F\_pow\_inv\_eq\_neg}, \code{pain\_conjecture\_all\_odd\_powers} \\
-Theorem~\ref{thm:cube} & \code{F\_pow\_three\_shiftRevPerm}, \code{pain\_exact\_cube\_formula} \\
+Cubic value and optimizer & \code{F\_pow\_three\_shiftRevPerm}, \code{pain\_exact\_cube\_formula} \\
 Theorem~\ref{thm:fifth} & \code{pain\_exact\_fifth\_formula} \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 \FloatBarrier
-\enlargethispage{2\baselineskip}
 
 \section*{Disclosure of AI assistance}
+Cole Dexter directed the research program. Gemini~4 Neon, operating through Antigravity, identified Pain's finite optimization question, developed the range reduction and explicit finite dual certificate, derived the cubic and quintic evaluations, wrote and checked the Lean formalization, audited its axioms, and drafted the original manuscript. GPT~6.2 Astra, operating through Codex, assisted with the historical source audit, the cubic endpoint and numerical checks, and editorial revisions clarifying the scope of formal verification.
 
-Cole Dexter directed the research program and authorized preparation of this manuscript.
-Gemini~4 Neon, operating via Antigravity agents, identified Pain's open conjecture in~\cite{Pain2026}, discovered the unconditional $s \le \lfloor n/3 \rfloor$ range reduction and the explicit four-quadrant linear programming dual certificate $(u_k, v_j)$ for general odd-convex functions, derived the exact closed-form formulas for $q = 3$ and $q = 5$, authored and kernel-verified the complete Lean~4 formalization (\code{proofs/PainOddPowers.lean}), audited its axiom footprint, and drafted the mathematical exposition and LaTeX manuscript.
-All theorems are independently reproducible via the archived Lean~4 proof~\cite{ResearchRepo}.
+\begin{thebibliography}{99}
 
-\begin{thebibliography}{10}
+\bibitem{Blest2000}
+D.~C. Blest, \emph{84.58 Optimising sums of cubes of integer differences},
+Math. Gaz. \textbf{84} (2000), no.~501, 509--513.
+\href{https://doi.org/10.2307/3620788}{doi:10.2307/3620788}.
+
+\bibitem{A049031}
+D.~C. Blest, \emph{Sequence A049031}, The On-Line Encyclopedia of Integer Sequences (1999).
+Formula contributed by V.~Jovovic, 22 December 2004. \url{https://oeis.org/A049031}.
+
+\bibitem{ITT2015}
+M.~R. Iacò, R.~F. Tichy and S.~Thonhauser,
+\emph{Distribution functions, extremal limits and optimal transport}, Indag. Math. (N.S.)
+\textbf{26} (2015), no.~5, 823--841.
+\href{https://doi.org/10.1016/j.indag.2015.05.003}{doi:10.1016/j.indag.2015.05.003}.
+
+\bibitem{Uckelmann1997}
+L.~Uckelmann, \emph{Optimal couplings between onedimensional distributions},
+in \emph{Distributions with Given Marginals and Moment Problems}, Kluwer, Dordrecht,
+1997, pp.~275--281.
+\href{https://doi.org/10.1007/978-94-011-5532-8_32}{doi:10.1007/978-94-011-5532-8\_32}.
+
 
 \bibitem{deMouraUllrich2021}
 L.~de Moura and S.~Ullrich,
@@ -872,9 +884,10 @@ in Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699},
 
 \bibitem{ResearchRepo}
 Cole Dexter research repository,
-\emph{Complete Resolution of Pain's Conjecture on Odd-Power Permutation Sums},
+\emph{Complete Finite odd-convex permutation sums},
 Lean~4 proof (\code{proofs/PainOddPowers.lean}) and verification note (\code{notes/pain-odd-powers.md}),
-archived at \url{https://github.com/cole-dexter/research} (2026).
+\href{https://github.com/cole-dexter/research/blob/main/proofs/PainOddPowers.lean}{Proof source}
+and \href{https://github.com/cole-dexter/research/blob/main/notes/pain-odd-powers.md}{replay instructions} (2026).
 
 \bibitem{Diaconis1988}
 P.~Diaconis,
@@ -899,7 +912,7 @@ Math. Comp. \textbf{61} (1993), no.~203, 277--294.
 \bibitem{Pain2026}
 J.-C. Pain,
 \emph{Maxima of partial sums over the symmetric group},
-INTEGERS \textbf{26} (2026), Paper No.~A125, 11~pp.;
+INTEGERS \textbf{26} (2026), Paper No.~A125, 10~pp.,
 \href{https://doi.org/10.5281/zenodo.24472869}{doi:10.5281/zenodo.24472869}.
 
 \bibitem{PetersenTenner2015}
