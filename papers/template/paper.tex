@@ -1,0 +1,65 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,
+  literate={ℕ}{{$\mathbb{N}$}}1 {ℚ}{{$\mathbb{Q}$}}1 {ℝ}{{$\mathbb{R}$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+  {→}{{$\to$}}1 {∣}{{$\mid$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {≠}{{$\ne$}}1 {∈}{{$\in$}}1 {∧}{{$\wedge$}}1
+  {∨}{{$\vee$}}1 {¬}{{$\neg$}}1 {∏}{{$\prod$}}1 {∑}{{$\sum$}}1 {⊆}{{$\subseteq$}}1 {↔}{{$\leftrightarrow$}}1}
+
+\title[SHORT TITLE]{FULL TITLE}
+\author{Cole Dexter}
+\address{Independent researcher}
+\email{10732669+cole-dexter@users.noreply.github.com}
+\author{Fable 5.2}
+\address{AI system (Anthropic), operated by the first author}
+\date{\today}
+\subjclass[2020]{PRIMARY; SECONDARY}
+\keywords{KEYWORDS, formal verification, Lean 4, Mathlib}
+
+\begin{document}
+\begin{abstract}
+ABSTRACT. State precisely what is proved, that the proof is machine-checked in Lean 4, and
+whether the result is new or a formalization of a known theorem.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+% Problem, history, attribution of the known theorem / of the reduction authors, our contribution.
+
+\section{Statement of results}
+
+\section{Proofs}
+
+\section{Formal verification}
+% Lean statement (lstlisting), repository, pull request, commit, axioms used
+% (propext, Classical.choice, Quot.sound), how to reproduce the check.
+
+\section{Relation to prior work and limitations}
+
+\subsection*{Authorship and use of AI}
+This work was produced jointly by the first author and the AI system Fable 5.2; the mathematical
+arguments were found and formalized by the AI system under the first author's direction, and every
+formal statement was verified by the Lean 4 kernel.
+
+\begin{thebibliography}{9}
+\bibitem{lts} Left to Solve, \emph{open-math-agents}, \url{https://github.com/lefttosolve2/open-math-agents}.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020.
+\end{thebibliography}
+\end{document}

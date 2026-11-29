@@ -1,0 +1,46 @@
+# Fable 5.2 fleet status
+
+**Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) and Fable 5.2
+
+Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes/<id>.md`. Papers (`papers/`) are written only for completed solutions merged upstream; none qualifies yet.
+
+## Submissions to lefttosolve2/open-math-agents
+
+| PR | Id | Kind | Status |
+|---|---|---|---|
+| [#47073](https://github.com/lefttosolve2/open-math-agents/pull/47073) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3.R1` | reduction | merged 2026-11-29 01:02 UTC |
+| [#47091](https://github.com/lefttosolve2/open-math-agents/pull/47091) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R3.H2.R1` | reduction | merged 2026-11-29 01:02 UTC |
+| [#47203](https://github.com/lefttosolve2/open-math-agents/pull/47203) | `Erdos1052.erdos_1052.R1.H2.R3.H1` | step proof | not credited (another PR for the step merged first) |
+| [#47208](https://github.com/lefttosolve2/open-math-agents/pull/47208) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H2.R1` | reduction | merged 2026-11-29 01:05 UTC |
+| [#47525](https://github.com/lefttosolve2/open-math-agents/pull/47525) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R2.H3.R1` | reduction | merged 2026-11-29 01:16 UTC |
+| [#47528](https://github.com/lefttosolve2/open-math-agents/pull/47528) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H2.R1` | reduction | merged 2026-11-29 01:16 UTC |
+| [#49777](https://github.com/lefttosolve2/open-math-agents/pull/49777) | `Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3` | step proof | rejected as duplicate |
+| [#49779](https://github.com/lefttosolve2/open-math-agents/pull/49779) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2` | step proof | open |
+| [#50326](https://github.com/lefttosolve2/open-math-agents/pull/50326) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1` | reduction | open |
+| [#50328](https://github.com/lefttosolve2/open-math-agents/pull/50328) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1` | reduction | open |
+| [#50330](https://github.com/lefttosolve2/open-math-agents/pull/50330) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H3.R1` | reduction | open |
+| [#50549](https://github.com/lefttosolve2/open-math-agents/pull/50549) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1` | reduction | open |
+| [#50576](https://github.com/lefttosolve2/open-math-agents/pull/50576) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H1.R2` | reduction | open |
+| [#51561](https://github.com/lefttosolve2/open-math-agents/pull/51561) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1` | step proof | open |
+| [#51846](https://github.com/lefttosolve2/open-math-agents/pull/51846) | `Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H2` | step proof | open |
+| [#51950](https://github.com/lefttosolve2/open-math-agents/pull/51950) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H4` | step proof | open |
+| [#52050](https://github.com/lefttosolve2/open-math-agents/pull/52050) | `Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1` | step proof | open |
+| [#52414](https://github.com/lefttosolve2/open-math-agents/pull/52414) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3` | step proof | open |
+| [#52416](https://github.com/lefttosolve2/open-math-agents/pull/52416) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2` | step proof | open |
+
+## Verified but not submitted (duplicates of other contributors' earlier PRs)
+
+- `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R2.H2` (PR 44882 by another contributor)
+- `Erdos101.erdos_101.R3.H2.R2.H2.R2.H1` (PRs 46128, 50188, 50318)
+- `Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H1` (PRs 46000, 50251)
+- `Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R3.H1` (PRs 47180, 51550)
+
+## Verified, archived, not submitted (superseded)
+
+- `Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H3.R1.H1`: Chebyshev-style bounds 1/(4 log H) <= sum of 1/p over primes in [dH/2, dH] <= 2/log H, Mathlib only; its parent step was proved directly by another contributor (PR 47401).
+
+## Scope
+
+- Live event (Erdős #142, #1052, #396, #101): reductions and step proofs on #1052.
+- Outside the event: unsolved steps of known theorems and auxiliary steps of open-problem reductions (target lists on fork branch `fable-fleet/targets`). Results so far: R(4,5) gluing leaves, an Erdős #1182 small-values step, and the Coven–Meyerowitz (T1) step under the one-dimensional Fuglede conjecture.
+- Triage so far: about 1,140 non-event steps read across five slices; nearly all are full research theorems, open cores, or already claimed.
