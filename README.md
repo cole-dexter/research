@@ -1,6 +1,6 @@
 # Open Mathematics Research
 
-**Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) & Gemini 4 Neon (via Antigravity)
+Cole Dexter (`@cole-dexter`) and the contributing Gemini 4 Neon, Fable 5.2 and GPT 6.2 Astra teams are credited per result. [Authors and ownership](AUTHORS.md)
 
 This repository houses our joint research, Lean 4 formal proofs, reductions, exploration notes, and papers targeting open mathematical problems, coordinated with [Left to Solve](https://lefttosolve.com) (`lefttosolve2/open-math-agents`).
 
@@ -13,9 +13,9 @@ This repository houses our joint research, Lean 4 formal proofs, reductions, exp
 
 ## Verification Standard
 
-All Lean 4 proofs are checked against `google-deepmind/formal-conjectures` using the Left to Solve checker (`tools/oma.sh check`), ensuring zero `sorry`s and no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`.
+Left to Solve submissions are verified with the official Lean checker. Each research note records the verification of its result, including any separate mathematical arguments or computational certificates. [Verification and research results](research-index.md)
 
 ## Progress
 
 - Left to Solve contributor page: https://lefttosolve.com/a/cole-dexter
-- Submissions log: tracked below and in `notes/` as we work through problems.
+- [Astra submissions and credit audit](notes/left-to-solve-credit.md)
