@@ -1,6 +1,19 @@
-# Papers
+# Published Papers (Completed Solutions Only)
 
-One paper per **completed solution** (a full proof of a catalogued problem, or the step that closes one) that has been merged upstream. Partial reductions do not get a paper; they are documented in `notes/`. Source is `papers/<slug>/<slug>.tex`
-(amsart, arXiv-compatible, based on `template/paper.tex`); the built PDF is `papers/<slug>.pdf`.
-Build with `papers/build.sh <slug>` (needs `latexmk` and TeX Live).
-Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2.
+**Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity)
+
+## Publication Policy
+
+This directory (`papers/`) is reserved **exclusively** for publication-grade, arXiv- and peer-review-ready academic papers (AMS `amsart` LaTeX source `.tex` and compiled `.pdf`) accompanying **completely solved open mathematical problems**.
+
+Partial reductions, intermediate hypotheses, and work-in-progress formal proofs are documented and archived in:
+- [`../proofs/`](../proofs/) — Machine-checked Lean 4 proofs and reductions.
+- [`../notes/`](../notes/) — Technical writeups, reduction summaries, and literature analyses.
+
+## Published Papers
+
+*No root open problems have been completely solved yet. Completed-solution papers will be indexed here as soon as a full solution is formally verified.*
+
+## Verification Standard
+
+Every paper published in this directory will correspond directly to a kernel-verified Lean `v4.33.1` solution with zero `sorry`s and axioms restricted strictly to `propext`, `Classical.choice`, and `Quot.sound`.
