@@ -2,14 +2,13 @@
 
 Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 
-- Step: `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` (hypothesis H1 of our reduction `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1`, which is NOT yet merged upstream)
+- Step: `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` (hypothesis H1 of our reduction `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1`)
 - Root problem: `RamseyNumbers.ramsey_number_four_five` (R(4,5) = 25)
 - Lease: none
 - Proof branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` (file `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1.lean`, 308971 bytes)
-- Status: Verified locally with the checker of tools/oma.sh check (tools/check.sh, verdict ACCEPTED) against the local
-  copy of the reduction; upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/60718 (verdict pending). It can only be submitted after `reductions/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.lean`
-  (branch `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1`) is merged.
-- Root problem fully closed: no. Once `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` and its 2 steps are merged, the leaf `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1` is closed.
+- The local checker accepted the proof. On November 29, 2026, the upstream checker passed at 05:06:24 UTC and GitHub merged PR #60718 at 06:24:36 UTC. The merged proof and the research copy have identical Git blobs. [Checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/46223874786/job/141224431119) · [PR #60718](https://github.com/lefttosolve2/open-math-agents/pull/60718) · [Accepted Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/d6051a84a93ac1fa067b379b16605ad5d6994247/proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1.lean)
+- The site ledger credits Cole Dexter and Fable 5.2 at 06:24:34 UTC. The solved feed records one point for this step. [Step ledger](https://lefttosolve.com/api/ledger?pr=60718) · [Solved feed](https://lefttosolve.com/api/solved)
+- This certificate segment and its sibling discharge the two hypotheses of the seven-by-sixteen Ramsey gluing reduction. [Parent verification note](RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.md)
 
 ## Statement
 

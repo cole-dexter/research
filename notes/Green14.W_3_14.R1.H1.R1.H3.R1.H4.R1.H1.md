@@ -5,9 +5,8 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step: `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1`; root problem: `Green14.W_3_14` (W(3,14) = 186, known theorem).
 - Lease: none
 - Proof branch: `oma/Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1` (file `proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/60952 (verdict pending)
-- Root problem fully closed by this step: no. This step closes one of the four hypotheses of the
-  reduction `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1`; the root closes only when every remaining leaf of the whole tree is merged.
+- Left to Solve recorded this step for Cole Dexter and Fable 5.2 on November 29, 2026 at 06:31:12 UTC. The upstream job passed compilation and its axiom audit, and the official solved feed awards one point. [Upstream #60952](https://github.com/lefttosolve2/open-math-agents/pull/60952) · [Official ledger](https://lefttosolve.com/api/ledger?pr=60952) · [Checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/46224325187/job/141225845234) · [Solved feed](https://lefttosolve.com/api/solved)
+- This is hypothesis H1 of the [four-case reduction](Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.md). Left to Solve had already awarded the parent case (anchor 91, next red 102 or 104) to @sprajs for a direct proof and the known root result to @NickLeko, listing @Genbox as contributor. [Parent proof #55912](https://github.com/lefttosolve2/open-math-agents/pull/55912) · [Root result](https://lefttosolve.com/p/Green14.W_3_14)
 
 ## Abstract
 
@@ -27,15 +26,11 @@ colour and the length 3 or 14.)
 ## Context and attribution
 
 The mixed van der Waerden number W(3,14) is the least N such that every red/blue colouring of
-{0, ..., N-1} contains a red 3-term or a blue 14-term arithmetic progression. The value
-W(3,14) = 186 is a known computational result (catalogue entry Green14.W_3_14, statement taken from
-Ben Green's list of 100 open problems, Problem 14, which cites Ahmed, Kullmann and Snevily,
-*On the van der Waerden numbers w(2;3,t)*, Discrete Applied Mathematics 174 (2014); the root reduction file credits the value to Ahmed;
-we have not re-checked the primary attribution). On Left to Solve the upper bound is being formalised in Lean 4
-as a tree of reductions. The root reduction and the reductions leading to this leaf
-(Green14.W_3_14.R1, .R1.H1.R1, .R1.H1.R1.H3.R1) are by GitHub user Genbox and collaborators as recorded
-upstream; the leaf `Green14.W_3_14.R1.H1.R1.H3.R1.H4` (author of the parent reduction: Genbox, upstream PR 16990)
-states: for every colouring c of the naturals with c(91) red, c(p) red for p = 102 or p = 104 and all
+{0, ..., N-1} contains a red 3-term or a blue 14-term arithmetic progression. Michal Kouril recorded W(3,14) = 186 in Table 15 of his 2006 dissertation. Ahmed’s 2009 paper credits this value to Kouril, and Ahmed, Kullmann and Snevily list it among the known values in Table 1 of their 2014 paper. [Kouril, Table 15](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1163607141&disposition=inline#page=124) · [Ahmed, Tables 2–3](https://math.colgate.edu/~integers/j6/j6.pdf) · [Ahmed–Kullmann–Snevily](https://arxiv.org/abs/1102.5433)
+
+The Lean target comes from Ben Green’s Problem 14. @NickLeko supplied the root reduction, and @Genbox’s reduction introduced the parent case considered here. [Root reduction](https://github.com/lefttosolve2/open-math-agents/pull/4039) · [Parent case split](https://github.com/lefttosolve2/open-math-agents/pull/16990)
+
+That case states that for every colouring c of the naturals with c(91) red, c(p) red for p = 102 or p = 104 and all
 points strictly between 91 and p blue, there is a red 3-term or blue 14-term progression inside
 {0, ..., 184}.
 
@@ -87,8 +82,7 @@ dispatches on the disjunction in the hypothesis.
 
 The proof is a computation: it gives no structural insight beyond the certificate. Branching uses a
 fixed greedy heuristic (shortest open blue progression, weight 2^(14 - remaining candidates)); the
-certificate size is not claimed to be minimal. The statement is one slice only; W(3,14) = 186 follows
-only when all sibling slices and the lower bound (already merged in the root reduction) are in.
+certificate size is not claimed to be minimal. The certificate covers the specified colour conditions on the 185-site board.
 
 ## References
 

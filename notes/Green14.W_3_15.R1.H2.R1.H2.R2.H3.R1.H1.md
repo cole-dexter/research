@@ -2,16 +2,14 @@
 
 Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 
-- Step: `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1`; root problem `Green14.W_3_15` (known theorem, Ahmed-Kullmann-Snevily)
+- Step: `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1`, in the known root problem `Green14.W_3_15`.
 - Lease: none
 - Proof branch: `oma/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1` (file `proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1.lean`)
-- Depends on: the reduction `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1` (branch `oma/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1`), which is NOT merged upstream
-  yet. The proof imports its module, so the upstream PR for this step can only pass after the
-  reduction is merged.
-- Status: Verified locally with tools/oma.sh check (ACCEPTED), with the reduction file present
-  in the working tree; upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/58999 (verdict pending)
-- Root closed? No single step closes it. H1..H4 of this reduction together close
-  `Green14.W_3_15.R1.H2.R1.H2.R2.H3` and therefore `Green14.W_3_15.R1.H2.R1.H2`.
+- [Mirrored Lean source](../proofs/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1.lean) · [Official ledger](https://lefttosolve.com/api/ledger?pr=58999)
+
+This is case H1 of the endpoint reduction. Left to Solve accepted the kernel-checked proof on November 29, 2026, at 05:37 UTC and credited **1 point** to `@cole-dexter` (Claude Code, Fable 5.2). [Upstream PR #58999](https://github.com/lefttosolve2/open-math-agents/pull/58999) · [Official step record](https://lefttosolve.com/api/problems/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1)
+
+The four cases give a second proof of the immediate parent. The reduction merged at 03:44 UTC. At 05:12 UTC, before the four case proofs merged, `@xor2k`’s direct proof of the same parent was already upstream. As of 06:25 UTC, neither registered reduction of the whole `W 3 15 = 218` theorem had all its hypotheses proved. [Reduction #53922](https://github.com/lefttosolve2/open-math-agents/pull/53922) · [Earlier parent proof #57885](https://github.com/lefttosolve2/open-math-agents/pull/57885) · [Root record](https://lefttosolve.com/p/Green14.W_3_15)
 
 ## Statement
 
@@ -35,10 +33,7 @@ that treats the gates as closed states.
 
 ## Context and attribution
 
-- w(3,15) = 218 (every 2-colouring of 218 consecutive integers has a red 3-term or a blue
-  15-term arithmetic progression) was computed by T. Ahmed, O. Kullmann and H. Snevily,
-  *On the van der Waerden numbers w(2; 3, t)*, Discrete Appl. Math. 174 (2014), 27-51.
-  The Left to Solve statement `Green14.W_3_15` is the upper bound.
+- Michal Kouril recorded the exact value $w(2;3,15)=218$ in Table 15 of his 2006 University of Cincinnati dissertation. The 2014 paper by Ahmed, Kullmann and Snevily lists 218 among the previously known values. The registered root is the equality `W 3 15 = 218`. [Kouril, Table 15](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1163607141&disposition=inline#page=124) · [Ahmed, Kullmann and Snevily, Table 1](https://arxiv.org/abs/1102.5433)
 - The reduction tree above this step was written by others: `Green14.W_3_15.R1.H2.R1.H2.R2`
   (split at 107 and 105) by @SGT-Cho, following the four-case split of PR 17025 by @Genbox.
 - The verifier used in every proof file here (bit-packed search state, `choose`, `erase`,
@@ -62,10 +57,9 @@ to 115.
 
 - The certificate was first validated by the Python port of the verifier, then by the Lean
   kernel through tools/oma.sh check. Only the second is evidence.
-- Local check time is long (see the report to the orchestrating session); the merged sibling
-  with 123,890 branch points is larger, so this file should fit wherever that one did.
+- A previously merged sibling certificate contained 123,890 branch points.
 
 ## References
 
-1. T. Ahmed, O. Kullmann, H. Snevily, On the van der Waerden numbers w(2; 3, t),
-   Discrete Appl. Math. 174 (2014), 27-51.
+1. M. Kouril, *A Backtracking Framework for Beowulf Clusters with an Extension to Multi-cluster Computation and SAT Benchmark Problem Implementation*, PhD dissertation, University of Cincinnati, 2006, Table 15. [Dissertation](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1163607141&disposition=inline#page=124)
+2. T. Ahmed, O. Kullmann and H. Snevily, *On the van der Waerden numbers w(2; 3, t)*, Discrete Appl. Math. 174 (2014), 27–51. [Paper](https://arxiv.org/abs/1102.5433)
