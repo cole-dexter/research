@@ -1,0 +1,5 @@
+terminal 1 perm 1243 multiplicity 6 per 44589360 aggregate 267536160
+terminal 3 perm 1342 multiplicity 8 per 18574068 aggregate 148592544
+terminal 7 perm 2143 multiplicity 3 per 31469376 aggregate 94408128
+terminal 9 perm 2341 multiplicity 6 per 42266464 aggregate 253598784
+total 764135616 automorphism orbits 31838984 states 1755798
