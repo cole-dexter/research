@@ -2,16 +2,31 @@
 
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
-Let $T(n,k)$ count polynomials $P(x)=\sum_{i=0}^n a_ix^i$ with $a_i\in\{0,1\}$, $a_0=a_n=1$, and largest coefficient in $P^2$ equal to $k$. The triangle $T$ is OEIS A169940. M. F. Hasler gave formulas for the first five diagonals, with deficits $d=n+1-k$ from zero through four. We give the sixth diagonal and an eventual polynomiality result for every fixed deficit. Kagey's problem 122 asks for a recurrence for the related triangle that allows $a_0=0$. Our results concern fixed upper diagonals. [A169940](https://oeis.org/A169940) · [A169950](https://oeis.org/A169950) · [Problem 122](https://peterkagey.com/problems/122/)
+Let $T(n,k)$ count polynomials $P(x)=\sum_{i=0}^n a_ix^i$ with $a_i\in\{0,1\}$, $a_0=a_n=1$, and largest coefficient in $P^2$ equal to $k$. The triangle $T$ is OEIS A169940. M. F. Hasler gave formulas for the first five diagonals, with deficits $d=n+1-k$ from zero through four. We give the next three diagonals, and we determine the degree and leading coefficient of the eventual polynomial for every fixed deficit on each parity. Kagey's problem 122 asks for a recurrence for the related triangle that allows $a_0=0$. Our results concern fixed upper diagonals. [A169940](https://oeis.org/A169940) · [A169950](https://oeis.org/A169950) · [Problem 122](https://peterkagey.com/problems/122/)
 
 **Theorem 1.** For every integer $d\ge0$ and $e\in\{0,1\}$ there is a polynomial $Q_{d,e}\in\mathbb Q[m]$ of degree at most $\lfloor d/2\rfloor$ such that
 $$T(2m+e,2m+e+1-d)=Q_{d,e}(m)\quad\text{for all }m>(d+1)^2.$$
 The degree is exactly $\lfloor d/2\rfloor$ except for $d=e=1$, when the count is zero in every degree of that parity.
 
+Write $r=\lfloor d/2\rfloor$. The coefficient of $m^r$ is
+$$[m^r]Q_{d,e}=\frac{1}{r!}\begin{cases}
+3^r & d=2r,\\
+2(3^r-2^r)+(1-e)3^r & d=2r+1.
+\end{cases}$$
+
 **Theorem 2.** On the diagonal $d=5$,
 $$T(2m,2m-4)=\frac{19m^2-41m-58}{2}\quad(m\ge9),$$
 $$T(2m+1,2m-3)=5m^2-9m-14\quad(m\ge5).$$
 The even formula gives 415 at $m=8$, where the entry is 413. The odd formula gives 30 at $m=4$, where the entry is 34.
+
+**Theorem 3.** Let $B_j=\binom mj$. For deficits six and seven, the following cubics hold from the displayed values of $m$. In each row the preceding value is an exception.
+
+| Deficit $d$ | Parity $e$ | $Q_{d,e}(m)$ | First $m$ |
+|---:|---:|---|---:|
+| 6 | 0 | $29+5B_1-23B_2+27B_3$ | 9 |
+| 6 | 1 | $-8-20B_1+14B_2+27B_3$ | 11 |
+| 7 | 0 | $417-125B_1-33B_2+65B_3$ | 16 |
+| 7 | 1 | $240-70B_1-18B_2+38B_3$ | 11 |
 
 ## Central coefficients
 
@@ -45,6 +60,26 @@ These lower counts have degree $r$, proving sharpness of the upper bound. For $d
 
 General results on Presburger counting also give piecewise quasipolynomiality for finite-fiber definable counts. The gap argument gives the two parity classes, a stabilization bound, and a degree bound for this triangle. [K. Woods, *Presburger arithmetic, rational generating functions, and quasi-polynomials*](https://doi.org/10.1017/jsl.2015.4)
 
+## Leading coefficients
+
+For $r=0$, full support is the unique configuration of deficit zero. At deficit one the midpoint must be the only hole, giving one support for even $n$ and none for odd $n$. Assume $r\ge1$. Fix a witnessing center $n+h$. A pattern with $t$ affected reflection pairs has $O_d(m^t)$ realizations, since the midpoint and the at most $d$ sites outside the active window offer a bounded number of further choices. At deficit $2r$, only $h=0$ can yield $r$ pairs. At deficit $2r+1$, only $h=-1,0,1$ can do so. Contributions with fewer pairs are $O_d(m^{r-1})$.
+
+Index each affected pair by its smaller member. Call the selection separated if those $r$ indices are more than $4d+4$ apart from each other, from zero and from $m$. There are $m^r/r!+O_d(m^{r-1})$ separated selections for each of the three centers. Removing the separation condition changes the count by $O_d(m^{r-1})$, since either one index is confined to a bounded interval or one difference is bounded. Each selected pair has three nonempty omission patterns. At another admissible center two holes from different selected pairs cannot be reflections of each other. Such a reflection would require the smaller indices of the pairs to differ by at most $2d$. The two holes from one pair can reflect each other only at their original center. The separation condition also keeps the variable holes away from midpoints and outside strips for every admissible center.
+
+For $d=2r$, the central $r$-pair patterns use the whole budget. Their number has leading coefficient $3^r/r!$, while $C_{2r-1}$ has smaller degree. For $d=2r+1$ the central patterns with no midpoint hole already belong to $C_{2r}$. When $n$ is even, the configurations with $r$ affected pairs and a midpoint hole have exact deficit $2r+1$. At any other admissible center the midpoint and all occupied hole sites are in distinct reflection pairs, so every such center has larger deficit. This gives the contribution $(1-e)3^r/r!$.
+
+At either shifted center the unique site outside the active window is an endpoint and must be present. Using $r$ pairs consumes the entire remaining budget, so a midpoint, when present, must also be retained. The $2^r$ patterns leaving one hole in each pair lie in $C_{2r}$, as the central coefficient loses just $2r$ representations. Each of the other $3^r-2^r$ patterns has at least $r+1$ holes. At every other admissible center these holes belong to distinct active pairs, so its deficit is at least $2r+2$. Each such pattern has exact deficit $2r+1$ and its shifted center is unique. The contributions from the two shifts therefore add, proving the formula.
+
+## A recurrence along each upper diagonal of A169950
+
+Let $U(n,k)$ count all monic binary polynomials of degree $n$ and thickness $k$, allowing zero constant term as in Kagey's question. Removing the maximal power $x^j$ dividing a polynomial preserves the largest coefficient of its square, and the residual degree $n-j$ must satisfy $n-j+1\ge k$. Thus for $n>d$,
+$$U(n,n+1-d)=\sum_{j=0}^{d} T(n-j,n+1-d).$$
+The summand has deficit $d-j$. For fixed parity $n=2m+e$, each summand eventually agrees with a polynomial in $m$. Only $j=0$ can contribute degree $r$ at even deficit $d=2r$. At odd deficit $d=2r+1$, the summand $j=1$ contributes another $3^r/r!$ to the leading coefficient of $T$. The shift by one in $n$ can change $m$ by one, which preserves that coefficient. The resulting leading coefficient for $U$ is positive for both parities, including $d=1$.
+
+In particular, with $u_m=U(2m+e,2m+e+1-d)$, every fixed upper diagonal satisfies the explicit eventual recurrence
+$$\sum_{j=0}^{r+1}(-1)^{r+1-j}\binom{r+1}{j}u_{m+j}=0.$$
+Its order $r+1$ is minimal on each parity among constant-coefficient rational recurrences. Successive differences of a degree-$r$ polynomial have distinct degrees $r,r-1,\ldots,0$ and are linearly independent, while its $(r+1)$st difference vanishes. The full two-index recurrence asked for in problem 122 remains open. [A169950](https://oeis.org/A169950) · [Kagey's question](https://peterkagey.com/problems/122/)
+
 ## The sixth diagonal
 
 Theorem 1 bounds the degree by two on each parity for $m\ge37$. The exact counts for three consecutive values specify both quadratics.
@@ -59,6 +94,19 @@ The even first difference starts at 692 and increases by 19. The odd first diffe
 
 The reflection-orbit enumerator computes these finite counts with integer arithmetic. For each center $h$ and threshold deficit $D$ it enumerates at most $\lfloor(D-|h|)/2\rfloor$ affected reflection pairs. On each affected pair it chooses each nonempty subset of interior sites. It includes the allowed fixed-point choices and all subsets of interior sites outside $W_h$. Taking the union of the resulting omission sets over all centers gives precisely the supports counted by $C_D(n)$, by the reflection argument above. Subtracting the counts for $D=5$ and $D=4$ gives the displayed table. A second enumeration examines all subsets of at most five interior sites directly. The two programs agree for every $5\le n\le79$. [Reflection-orbit enumerator](../computations/A169940/orbit_counts.py) · [Direct omission enumerator](../computations/A169940/check_omissions.cpp)
 
+## The seventh and eighth diagonals
+
+At deficits six and seven, Theorem 1 gives cubics once $m\ge50$ and $m\ge65$, respectively. The first four consecutive values in each stable range determine each cubic. A fifth value checks the interpolation independently of the fit.
+
+| $d$ | $e$ | Initial $m$ | Five consecutive counts |
+|---:|---:|---:|---|
+| 6 | 0 | 50 | 501304, 533234, 566491, 601102, 637094 |
+| 6 | 1 | 50 | 545342, 579097, 614216, 650726, 688654 |
+| 7 | 0 | 65 | 2762852, 2895782, 3032904, 3174283, 3319984 |
+| 7 | 1 | 65 | 1618090, 1695890, 1776142, 1858884, 1944154 |
+
+Taking finite differences gives the coefficients in Theorem 3. The third differences $27,27,65,38$ also agree with $3!$ times the leading coefficients above. Two exact enumerations produce the table. One forms the sets defining the consecutive cumulative counts and subtracts their cardinalities. The other visits only omission sets of exact cost $d$ at a candidate center, computes the coefficient losses at all competing centers, and counts the support at its leftmost maximizing center. Exhausting the degrees below the general stability bound gives the stated first $m$ in each row. The counts at the last exceptions are respectively 939, 3660, 24650 and 3292. [Cumulative set enumerator](../computations/A169940/orbit_counts.py) · [First-maximum enumerator](../computations/A169940/first_maximum.cpp)
+
 ## Formal verification
 
-The Lean development defines the polynomial over the natural numbers and proves that its squared coefficient equals the ordered representation count. It proves the inclusion–exclusion identity for omissions in an arbitrary finite support. It also proves the equivalence of exhaustive support-and-center enumeration and the restriction to at most $d$ omissions and $2d+1$ central coefficients. It verifies the exact thickness of both the centered and shifted symmetric constructions used in the lower bound, and identifies the difference of cumulative counts with the exact thickness count. The gap-type argument and the interpolation evaluations above are supplied as a mathematical proof and reproducible calculations. [Lean proof](../proofs/PolynomialThickness.lean) · [Reproduction instructions](../notes/PolynomialThickness.md)
+The Lean development defines the polynomial over the natural numbers and proves that its squared coefficient equals the ordered representation count. It proves the inclusion–exclusion identity for omissions in an arbitrary finite support. It also proves the equivalence of exhaustive support-and-center enumeration and the restriction to at most $d$ omissions and $2d+1$ central coefficients. It verifies the exact thickness of both the centered and shifted symmetric constructions used in the lower bound, and identifies the difference of cumulative counts with the exact thickness count. The gap argument, the leading-coefficient calculation and the three interpolations are supplied as mathematical proofs and reproducible computations. [Lean proof](../proofs/PolynomialThickness.lean) · [Reproduction instructions](../notes/PolynomialThickness.md)
