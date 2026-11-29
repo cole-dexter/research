@@ -3,7 +3,7 @@
 \usepackage{lmodern,microtype,amssymb,booktabs}
 \usepackage[letterpaper,hmargin=1.47in,vmargin=1.12in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Minimal recurrence orders for bounded-displacement derangements},
+\hypersetup{pdftitle={Kotesovec's width-seven recurrence conjecture for bounded-displacement derangements},
   pdfauthor={Cole Dexter and GPT 6.2 Astra}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -12,7 +12,7 @@
 \DeclareMathOperator{\per}{per}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\F}{\mathbb F}
-\title[Recurrences for bounded-displacement derangements]{Minimal recurrence orders for\\ bounded-displacement derangements}
+\title[Kotesovec's width-seven recurrence conjecture]{Kotesovec's width-seven recurrence conjecture\\ for bounded-displacement derangements}
 \author{Cole Dexter}
 \author{GPT 6.2 Astra}
 \thanks{Cole Dexter and GPT 6.2 Astra are the co-authors and owners of this work.}
@@ -20,17 +20,16 @@
 \keywords{Bounded-displacement permutations, Toeplitz permanents, linear recurrences, Hankel matrices}
 \begin{document}
 \begin{abstract}
-Let $a_k(n)$ count the permutations of $n$ elements in which every
-displacement is nonzero and has absolute value at most $k$. We prove
-that the minimal rational recurrence orders for $k=7,8,9$ are
-$1780$, $6563$ and $24566$, respectively, including recurrences allowed
-to start after an arbitrary finite prefix. A paired row-and-column
-transfer gives the upper bound. Reduced Pad\'e certificates modulo
-$65521$ give matching Hankel lower bounds, and a second, invertible
-transfer moves the certified windows past any proposed starting index.
-The width-seven result has an end-to-end Lean proof. At widths eight and
-nine we supply independent term generators and exact finite-field
-certificates.
+In 2015 V. Kotesovec conjectured that the derangements in which every
+displacement is at most seven in absolute value have minimal rational
+recurrence order $1780$. We prove this for the actual permutation
+counts, even when a recurrence may start after an arbitrary finite
+prefix. A paired transfer gives a monic recurrence from index zero.
+A nonsingular Hankel window modulo $65521$ and an invertible second
+transfer exclude every smaller order. Lean verifies both bounds,
+including the identification of the finite certificate with the
+permutation counts. Supplementary computations at widths eight and
+nine use external certificate programs and the same mathematical argument.
 \end{abstract}
 \maketitle
 
@@ -52,9 +51,9 @@ for the columns of bounded-displacement derangements \cite{oeis}. The width-six 
 The entries for widths seven through nine list conjectural orders.
 
 \begin{theorem}\label{thm:main}
-For $k=7,8,9$, respectively, the least possible order in
-\eqref{eq:rec} is $1780$, $6563$ and $24566$. In each case a monic
-recurrence of that order holds from $N=0$.
+For $k=7$, the least possible order in \eqref{eq:rec} is $1780$.
+A monic recurrence of this order holds from $N=0$. Every rational
+recurrence valid from any finite $N$ has order at least $1780$.
 \end{theorem}
 
 The upper bound in \eqref{eq:bound} is part of the symmetric-band
@@ -150,29 +149,12 @@ $RP=QT$. Coprimality implies $Q\mid R$, impossible for nonzero $R$
 of degree less than $d$.
 \end{proof}
 
-\begin{table}[htb]
-\caption{Finite-field certificate checks. The prefix length includes $a_k(0)$.
-The final column gives the last nonzero Euclidean remainder.}\label{tab:certificate}
-\centering
-\begin{tabular}{@{}rrrrrr@{}}
-\toprule
-$k$ & Prefix length & $\deg P$ & $\deg Q$ & $[X^d]Q$ & Remainder \\
-\midrule
-7 & 3,561 & 1,779 & 1,780 & 1 & 65,128 \\
-8 & 13,127 & 6,562 & 6,563 & 65,520 & 48,484 \\
-9 & 49,133 & 24,565 & 24,566 & 65,520 & 19,044 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The three coefficient files in \cite{artifacts} give $P,Q$ with
-$Q(0)=1$. For each row of Table~\ref{tab:certificate}, two independent
-term generators, implementing the paired and row transfers, agree on
-every input residue. Direct convolution verifies the first congruence
-in \eqref{eq:pade} coefficient by coefficient. The Euclidean algorithm
-terminates with the nonzero constant shown, verifying coprimality.
-Thus Lemma~\ref{lem:hankel} applies in all three cases.
+At width seven the 3,561-term prefix from $a_7(0)$ gives a
+certificate with $\deg P=1779$, $\deg Q=1780$ and $Q(0)=1$.
+Lean verifies \eqref{eq:pade} by convolution and a B\'ezout identity,
+and identifies all input residues with the actual permutation counts
+\cite{formal}. Lemma~\ref{lem:hankel} gives a nonsingular window of order $1780$.
 
 Given a recurrence with starting index $N$, Proposition~\ref{prop:row}
 moves the same modular Hankel window to an index at least $N$. The
@@ -181,19 +163,6 @@ hence nonzero over $\Q$. If $r<d$, the vector
 $(c_0,\ldots,c_r,0,\ldots,0)$ in \eqref{eq:rec} would be a nonzero
 rational kernel vector of that matrix. This proves $r\ge d$ and
 Proposition~\ref{prop:upper} gives equality.
-\end{proof}
-
-\begin{corollary}
-At the three stated widths, the generic symmetric banded Toeplitz
-permanent also has minimal recurrence order $d_k$ over its rational
-function field, both with a free diagonal and with a fixed zero diagonal.
-\end{corollary}
-\begin{proof}
-For every proposed starting index the preceding proof gives a Hankel
-determinant that is nonzero at the $0$--$1$ specialization. The
-determinant is a polynomial in the band parameters, so it is nonzero
-over the rational function field. The matching upper bound holds for
-both families by \cite[Theorem 5.2]{ak}.
 \end{proof}
 
 \section*{Formal verification and reproducibility}
@@ -211,12 +180,49 @@ with the actual permutation counts modulo $65521$.
 The final declaration in \cite{formal} gives an order-$1780$ monic
 rational recurrence from zero and excludes all smaller eventual
 orders. A re-import in Lean 4.33.1 reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. For widths eight and
-nine the numerical lower bounds are verified by the exact certificate
-programs in \cite{artifacts}. Direct elimination also gives
-$\det H=38307$ in $\F_{65521}$ at width seven. The generated sequences
-agree with the OEIS data through $n=1000$ at widths seven and eight
-and through $n=300$ at width nine \cite{oeis}.
+\texttt{Classical.choice} and \texttt{Quot.sound}. Direct elimination gives
+$\det H=38307$ in $\F_{65521}$ at width seven. The generated residues
+agree with the published OEIS data through $n=1000$ \cite{oeis}.
+
+\section*{Supplementary computations at widths eight and nine}
+The two external C++ term generators in \cite{artifacts} implement
+the paired and row transfers. They agree on all residues in
+Table~\ref{tab:certificate}. Direct convolution checks \eqref{eq:pade}
+and the Euclidean algorithm gives the nonzero constant remainders shown.
+The argument of Lemma~\ref{lem:hankel} and the two transfer propositions
+therefore give minimal eventual rational orders $6563$ and $24566$,
+respectively. These lower bounds rely on the external computations and
+the written argument. The generated prefixes agree with the OEIS data
+through $n=1000$ at width eight and $n=300$ at width nine \cite{oeis}.
+
+\begin{table}[htb]
+\caption{Supplementary finite-field computations at widths eight and nine. The prefix length includes $a_k(0)$.
+The final column gives the last nonzero Euclidean remainder.}\label{tab:certificate}
+\centering
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & Prefix length & $\deg P$ & $\deg Q$ & $[X^d]Q$ & Remainder \\
+\midrule
+8 & 13,127 & 6,562 & 6,563 & 65,520 & 48,484 \\
+9 & 49,133 & 24,565 & 24,566 & 65,520 & 19,044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}
+At widths seven, eight and nine, the generic symmetric banded Toeplitz
+permanent also has minimal recurrence order $d_k$ over its rational
+function field, both with a free diagonal and with a fixed zero diagonal.
+\end{corollary}
+\begin{proof}
+For every proposed starting index the preceding proof gives a Hankel
+determinant that is nonzero at the $0$--$1$ specialization. The
+determinant is a polynomial in the band parameters, so it is nonzero
+over the rational function field. The matching upper bound holds for
+both families by \cite[Theorem 5.2]{ak}.
+\end{proof}
+
+
 
 \begin{thebibliography}{9}
 \bibitem{ak} M.~A. Alekseyev and D.~I. Khomovsky, \emph{Symmetry reductions
@@ -232,11 +238,11 @@ Sequences} (2015).
 \href{https://oeis.org/A259782}{A259782}.
 \bibitem{artifacts} C. Dexter and GPT 6.2 Astra, \emph{Bounded-displacement
 term generators, residue polynomials and certificate checks} (2026).
-\href{https://github.com/cole-dexter/research/tree/92abb7df515473519093656865c94d6b29e73459/certificates/bounded-displacement}{Certificate files}
-and \href{https://github.com/cole-dexter/research/blob/92abb7df515473519093656865c94d6b29e73459/notes/bounded-displacement-recurrence-orders.md}{reproduction instructions}.
+\href{https://github.com/cole-dexter/research/tree/fe8776954d1a3241a41415ef3e887142ca6f1a02/certificates/bounded-displacement}{Certificate files}
+and \href{https://github.com/cole-dexter/research/blob/fe8776954d1a3241a41415ef3e887142ca6f1a02/notes/bounded-displacement-recurrence-orders.md}{reproduction instructions}.
 \bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimal rational
 recurrence order for width seven}, Lean formalization (2026).
-\href{https://github.com/cole-dexter/research/blob/92abb7df515473519093656865c94d6b29e73459/proofs/BoundedDisplacementMinimalSeven.lean}{Final theorem}
-and \href{https://github.com/cole-dexter/research/tree/92abb7df515473519093656865c94d6b29e73459/proofs}{supporting modules}.
+\href{https://github.com/cole-dexter/research/blob/fe8776954d1a3241a41415ef3e887142ca6f1a02/proofs/BoundedDisplacementMinimalSeven.lean#L26}{Final theorem}
+and \href{https://github.com/cole-dexter/research/tree/fe8776954d1a3241a41415ef3e887142ca6f1a02/proofs}{supporting modules}.
 \end{thebibliography}
 \end{document}

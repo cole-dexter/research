@@ -1,4 +1,4 @@
-# Minimal recurrence orders for bounded-displacement derangements
+# Kotesovec’s width-seven recurrence conjecture for bounded-displacement derangements
 
 [Journal-format PDF](bounded-displacement-recurrence-orders.pdf) · [LaTeX source](bounded-displacement-recurrence-orders.tex)
 
@@ -8,9 +8,7 @@
 
 Let $a_k(n)$ count the permutations $\pi$ of $\{1,\ldots,n\}$ satisfying $1\leq |\pi(i)-i|\leq k$ for every $i$, and set $a_k(0)=1$. In 2015 Václav Kotesovec conjectured that the recurrence order of column $k$ is $d_k=(\binom{2k}{k}+2^k)/2$. His width-six entry gives a recurrence of order 494. The entries for widths seven through nine identify their orders as conjectural. [OEIS A259776](https://oeis.org/A259776) · [Width six](https://oeis.org/A259779) · [Width seven](https://oeis.org/A259780) · [Width eight](https://oeis.org/A259781) · [Width nine](https://oeis.org/A259782)
 
-**Theorem.** The least order of a homogeneous constant-coefficient recurrence over $\mathbb Q$ is **1,780** for $a_7$, **6,563** for $a_8$, and **24,566** for $a_9$. The same orders hold when the recurrence may start at an arbitrary finite index.
-
-**Formal result at width seven.** Lean 4.33.1 proves that the actual permutation counts satisfy a monic rational recurrence of order 1,780 from index zero, and that every rational recurrence with nonzero final coefficient, from any finite starting index, has order at least 1,780. This theorem has no certificate or counting assumptions. The lower bounds at widths eight and nine use the exact finite calculations and mathematical proof below. [Formal minimality theorem](../proofs/BoundedDisplacementMinimalSeven.lean)
+**Width-seven theorem.** For OEIS A259780, the least order of a homogeneous constant-coefficient rational recurrence is **1,780**. A monic recurrence of this order holds from index zero, and every recurrence that starts at an arbitrary finite index has order at least 1,780. Lean 4.33.1 proves both claims for the actual permutation counts, including the identification of the 3,561-term certificate. [Kotesovec’s width-seven entry](https://oeis.org/A259780) · [Kernel-verified theorem](https://github.com/cole-dexter/research/blob/fe8776954d1a3241a41415ef3e887142ca6f1a02/proofs/BoundedDisplacementMinimalSeven.lean#L26)
 
 ## Upper bound
 
@@ -44,9 +42,18 @@ The determinant of the integer Hankel matrix is therefore nonzero modulo 65,521 
 
 There is also a finite-field argument for allowing an arbitrary starting index. Reduce the unimodular row transfer modulo 65,521. Its state space is finite and its transition is a bijection, so its initial vector returns to itself after a positive period. The same nonsingular Hankel window therefore occurs beyond any proposed recurrence start. Its integer determinant maps to a nonzero element in the finite field and hence is nonzero over the rationals. Padding the coefficients of a smaller recurrence with zeros would give a nonzero rational vector in that window’s kernel. The Lean theorem `derangement_pade_lower_bound` carries out this deduction for the actual bounded-displacement permutation counts at every positive width. Its inputs are the polynomial certificate and an identification of its coefficients with the appropriate modular prefix. The transfer injectivity and the permutation interpretation are both proved inside Lean. [Recurrence theorem](../proofs/BoundedDisplacementOrder.lean) · [Transfer injectivity](../proofs/BoundedDisplacementInjective.lean) · [Finite-field lifting argument](../proofs/BoundedDisplacementHankel.lean)
 
+At width seven, the Lean certificate supplies actual polynomials in $\mathbb F_{65521}[X]$. Their degrees, the divisibility $X^{3560}\mid QS-P$, and the Bézout coprimality check follow by decoding the packed arithmetic and bounding every integer convolution coefficient. A separate proof interprets each numerical transfer step lane by lane, including the compaction, all masked additions, and the four modular subtractions. [Polynomial certificate](../proofs/SevenPolynomial.lean) · [Packed transfer](../proofs/PackedSimulation.lean)
+
+For each of the fifteen offset letters a symbolic proof recovers the unique legal source mask, when it exists. Reindexing the sums shows that each packed update is adjoint to the ordinary labeled transfer over the field. The boundary coordinate therefore agrees at every checked time with the actual permutation count. Applying the certified lower bound and the all-width monic upper bound gives the unconditional minimality theorem. A separate compilation and re-import of that theorem reported only `propext`, `Classical.choice`, and `Quot.sound`. [Predecessor proof](../proofs/PackedEdges.lean) · [Transfer equality](../proofs/PackedAdjoint.lean) · [Complete theorem](../proofs/BoundedDisplacementMinimalSeven.lean)
+
+
+## Supplementary computations at widths eight and nine
+
+Two external C++ implementations and a direct polynomial verifier give the numerical lower-bound certificates for widths eight and nine. Combined with the written Hankel and transfer argument, their least eventual rational recurrence orders are 6,563 and 24,566, respectively.
+
 **Corollary.** At the certified widths, the minimal order is also $d_k$ for the generic symmetric banded Toeplitz permanent over its rational-function field, both with a free diagonal and with the diagonal fixed to zero. The Hankel determinant is a polynomial in the diagonal parameters and is nonzero at our integer specialization. The same state-space upper bound applies to both families.
 
-## Finite certificates
+### Finite certificates
 
 The two term generators encode distinct transfer systems. Each reproduced every term used in the certificates. The independent C++ verifier checked the truncated product by convolution and coprimality by the Euclidean algorithm. Berlekamp–Massey was used to propose coefficients. The lower-bound argument uses the checked identities. The files give finite-field certificates for the recurrence orders over $\mathbb Q$.
 
@@ -57,7 +64,3 @@ The two term generators encode distinct transfer systems. Each reproduced every 
 | 9 | 49,133 | 24,565 | 24,566 | 65,520 | 19,044 |
 
 At width seven, direct elimination gives $\det H\equiv 38{,}307\pmod{65{,}521}$. The generated residues agree with every entry in the published b-files, through index 1,000 for widths seven and eight and through index 300 for width nine. Verification instructions and the boundaries of the Lean proof accompany the certificates. [Verification note](../notes/bounded-displacement-recurrence-orders.md) · [Width-seven b-file](https://oeis.org/A259780/b259780.txt) · [Width-eight b-file](https://oeis.org/A259781/b259781.txt) · [Width-nine b-file](https://oeis.org/A259782/b259782.txt)
-
-At width seven, the Lean certificate supplies actual polynomials in $\mathbb F_{65521}[X]$. Their degrees, the divisibility $X^{3560}\mid QS-P$, and the Bézout coprimality check follow by decoding the packed arithmetic and bounding every integer convolution coefficient. A separate proof interprets each numerical transfer step lane by lane, including the compaction, all masked additions, and the four modular subtractions. [Polynomial certificate](../proofs/SevenPolynomial.lean) · [Packed transfer](../proofs/PackedSimulation.lean)
-
-For each of the fifteen offset letters a symbolic proof recovers the unique legal source mask, when it exists. Reindexing the sums shows that each packed update is adjoint to the ordinary labeled transfer over the field. The boundary coordinate therefore agrees at every checked time with the actual permutation count. Applying the certified lower bound and the all-width monic upper bound gives the unconditional minimality theorem. A separate compilation and re-import of that theorem reported only `propext`, `Classical.choice`, and `Quot.sound`. [Predecessor proof](../proofs/PackedEdges.lean) · [Transfer equality](../proofs/PackedAdjoint.lean) · [Complete theorem](../proofs/BoundedDisplacementMinimalSeven.lean)

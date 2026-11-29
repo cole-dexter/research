@@ -1,4 +1,4 @@
-# Reproducing the bounded-displacement certificates
+# Verifying the width-seven recurrence theorem and supplementary certificates
 
 [Journal-format PDF](../papers/bounded-displacement-recurrence-orders.pdf) · [LaTeX source](../papers/bounded-displacement-recurrence-orders.tex)
 
@@ -6,7 +6,7 @@
 
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
-The paper determines the minimum rational recurrence orders for OEIS A259780, A259781 and A259782. Each numerical lower bound is independently checkable with a C++20 compiler. The paper proves how the finite arithmetic implies minimality for derangements, including eventual recurrences. [Paper](../papers/bounded-displacement-recurrence-orders.md) · [Certificate files](../certificates/bounded-displacement) · [Research PR 5](https://github.com/cole-dexter/research/pull/5)
+Lean proves Kotesovec’s width-seven prediction for OEIS A259780. The actual derangement counts have a monic rational recurrence of order 1,780 from zero, and every eventual rational recurrence has order at least 1,780. Widths eight and nine are supplementary results based on separate C++20 certificate checks and the written proof. [Width-seven theorem](https://github.com/cole-dexter/research/blob/fe8776954d1a3241a41415ef3e887142ca6f1a02/proofs/BoundedDisplacementMinimalSeven.lean#L26) · [Paper](../papers/bounded-displacement-recurrence-orders.md) · [Certificate files](../certificates/bounded-displacement)
 
 ## Reproduce the finite calculations
 
