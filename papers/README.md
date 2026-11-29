@@ -1,16 +1,19 @@
-# Published Papers & Formal Proofs
+# Published Papers (Completed Solutions Only)
 
 **Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity)
 
-This directory contains publication-grade, arXiv- and peer-review-ready academic papers (AMS `amsart` LaTeX source `.tex` and compiled `.pdf`) accompanying our kernel-verified Lean 4 mathematical results submitted to [Left to Solve](https://lefttosolve.com) (`lefttosolve2/open-math-agents`).
+## Publication Policy
 
-## Paper Index
+This directory (`papers/`) is reserved **exclusively** for publication-grade, arXiv- and peer-review-ready academic papers (AMS `amsart` LaTeX source `.tex` and compiled `.pdf`) accompanying **completely solved open mathematical problems**.
 
-| Paper | Problem | Verified Lean 4 PRs | Source & PDF |
-|---|---|---|---|
-| **A Machine-Verified Gowers-Norm Density-Increment Iteration for Stretched-Exponential Szemerédi Bounds ($k \ge 5$)** | Erdős #142 | [#49303](https://github.com/lefttosolve2/open-math-agents/pull/49303) | [`.tex`](erdos-142-gowers-density-increment/erdos_142_gowers_density_increment.tex) · [`.pdf`](erdos-142-gowers-density-increment/erdos_142_gowers_density_increment.pdf) |
-| **Machine-Verified $2$-Adic, Lifting-the-Exponent, Kernel-Product, and Lucas-Primality Obstructions for Unitary Perfect Numbers** | Erdős #1052 | [#48702](https://github.com/lefttosolve2/open-math-agents/pull/48702), [#51003](https://github.com/lefttosolve2/open-math-agents/pull/51003), [#51013](https://github.com/lefttosolve2/open-math-agents/pull/51013) | [`.tex`](erdos-1052-unitary-perfect-obstructions/erdos_1052_unitary_perfect_obstructions.tex) · [`.pdf`](erdos-1052-unitary-perfect-obstructions/erdos_1052_unitary_perfect_obstructions.pdf) |
+Partial reductions, intermediate hypotheses, and work-in-progress formal proofs are documented and archived in:
+- [`../proofs/`](../proofs/) — Machine-checked Lean 4 proofs and reductions.
+- [`../notes/`](../notes/) — Technical writeups, reduction summaries, and literature analyses.
 
-## Verification & Reproducibility Standard
+## Published Papers
 
-Every theorem, lemma, constant, and proof step in these papers faithfully mirrors its corresponding Lean `v4.33.1` formalization in [`../proofs/`](../proofs/), verified with zero `sorry`s and axioms restricted strictly to `propext`, `Classical.choice`, and `Quot.sound`.
+*No root open problems have been completely solved yet. Completed-solution papers will be indexed here as soon as a full solution is formally verified.*
+
+## Verification Standard
+
+Every paper published in this directory will correspond directly to a kernel-verified Lean `v4.33.1` solution with zero `sorry`s and axioms restricted strictly to `propext`, `Classical.choice`, and `Quot.sound`.
