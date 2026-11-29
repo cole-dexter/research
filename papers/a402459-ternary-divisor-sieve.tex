@@ -1,0 +1,95 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.04in,bottom=1.00in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact divisor sieve for the ternary square-shift problem},pdfauthor={Cole Dexter and GPT 6.2 Astra}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title[A ternary divisor sieve]{An exact divisor sieve for the ternary square-shift problem}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\date{November 29, 2026}
+\keywords{Ternary digits, quadratic residues, modular lifting, divisor sieve}
+\thanks{Cole Dexter and GPT 6.2 Astra are co-authors and joint owners of this work.}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We count the residue classes available to a divisor of the ternary repunit when a square using only digits $0,1$ stays square after its digits increase by one. At depth $2j$ exactly $6(4^j-3^j)$ classes pass the suffix obstruction, and at depth $2j+1$ exactly $12\cdot4^j-10\cdot3^j$ pass. The fraction among the units modulo $3^k$ is at most $9(2/3)^k$. The argument counts unit and nonunit square roots separately, then transfers the count to factor residues by two bijections.
+\end{abstract}
+\maketitle
+
+\section{A necessary condition at each depth}
+Neupane's ternary question \cite{oeis} asks whether some positive square $x^2$ using only digits $0,1$ can remain square when each digit is increased by one. Write $L$ for its number of digits and $R_L=(3^L-1)/2$. If the shifted square is $y^2$, then $y^2=x^2+R_L$. The difference $d=y-x$ and sum $e=y+x$ are positive factors of $R_L$, with $e=d+2x$. Earlier work derived bounds on these factors \cite{reduction} and excluded every length through $128$ by exhaustive factor checks \cite{prior}. Here we count residue classes that can contain a candidate factor without fixing the full length.
+
+For $k\ge1$, represent residues modulo $3^k$ by $0,\ldots,3^k-1$. Say that a square \emph{passes at depth $k$} if its residue has only digits $0,1$ in its $k$ ternary positions, using leading zeros if necessary. Put
+\begin{align*}
+G_k&=\{x\bmod 3^k:3\mid x,\ x^2\text{ passes at depth }k\},\\
+S_k&=\{d\bmod 3^k:\exists x\in G_k,\ d(d+2x)\equiv R_k\pmod{3^k}\}.
+\end{align*}
+
+\begin{theorem}\label{thm:main}
+If a square shift exists at length $L$, then $d=y-x$ belongs to $S_k$ modulo $3^k$ for every $1\le k\le L$. The exact numbers of classes are
+\begin{align}
+ |S_{2j}|&=6(4^j-3^j) &&(j\ge1),\label{eq:even}\\
+ |S_{2j+1}|&=12\cdot4^j-10\cdot3^j &&(j\ge0).\label{eq:odd}
+\end{align}
+In particular $|S_k|/(2\cdot3^{k-1})\le9(2/3)^k$ for $k\ge1$.
+\end{theorem}
+
+Since $y^2-x^2=R_L\equiv1\pmod3$ and the squares modulo three are $0,1$, we have $3\mid x$ and $3\nmid y$. Consequently $3\nmid d$. For $k\le L$ we have $R_L\equiv R_k\pmod{3^k}$. Reducing $d(d+2x)=R_L$ modulo $3^k$ proves the first assertion of Theorem~\ref{thm:main}.
+
+\Needspace{9\baselineskip}
+\section{Transferring the count to divisors}
+\begin{lemma}\label{lem:two}
+For $k\ge1$, each $x\in G_k$ gives precisely two solutions $d$ of $d(d+2x)\equiv R_k\pmod{3^k}$. Distinct $x$ give disjoint pairs.
+\end{lemma}
+\begin{proof}
+Any solution $d$ is a unit since $R_k\equiv1\pmod3$. Fix one class $d\equiv c\pmod3$, $c\in\{1,2\}$, and write $f_x(d)=d(d+2x)$. The image lies in the class $1$ modulo three. If $d_1,d_2$ are in the chosen class, then
+\[
+f_x(d_1)-f_x(d_2)=(d_1-d_2)(d_1+d_2+2x).
+\]
+The second factor is $2c$ modulo three, hence invertible modulo $3^k$. The restriction of $f_x$ is injective. Its domain and target class each have $3^{k-1}$ elements, so the restriction is bijective onto that target. This gives one solution for each $c$. Conversely, a fixed unit $d$ determines $x$ uniquely because $2d$ is invertible. Thus $|S_k|=2|G_k|$.
+\end{proof}
+
+\section{Counting admissible square suffixes}
+Let $U_k$ count the unit roots whose squares pass at depth $k$, and set $D_k=|G_k|$. Adopt $U_0=0$ and $D_0=1$ for the recurrence.
+
+\begin{lemma}\label{lem:recur}
+For $k\ge1$ we have $U_k=2^k$. Also $D_1=1$ and $D_{k+2}=3(D_k+U_k)$ for $k\ge0$.
+\end{lemma}
+\begin{proof}
+Both unit roots modulo three pass the first digit test. For a passing unit $x$ at depth $k\ge1$, the three lifts $x+t3^k$, $t=0,1,2$, preserve the first $k$ digits on squaring. Their next square digits run through all residues modulo three, because
+\[
+ (x+t3^k)^2\equiv x^2+2xt3^k\pmod{3^{k+1}}
+\]
+and $2x$ is a unit. Exactly two lifts pass. This is the elementary simple-root lifting calculation behind the usual lifting lemma \cite{koblitz}. Hence $U_k=2^k$.
+
+For a nonunit write $x=3z$. Then $x^2=9z^2$, and the first two ternary digits are zero. Passing at depth $k+2$ is equivalent to $z^2$ passing at depth $k$. Each allowed class $z$ modulo $3^k$ has three lifts modulo $3^{k+1}$. At depth zero the single residue is counted by $D_0$, yielding $D_2=3$. At depth one the only nonunit is zero, giving $D_1=1$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Induction in steps of two in Lemma~\ref{lem:recur} gives
+\[
+D_{2j}=3(4^j-3^j)\quad(j\ge1),\qquad
+D_{2j+1}=6\cdot4^j-5\cdot3^j\quad(j\ge0).
+\]
+Multiplying by two yields \eqref{eq:even} and \eqref{eq:odd} by Lemma~\ref{lem:two}. In both parities $|S_k|\le6\cdot2^k$. Dividing by the unit-group size $2\cdot3^{k-1}$ gives the stated bound.
+\end{proof}
+
+At depth $32$, the exact count is $25{,}511{,}523{,}450$ among $1{,}235{,}346{,}792{,}567{,}894$ unit classes, about one in $48{,}423$. The density concerns residue classes. The actual divisors of a particular repunit can concentrate in those classes. The full existence question remains open. The formal development \cite{lean} proves the obstruction for the canonical ternary digit map, both counting formulas, the bound, and the depth-$32$ example.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} H. Neupane, \emph{A402459: Least square staying square after each digit increases by one}, The On-Line Encyclopedia of Integer Sequences, 2026, \href{https://oeis.org/A402459}{OEIS A402459}.
+\bibitem{reduction} J. Park, \emph{Ternary repunit factor reduction for A402459}, Open Math Agents, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/31005}{submission 31005}.
+\bibitem{prior} D. Hallgren, \emph{Verify the A402459 ternary-square bound through 128 digits}, Open Math Agents, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/39226}{submission 39226}. See also \href{https://github.com/lefttosolve2/open-math-agents/pull/36859}{submission 36859}.
+\bibitem{koblitz} N. Koblitz, \emph{$p$-adic Numbers, $p$-adic Analysis, and Zeta-Functions}, second ed., Graduate Texts in Mathematics, vol. 58, Springer, 1984, \href{https://doi.org/10.1007/978-1-4612-1112-9}{doi:10.1007/978-1-4612-1112-9}.
+\bibitem{lean} C. Dexter and GPT 6.2 Astra, \emph{An exact divisor sieve for the ternary square-shift problem}, Lean 4 proof, 2026, \href{https://github.com/cole-dexter/research/blob/940d01ac172e367ad8f900bcf87f87761ee9e93e/proofs/OEIS-A402459-ternary-sieve.lean}{revision \texttt{940d01ac172e}}.
+\end{thebibliography}
+
+\end{document}
