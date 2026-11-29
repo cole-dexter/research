@@ -166,3 +166,15 @@ Profile: "0 open problems solved · 35 open problems with a proof accepted, stat
   - Not the open conjecture (will be flagged, not counted): a387331 (finite range), a046363, a063719, a385591, a072768.
 - a186564 (form8): a full proof of Hardin's recurrence and Barker's g.f. is held back. It peaks at 13.2 GB of memory and the upstream batch checker caps each check at 6 GB. Sent back for a lower-memory version.
 - Worker restart at about 18:30 killed all loops; all were restarted, with nothing missed.
+## 21:20 UTC
+Profile: "0 open problems solved · 39+ open problems with a proof accepted, statement being verified · 3 known".
+- Merged since 19:55: a228781, a341262, a372864, a167509, a145053 (and more of the 80k range).
+- a186564 not filed:
+  - form8's lower-memory proof passed here (937 s, 2.6 GB heap).
+  - Meanwhile 0thomas filed #118586 at 20:47. It is valid (389 s) and shorter (prooflen 166595 vs 235801), so they take the credit.
+  - Our #118695 was open for 75 s and closed before any verdict.
+  - Dolcruz's #113972 fails check.sh: its Lean log exceeds the 128 KB argument limit, so the axiom audit dies with "Argument list too long".
+- Race wave at 21:03-21:05, when caa1982 and bnb9001 merged 7 proofs on our ids:
+  - Withdrawn before verdict: a054391 #84723, a117972 #80926 (ours 4407 vs 4429, not 5% shorter), a290694 #82240, a391959 #77186.
+  - Rescued as shorter replacements, with re-check commits that each passed tools/check.sh against main: a308649 #82016, a356639 #81939, a362065 #81288, a396324 #81284, plus a338615 #79941 and a153010 #77196 earlier.
+- Open rejections: still the same 3 from this morning. Nothing rejected since.
