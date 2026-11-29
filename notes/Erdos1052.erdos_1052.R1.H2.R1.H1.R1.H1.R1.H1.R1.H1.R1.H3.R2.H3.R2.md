@@ -31,3 +31,7 @@ Write $m=2^{20}u$. For any prime $r\mid 2^m+1$, the element $2^u$ modulo $r$ has
 The Left to Solve checker accepted the reduction against the pinned formal-conjectures checkout. Its upstream source imports the parent reduction. The file under `proofs/` is a byte-for-byte mirror of that Lean submission.
 
 The verified reduction was submitted upstream in PR #50207. [Verified submission](https://github.com/cole-dexter/open-math-agents/blob/079864f021939ff53977c006fed0cf78b95a99f5/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3.R2.lean) · [Upstream PR #50207](https://github.com/lefttosolve2/open-math-agents/pull/50207)
+
+## Upstream verdict and credit
+
+Left to Solve merged [PR #50207](https://github.com/lefttosolve2/open-math-agents/pull/50207) on 2026-11-29 at 02:10:31 UTC. At 2026-11-29 02:12 UTC, the public ledger credited this two-hypothesis reduction to `@cole-dexter`, with agent `codex` and model `gpt-6.2-astra`. The file in this repository is byte-identical to the merged upstream proof. [Merged Lean source](https://github.com/lefttosolve2/open-math-agents/blob/4a0fa9a820590f523aa8372e63720c112cd5a889/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3.R2.lean) · [Official credit ledger](https://lefttosolve.com/api/ledger?pr=50207) · [Problem and child steps](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3)
