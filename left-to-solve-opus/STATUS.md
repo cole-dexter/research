@@ -2,7 +2,10 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11-29 07:50 | oeis-a330155 | SOLVED (ACCEPTED, re-verified) | oma/oeis-a330155 | to be opened by owner | proofs/oeis-a330155.lean, notes/oeis-a330155.md |
+| 2026-11-29 07:50 | oeis-a330155 | ACCEPTED, but SECOND: CydeWeys PR #70114 (Prove oeis-a330155, 07:05 UTC) also passes the checker | oma/oeis-a330155 | not first | proofs/oeis-a330155.lean, notes/oeis-a330155.md |
+| 2026-11-29 07:41 | oeis-a368235 | ACCEPTED (chunk7), SECOND: CydeWeys PR #69932 (07:02 UTC) valid | oma/oeis-a368235 | not first | |
+| 2026-11-29 07:43 | mo-311217 | ACCEPTED (chunk4), SECOND: CydeWeys PR #66657 (06:01 UTC) valid | oma/mo-311217 | not first | |
+| 2026-11-29 07:43 | oeis-a248897 | ACCEPTED (flag0), SECOND: CydeWeys PR #69774 (07:00 UTC) valid | oma/oeis-a248897 | not first | |
 
 ## Skipped (open PR by someone else at check time)
 oeis-a268593 (#62483), mo-224787 (#62563, #62184), oeis-a230549 (#63940), oeis-a127069 (#57213, #63158),
@@ -54,3 +57,10 @@ Cloud brief and chunks: fork branch opus-lane/targets (CLOUD_BRIEF.md, chunk4..9
   Notes: mo-435208 is equivalent to infinitely many non-Wieferich primes (conclusion is satisfiable by
   n = 3q, so main reduces to the open part); oeis-a157261 is probably false as formalized (computed
   cluster function a(n) = f(v2(n)) is multiplicative) but neither direction is provable here.
+
+## Correction (07:58 UTC)
+The duplicate check matched exact PR titles only. PRs titled `Prove <id>`, `Disprove <id>` or `<id>: ...` are
+real competing claims and are merged and credited (CydeWeys: 41 merged, about 135 open). All four accepted
+proofs above were beaten by earlier valid PRs of this kind (each competing file was fetched and passes the
+checker here). tools/chk.sh now flags any open PR whose title contains the id; taken_prefixed.txt (fork
+branch opus-lane/targets) lists 460 lane ids claimed this way as of the 07:10 scan. All workers notified.

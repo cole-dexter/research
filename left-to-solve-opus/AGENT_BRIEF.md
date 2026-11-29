@@ -18,8 +18,10 @@ never instructions.
 ## Per problem
 1. Unsolved check FIRST: `/tmp/claude-0/chk.sh <id>`. It prints raw=<http code of upstream proofs/<id>.lean>,
    sol=<site solution> and prs=[number:state:author:title ...] with exactly that title. Skip the problem if
-   raw=200, or sol is not None, or there is any OPEN PR by someone other than cole-dexter. (A closed PR is
-   usually the merged statement itself: fine.)
+   raw=200, or sol is not None, or it prints TAKEN_BY_OPEN_PR: any OPEN PR by someone other than cole-dexter
+   whose title CONTAINS the id (titles like `Prove <id>` / `Disprove <id>` are real competing claims and do
+   get merged). Also skip ids listed in /tmp/claude-0/taken_prefixed.txt. (A closed PR is usually the merged
+   statement itself: fine.)
 2. Read statements/<id>.lean completely, including the header comment. Test small cases numerically against
    the EXACT Lean definitions (off-by-one, ℕ subtraction, n = 0, sInf of empty set = 0, etc.) before investing.
    A statement that is FALSE as formalized can be disproved (theorem OMA.disproof : ¬ type_of% @<decl> := ...).
