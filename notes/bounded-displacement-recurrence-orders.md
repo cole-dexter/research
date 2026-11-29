@@ -2,6 +2,8 @@
 
 [Journal-format PDF](../papers/bounded-displacement-recurrence-orders.pdf) · [LaTeX source](../papers/bounded-displacement-recurrence-orders.tex)
 
+[arXiv-format PDF](../papers/arxiv/bounded-displacement-recurrence-orders.pdf) · [arXiv LaTeX source](../papers/arxiv/bounded-displacement-recurrence-orders.tex)
+
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 The paper determines the minimum rational recurrence orders for OEIS A259780, A259781 and A259782. Each numerical lower bound is independently checkable with a C++20 compiler. The paper proves how the finite arithmetic implies minimality for derangements, including eventual recurrences. [Paper](../papers/bounded-displacement-recurrence-orders.md) · [Certificate files](../certificates/bounded-displacement) · [Research PR 5](https://github.com/cole-dexter/research/pull/5)
