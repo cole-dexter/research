@@ -123,6 +123,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#71910](https://github.com/lefttosolve2/open-math-agents/pull/71910) | `oeis-a345652` | ROOT proof (open problem) | open; competing PR 70661 by another contributor was opened 07:14 UTC (ours 07:34 UTC), written independently |
 | [#72594](https://github.com/lefttosolve2/open-math-agents/pull/72594) | `oeis-a301483` | ROOT proof (open problem) | open; verified locally against the statement of upstream PR 18494 (another contributor's, passed but unmerged); will be rejected by lint until that statement merges, then needs a branch update to re-run; an earlier proof PR 39257 by another contributor is in the same position |
 | [#73270](https://github.com/lefttosolve2/open-math-agents/pull/73270) (statement), [#73281](https://github.com/lefttosolve2/open-math-agents/pull/73281) (proof) | `oeis-a084519` | ROOT: own statement + proof (749 lines) | open; both verified locally; another contributor filed a statement (PR 71068, 07:21 UTC, recurrence only) and a proof (PR 73015, 07:52 UTC) for the same id first; mathematics due to Chung and Graham (2008) |
+| [#73494](https://github.com/lefttosolve2/open-math-agents/pull/73494) | `oeis-a386656` | statement (proof in progress) | open; note upstream PR 58605 proposes delisting this id as already settled elsewhere |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
