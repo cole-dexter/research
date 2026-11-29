@@ -8,7 +8,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Proof branch: oma/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H3 (file proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H3.lean, 95411 bytes)
 - Defining reduction: Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1 (branch oma/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1, ours, upstream PR pending; this step
   cannot pass upstream before that reduction is merged)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED, 6 min 3 s wall clock on the session container); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED, 6 min 3 s wall clock on the session container); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/60900 (verdict pending)
 - Root closed by this step: no. See Limitations.
 
 ## Statement
