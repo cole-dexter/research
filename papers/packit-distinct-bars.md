@@ -1,8 +1,10 @@
-# An optimal width guarantee for perfect rectangular games of PackIt!
+# Perfect PackIt! games beyond the horizontal-bar threshold
 
 Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
 **Theorem.** Every positive $h$-row, $w$-column board with $w\geq2h-5$ admits a perfect PackIt! game. Five is the largest integer $c$ for which $w\geq2h-c$ guarantees a perfect game on every positive board. On the whole region $w\geq2h-6$, the unique exception is the $6\times 6$ board.
+
+At positive even widths $w=2q$, a growing family of two-row strips proves existence for every height $h\leq q+\lfloor\sqrt{2q+1}\rfloor$.
 
 A perfect game using only horizontal bars exists exactly when $w\geq 2h-2$. Requiring the lengths also to be pairwise distinct gives the threshold $w\geq 2h-1$.
 
@@ -63,6 +65,20 @@ For $q\geq4$, take one full-width row and the rows $\{i,w-i\}$ for $1\leq i<q$ w
 | Second | $q+1,\ 1,\ q-2$ | $w+2,\ 2,\ w-4$ |
 
 The unit rows use every area in $[1,w]$ except $2,q,w-2$. The strips restore $2$ and $w-2$ and supply $w-4,w+2,w+2$. Play all areas in increasing order. Relative to $1,\ldots,w$, the missing $q$ and extra $w-4$ expand precisely turns $q$ through $w-5$, an empty interval if $q=4$. After turn $w$, the two areas $w+2,w+2$ are legal on turns $w+1,w+2$. The rectangles fill all $q+3$ rows, giving the claimed classification on the larger region.
+
+## An even-width family with a growing excess of rows
+
+**Theorem.** At every positive even width $w=2q$, a perfect game exists for every positive height
+$$h\leq q+\left\lfloor\sqrt{2q+1}\right\rfloor.$$
+The allowed excess $h-w/2$ grows without bound. The construction uses as many height-two strips as the height requires.
+
+The horizontal theorem covers $h\leq q+1$. Otherwise write $h=q+r+1$ with $r\geq1$. For $1\leq j\leq r$ set $b_j=\lceil j/2\rceil$, $A_0=0$ and $A_j=2\sum_{t=1}^j b_t$. Summing the pairs of equal consecutive values of $b_t$ gives $A_r=\lfloor(r+1)^2/2\rfloor$. The height bound is equivalent to $A_r\leq q$.
+
+Use one full-width row and all complementary rows $\{i,w-i\}$ for $1\leq i<q$, except those indexed by $A_1,\ldots,A_{r-1}$. The omitted indices are distinct and below $q$. This gives $q-r+1$ ordinary rows. For each $j=1,\ldots,r$, make a height-two strip with widths
+$$q+b_j,\qquad A_{j-1}/2,\qquad q-A_j/2,$$
+omitting the middle rectangle when $j=1$. These widths are positive for each included rectangle and add to $2q$. The $r$ strips thus fill the remaining $2r$ rows.
+
+The areas in strip $j$ are $w+2b_j$, $A_{j-1}$ (when $j>1$), and $w-A_j$. The small and complementary areas restore each omitted pair $A_i,w-A_i$ for $i<r$. What remains is the list $1,\ldots,w$ with the missing $q$ replaced by $w-A_r$, followed by $w+2b_1,\ldots,w+2b_r$. Sort the first $w$ terms. Since $q\leq w-A_r$, turns $q$ through $w-A_r-1$ expand and the other turns through $w$ are unexpanded. On turn $w+j$, the area $w+2b_j$ equals the turn number for even $j$ or one more for odd $j$. This chronological ordering completes a perfect game.
 
 ## A 3-by-11 example
 

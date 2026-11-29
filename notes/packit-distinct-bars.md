@@ -12,4 +12,6 @@ For the next three widths, `mixedStripGame` places two height-two rectangles alo
 
 On the next width, `six_gap_large` gives an explicit perfect game for every $w=2q$, $h=q+3$ with $q\geq4$. The small positive cases use transpose or the $6\times6$ obstruction. The resulting `six_region_criterion` proves the full equivalence on $w\geq2h-6$. Its only excluded board is $6\times6$.
 
+The general construction stacks a variable number of height-two bands. `bandsGame` reorders their rectangles and the remaining unit rows into a legal game with exact cell coverage. The theorem `general_strip_perfect` proves existence in terms of the sum of strip increments. `strip_label_formula` evaluates this sum, and `even_width_sqrt_guarantee` gives the range directly in board dimensions.
+
 The theorem `three_by_eleven` checks the paper’s explicit example. The theorem `shape_count_formula` proves the closed form for the sum counting eligible dimensions. Compile with Lean 4.33.1 using `lean -DwarningAsError=true proofs/packit-distinct-bars.lean` from the repository root. A fresh compile and `leanchecker` kernel replay both passed. The historical sufficient condition, the new equivalence, the perfect-game corollary and the count formula depend only on `propext`, `Classical.choice` and `Quot.sound`.

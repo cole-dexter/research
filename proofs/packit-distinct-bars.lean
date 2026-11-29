@@ -1443,3 +1443,379 @@ theorem six_region_criterion {h w : Nat} (hh : 0<h) (hw : 0<w) (region : 2*h≤w
       exact (six_gap_iff hw line).mpr (fun eq => allows ⟨by omega,eq⟩)
 
 end PackItWide
+
+namespace PackItWide
+
+private theorem doubleBoardAreas (y : Nat) (bands : List (List Nat)) :
+    (boardTiles y 1 2 bands).map Rectangle.area = bands.flatten.map (fun i => 2*i) := by
+  induction bands generalizing y with
+  | nil => rfl
+  | cons b rest ih => simp [boardTiles,doubleRowAreas,ih]
+
+/-- A list of unit-height rows followed by a list of height-two bands can be
+played in any legal chronological ordering of their combined areas. -/
+theorem bandsGame (w : Nat) (rows bands : List (List Nat)) (areas : List Nat)
+    (rsum : ∀ x ∈ rows, x.sum=w) (bsum : ∀ x ∈ bands, x.sum=w)
+    (perm : (rows.flatten ++ bands.flatten.map (fun i => 2*i)).Perm areas)
+    (leg : LegalFrom 1 areas) :
+    PerfectGame w (rows.length+2*bands.length) areas.length := by
+  let tiles := boardTiles 0 1 1 rows ++ boardTiles rows.length 1 2 bands
+  have hs : tiles.map Rectangle.area = rows.flatten ++ bands.flatten.map (fun i => 2*i) := by
+    simp [tiles,unitBoardAreas,doubleBoardAreas]
+  obtain ⟨moves,pm,ha⟩ := reorder_map Rectangle.area perm tiles hs
+  refine ⟨moves,by simpa using congrArg List.length ha,by rwa [ha],?_⟩
+  intro x y
+  rw [← pm.countP_eq]
+  change (boardTiles 0 1 1 rows ++ boardTiles rows.length 1 2 bands).countP _ = _
+  rw [List.countP_append,board_covers 0 1 1 w rows rsum x y,
+    board_covers rows.length 1 2 w bands bsum x y]
+  simp only [Rectangle.contains,Nat.mul_one,Nat.zero_add,decide_eq_true_eq]
+  repeat' split
+  all_goals omega
+
+end PackItWide
+namespace PackItWide
+
+/-- Half the excess over the width at the j-th extra turn (j starts at one). -/
+def stripStep (j : Nat) : Nat := (j+1)/2
+
+/-- Partial sums of half-excesses, in units of width in a two-row strip. -/
+def stripTotal : Nat → Nat
+  | 0 => 0
+  | j+1 => stripTotal j + stripStep (j+1)
+
+/-- The complete list of positive area increments up to the given index. -/
+def stripLabels (r : Nat) : List Nat := (List.range' 1 r).map fun j => 2*stripTotal j
+
+/-- The chronology of the final r moves. -/
+def stripTail (w r : Nat) : List Nat :=
+  (List.range' 1 r).map fun j => w+2*stripStep j
+
+end PackItWide
+namespace PackItWide
+
+private theorem strip_step_pos (j : Nat) : 0 < stripStep (j+1) := by
+  dsimp [stripStep]
+  omega
+
+private theorem strip_increases {i j : Nat} (h : i<j) : stripTotal i < stripTotal j := by
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    have pos := strip_step_pos j
+    rw [stripTotal]
+    by_cases eq : i=j
+    · subst i; omega
+    · have small := ih (by omega)
+      omega
+
+private theorem strip_label_nodup (r : Nat) : (stripLabels r).Nodup := by
+  change ((List.range' 1 r).map (fun i => 2*stripTotal i)).Pairwise (· ≠ ·)
+  rw [List.pairwise_map]
+  apply (List.pairwise_lt_range' (s:=1) (n:=r)).imp
+  intro i j h
+  have := strip_increases h
+  omega
+
+private theorem strip_label_bounds {q r : Nat} (bound : 2*stripTotal (r+1) ≤ q) :
+    ∀ z ∈ stripLabels r, 0 < z ∧ z < q := by
+  intro z hz
+  obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hz
+  have b := List.mem_range'_1.mp hj
+  have pos := strip_increases (by omega : 0 < j)
+  have high := strip_increases (by omega : j < r+1)
+  exact ⟨by omega,by omega⟩
+
+private theorem strip_labels_next (r : Nat) :
+    stripLabels (r+1) = stripLabels r ++ [2*stripTotal (r+1)] := by
+  simp [stripLabels,List.range'_concat,Nat.add_comm]
+
+private theorem strip_tail_next (w r : Nat) :
+    stripTail w (r+1) = stripTail w r ++ [w+2*stripStep (r+1)] := by
+  simp [stripTail,List.range'_concat,Nat.add_comm]
+
+/-- Each two-row strip contributes a final-turn tile and compensating tiles.
+The internal partial sums occur on both sides of complementary area pairs. -/
+private theorem strip_band_data (q r : Nat) (bound : 2*stripTotal (r+1) ≤ q) :
+    ∃ bands : List (List Nat), bands.length = r+1 ∧ (∀ b ∈ bands,b.sum=q*2) ∧
+      ∀ z, (((bands.flatten).map (fun i => 2*i)).count z) =
+        (stripTail (2*q) (r+1)).count z + (stripLabels r).count z +
+        ((stripLabels r).map (fun i => 2*q-i)).count z +
+        (if 2*q-2*stripTotal (r+1)=z then 1 else 0) := by
+  induction r with
+  | zero =>
+    refine ⟨[[q+1,q-1]],rfl,?_,?_⟩
+    · intro b hb
+      simp only [List.mem_singleton] at hb
+      have hq : 2≤q := by simpa [stripTotal,stripStep] using bound
+      simp [hb]
+      omega
+    · intro z
+      have mul : 2*(q-1) = 2*q-2 := by omega
+      have top : 2*(q+1) = 2*q+2 := by omega
+      simp [stripTail,stripLabels,stripTotal,stripStep,List.count_cons,beq_iff_eq,mul,top,
+        Nat.add_comm]
+  | succ r ih =>
+    have increasing := strip_increases (by omega : r+1 < r+1+1)
+    obtain ⟨bands,hlen,hsums,counts⟩ := ih (by omega)
+    let newBand := [q+stripStep (r+1+1),stripTotal (r+1),q-stripTotal (r+1+1)]
+    have total : stripTotal (r+1+1) = stripTotal (r+1) + stripStep (r+1+1) := rfl
+    have high : 2*(q+stripStep (r+1+1)) = 2*q + 2*stripStep (r+1+1) := by omega
+    have low : 2*(q-stripTotal (r+1+1)) = 2*q-2*stripTotal (r+1+1) := by omega
+    refine ⟨bands++[newBand],by simp [hlen], ?_, ?_⟩
+    · intro b hb
+      rcases List.mem_append.mp hb with hb|hb
+      · exact hsums b hb
+      · rw [List.mem_singleton.mp hb]
+        simp [newBand]; omega
+    · intro z
+      rw [strip_tail_next (2*q) (r+1),strip_labels_next]
+      simp only [List.flatten_append,List.flatten_cons,List.flatten_nil,List.append_nil,
+        List.map_append,List.map_cons,List.map_nil,List.count_append,List.count_cons,
+        List.count_nil,Nat.zero_add,beq_iff_eq,newBand,high,low,counts]
+      omega
+
+private theorem any_perfect_canonical {w h k : Nat} (game : PerfectGame w h k) :
+    PerfectGame w h (turnCount (h*w)) := by
+  have upper {t : Nat} {xs : List Nat} (legal : LegalFrom t xs) :
+      xs.sum ≤ (List.range' t xs.length).sum + xs.length := by
+    induction xs generalizing t with
+    | nil => simp
+    | cons a xs ih =>
+      have ⟨head,tail⟩ := legal
+      have bound := ih tail
+      simp only [List.length_cons,List.range'_succ,List.sum_cons]
+      omega
+  obtain ⟨moves,len,leg,cov⟩ := game
+  have total := (perfect_geometry leg cov).1
+  have length : (moves.map Rectangle.area).length=k := by simpa using len
+  have low := (legal_minimum leg).1
+  have high := upper leg
+  rw [length,intervalSum,total] at low high
+  rw [determineTurnCount (h*w) k low (by rw [triangular]; omega)]
+  exact ⟨moves,len,leg,cov⟩
+
+end PackItWide
+
+-- Co-authors and owners: Cole Dexter and GPT 6.2 Astra.
+namespace PackItWide
+
+private theorem paired_count (c a : Nat) (xs : List Nat) :
+    ((xs.map (fun x => [x,c-x])).flatten).count a =
+      xs.count a + (xs.map (fun x => c-x)).count a := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons,List.flatten_cons,List.cons_append,List.nil_append,List.count_cons,ih]
+    omega
+
+private theorem reflected_count (c a : Nat) (xs : List Nat) (h : ∀ x∈xs, x≤c) :
+    (xs.map (fun x => c-x)).count a = if a≤c then xs.count (c-a) else 0 := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have tail := ih (fun y hy => h y (by simp [hy]))
+    simp only [List.map_cons,List.count_cons,tail]
+    by_cases ha : a≤c
+    · have e : ((c-x)==a) = (x==(c-a)) := by
+        apply Bool.eq_iff_iff.mpr
+        simp only [beq_iff_eq]
+        omega
+      simp [ha,e]
+    · have ne : c-x≠a := by omega
+      simp [ha,ne]
+
+/-- After removing Z and their complements from 1 through 2q, all surviving
+complementary pairs form rows of sum 2q. A singleton row holds 2q itself,
+and the unused central label is q. -/
+theorem strip_complement_rows (q : Nat) (z : List Nat) (hq : 0<q)
+    (distinct : z.Nodup) (small : ∀ x∈z,0<x ∧ x<q) :
+    ∃ rows : List (List Nat), rows.length = q-z.length ∧
+      (∀ row∈rows, row.sum=2*q) ∧
+      (rows.flatten ++ z ++ z.map (fun x => 2*q-x) ++ [q]).Perm (List.range' 1 (2*q)) := by
+  let low := List.range' 1 (q-1)
+  let keep := low.filter (fun x => decide (x∉z))
+  have lowMem (a : Nat) : a∈low ↔ 0<a ∧ a<q := by
+    simp only [low,List.mem_range'_1]
+    omega
+  have keepMem (a : Nat) : a∈keep ↔ a∈low ∧ a∉z := by simp [keep]
+  have lowND : low.Nodup := List.nodup_range'
+  have keepND : keep.Nodup := lowND.filter _
+  have partition : (keep ++ z).Perm low := by
+    have nd : (keep++z).Nodup := List.nodup_append.mpr ⟨keepND,distinct, fun a ha b hb eq =>
+      (keepMem a).mp ha |>.2 (eq ▸ hb)⟩
+    apply (List.perm_ext_iff_of_nodup nd lowND).mpr
+    intro a
+    simp only [List.mem_append,keepMem]
+    have hz : a∈z → a∈low := fun h => (lowMem a).mpr (small a h)
+    by_cases h : a∈z <;> simp_all
+  let rows := [2*q] :: keep.map (fun x => [x,2*q-x])
+  refine ⟨rows,?_,?_,?_⟩
+  · have card := partition.length_eq
+    simp only [List.length_append,low,List.length_range'] at card
+    simp only [rows,List.length_cons,List.length_map]
+    omega
+  · intro row hr
+    rcases List.mem_cons.mp hr with rfl | hp
+    · simp
+    · obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hp
+      have := (lowMem x).mp ((keepMem x).mp hx).1
+      simp; omega
+  · apply List.perm_iff_count.mpr
+    intro a
+    have counts (i : Nat) : keep.count i + z.count i = low.count i := by
+      simpa using partition.count i
+    have hb (x : Nat) (hx : x∈keep) : x≤2*q := by
+      have := (lowMem x).mp ((keepMem x).mp hx).1; omega
+    have hz (x : Nat) (hx : x∈z) : x≤2*q := by have := small x hx; omega
+    have c := counts a
+    have d := counts (2*q-a)
+    simp only [rows,List.flatten_cons,List.cons_append,List.nil_append,List.count_append,
+      List.count_cons,List.count_nil,paired_count,reflected_count _ _ keep hb,reflected_count _ _ z hz]
+    rw [lowND.count] at c d
+    simp only [lowMem] at c d
+    simp only [(List.nodup_range' (s:=1) (n:=2*q)).count,List.mem_range'_1,beq_iff_eq]
+    grind
+
+end PackItWide
+namespace PackItWide
+
+private theorem strip_tail_legal (w j n : Nat) :
+    LegalFrom (w+j) ((List.range' j n).map fun k => w+2*stripStep k) := by
+  induction n generalizing j with
+  | zero => trivial
+  | succ n ih =>
+    rw [List.range'_succ,List.map_cons]
+    change (_ ∨ _) ∧ _
+    exact ⟨by dsimp [stripStep]; omega, by simpa [Nat.add_assoc] using ih (j+1)⟩
+
+/-- Moving the areas at turns x through y-1 up by one replaces x by
+a second occurrence of y. The successive extras round up to even increments. -/
+theorem strip_chronology (w x y r : Nat) (hx : 0<x) (hxy : x≤y) (hyw : y≤w) :
+    ∃ early : List Nat, early.length=w ∧ LegalFrom 1 (early++stripTail w r) ∧
+      (x::early).Perm (y::List.range' 1 w) := by
+  let a := List.range' 1 (x-1)
+  let b := List.range' (x+1) (y-x)
+  let c := List.range' (y+1) (w-y)
+  let early := a++(b++y::c)
+  have ha : a.length=x-1 := List.length_range'
+  have hb : b.length=y-x := List.length_range'
+  have hc : c.length=w-y := List.length_range'
+  have size : early.length=w := by
+    simp only [early,List.length_append,List.length_cons,ha,hb,hc]
+    omega
+  have range : a++x::(b++c)=List.range' 1 w := by
+    have hbc : b++c = List.range' (x+1) (w-x) := by
+      dsimp [b,c]
+      rw [show y+1=(x+1)+(y-x) by omega,List.range'_append_1]
+      congr 1 <;> omega
+    rw [hbc,← List.range'_succ (s:=x) (n:=w-x)]
+    dsimp [a]
+    have h := List.range'_append_1 (s:=1) (m:=x-1) (n:=w-x+1)
+    rw [show 1+(x-1)=x by omega, show x-1+(w-x+1)=w by omega] at h
+    exact h
+  refine ⟨early,size,?_,?_⟩
+  · have aa : LegalFrom 1 a := by simpa [a] using legal_shift_range 1 (x-1) 0 (by decide)
+    have bb : LegalFrom x b := legal_shift_range x (y-x) 1 (by decide)
+    have cc : LegalFrom (y+1) c := by
+      simpa [c] using legal_shift_range (y+1) (w-y) 0 (by decide)
+    have yc : LegalFrom y (y::c) := ⟨Or.inl rfl,cc⟩
+    have bc : LegalFrom x (b++y::c) := legal_append bb (by rwa [hb,show x+(y-x)=y by omega])
+    have abc : LegalFrom 1 early := legal_append aa (by rwa [ha,show 1+(x-1)=x by omega])
+    apply legal_append abc
+    rw [size,Nat.add_comm]
+    exact strip_tail_legal w 1 r
+  · rw [←range]
+    apply List.perm_iff_count.mpr
+    intro k
+    simp only [early,List.count_cons,List.count_append]
+    omega
+
+end PackItWide
+namespace PackItWide
+
+/-- At every positive number of extra turns, a sufficiently wide even board
+has a perfect game obtained by stacking two-row strips above ordinary bars. -/
+theorem general_strip_perfect (q k : Nat) (bound : 2*stripTotal (k+1) ≤ q) :
+    PerfectGame (2*q) (q+k+2) (turnCount ((q+k+2)*(2*q))) := by
+  have minWidth : ∀ j, j ≤ stripTotal j := by
+    intro j
+    induction j with
+    | zero => exact Nat.zero_le _
+    | succ j ih => have := strip_step_pos j; rw [stripTotal]; omega
+  have positive : 0<q := by have := minWidth (k+1); omega
+  obtain ⟨rows,rowsLen,rowSums,rowPerm⟩ := strip_complement_rows q (stripLabels k)
+    positive (strip_label_nodup k) (strip_label_bounds bound)
+  obtain ⟨bands,bandsLen,bandSums,bandCounts⟩ := strip_band_data q k bound
+  let y := 2*q-2*stripTotal (k+1)
+  obtain ⟨early,earlyLen,legal,earlyPerm⟩ := strip_chronology (2*q) q y (k+1) positive
+    (by dsimp [y]; omega) (by dsimp [y]; omega)
+  have order : (rows.flatten ++ bands.flatten.map (fun i => 2*i)).Perm
+      (early ++ stripTail (2*q) (k+1)) := by
+    apply List.perm_iff_count.mpr
+    intro z
+    have rowsCount := List.perm_iff_count.mp rowPerm z
+    have scheduled := List.perm_iff_count.mp earlyPerm z
+    have bandCount := bandCounts z
+    simp only [List.count_append,List.count_cons,List.count_nil,Nat.zero_add,beq_iff_eq,y]
+      at rowsCount scheduled ⊢
+    omega
+  have game := bandsGame (2*q) rows bands (early++stripTail (2*q) (k+1)) rowSums
+    (by simpa only [Nat.mul_comm] using bandSums) order legal
+  have lengthLabels : (stripLabels k).length=k := by simp [stripLabels]
+  have height : rows.length+2*bands.length=q+k+2 := by
+    rw [rowsLen,lengthLabels,bandsLen]
+    have := minWidth (k+1)
+    omega
+  rw [height] at game
+  exact any_perfect_canonical game
+
+end PackItWide
+
+namespace PackItWide
+
+private theorem stripTotalParity (t : Nat) :
+    stripTotal (2*t) = t*(t+1) ∧ stripTotal (2*t+1) = (t+1)^2 := by
+  induction t with
+  | zero => decide
+  | succ t ih =>
+    have step₁ : stripStep (2*t+1+1) = t+1 := by dsimp [stripStep]; omega
+    have e₁ : stripTotal (2*(t+1)) = (t+1)*(t+1+1) := by
+      rw [show 2*(t+1)=2*t+1+1 by omega,stripTotal,ih.2,step₁]
+      grind
+    have step₂ : stripStep (2*(t+1)+1) = t+2 := by dsimp [stripStep]; omega
+    refine ⟨e₁,?_⟩
+    rw [stripTotal,e₁,step₂]
+    grind
+
+/-- Closed form for the amount of space required by the r height-two strips. -/
+theorem strip_label_formula (r : Nat) : 2*stripTotal r = (r+1)^2/2 := by
+  let t := r/2
+  obtain ⟨he,ho⟩ := stripTotalParity t
+  by_cases even : r=2*t
+  · rw [even,he]
+    have eq : (2*t+1)^2 = 2*(2*(t*(t+1)))+1 := by grind
+    rw [eq]; omega
+  · have odd : r=2*t+1 := by dsimp [t] at *; omega
+    rw [odd,ho]
+    have eq : (2*t+1+1)^2 = 2*(2*((t+1)^2)) := by grind
+    rw [eq]; omega
+
+/-- For even width w=2q the number of rows may exceed q by the integer
+square root of w+1. The excess is unbounded as the width grows. -/
+theorem even_width_sqrt_guarantee (h q : Nat) (hh : 0<h) (hq : 0<q)
+    (fit : h ≤ q+(2*q+1).sqrt) : PerfectGame (2*q) h (turnCount (h*(2*q))) := by
+  by_cases small : h ≤ q+1
+  · exact horizontal_board_perfect h (2*q) hh (by omega) (by omega)
+  · let k := h-q-2
+    have hs : h=q+k+2 := by dsimp [k]; omega
+    have hle : k+2 ≤ (2*q+1).sqrt := by omega
+    have sq : (k+2)^2 ≤ 2*q+1 := by
+      rw [Nat.pow_two]
+      exact Nat.le_trans (Nat.mul_le_mul hle hle) (Nat.sqrt_le _)
+    have bound : 2*stripTotal (k+1) ≤ q := by rw [strip_label_formula]; change (k+2)^2/2 ≤ q; omega
+    rw [hs]
+    exact general_strip_perfect q k bound
+
+end PackItWide
