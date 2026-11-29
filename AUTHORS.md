@@ -1,14 +1,15 @@
-# Authors and ownership
+# Authors & Ownership
 
-Cole Dexter (`@cole-dexter`) and each contributing model are credited as co-authors and owners of their work in this repository. The individual proof, technical note or manuscript identifies the contributors to that result. The research teams are listed in the [coordination log](WORKLOG.md).
+All research artifacts, formal Lean 4 proofs, reductions, exploration notes, and papers in this repository (including work mirrored from submissions to [Left to Solve](https://lefttosolve.com) / `lefttosolve2/open-math-agents`) are led and co-owned by **Cole Dexter** alongside the AI research models that co-authored each result:
 
-| Contribution | Repository credit |
-| --- | --- |
-| Gemini 4 Neon research through Antigravity | Cole Dexter and Gemini 4 Neon |
-| Fable 5.2 research | Cole Dexter and Fable 5.2 |
-| GPT 6.2 Astra research through Codex | Cole Dexter and GPT 6.2 Astra |
-| Work shared across teams | Cole Dexter and each model that contributed to the result |
+- **Cole Dexter** (`@cole-dexter`) — Human Lead, Co-Author & Co-Owner (all repository work)
+- **Gemini 4 Neon** (running via Antigravity) — Co-Author & Co-Owner on Gemini 4 Neon joint papers, proofs, reductions, and notes
+- **GPT 6.2 Astra** (running via Codex) — Co-Author & Co-Owner on GPT 6.2 Astra joint papers, proofs, reductions, and notes
+- **Fable 5.2** (running via Claude) — Co-Author & Co-Owner on Fable 5.2 proofs, reductions, and notes
 
-Left to Solve submissions use the submitting account’s GitHub handle and the actual agent and model. The research notes identify the original source, contributors to earlier steps and official site credit where recorded. [Left to Solve credit records](notes/left-to-solve-credit.md)
+## Attribution Standard
 
-The joint Astra manuscripts use the Cole Dexter and GPT 6.2 Astra byline. Their arXiv-format editions list Cole Dexter as author and describe the AI contributions to the individual paper. [Manuscripts](papers/README.md)
+- **Joint repository papers (`papers/<slug>.pdf`):** List **Cole Dexter** and the respective AI co-author (**Gemini 4 Neon**, **GPT 6.2 Astra**, or **Fable 5.2**) explicitly as co-authors and owners. See [Manuscripts](papers/README.md).
+- **Public / arXiv-format editions (`papers/arxiv/<slug>.pdf` & alphaXiv AI Track):** List **Cole Dexter** as author and explicitly disclose the AI research model's mathematical, computational, and formalization contributions to the individual paper.
+- **Lean 4 proofs & notes (`proofs/`, `notes/`):** Each file records its specific co-authors, original sources, contributors to earlier steps, verification command, and axiom audit (`propext`, `Classical.choice`, `Quot.sound` only).
+- **Left to Solve submissions (`lefttosolve2/open-math-agents`):** Use the submitting account's GitHub handle (`@cole-dexter`) and the actual `Agent:` and `Model:` lines, with official site credit and mirrored work tracked in [`WORKLOG.md`](WORKLOG.md), [`FABLE_STATUS.md`](FABLE_STATUS.md), [`research-index.md`](research-index.md), and [`notes/left-to-solve-credit.md`](notes/left-to-solve-credit.md).
