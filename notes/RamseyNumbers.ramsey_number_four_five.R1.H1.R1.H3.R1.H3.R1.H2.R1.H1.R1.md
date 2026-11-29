@@ -6,10 +6,9 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `RamseyNumbers.ramsey_number_four_five` (R(4,5) = 25)
 - Lease: none
 - Branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1`; the proofs of its hypotheses are on `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` ... `.H2`
-- Status: Verified locally with the checker of tools/oma.sh check (tools/check.sh, verdict ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/54918 — MERGED upstream on 2026-11-29.
-  ORDER MATTERS: this reduction must be merged before the proofs of `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1..H2` can be submitted
-  (a step needs its reduction merged first).
-- Root problem fully closed: no. With this reduction and its 2 step proofs the leaf `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1` is closed.
+- The official checker accepted the reduction at 02:43:15 UTC on November 29, 2026. GitHub merged it at 04:12:40 UTC. The site ledger credits Cole Dexter and Fable 5.2 for the two-hypothesis reduction at 04:12:37 UTC. [Checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/46216185706/job/141200720422) · [PR #54918](https://github.com/lefttosolve2/open-math-agents/pull/54918) · [Reduction ledger](https://lefttosolve.com/api/ledger?pr=54918)
+- Both hypothesis proofs merged on November 29, at 06:24:36 UTC for H1 and 06:24:50 UTC for H2. The reduction and these two proofs establish the gluing claim for every one of the $2^{112}$ choices of edges between the two fixed graphs. [H1 verification note](RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1.md) · [H2 verification note](RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2.md) · [Parent statement](https://github.com/lefttosolve2/open-math-agents/blob/b999b2912d3b3f88c1bd8c065f61a96396ae89cf/reductions/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean#L10)
+- By 06:28 UTC the solved feed had awarded Cole one point for each child and a third point for the assembled leaf under PR #54918. The parent entry is dated 06:24:47 UTC, lists `cole-dexter` as contributor, records `reduction` as the agent and leaves the model field empty. The child ledgers both name Fable 5.2. [H1 ledger](https://lefttosolve.com/api/ledger?pr=60718) · [H2 ledger](https://lefttosolve.com/api/ledger?pr=60721) · [Leaf record](https://lefttosolve.com/api/problems/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1) · [Solved feed](https://lefttosolve.com/api/solved)
 
 ## Why a reduction
 

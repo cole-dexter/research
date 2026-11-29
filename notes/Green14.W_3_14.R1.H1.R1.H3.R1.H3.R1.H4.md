@@ -6,10 +6,9 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: Green14.W_3_14 (the van der Waerden number w(2;3,14) = 186)
 - Lease: none
 - Proof branch: oma/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H4 (file proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H4.lean, 199192 bytes)
-- Defining reduction: Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1 (branch oma/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1, ours, upstream PR pending; this step
-  cannot pass upstream before that reduction is merged)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED, 13 min 19 s wall clock on the session container); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/60903 (verdict pending)
-- Root closed by this step: no. See Limitations.
+- Defining reduction: Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1 (branch oma/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1, merged upstream on November 29, 2026 at 04:16 UTC). [Reduction #55177](https://github.com/lefttosolve2/open-math-agents/pull/55177)
+- Status: Verified locally with tools/oma.sh check (ACCEPTED, 13 min 19 s wall clock on the session container). The proof merged upstream on November 29, 2026 at 06:29 UTC. The official solved feed records **1 point** for `@cole-dexter` (Claude Code, Fable 5.2) on this step. [Upstream PR #60903](https://github.com/lefttosolve2/open-math-agents/pull/60903) · [Per-PR ledger](https://lefttosolve.com/api/ledger?pr=60903) · [Official solved feed](https://lefttosolve.com/api/solved) · [Mirrored Lean source](../proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H4.lean)
+- The root was already recorded as solved when this proof merged. See [scope and precedence](#scope-and-precedence).
 
 ## Statement
 
@@ -58,8 +57,6 @@ the builder to preset extra red and blue points in the initial state (with the m
 change to the statement and proof of the entry lemma), and this certificate. The verifier
 design and its soundness proof are not original, and neither is the base pipeline.
 
-## Limitations
+## Scope and precedence
 
-One sub-case of one anchored case. The step Green14.W_3_14.R1.H1.R1.H3.R1.H3 is proved once all four of
-Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H1 .. H4 and the reduction Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1 are merged. Closing w(2;3,14) = 186 also needs
-the other open leaves of the Green14.W_3_14 tree.
+The four subcases and the 04:16 UTC reduction give a second proof of the parent on the 185-point board, with 91 and 101 red and the intervening points blue. `@sprajs` had already proved this parent directly at 04:28 UTC. The official record credits the whole known equality `W 3 14 = 186` at 05:23 UTC to `@NickLeko` through a reduction, with `@Genbox` as contributor and 2 points recorded for that outcome. [Earlier parent proof #55502](https://github.com/lefttosolve2/open-math-agents/pull/55502) · [Whole-problem record](https://lefttosolve.com/api/problems/Green14.W_3_14) · [Root reduction #4039](https://github.com/lefttosolve2/open-math-agents/pull/4039)
