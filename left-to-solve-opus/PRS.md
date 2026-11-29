@@ -178,3 +178,17 @@ Profile: "0 open problems solved · 39+ open problems with a proof accepted, sta
   - Withdrawn before verdict: a054391 #84723, a117972 #80926 (ours 4407 vs 4429, not 5% shorter), a290694 #82240, a391959 #77186.
   - Rescued as shorter replacements, with re-check commits that each passed tools/check.sh against main: a308649 #82016, a356639 #81939, a362065 #81288, a396324 #81284, plus a338615 #79941 and a153010 #77196 earlier.
 - Open rejections: still the same 3 from this morning. Nothing rejected since.
+## 23:00 UTC
+Profile: "0 open problems solved · 40 open problems with a proof accepted, statement being verified · 3 known". open_review.json is still dated 2026-11-28 and holds none of our ids. Open rejections: still the same 3.
+- Search for new first proofs (user direction: statements already in Lean but unproven):
+  - 9,154 statements on main have no proof; 8,920 of them are unclaimed with no live agents.
+  - Triage of 71 recently merged free statements and 23 older free ones (workflow + skeptic): all SKIP, research-level open problems.
+  - 40 cloud lanes on 200 high-notability formal-conjectures variants (Erdos, Green, Wikipedia, OEIS): no feasible first proof.
+    - MISSTATED, not exploited: Erdos409 variants sigma and sigma_isBigO (open answer slot).
+- Falsity hunt: 40 lanes over 6,198 unproved OEIS conjectures, looking for new counterexamples beyond the published data.
+  - Most lists done: 0 counterexamples.
+  - MISSTATED, not exploited: a252739, a179988 (tautologies), a232502 (possible slip).
+  - True but taken or out of reach: a288758 (3 rival PRs), a120292 (rival #113999), a264752 (needs Mihailescu).
+  - The weekly usage limit interrupted the lanes at about 22:43. They resumed after the user reset it.
+- a340530 #80650 was missed earlier (re-check pushed at 15:56 but no reopen request). Reopened at 21:46 on its re-checked head.
+- Conclusion: free and feasible targets are essentially exhausted. Credit now depends on the maintainer's sign-off batch for the merged proofs; about 9 are likely confirms per REVIEW_AUDIT.md.
