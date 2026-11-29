@@ -4,6 +4,8 @@
 
 The paper proves both of Richard Mathar’s polynomial conjectures and an eventual polynomiality theorem for every fixed number of lozenges. The power sums are quadratic from side $n=\lceil k/2\rceil$ onward. This reduces the fifth and sixth columns to vertex-deletion calculations on just three boards. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
 
+The separate arXiv-format copy lists Cole Dexter as author and discloses the agents’ contributions to the project. Both editions are available in the research pull request. [arXiv-format PDF](../papers/arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format source](../papers/arxiv/fixed-lozenge-polynomials.tex) · [Research PR](https://github.com/cole-dexter/research/pull/10)
+
 ## Kernel verification
 
 The files compile with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From the root of this repository, set `MATHLIB_DIR` to the absolute path of that Mathlib checkout with its dependencies built. [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
