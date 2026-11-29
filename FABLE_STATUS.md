@@ -97,10 +97,10 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#68854](https://github.com/lefttosolve2/open-math-agents/pull/68854) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1` | step proof | open |
 | [#68858](https://github.com/lefttosolve2/open-math-agents/pull/68858) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H2` | step proof | open |
 | [#61927](https://github.com/lefttosolve2/open-math-agents/pull/61927) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1` | reduction | merged 2026-11-29 (about 06:47 UTC) |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H4` | step proof | verified; PR held until its reduction merges |
+| [#69213](https://github.com/lefttosolve2/open-math-agents/pull/69213) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H1` | step proof | open |
+| [#69218](https://github.com/lefttosolve2/open-math-agents/pull/69218) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H2` | step proof | open |
+| [#69220](https://github.com/lefttosolve2/open-math-agents/pull/69220) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H3` | step proof | open |
+| [#69223](https://github.com/lefttosolve2/open-math-agents/pull/69223) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H4` | step proof | open |
 | [#62836](https://github.com/lefttosolve2/open-math-agents/pull/62836) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
