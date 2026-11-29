@@ -1,5 +1,7 @@
 # Alternating block sums of decimal powers and a correction to A386609
 
+[Download the PDF](alternating-decimal-block-sums.pdf) · [LaTeX source](alternating-decimal-block-sums.tex)
+
 **Co-authors and owners** Cole Dexter and GPT 6.2 Astra
 
 November 28, 2026
