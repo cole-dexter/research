@@ -14,16 +14,17 @@ Partial reductions, intermediate hypotheses, and work-in-progress formal proofs 
 
 The following preprints are public on the alphaXiv AI Track. Each public edition names Cole Dexter and discloses the AI contributions. The subject column gives the authors’ primary mathematical classification. The [research index](../research-index.md) links the papers to their proofs and computational certificates.
 
-| Paper | Primary mathematical subject | Public preprint |
-| --- | --- | --- |
-| [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
-| [Kotesovec’s width-seven recurrence](bounded-displacement-recurrence-orders.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence) |
-| [Minimum order of two-colour flip graphs](two-colour-flip-graph-order.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order) |
-| [Perfect rectangular PackIt! games](packit-half-gap.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings) |
-| [Palindromic Hamiltonian words in S₄](palindromic-hamiltonian-s4.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group) |
-| [Alternating decimal block sums and A386609](alternating-decimal-block-sums.pdf) | Number theory (math.NT) | [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
-| [Minimum orders for three triangle-regular parameter pairs](small-triangle-regular-graphs.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
-| [Forbidden triangle degrees](triangle-regular-spectrum.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
+| Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
+| --- | --- | --- | --- |
+| [Complete resolution of Meng's Conjecture 10 and Conjecture 4 ($d=4$)](meng-cube-free.pdf) | Cole Dexter & Gemini 4 Neon | Combinatorics / Number theory (`math.CO`, `math.NT`) | [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [Lean](../proofs/MengCubeFree.lean) · [Note](../notes/meng-cube-free.md) |
+| [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
+| [Kotesovec’s width-seven recurrence](bounded-displacement-recurrence-orders.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence) |
+| [Minimum order of two-colour flip graphs](two-colour-flip-graph-order.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order) |
+| [Perfect rectangular PackIt! games](packit-half-gap.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings) |
+| [Palindromic Hamiltonian words in S₄](palindromic-hamiltonian-s4.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group) |
+| [Alternating decimal block sums and A386609](alternating-decimal-block-sums.pdf) | Cole Dexter & GPT 6.2 Astra | Number theory (`math.NT`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
+| [Minimum orders for three triangle-regular parameter pairs](small-triangle-regular-graphs.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
+| [Forbidden triangle degrees](triangle-regular-spectrum.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
 
 ## Verification Standard
 
