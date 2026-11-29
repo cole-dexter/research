@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `RamseyNumbers.ramsey_number_four_five` (R(4,5) = 25)
 - Lease: none
 - Branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1`; the proofs of its hypotheses are on `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1` ... `.H2`
-- Status: Verified locally with the checker of tools/oma.sh check (tools/check.sh, verdict ACCEPTED); upstream PR not yet opened.
+- Status: Verified locally with the checker of tools/oma.sh check (tools/check.sh, verdict ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/55866 (verdict pending).
   ORDER MATTERS: this reduction must be merged before the proofs of `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1..H2` can be submitted
   (a step needs its reduction merged first).
 - Root problem fully closed: no. With this reduction and its 2 step proofs the leaf `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4` is closed.
