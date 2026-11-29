@@ -4,8 +4,10 @@ set -eu
 # Run through "lake env" from a built checkout of the pinned Mathlib.
 source_dir=$(cd "$(dirname "$0")" && pwd)
 proof_dir=$(dirname "$source_dir")
+structural=false
+if [[ ${1:-} == --structure ]]; then structural=true; shift; fi
 if [[ $# -gt 1 ]]; then
-  echo "usage: replay.sh [build-directory]" >&2
+  echo "usage: replay.sh [--structure] [build-directory]" >&2
   exit 2
 fi
 base_dir=${1:-$(mktemp -d)}
@@ -37,5 +39,9 @@ for module in PalindromeCount PalindromeRigidity AutS4 PalTranslations PalOrbits
 done
 while read -r module; do compile "$module"; done < data-modules.txt
 for module in Packed PacketWindows PacketFast FinalDecimal; do compile "$module"; done
+if $structural; then
+  echo "Row soundness, the four endpoint root values and the conditional decimal theorem passed."
+  exit 0
+fi
 while read -r module; do compile "$module"; done < proof-modules.txt
 compile PacketAll

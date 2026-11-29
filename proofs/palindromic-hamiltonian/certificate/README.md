@@ -12,7 +12,7 @@ Use Lean 4.33.1 and a built Mathlib checkout at commit `0df444a360eaa60ab8c11dca
 lake env bash /path/to/research/proofs/palindromic-hamiltonian/certificate/replay.sh /tmp/s4-replay
 ```
 
-Python 3 reads the supplied certificate and generates Lean data modules and proof obligations. The executable proof calculation uses Lean's kernel through `decide +kernel`. Each group of 16 rows has its own proof. Interval joins cover the full index range. The final module `PacketAll.lean` prints the axiom dependencies of `PalindromeHamiltonian.Certificate.Data.s4_hamiltonian_decimal` and `PalindromeHamiltonian.Certificate.Data.s4_orbit_decimal`. A fresh replay takes substantially longer than the original C++ enumeration.
+Python 3 reads the supplied certificate and generates Lean data modules and proof obligations. The executable proof calculation uses Lean's kernel through `decide +kernel`. Each group of 16 rows has its own proof. Interval joins cover the full index range. The final module `PacketAll.lean` prints the axiom dependencies of `PalindromeHamiltonian.Certificate.Data.s4_hamiltonian_decimal` and `PalindromeHamiltonian.Certificate.Data.s4_orbit_decimal`. A fresh replay takes substantially longer than the original C++ enumeration. Use `replay.sh --structure /tmp/s4-replay` to check the group and mask semantics, the four root decodes, and the theorem conditional on every row check. A later full replay in the same directory reuses these compiled modules.
 
 ## What the checker proves
 
