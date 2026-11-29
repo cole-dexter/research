@@ -18,11 +18,11 @@
 \keywords{Bounded-displacement permutations, Toeplitz permanents, linear recurrences, Hankel matrices}
 \begin{document}
 \begin{abstract}
-In 2015 V. Kotesovec conjectured that the derangements in which every
-displacement is at most seven in absolute value have minimal rational
-recurrence order $1780$. We prove this for the actual permutation
-counts, even when a recurrence may start after an arbitrary finite
-prefix. A paired transfer gives a monic recurrence from index zero.
+In 2015 V. Kotesovec predicted a recurrence of order $1780$ for the
+number of derangements in which each displacement is at most seven
+in absolute value. We prove that $1780$ is the least possible order
+over the rationals, even when a recurrence may start after an
+arbitrary finite prefix. A paired transfer gives a monic recurrence from index zero.
 A nonsingular Hankel window modulo $65521$ and an invertible second
 transfer exclude every smaller order. Lean verifies both bounds,
 including the identification of the finite certificate with the
@@ -41,12 +41,14 @@ A rational recurrence of order $r$ with starting index $N$ means
   \sum_{j=0}^{r} c_j a_k(n+j)=0\quad(n\ge N),
   \qquad c_j\in\Q,\quad c_r\ne0.
 \end{equation}
-In his July 7, 2015 comment on Heinz's table, V. Kotesovec conjectured the order
+In a July 7, 2015 comment on Heinz's array \cite{oeis}, V. Kotesovec
+conjectured that column $k$ satisfies a recurrence of order
 \begin{equation}\label{eq:bound}
  d_k=\tfrac12\!\left(\binom{2k}{k}+2^k\right)
 \end{equation}
-for the columns of bounded-displacement derangements \cite{oeis}. The width-six entry records an order-$494$ recurrence.
-The entries for widths seven through nine list conjectural orders.
+for each $k>0$. The width-six entry records an
+order-$494$ recurrence. The entries for widths seven through nine
+list conjectural orders.
 
 \begin{theorem}\label{thm:main}
 For $k=7$, the least possible order in \eqref{eq:rec} is $1780$.
@@ -118,9 +120,9 @@ and one off-diagonal block vanishes. Taking the determinant gives the
 claim.
 \end{proof}
 
-For any prime $p$, reduction modulo $p$ makes this transfer a permutation
-of its finite vector space. The initial vector is therefore periodic
-from time zero. In particular every finite Hankel window of the sequence
+For any prime $p$, the transfer acts bijectively on its finite
+vector space over $\F_p$. Its initial vector therefore returns to
+itself after a positive number of steps. In particular every finite Hankel window of the sequence
 modulo $p$ reappears arbitrarily late. This lets an early certificate
 bound the order of a recurrence with unknown starting index.
 
@@ -184,8 +186,8 @@ agree with the published OEIS data through $n=1000$ \cite{oeis}.
 
 \section*{Supplementary computations at widths eight and nine}
 The two external C++ term generators in \cite{artifacts} implement
-the paired and row transfers. They agree on all residues in
-Table~\ref{tab:certificate}. Direct convolution checks \eqref{eq:pade}
+the paired and row transfers. They agree on every term of the two
+prefixes whose lengths are given in Table~\ref{tab:certificate}. Direct convolution checks \eqref{eq:pade}
 and the Euclidean algorithm gives the nonzero constant remainders shown.
 The argument of Lemma~\ref{lem:hankel} and the two transfer propositions
 therefore give minimal eventual rational orders $6563$ and $24566$,
@@ -213,8 +215,9 @@ permanent also has minimal recurrence order $d_k$ over its rational
 function field, both with a free diagonal and with a fixed zero diagonal.
 \end{corollary}
 \begin{proof}
-For every proposed starting index the preceding proof gives a Hankel
-determinant that is nonzero at the $0$--$1$ specialization. The
+For each proposed starting index $N$, the preceding proof gives a
+Hankel window beginning at or after $N$ whose determinant is nonzero
+at the $0$--$1$ specialization. The
 determinant is a polynomial in the band parameters, so it is nonzero
 over the rational function field. The matching upper bound holds for
 both families by \cite[Theorem 5.2]{ak}.
@@ -244,8 +247,8 @@ distinct scopes at the three widths stated above.
 \bibitem{ak} M.~A. Alekseyev and D.~I. Khomovsky, \emph{Symmetry reductions
 and recurrence degrees for banded Toeplitz determinants and permanents},
 preprint (2026). \href{https://arxiv.org/abs/2609.23224}{arXiv:2609.23224}.
-\bibitem{oeis} A.~P. Heinz, triangle of bounded-displacement
-derangements and its columns, with conjectures by V. Kotesovec, \emph{The On-Line Encyclopedia of Integer
+\bibitem{oeis} A.~P. Heinz, square array of bounded-displacement
+derangement counts and its columns, with conjectures by V. Kotesovec, \emph{The On-Line Encyclopedia of Integer
 Sequences} (2015).
 \href{https://oeis.org/A259776}{A259776},
 \href{https://oeis.org/A259779}{A259779},

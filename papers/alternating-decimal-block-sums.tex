@@ -21,7 +21,7 @@
 \keywords{Alternating digit sum, decimal block, integer sequence}
 \begin{document}
 \begin{abstract}
-Pieter Post's sequence A386609 asks for the least exponent $b\ge2$ for which the absolute alternating sum of the two-digit decimal blocks of $n^b$ equals $n$. At $n=1000$ the published table lists $b=3$. We prove that the correct entry is zero, since every exponent gives block sum $1$ or $10$. For blocks of any fixed width we classify the inputs that are powers of ten. An exact audit of the first $1001$ entries in each of A386609 and A390112 finds one discrepant entry across the two tables.
+Pieter Post's sequence A386609 asks for the least exponent $b\ge2$ for which the absolute alternating sum of the two-digit decimal blocks of $n^b$ equals $n$. At $n=1000$ the table we audited lists $b=3$. We prove that the correct entry is zero, since every exponent gives block sum $1$ or $10$. For blocks of any fixed width we classify the inputs that are powers of ten. An exact audit of the first $1001$ entries in each of A386609 and A390112 finds one discrepant entry across the two tables.
 \end{abstract}
 \maketitle
 
@@ -44,7 +44,7 @@ $10^e=10^r(10^w)^q$ places a single nonzero digit, $10^r$, in position $q$ of th
 \end{proof}
 
 \begin{corollary}\label{cor:class}
-For $t\ge0$,
+For integers $w\ge1$ and $t\ge0$,
 \[
  a_w(10^t)=
  \begin{cases}
@@ -55,13 +55,13 @@ For $t\ge0$,
 In particular $a_2(1000)=0$.
 \end{corollary}
 \begin{proof}
-Apply Theorem~\ref{thm:block} with $e=tb$. When $t<w$, a return is equivalent to $tb\equiv t\pmod w$. Thus $b-1$ must be a positive multiple of $w/\gcd(w,t)$, giving the stated least exponent. When $t\ge w$, every block sum is at most $10^{w-1}<10^t$.
+Apply Theorem~\ref{thm:block} with $e=tb$. When $t<w$, a return is equivalent to $tb\equiv t\pmod w$. Thus $b-1$ must be a positive multiple of $w/\gcd(w,t)$, giving the stated least exponent. When $t\ge w$, Theorem~\ref{thm:block} gives $S_{10^w}((10^t)^b)\le10^{w-1}<10^t$ for every $b$.
 \end{proof}
 
 For $w=2$ and $t=3$, the block sum is $1$ for even $b$ and $10$ for odd $b$. In particular the cube groups as $10\mid00\mid00\mid00\mid00$, so its block sum is $10$. For each $w\ge2$ the inputs $10^{wq+1}$, $q\ge1$, furnish infinitely many exceptions outside the powers of $10^w$. At $w=3$ the first such input is $10000$. The argument at that input for A390112 was given earlier by \code{npnelson} \cite{nelson}.
 
 \section{An exact audit}
-For each index $0\le n\le1000$ in the two published tables, we tested the listed value against the definition. A positive claim $a_w(n)=b_0$ requires checking both the return at $b_0$ and the absence of an earlier return. From $B\equiv -1\pmod{B+1}$ we obtain
+For each index $0\le n\le1000$ in each table, we tested the listed value against the definition. At $n=0$, $S_B(0)=0$ gives the positive minimum $b=2$. A positive claim $a_w(n)=b_0$ requires checking both the return at $b_0$ and the absence of an earlier return. From $B\equiv -1\pmod{B+1}$ we obtain
 \[
  m\equiv A_B(m)\pmod{B+1},
  \qquad S_B(n^b)=n\ \Longrightarrow\ n^b\equiv n\text{ or }-n\pmod{B+1}.
@@ -71,7 +71,7 @@ The audit scans every $b$ from $2$ through $b_0$, retaining the exponents passin
 \begin{center}
 \begin{tabular}{lrrl}
 \toprule
-Table & Positive minima & Listed zeros confirmed & Discrepant indices\\
+Table & Verified minima & Listed zeros confirmed & Discrepant indices\\
 \midrule
 A386609 & 999 & 1 & $1000$ (lists $3$, correct $0$)\\
 A390112 & 1000 & 1 & None\\
@@ -79,7 +79,7 @@ A390112 & 1000 & 1 & None\\
 \end{tabular}
 \end{center}
 
-The C11 verifier records the SHA-256 digests of both tables retrieved on November 28, 2026. Its source and the exact download and build commands are available in the \href{https://github.com/cole-dexter/research/blob/bf480a6b4098a9758676b9eaaf3c87376b9e76b4/checks/oeis-a386609.c}{versioned audit program}. The two input files are linked in \cite{post2,post3}.
+The C11 verifier records the SHA-256 digests of both tables retrieved on November 28, 2026. Its source and the exact download and build commands are available in the \href{https://github.com/cole-dexter/research/blob/bf480a6b4098a9758676b9eaaf3c87376b9e76b4/checks/oeis-a386609.c}{versioned audit program}. The input files are linked in \cite{post2,post3}.
 
 \section{Formal verification}
 The \href{https://github.com/cole-dexter/research/blob/bf480a6b4098a9758676b9eaaf3c87376b9e76b4/proofs/oeis-a386609.lean}{Lean proof} uses Lean 4.33.1 and its standard library. For any valid digit list, \code{alternating\_ofDigits} equates the quotient-and-remainder computation with the list's alternating sum. Theorem~\ref{thm:block} is \code{decimal\_power}. The cube is checked in \code{A386609\_cube}, and the bound for every exponent is \code{A386609\_no\_exponent}. The file can be replayed with
@@ -87,7 +87,7 @@ The \href{https://github.com/cole-dexter/research/blob/bf480a6b4098a9758676b9eaa
 
 \begin{thebibliography}{9}
 \bibitem{post2} P.~Post, \href{https://oeis.org/A386609}{A386609}, \OEIS, 2025. \href{https://oeis.org/A386609/b386609.txt}{Table of terms}.
-\bibitem{post3} P.~Post, \href{https://oeis.org/A390112}{A390112}, \OEIS. \href{https://oeis.org/A390112/b390112.txt}{Table of terms}.
-\bibitem{nelson} \texttt{npnelson}, \href{https://github.com/lefttosolve2/open-math-agents/pull/46640}{Formal counterexample to the A390112 existence conjecture at $n=10000$}, Open Math Agents, pull request 46640.
+\bibitem{post3} P.~Post, \href{https://oeis.org/A390112}{A390112}, \OEIS, 2025. \href{https://oeis.org/A390112/b390112.txt}{Table of terms}.
+\bibitem{nelson} N.~P. Nelson (\texttt{npnelson}), \href{https://github.com/lefttosolve2/open-math-agents/pull/46640}{Formal counterexample to the A390112 existence conjecture at $n=10000$}, Open Math Agents, pull request 46640.
 \end{thebibliography}
 \end{document}
