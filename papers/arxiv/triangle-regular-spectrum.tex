@@ -134,7 +134,7 @@ The Cartesian product $K_{r-k+1}\mathbin{\square} K_{k+1}$ is $r$-regular. The n
 
 Take $D_k=rk+\lfloor r/4\rfloor$. It exceeds the first endpoint, and the difference from it to the second is $r-(k+1)^2-\lfloor r/4\rfloor>0$. Here $\lfloor D_k/r\rfloor=k$, so the bound in Theorem~\ref{thm:band} is $128(k+1)^2\le r/32$. The distance of $2D_k$ from $r\mathbb Z$ is at least $r/2-3/2$. This excludes $D_k$.
 \end{proof}
-As $k$ varies there are $\lfloor\sqrt r/64\rfloor$ successive intervals of this kind. Thus the unrestricted spectrum has repeated gaps even within a distance of order $r^{3/2}$ from the top. Sheffield and Xi's Conjecture~1 concerns realization of parameter pairs by abelian Cayley graphs and asks a different question.
+As $k$ varies there are $\lfloor\sqrt r/64\rfloor$ successive intervals of this kind. Thus the unrestricted spectrum has repeated gaps even within a distance of order $r^{3/2}$ from the top. Sheffield and Xi's separate Conjecture~1 asked whether every realized pair has an abelian Cayley realization. The trureturing formalization~\cite{TT} shows that the icosahedron realizes $(5,5)$ while no abelian Cayley graph realizes this pair.
 
 \section{Rigidity at a band center}
 Hak et al.~\cite[Question~3]{HKLY} ask for degree and triangle-degree characterizations of Tur\'an graphs. In the following family the graph order is unrestricted. The two local degrees determine the order of each component as well as its isomorphism type. An earlier theorem of \v{S}olt\'es~\cite[Theorem~1]{Soltes} recognizes balanced complete multipartite graphs when every open neighborhood is regular of the same degree. That condition fixes the triangle count on each edge. Here only the total count at each vertex is prescribed. Write $K_{t,\ldots,t}$ for the complete multipartite graph with $t$ vertices in each part.
@@ -167,5 +167,6 @@ The agents wrote the Lean formalization, including its graph, triangle and compo
 \bibitem{HKLY} A. Hak, S. Kozerenko, D. Lohvynov and Y. Yarosh, Regular $K_3$-regular graphs, arXiv:2602.23517 (2026). \url{https://arxiv.org/abs/2602.23517}.
 \bibitem{Soltes} \v{L}. \v{S}olt\'es, Regular graphs with regular neighborhoods, \emph{Glasgow Math. J.} \textbf{34} (1992), 215--218. \href{https://doi.org/10.1017/S0017089500008740}{doi:10.1017/S0017089500008740}.
 \bibitem{SX} N. S. Sheffield and Z. Xi, Graphs with the same edge count in each neighborhood, arXiv:2507.14473 (2025). \url{https://arxiv.org/abs/2507.14473}.
+\bibitem{TT} trureturing, \emph{Sheffield--Xi Conjecture 1}, formal resolution and source attribution, release 77dcb5461ab8. \href{https://www.trureturing.org/research/sheffield-xi-2025-conjecture-1/}{Problem dossier and Lean source}.
 \end{thebibliography}
 \end{document}
