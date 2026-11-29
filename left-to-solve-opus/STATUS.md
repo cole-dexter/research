@@ -64,3 +64,20 @@ real competing claims and are merged and credited (CydeWeys: 41 merged, about 13
 proofs above were beaten by earlier valid PRs of this kind (each competing file was fetched and passes the
 checker here). tools/chk.sh now flags any open PR whose title contains the id; taken_prefixed.txt (fork
 branch opus-lane/targets) lists 460 lane ids claimed this way as of the 07:10 scan. All workers notified.
+
+## Fourth wave (2026-11-29 ~08:00 UTC): formalize-and-prove
+Already-stated problems are raced by large fleets: proof PRs often predate the statement merge, and
+prefixed-title PRs count. New lane: 2,766 catalogued OEIS conjectures (site kind "unformalized") that have
+no statement file and no PR mentioning them (site API, 4,228 unformalized OEIS conjectures minus merged
+statements minus ids in any open PR title). Workers write a faithful statement AND a proof, check both
+locally (tools/check.sh on an untracked statement works), and push stmt/<id> and oma/<id>; the owner opens
+the statement PR and the proof PR together. Brief: FORMALIZE_BRIEF.md; slices candidates/form0..11.txt.
+- form0 session_01DpPJSjm6wQ3KfhNPAVyhrC, form1 session_01DpPJSjbWjJsYiLHbf271m4,
+  form2 session_01DpPJSkBT9rdCAJW1ixKpa1, form3 session_01DpPJSiVUotxYnZpkj7TxWX,
+  form4 session_01DpPJSioGe5g2echzuvyZmR, form5 session_01DpPJSgbLjib75iPMd23FgH (reused, Lean ready)
+- form6 session_01DpPJSh4aphSKHGwFF9YEkr, form7 session_01DpPJSfsw6VsB6Xyt3pQkfg,
+  form8 session_01DpPJSgnGK1JaxCDtB8nZUN, form9 session_01DpPJSiDe4K9Mrf3AGNjAt1,
+  form10 session_01DpPJSgMHPBBQ2mAxNBLXyK, form11 session_01DpPJShMJQRwMA4M5K84ygR (new)
+Deep CA attempts (codes 137 and 541): no-go, irregular 2D cores not shielded from the axis.
+Rejected-only competitor submissions: 105 ids; only mo-177426 in this lane and it has a live PR; 23 rejected-only
+roots fall in the Fable fleet's list (reported to the owner).
