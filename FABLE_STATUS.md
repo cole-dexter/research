@@ -140,6 +140,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#80132](https://github.com/lefttosolve2/open-math-agents/pull/80132) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H3.R1.H2.R1` | reduction | open |
 | [#80136](https://github.com/lefttosolve2/open-math-agents/pull/80136) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H3.R1.H3.R1` | reduction | open |
 | [#80141](https://github.com/lefttosolve2/open-math-agents/pull/80141) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H3.R1.H4.R1` | reduction | open |
+| #124437, #124443, #124453, #124457, #124464, #124482, #124487, #124489, #124494, #124499, #124512, #124517, #124520, #124525, #124531 | R(4,5) cube trees under `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1..H4` (2 proofs, 13 cube reductions) | step proofs and reductions | open (filed 2026-11-29 about 23:05 UTC). 36 of our other verified files in these trees were not filed because other contributors opened exact-title PRs for the same steps while our session was down; 34 more wait on the reductions above |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
