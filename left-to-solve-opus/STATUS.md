@@ -139,3 +139,17 @@ roots fall in the Fable fleet's list (reported to the owner).
 | oeis-a296361 | #75707 | #75747 | Howroyd-formula definition review point |
 | oeis-a059861 | #75710 | #75753 | n >= 2 (entry example error at n = 1) |
 Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-open order.
+
+## 08:52 UTC: proof-only lane
+- Proof PRs filed before their statement merges are REJECTED by lint ("no Lean statement yet"); fix = push a
+  new commit to the same PR after the statement merges. Auto re-check/re-push loop (tools in /tmp, see
+  repush.sh logic): when statements/<id>.lean appears upstream for any of our 7 pending pairs, re-run
+  tools/check.sh against the merged file and push a one-line follow-up commit to the proof branch.
+- Credit does not require a lease: verdicts are recorded per (problem, PR author handle, PR); join.txt:
+  "open the pull request anyway, it is what counts".
+- New lane: 1,258 open statement-only PRs by others (no merged statement, no proof PR; SudharsanAnimations 496,
+  max-otc 348, jarrettbranch 149, ...). 305 ranked candidates in candidates/sp0..13.txt, brief SP_BRIEF.md.
+  sp0..6 to reused sessions (k7, k4, form10, flag1, form2, k8, form6); sp7..13 to new sessions
+  session_01DpPJSkbps2yneyqLoP3far, session_01DpPJSi6cQ2wXnHFAbyxjXu, session_01DpPJSitVv429G6s2vX1aKX,
+  session_01DpPJShAu5nEAMJ4su9QzXU, session_01DpPJSgw1uPXAKZvj9SLNCs, session_01DpPJSfwcbiR7NtoHiAywtG,
+  session_01DpPJShvxxbbLSjLpAJ7vhb.
