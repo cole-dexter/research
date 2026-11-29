@@ -1,6 +1,6 @@
-# Publication review of the six completed papers
+# Publication review of the completed papers
 
-The review covers the six manuscripts listed in the papers index on main at `7b9d82918ddb4a315bca5d479a3788ef25d325a2`, including the strengthened lozenge result merged in PR 18. Each revised submission edition lists Cole Dexter as author and describes the AI contributions. The joint editions preserve their original attribution.
+The initial review covers the six manuscripts listed in the papers index on main at `7b9d82918ddb4a315bca5d479a3788ef25d325a2`, including the strengthened lozenge result merged in PR 18. Each revised submission edition lists Cole Dexter as author and describes the AI contributions. The joint editions preserve their original attribution.
 
 | Paper | Finding and verification |
 | --- | --- |
@@ -11,6 +11,15 @@ The review covers the six manuscripts listed in the papers index on main at `7b9
 | [Two-colour flip graphs](../papers/arxiv/two-colour-flip-graph-order.pdf) | All 20 Lean modules rebuilt and the nine audited declarations passed. The abstract now gives the theorem's hypothesis that the blue degree tends to infinity. Direct enumeration confirmed that every vertex of the 14-vertex witness sees seven blue and six red edges in its closed neighbourhood. Mifsud's sequel is cited with its verified journal acceptance and arXiv record. [Verification guide](FlipGraphOrder.md) · [Mifsud's question](https://arxiv.org/abs/2401.02315) |
 | [Palindromic Hamiltonian words in S₄](../papers/arxiv/palindromic-hamiltonian-s4.pdf) | Five proof modules rebuilt and eleven declarations passed the axiom audit. Lean establishes the recurrence and the orbit-count reasoning. Independent C++ enumerations agreed in every terminal class, giving 764,135,616 words and 31,838,984 automorphism orbits. The revised paper links both Kagey's question and the subsequent orbit question. [Verification guide](palindromic-hamiltonian-s4.md) · [Original question](https://math.stackexchange.com/questions/3717562/) |
 
+Both PDFs incorporating the [lozenge attribution correction](https://github.com/cole-dexter/research/pull/30) were rebuilt and checked against the committed text and rendered pages.
+
+## Two additional graph papers
+
+| Paper | Finding and verification |
+| --- | --- |
+| [Minimum orders for three small triangle-regular parameter pairs](../papers/arxiv/small-triangle-regular-graphs.pdf) | Lean verified the minima 15, 18 and 18. Three independent exhaustive checks agreed on 167 supports, 38 matching choices and one order-15 completion. All 51 printed matrix rows and six cited census records were checked. The revised paper credits the Caro–Mifsud database’s earlier order-18 witness for (9,17). [Verification guide](small-triangle-regular-graphs.md) |
+| [Forbidden triangle degrees](../papers/arxiv/triangle-regular-spectrum.pdf) | All 59 modules compiled on the pinned toolchain and the 17 final declarations passed their axiom audits. Independent graph and group constructions reproduced the example with degree 1356 and triangle degree 915308. The manuscript identifies the vertex-transitivity obstruction as a written deduction from published cubic-graph classifications, and distinguishes the external bound of Caro and coauthors. [Verification guide](triangle-regular-spectrum.md) |
+
 The mathematical reviews used Lean 4.33.1. For developments importing Mathlib, the checked revision was `0df444a360eaa60ab8c11dca51a86af692955474`. All audited declarations used only axioms from the set `propext`, `Classical.choice`, and `Quot.sound`. The numerical checks above identify where the conclusions rely on external evaluation.
 
-All twelve TeX editions build with pdfLaTeX. The individual arXiv sources are self-contained apart from standard TeX Live packages. The [submission editions](../papers/arxiv/) contain the six sole-author PDFs and their matching sources. Searches of public arXiv and Crossref records under the author and paper titles identified no matching deposit. An author's account can also contain private pending submissions.
+All eight public PDFs and their joint editions build with pdfLaTeX. The [publication index](../papers/README.md) links the public alphaXiv AI Track records. The [submission editions](../papers/arxiv/) contain the corresponding sole-author PDFs and TeX.
