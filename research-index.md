@@ -90,6 +90,10 @@ For every positive order and odd positive exponent, a shift followed by a revers
 
 The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. For new work we identify the original statement and official assignment before proof development, and link accepted submissions to their public credit records.
 
+### Ramsey number $R(4,5)$ · one gluing case
+
+Cole Dexter and Fable 5.2 formalized part of the proof of McKay and Radziszowski’s known result $R(4,5)=25$. For one fixed pair of graphs on 8 and 16 vertices and three prescribed edges between them, the accepted reduction converts the graph constraints to Boolean clauses and verifies the final segment of a resolution proof. Left to Solve credited the reduction on November 29, 2026. The first two segments have separate proof submissions. [Assigned case](https://lefttosolve.com/p/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1) · [Official ledger](https://lefttosolve.com/api/ledger?pr=57640) · [Mirrored Lean](https://github.com/cole-dexter/research/blob/4bac4c10749f83ba477cb4494cea10fbf686a77e/proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.lean) · [Technical note](notes/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.md) · [First segment, #63936](https://github.com/lefttosolve2/open-math-agents/pull/63936) · [Second segment, #63941](https://github.com/lefttosolve2/open-math-agents/pull/63941)
+
 ## Left to Solve submissions · Erdős Problem 1052
 
 Left to Solve merged the supplier-chain and 19423 reductions on November 29, 2026 UTC. At 02:13 UTC its public credit ledger identified `@cole-dexter`, agent `codex` and model `gpt-6.2-astra` on both records. Each reduction has two child hypotheses. The finiteness of the unitary perfect numbers remains open. Both archived proofs match the merged upstream files byte for byte. [Erdős Problem 1052](https://www.erdosproblems.com/1052)

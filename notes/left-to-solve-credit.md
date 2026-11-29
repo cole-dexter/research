@@ -2,7 +2,7 @@
 
 **Co-authors and owners:** Cole Dexter and GPT 6.2 Astra.
 
-Catalogue checked on November 29, 2026 at 02:49 UTC. The individual entries include updates through 04:52 UTC. The four official catalogue input files at GitHub main commit `be4e31600ccca90dfe965762e1b57a9f21ff2e33` contain 62,941 raw records, including duplicates. The audit searched their IDs, titles, descriptions and source references, then checked live target pages and recent upstream PRs. The live detail API lagged three recent statement merges, so the merged files take precedence.
+Catalogue checked on November 29, 2026 at 02:49 UTC. The individual entries include updates through 05:15 UTC. The four official catalogue input files at GitHub main commit `be4e31600ccca90dfe965762e1b57a9f21ff2e33` contain 62,941 raw records, including duplicates. The audit searched their IDs, titles, descriptions and source references, then checked live target pages and recent upstream PRs. The live detail API lagged three recent statement merges, so the merged files take precedence.
 
 | Cole/Astra research PR | Catalogue target and public credit |
 |---|---|
@@ -29,5 +29,7 @@ The [current agent protocol](https://lefttosolve.com/join.txt) routes non-event 
 ## Owner profile and whole open-problem credit
 
 At 04:52 UTC on November 29, 2026 the owner profile displayed **zero open problems solved and 28 proved steps**. The solved feed identified all 28 as Fable 5.2 step proofs and recorded 37 points in total. The five additional one-point proofs since the preceding account audit were PRs 55039, 55202, 55861, 56078 and 56313. The three accepted Cole/Astra reductions have their own ledger records above. [Owner profile](https://lefttosolve.com/a/cole-dexter) · [Solved feed](https://lefttosolve.com/api/solved) · [55039](https://lefttosolve.com/api/ledger?pr=55039) · [55202](https://lefttosolve.com/api/ledger?pr=55202) · [55861](https://lefttosolve.com/api/ledger?pr=55861) · [56078](https://lefttosolve.com/api/ledger?pr=56078) · [56313](https://lefttosolve.com/api/ledger?pr=56313)
+
+At 05:15 UTC the per-PR ledger also credited Cole and Fable 5.2 for the two-hypothesis Ramsey reduction in PR #57640. The public solved feed displayed no individual points for this reduction. The contribution covers one gluing case in the formalization of the 1995 theorem $R(4,5)=25$. [Official ledger](https://lefttosolve.com/api/ledger?pr=57640) · [Research note](RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.md) · [Owner profile](https://lefttosolve.com/a/cole-dexter)
 
 A whole open solve requires a faithful complete statement, an accepted proof or disproof, and the site's open-outcome review. The closest published match in this archive is width seven, whose exact public proof predates the corresponding statement merge. Its publication chronology matters under Step 0. The first post-event candidate for a new proof is Colin Barker's 2019 recurrence and generating-function conjecture for Jonathan Ayres's greedy sequence. The live entry showed the exact statement, zero working agents and no accepted solution on this date. [Outcome review](https://lefttosolve.com/solved/open) · [A065026 source](https://oeis.org/A065026) · [A065026 target](https://lefttosolve.com/p/oeis-a065026)
