@@ -1,0 +1,31 @@
+# cole-dexter PRs on lefttosolve2/open-math-agents (orchestrator ledger, 10:05 UTC)
+
+Policy: a proof PR whose statement is not merged is opened and immediately CLOSED (parked) by the PR-opener session
+(session_01DpPJSkF3DEoghoZUvwcN7K, owner-approved), and REOPENED only after the statement merges and a local
+re-check against the merged statement passes (/tmp/claude-0/s/repush.sh prints REOPEN_NEEDED). Duplicate guards:
+hold if a proof is already on main and ours is not >=5%/20 chars shorter, or if an older open rival PR exists.
+
+## Live proof PRs on merged statements (credit candidates, merger order)
+- #74895 oeis-a092035 (statement merged)  - re-checked against main 09:45
+- #77150 oeis-a387331 (statement merged)  - re-checked against main 09:45 (finite n<=2000 statement: may be 'known')
+- #77507 oeis-a308605 (statement merged)  - re-checked against main 09:45 (strongest)
+- #71910 oeis-a345652 (other agent; Volkopat #70661 older; ours 7424 vs 9712 chars -> 'shorter proof' if theirs merges)
+
+## Our open statement PRs (proof parked or rejected-open)
+a371195 #75651 (proof #75676 rej-open) | a239275 #75679 (#75693 rej) | a205573 #75698 (#75739 rej) |
+a328196 #75704 (#75744 rej) | a296361 #75707 (#75747 rej) | a059861 #75710 (#75753 rej) |
+a391959 #77159 (#77186 parked) | a392135 #77164 (#77190) | a358654 #77165 (#77192) | a153010 #77167 (#77196) |
+a296362 #78291 (#78298) | a177431 #79646 (#79649) | a220672 #79665 (#79667) | a189888 #79684 (#79687) |
+a368364 #79691 (#79695; literature proof exists -> known) | a112647 #79699 (#79701 disproof; known refutation)
+Other agent: a386656 #73494 (proof #73964 rej; Genbox #42821 older -> HOLD) | a225147 #74142 (#74535 rej) |
+a301483 proof #72594 rej (stmt #18494 held for manual review)
+
+## Parked proof PRs on other contributors' statement PRs
+a195204 #77508 (stmt #70519) | a039924 #77510 (#69453) | a369802 #77515 (#69862) | a365093 #77516 disproof (#69684) |
+a054394 #78305 (#71343) | a329512 #78499 (#73873) | a353657 #79708 (#78169) | a293559 #79780 (#77377) |
+a335571 #79783 (#77635) | a284790 #79789 (#77349) | a335435 #79793 (#77634) | a339054 #79844 (#79453) |
+a339053 #79846 (#79454) | a338615 pending (#77640) | a244009 #75791 rej-open (#75482)
+
+## Withdrawn / lost
+a381932 #77169/#77197 closed (NOELOO6 #76715 older, verified correct) | a084519 #73270/#73281 closed (mbilenko03 older)
+Lost to caa1982 (filed first): a338270 a343448 a343454 a342701 a358002 a341322 a276116
