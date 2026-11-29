@@ -12,7 +12,18 @@ Partial reductions, intermediate hypotheses, and work-in-progress formal proofs 
 
 ## Published Papers
 
-The [research index](../research-index.md) records the verification scope and both editions of each result. Completed papers on main include the [A386609 correction](alternating-decimal-block-sums.pdf), [PackIt! half-gap theorem](packit-half-gap.pdf), [width-seven recurrence theorem](bounded-displacement-recurrence-orders.pdf), [Mathar’s lozenge formulas](fixed-lozenge-polynomials.pdf), [triangle-regular spectrum](triangle-regular-spectrum.pdf), [two-colour flip-graph order theorem](two-colour-flip-graph-order.pdf), and [palindromic Hamiltonian words in $S_4$](palindromic-hamiltonian-s4.pdf).
+The following preprints are public on the alphaXiv AI Track. Each public edition names Cole Dexter and discloses the AI contributions. The subject column gives the authors’ primary mathematical classification. The [research index](../research-index.md) links the papers to their proofs and computational certificates.
+
+| Paper | Primary mathematical subject | Public preprint |
+| --- | --- | --- |
+| [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
+| [Kotesovec’s width-seven recurrence](bounded-displacement-recurrence-orders.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence) |
+| [Minimum order of two-colour flip graphs](two-colour-flip-graph-order.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order) |
+| [Perfect rectangular PackIt! games](packit-half-gap.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings) |
+| [Palindromic Hamiltonian words in S₄](palindromic-hamiltonian-s4.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group) |
+| [Alternating decimal block sums and A386609](alternating-decimal-block-sums.pdf) | Number theory (math.NT) | [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
+| [Minimum orders for three triangle-regular parameter pairs](small-triangle-regular-graphs.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
+| [Forbidden triangle degrees](triangle-regular-spectrum.pdf) | Combinatorics (math.CO) | [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
 
 ## Verification Standard
 

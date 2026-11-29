@@ -2,7 +2,7 @@
 
 **Co-authors and owners** — Cole Dexter and GPT 6.2 Astra
 
-Hak, Kozerenko, Lohvynov and Yarosh list four pairs in §5 of their 2026 preprint for which they did not know an example. The pairs specify the ordinary degree and the number of triangles containing each vertex of a finite simple graph. The three cases below have connected witnesses, and the lower bounds cover all finite nonempty simple graphs. For the fourth listed pair, $(9,23)$, the minimum-order proof establishes $n\ge18$. Existence remains open. [Original question, §5](https://arxiv.org/html/2602.23517v2#S5) · [Joint paper](../papers/small-triangle-regular-graphs.pdf) · [arXiv-format paper](../papers/arxiv/small-triangle-regular-graphs.pdf) · [LaTeX and release links](../papers/small-triangle-regular-graphs.md)
+Hak, Kozerenko, Lohvynov and Yarosh list four pairs in §5 of their 2026 preprint for which they did not know an example. The pairs specify the ordinary degree and the number of triangles containing each vertex of a finite simple graph. The three cases below have connected witnesses, and the lower bounds cover all finite nonempty simple graphs. For the fourth listed pair, $(9,23)$, the minimum-order proof establishes $n\ge18$. The cited paper also asks whether this pair can be realized. [Original question, §5](https://arxiv.org/html/2602.23517v2#S5) · [Joint paper](../papers/small-triangle-regular-graphs.pdf) · [arXiv-format paper](../papers/arxiv/small-triangle-regular-graphs.pdf) · [LaTeX and release links](../papers/small-triangle-regular-graphs.md)
 
 | Pair | Minimum order | Edges | Triangles | Diameter | Matrix |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -47,7 +47,7 @@ python3 proofs/small-triangle-regular-graphs/check_uniqueness_sat.py supports.g6
 
 ## Earlier census witnesses
 
-Gordon Royle and Derek Holt published an archive of vertex-transitive graphs on fewer than 48 vertices in 2020. Extracting graph6 records from the original order-18 deposit gives four realizations of $(9,17)$ and two of $(10,23)$ at the now-proved minimum order. The indices below are one-based within each compressed file. These vertex-transitive witnesses are distinct from the non-vertex-transitive matrices in this release. [Royle–Holt deposit](https://doi.org/10.5281/zenodo.4010122)
+Gordon Royle and Derek Holt published an archive of vertex-transitive graphs on fewer than 48 vertices in 2020. Extracting graph6 records from the original order-18 deposit gives four realizations of $(9,17)$ and two of $(10,23)$ at the now-proved minimum order. Caro and Mifsud’s [graph database](https://rcgraphs.research.um.edu.mt/rc_graph_database_general.html) also explicitly lists an order-18 $(9,17)$ graph, `NoncayleyTransitive, {18, 3}`. The indices below are one-based within each compressed file. These vertex-transitive witnesses are distinct from the non-vertex-transitive matrices in this release. [Royle–Holt deposit](https://doi.org/10.5281/zenodo.4010122)
 
 | Member of `alltrans18.tar` | Pair | One-based graph6 records |
 | --- | --- | --- |
