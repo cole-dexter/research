@@ -16,4 +16,4 @@ The [research index](../research-index.md) records the verification scope and bo
 
 ## Verification Standard
 
-Every paper published in this directory will correspond directly to a kernel-verified Lean `v4.33.1` solution with zero `sorry`s and axioms restricted strictly to `propext`, `Classical.choice`, and `Quot.sound`.
+Each paper identifies the results established in Lean 4.33.1 and any additional arguments or computations. The audited Lean declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The [publication review](../notes/publication-review.md) gives the checks for each paper. Run `papers/build.sh <slug>` from the repository root to rebuild its joint and arXiv PDFs.

@@ -21,7 +21,7 @@
 \hypersetup{pdftitle={Matchings in a triangular patch of the honeycomb lattice},pdfauthor={Cole Dexter}}
 \begin{document}
 \begin{abstract}
-Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\ge2$ when the empty board is included. A positive expansion of matching-polynomial deletion ratios by ordered trees gives the exact stability threshold for the associated quadratic power sums. This yields Mathar's conjectured formulas for five and six lozenges. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
+Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\ge2$ when the empty board is included. An expansion of matching-polynomial deletion ratios in rooted ordered trees shows that the quadratic formula for the $j$th power sum first holds permanently at $n=\lceil j/2\rceil$ for $j\ge2$. This yields Mathar's conjectured formulas for five and six lozenges. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
 \end{abstract}
 \maketitle
 \section{The fixed-column problem}
@@ -34,7 +34,7 @@ L_{n,k}=P_k(n)\qquad (n\ge1,\ n\ge\lceil k/2\rceil).
 \]
 With the empty board at side zero, $P_k(\lceil k/2\rceil-1)\ne L_{\lceil k/2\rceil-1,k}$ for every $k\ge2$. For $k=1$ the formula also holds at side zero.
 \end{theorem}
-Use the bipartite graph whose vertices are the unit triangles and whose edges join triangles sharing a side. A $k$-edge matching specifies the $k$ lozenges uniquely. Give downward triangles the integer coordinates
+Let $G_n$ be the bipartite graph whose vertices are the unit triangles and whose edges join triangles sharing a side. A $k$-edge matching specifies the $k$ lozenges uniquely. Give downward triangles the integer coordinates
 
 \[
 D_n=\{(x,y):x,y\ge0,\ x+y\le n-2\}.
@@ -42,7 +42,7 @@ D_n=\{(x,y):x,y\ge0,\ x+y\le n-2\}.
 
 The upward neighbors of $d\in D_n$ have coordinates $d+o$, with $o\in\{(0,0),(1,0),(0,1)\}$. Upward and downward triangles with the same coordinates are distinct. In particular, the board has $3\binom n2$ edges.
 
-Write $Z_G(t)=\sum_j m_j(G)t^j$ for the matching generating polynomial of any finite graph. Define the formal power series $R(G,v)=Z_{G-v}(-t)/Z_G(-t)$. Splitting according to the edge incident with $v$, if present, gives\nopagebreak[4]
+Write $Z_G(t)=\sum_j m_j(G)t^j$ for the matching generating polynomial of a finite graph $G$, where $m_j(G)$ counts the matchings of size $j$. Define the formal power series $R(G,v)=Z_{G-v}(-t)/Z_G(-t)$. Splitting according to the edge incident with $v$, if present, gives\nopagebreak[4]
 \[
 R(G,v)=\left(1-t\sum_{w\sim v}R(G-v,w)\right)^{-1}.
 \]
@@ -69,12 +69,12 @@ b(S)=\max_{p\in S}(p_x+p_y)-\min_{p\in S}p_x-\min_{p\in S}p_y.
 
 An integer translate fits when every downward coordinate is in $D_n$. Every upward coordinate is then on the board because it is adjacent to one of these downward coordinates. After shifting the two coordinate minima to zero, allowed translation vectors $(u,v)$ satisfy $u,v\ge0$ and $u+v\le n-2-b(S)$. The number of translates is $\binom{n-b(S)}2$ when $n\ge b(S)$, including the two zero values at $n=b(S),b(S)+1$. For smaller $n$ there are no translates.
 
-Choose downward vertices $A,B,C$ of the abstract tree attaining respectively the minimum $x$, minimum $y$, and maximum $x+y$. Their three paths meet at a median $M$. The three arms from $M$ to $A,B,C$ have total length at most $j$. If $M$ is downward, the arms have even lengths. Each pair of edges can decrease $x$ or $y$, or increase $x+y$, by at most one. Summing the three bounds for $M_x-A_x$, $M_y-B_y$, and $(C_x+C_y)-(M_x+M_y)$ gives $b(S)\le j/2$. If $M$ is upward, the arms have odd lengths $2a+1,2b+1,2c+1$. Their first steps can decrease $x$ and $y$ by at most one and cannot increase $x+y$. The three bounds are now $a+1,b+1,c$, giving $b(S)\le(j+1)/2$. A repeated extremal vertex yields a downward median with a zero-length arm, already covered by the even case.
+Choose downward vertices $A,B,C$ of the abstract tree attaining respectively the minimum $x$, minimum $y$, and maximum $x+y$. The three pairwise paths in the tree share a unique vertex $M$, their median. The three arms from $M$ to $A,B,C$ have total length at most $j$. If $M$ is downward, the arms have even lengths. Each pair of edges can decrease $x$ or $y$, or increase $x+y$, by at most one. Summing the three bounds for $M_x-A_x$, $M_y-B_y$, and $(C_x+C_y)-(M_x+M_y)$ gives $b(S)\le j/2$. If $M$ is upward, the arms have odd lengths $2a+1,2b+1,2c+1$. Their first steps can decrease $x$ and $y$ by at most one and cannot increase $x+y$. The three bounds are now $a+1,b+1,c$, giving $b(S)\le(j+1)/2$. A repeated extremal vertex yields a downward median with a zero-length arm, already covered by the even case.
 
-Thus the polynomial $Q_j(n)$ is the sum over decorations of $\binom{n-b(S)}2$. To see sharpness for $j=2r$, a simple path starting downward and moving $r$ times from one downward cell to the next in direction $(1,0)$ has span $r$. For $j=2r+1\ge3$, take the three downward neighbors $(-1,0),(0,-1),(0,0)$ of the upward origin. Root the three-edge tree at $(-1,0)$ and extend its $(0,0)$ branch by $r-1$ positive horizontal jumps between downward cells. The span is $r+1$. At one side length below maximal span, every maximal decoration contributes $\binom{-1}2=1$ to the polynomial and zero to the graph count. All smaller decorations agree there. Positivity gives strict inequality.
+Thus $Q_j(n)$ is the sum over decorations of the polynomials $\binom{n-b(S)}2$, where $\binom z2=z(z-1)/2$ for all $z$. To see sharpness for $j=2r$, a simple path starting downward and moving $r$ times from one downward cell to the next in direction $(1,0)$ has span $r$. For $j=2r+1\ge3$, take the three downward neighbors $(-1,0),(0,-1),(0,0)$ of the upward origin. Root the three-edge tree at $(-1,0)$ and extend its $(0,0)$ branch by $r-1$ positive horizontal jumps between downward cells. The span is $r+1$. At one side length below maximal span, every maximal decoration contributes $\binom{-1}2=1$ to the polynomial and zero to the graph count. All smaller decorations agree there. Positivity gives strict inequality.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Apply~(\ref{eq:newton}) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem~\ref{thm:main}. At $n=(k-1)/2$ for odd $k\ge3$, all lower indexed $q_j$ and matching counts have stabilized. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma~\ref{lem:power} proves odd-column sharpness. Section~\ref{sec:even} proves the remaining assertion.
+Apply~(\ref{eq:newton}) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem~\ref{thm:main}. At $n=(k-1)/2$ for odd $k\ge3$, $q_j(n)=Q_j(n)$ for $j<k$, and $L_{n,i}=P_i(n)$ for $1\le i<k$. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma~\ref{lem:power} proves odd-column sharpness. Section~\ref{sec:even} proves the remaining assertion.
 \end{proof}
 \section{Sharpness in the even columns}\label{sec:even}
 Let $A_{j,b}$ be the number of surviving rooted decorations of span $b$ in
@@ -94,9 +94,10 @@ For an unrooted decorated tree $T$ with $j$ edges let
 $W(T)=\prod_v(\deg v-1)!$. Fixing a downward vertex $v$ as root gives at
 most $\deg(v)W(T)$ orders of the children, by permuting the children
 independently at each vertex. Since the downward degrees sum to $j$, the
-total is at most $jW(T)$. Equality holds if the tree is embedded: all roots
-and orders then give distinct admissible decorations, even up to translation,
-since a finite nonempty image has no nonzero translational symmetry.
+total is at most $jW(T)$. For an embedded tree, distinct roots and orders give distinct admissible
+decorations. Indeed, a translation preserving a finite nonempty image must
+be the identity, and an embedding identifies each vertex by its image.
+The bound is therefore attained.
 
 Suppose $j=2r-1$ and the span is $r$. In the median proof of
 Lemma~\ref{lem:power} the median must be upward. Equality forces the three
@@ -108,7 +109,7 @@ corresponding assertions hold for $y$. On the third arm every
 upward-to-downward step preserves the coordinate sum, and every reverse-color
 step increases it with two choices. Outside the median these arms lie,
 respectively, in $x<0$, in $x\ge0,y<0$, and in $x,y\ge0$.
-Their downward extremal vertices are unique, and the three arms are simple
+The first two arms have negative coordinate sum at every downward vertex, while the third has nonnegative sum there. Thus each selected extremum is unique among the downward vertices. The three arms are simple
 because the chosen projection advances strictly at every second step.
 Consequently each construction gives a distinct embedded tree.
 
@@ -174,7 +175,7 @@ polynomial is $Z_{G_n}(t)$ through the required degree. Compute $q_j(n)$
 by~(\ref{eq:newton}); for $1\le j\le2r$, recover
 $Q_j(r-1)=3q_j(r)-3q_j(r+1)+q_j(r+2)$ by quadratic extrapolation.
 Applying~(\ref{eq:newton}) again gives the displayed differences.
-The accompanying Lean certificate checks the ten numbers using a diagonal
+The accompanying Lean certificate evaluates the ten numbers using a diagonal
 matching transfer. A separate implementation evaluates the vertex-deletion
 recurrence directly and gives the same numbers.
 
@@ -227,7 +228,7 @@ j&A_{j,0}&A_{j,1}&A_{j,2}&A_{j,3}\\\hline
 6&729&9774&11850&1464
 \end{array}
 \]
-There is a second proof of Corollary~\ref{cor:mathar} that avoids the enumeration of abstract trees. Write the barycentric coordinates of a downward triangle as $(a,b,c)$, where $a+b+c=n-2$. Through degree six, the coefficients of its deletion ratio depend only on $\min(a,3)$, $\min(b,3)$ and $\min(c,3)$. Indeed, along a walk of at most six edges each boundary can first be approached by at most three downward-to-downward steps. The proof tracks the deleted ancestors along the walk, so it also preserves the exclusions in the recurrence.
+There is a second proof of Corollary~\ref{cor:mathar} that avoids the enumeration of abstract trees. Write the barycentric coordinates of a downward triangle as $(a,b,c)$, where $a+b+c=n-2$. Through degree six, the coefficients of its deletion ratio depend only on $\min(a,3)$, $\min(b,3)$ and $\min(c,3)$. Along a walk of at most six edges from the root, a barycentric coordinate can decrease by one only on an upward-to-downward step. There are at most three such steps. The proof tracks the deleted ancestors along the walk, so it also preserves the exclusions in the recurrence.
 
 For these $4^3$ coordinate triples the seven coefficients from degree zero to six can be evaluated directly. The resulting function is a sum of $20$ terms supported on thresholds $a\ge i$, $b\ge j$, $c\ge\ell$. A threshold admits $h(n-i-j-\ell)$ roots, by subtracting its three lower bounds. Grouping by $i+j+\ell$ gives the table above. Applying~(\ref{eq:newton}) to the actual board matchings now proves the two formulas for all $n\ge3$.
 

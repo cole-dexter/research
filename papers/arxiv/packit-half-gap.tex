@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amssymb}
-\usepackage[letterpaper,hmargin=1.04in,vmargin=0.91in]{geometry}
+\usepackage[letterpaper,textwidth=6.55in,textheight=9.45in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Perfect rectangular PackIt! games with half the turns expanded},
   pdfauthor={Cole Dexter}}
@@ -17,11 +17,12 @@
 \begin{document}
 \begin{abstract}
 On turn $t$ of \Pack, a player places a rectangle of area $t$ or $t+1$
-on a rectangular grid. We prove that every board on which a perfect game
-requires exactly half the turns to use the larger area admits such a game.
-The odd turns can always use the larger area. The construction partitions
-two copies of the integers $1,\ldots,s$ into equal-sum rows and then doubles
-one dimension of the tiling. It answers a question of Garrison, Heule and
+on a rectangular grid. We prove that every rectangular board of area
+$2s(s+1)$, with $s$ a positive integer, has a perfect packing in $2s$
+turns. These are exactly the areas for which a perfect packing requires
+half the turns to use the larger area. We realize this by expanding the
+odd turns. The construction partitions two copies of the integers
+$1,\ldots,s$ into equal-sum rows and then doubles one dimension of the tiling. It answers a question of Garrison, Heule and
 Subercaseaux and has been verified in Lean.
 \end{abstract}
 \maketitle
@@ -52,7 +53,7 @@ Put $s=\gamma$. Then $K=2s$ and
 \]
 Since $A>0$, we have $s>0$. Choosing expansions on the odd turns
 prescribes the areas $2,2,4,4,\ldots,2s,2s$. The main issue is fitting
-that one list of areas into every rectangular factorization of $2s(s+1)$.
+rectangles of these areas into every board of area $2s(s+1)$.
 
 \section{A partition into rows}
 \begin{lemma}\label{lem:rows}
@@ -89,6 +90,16 @@ these entries into $k$ rows of width $L-P$. Append one pair to each
 row to reach width $L$.
 \end{proof}
 
+There is also a short deduction of Lemma~\ref{lem:rows} from a theorem
+of Ando, Gervacio and Kano \cite[Theorem~1]{agk}. For $k=1$ take a
+single row. Otherwise put $h=\lfloor k/2\rfloor$. Their theorem gives
+$h$ disjoint subsets of $\{1,\ldots,s\}$, each of sum $L$, whenever
+$2h-1\le L$ and $hL\le s(s+1)/2$. Here $2h-1\le k-1\le s\le L$,
+since $kL=s(s+1)$ and $L\ge s$. The second inequality follows from
+$2h\le k$. Use the $h$ subsets in each copy of the interval to form
+$2h$ rows. The remaining entries have total $(k-2h)L$. For even $k$
+this leaves no entries, and for odd $k$ they form the last row.
+
 \section{A tiling in chronological order}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 At least one side of the board is even. Halve an even side and orient
@@ -121,10 +132,11 @@ The archived source \cite{formal} proves
 \texttt{PackIt.half\_gap\_perfect} for arbitrary positive side lengths.
 Its conclusion requires an ordered legal move list of length $K$ with
 exactly one covering rectangle at each board cell and zero coverings
-outside. The source also proves the triangular characterization of $K$
-and Lemma~\ref{lem:rows}. Lean 4.33.1 checks the file with its standard
-library. The general classification of rectangular boards for other
-values of $\gamma$ remains open.
+outside. The proof constructs the repeated area sequence $2,2,4,4,\ldots,2s,2s$
+before deriving legality. The source also proves the triangular
+characterization of $K$ and Lemma~\ref{lem:rows}. Lean 4.33.1 checks the
+file with its standard library. Conjecture~6 of \cite{ghs} proposes a
+criterion covering all gaps.
 
 \section*{Disclosure of AI assistance}
 Cole Dexter directed the project and authorized preparation of this
@@ -134,11 +146,16 @@ helped identify question~(2) in Garrison, Heule and Subercaseaux
 The agents developed the equal-sum row construction, the three-case
 induction, and the scaling and ordering of the rectangles. They wrote
 the Lean proofs, compiled the formalization, inspected the axiom report,
-and prepared the mathematical exposition and its LaTeX source. The
-verification described here is the reproducible Lean check of the
-archived definitions and theorems \cite{formal}.
+and prepared the mathematical exposition and its LaTeX source. AI
+assistance during revision identified the alternative deduction from
+\cite{agk}. The Lean source makes the constructive proof reproducible
+\cite{formal}.
 
 \begin{thebibliography}{9}
+\bibitem{agk} K.~Ando, S.~Gervacio and M.~Kano,
+\emph{Disjoint subsets of integers having a constant sum},
+Discrete Math. \textbf{82} (1990), 7--11.
+\href{https://doi.org/10.1016/0012-365X(90)90040-O}{doi:10.1016/0012-365X(90)90040-O}.
 \bibitem{ghs} T. Garrison, M.~J.~H. Heule and B. Subercaseaux,
 \emph{PackIt!\!: Gamified Rectangle Packing}, 12th International
 Conference on Fun with Algorithms, LIPIcs \textbf{291} (2024),
