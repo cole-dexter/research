@@ -60,7 +60,9 @@ The executable recurrence `transferCount k target n start` counts legal words by
 
 `rowOperator_injective` proves injectivity on the full finite mask space at positive width. `iterate_rowOperator_count` identifies its iterates with the natural-number recurrence after reduction in a field. `derangement_pade_lower_bound` combines these results with the rational Hankel bound. Its certificate inputs refer directly to counts of bounded-displacement permutations. [Mask operator](../proofs/BoundedDisplacementInjective.lean) · [Derangement order theorem](../proofs/BoundedDisplacementOrder.lean)
 
-To replay the five all-width modules, set `MATHLIB_DIR` to the absolute path of a checkout of the pinned Mathlib commit with its dependencies built. Starting in the research repository, the following commands put the compiled local modules in a temporary directory on Lean's search path.
+The paired transfer has one quotient state for each unordered pair of equal-size unmatched masks. `Paired.orbit_card` gives the exact number of states. `Paired.traceEquivPermutation` identifies closed traces with permutations at all orders and widths, including zero. The characteristic polynomial of the quotient therefore gives an integral monic recurrence of degree $d_k$ from the first term. `derangement_upper_order` supplies the corresponding rational recurrence with leading coefficient one, in the same convention as the lower-bound theorem. The axiom audit for the orbit count, bijection and both recurrence statements reported only `propext`, `Classical.choice` and `Quot.sound`. [Paired transfer](../proofs/BoundedDisplacementPaired.lean) · [Bijection and recurrence](../proofs/BoundedDisplacementMatching.lean)
+
+To replay the seven all-width modules, set `MATHLIB_DIR` to the absolute path of a checkout of the pinned Mathlib commit with its dependencies built. Starting in the research repository, the following commands put the compiled local modules in a temporary directory on Lean's search path.
 
 ```sh
 set -eu
@@ -70,7 +72,7 @@ lean_bin=$(cd "$MATHLIB_DIR" && lake env which lean)
 (
   cd proofs
   export LEAN_PATH="$module_dir:$mathlib_path"
-  for suffix in Walks DP Injective Hankel Order; do
+  for suffix in Walks DP Injective Hankel Order Paired Matching; do
     module="BoundedDisplacement$suffix"
     "$lean_bin" -DwarningAsError=true -o "$module_dir/$module.olean" "$module.lean"
   done
