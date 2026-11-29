@@ -93,3 +93,16 @@ HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-16053
   - UNSURE: a372864 (twin risk with A372972)
 - HOLD_RIVAL a301483: Aijy0264561's #39257, an older PR with a proof, is rejected-open; our #72594 is not re-pushed.
 - Scooped, not filed: a341838 (npnelson #87062 and xor2k #87221 came first; our checked proof is kept as a backup).
+## 13:25 UTC — first proof of an open problem MERGED
+- oeis-a225147 #74535 merged and credited (35 points, outcome pending review). This is the PR that was rejected this morning with "no Lean statement yet". It was rescued by the re-check commit pushed after its statement #74142 merged.
+- Profile https://lefttosolve.com/a/cole-dexter now reads: "0 open problems solved · 1 open problem with a proof accepted, statement being verified · 81 reduction steps".
+- Reopened since 12:45 (each re-checked against main):
+  - mo-456138 #87965
+  - a329512 #78499
+  - a046363 #87149
+  - a063719 #87968
+  - a060305 #88009
+- Live proof PRs: 16.
+- Fixed a race in repush.sh and livecheck.sh: both shared FETCH_HEAD in one checkout, so two pushes failed while being reported as successful. Both were redone and verified; nothing was reopened wrongly. The loops now use private refs and confirm every push with ls-remote.
+- Blocked: mo-378147 #90212 (main's statement is Tendsto-only; our disproof refutes the rejected conjunction version); a301483 and a386656 (older rival PRs exist).
+- Not filed: mo-24312 disproof (Y -> 2 over ZMod 4), checker accepted; the session classifier declined the filing request.
