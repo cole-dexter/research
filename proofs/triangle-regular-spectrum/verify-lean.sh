@@ -12,7 +12,8 @@ cd "$sources"
 export LEAN_PATH="$objects:$mathlib_path"
 for module in TriangleCluster TriangleGraph SpectrumArithmetic SpectrumBlocks SpectrumClassData \
               SpectrumRows SpectrumGap TriangleSpectrum SpectrumInterlace TriangleCliques \
-              SpectrumProduct EquipartiteRecognition SpectrumCenters SpectrumRecognition SpectrumSharpBands SpectrumTuran SpectrumWitness; do
+              SpectrumProduct EquipartiteRecognition SpectrumCenters SpectrumRecognition SpectrumSharpBands SpectrumTuran \
+              SpectrumWitness SpectrumTuranRook; do
   echo "Checking $module"
   "$lean_bin" -j1 -M 4700 -DwarningAsError=true -o "$objects/$module.olean" "$module.lean"
 done
@@ -23,6 +24,8 @@ import SpectrumTuran
 import SpectrumSharpBands
 import SpectrumWitness
 import SpectrumProduct
+import SpectrumTuranRook
+#print axioms TriangleRegular.turan_rook_collision
 #print axioms TriangleRegular.twinComplement_parameters
 #print axioms TriangleRegular.balanced_turan_parameters
 #print axioms TriangleRegular.sharp_graph_bands
