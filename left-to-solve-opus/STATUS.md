@@ -2,6 +2,8 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-29 08:33 | oeis-a059861 | FORMALIZED+SOLVED (n >= 2), re-verified, no PR mentions the id | stmt/oeis-a059861 + oma/oeis-a059861 | PR opener session | notes/oeis-a059861.md |
+| 2026-11-29 08:27 | oeis-a092035 | PR #74895 opened by owner (title oeis-a092035), only proof PR | oma/oeis-a092035 | #74895 | |
 | 2026-11-29 08:28 | oeis-a244009 | FORMALIZED+SOLVED, re-verified, no PR mentions the id | stmt/oeis-a244009 + oma/oeis-a244009 | owner to open both | notes/oeis-a244009.md |
 | 2026-11-29 08:26 | oeis-a092035 | SOLVED, re-verified, NO competing PR at check time | oma/oeis-a092035 | owner to open now | notes/oeis-a092035.md |
 | 2026-11-29 08:25 | oeis-a371195 | FORMALIZED+SOLVED, re-verified, no PR mentions the id | stmt/oeis-a371195 + oma/oeis-a371195 | owner to open both | notes/oeis-a371195.md |
@@ -117,3 +119,10 @@ roots fall in the Fable fleet's list (reported to the owner).
 ## 08:20 UTC
 - oeis-a059861 (form6): edge-case disproof only (claim fails at n = 1, true for n >= 2); not submitted.
 - oeis-a205573 (form7): formalized and proved; see table.
+
+## 08:37 UTC
+- PR opener session session_01DpPJSkF3DEoghoZUvwcN7K (source lefttosolve2/open-math-agents) opening the 7
+  statement+proof PR pairs (a371195, a239275, a244009, a205573, a328196, a296361, a059861).
+- Wave 2 (16 slices of 554 ranked unformalized OEIS conjectures) dispatched; early slices report no new targets.
+- oeis-a297440: ACCEPTED proof by fresh2 but NOELOO6 #73422 (07:59 UTC) predates it; not pushed.
+- Stack Exchange reachable via api.stackexchange.com once the owner set network access to full.
