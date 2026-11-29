@@ -3,6 +3,8 @@ import FlipConverse
 import FlipOverlap
 import FlipTwoSide
 import FlipParameters
+import FlipSmallLower
+import FlipFourteen
 
 /-!
 # Minimum order of two-colour flip graphs
@@ -81,6 +83,22 @@ theorem minimum_order_at_maximum (b : ℕ) (hb : 3≤b) :
   have bound := endpoint_minimum_choose b hb
   exact (least_minOrder ⟨_,bound.1⟩).unique bound
 
+/-- A fourteen-vertex dihedral witness attains the universal lower bound at
+the smallest admissible degree pair. -/
+theorem least_three_four : IsLeast (realizationOrders 3 4) 14 := by
+  constructor
+  · exact ⟨Fin 14, inferInstance, inferInstance, SmallOrder.fourteen,
+      SmallOrder.fourteen_is_flip, Fintype.card_fin 14⟩
+  · rintro n ⟨V,f,ne,g,h,rfl⟩
+    let := f
+    let := ne
+    exact order_at_least_fourteen g h
+
+theorem minimum_order_three_four : minOrder 3 4 = 14 :=
+  (least_minOrder ⟨_,least_three_four.1⟩).unique least_three_four
+
+#print axioms least_three_four
+#print axioms minimum_order_three_four
 #print axioms minimum_order_bounds
 #print axioms realization_order_bounds
 #print axioms minimum_order_at_maximum

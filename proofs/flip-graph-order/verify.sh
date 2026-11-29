@@ -12,7 +12,7 @@ check() {
     lean -j1 -DwarningAsError=true --root="$directory" -o "$artifact_dir/$module.olean" "$directory/$module.lean"
 }
 modules=(FlipCore FlipConvention FlipDefect FlipSlack FlipComponents FlipEquality FlipConverse
-         FlipPacking FlipConstruction FlipMinimum FlipOverlap FlipRedLayer FlipBlue
+         FlipPacking FlipConstruction FlipMinimum FlipOverlap FlipSmallLower FlipFourteen FlipRedLayer FlipBlue
          FlipDensity FlipTwoSide FlipParameters)
 for module in "${modules[@]}"; do check "$module_dir" "$module"; done
 check "$(dirname "$module_dir")" FlipGraphOrder

@@ -51,7 +51,20 @@ private theorem blueClosedRow {b r} (h : IsFlip g b r) (x : V) :
 noncomputable def coverMultiplicity (v w : V) : ℕ :=
   ∑ y, redEntry g v y * blueClosedEntry g y w
 
-private theorem totalMultiplicity {b r} (h : IsFlip g b r) (v : V) :
+/-- A red neighbor's closed blue star omits the center. -/
+theorem coverMultiplicity_self (v : V) : coverMultiplicity g v v = 0 := by
+  classical
+  unfold coverMultiplicity
+  apply sum_eq_zero
+  intro y _
+  simp only [redEntry,blueClosedEntry,flag]
+  by_cases hr : g.red v y
+  · have hne : v ≠ y := by rintro rfl; exact g.red_irrefl v hr
+    have hnb : ¬g.blue y v := fun h => g.disjoint (g.blue_symm h) hr
+    simp [hne,hnb]
+  · simp [hr]
+
+theorem totalMultiplicity {b r} (h : IsFlip g b r) (v : V) :
     ∑ w, coverMultiplicity g v w = r*(b+1) := by
   simp only [coverMultiplicity]
   rw [sum_comm]
@@ -134,7 +147,7 @@ private theorem energy_identity :
       dsimp [term]
       ring
 
-private theorem energy_upper {b r} (h : IsFlip g b r) (hbr : b<r) :
+theorem energy_upper {b r} (h : IsFlip g b r) (hbr : b<r) :
     (∑ v, ∑ w, (coverMultiplicity g v w)^2) ≤
       Fintype.card V*(r*(b+1)) + r*∑ v, ∑ x, ∑ y, badWedge g v x y := by
   classical
