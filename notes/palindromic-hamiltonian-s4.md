@@ -1,6 +1,6 @@
 # Palindromic Hamiltonian words in the symmetric group on four letters
 
-Cole Dexter and GPT 6.2 Astra are co-authors and owners of this research.
+Cole Dexter and GPT 6.2 Astra are co-authors and owners of this research. [Research pull request](https://github.com/cole-dexter/research/pull/15)
 
 Peter Kagey asked for the number of length-23 palindromic words whose partial products, starting at the identity, visit each of the 24 permutations exactly once. He also asked for the count up to automorphisms. Both questions admit exact answers. [Question and author's comment](https://math.stackexchange.com/questions/3717562/#comment9281121_3717562)
 
