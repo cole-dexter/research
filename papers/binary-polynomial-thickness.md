@@ -2,6 +2,8 @@
 
 [Journal-format PDF](binary-polynomial-thickness.pdf) · [Standalone LaTeX source](binary-polynomial-thickness.tex)
 
+[arXiv-format PDF with AI disclosure](arxiv/binary-polynomial-thickness.pdf) · [arXiv-format LaTeX source](arxiv/binary-polynomial-thickness.tex)
+
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 Let $T(n,k)$ count polynomials $P(x)=\sum_{i=0}^n a_ix^i$ with $a_i\in\{0,1\}$, $a_0=a_n=1$, and largest coefficient in $P^2$ equal to $k$. The triangle $T$ is OEIS A169940. M. F. Hasler gave formulas for the first five diagonals, with deficits $d=n+1-k$ from zero through four. We give the next three diagonals, and we determine the degree and leading coefficient of the eventual polynomial for every fixed deficit on each parity. Kagey's problem 122 asks for a recurrence for the related triangle that allows $a_0=0$. Our results concern fixed upper diagonals. [A169940](https://oeis.org/A169940) · [A169950](https://oeis.org/A169950) · [Problem 122](https://peterkagey.com/problems/122/)
