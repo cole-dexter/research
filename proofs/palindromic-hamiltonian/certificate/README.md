@@ -4,6 +4,8 @@ Cole Dexter and GPT 6.2 Astra are co-authors and owners of the joint research.
 
 The target statements are the exact cardinalities of the palindromic Hamiltonian words in the symmetric group on four letters and of their orbits under group automorphisms. The finite certificate represents a directed acyclic graph with 295,796 rows and 1,367,248 edges. It occupies 4,316,144 bytes after compression. [Mathematical derivation and the two independent original computations](../../../notes/palindromic-hamiltonian-s4.md)
 
+A full Lean 4.33.1 replay completed on November 29, 2026. The final module proves the two unconditional cardinality equalities, with only `propext`, `Classical.choice` and `Quot.sound`. The source generator reproduces all 792 generated Lean modules from the compressed data. The SHA-256 of the final generated `PacketAll.lean` is `98304445e3568cacd7a7f94459e09cfe7fc12b894758e837e0d86fbba4b8c0d2`.
+
 ## Replaying the certificate
 
 Use Lean 4.33.1 and a built Mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474`. From the Mathlib checkout run the following command with the path to this directory's script. Supplying a writable output directory lets an interrupted replay resume. The script uses a separate build directory for each combination of source files and Lean version.

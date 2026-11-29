@@ -1,5 +1,5 @@
-/- Co-authors and owners: Cole Dexter and GPT 6.2 Astra. -/
 import CertMasks
+import PalDag
 
 namespace PalindromeHamiltonian.Certificate
 

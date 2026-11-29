@@ -34,7 +34,7 @@ compile() {
   lean -j1 -DwarningAsError=true -o "$module.partial.olean" "$module.lean"
   mv "$module.partial.olean" "$module.olean"
 }
-for module in PalindromeCount PalindromeRigidity AutS4 PalTranslations PalOrbits NormalizeScalar PalGroupTable PalClassSum PalAffineCodes CertMasks CertLocal CertSound PalNibble PalFastMasks PalFastCheck; do
+for module in PalindromeCount PalindromeRigidity AutS4 PalTranslations PalOrbits NormalizeScalar PalGroupTable PalClassSum PalAffineCodes CertMasks PalDag CertLocal CertSound PalNibble PalFastMasks PalFastCheck; do
   compile "$module"
 done
 while read -r module; do compile "$module"; done < data-modules.txt

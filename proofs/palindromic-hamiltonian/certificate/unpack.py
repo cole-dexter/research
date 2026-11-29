@@ -29,13 +29,19 @@ def read_certificate(path):
     return rows, edges
 
 
-def write_module(path, imports, body):
+def write_module(path, imports, body, *, preamble=(), spaced=False):
     with path.open("w", encoding="utf-8") as f:
         for name in imports:
             print(f"import {name}", file=f)
-        print(f"\nnamespace {NAMESPACE}\n", file=f)
-        print(body, file=f)
-        print(f"\nend {NAMESPACE}", file=f)
+        for line in preamble:
+            print(line, file=f)
+        print(f"namespace {NAMESPACE}", file=f)
+        if spaced:
+            print(file=f)
+        print(body.rstrip("\n"), file=f)
+        print(f"end {NAMESPACE}", file=f)
+        if spaced:
+            print(file=f)
 
 
 def lookup_tree(expressions, offset):
@@ -68,8 +74,7 @@ def lookup_table(output, prefix, numbers, bits, modules):
     return f"""private noncomputable def {accessor}Page (p : Nat) : Nat :=
   let i := p / {words_per_file}
   {lookup_tree(functions, 0)}
-noncomputable def {accessor} (i : Nat) : Nat :=
-  ({accessor}Page (i / {per_word}) >>> ({bits}*(i % {per_word}))) % {1 << bits}
+noncomputable def {accessor} (i : Nat) : Nat := ({accessor}Page (i / {per_word}) >>> ({bits}*(i % {per_word}))) % {1 << bits}
 """
 
 
@@ -80,49 +85,51 @@ def write_packed(output, rows, edges):
     body = row_lookup + edge_lookup + f"""
 noncomputable def rows (i : Nat) : CertRow :=
   let x := entry i
-  ⟨(x >>> 26) % 16, (x >>> 24) % 4, x % 16777216, (x >>> 30) % 67108864⟩
-
+  ⟨(x >>> 26) % 16,(x >>> 24)%4,x%16777216,(x >>> 30)%67108864⟩
 noncomputable def edgeAt (i : Nat) : CertEdge :=
   let x := link i
-  ⟨(x >>> 29) % 32, (x >>> 19) % 32, (x >>> 24) % 32, x % 524288⟩
-
+  ⟨(x >>> 29)%32,(x >>> 19)%32,(x >>> 24)%32,x%524288⟩
 noncomputable def edges (i : Nat) : List CertEdge :=
   let p := entry i >>> 56
-  (List.range (p % 32)).map (fun j => edgeAt (p / 32 + j))
-
+  (List.range (p%32)).map (fun j => edgeAt (p/32+j))
 def rowCount : Nat := {len(rows)}
 """
-    write_module(output / "Packed.lean", ["CertLocal", *modules], body)
+    write_module(output / "Packed.lean", ["CertLocal", *modules], body, preamble=[""])
     return modules
 
 
-def prove_intervals(lines, start, count, step, leaf):
+def prove_intervals(lines, start, count, step, leaf, join_prefix="join"):
     if count <= step:
         return leaf(start, count)
     width = step
     while width * 2 < count:
         width *= 2
-    left = prove_intervals(lines, start, width, step, leaf)
-    right = prove_intervals(lines, start + width, count - width, step, leaf)
-    name = f"join{start}x{count}"
+    left = prove_intervals(lines, start, width, step, leaf, join_prefix)
+    right = prove_intervals(lines, start + width, count - width, step, leaf, join_prefix)
+    name = f"{join_prefix}{start}x{count}"
     lines.append(f"private theorem {name} : Good {start} {count} := joinWindows {left} {right}")
     return name
 
 
-def write_leaf_group(output, mod, start, size, name, fast):
-    lines = ["set_option maxRecDepth 50000", "set_option maxHeartbeats 0"]
+def write_leaf_group(output, mod, start, size, name, fast, segmented=False):
+    lines = []
+    options = ["set_option maxRecDepth 50000", "set_option maxHeartbeats 0"]
     rule = "good_of_fast" if fast else "good_of_pass"
+    leaf_prefix = "g" if segmented else "leaf"
 
     def leaf(i, count):
-        lines.append(f"private theorem leaf{i} : Good {i} {count} := {rule} (by decide +kernel)")
-        return f"leaf{i}"
+        label = f"{leaf_prefix}{i}"
+        lines.append(f"private theorem {label} : Good {i} {count} := {rule} (by decide +kernel)")
+        return label
 
-    conclusion = prove_intervals(lines, start, size, 16, leaf)
+    conclusion = prove_intervals(lines, start, size, 16, leaf, "j" if segmented else "join")
     lines.append(f"theorem {name} : Good {start} {size} := {conclusion}")
-    write_module(output / f"{mod}.lean", ["PacketFast" if fast else "PacketWindows"], "\n".join(lines))
+    write_module(output / f"{mod}.lean", ["PacketFast" if fast else "PacketWindows"],
+                 "\n".join(lines), preamble=options, spaced=segmented)
 
 
 def write_proof(output):
+    # Preserve the exact leaf grouping and join order of the original kernel run.
     job_modules = []
     outer_modules = []
     for start in range(0, ROW_COUNT, 2048):
@@ -138,11 +145,17 @@ def write_proof(output):
                 sub = f"Segment{offset}"
                 sub_modules.append(sub)
                 job_modules.append(sub)
-                write_leaf_group(output, sub, offset, min(512, start + count - offset), f"seg{offset}", True)
+                write_leaf_group(output, sub, offset, min(512, start + count - offset),
+                                 f"seg{offset}", True, segmented=True)
             lines = []
-            root = prove_intervals(lines, start, count, 512, lambda i, _: f"seg{i}")
+            root = f"seg{start}"
+            for offset in range(start + 512, start + count, 512):
+                width = min(offset + 512 - start, count)
+                label = f"j{start}x{width}"
+                lines.append(f"private theorem {label} : Good {start} {width} := joinWindows {root} seg{offset}")
+                root = label
             lines.append(f"theorem good{start} : Good {start} {count} := {root}")
-            write_module(output / f"{mod}.lean", sub_modules, "\n".join(lines))
+            write_module(output / f"{mod}.lean", sub_modules, "\n".join(lines), spaced=True)
         job_modules.append(mod)
 
     lines = []
@@ -151,9 +164,11 @@ def write_proof(output):
         "theorem s4_hamiltonian_decimal :",
         "    (hamiltonWords (G:=FourLetters) 11).card = 764135616 :=",
         f"  (s4_decimals_of_pass {root}).1",
+        "",
         "theorem s4_orbit_decimal :",
         "    Nat.card (WordOrbits FourLetters 11) = 31838984 :=",
         f"  (s4_decimals_of_pass {root}).2",
+        "",
         "#print axioms s4_hamiltonian_decimal",
         "#print axioms s4_orbit_decimal",
     ])
