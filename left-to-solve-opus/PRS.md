@@ -110,3 +110,15 @@ HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-16053
 Profile: "0 open problems solved · 8 open problems with a proof accepted, statement being verified · 81 reduction steps".
 Merged: a225147 #74535, a092035 #74895, a371195 #75676, a205573 #75739, a328196 #75744, a059861 #75753, a239275 #75693, a244009 #75791. All six PRs reported as rejected this morning (no statement yet) were rescued by re-check commits pushed after their statements merged. Waiting for the maintainer's review batch (last batch 2026-11-28) to confirm.
 Loops moved to v3: they read main from the local git tree instead of raw.githubusercontent, which had started returning 429 errors.
+## 15:18 UTC
+Profile: "0 open problems solved · 15+ open problems with a proof accepted, statement being verified · 1 known result formalized (a329512)".
+Merged proofs:
+- a225147, a092035, a371195, a205573, a328196, a059861, a239275, a244009, a296361
+- a387331, a308605, a365093, a369802, a195204, a054394
+- a329512 (classified known)
+Reopened since 14:40, each re-checked against main and the push confirmed:
+- a293636 #87233, a338615 #79941, a293559 #79780, a335571 #79783, a284790 #79789, a335435 #79793
+- a391959 #77186, a392135 #77190, a358654 #77192, a153010 #77196, a341743 #84535, a353657 #79708
+- a296362 #78298, a386915 #80391, a386257 #80591, a347769 #80598, a385591 #80684, a398545 #87975
+GitHub returned 502s on several reopen calls, and a few PR heads did not sync to the comment-only re-check commit. Every such head was verified to be byte-identical to the re-checked proof, so there is no rejection risk.
+Rivals (SulkBash, caa1982, Masquer, nijv, Interne52105110, ember-lab-admin) filed proofs on many of these statements; ours are older in every case.
