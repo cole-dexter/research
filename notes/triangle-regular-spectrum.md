@@ -31,3 +31,40 @@ For every integer $s\ge2$, `TriangleRegular.turan_rook_collision` verifies that 
 The manuscript’s unequal-factor categorical product example gives two connected graphs of different orders with identical local parameters at $r/t^2\to1/4$. This written count extends the equal-factor example credited to Nedela by Šoltés. [Original example, p. 216](https://doi.org/10.1017/S0017089500008740)
 
 The upper bound on the deficit of the smallest missing parameter uses the published existence theorem of Caro, Lauri, Mifsud, Yuster and Zarb. Sheffield and Xi’s original explicit questions are in §1.1. Lean also checks the parameters of the canonical complete multipartite graphs and recognition in both directions. Lean verifies the degree and triangle count of the two complement families used to attain both sharp-band endpoints in arbitrarily large degrees. [Extremizing bipartite-complement family](../proofs/triangle-regular-spectrum/SpectrumWitness.lean) [Exact bands](../proofs/triangle-regular-spectrum/SpectrumSharpBands.lean) · [Canonical Turán graph parameters](../proofs/triangle-regular-spectrum/SpectrumTuran.lean) [Existence theorem, §5.1](https://doi.org/10.1007/s00373-024-02838-w) · [Original questions](https://arxiv.org/html/2507.14473v1#S1.SS1)
+
+## Interior band values and symmetry
+
+## Interior bands
+
+For degree \(r\), triangle count \(c\), and band index \(k\), put \(\eta=rk-2(\binom r2-c)\). Assume \(k\ge2\) and \(r>128(k+1)^2\). A positive offset at most \(k\) is realized exactly when \(\eta=k\) and at least one of the following holds.
+
+- \(k-1\mid r-1\).
+- \(k\) is even and \(k+2\mid r-1\).
+
+The open interval \(k<\eta<2(k-1)\) contains no realizations. For the complete band \(k=3\), the possibilities are as follows for \(r>2048\).
+
+| Offset | Condition for existence |
+| --- | --- |
+| 0 | \(4\mid r\) |
+| 3 | \(2\mid r-1\) |
+| 4 | \(6\mid r+4\) |
+| 6 | \(2\mid r\) |
+
+Offsets 1, 2 and 5 never occur in this range. The finite graph has arbitrary order in all statements. The Lean predicate quantifies over all finite nonempty sizes, and transport by graph isomorphism verifies the labelled representation.
+
+| Lean declaration | What it proves |
+| --- | --- |
+| `TriangleRegular.first_offset_iff` | Both directions of the first-offset divisibility criterion, including explicit finite graph witnesses |
+| `TriangleRegular.recursive_shell` | The precise two alternatives for a cluster and the complementary triangle deficit in each case |
+| `TriangleRegular.second_offset_gap` | Nonexistence throughout the next open interval |
+| `TriangleRegular.third_band_iff` | Every case in the table and all three exclusions |
+| `TriangleRegular.complement_deficit` | Complement identity for actual regular finite graphs |
+| `TriangleRegular.induced_complement_deficit` | Complement identity on an isolated finite block |
+
+The Nair–Vijayakumar identity gives the local deficit in the complement. Hak, Kozerenko, Lohvynov and Yarosh previously proved the low-deficit exclusions and the characterization of regular cocktail-party components used in the proof. The Lean development proves these consequences directly and counts the necessary component sizes. [Nair and Vijayakumar, Corollary 2.5](https://doi.org/10.1016/0012-365X(94)90385-9) · [Hak et al., Corollaries 3.7–3.8 and Theorem 4.1](https://arxiv.org/abs/2602.23517)
+
+The new modules are listed in dependency order in `modules.txt`. `ShellAudit.lean` reimports the final modules and reports their kernel axiom dependencies.
+
+The fifth-band criteria give the divisors 6 and 18 of $r+6$ for ordinary and abelian realizability. For $r+6=6p$, the Lean proof treats all finite groups and checks the affine-group witnesses for primes congruent to one modulo three. It gives arbitrarily large realized degrees for which every Cayley model is impossible. The paper additionally deduces vertex-transitive nonexistence from the classical classifications of cubic edge-transitive graphs of orders $2p$ and $4p$. That last deduction is a written proof using the published classification theorems. [Graph criterion](../proofs/triangle-regular-spectrum/OffsetGraphOrder.lean) · [Group criterion](../proofs/triangle-regular-spectrum/GroupOffsetCriterion.lean) · [Infinite family](../proofs/triangle-regular-spectrum/NoCayleyFamily.lean)
+
+The replay compiles the shared row-certificate, triangle-incidence and complement modules from the [small-graph project](../proofs/small-triangle-regular-graphs/). The complement count used in both projects is the identity of Nair and Vijayakumar (1994), Corollary 2.5. [Original source](https://doi.org/10.1016/0012-365X(94)90385-9)
