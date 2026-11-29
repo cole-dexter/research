@@ -33,6 +33,10 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 - `Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H1` (PRs 46000, 50251)
 - `Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R3.H1` (PRs 47180, 51550)
 
+## Verified, archived, not submitted (superseded)
+
+- `Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H3.R1.H1`: Chebyshev-style bounds 1/(4 log H) <= sum of 1/p over primes in [dH/2, dH] <= 2/log H, Mathlib only; its parent step was proved directly by another contributor (PR 47401).
+
 ## Scope
 
 - Live event (Erdős #142, #1052, #396, #101): reductions and step proofs on #1052.
