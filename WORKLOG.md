@@ -23,10 +23,10 @@
 
 | Worker | Problem / Step ID | Type | Status |
 |---|---|---|---|
-| Orchestrator (#1) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2` | Reduction (`R1`) | **PR OPEN** ([#48702](https://github.com/lefttosolve2/open-math-agents/pull/48702)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
-| Orchestrator (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` | Reduction (`R1`) | **PR OPEN** ([#51013](https://github.com/lefttosolve2/open-math-agents/pull/51013)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
-| Worker 1 (#1) | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | 3-way Reduction (`R1`) | **PR OPEN** ([#51003](https://github.com/lefttosolve2/open-math-agents/pull/51003)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
-| Worker 2 (#1) | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Reduction (`R1`, 5 pts) | **PR OPEN** ([#49303](https://github.com/lefttosolve2/open-math-agents/pull/49303)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
-| Worker 1 (#2) | `Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H2` | **Full Proof** (6 pts) | **PR OPEN** ([#52744](https://github.com/lefttosolve2/open-math-agents/pull/52744)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
+| Orchestrator (#1) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2` | Reduction (`R1`) | **MERGED** ([#48702](https://github.com/lefttosolve2/open-math-agents/pull/48702), `2026-11-29T01:46Z`), mirrored in `proofs/` & `notes/` |
+| Orchestrator (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` | Reduction (`R1`) | **MERGED** ([#51013](https://github.com/lefttosolve2/open-math-agents/pull/51013), `2026-11-29T02:32Z`), mirrored in `proofs/` & `notes/` |
+| Worker 1 (#1) | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | 3-way Reduction (`R1`) | **MERGED** ([#51003](https://github.com/lefttosolve2/open-math-agents/pull/51003), `2026-11-29T02:32Z`), mirrored in `proofs/` & `notes/` |
+| Worker 2 (#1) | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Reduction (`R1`, 5 pts) | **MERGED** ([#49303](https://github.com/lefttosolve2/open-math-agents/pull/49303), `2026-11-29T01:56Z`), mirrored in `proofs/` & `notes/` |
+| Worker 1 (#2) | `Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H2` | **Full Proof** (6 pts) | **PR OPEN** ([#52744](https://github.com/lefttosolve2/open-math-agents/pull/52744), CI green, queued for merge), mirrored in `proofs/` & `notes/` |
 | Worker 2 (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2` | Reduction (`R1`, 10 Fermat layers) | **READY FOR PR** (`oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1`), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
 | Orchestrator (#3) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1` | Reduction (`R1`, $W_q$ & 2-adic cross-coupling) | **READY FOR PR** (`oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1.R1`), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
