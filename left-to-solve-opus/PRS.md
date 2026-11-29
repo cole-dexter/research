@@ -29,3 +29,12 @@ a339053 #79846 (#79454) | a338615 pending (#77640) | a244009 #75791 rej-open (#7
 ## Withdrawn / lost
 a381932 #77169/#77197 closed (NOELOO6 #76715 older, verified correct) | a084519 #73270/#73281 closed (mbilenko03 older)
 Lost to caa1982 (filed first): a338270 a343448 a343454 a342701 a358002 a341322 a276116
+
+## 10:15 UTC additions
+Statement PRs (ours, open) with parked proofs: a167509 #80305/#80307 | a072768 #80312/#80314 | a268317 #80316/#80317 |
+a082235 #80318/#80320 (disproof; refuted in OEIS by Israel 2018 -> known) | a366412 #80495/#80498 (disproof, base 14,
+genuinely new) | a363321 #80501/#80503 | a083480 #80505/#80509 | a309420 #80514/#80517 | a220671 #80523/#80526 |
+a367621 #80529/#80536 (likely known: arXiv 2401.14346 Thm 10.1) | a237590, a340530, a161894, a095205 (filing)
+Parked proofs on others' statements: a386915 #80391 (#78820) | a386257 #80591 (#78826) | a347769 #80598 (#79034) |
+a338615 #79941 (#77640) | a385591 (filing, #78825)
+Merger frontier ~#68,200 at 10:05 (about 2,100 PR numbers/hour).
