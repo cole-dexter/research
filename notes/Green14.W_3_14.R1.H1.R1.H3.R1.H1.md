@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step id: Green14.W_3_14.R1.H1.R1.H3.R1.H1
 - Lease: none
 - Proof branch: oma/Green14.W_3_14.R1.H1.R1.H3.R1.H1 (file proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H1.lean, 267,592 bytes)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED, 20 min 22 s wall clock on the session container); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED, 20 min 22 s wall clock on the session container); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/54558 (verdict pending)
 
 ## Statement
 

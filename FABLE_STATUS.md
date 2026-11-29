@@ -40,6 +40,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#54111](https://github.com/lefttosolve2/open-math-agents/pull/54111) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2` | step proof | open |
 | [#54114](https://github.com/lefttosolve2/open-math-agents/pull/54114) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H4` | step proof | open |
 | [#54431](https://github.com/lefttosolve2/open-math-agents/pull/54431) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3` | step proof | open |
+| [#54558](https://github.com/lefttosolve2/open-math-agents/pull/54558) | `Green14.W_3_14.R1.H1.R1.H3.R1.H1` | step proof | open |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
