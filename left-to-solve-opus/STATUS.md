@@ -126,3 +126,16 @@ roots fall in the Fable fleet's list (reported to the owner).
 - Wave 2 (16 slices of 554 ranked unformalized OEIS conjectures) dispatched; early slices report no new targets.
 - oeis-a297440: ACCEPTED proof by fresh2 but NOELOO6 #73422 (07:59 UTC) predates it; not pushed.
 - Stack Exchange reachable via api.stackexchange.com once the owner set network access to full.
+
+## Upstream PRs opened by the owner (08:27 to 08:43 UTC)
+| Problem | Statement PR | Proof PR | Notes |
+| --- | --- | --- | --- |
+| oeis-a092035 | (merged, #15933) | #74895 | only proof PR; statement already merged |
+| oeis-a244009 | #75482 (SudharsanAnimations, independent formalization) | #75791 | proof ported to their p/q statement (branch oma/oeis-a244009-pq); our own statement not submitted |
+| oeis-a371195 | #75651 | #75676 | |
+| oeis-a239275 | #75679 | #75693 | |
+| oeis-a205573 | #75698 | #75739 | Conjecture 1 of 3 |
+| oeis-a328196 | #75704 | #75744 | distinct-differences review point |
+| oeis-a296361 | #75707 | #75747 | Howroyd-formula definition review point |
+| oeis-a059861 | #75710 | #75753 | n >= 2 (entry example error at n = 1) |
+Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-open order.
