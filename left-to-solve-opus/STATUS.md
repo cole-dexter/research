@@ -94,3 +94,13 @@ roots fall in the Fable fleet's list (reported to the owner).
 - oeis-a092035: dedicated deep analytic session session_01DpPJSjPhpUyBZnH9KpR3nc.
 - fresh1 session takes form3 (the flag0 session declined a cross-session reassignment); fresh2 takes the second
   half of form8 (oeis-a297440 was claimed by NOELOO6 #73422).
+
+## 08:15 UTC
+- Workers found the formalize slices dominated by geometric/tiling definitions (not statable faithfully) or
+  genuinely open conjectures. Built an explicit-definition subset from the OEIS records of all 2,766 candidates
+  (sequence NAME is a formula, an explicit g.f. expansion, T(n,k) = formula, partial sums/differences):
+  213 ids in candidates/exp0..4.txt. exp0 -> session_01DpPJSjm6wQ3KfhNPAVyhrC, exp1 -> session_01DpPJSjbWjJsYiLHbf271m4,
+  exp2 -> session_01DpPJShLjgFafuZ4Lb3mtQ3; exp3+exp4 (84 ids) -> local workflow lts-formalize-and-prove
+  (triage, faithful statement + proof, push stmt/<id> and oma/<id>, independent faithfulness review).
+- oeis-a332886 (fresh triage workflow): false only via the trivial m = 1 exception to the literal OEIS wording;
+  not pursued, and now claimed by asieke #73745 anyway.
