@@ -7,7 +7,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Lease: none
 - Proof branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1` (file `proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1.lean`, 439862 bytes)
 - Status: Verified locally with the checker of tools/oma.sh check (tools/check.sh, verdict ACCEPTED) against the local
-  copy of the reduction; upstream PR not yet opened. It can only be submitted after `reductions/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean`
+  copy of the reduction; upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/62738 (verdict pending). It can only be submitted after `reductions/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.lean`
   (branch `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1`) is merged.
 - Root problem fully closed: no. Once `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1` and its 4 steps are merged, the leaf `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4` is closed.
 
