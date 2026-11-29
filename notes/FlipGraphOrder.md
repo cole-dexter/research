@@ -2,7 +2,7 @@
 
 **Co-authors and owners** are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
-For every admissible pair of blue and red degrees, the proofs bound the minimum order above and below within a universal factor of 48. They determine exactly which parameter families admit linear order in the sum of the degrees. At maximum red degree they determine the exact minimum and characterize every minimizing graph. [Paper](../papers/two-colour-flip-graph-order.md) · [Joint edition PDF](../papers/two-colour-flip-graph-order.pdf) · [arXiv-format PDF](../papers/arxiv/two-colour-flip-graph-order.pdf)
+For every admissible pair of blue and red degrees, the proofs bound the minimum order above and below within a universal factor of 48. They determine exactly which parameter families admit linear order in the sum of the degrees. At maximum red degree they determine the exact minimum and characterize every minimizing graph. [Research PR #12](https://github.com/cole-dexter/research/pull/12) · [Paper](../papers/two-colour-flip-graph-order.md) · [Joint edition PDF](../papers/two-colour-flip-graph-order.pdf) · [arXiv-format PDF](../papers/arxiv/two-colour-flip-graph-order.pdf)
 
 ## Replaying the Lean development
 
