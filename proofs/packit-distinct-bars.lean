@@ -708,3 +708,323 @@ theorem three_by_eleven : DistinctBarGame 11 3 7 := by
   · simp [LegalFrom]
 
 end PackItWide
+namespace PackItWide
+
+private theorem triangular_monotone {a b : Nat} (hab : a ≤ b) :
+    triangular a ≤ triangular b := by
+  induction b with
+  | zero => have := Nat.eq_zero_of_le_zero hab; simp [this]
+  | succ b ih =>
+    by_cases h : a = b+1
+    · simp [h]
+    · have := ih (by omega)
+      rw [triangular]
+      omega
+
+private theorem legal_high_nil {t w : Nat} {ls : List Nat} (gt : w<t) (hl : LegalFrom t ls)
+    (fits : ∀ a ∈ ls, a≤w) : ls=[] := by
+  cases ls with
+  | nil => rfl
+  | cons a as =>
+    have hh := hl.1
+    have ha := fits a (by simp)
+    omega
+
+private theorem max_horizontal_sum {w s : Nat} {ls : List Nat} (hs : s<w)
+    (hl : LegalFrom (s+1) ls) (fits : ∀ a ∈ ls, a≤w) :
+    ls.sum + triangular s + s < triangular w + w := by
+  induction ls generalizing s with
+  | nil =>
+    have h := triangular_monotone (Nat.le_of_lt hs)
+    simp only [List.sum_nil, Nat.zero_add]
+    omega
+  | cons a ls ih =>
+    obtain ⟨step, tail⟩ := hl
+    have ha := fits a (by simp)
+    have rest : ∀ x ∈ ls, x≤w := fun x hx => fits x (by simp [hx])
+    by_cases h : s+1<w
+    · have bound := ih h tail rest
+      rw [triangular] at bound
+      simp only [List.sum_cons]
+      omega
+    · have last : s+1=w := by omega
+      have empty := legal_high_nil (by omega : w < s+1+1) tail rest
+      subst w
+      simp only [empty, List.sum_cons, List.sum_nil, Nat.add_zero, triangular]
+      omega
+
+/-- Each chronological length fits the board. On its last possible turn w,
+the upper choice w+1 is unavailable, yielding a strict total-area bound. -/
+theorem horizontal_capacity {w h : Nat} {ls : List Nat} (hw : 0<w)
+    (hl : LegalFrom 1 ls) (hsum : ls.sum=h*w) (fits : ∀ a ∈ ls, a≤w) :
+    2*h ≤ w+2 := by
+  have capacity := max_horizontal_sum (s:=0) hw hl fits
+  simp only [triangular, Nat.add_zero, hsum] at capacity
+  have twice := twice_triangular w
+  by_cases good : 2*h ≤ w+2
+  · exact good
+  · have cmp := Nat.mul_le_mul_right w (by omega : w+3 ≤ 2*h)
+    grind
+
+end PackItWide
+
+-- Co-authors and owners: Cole Dexter and GPT 6.2 Astra.
+namespace PackItWide
+
+private def cellSum : Nat → (Nat → Nat) → Nat
+  | 0, _ => 0
+  | n+1, f => cellSum n f + f n
+
+private theorem cellSum_add (n : Nat) (f g : Nat → Nat) :
+    cellSum n (fun i => f i+g i) = cellSum n f + cellSum n g := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [cellSum,ih]; omega
+
+private theorem cellSum_scale (n c : Nat) (f : Nat → Nat) :
+    cellSum n (fun i => f i*c) = cellSum n f*c := by
+  induction n with
+  | zero => simp [cellSum]
+  | succ n ih => simp [cellSum,ih,Nat.add_mul]
+
+private theorem cellSum_interval (n x a : Nat) :
+    cellSum n (fun i => if x≤i ∧ i<x+a then 1 else 0) = min n (x+a)-min n x := by
+  induction n with
+  | zero => simp [cellSum]
+  | succ n ih =>
+    simp only [cellSum,ih]
+    split <;> omega
+
+private theorem interval_weight (n x a c : Nat) (inside : x+a≤n) :
+    cellSum n (fun i => if x≤i ∧ i<x+a then c else 0) = a*c := by
+  have eqf : (fun i => if x≤i ∧ i<x+a then c else 0) =
+      (fun i => (if x≤i ∧ i<x+a then 1 else 0)*c) := by
+    funext i
+    split <;> simp
+  rw [eqf,cellSum_scale,cellSum_interval,Nat.min_eq_right inside,Nat.min_eq_right (show x≤n by omega)]
+  simp
+
+private def boardSum (w h : Nat) (f : Nat → Nat → Nat) :=
+  cellSum h (fun v => cellSum w (fun u => f u v))
+
+private theorem boardSum_add (w h : Nat) (f g : Nat → Nat → Nat) :
+    boardSum w h (fun u v => f u v+g u v) = boardSum w h f + boardSum w h g := by
+  simp only [boardSum,cellSum_add]
+
+private theorem area_inside (w h : Nat) (r : Rectangle) (horiz : r.x+r.width≤w)
+    (vert : r.y+r.height≤h) :
+    boardSum w h (fun u v => if r.contains u v then 1 else 0) = r.area := by
+  have row (v : Nat) :
+      cellSum w (fun u => if r.contains u v then 1 else 0) =
+        if r.y≤v ∧ v<r.y+r.height then r.width else 0 := by
+    by_cases hv : r.y≤v ∧ v<r.y+r.height
+    · simpa [Rectangle.contains,hv,Nat.mul_one] using interval_weight w r.x r.width 1 horiz
+    · simp only [Rectangle.contains,decide_eq_true_eq,if_neg hv]
+      have empty : (fun u => if r.x≤u ∧ u<r.x+r.width ∧ r.y≤v ∧ v<r.y+r.height then 1 else 0) =
+          (fun _ : Nat => 0) := by funext u; simp [hv]
+      rw [empty]
+      clear horiz
+      induction w with
+      | zero => rfl
+      | succ w ih => simp [cellSum,ih]
+  simpa only [boardSum,row,Rectangle.area,Nat.mul_comm r.width r.height] using
+    (interval_weight h r.y r.height r.width vert)
+
+private theorem boardSum_zero (w h : Nat) : boardSum w h (fun _ _ => 0) = 0 := by
+  have row (n : Nat) : cellSum n (fun _ => 0) = 0 := by
+    induction n with
+    | zero => rfl
+    | succ n ih => simp [cellSum,ih]
+  simp [boardSum,row]
+
+private theorem covered_area (w h : Nat) (moves : List Rectangle)
+    (inside : ∀ r ∈ moves,r.x+r.width ≤ w ∧ r.y+r.height ≤ h) :
+    boardSum w h (fun u v => moves.countP (fun r => r.contains u v)) =
+      (moves.map Rectangle.area).sum := by
+  induction moves with
+  | nil => simpa using boardSum_zero w h
+  | cons r rs ih =>
+    obtain ⟨hx,hy⟩ := inside r (by simp)
+    simp only [List.countP_cons,List.map_cons,List.sum_cons]
+    rw [boardSum_add,area_inside w h r hx hy,ih (fun s hs => inside s (by simp [hs])),Nat.add_comm]
+
+/-- A legal, cell-exact tiling by horizontal bars has the board's total
+area and every chronological bar has length at most the board width. -/
+theorem horizontal_geometry {w h : Nat} {moves : List Rectangle}
+    (legal : LegalFrom 1 (moves.map Rectangle.area)) (bar : ∀ r ∈ moves, r.height=1)
+    (cov : Covers moves ⟨0,0,w,h⟩) :
+    (moves.map Rectangle.area).sum = h*w ∧ ∀ a ∈ moves.map Rectangle.area, a≤w := by
+  have pos {t : Nat} {xs : List Nat} (ht : 0<t) (hl : LegalFrom t xs) : ∀ a∈xs,0<a := by
+    induction xs generalizing t with
+    | nil => simp
+    | cons u xs ih =>
+      obtain ⟨head,tail⟩ := hl
+      intro a ha
+      rcases List.mem_cons.mp ha with rfl | mem
+      · omega
+      · exact ih (by omega) tail _ mem
+  have inside : ∀ r∈moves,r.x+r.width≤w ∧ r.y+r.height≤h := by
+    intro r hr
+    have ha := pos (by decide : 0<1) legal r.area (List.mem_map.mpr ⟨r,hr,rfl⟩)
+    have hb := bar r hr
+    simp only [Rectangle.area,hb,Nat.mul_one] at ha
+    let u := r.x+r.width-1
+    have own : r.contains u r.y = true := by simp [Rectangle.contains,u]; omega
+    have hit : 0 < moves.countP (fun s => s.contains u r.y) := List.countP_pos_iff.mpr ⟨r,hr,own⟩
+    rw [cov u r.y] at hit
+    split at hit
+    next cell =>
+      simp only [Rectangle.contains,decide_eq_true_eq,Nat.zero_add] at cell
+      dsimp [u] at cell
+      omega
+    next => omega
+  constructor
+  · rw [← covered_area w h moves inside]
+    have g := congrArg (boardSum w h) (funext (fun u => funext (cov u)))
+    rw [g,area_inside w h ⟨0,0,w,h⟩ (by simp) (by simp)]
+    exact Nat.mul_comm w h
+  · intro a ha
+    obtain ⟨r,hr,rfl⟩ := List.mem_map.mp ha
+    have inr := (inside r hr).1
+    simp only [Rectangle.area,bar r hr,Nat.mul_one]
+    omega
+
+end PackItWide
+
+namespace PackItWide
+
+/-- A chronological list of rectangles fills every board cell exactly once, and
+each move is a horizontal bar of height one. Lengths may repeat. -/
+def HorizontalPerfectGame (w h k : Nat) : Prop :=
+  ∃ moves : List Rectangle, moves.length = k ∧ LegalFrom 1 (moves.map Rectangle.area) ∧
+    (∀ r ∈ moves, r.height=1) ∧ Covers moves ⟨0,0,w,h⟩
+
+theorem HorizontalPerfectGame.perfect {w h k : Nat} (g : HorizontalPerfectGame w h k) :
+    PerfectGame w h k := by
+  obtain ⟨ms,hlen,hleg,_,hcov⟩ := g
+  exact ⟨ms,hlen,hleg,hcov⟩
+
+private theorem unitRowHeights (x y : Nat) (row : List Nat) :
+    ∀ r ∈ rowTiles x y 1 1 row, r.height=1 := by
+  induction row generalizing x with
+  | nil => simp [rowTiles]
+  | cons a xs ih =>
+    intro r hr
+    rcases List.mem_cons.mp hr with rfl | hr
+    · rfl
+    · exact ih _ _ hr
+
+private theorem unitBoardHeights (y : Nat) (rows : List (List Nat)) :
+    ∀ r ∈ boardTiles y 1 1 rows, r.height=1 := by
+  induction rows generalizing y with
+  | nil => simp [boardTiles]
+  | cons row rows ih =>
+    intro r hr
+    rcases List.mem_append.mp hr with hr | hr
+    · exact unitRowHeights 0 y row r hr
+    · exact ih (y+1) r hr
+
+theorem DistinctBarGame.horizontal {w h k : Nat} (game : DistinctBarGame w h k) :
+    HorizontalPerfectGame w h k := by
+  obtain ⟨rows,ls,hr,hw,hk,legal,_,hp⟩ := game
+  obtain ⟨ms,perm,hmap⟩ := reorder_map Rectangle.area hp (boardTiles 0 1 1 rows) (unitBoardAreas ..)
+  refine ⟨ms, by simpa [hk] using congrArg List.length hmap, by rwa [hmap],
+    fun r hm => unitBoardHeights 0 rows r (perm.mem_iff.mpr hm), ?_⟩
+  intro u v
+  rw [← perm.countP_eq]
+  simpa [hr] using board_covers 0 1 1 w rows hw u v
+
+private theorem determineTurnCount (area j : Nat)
+    (lo : triangular j ≤ area) (hi : area < triangular (j+1)) :
+    turnCount area = j := by
+  obtain ⟨h₁,h₂⟩ := turnCount_spec area
+  by_cases h : turnCount area < j
+  · have hc : triangular (turnCount area+1) ≤ triangular j := triangular_monotone (by omega)
+    omega
+  · by_cases g : j<turnCount area
+    · have hc : triangular (j+1) ≤ triangular (turnCount area) := triangular_monotone (by omega)
+      omega
+    · omega
+
+/-- At width 2h−2, the first h−1 rows take w−1 turns. The last turn
+places a single full-width row. -/
+theorem boundary_horizontal (q : Nat) :
+    HorizontalPerfectGame (2*q+2) (q+2) (turnCount ((q+2)*(2*q+2))) := by
+  let w := 2*q+2
+  have hw : 0<w := by dsimp [w]; omega
+  have small : turnCount ((q+1)*w) = 2*q+1 := by
+    apply determineTurnCount
+    · have h := twice_triangular (2*q+1)
+      dsimp [w]; grind
+    · have h := twice_triangular (2*q+1+1)
+      dsimp [w]; grind
+  have full : turnCount ((q+2)*w) = w := by
+    apply determineTurnCount
+    · have h := twice_triangular w
+      dsimp [w] at *; grind
+    · have h := twice_triangular (w+1)
+      dsimp [w] at *; grind
+  change HorizontalPerfectGame w (q+2) (turnCount ((q+2)*w))
+  rw [full]
+  have early := ((distinct_bar_criterion (q+1) w (by omega) hw).mpr (by dsimp [w]; omega)).horizontal
+  rw [small] at early
+  obtain ⟨ms,hlen,hleg,hbars,hcov⟩ := early
+  let last : Rectangle := ⟨0,q+1,w,1⟩
+  refine ⟨ms++[last], by simp [hlen,w], ?_, ?_, ?_⟩
+  · rw [List.map_append]
+    apply legal_append hleg
+    have ht : 1+(ms.map Rectangle.area).length = w := by simp [hlen,w]; omega
+    change (last.area = 1+(ms.map Rectangle.area).length ∨ _) ∧ True
+    exact ⟨Or.inl (by simpa [last,Rectangle.area] using ht.symm),trivial⟩
+  · intro r hr
+    rcases List.mem_append.mp hr with hr | hr
+    · exact hbars r hr
+    · simpa [last] using congrArg Rectangle.height (List.mem_singleton.mp hr)
+  · intro u v
+    rw [List.countP_append, hcov u v]
+    simp [last,Rectangle.contains]
+    split <;> split <;> split <;> omega
+
+end PackItWide
+
+namespace PackItWide
+
+/-- A perfect game with height-one rectangles exists exactly when the width is
+at least 2h−2. The necessity applies to every chronological geometric witness. -/
+theorem horizontal_bar_criterion (h w : Nat) (hh : 0<h) (hw : 0<w) :
+    HorizontalPerfectGame w h (turnCount (h*w)) ↔ 2*h ≤ w+2 := by
+  constructor
+  · rintro ⟨moves,_,legal,bars,covers⟩
+    obtain ⟨area,fits⟩ := horizontal_geometry legal bars covers
+    exact horizontal_capacity hw legal area fits
+  · intro wide
+    by_cases distinct : 2*h ≤ w+1
+    · exact ((distinct_bar_criterion h w hh hw).mpr distinct).horizontal
+    · let q := h-2
+      have he : h=q+2 := by dsimp [q]; omega
+      have we : w=2*q+2 := by dsimp [q]; omega
+      simpa only [he,we] using boundary_horizontal q
+
+/-- The sharp horizontal classification implies unrestricted existence
+throughout this width range. -/
+theorem horizontal_board_perfect (h w : Nat) (hh : 0<h) (hw : 0<w) (hfit : 2*h ≤ w+2) :
+    PerfectGame w h (turnCount (h*w)) :=
+  ((horizontal_bar_criterion h w hh hw).mpr hfit).perfect
+
+/-- Number of rectangular shapes of width at most M supporting a horizontal
+perfect game after choosing the longer side as the width. -/
+def horizontalShapeCount : Nat → Nat
+  | 0 => 0
+  | w+1 => horizontalShapeCount w + (w+3)/2
+
+theorem horizontal_shape_count (M : Nat) :
+    horizontalShapeCount M = (M+1)^2/4 + M/2 := by
+  have hw (n : Nat) : horizontalShapeCount n = shapeCount n+n/2 := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [horizontalShapeCount,shapeCount,ih]
+      omega
+  rw [hw,shape_count_formula]
+
+end PackItWide
