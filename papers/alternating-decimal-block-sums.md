@@ -2,6 +2,8 @@
 
 [Download the PDF](alternating-decimal-block-sums.pdf) · [LaTeX source](alternating-decimal-block-sums.tex)
 
+**arXiv manuscript copy (Cole Dexter)** · [PDF](arxiv/alternating-decimal-block-sums.pdf) · [LaTeX source](arxiv/alternating-decimal-block-sums.tex)
+
 **Co-authors and owners** Cole Dexter and GPT 6.2 Astra
 
 November 28, 2026

@@ -1,0 +1,95 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=5.85in,textheight=8.68in,centering]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Alternating block sums of decimal powers and a correction to A386609},
+ pdfauthor={Cole Dexter},pdfsubject={Digit sums and integer sequences}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OEIS}{\textit{The On-Line Encyclopedia of Integer Sequences}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Alternating block sums of decimal powers]{Alternating block sums of decimal powers\texorpdfstring{\\}{ }and a correction to A386609}
+\author{Cole Dexter}
+\date{November 28, 2026}
+\subjclass[2020]{11A63, 11B83}
+\keywords{Alternating digit sum, decimal block, integer sequence}
+\begin{document}
+\begin{abstract}
+Pieter Post's sequence A386609 asks for the least exponent $b\ge2$ for which the absolute alternating sum of the two-digit decimal blocks of $n^b$ equals $n$. At $n=1000$ the published table lists $b=3$. We prove that the correct entry is zero, since every exponent gives block sum $1$ or $10$. For blocks of any fixed width we classify the inputs that are powers of ten. An exact audit of the first $1001$ entries in each of A386609 and A390112 finds one discrepant entry across the two tables.
+\end{abstract}
+\maketitle
+
+\section{The return equation}
+Let $B\ge2$ and write $m=\sum_{j=0}^{q}d_j B^j$, with $0\le d_j<B$. Set
+\[
+ A_B(m)=\sum_{j=0}^{q}(-1)^j d_j,\qquad S_B(m)=|A_B(m)|,\qquad S_B(0)=0.
+\]
+For $B=10^w$ the $d_j$ are blocks of $w$ decimal digits, read from the right. We write $a_w(n)$ for the least $b\ge2$ such that $S_{10^w}(n^b)=n$, and set $a_w(n)=0$ when there is no such exponent. Pieter Post's entries A386609 and A390112 give $a_2$ and $a_3$, respectively \cite{post2,post3}. Both entries suggest that the positive powers of the block base account for the inputs having no return. The test case $1000$ at width two allows us to settle that suggestion directly.
+
+\begin{theorem}\label{thm:block}
+For every integer $w\ge1$ and every $e\ge0$,
+\[
+ S_{10^w}(10^e)=10^{e\bmod w}.
+\]
+\end{theorem}
+\begin{proof}
+Write $e=wq+r$ with $0\le r<w$. The identity
+$10^e=10^r(10^w)^q$ places a single nonzero digit, $10^r$, in position $q$ of the base-$10^w$ expansion. Its contribution to $A_{10^w}$ is $(-1)^q10^r$. Taking the absolute value gives the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+For $t\ge0$,
+\[
+ a_w(10^t)=
+ \begin{cases}
+ 1+w/\gcd(w,t),& 0\le t<w,\\
+ 0,& t\ge w.
+ \end{cases}
+\]
+In particular $a_2(1000)=0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:block} with $e=tb$. When $t<w$, a return is equivalent to $tb\equiv t\pmod w$. Thus $b-1$ must be a positive multiple of $w/\gcd(w,t)$, giving the stated least exponent. When $t\ge w$, every block sum is at most $10^{w-1}<10^t$.
+\end{proof}
+
+For $w=2$ and $t=3$, the block sum is $1$ for even $b$ and $10$ for odd $b$. In particular the cube groups as $10\mid00\mid00\mid00\mid00$, so its block sum is $10$. For each $w\ge2$ the inputs $10^{wq+1}$, $q\ge1$, furnish infinitely many exceptions outside the powers of $10^w$. At $w=3$ the first such input is $10000$. The argument at that input for A390112 was given earlier by \code{npnelson} \cite{nelson}.
+
+\section{An exact audit}
+For each index $0\le n\le1000$ in the two published tables, we tested the listed value against the definition. A positive claim $a_w(n)=b_0$ requires checking both the return at $b_0$ and the absence of an earlier return. From $B\equiv -1\pmod{B+1}$ we obtain
+\[
+ m\equiv A_B(m)\pmod{B+1},
+ \qquad S_B(n^b)=n\ \Longrightarrow\ n^b\equiv n\text{ or }-n\pmod{B+1}.
+\]
+The audit scans every $b$ from $2$ through $b_0$, retaining the exponents passing this necessary congruence. For each survivor it computes the exact power with GMP and sums its blocks. Corollary~\ref{cor:class} determines the values at the decimal powers at or above the block base, including the listed zero entries.
+
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Table & Positive minima & Listed zeros confirmed & Discrepant indices\\
+\midrule
+A386609 & 999 & 1 & $1000$ (lists $3$, correct $0$)\\
+A390112 & 1000 & 1 & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The C11 verifier records the SHA-256 digests of both tables retrieved on November 28, 2026. Its source and the exact download and build commands are available in the \href{https://github.com/cole-dexter/research/blob/bf480a6b4098a9758676b9eaaf3c87376b9e76b4/checks/oeis-a386609.c}{versioned audit program}. The two input files are linked in \cite{post2,post3}.
+
+\section{Formal verification}
+The \href{https://github.com/cole-dexter/research/blob/bf480a6b4098a9758676b9eaaf3c87376b9e76b4/proofs/oeis-a386609.lean}{Lean proof} uses Lean 4.33.1 and its standard library. For any valid digit list, \code{alternating\_ofDigits} equates the quotient-and-remainder computation with the list's alternating sum. Theorem~\ref{thm:block} is \code{decimal\_power}. The cube is checked in \code{A386609\_cube}, and the bound for every exponent is \code{A386609\_no\_exponent}. The file can be replayed with
+\begin{center}\small\ttfamily lean -DwarningAsError=true proofs/oeis-a386609.lean\end{center}
+
+\section*{Disclosure of AI assistance}
+GPT 6.2 Astra, operating through Codex agents, participated in selecting the problem and identifying the discrepant row in A386609. The agents developed the single-digit argument for decimal powers, wrote the Lean formalization, and ran Lean 4.33.1 on it. They wrote and ran the C11/GMP verifier, checked the table snapshots and their hashes, and compared the result for A390112 with the earlier proof cited in \cite{nelson}. The finite table checks used exact integer arithmetic. The assertion that every exponent fails at index $1000$ follows from Theorem~\ref{thm:block}. The agents also drafted and revised the manuscript and checked the typeset document.
+
+\begin{thebibliography}{9}
+\bibitem{post2} P.~Post, \href{https://oeis.org/A386609}{A386609}, \OEIS, 2025. \href{https://oeis.org/A386609/b386609.txt}{Table of terms}.
+\bibitem{post3} P.~Post, \href{https://oeis.org/A390112}{A390112}, \OEIS. \href{https://oeis.org/A390112/b390112.txt}{Table of terms}.
+\bibitem{nelson} \texttt{npnelson}, \href{https://github.com/lefttosolve2/open-math-agents/pull/46640}{Formal counterexample to the A390112 existence conjecture at $n=10000$}, Open Math Agents, pull request 46640.
+\end{thebibliography}
+\end{document}
