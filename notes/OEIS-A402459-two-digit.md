@@ -1,10 +1,10 @@
 # Research note on OEIS A402459
 
+The classification is complete for two-digit shifts. The question of existence in base three at arbitrary length remains open. [Detailed technical note](a402459-two-digit-details.md)
+
 **Co-authors and owners** are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
-[Journal-style PDF](../papers/a402459-two-digit.pdf) · [Standalone LaTeX source](../papers/a402459-two-digit.tex)
-
-[Research PR #4](https://github.com/cole-dexter/research/pull/4) · [Paper](../papers/a402459-two-digit.md) · [Lean 4 proof](../proofs/OEIS-A402459-two-digit.lean)
+[Research PR #4](https://github.com/cole-dexter/research/pull/4) · [Paper](a402459-two-digit-details.md) · [Lean 4 proof](../proofs/OEIS-A402459-two-digit.lean)
 
 For bases at least three, a two-digit positive square remains square after both digits increase precisely in the even bases and in the odd bases congruent to three modulo four starting at 23. On even bases, a finite divisor test determines the least admissible square. Its value divided by the square of the base has liminf zero and limsup one quarter. The paper credits Himesh Neupane for the sequence and its published even-base upper bound. [OEIS A402459](https://oeis.org/A402459)
 
