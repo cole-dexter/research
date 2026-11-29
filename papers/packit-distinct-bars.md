@@ -2,9 +2,11 @@
 
 Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
-**Theorem.** Every positive $h$-row, $w$-column board with $w\geq2h-5$ admits a perfect PackIt! game. Five is the largest integer $c$ for which $w\geq2h-c$ guarantees a perfect game on every positive board. On the whole region $w\geq2h-6$, the unique exception is the $6\times 6$ board.
+**Theorem.** Let $w$ be a positive board width and put $q=\lfloor w/2\rfloor$. A perfect PackIt! game exists for every positive height
+$$h\leq q+\left\lfloor\sqrt{w+1+(w\bmod 2)}\right\rfloor.$$
+This gives a guaranteed range of heights extending beyond half the width by order $\sqrt w$ at both parities.
 
-At positive even widths $w=2q$, a growing family of two-row strips proves existence for every height $h\leq q+\lfloor\sqrt{2q+1}\rfloor$.
+For the fixed-slope guarantee $w\geq 2h-c$, the greatest constant valid on every positive board is $c=5$. On the entire larger region $w\geq 2h-6$, the unique exception is the $6\times6$ board.
 
 A perfect game using only horizontal bars exists exactly when $w\geq 2h-2$. Requiring the lengths also to be pairwise distinct gives the threshold $w\geq 2h-1$.
 
@@ -80,6 +82,20 @@ omitting the middle rectangle when $j=1$. These widths are positive for each inc
 
 The areas in strip $j$ are $w+2b_j$, $A_{j-1}$ (when $j>1$), and $w-A_j$. The small and complementary areas restore each omitted pair $A_i,w-A_i$ for $i<r$. What remains is the list $1,\ldots,w$ with the missing $q$ replaced by $w-A_r$, followed by $w+2b_1,\ldots,w+2b_r$. Sort the first $w$ terms. Since $q\leq w-A_r$, turns $q$ through $w-A_r-1$ expand and the other turns through $w$ are unexpanded. On turn $w+j$, the area $w+2b_j$ equals the turn number for even $j$ or one more for odd $j$. This chronological ordering completes a perfect game.
 
+## Odd widths and the combined region
+
+**Theorem.** At odd width $w=2q+1$, every positive height $h\le q+\lfloor\sqrt{2q+3}\rfloor$ admits a perfect game.
+
+The horizontal criterion covers $h\le q+1$. For $h=q+r+1$ with $r\ge1$, use the same $b_j$ and $A_j$ as in the even-width construction and put $B_j=A_j-1$. The bound on $h$ gives $B_r\le q$. Each $B_j$ is positive and odd, and successive values differ by at least two.
+
+Keep the full-width row and the rows $\{i,w-i\}$ for $1\le i\le q$ except those indexed by $B_1,\ldots,B_r$. These give $q-r+1$ ordinary rows. Fill the remaining $2r$ rows with $r$ height-two strips. Strip $j$ has areas
+$$w+2b_j-1,\qquad B_{j-1}+1\quad(j>1),\qquad w-B_j.$$
+For $j=1$ omit the middle area. Each area is positive and even. They sum to $2w$, so dividing them by two gives widths that fill the strip.
+
+The last areas restore all the missing complements $w-B_j$. The early schedule consists of $1,\ldots,w$ with the $r$ labels $B_j$ omitted and the $r-1$ labels $B_j+1$ supplied for $j<r$. On turns below $B_r$, expand precisely at the earlier labels $B_j$. From $B_r$ through $w-1$, expand on every turn. These choices give precisely those $w-1$ early areas. Play $w+2b_j-1$ on turn $w+j-1$ for $1\le j\le r$. This expands exactly the odd-indexed tail moves.
+
+Equivalently, for every positive width $w$, writing $q=\lfloor w/2\rfloor$, the guaranteed heights include every positive $h\le q+\lfloor\sqrt{w+1+(w\bmod2)}\rfloor$.
+
 ## A 3-by-11 example
 
 Here $K=7$, $g=5$, and $D=3$. Three disjoint pairs of sum 11 are $\{3,8\}$, $\{4,7\}$ and $\{5,6\}$, leaving $\{1,2\}$ unused. Exchanging that pair for 3 gives the following board.
@@ -99,3 +115,5 @@ Count each rectangular shape once by orienting it with $1\leq h\leq w\leq M$. At
 $$\sum_{w=1}^{M}\lceil w/2\rceil=\left\lfloor\frac{(M+1)^2}{4}\right\rfloor.$$
 
 Removing the distinctness restriction adds one height at every even width, namely $h=w/2+1$. Thus the number admitting a horizontal perfect game is $\lfloor(M+1)^2/4\rfloor+\lfloor M/2\rfloor$. There are $M(M+1)/2$ shapes in total, and the fraction approaches $1/2$ in both cases. These counts concern games of horizontal bars. The unrestricted guarantee also covers three adjacent widths. The separate half-gap theorem applies to any shape satisfying $2g=K$. [Half-gap construction](https://github.com/cole-dexter/research/pull/2)
+
+For $1\leq h\leq w\leq M$, the square-root theorem guarantees $\frac23 M^{3/2}+O(M)$ additional shapes beyond the horizontal-bar range. At each sufficiently large width the difference between the two height bounds is $\sqrt w+O(1)$, and comparison with the integral of $\sqrt x$ gives $\sum_{w=1}^M\sqrt w=\frac23 M^{3/2}+O(\sqrt M)$.

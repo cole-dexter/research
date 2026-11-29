@@ -14,4 +14,6 @@ On the next width, `six_gap_large` gives an explicit perfect game for every $w=2
 
 The general construction stacks a variable number of height-two bands. `bandsGame` reorders their rectangles and the remaining unit rows into a legal game with exact cell coverage. The theorem `general_strip_perfect` proves existence in terms of the sum of strip increments. `strip_label_formula` evaluates this sum, and `even_width_sqrt_guarantee` gives the range directly in board dimensions.
 
+At odd widths the complementary rows omit odd labels. `odd_head_schedule` and `legal_odd_tail` construct the two parts of the move order. `general_odd_strip_perfect` checks the board and chronology, and `odd_width_sqrt_guarantee` gives its closed height bound. `sqrt_width_guarantee` combines the two parities in a single statement for every positive width and height.
+
 The theorem `three_by_eleven` checks the paper’s explicit example. The theorem `shape_count_formula` proves the closed form for the sum counting eligible dimensions. Compile with Lean 4.33.1 using `lean -DwarningAsError=true proofs/packit-distinct-bars.lean` from the repository root. A fresh compile and `leanchecker` kernel replay both passed. The historical sufficient condition, the new equivalence, the perfect-game corollary and the count formula depend only on `propext`, `Classical.choice` and `Quot.sound`.

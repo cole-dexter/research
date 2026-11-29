@@ -1536,32 +1536,32 @@ private theorem strip_tail_next (w r : Nat) :
 
 /-- Each two-row strip contributes a final-turn tile and compensating tiles.
 The internal partial sums occur on both sides of complementary area pairs. -/
-private theorem strip_band_data (q r : Nat) (bound : 2*stripTotal (r+1) ≤ q) :
-    ∃ bands : List (List Nat), bands.length = r+1 ∧ (∀ b ∈ bands,b.sum=q*2) ∧
+private theorem strip_band_data_general (q p r : Nat) (bound : 2*stripTotal (r+1) ≤ p) :
+    ∃ bands : List (List Nat), bands.length = r+1 ∧ (∀ b ∈ bands,b.sum=q+p) ∧
       ∀ z, (((bands.flatten).map (fun i => 2*i)).count z) =
         (stripTail (2*q) (r+1)).count z + (stripLabels r).count z +
-        ((stripLabels r).map (fun i => 2*q-i)).count z +
-        (if 2*q-2*stripTotal (r+1)=z then 1 else 0) := by
+        ((stripLabels r).map (fun i => 2*p-i)).count z +
+        (if 2*p-2*stripTotal (r+1)=z then 1 else 0) := by
   induction r with
   | zero =>
-    refine ⟨[[q+1,q-1]],rfl,?_,?_⟩
+    refine ⟨[[q+1,p-1]],rfl,?_,?_⟩
     · intro b hb
       simp only [List.mem_singleton] at hb
-      have hq : 2≤q := by simpa [stripTotal,stripStep] using bound
+      have hp : 2≤p := by simpa [stripTotal,stripStep] using bound
       simp [hb]
       omega
     · intro z
-      have mul : 2*(q-1) = 2*q-2 := by omega
+      have mul : 2*(p-1) = 2*p-2 := by omega
       have top : 2*(q+1) = 2*q+2 := by omega
       simp [stripTail,stripLabels,stripTotal,stripStep,List.count_cons,beq_iff_eq,mul,top,
         Nat.add_comm]
   | succ r ih =>
     have increasing := strip_increases (by omega : r+1 < r+1+1)
     obtain ⟨bands,hlen,hsums,counts⟩ := ih (by omega)
-    let newBand := [q+stripStep (r+1+1),stripTotal (r+1),q-stripTotal (r+1+1)]
+    let newBand := [q+stripStep (r+1+1),stripTotal (r+1),p-stripTotal (r+1+1)]
     have total : stripTotal (r+1+1) = stripTotal (r+1) + stripStep (r+1+1) := rfl
     have high : 2*(q+stripStep (r+1+1)) = 2*q + 2*stripStep (r+1+1) := by omega
-    have low : 2*(q-stripTotal (r+1+1)) = 2*q-2*stripTotal (r+1+1) := by omega
+    have low : 2*(p-stripTotal (r+1+1)) = 2*p-2*stripTotal (r+1+1) := by omega
     refine ⟨bands++[newBand],by simp [hlen], ?_, ?_⟩
     · intro b hb
       rcases List.mem_append.mp hb with hb|hb
@@ -1574,6 +1574,14 @@ private theorem strip_band_data (q r : Nat) (bound : 2*stripTotal (r+1) ≤ q) :
         List.map_append,List.map_cons,List.map_nil,List.count_append,List.count_cons,
         List.count_nil,Nat.zero_add,beq_iff_eq,newBand,high,low,counts]
       omega
+
+private theorem strip_band_data (q r : Nat) (bound : 2*stripTotal (r+1) ≤ q) :
+    ∃ bands : List (List Nat), bands.length = r+1 ∧ (∀ b ∈ bands,b.sum=q*2) ∧
+      ∀ z, (((bands.flatten).map (fun i => 2*i)).count z) =
+        (stripTail (2*q) (r+1)).count z + (stripLabels r).count z +
+        ((stripLabels r).map (fun i => 2*q-i)).count z +
+        (if 2*q-2*stripTotal (r+1)=z then 1 else 0) := by
+  simpa only [Nat.mul_two] using strip_band_data_general q q r bound
 
 private theorem any_perfect_canonical {w h k : Nat} (game : PerfectGame w h k) :
     PerfectGame w h (turnCount (h*w)) := by
@@ -1817,5 +1825,302 @@ theorem even_width_sqrt_guarantee (h q : Nat) (hh : 0<h) (hq : 0<q)
     have bound : 2*stripTotal (k+1) ≤ q := by rw [strip_label_formula]; change (k+2)^2/2 ≤ q; omega
     rw [hs]
     exact general_strip_perfect q k bound
+
+end PackItWide
+namespace PackItWide
+/-- For odd width the complementary pairs have no middle singleton. -/
+theorem odd_complement_rows (q : Nat) (z : List Nat)
+    (distinct : z.Nodup) (small : ∀ x∈z,0<x ∧ x≤q) :
+    ∃ rows : List (List Nat), rows.length = q+1-z.length ∧
+      (∀ row∈rows, row.sum=(2*q+1)) ∧
+      (rows.flatten ++ z ++ z.map (fun x => (2*q+1)-x)).Perm (List.range' 1 ((2*q+1))) := by
+  let low := List.range' 1 q
+  let keep := low.filter (fun x => decide (x∉z))
+  have lowMem (a : Nat) : a∈low ↔ 0<a ∧ a≤q := by
+    simp only [low,List.mem_range'_1]
+    omega
+  have keepMem (a : Nat) : a∈keep ↔ a∈low ∧ a∉z := by simp [keep]
+  have lowND : low.Nodup := List.nodup_range'
+  have keepND : keep.Nodup := lowND.filter _
+  have partition : (keep ++ z).Perm low := by
+    have nd : (keep++z).Nodup := List.nodup_append.mpr ⟨keepND,distinct, fun a ha b hb eq =>
+      (keepMem a).mp ha |>.2 (eq ▸ hb)⟩
+    apply (List.perm_ext_iff_of_nodup nd lowND).mpr
+    intro a
+    simp only [List.mem_append,keepMem]
+    have hz : a∈z → a∈low := fun h => (lowMem a).mpr (small a h)
+    by_cases h : a∈z <;> simp_all
+  let rows := [(2*q+1)] :: keep.map (fun x => [x,(2*q+1)-x])
+  refine ⟨rows,?_,?_,?_⟩
+  · have card := partition.length_eq
+    simp only [List.length_append,low,List.length_range'] at card
+    simp only [rows,List.length_cons,List.length_map]
+    omega
+  · intro row hr
+    rcases List.mem_cons.mp hr with rfl | hp
+    · simp
+    · obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hp
+      have := (lowMem x).mp ((keepMem x).mp hx).1
+      simp; omega
+  · apply List.perm_iff_count.mpr
+    intro a
+    have counts (i : Nat) : keep.count i + z.count i = low.count i := by
+      simpa using partition.count i
+    have hb (x : Nat) (hx : x∈keep) : x≤(2*q+1) := by
+      have := (lowMem x).mp ((keepMem x).mp hx).1; omega
+    have hz (x : Nat) (hx : x∈z) : x≤(2*q+1) := by have := small x hx; omega
+    have c := counts a
+    have d := counts ((2*q+1)-a)
+    simp only [rows,List.flatten_cons,List.cons_append,List.nil_append,List.count_append,
+      List.count_cons,paired_count,reflected_count _ _ keep hb,reflected_count _ _ z hz]
+    rw [lowND.count] at c d
+    simp only [lowMem] at c d
+    simp only [(List.nodup_range' (s:=1) (n:=(2*q+1))).count,List.mem_range'_1,beq_iff_eq]
+    grind
+
+end PackItWide
+
+namespace PackItWide
+
+/-- The missing odd labels associated with the double-height strips. -/
+private def oddMarks (r : Nat) : List Nat :=
+  (List.range' 1 r).map (fun j => 2*stripTotal j-1)
+
+private theorem odd_marks_nodup (r : Nat) : (oddMarks r).Nodup := by
+  change ((List.range' 1 r).map (fun j => 2*stripTotal j-1)).Pairwise (· ≠ ·)
+  rw [List.pairwise_map]
+  apply (List.pairwise_lt_range' (s:=1) (n:=r)).imp
+  intro i j lt
+  have := strip_increases lt
+  omega
+
+private theorem odd_marks_limit (k : Nat) : ∀ t ∈ oddMarks k, 0<t ∧ t<2*stripTotal (k+1)-1 := by
+  intro t ht
+  obtain ⟨j,hj,rfl⟩ := List.mem_map.mp ht
+  have bounds := List.mem_range'_1.mp hj
+  have pos := strip_increases (by omega : 0<j)
+  have limit := strip_increases (by omega : j<k+1)
+  omega
+
+private theorem odd_marks_next (r : Nat) :
+    oddMarks (r+1)=oddMarks r ++ [2*stripTotal (r+1)-1] := by
+  simp [oddMarks,List.range'_concat,Nat.add_comm]
+
+private theorem odd_marks_restore (r : Nat) :
+    (oddMarks r).map (fun i => i+1) = stripLabels r := by
+  change ((List.range' 1 r).map (fun j => 2*stripTotal j-1)).map _ =
+    (List.range' 1 r).map _
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro j hj
+  have bounds := List.mem_range'_1.mp hj
+  have pos := strip_increases (by omega : 0<j)
+  dsimp
+  omega
+
+private theorem odd_marks_reflect (q r : Nat) :
+    (oddMarks r).map (fun i => 2*q+1-i) =
+    (stripLabels r).map (fun i => 2*(q+1)-i) := by
+  change ((List.range' 1 r).map _).map _ = ((List.range' 1 r).map _).map _
+  rw [List.map_map,List.map_map]
+  apply List.map_congr_left
+  intro j hj
+  have bounds := List.mem_range'_1.mp hj
+  have pos := strip_increases (by omega : 0<j)
+  dsimp
+  omega
+
+end PackItWide
+
+
+namespace PackItWide
+
+private def advanceMarks (xs marks : List Nat) :=
+  xs.map (fun t => if t ∈ marks then t+1 else t)
+
+private theorem marked_perm (xs marks : List Nat) :
+    (advanceMarks xs marks ++ xs.filter (fun t => decide (t∈marks))).Perm
+      (xs ++ (xs.filter (fun t => decide (t∈marks))).map (·+1)) := by
+  apply List.perm_iff_count.mpr
+  intro z
+  induction xs with
+  | nil => simp [advanceMarks]
+  | cons t xs ih =>
+    simp only [advanceMarks,List.count_append] at ih ⊢
+    by_cases hm : t∈marks <;>
+      simp [hm,List.count_cons] <;> omega
+
+private theorem legal_marks (start n : Nat) (marks : List Nat) :
+    LegalFrom start (advanceMarks (List.range' start n) marks) := by
+  induction n generalizing start with
+  | zero => trivial
+  | succ n ih =>
+    rw [List.range'_succ]
+    exact ⟨by by_cases h : start∈marks <;> simp [h], ih (start+1)⟩
+
+/-- Omit each mark from the ordinary area list, restore its successor for
+every mark before the last, and use expanded moves after the last mark. -/
+theorem odd_head_schedule (w b : Nat) (marks : List Nat) (hb : 0<b) (hw : b≤w)
+    (hn : marks.Nodup) (hmarks : ∀ t∈marks, 0<t ∧ t<b) :
+    ∃ early : List Nat, early.length=w-1 ∧ LegalFrom 1 early ∧
+      (early ++ (marks++[b])).Perm (List.range' 1 w ++ marks.map (·+1)) := by
+  let xs := List.range' 1 (b-1)
+  let tail := List.range' (b+1) (w-b)
+  let chosen := xs.filter (fun t => decide (t∈marks))
+  have p : chosen.Perm marks := by
+    apply (List.perm_ext_iff_of_nodup ((List.nodup_range' ..).filter _) hn).mpr
+    intro a
+    simp only [List.mem_filter,List.mem_range'_1,decide_eq_true_eq]
+    constructor
+    · exact fun h => h.2
+    · intro ha
+      have ab := hmarks a ha
+      exact ⟨by omega,ha⟩
+  have count := marked_perm xs marks
+  change (advanceMarks xs marks ++ chosen).Perm (xs ++ chosen.map (·+1)) at count
+  have pref : (advanceMarks xs marks ++ marks).Perm (xs ++ marks.map (·+1)) :=
+    ((p.symm.append_left _).trans count).trans ((p.map _).append_left _)
+  have full : xs ++ (b :: tail) = List.range' 1 w := by
+    have ht : b::tail = List.range' (1+(b-1)) (w-b+1) := by
+      rw [List.range'_succ,show 1+(b-1)=b by omega]
+    rw [ht]
+    dsimp [xs]
+    rw [List.range'_append_1]
+    congr 1; omega
+  refine ⟨advanceMarks xs marks ++ tail,by simp [advanceMarks,xs,tail]; omega,?_,?_⟩
+  · apply legal_append (legal_marks 1 (b-1) marks)
+    have e : 1+(advanceMarks xs marks).length = b := by simp [advanceMarks,xs]; omega
+    rw [e]
+    exact legal_shift_range b (w-b) 1 (by decide)
+  · apply List.perm_iff_count.mpr
+    intro z
+    have c := List.perm_iff_count.mp pref z
+    rw [← full]
+    simp only [List.count_append,List.count_cons,List.count_nil] at c ⊢
+    omega
+
+/-- Odd-width strips supply even areas on the tail beginning at turn w. -/
+def oddStripTail (w r : Nat) : List Nat :=
+  (List.range' 1 r).map (fun j => w+2*stripStep j-1)
+
+theorem legal_odd_tail (w r : Nat) (hw : 0<w) : LegalFrom w (oddStripTail w r) := by
+  have go (n j : Nat) (hj : 0<j) : LegalFrom (w+j-1)
+      ((List.range' j n).map (fun t => w+2*stripStep t-1)) := by
+    induction n generalizing j with
+    | zero => trivial
+    | succ n ih =>
+      rw [List.range'_succ]
+      exact ⟨by dsimp [stripStep]; omega, by
+        have next := ih (j+1) (by omega)
+        rwa [show w+(j+1)-1 = w+j-1+1 by omega] at next⟩
+  exact go r 1 (by decide)
+
+end PackItWide
+
+namespace PackItWide
+
+private theorem odd_tail_transfer (q r : Nat) :
+    oddStripTail (2*q+1) r = stripTail (2*q) r := by
+  apply List.map_congr_left
+  intro j hj
+  omega
+
+/-- In odd width, missing low labels are shifted by one until the last
+omission. The same band geometry then closes the board. -/
+theorem general_odd_strip_perfect (q k : Nat) (bound : 2*stripTotal (k+1) ≤ q+1) :
+    PerfectGame (2*q+1) (q+k+2) (turnCount ((q+k+2)*(2*q+1))) := by
+  let b := 2*stripTotal (k+1)-1
+  have positive : 0<b := by
+    have := strip_increases (by omega : 0<k+1)
+    dsimp [b]
+    omega
+  have bBound : b≤q := by dsimp [b];omega
+  have small : ∀ t∈oddMarks (k+1), 0<t ∧ t≤q := by
+    rw [odd_marks_next]
+    intro t ht
+    rcases List.mem_append.mp ht with h|h
+    · have ⟨p,lt⟩ := odd_marks_limit k t h
+      exact ⟨p,by dsimp [b] at bBound; omega⟩
+    · rw [List.mem_singleton.mp h]
+      exact ⟨positive,bBound⟩
+  obtain ⟨rows,rowsLen,rowSums,rowPerm⟩ := odd_complement_rows q (oddMarks (k+1))
+    (odd_marks_nodup (k+1)) small
+  obtain ⟨bands,bandsLen,bandSums,bandCounts⟩ := strip_band_data_general q (q+1) k bound
+  obtain ⟨early,earlyLen,headLegal,earlyPerm⟩ := odd_head_schedule (2*q+1) b (oddMarks k)
+    positive (by omega) (odd_marks_nodup k) (odd_marks_limit k)
+  let word := early ++ oddStripTail (2*q+1) (k+1)
+  have legal : LegalFrom 1 word := by
+    apply legal_append headLegal
+    rw [show 1+early.length=2*q+1 by omega]
+    exact legal_odd_tail _ _ (by omega)
+  have order : (rows.flatten ++ bands.flatten.map (fun i => 2*i)).Perm word := by
+    apply List.perm_iff_count.mpr
+    intro z
+    have rowsCount := List.perm_iff_count.mp rowPerm z
+    have earlyCount := List.perm_iff_count.mp earlyPerm z
+    have bandCount := bandCounts z
+    rw [odd_marks_reflect,strip_labels_next,odd_marks_next] at rowsCount
+    rw [odd_marks_restore] at earlyCount
+    simp only [word, odd_tail_transfer,List.map_append,List.map_cons,List.map_nil,
+      List.count_append,List.count_cons,List.count_nil,Nat.zero_add,beq_iff_eq,b] at rowsCount earlyCount ⊢
+    omega
+  have game := bandsGame (2*q+1) rows bands word rowSums
+    (by rw [show 2*q+1=q+(q+1) by omega]; exact bandSums) order legal
+  have labelsLen : (oddMarks (k+1)).length=k+1 := by simp [oddMarks]
+  have leTotal : ∀ j,j≤stripTotal j := by
+    intro j
+    induction j with
+    | zero => exact Nat.zero_le _
+    | succ j ih => have := strip_step_pos j; rw [stripTotal]; omega
+  have height : rows.length+2*bands.length=q+k+2 := by
+    rw [rowsLen,labelsLen,bandsLen]
+    have := leTotal (k+1)
+    omega
+  rw [height] at game
+  exact any_perfect_canonical game
+
+end PackItWide
+
+
+namespace PackItWide
+
+/-- Odd widths have an additional unit under the square root because the
+first omitted label in each strip is odd. -/
+theorem odd_width_sqrt_guarantee (h q : Nat) (hh : 0<h)
+    (fit : h ≤ q+(2*q+3).sqrt) : PerfectGame (2*q+1) h (turnCount (h*(2*q+1))) := by
+  by_cases small : h≤q+1
+  · exact horizontal_board_perfect h (2*q+1) hh (by omega) (by omega)
+  · let k := h-q-2
+    have hs : h=q+k+2 := by dsimp [k]; omega
+    have le : k+2 ≤ (2*q+3).sqrt := by omega
+    have sq : (k+2)^2 ≤ 2*q+3 := by
+      rw [Nat.pow_two]
+      exact Nat.le_trans (Nat.mul_le_mul le le) (Nat.sqrt_le _)
+    have bound : 2*stripTotal (k+1) ≤ q+1 := by
+      rw [strip_label_formula]
+      change (k+2)^2/2 ≤ q+1
+      omega
+    rw [hs]
+    exact general_odd_strip_perfect q k bound
+
+/-- At each width the guaranteed excess over half the width grows on the
+order of its square root, uniformly over both parities. -/
+theorem sqrt_width_guarantee (h w : Nat) (hh : 0<h) (hw : 0<w)
+    (fit : h ≤ w/2 + (w+1+w%2).sqrt) :
+    PerfectGame w h (turnCount (h*w)) := by
+  let q := w/2
+  by_cases e : w=2*q
+  · have hwq : 0<q := by omega
+    have m : w%2=0 := by omega
+    have sum : w+1+w%2=2*q+1 := by omega
+    rw [sum] at fit
+    rw [e]
+    exact even_width_sqrt_guarantee h q hh hwq fit
+  · have o : w=2*q+1 := by dsimp [q] at *; omega
+    have m : w%2=1 := by omega
+    have sum : w+1+w%2=2*q+3 := by omega
+    rw [sum] at fit
+    rw [o]
+    exact odd_width_sqrt_guarantee h q hh fit
 
 end PackItWide
