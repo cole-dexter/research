@@ -54,6 +54,10 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#55202](https://github.com/lefttosolve2/open-math-agents/pull/55202) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H3` | step proof | open |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H3` | step proof | verified; PR held until reduction #55177 merges |
 | (held) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1` | step proof | verified; PR held until reduction #53922 merges |
+| (pending) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H2` | step proof | awaiting upstream PR |
+| (pending) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1` | reduction | awaiting upstream PR |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
