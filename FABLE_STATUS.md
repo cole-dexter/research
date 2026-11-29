@@ -67,7 +67,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#56661](https://github.com/lefttosolve2/open-math-agents/pull/56661) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1` | reduction | merged 2026-11-29 (about 04:44 UTC) |
 | [#62637](https://github.com/lefttosolve2/open-math-agents/pull/62637) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1` | step proof | open |
 | [#62640](https://github.com/lefttosolve2/open-math-agents/pull/62640) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2` | step proof | open |
-| [#56828](https://github.com/lefttosolve2/open-math-agents/pull/56828) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1` | reduction | open |
+| [#56828](https://github.com/lefttosolve2/open-math-agents/pull/56828) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1` | reduction | merged 2026-11-29 (about 04:52 UTC) |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
