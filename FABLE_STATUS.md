@@ -34,6 +34,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#53284](https://github.com/lefttosolve2/open-math-agents/pull/53284) | `Erdos243.erdos_243.R1.H2.R1.H1.R1.H2` | step proof | open |
 | [#53305](https://github.com/lefttosolve2/open-math-agents/pull/53305) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3` | step proof | open |
 | [#53308](https://github.com/lefttosolve2/open-math-agents/pull/53308) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1` | step proof | open |
+| [#53476](https://github.com/lefttosolve2/open-math-agents/pull/53476) | `Green14.W_3_15.R1.H2.R1.H2.R1.H1` | step proof | open |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
