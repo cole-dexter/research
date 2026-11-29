@@ -101,7 +101,7 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.R1.H4` | step proof | verified; PR held until its reduction merges |
-| (pending) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1` | reduction | verified; upstream PR being opened |
+| [#62836](https://github.com/lefttosolve2/open-math-agents/pull/62836) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
