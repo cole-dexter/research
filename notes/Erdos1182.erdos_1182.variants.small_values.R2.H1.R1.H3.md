@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `Erdos1182.erdos_1182.variants.small_values` (Erdős Problem 1182, the table of small values of F(n) and f(n))
 - Lease: none
 - Proof branch: `oma/Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H3` on the fork cole-dexter/open-math-agents (file `proofs/Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H3.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/52603 (verdict pending)
 - Root closed by this step? No. With the already merged `...R2.H1.R1.H1` and the companion step
   `...R2.H1.R1.H2` (pushed from the same session) this closes the parent step `...R2.H1`, but the root
   still needs `...R2.H2` and `...R2.H4` (`...R2.H3` is merged). The other reduction `R1` of the root is also incomplete.
