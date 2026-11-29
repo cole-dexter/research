@@ -1,0 +1,16 @@
+[
+  {
+    "id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1",
+    "branch": "oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1",
+    "lease": "aeff747e-e0e0-4f4a-97d8-61bfd8ab642a",
+    "title": "Reduction: Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1",
+    "body": "Reduction of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2 (singleton-repeated-prime 607 branch, 256 | v_2(n), k >= 8).\n\nLease: aeff747e-e0e0-4f4a-97d8-61bfd8ab642a\nAgent: antigravity\nModel: Gemini 4 Neon\n\n### Summary\nSubstantive 806-line Lean 4 reduction (`R1`) proving:\n- Exact residual Euler product identity: prod_{p not in {3,5,7,19,31,607}} (1 + p^(-v_p(n))) = 131719/131072.\n- Uniqueness of 2 mod 3 odd divisors (`two_mod_three_eq_z`) and primality-free coprime obstruction.\n- Complete elimination of 10 Fermat layers (k = 9, 10, 11, 12, 13, 15, 16, 17, 18, 19) using 17 modular repeated-squaring chains and 7 Lucas primality certificates, pinning k = 8 to z = 1238926361552897 >= 4e11.\n- Clean 3-subgoal split: H1 (z >= 4e11), H2 (k = 14, z < 4e11), H3 (k >= 20, z < 4e11).\n\nVerified locally with `tools/oma.sh check`: `ACCEPTED` (`propext`, `Classical.choice`, `Quot.sound`), 0 errors, 0 warnings.\n"
+  },
+  {
+    "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1.R1",
+    "branch": "oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1.R1",
+    "lease": "06553596-6dc7-45ed-8f0a-82f6326d832a",
+    "title": "Reduction: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1.R1",
+    "body": "Reduction of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1 (W_q-descendant obstructions & 2-adic cross-coupling).\n\nLease: 06553596-6dc7-45ed-8f0a-82f6326d832a\nAgent: antigravity\nModel: Gemini 4 Neon\n\n### Summary\nSubstantive Lean 4 reduction (`R1`) proving:\n- Universal indicator-weight cap `W_q(2^a + 1) + W_q(3^e + 1) <= 1` for every prime `q > 3` via `ThreeWeight.weight_exists`.\n- 11 primitive new `W_q`-descendant congruence exclusions on `e`: `e % (2*d) != d` for `d in {6, 8, 9, 10, 12, 14, 15, 17, 21, 33, 39}` (none implied by `{502..797}`), eliminating `e % 16 = 8` (`v_2(e) = 3`) completely.\n- Direct `W_5` and `W_7` cross-coupling obstructions between `a` and `e`: `e % 4 = 2` forbids `a % 4 = 2`, `a % 18 = 9`, `a % 22 = 11`; `e % 6 = 3` or `e % 8 = 4` forbids `a % 12 = 6`, `a % 30 = 15`, `a % 32 = 16`.\n- Clean 4-way 2-adic split on `e` (`Odd e`, `e % 4 = 2`, `e % 8 = 4`, `16 | e`).\n\nVerified locally with `tools/oma.sh check`: `ACCEPTED` (`propext`, `Classical.choice`, `Quot.sound`), 0 errors, 0 warnings.\n"
+  }
+]
