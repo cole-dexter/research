@@ -1,4 +1,4 @@
-# Complete Resolution of Pain's Conjecture on Odd-Power Permutation Sums
+# Shift-and-reverse maximizers for finite odd-convex permutation sums
 
 **Co-authors and owners:** Cole Dexter (`@cole-dexter`) and Gemini 4 Neon.
 
@@ -14,23 +14,25 @@ For $1 \le s \le \lfloor n / 2 \rfloor$, Pain introduced the **shift-and-reverse
 $$\sigma_{n, s}(k) = \begin{cases} k + s & \text{if } 1 \le k \le n - s, \\ n + 1 - k & \text{if } n - s + 1 \le k \le n, \end{cases}$$
 i.e. $(\sigma_{n, s}(1), \dots, \sigma_{n, s}(n)) = (1 + s, 2 + s, \dots, n,\ s, s - 1, \dots, 1)$, whose displacement multiset consists of $n - s$ copies of $-s$ and the $s$ positive values $n - 2s + 1, n - 2s + 3, \dots, n - 1$, giving
 $$F_{q, n}(\sigma_{n, s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\, s^q.$$
-Based on brute-force checks for $q \in \{3, 5\}$ and $n \le 12$, Pain conjectured (Section 3 and Section 4 of `#A125`) that for every odd $q \ge 3$ and every $n \ge 1$, the global maximum $\max_{\sigma \in S_n} |F_{q, n}(\sigma)| = \max_{\sigma \in S_n} F_{q, n}(\sigma)$ is attained within the shift-and-reverse family $\{\sigma_{n, s} : 1 \le s \le \lfloor n/2 \rfloor\}$.
+Pain's abstract calls the odd-power assertion a conjecture. Section 3.3 proposes the shift-and-reverse family as a candidate after numerical work for $q=3,5$ through $n=12$. The result below proves this assertion at every finite size. [Pain, §3.3](https://doi.org/10.5281/zenodo.24472869)
 
-## 2. Main Results (Complete Resolution & Generalization)
+The finite cubic case has an earlier solution. Blest introduced A049031 in 1999 and published the extremal cubic result in 2000. The sequence lists one third of the maximum. Its formula section credits Vladeta Jovovic (2004) with the four-factor expression at $s=\lfloor(n+1)/4\rfloor$. Inverting the permutation interchanges signs. [Blest, *Mathematical Gazette* 84, 509–513](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031)
 
-We resolve Pain's conjecture **completely for every odd $q \ge 1$ and every $n \ge 1$**, tighten Pain's search range unconditionally from $s \le \lfloor n/2 \rfloor$ to $s \le \lfloor n/3 \rfloor$, derive the exact closed-form maximum for $q = 3$ and exact factored formula for $q = 5$, and prove the result in full generality for **every odd function $\varphi : \mathbb{Z} \to \mathbb{Q}$ that is convex on $\mathbb{Z}_{\ge 0}$**:
+For uniform interval marginals and a smooth sum cost with one change of curvature, Iacò, Tichy and Thonhauser give a two-piece optimal map and its dual certificate. Reflecting the second coordinate turns their map into a continuous shift-and-reverse map. They draw on earlier work of Uckelmann. The theorem here uses finite permutation matrices and only weak inequalities on successive differences. [Iacò–Tichy–Thonhauser, Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003) · [Uckelmann (1997)](https://doi.org/10.1007/978-94-011-5532-8_32)
+
+## 2. Finite maximum and specializations
 
 1. **Theorem 1 (General Odd-Convex Permutation Maximum Theorem):** Let $n \ge 1$ and let $\varphi : \mathbb{Z} \to \mathbb{Q}$ be any odd function ($\varphi(-t) = -\varphi(t)$) whose forward differences $\Delta(t) := \varphi(t) - \varphi(t - 1)$ are non-decreasing for $t \ge 1$. Then there exists $0 \le s \le \lfloor n/3 \rfloor$ such that
    $$\max_{\sigma \in S_n} \sum_{k=1}^{n} \varphi(k - \sigma(k)) = \sum_{k=1}^{n} \varphi(k - \sigma_{n, s}(k)) = \sum_{r=0}^{s-1} \varphi(n - 1 - 2r) - (n - s)\,\varphi(s).$$
    Moreover, for $n \ge 3$ one can always choose $1 \le s \le \lfloor n/3 \rfloor$.
-2. **Theorem 2 (Complete Resolution of Pain's Conjecture):** For every odd integer $q = 2r + 1 \ge 1$ and every $n \ge 1$, there exists $0 \le s \le \lfloor n/3 \rfloor$ such that for all $\sigma \in S_n$,
+2. **Theorem 2 (Maximum absolute odd-power displacement):** For every odd integer $q = 2r + 1 \ge 1$ and every $n \ge 1$, there exists $0 \le s \le \lfloor n/3 \rfloor$ such that for all $\sigma \in S_n$,
    $$|F_{q, n}(\sigma)| \le F_{q, n}(\sigma_{n, s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\, s^q.$$
    (By inversion $\sigma \mapsto \sigma^{-1}$, $F_{q, n}(\sigma^{-1}) = -F_{q, n}(\sigma)$, so both the maximum and the negative minimum are attained by shift-and-reverse permutations and their inverses.)
 3. **Theorem 3 (Exact Closed Form for $q = 3$ and All $n \ge 1$):** For every $n \ge 1$ and $0 \le s \le n$,
    $$F_{3, n}(\sigma_{n, s}) = s(n - s - 1)(n - s)(n - s + 1) = 6s\binom{n - s + 1}{3},$$
    with step difference $F_{3, n}(\sigma_{n, s+1}) - F_{3, n}(\sigma_{n, s}) = (n - s - 1)(n - s)(n - 4s - 2)$. Consequently, setting $s^* = \lfloor (n + 1)/4 \rfloor$, for every $n \ge 1$,
    $$\max_{\sigma \in S_n} \left|\sum_{k=1}^{n} (k - \sigma(k))^3\right| = s^*(n - s^* - 1)(n - s^*)(n - s^* + 1).$$
-   Furthermore, when $n \equiv 2 \pmod 4$, both $s = (n - 2)/4$ and $s = (n + 2)/4$ achieve the exact same global maximum (e.g. $F_{3, 6}(\sigma_{6, 1}) = F_{3, 6}(\sigma_{6, 2}) = 120$ and $F_{3, 10}(\sigma_{10, 2}) = F_{3, 10}(\sigma_{10, 3}) = 1008$).
+   For $n=1,2$, every $s\in\{0,\ldots,n\}$ maximizes the cubic sum. For $n\ge3$, the indicated shift is unique unless $n\equiv2\pmod4$, when precisely $(n-2)/4$ and $(n+2)/4$ maximize it. The last step gives $G(n-1)=G(n)=0<G(1)$ for $n\ge3$.
 4. **Theorem 4 (Exact Factored Formula for $q = 5$):** For every $n \ge 1$ and $0 \le s \le n$,
    $$3\, F_{5, n}(\sigma_{n, s}) = s(n - s)\big((n - s)^2 - 1\big)\big(3(n - s)^2 + 10s^2 - 7\big).$$
    *(Note: In Pain's paper on p. 8, the prose accidentally states $s = 2$ for $6 \le n \le 12$, whereas Pain's own Table 2 on the same page—and our formula above—correctly give $s_{\mathrm{opt}} = 2$ for $6 \le n \le 9$ and $s_{\mathrm{opt}} = 3$ for $10 \le n \le 12$.)*
@@ -90,7 +92,7 @@ Feasibility $u_k + v_j \ge \varphi(k - j)$ decomposes cleanly into four quadrant
 
 ## 4. Formal Verification in Lean 4
 
-The entire proof—all four main theorems, with **zero `sorry`**, **zero warnings**, and **only the three standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`)—is formally verified in a single self-contained Lean 4 file:
+The Lean file proves the finite maximum theorem, its odd-power specialization, the cubic value and a specific maximizing shift, and the quintic evaluation at each shift. The classification of all maximizing cubic shifts follows from the displayed first difference in the manuscript. The small numerical table and asymptotic comparisons are manuscript calculations.
 
 - **Proof file:** [`proofs/PainOddPowers.lean`](../proofs/PainOddPowers.lean) (1,238 lines)
 - **Toolchain:** Lean `v4.33.1` (`leanprover/lean4:v4.33.1`)
@@ -104,18 +106,20 @@ In a Lake project built against Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c1
 lake env lean /path/to/research/proofs/PainOddPowers.lean
 ```
 
+An independent replay compiled the original 1,238-line proof with warnings treated as errors. Each of the four declarations below uses the three standard axioms shown. The cubic uniqueness discussion and illustrative quintic values are separate manuscript checks. [Exact original Lean file](https://github.com/cole-dexter/research/blob/7717df6ab20268a6e28f4f857f7a408b4b0cdcc0/proofs/PainOddPowers.lean)
+
 ### Verified Declarations and Exact Axiom Output
 
 | Mathematical Result | Lean Declaration |
 |---|---|
-| General displacement sum $\sum_{k=1}^n \varphi(k - \sigma(k))$ & odd-power sum $F_{q,n}(\sigma)$ | `PainOddPowers.permSum`, `PainOddPowers.F_pow` |
-| Odd-convex predicate on $\varphi : \mathbb{Z} \to \mathbb{Q}$ & verification for all odd $t^q$ | `PainOddPowers.IsOddConvex`, `PainOddPowers.isOddConvex_pow` |
-| Shift-and-reverse permutation $\sigma_{n, s} \in S_n$ & exact sum formula $G(s)$ | `PainOddPowers.shiftRevPerm`, `PainOddPowers.permSum_shiftRevPerm` |
-| Sharp range reduction $G(s) \le G(s - 1)$ whenever $3s > n$ | `PainOddPowers.shiftRevVal_le_pred_of_three_mul_gt`, `PainOddPowers.exists_opt_s` |
-| Explicit dual parameters $(c, A, B)$ & potentials $(u_k, v_j)$ | `PainOddPowers.dualC`, `PainOddPowers.dualA`, `PainOddPowers.dualB`, `PainOddPowers.dualU`, `PainOddPowers.dualV` |
-| Complementary slackness & all-quadrant dual feasibility | `PainOddPowers.dual_sum_eq`, `PainOddPowers.dual_feasible` |
+| General displacement sum $\sum_{k=1}^n \varphi(k - \sigma(k))$ and odd-power sum $F_{q,n}(\sigma)$ | `PainOddPowers.permSum`, `PainOddPowers.F_pow` |
+| Odd-convex predicate on $\varphi : \mathbb{Z} \to \mathbb{Q}$ and verification for all odd $t^q$ | `PainOddPowers.IsOddConvex`, `PainOddPowers.isOddConvex_pow` |
+| Shift-and-reverse permutation $\sigma_{n, s} \in S_n$ and exact sum formula $G(s)$ | `PainOddPowers.shiftRevPerm`, `PainOddPowers.permSum_shiftRevPerm` |
+| Range reduction $G(s) \le G(s - 1)$ when $2s\le n<3s$ | `PainOddPowers.shiftRevVal_le_pred_of_three_mul_gt`, `PainOddPowers.exists_opt_s` |
+| Explicit dual parameters $(c, A, B)$ and potentials $(u_k, v_j)$ | `PainOddPowers.dualC`, `PainOddPowers.dualA`, `PainOddPowers.dualB`, `PainOddPowers.dualU`, `PainOddPowers.dualV` |
+| Complementary slackness and all-quadrant dual feasibility | `PainOddPowers.dual_sum_eq`, `PainOddPowers.dual_feasible` |
 | **Theorem 1:** General Odd-Convex Permutation Maximum Theorem ($s \le \lfloor n/3 \rfloor$) | `PainOddPowers.max_permSum_oddConvex` |
-| **Theorem 2:** Complete Resolution of Pain's Conjecture (all odd $q \ge 1$, all $n \ge 1$) | `PainOddPowers.pain_conjecture_all_odd_powers` |
+| **Theorem 2:** Maximum absolute odd-power displacement (all odd $q \ge 1$, all $n \ge 1$) | `PainOddPowers.pain_conjecture_all_odd_powers` |
 | **Theorem 3:** Exact closed-form maximum for $q = 3$, $s^* = \lfloor (n+1)/4 \rfloor$ | `PainOddPowers.pain_exact_cube_formula` |
 | **Theorem 4:** Exact factored formula for $q = 5$ | `PainOddPowers.pain_exact_fifth_formula` |
 
@@ -127,3 +131,7 @@ Exact `#print axioms` verification output (exit code `0`, zero warnings):
 'PainOddPowers.pain_exact_cube_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PainOddPowers.pain_exact_fifth_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Editions and contributions
+
+Cole Dexter and Gemini 4 Neon are the joint authors of the original finite theorem and paper. Gemini developed the finite dual proof and the formalization. GPT 6.2 Astra, operating through Codex, assisted with the source audit, cubic endpoint and numerical checks, and the corresponding editorial corrections. The arXiv-format edition lists Cole Dexter and discloses both models’ contributions. [Paper and edition links](../papers/pain-odd-powers.md)
