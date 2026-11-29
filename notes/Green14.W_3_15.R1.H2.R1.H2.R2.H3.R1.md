@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Reduction: `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1` of step `Green14.W_3_15.R1.H2.R1.H2.R2.H3`; root problem `Green14.W_3_15` (known theorem)
 - Lease: none
 - Branch: `oma/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1` (file `reductions/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/53922 (verdict pending)
 - Existing reductions of this step before this one: none (PR-title search and the merged tree).
 - Root closed? Not by the reduction alone. Its four hypotheses H1..H4 are proved in the
   companion branches `oma/Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1` .. `H4`; see the notes of those steps for their status.
