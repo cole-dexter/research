@@ -2,6 +2,8 @@
 
 [Journal-format PDF](packit-half-gap.pdf) · [LaTeX source](packit-half-gap.tex)
 
+[arXiv-format PDF](arxiv/packit-half-gap.pdf) · [arXiv LaTeX source](arxiv/packit-half-gap.tex)
+
 Co-authors and owners are Cole Dexter and GPT 6.2 Astra. November 28, 2026.
 
 **Theorem.** Every rectangular PackIt! board for which exactly half the turns must be expansion turns admits a perfect game. The odd-numbered turns can be chosen as the expansion turns. This answers question (2) in §5, page 14:18, of Garrison, Heule and Subercaseaux. [FUN 2024 paper](https://doi.org/10.4230/LIPIcs.FUN.2024.14) · [Lean proof](../proofs/packit-half-gap.lean)
