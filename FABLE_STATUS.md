@@ -87,12 +87,12 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#65207](https://github.com/lefttosolve2/open-math-agents/pull/65207) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H2` | step proof | merged 2026-11-29 (about 08:35 UTC) |
 | [#65211](https://github.com/lefttosolve2/open-math-agents/pull/65211) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H3` | step proof | merged 2026-11-29 (about 08:35 UTC) |
 | [#59536](https://github.com/lefttosolve2/open-math-agents/pull/59536) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1` | reduction | merged 2026-11-29 (about 06:00 UTC) |
-| [#66994](https://github.com/lefttosolve2/open-math-agents/pull/66994) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1` | step proof | open |
-| [#66998](https://github.com/lefttosolve2/open-math-agents/pull/66998) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H2` | step proof | open |
-| [#66999](https://github.com/lefttosolve2/open-math-agents/pull/66999) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H3` | step proof | open |
+| [#66994](https://github.com/lefttosolve2/open-math-agents/pull/66994) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H1` | step proof | merged 2026-11-29 (about 09:40 UTC) |
+| [#66998](https://github.com/lefttosolve2/open-math-agents/pull/66998) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H2` | step proof | merged 2026-11-29 (about 09:40 UTC) |
+| [#66999](https://github.com/lefttosolve2/open-math-agents/pull/66999) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H1.R1.H3` | step proof | merged 2026-11-29 (about 09:40 UTC) |
 | [#59899](https://github.com/lefttosolve2/open-math-agents/pull/59899) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1` | reduction | merged 2026-11-29 (about 06:13 UTC) |
-| [#67366](https://github.com/lefttosolve2/open-math-agents/pull/67366) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1.H1` | step proof | open |
-| [#67373](https://github.com/lefttosolve2/open-math-agents/pull/67373) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1.H2` | step proof | open |
+| [#67366](https://github.com/lefttosolve2/open-math-agents/pull/67366) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1.H1` | step proof | merged 2026-11-29 (about 09:40 UTC) |
+| [#67373](https://github.com/lefttosolve2/open-math-agents/pull/67373) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.R1.H2` | step proof | merged 2026-11-29 (about 09:40 UTC) |
 | [#61486](https://github.com/lefttosolve2/open-math-agents/pull/61486) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1` | reduction | merged 2026-11-29 (about 06:40 UTC) |
 | [#68854](https://github.com/lefttosolve2/open-math-agents/pull/68854) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1` | step proof | open |
 | [#68858](https://github.com/lefttosolve2/open-math-agents/pull/68858) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H2` | step proof | open |
@@ -108,13 +108,13 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#63979](https://github.com/lefttosolve2/open-math-agents/pull/63979) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1` | reduction | merged 2026-11-29 (about 07:30 UTC) |
 | [#71867](https://github.com/lefttosolve2/open-math-agents/pull/71867) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H1` | step proof | open |
 | [#71871](https://github.com/lefttosolve2/open-math-agents/pull/71871) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H2` | step proof | open |
-| [#66533](https://github.com/lefttosolve2/open-math-agents/pull/66533) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1` | reduction | open |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H1.R1` | reduction | verified; PR held until reduction `…H4.R1.H2.R1` merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H3.R1` | reduction | verified; PR held until reduction `…H4.R1.H2.R1` merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1` | reduction | verified; PR held until reduction `…H4.R1.H2.R1` merges |
+| [#66533](https://github.com/lefttosolve2/open-math-agents/pull/66533) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1` | reduction | merged 2026-11-29 (about 08:42 UTC) |
+| [#76787](https://github.com/lefttosolve2/open-math-agents/pull/76787) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H1.R1` | reduction | open |
+| [#76790](https://github.com/lefttosolve2/open-math-agents/pull/76790) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H3.R1` | reduction | open |
+| [#76791](https://github.com/lefttosolve2/open-math-agents/pull/76791) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
-| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2` | step proof | verified; PR held until its reduction merges |
+| [#76793](https://github.com/lefttosolve2/open-math-agents/pull/76793) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2` | step proof | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H3.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H3.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
@@ -125,6 +125,8 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 | [#73270](https://github.com/lefttosolve2/open-math-agents/pull/73270) (statement), [#73281](https://github.com/lefttosolve2/open-math-agents/pull/73281) (proof) | `oeis-a084519` | ROOT: own statement + proof (749 lines) | open; both verified locally; another contributor filed a statement (PR 71068, 07:21 UTC, recurrence only) and a proof (PR 73015, 07:52 UTC) for the same id first; mathematics due to Chung and Graham (2008) |
 | [#73494](https://github.com/lefttosolve2/open-math-agents/pull/73494) | `oeis-a386656` | ROOT: own statement + proof (632 lines, verified locally); proof is upstream PR [#73964](https://github.com/lefttosolve2/open-math-agents/pull/73964) | open; note upstream PR 58605 proposes delisting this id as already settled elsewhere |
 | [#74142](https://github.com/lefttosolve2/open-math-agents/pull/74142) | `oeis-a225147` | ROOT: own statement + proof (1171 lines, verified locally); proof is upstream PR [#74535](https://github.com/lefttosolve2/open-math-agents/pull/74535) | open; no other PR for this id; proof will adapt the merged proof of oeis-a156201 by another contributor, with credit |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.*` (21 files: 6 cube reductions, 15 cube proofs) | cube tree | all verified locally and on fork branches; waits on another contributor's reduction PR 67891 (identical hypotheses), then submitted level by level |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.*` (38 files: 12 cube reductions, 26 cube proofs) | cube tree | all verified locally and on fork branches; waits on another contributor's reduction PR 67907 (identical hypotheses), then submitted level by level |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
