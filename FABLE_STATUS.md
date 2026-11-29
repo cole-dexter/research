@@ -61,6 +61,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H1` | step proof | verified; PR held until reduction #55177 merges |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H4` | step proof | verified; PR held until reduction #55237 merges |
 | [#56078](https://github.com/lefttosolve2/open-math-agents/pull/56078) | `Green14.W_3_15.R1.H2.R1.H2.R1.H3` | step proof | open |
+| (pending) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H1` | step proof | awaiting upstream PR |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
