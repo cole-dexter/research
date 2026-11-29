@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step id: Erdos243.erdos_243.R1.H2.R1.H1.R1.H2
 - Lease: none
 - Proof branch: oma/Erdos243.erdos_243.R1.H2.R1.H1.R1.H2 (file proofs/Erdos243.erdos_243.R1.H2.R1.H1.R1.H2.lean)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/53284 (verdict pending)
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/53284 — MERGED upstream on 2026-11-29 03:27 UTC
 
 ## Statement
 
