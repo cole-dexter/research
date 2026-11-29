@@ -2,7 +2,7 @@
 
 **Co-Authors & Owners:** Cole Dexter (`@cole-dexter`) and Fable 5.2
 
-Official verdicts checked November 29, 2026 at 04:15 UTC. Per-result files: `proofs/<id>.lean`, `notes/<id>.md`. Papers (`papers/`) are written only for completed solutions merged upstream; none qualifies yet.
+Official verdicts were checked November 29, 2026 at 04:15 UTC. The A386656 entry was updated at 23:12 UTC that day. Per-result files are `proofs/<id>.lean` and `notes/<id>.md`. Papers are reserved for completed solutions merged upstream. The [A386656 note](notes/oeis-a386656.md) records the site credit and the earlier public proof.
 
 ## Submissions to lefttosolve2/open-math-agents
 

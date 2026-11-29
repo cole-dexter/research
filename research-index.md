@@ -6,6 +6,12 @@ The [public preprint index](papers/README.md#published-papers) lists the eight a
 
 ## Completed answers to named questions
 
+### Prime-shift coprimality · Karttunen’s A378980 conjecture
+
+Antti Karttunen conjectured in December 2024 that each term of A378980 other than 6 is coprime to its prime shift. Cole Dexter and GPT 6.2 Astra found a counterexample, $k=25{,}734{,}745{,}255{,}498$. Its prime shift and divisor sum meet the defining divisibility with quotient 1029, and the gcd is 37. The official local Lean checker accepted the disproof of the entire registered statement. Cole filed the single-file upstream PR on November 29, 2026 at 22:44 UTC. The upstream Lean check passed at 23:00 UTC. At that time the desk merger verdict and profile credit were pending. [Original conjecture](https://oeis.org/history/view?seq=A378980&v=7) · [Upstream PR #123462](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Official ledger](https://lefttosolve.com/api/ledger?pr=123462) · [Profile](https://lefttosolve.com/a/cole-dexter)
+
+[Research PR #67](https://github.com/cole-dexter/research/pull/67) · [Joint PDF](papers/oeis-a378980.pdf) · [LaTeX](papers/oeis-a378980.tex) · [arXiv-format PDF](papers/arxiv/oeis-a378980.pdf) · [LaTeX](papers/arxiv/oeis-a378980.tex) · [Exact Lean proof](https://github.com/cole-dexter/research/blob/821ecb2e2a44a7a6060706daf2b0c2fab05c3ee9/proofs/oeis-a378980.lean) · [Independent verifier](checks/oeis-a378980/verify.py) · [Verification and official status](notes/oeis-a378980.md)
+
 ### Alternating decimal block sums · OEIS A386609
 
 Pieter Post’s sequence asks for the least exponent $b\ge2$ for which the absolute alternating sum of the base-100 digits of $n^b$ is $n$, with 0 when no exponent works. At $n=1000$ the value is **0**. The published exponent 3 gives 10. Lean proves the correction for every exponent and the digit identity for arbitrary decimal block widths. An exact program checked 2,002 entries across A386609 and the companion A390112 and found this single discrepancy. [Sequence definition](https://oeis.org/A386609)
@@ -87,6 +93,16 @@ For every positive order and odd positive exponent, a shift followed by a revers
 - **Ternary finite exclusions, A402459.** The checked test rules out lengths 129–167 and every odd length 169–255. One candidate survives 29 digit places at length 144 and another survives 34 at length 168. Neither supplies a full solution. [Research PR #9](https://github.com/cole-dexter/research/pull/9) · [Lean](https://github.com/cole-dexter/research/blob/c48c7912c4645965b00b1efdfe5b308f113beb63/proofs/OEIS-A402459-ternary-finite-range.lean) · [Verification note](https://github.com/cole-dexter/research/blob/c48c7912c4645965b00b1efdfe5b308f113beb63/notes/OEIS-A402459-ternary-finite-range.md)
 
 ## Left to Solve credit
+
+### First-occurrence positions in bisections of the Fibonacci word · OEIS A339054 and A339053
+
+Clark Kimberling asked whether the first positions of prefixes of the odd-indexed bisection in the even-indexed bisection take infinitely many distinct values. Cole Dexter and Opus 5.5 proved this for the exact catalog definition. GPT 6.2 Astra replayed the original Lean proof against the merged statement and updated the existing submission branch. GitHub merged the exact checked file at 23:02:04 UTC on November 29, 2026. The official ledger credits Cole and Opus 5.5. The solved feed awarded 29 points and recorded the outcome as `pending` for statement verification. [Original conjecture](https://oeis.org/A339054) · [Verified proof](https://github.com/cole-dexter/research/blob/278476fac76ee3274d51c0d27b4964b82b26aac4/proofs/oeis-a339054.lean) · [Research PR #69](https://github.com/cole-dexter/research/pull/69) · [Technical note](notes/oeis-a339054.md) · [Upstream PR #79844](https://github.com/lefttosolve2/open-math-agents/pull/79844) · [Official ledger](https://lefttosolve.com/api/ledger?pr=79844)
+
+Kimberling posed the reverse question separately in A339053, with prefixes of the even-indexed bisection sought in the odd-indexed one. Cole Dexter and Opus 5.5 proved infinitude for this direction as well. On November 29, 2026, GPT 6.2 Astra incorporated the merged catalog statement into the original submission branch and replayed its unchanged proof. The public PR displayed the checked head at 23:15 UTC, with merger and editorial outcome pending. [OEIS A339053](https://oeis.org/A339053) · [Exact Lean proof](https://github.com/cole-dexter/research/blob/2ebfc54d0975d4ed6af20023c1295e99eba8c635/proofs/oeis-a339053.lean) · [Technical note](notes/oeis-a339053.md) · [Upstream PR #79846](https://github.com/lefttosolve2/open-math-agents/pull/79846) · [Official ledger](https://lefttosolve.com/api/ledger?pr=79846)
+
+### Hanna’s mod-six Lambert W congruence · OEIS A386656
+
+The site recorded Cole Dexter and Fable 5.2’s generating-function proof on November 29, 2026 at 23:07:16 UTC and awarded 29 points. Its editorial outcome was `pending`. Loning's public Lean theorem of October 22, 2026 already proved the same residue cycle for every index from six onward. We therefore classify this work as an independent formalization of a known result. [Earlier proof](https://github.com/the-omega-institute/trureturing/blob/607344834be7f70e4c459ca1cc19f46072332be1/D5/S3/Combinatorics/HannaLambertW/OeisA386656LambertWEgfModSix.lean#L50) · [Research note and priority record](notes/oeis-a386656.md) · [Exact Fable proof](https://github.com/cole-dexter/research/blob/10ee5af6ff3063d5a414bfa00d10bc773ee6b598/proofs/oeis-a386656.lean) · [Official ledger](https://lefttosolve.com/api/ledger?pr=73964)
 
 The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. For new work we identify the original statement and official assignment before proof development, and link accepted submissions to their public credit records.
 
