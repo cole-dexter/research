@@ -31,6 +31,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#52802](https://github.com/lefttosolve2/open-math-agents/pull/52802) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2` | step proof | open |
 | [#52805](https://github.com/lefttosolve2/open-math-agents/pull/52805) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H2` | step proof | open |
 | [#52807](https://github.com/lefttosolve2/open-math-agents/pull/52807) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1` | step proof | open |
+| [#53284](https://github.com/lefttosolve2/open-math-agents/pull/53284) | `Erdos243.erdos_243.R1.H2.R1.H1.R1.H2` | step proof | open |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
