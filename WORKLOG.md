@@ -28,3 +28,4 @@
 | Worker 1 (#1) | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | 3-way Reduction (`R1`) | **PR OPEN** ([#51003](https://github.com/lefttosolve2/open-math-agents/pull/51003)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
 | Worker 2 (#1) | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Reduction (`R1`, 5 pts) | **PR OPEN** ([#49303](https://github.com/lefttosolve2/open-math-agents/pull/49303)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
 | Worker 1 (#2) | `Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H2` | **Full Proof** (6 pts) | **READY FOR PR** (`oma/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H2`), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
+| Worker 2 (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2` | Reduction (`R1`, 10 Fermat layers) | **READY FOR PR** (`oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R2.H2.R1`), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |

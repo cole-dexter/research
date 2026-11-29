@@ -1,0 +1,142 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Perfect rectangular PackIt! games with half the turns expanded},
+  pdfauthor={Cole Dexter and GPT 6.2 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\newcommand{\Pack}{\textit{PackIt!}}
+\title[Rectangular PackIt! games]{Perfect rectangular PackIt! games\\ with half the turns expanded}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\thanks{Cole Dexter and GPT 6.2 Astra are the co-authors and owners of this work.}
+\date{November 28, 2026}
+\keywords{Rectangle tilings, equal-sum partitions, packing games}
+\begin{document}
+\begin{abstract}
+On turn $t$ of \Pack, a player places a rectangle of area $t$ or $t+1$
+on a rectangular grid. We prove that every board on which a perfect game
+requires exactly half the turns to use the larger area admits such a game.
+The odd turns can always use the larger area. The construction partitions
+two copies of the integers $1,\ldots,s$ into equal-sum rows and then doubles
+one dimension of the tiling. It answers a question of Garrison, Heule and
+Subercaseaux and has been verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{The half-expansion question}
+On a positive $m\times n$ grid, a move places an axis-aligned rectangle
+of positive integer side lengths. Its area on turn $t$ is either $t$ or
+$t+1$. Rectangles must lie inside the board and have disjoint interiors.
+A game is \emph{perfect} when the rectangles cover every cell. A turn
+using area $t+1$ is an \emph{expansion turn}.
+
+Write $A=mn$ and $T_j=j(j+1)/2$. In a perfect game with $j$ turns the
+area lies between $T_j$ and $T_j+j=T_{j+1}-1$. These intervals partition
+the nonnegative integers. Thus the unique $K$ satisfying
+$T_K\le A<T_{K+1}$ is the required number of turns and the gap
+$\gamma=A-T_K$ is the required number of expansions.
+Garrison, Heule and Subercaseaux ask whether $2\gamma=K$ suffices for a
+perfect packing on every rectangle \cite[\S5, question (2)]{ghs}.
+
+\begin{theorem}\label{thm:main}
+If $2\gamma=K$, the $m\times n$ board admits a perfect game. Its
+expansion turns can be taken to be exactly the odd turns.
+\end{theorem}
+
+Put $s=\gamma$. Then $K=2s$ and
+\[
+ A=T_{2s}+s=2s(s+1).
+\]
+Since $A>0$, we have $s>0$. Choosing expansions on the odd turns
+prescribes the areas $2,2,4,4,\ldots,2s,2s$. The main issue is fitting
+that one list of areas into every rectangular factorization of $2s(s+1)$.
+
+\section{A partition into rows}
+\begin{lemma}\label{lem:rows}
+Let $s,k,L$ be positive integers with $kL=s(s+1)$ and $L\ge s$.
+The multiset containing two copies of each integer $1,\ldots,s$
+can be partitioned into $k$ rows, each of sum $L$.
+\end{lemma}
+\begin{proof}
+For an integer interval $[a,b]$, match each $i$ in its first copy
+to $a+b-i$ in its second. This gives $b-a+1$ pairs of sum $a+b$.
+We use strong induction on $s$.
+
+\smallskip\noindent\emph{Case $L=s$.}
+Use the two copies of $s$ as singleton rows. The doubled interval
+$[1,s-1]$ supplies $s-1$ pairs of sum $s$, including zero pairs when
+$s=1$. This gives $s+1=k$ rows.
+
+\smallskip\noindent\emph{Case $s<L\le 2s$.}
+Put $r=L-s-1$, so $0\le r<s$. Pair the doubled interval $[r+1,s]$.
+Its endpoints sum to $L$, and it supplies $s-r$ rows. The remaining
+entries are two copies of $[1,r]$ and have total
+\[
+ r(r+1)=\bigl(k-(s-r)\bigr)L.
+\]
+If $r=0$, the rows already exhaust the multiset. Otherwise the residual
+row count is positive, and $L\ge r$, so induction supplies the rest.
+
+\smallskip\noindent\emph{Case $L>2s$.}
+The area equation gives $k<(s+1)/2$, hence $2k\le s$. Set $r=s-k$.
+The doubled interval $[r+1,s]$ gives $k$ pairs of sum $P=r+1+s$.
+The remaining entries have total $r(r+1)=k(L-P)$. Since $r\ge k>0$,
+the new width $L-P=r(r+1)/k$ is at least $r$. Induction partitions
+these entries into $k$ rows of width $L-P$. Append one pair to each
+row to reach width $L$.
+\end{proof}
+
+\section{A tiling in chronological order}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At least one side of the board is even. Halve an even side and orient
+the result as $k$ rows of length $L$, with $k\le L$. This half-board
+has area $s(s+1)$. If $L<s$, its area would be strictly smaller than
+$s^2$, so $L\ge s$. Lemma~\ref{lem:rows} supplies the bar lengths for the
+$k$ rows. Lay the bars end to end in each row. Every cell of the half-board
+is covered once.
+
+Double the dimension previously halved, restoring the original board.
+Each bar of length $i$ becomes a rectangle of area $2i$, whichever
+dimension was doubled. The rectangles still cover each cell exactly
+once. Place the two rectangles of area $2i$ at turns $2i-1$ and $2i$,
+in increasing order of $i$. The first turn of each pair expands and the
+second uses its ordinary area. This is a perfect game.
+\end{proof}
+
+\begin{example}
+On a $6\times10$ board, $K=10$ and $\gamma=5$. Halve the height and
+fill the three rows of width ten with
+\[
+ (5,5),\qquad (4,3,2,1),\qquad (4,3,2,1).
+\]
+Restoring height two to each row gives precisely two rectangles of
+every even area from 2 through 10.
+\end{example}
+
+\section*{Formal verification}
+The archived source \cite{formal} proves
+\texttt{PackIt.half\_gap\_perfect} for arbitrary positive side lengths.
+Its conclusion requires an ordered legal move list of length $K$ with
+exactly one covering rectangle at each board cell and zero coverings
+outside. The source also proves the triangular characterization of $K$
+and Lemma~\ref{lem:rows}. Lean 4.33.1 checks the file with its standard
+library. The general classification of rectangular boards for other
+values of $\gamma$ remains open.
+
+\begin{thebibliography}{9}
+\bibitem{ghs} T. Garrison, M.~J.~H. Heule and B. Subercaseaux,
+\emph{PackIt!\!: Gamified Rectangle Packing}, 12th International
+Conference on Fun with Algorithms, LIPIcs \textbf{291} (2024),
+14:1--14:19. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.14}{doi:10.4230/LIPIcs.FUN.2024.14}.
+\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Perfect rectangular
+PackIt! games with half the turns expanded}, Lean source and verification
+note (2026).
+\href{https://github.com/cole-dexter/research/blob/d0d8cf29ae1dede08e41647f43ade880deb30bf4/proofs/packit-half-gap.lean}{Formal proof} and
+\href{https://github.com/cole-dexter/research/blob/d0d8cf29ae1dede08e41647f43ade880deb30bf4/notes/packit-half-gap.md}{verification note}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,19 @@
+
+/-- Every packed base-2^64 residue is in the canonical representative range. -/
+def reducedDigits : Nat → Nat → Bool
+  | 0, a => a == 0
+  | n+1, a => ((a &&& (2^64-1)) < prime) && reducedDigits n (a >>> 64)
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+theorem canonical_inputs :
+    reducedDigits 3561 k7terms = true ∧ reducedDigits 1780 p7 = true ∧
+    reducedDigits 1781 q7 = true ∧ reducedDigits 1780 u7 = true ∧
+    reducedDigits 1780 v7 = true := by decide +kernel
+
+theorem no_coefficient_carry :
+    2 * 1781 * 65521^2 + 65521 < (2^64 : Nat) := by decide +kernel
+
+theorem prime_trial_divisions :
+    256^2 > prime ∧
+    ((List.range 254).all (fun i => prime % (i+2) != 0)) = true := by decide +kernel
