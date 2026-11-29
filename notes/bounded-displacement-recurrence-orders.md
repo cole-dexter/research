@@ -42,7 +42,7 @@ Its output is 38,307 modulo 65,521. To regenerate a proposed certificate with Nu
 
 The width-seven arithmetic module is self-contained in Lean 4.33.1 with its standard library. It packs all 16,384 mask coordinates in base $2^{24}$. Its 24 linked checkpoint theorems verify all 3,561 output residues of the packed transfer starting from the boundary state, comparing both the outputs and the frontier passed to the next block. A second packing in base $2^{64}$ holds the term list and the coefficients of $P,Q,U,V$. Kernel reduction verifies the modular product congruence, the Bézout identity $UP+VQ=1$ over the prime field, the degree and digit bounds, the numeric no-carry bound for 64-bit coefficient lanes, and trial-division residues through the square root of the modulus. The packed sequence and $P,Q$ values also agree byte-for-byte with the term generator and the text certificate when encoded as little-endian 64-bit residues. [Arithmetic module](../proofs/BoundedDisplacementSeven.lean)
 
-The Mathlib theorem `BoundedDisplacement.hankel_kernel_trivial` proves over any field that the degree, Padé congruence and coprimality conditions force every vector in the kernel of the actual coefficient Hankel matrix to vanish. It invokes the auxiliary polynomial lemma `no_short_hankel_relation`. The paper supplies the correspondence between permutations and the transfers, the interpretation of the packed arithmetic as field identities, and the linear-algebra deduction of exact rational recurrence order. The arithmetic at widths eight and nine was independently checked by the two C++ transfers and the C++ verifier. [Polynomial theorem](../proofs/BoundedDisplacementHankel.lean)
+The Mathlib theorem `BoundedDisplacement.pade_lower_bound_on_rational_order` takes a reduced Padé certificate over a finite field and a matching prefix of an integer sequence generated modulo that field by an injective finite-state transfer. It proves the degree lower bound for rational recurrences beginning at any finite index. The proof constructs a right inverse from trivial finite-field kernel, transports the determinant through the integer matrix, and repeats the modular observation window past the recurrence onset. The file also verifies the paper’s backward-recursion argument under a rational recurrence with nonzero constant coefficient. Instantiating every hypothesis at width seven still requires connecting the packed-lane computation to the mask transfer and interpreting the packed arithmetic as polynomial identities over the field. Widths eight and nine use the two C++ transfers and the independent verifier. [Hankel and rational-order proof](../proofs/BoundedDisplacementHankel.lean)
 
 Run `LEAN_NUM_THREADS=1 lean -M 7200 proofs/BoundedDisplacementSeven.lean` in the repository root using Lean 4.33.1. To check the field-generic theorem, use `lake env lean /absolute/path/to/proofs/BoundedDisplacementHankel.lean` from a Mathlib checkout with the dependencies built. We used commit `0df444a360eaa60ab8c11dca51a86af692955474`. [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
 
@@ -51,4 +51,28 @@ The generated width-seven Lean file has SHA-256 `890fa2be50ab952c17c7883d06f96e7
 ```sh
 (cd "$src" && python3 generate_lean.py "$build/terms7" "$build/seven.lean")
 cmp "$build/seven.lean" proofs/BoundedDisplacementSeven.lean
+```
+
+The all-width bijection `closedWalkEquivDerangement` and its cardinality theorem identify closed paths of the single-row bitmask transfer with bounded-displacement derangements. The Lean 4.33.1 axiom audit for both theorems reports `propext`, `Classical.choice` and `Quot.sound`. [Walks and permutations](../proofs/BoundedDisplacementWalks.lean)
+
+
+The executable recurrence `transferCount k target n start` counts legal words by summing over first letters. At depth zero it tests equality with the target mask. The theorem `transferCount_eq_derangements` identifies its boundary-to-boundary value with the count of bounded-displacement derangements for all orders and widths. This theorem has the same three-axiom audit as the walk bijection. [Dynamic program and counting theorem](../proofs/BoundedDisplacementDP.lean)
+
+`rowOperator_injective` proves injectivity on the full finite mask space at positive width. `iterate_rowOperator_count` identifies its iterates with the natural-number recurrence after reduction in a field. `derangement_pade_lower_bound` combines these results with the rational Hankel bound. Its certificate inputs refer directly to counts of bounded-displacement permutations. [Mask operator](../proofs/BoundedDisplacementInjective.lean) · [Derangement order theorem](../proofs/BoundedDisplacementOrder.lean)
+
+To replay the five all-width modules, set `MATHLIB_DIR` to the absolute path of a checkout of the pinned Mathlib commit with its dependencies built. Starting in the research repository, the following commands put the compiled local modules in a temporary directory on Lean's search path.
+
+```sh
+set -eu
+module_dir=$(mktemp -d)
+mathlib_path=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
+lean_bin=$(cd "$MATHLIB_DIR" && lake env which lean)
+(
+  cd proofs
+  export LEAN_PATH="$module_dir:$mathlib_path"
+  for suffix in Walks DP Injective Hankel Order; do
+    module="BoundedDisplacement$suffix"
+    "$lean_bin" -DwarningAsError=true -o "$module_dir/$module.olean" "$module.lean"
+  done
+)
 ```
