@@ -2,6 +2,8 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-29 08:14 | oeis-a229487 | SOLVED, re-verified, NO competing PR at check time | oma/oeis-a229487 | owner to open now | proofs/oeis-a229487.lean, notes/oeis-a229487.md |
+| 2026-11-29 08:08 | oeis-a274397 | DISPROVED (ACCEPTED; faithful, Hasler density conjecture false), lost race: CydeWeys #73933 Disprove oeis-a274397 opened minutes later than our push but before any PR of ours | oma/oeis-a274397 | not first | |
 | 2026-11-29 07:50 | oeis-a330155 | ACCEPTED, but SECOND: CydeWeys PR #70114 (Prove oeis-a330155, 07:05 UTC) also passes the checker | oma/oeis-a330155 | not first | proofs/oeis-a330155.lean, notes/oeis-a330155.md |
 | 2026-11-29 07:41 | oeis-a368235 | ACCEPTED (chunk7), SECOND: CydeWeys PR #69932 (07:02 UTC) valid | oma/oeis-a368235 | not first | |
 | 2026-11-29 07:43 | mo-311217 | ACCEPTED (chunk4), SECOND: CydeWeys PR #66657 (06:01 UTC) valid | oma/mo-311217 | not first | |
