@@ -3,8 +3,8 @@
 \usepackage{lmodern,amsmath,amssymb,booktabs}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks]{hyperref}
-\addtolength{\textheight}{2\baselineskip}
-\addtolength{\topmargin}{-\baselineskip}
+\addtolength{\textheight}{5\baselineskip}
+\addtolength{\topmargin}{-2.5\baselineskip}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Aut}{\operatorname{Aut}}
@@ -17,7 +17,7 @@
 \hypersetup{pdftitle={Counting palindromic Hamiltonian words in the symmetric group on four letters},pdfauthor={Cole Dexter}}
 \begin{document}
 \begin{abstract}
-There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ whose successive partial products, including the identity, exhaust the group. They form $31{,}838{,}984$ orbits under group automorphisms. These counts answer two questions of Peter Kagey. We derive a subset recurrence over any finite group, evaluate it for $S_4$, and reproduce the result by an independent search that grows the walk from its middle edge. A Lean formalization proves the recurrence and its specialization to the 23-step problem. Two C++ programs supply the numerical evaluation.
+There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ whose successive partial products, including the identity, exhaust the group. They form $31{,}838{,}984$ orbits under group automorphisms. These counts answer two questions of Peter Kagey. We derive a subset recurrence over any finite group, evaluate it for $S_4$, and reproduce the result by an independent search that grows the walk from its middle edge. A Lean certificate evaluates the recurrence and proves both cardinalities. Two independent C++ enumerations agree on the count for each terminal cycle type.
 \end{abstract}
 \maketitle
 
@@ -97,14 +97,16 @@ An automorphism fixing a word fixes its partial products. For a Hamiltonian word
 For completeness, automorphisms of $S_4$ preserve the transpositions, since among nonidentity involutions only transpositions have centralizer order four. Regard the transpositions as edges of the complete graph on four points. Two such edges meet if and only if their distinct transpositions fail to commute. Three pairwise intersecting edges form either a star or a triangle. The three transpositions of a star generate $S_4$, whereas a triangle generates a subgroup fixing the fourth point. Thus every automorphism permutes the four stars. Each transposition is determined as the common edge of two stars, so this action is faithful. There are at most $24$ automorphisms, and conjugation supplies $24$ because the center is trivial. Dividing the total by $24$ gives the second assertion of Theorem~\ref{thm:total}.
 
 \section{Verification and reproduction}
-The archive~\cite{archive} contains both C++20 programs, their full output, and the Lean~4 sources. The Lean development characterizes the words of Proposition~\ref{prop:rec} by their step lists and visited vertices, proves the recurrence and its specialization to $S_4$, and proves the translation and automorphism identities used in the subset algorithm. It also proves the trivial-stabilizer assertion and the order of $\Aut(S_4)$. The orbit quotient is expressed in Lean as the same finite sum divided by $24$. The evaluation yielding the two tables was performed by the two C++ implementations outside the Lean kernel. The archive includes exact build and replay commands.
+The Lean development~\cite{archive,certificate} characterizes the words of Proposition~\ref{prop:rec} by their step lists and visited vertices. A certificate records $295{,}796$ recurrence states. For each nonbase state the checker verifies the complete list of eligible outer letters. Each such letter refers to an earlier state, whose visited set and endpoints agree after the recorded symmetry, allowing the endpoints to be reversed. The checker verifies the one-letter base cases and the sum of the child counts. Induction in table order therefore identifies every stored value with the count in~\eqref{eq:rec}.
+
+The four full-group states give the per-terminal values in Table~\ref{tab:terminal}. Weighting them by their conjugacy class sizes proves the first count in Theorem~\ref{thm:total}. The free action and $|\Aut(S_4)|=24$ give the cardinality of the actual orbit quotient. In the generated module \texttt{PacketAll}, the Lean kernel checks both decimal equalities, named \texttt{s4\_hamiltonian\_decimal} and \texttt{s4\_orbit\_decimal}. The two C++20 programs provide independent computational checks. The middle-edge enumeration additionally gives Table~\ref{tab:middle}, which refines the totals by the middle letter. The archive includes source, output and replay instructions.
 
 \section*{Disclosure of AI assistance}
 Cole Dexter directed the research and is the human author of this edition.
 OpenAI's GPT 6.2 Astra contributed original mathematical reasoning for the
 two enumerations and the automorphism argument, implemented the two counting
 programs in separate agent runs, compared their outputs, developed the Lean
-proofs, and drafted and revised the manuscript. The two computations are
+proofs and the numerical certificate, ran the kernel checks, and drafted and revised the manuscript. The two computations are
 independent implementations developed with the same AI system. The scope of
 the Lean checks and of the numerical evaluations is specified in the preceding
 section. The joint repository edition credits Cole Dexter and GPT 6.2 Astra
@@ -118,5 +120,8 @@ Mathematics Stack Exchange, June 13, 2020.
 \bibitem{archive}
 C. Dexter and GPT 6.2 Astra, \emph{Palindromic Hamiltonian words in the symmetric group on four letters}, computational and formal proof archive.
 \href{https://github.com/cole-dexter/research/blob/45f9e3a3bbc1d4d752535377cdea5f56e67d647f/notes/palindromic-hamiltonian-s4.md}{Versioned sources, outputs, and reproduction instructions}.
+\bibitem{certificate}
+C. Dexter and GPT 6.2 Astra, \emph{Numerical certificate for palindromic Hamiltonian words and their automorphism orbits in $S_4$}.
+\href{https://github.com/cole-dexter/research/blob/main/proofs/palindromic-hamiltonian/certificate/README.md}{Certificate sources and replay instructions}.
 \end{thebibliography}
 \end{document}
