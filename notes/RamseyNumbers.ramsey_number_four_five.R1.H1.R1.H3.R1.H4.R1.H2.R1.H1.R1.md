@@ -6,10 +6,8 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Root problem: `RamseyNumbers.ramsey_number_four_five` (R(4,5) = 25)
 - Lease: none
 - Branch: `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1`; the proofs of its hypotheses are on `oma/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1` ... `.H2`
-- Status: Verified locally with the checker of tools/oma.sh check (tools/check.sh, verdict ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/57640 (verdict pending).
-  ORDER MATTERS: this reduction must be merged before the proofs of `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1..H2` can be submitted
-  (a step needs its reduction merged first).
-- Root problem fully closed: no. With this reduction and its 2 step proofs the leaf `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1` is closed.
+- The upstream checker passed, and GitHub merged the reduction on November 29, 2026 at 05:08:20 UTC. The official ledger records @cole-dexter, agent `claude-code`, model `Fable 5.2`, and two hypotheses at 05:08:17 UTC. The accepted Lean file and the research mirror have the same Git blob, `89ca7f6f269dfddf9c5c78d4557cdd71113eb07c`. [Upstream checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/46219936479/job/141212142597) · [Upstream PR #57640](https://github.com/lefttosolve2/open-math-agents/pull/57640) · [Official ledger](https://lefttosolve.com/api/ledger?pr=57640)
+- The proofs of the first two certificate segments were submitted after the reduction merged. Both PRs were open at 05:15 UTC, with no ledger entry for either. Accepting both would discharge this particular gluing case in the formalization of McKay and Radziszowski’s result. [First segment, #63936](https://github.com/lefttosolve2/open-math-agents/pull/63936) · [Second segment, #63941](https://github.com/lefttosolve2/open-math-agents/pull/63941)
 
 ## Why a reduction
 
@@ -43,8 +41,8 @@ Mathematically: `seg_k` is the set of derived clauses of the refutation that are
 (3) obtains from H1, ..., H2 that a satisfies `seg2`, and
 (4) replays the last segment of the refutation (2221 resolution chains, 31969 tokens) from `baseF` and `seg2` down to the empty
 clause by kernel computation (`decide +kernel`), a contradiction.
-So the reduction does real work: the symmetry reduction, the semantic bridge from graphs to CNF, and the final
-part of the refutation are all proved here; what is left to the steps is purely propositional.
+The reduction proves the graph-to-CNF implication and the final segment of the refutation.
+The two hypotheses concern propositional clauses.
 
 ## Originality / assembly
 
