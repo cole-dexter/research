@@ -11,7 +11,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Tauto
 
 /-!
-# Complete Resolution of Meng's Conjecture 10 and the d = 4 Case of Meng's Conjecture 4
+# Meng's multiplier bound by dimension and the four-dimensional cube-free bound
 
 In "On Cube-Free Problems" (Electronic Journal of Combinatorics 33(1), 2026, #P1.16;
 arXiv:2311.12318), Yuchen Meng studied projective d-cube-free subsets of Z_N (where d | N),
@@ -19,7 +19,8 @@ conjecturing that every d-cube-free subset A of Z_N satisfies |A| <= (d - 1) N /
 To attack Conjecture 4, Meng proposed Conjecture 10: every {x, 2x, ..., (d - 1)x}-free subset A
 of Z_N (with d | N) satisfies |A| <= (d - 1) N / d.
 
-We completely resolve Conjecture 10 for every integer d >= 2, and establish Conjecture 4 for d = 4:
+This file tests the multiplier condition at all x, including zero. For Meng's nonzero-x
+family in §4.1, see MengCubeFreeSupplement.lean. The principal statements here are:
 1. For d = 4 and EVERY positive integer N (not even requiring 4 | N), every {x, 2x, 3x}-free
    subset A of ZMod N satisfies 4 * |A| <= 3 * N.
 2. Consequently, for EVERY positive integer N, every 4-cube-free subset A of ZMod N satisfies
@@ -29,16 +30,22 @@ We completely resolve Conjecture 10 for every integer d >= 2, and establish Conj
    Pulling back along ZMod (t * N) -> ZMod N yields infinitely many such N with a strictly
    positive density excess over (d - 1) / d.
 4. At (d, N) = (5, 40), the explicit subset A = ZMod 40 \ {0, 4, 12, 20, 24, 28, 36} of size 33
-   gives the minimal counterexample (33 > 32 = 4 * 40 / 5).
+   gives a counterexample (33 > 32 = 4 * 40 / 5). The minimum modulus is checked separately.
 
-Co-authors and owners: Cole Dexter and Gemini 4 Neon.
+The witness at (5,40), its separating cube, and its lifts to multiples of 40 appeared in
+@hypnopump's July 26, 2026 refutation:
+https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559
+The all-dimension constructions use finite cyclic versions of the valuation classes in
+J. Chapman, Lemma 3.3, https://doi.org/10.4064/aa190421-11-3.
+
+Co-authors and owners of this primary proof: Cole Dexter and Gemini 4 Neon.
 -/
 
 namespace MengCubeFree
 
 open scoped BigOperators
 
-/-! ## Definitions matching Meng (E-JC 33(1), 2026, #P1.16) -/
+/-! ## Projective cubes and the all-generator multiplier condition -/
 
 /-- A subset `A ⊆ ZMod N` is `{x, 2x, ..., (d-1)x}`-free if no `x ∈ ZMod N` has
 all of `1*x, 2*x, ..., (d-1)*x` in `A`. -/
@@ -785,7 +792,7 @@ theorem card_le_three_fourths_of_cubeFree_four {N : ℕ} [NeZero N]
 
 /-! ## Part 2: Complete Refutation of Meng's Conjecture 10 for EVERY `d ≥ 5` -/
 
-/-- Minimal concrete counterexample at `(d, N) = (5, 40)`:
+/-- The July 2026 counterexample of @hypnopump at `(d, N) = (5, 40)`:
 `A = ZMod 40 \ {0, 4, 12, 20, 24, 28, 36}` is `{x, 2x, 3x, 4x}`-free and has size `33 > 32`. -/
 def counterexample40 : Finset (ZMod 40) :=
   Finset.univ \ ({0, 4, 12, 20, 24, 28, 36} : Finset (ZMod 40))
