@@ -2,6 +2,7 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-29 07:50 | oeis-a330155 | SOLVED (ACCEPTED, re-verified) | oma/oeis-a330155 | to be opened by owner | proofs/oeis-a330155.lean, notes/oeis-a330155.md |
 
 ## Skipped (open PR by someone else at check time)
 oeis-a268593 (#62483), mo-224787 (#62563, #62184), oeis-a230549 (#63940), oeis-a127069 (#57213, #63158),
@@ -34,3 +35,10 @@ Cloud brief and chunks: fork branch opus-lane/targets (CLOUD_BRIEF.md, chunk4..9
 - mse-3219050 (2^n - n and 2^n + n both prime only for n = 3, 9): n = 3 mod 6 forced, but no covering
   system (n = 171, 441, ... have no prime factor below 2000), so it stays open.
 - oeis-a287799: no counterexample up to 3e5.
+
+## Formalization concerns reported by workers
+- oeis-a306261: as formalized equivalent to binary Goldbach (k is free, so p | (2n-2k+1)(2n+2k-1) is automatic).
+- oeis-a242482: A242481(n) is always in {0,1,2}; the claim fails exactly when n is odd >= 3 with n | sigma(n),
+  so main is equivalent to the nonexistence of odd multiply-perfect numbers (far beyond the OEIS remark).
+- oeis-a064591: the right-hand condition forces n = 2^a p (Mersenne) or n = 4m with m odd perfect, so the
+  equivalence implies there are no odd perfect numbers.
