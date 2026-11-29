@@ -1,0 +1,116 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp thirty-place exclusion test for ternary square shifts},pdfauthor={Cole Dexter and GPT 6.2 Astra}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title[A thirty-place exclusion test]{A sharp thirty-place exclusion test for ternary square shifts}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\date{November 29, 2026}
+\keywords{Ternary digits, square shifts, Lucas certificates, exhaustive verification}
+\thanks{Cole Dexter and GPT 6.2 Astra are co-authors and joint owners of this work.}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+A positive square written in ternary using only the digits $0,1$ increases by $(3^L-1)/2$ when one is added to each of its $L$ digits. We rule out a square result for every $129\le L\le167$ and every odd $169\le L\le255$. Together with the earlier verification through $128$, this covers all lengths through $167$ and all odd lengths through $255$. In each of the 83 new rows, the lowest 30 ternary positions suffice to reject every parity-compatible candidate in a divisor window. A candidate at length $144$ needs all 30 positions, and a candidate at length $168$ first fails at position $35$. The interval exhaustion and all primality certificates are verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Lengths covered by the theorem}
+Neupane's OEIS entry \cite{oeis} asks whether a positive square containing only ternary digits $0,1$ can stay square when every digit increases by one. The entry reports a search through $16$ digits. Park derived a factor-pair reduction \cite{reduction}, and Open Math Agents contributors verified the bound through $128$ digits \cite{prior}. Our finite proof treats the set
+\[
+ \mathcal L=\{129,\ldots,167\}\ \cup\ \{169,171,\ldots,255\}.
+\]
+Write $R_L=(3^L-1)/2$. A \emph{candidate} at length $L$ is a triple of natural numbers $(d,e,x)$ with
+\begin{equation}\label{eq:window}
+d>0,\qquad de=R_L,\qquad e=d+2x,\qquad R_L<6d^2,\qquad 4d^2\le R_L.
+\end{equation}
+The units digit has position one.
+
+\begin{theorem}\label{thm:range}
+For each $L\in\mathcal L$, every candidate at length $L$ gives a digit $2$ in one of the lowest $30$ positions of $x^2$. No positive ternary square of such a length using only $0,1$ can become a square after its digits increase by one.
+\end{theorem}
+
+\begin{proof}[Reduction to candidates]
+Suppose the digit shift maps $x^2$ to $y^2$. It adds $R=R_L$, so $d=y-x$ and $e=y+x$ satisfy $de=R$ and $e=d+2x$. The leading digit of $x^2$ is $1$ and each digit is at most $1$. Consequently $2R+1=3^L\le3x^2$ and $x^2\le R$. For $t=e/d\ge1$, the function
+\[
+\frac{x^2}{R}=\frac{(t-1)^2}{4t}=\tfrac14(t+t^{-1}-2)
+\]
+increases with $t$. Its values at $t=4$ and $t=6$ are respectively $9/16<2/3$ and $25/24>1$. Hence $4d<e<6d$, so the pair lies in the widened window \eqref{eq:window}. The exhaustive certificate below proves the first assertion of the theorem and therefore the second.
+\end{proof}
+
+\section{Certificate of complete enumeration}
+For each $L\in\mathcal L$ the archive \cite{lean} supplies a list of prime factors of $R_L$ with multiplicities. The Cunningham tables \cite{cunningham} provided factor hints for $3^L-1$. FactorDB and FLINT assisted in finding auxiliary factorizations \cite{factoring}. Verification checks the product against $(3^L-1)/2$ and certifies the primality of every listed factor.
+
+The primality proof uses the Lucas criterion recursively in the form of a Pratt certificate \cite{pratt}. Given $p>100$, the data provide a positive integer $a$ and a complete factorization of $p-1$. The verifier proves primality recursively for its factors, then checks
+\[
+ a^{p-1}\equiv1\pmod p,\qquad a^{(p-1)/q}\not\equiv1\pmod p
+\]
+for every prime divisor $q$ of $p-1$. A formally verified repeated-squaring function evaluates the powers. The multiplicative order of $a$ modulo $p$ must be $p-1$, and Lucas's criterion gives primality. For $p\le100$ primality is decided directly. All 421 distinct repunit primes are covered by a dependency tree containing 1,688 modular certificates and 25 directly tested primes.
+
+Set $\ell=1+\lfloor\sqrt{R/6}\rfloor$ and $h=\lfloor\sqrt{R/4}\rfloor$. The integer divisors in \eqref{eq:window} are precisely those in $[\ell,h]$. The checker branches on the inclusion of each prime occurrence in the divisor. At a node, let $v$ be the product selected so far and $u$ the product still unassigned. Every descendant divisor lies between $v$ and $vu$. If $v>h$ or $vu<\ell$ the node is discarded. At a leaf, set $d=v$ and $e=R/d$. A parity mismatch removes the leaf. Otherwise the checker tests $((e-d)/2)^2$ for the forbidden digit.
+
+\begin{lemma}\label{lem:exhaust}
+If the root check succeeds at depth $k$ with a prime list of product $R$, each parity-compatible divisor in the interval has a digit $2$ in the lowest $k$ positions of its candidate square.
+\end{lemma}
+\begin{proof}
+Given an interval divisor $d_0$, at a node with current product $v$ keep a remaining quotient $t$ with $d_0=vt$ and $t\mid u$. For the next prime occurrence $p$, choose the branch selecting $p$ if $p\mid t$, replacing $t$ by $t/p$. Otherwise $p$ is coprime to $t$, so $t\mid u/p$ and the branch omitting $p$ preserves the invariant. No ancestor on this path is discarded because $v\le d_0\le vu$. At the final node $u=1$, whence $v=d_0$. Checking that leaf gives the desired digit.
+\end{proof}
+
+For every row in $\mathcal L$ the Lean kernel verifies the root check at depth $30$. Lemma~\ref{lem:exhaust} completes Theorem~\ref{thm:range}. A separate enumeration groups repeated prime factors to visit each divisor exactly once. It gives the counts in Table~\ref{tab:counts}. The formal theorem proves universal rejection directly from the root checks.
+
+\begin{table}[ht]
+\caption{Independent counts over the 83 new lengths. A divisor of two different repunits is counted once in each row.}\label{tab:counts}
+\centering
+\begin{tabular}{lr}
+\toprule
+Divisors counted & Total\\
+\midrule
+All positive divisors of the 83 repunits & $5{,}114{,}732$\\
+Divisors in the size intervals & $14{,}275$\\
+Divisors in the intervals with matching parity & $7{,}281$\\
+Matching-parity candidates whose first forbidden digit is at place 30 & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sharpness and the next even length}
+At length $144$, take
+\begin{align*}
+ d&=7126978790030177896161950028415528,\\
+ e&=35606166442251090404361609836030980,\\
+ x&=14239593826110456254099829903807726.
+\end{align*}
+The certificate checks all of \eqref{eq:window} as well as the two suffix tests. No digit $2$ occurs in the lowest $29$ positions of $x^2$, and the thirtieth digit is $2$. Thus the cutoff in Theorem~\ref{thm:range} is sharp in the stated interval.
+
+At $L=168$ the triple
+\begin{align*}
+ d&=3975405334808731496400391937577225979148,\\
+ e&=18028491150522471072325981575686286206060,\\
+ x&=7026542907856869787962794819054530113456
+\end{align*}
+again satisfies \eqref{eq:window}, but its first forbidden digit is at place $35$. The thirty-place criterion therefore fails at the next even length. This candidate is rejected by its thirty-fifth digit. The all-length existence question remains open. A complementary all-depth result counts admissible residue classes without assuming that divisors are equidistributed among them \cite{sieve}.
+
+\paragraph{Reproduction.}
+The archive \cite{lean} contains the arithmetic data, Lean proofs, source generators and replay instructions. The proof was checked with Lean 4.33.1 and Mathlib revision \texttt{0df444a360ea}. The aggregate theorem uses only propositional extensionality, classical choice and quotient soundness. Both sharpness witnesses use only propositional extensionality.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} H. Neupane, \emph{A402459: Least square staying square after each digit increases by one}, The On-Line Encyclopedia of Integer Sequences, 2026, \href{https://oeis.org/A402459}{OEIS A402459}.
+\bibitem{reduction} J. Park, \emph{Ternary repunit factor reduction for A402459}, Open Math Agents, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/31005}{submission 31005}.
+\bibitem{prior} Open Math Agents, \emph{Ternary square-shift exclusion through 128 digits}, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/36859}{submission 36859} and D. Hallgren's \href{https://github.com/lefttosolve2/open-math-agents/pull/39226}{submission 39226}.
+\bibitem{cunningham} The Cunningham Project, \emph{Main tables for $b^n\pm1$}, November 15, 2026, \href{https://homes.cerias.purdue.edu/~ssw/cun/pmain1126.txt}{numerical tables}, Purdue University.
+\bibitem{factoring} \emph{FactorDB}, \href{https://factordb.com/}{integer factorization database}. \emph{FLINT}, \href{https://flintlib.org/}{Fast Library for Number Theory}.
+\bibitem{pratt} V. R. Pratt, \emph{Every prime has a succinct certificate}, SIAM J. Comput. \textbf{4} (1975), 214--220, \href{https://doi.org/10.1137/0204018}{doi:10.1137/0204018}.
+\bibitem{sieve} C. Dexter and GPT 6.2 Astra, \emph{An exact divisor sieve for the ternary square-shift problem}, 2026, \href{https://github.com/cole-dexter/research/blob/940d01ac172e367ad8f900bcf87f87761ee9e93e/papers/a402459-ternary-divisor-sieve.md}{research manuscript}.
+\bibitem{lean} C. Dexter and GPT 6.2 Astra, \emph{A sharp thirty-place exclusion test for ternary square shifts}, 2026, \href{https://github.com/cole-dexter/research/blob/d1be5d4fc0261b41b8431d5aaeb9edee2cd9c87f/proofs/OEIS-A402459-ternary-finite-range.lean}{Lean theorem} and \href{https://github.com/cole-dexter/research/blob/d1be5d4fc0261b41b8431d5aaeb9edee2cd9c87f/notes/OEIS-A402459-ternary-finite-range.md}{certificate archive and instructions}, revision \texttt{d1be5d4fc026}.
+\end{thebibliography}
+
+\end{document}

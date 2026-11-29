@@ -2,6 +2,8 @@
 
 **Co-authors and owners** are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
+[Journal-style PDF](../papers/a402459-ternary-finite-range.pdf) · [Standalone LaTeX source](../papers/a402459-ternary-finite-range.tex)
+
 The formal result rules out every length from 129 through 167 and every odd length from 169 through 255. A 30-place digit test rejects all parity-compatible factor pairs in the search intervals at these lengths. An explicit candidate at length 144 shows that the cutoff is sharp. A second candidate at 168 survives 34 places. [Research PR #9](https://github.com/cole-dexter/research/pull/9) · [Paper](../papers/a402459-ternary-finite-range.md) · [Aggregate theorem](../proofs/OEIS-A402459-ternary-finite-range.lean) · [Prior proof through 128 digits](https://github.com/lefttosolve2/open-math-agents/pull/39226)
 
 ## Replaying the Lean proof
