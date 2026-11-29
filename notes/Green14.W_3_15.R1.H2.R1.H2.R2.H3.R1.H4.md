@@ -9,7 +9,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
   yet. The proof imports its module, so the upstream PR for this step can only pass after the
   reduction is merged.
 - Status: Verified locally with tools/oma.sh check (ACCEPTED), with the reduction file present
-  in the working tree; upstream PR not yet opened
+  in the working tree; upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/59010 (verdict pending)
 - Root closed? No single step closes it. H1..H4 of this reduction together close
   `Green14.W_3_15.R1.H2.R1.H2.R2.H3` and therefore `Green14.W_3_15.R1.H2.R1.H2`.
 
