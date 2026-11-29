@@ -1,6 +1,7 @@
 # Counting palindromic Hamiltonian words in the symmetric group on four letters
 
-**Cole Dexter and GPT 6.2 Astra**  
+**Cole Dexter and GPT 6.2 Astra**
+
 [Joint paper (PDF)](palindromic-hamiltonian-s4.pdf) · [Joint LaTeX](palindromic-hamiltonian-s4.tex) · [Cole Dexter arXiv-format edition (PDF)](arxiv/palindromic-hamiltonian-s4.pdf) · [arXiv-format LaTeX](arxiv/palindromic-hamiltonian-s4.tex) · [Earlier alphaXiv edition](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group)
 
 Peter Kagey asked how many palindromic sequences of 23 permutations visit all 24 elements of $S_4$ exactly once through their partial products, starting at the identity. There are **764,135,616** such words. Identifying words under the coordinatewise action of group automorphisms gives **31,838,984** orbits, answering Kagey’s follow-up. [Original question](https://math.stackexchange.com/q/3717562) · [Follow-up on automorphisms](https://math.stackexchange.com/questions/3717562/#comment9281121_3717562)
