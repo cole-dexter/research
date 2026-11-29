@@ -1,6 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
 \usepackage[hidelinks]{hyperref}
 \setlength{\textwidth}{5.85in}
 \addtolength{\textheight}{.48in}
@@ -20,7 +21,7 @@
 \hypersetup{pdftitle={Matchings in a triangular patch of the honeycomb lattice},pdfauthor={Cole Dexter}}
 \begin{document}
 \begin{abstract}
-Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for odd $k\ge3$. A positive expansion of matching-polynomial deletion ratios by ordered trees gives the exact stability threshold for the associated quadratic power sums. Three small sides of the triangle then suffice to prove Mathar's conjectured formulas for five and six lozenges.
+Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for odd $k\ge3$. A positive expansion of matching-polynomial deletion ratios by ordered trees gives the exact stability threshold for the associated quadratic power sums. This yields Mathar's conjectured formulas for five and six lozenges. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
 \end{abstract}
 \maketitle
 \section{The fixed-column problem}
@@ -124,15 +125,21 @@ j&A_{j,0}&A_{j,1}&A_{j,2}&A_{j,3}\\\hline
 6&729&9774&11850&1464
 \end{array}
 \]
-The supplementary Lean files verify the translation count, coordinate bounds on three median arms, deletion-recurrence evaluations on sides three through five, quadratic interpolation, and the passage from those power sums to both formulas through~(\ref{eq:newton}). The connection from the matching polynomial to rooted ordered trees, the choice of the median in the tree, and the extremal constructions are proved in the text. Two independent programs, one based on vertex deletion and the other on a diagonal matching transfer, agree on all $126$ values with $1\le n\le18$ and $0\le k\le6$. Source code and replay instructions accompany this paper.
+There is a second proof of Corollary~\ref{cor:mathar} that avoids the enumeration of abstract trees. Write the barycentric coordinates of a downward triangle as $(a,b,c)$, where $a+b+c=n-2$. Through degree six, the coefficients of its deletion ratio depend only on $\min(a,3)$, $\min(b,3)$ and $\min(c,3)$. Indeed, along a walk of at most six edges each boundary can first be approached by at most three downward-to-downward steps. The proof tracks the deleted ancestors along the walk, so it also preserves the exclusions in the recurrence.
+
+For these $4^3$ coordinate triples the seven coefficients from degree zero to six can be evaluated directly. The resulting function is a sum of $20$ terms supported on thresholds $a\ge i$, $b\ge j$, $c\ge\ell$. A threshold admits $h(n-i-j-\ell)$ roots, by subtracting its three lower bounds. Grouping by $i+j+\ell$ gives the table above. Applying~(\ref{eq:newton}) to the actual board matchings now proves the two formulas for all $n\ge3$.
+
+Lean verifies this second proof and the bijection that fills every unmatched triangle with a singleton tile. Its final theorem counts tilings in which each board triangle is covered exactly once~\cite{Formal}. The argument for arbitrary $k$ is the rooted-tree proof of Theorem~\ref{thm:main}. Two independent programs, using vertex deletion and a diagonal matching transfer, also agree on all $126$ values for $1\le n\le18$ and $0\le k\le6$.
 
 
+\clearpage
 \section*{Disclosure of AI assistance}
 Cole Dexter directed an open-mathematics research project using OpenAI Codex agents powered by GPT 6.2 Astra. The agents searched for and selected Mathar's conjectures, checked the related literature, and worked jointly on the proof. Their contributions included finding the deletion-tree argument, deriving the stability threshold and extremal constructions, and computing the explicit polynomials. Separate agent implementations used vertex deletion and a diagonal transfer to compare the numerical counts. The agents wrote the Lean code, ran the kernel checks, and drafted and typeset the manuscript.
 
-The kernel checks cover the translation and arm lemmas, the three finite deletion evaluations, and the polynomial interpolation and Newton identities. The graph-to-tree interpretation, the selection of the median in each tree, and the extremal constructions rely on the written mathematical argument. The numerical comparisons were performed by the agents using the two computational implementations.
+The agents formalized the tiling--matching bijection, the matching partition function and its Newton identity, and the conversion of the symbolic deletion series to a finite calculation. They generated the threshold table and used Lean's kernel to check all $64$ clipped root configurations and their exact sum over every side length $n\ge3$. These checks establish both conjectured formulas. For arbitrary $k$ the tree expansion, median selection and extremal examples are justified in the written proof. The numerical cross-checks and Lean replay were performed by the agents.
 
-\begin{thebibliography}{3}
+\begin{thebibliography}{4}
+\bibitem{Formal} C. Dexter and GPT 6.2 Astra, \emph{Lean proof of Mathar's five- and six-lozenge formulas}, 2026. \href{https://github.com/cole-dexter/research/blob/677257d0f64669f78eebc4f9688600df62e2cc64/proofs/fixed-lozenges/LozengeMain.lean}{Final theorems} and \href{https://github.com/cole-dexter/research/pull/10}{source and replay instructions}.
 \bibitem{Godsil} C. D. Godsil, Matchings and walks in graphs, \emph{J. Graph Theory} \textbf{5} (1981), 285--297. \href{https://doi.org/10.1002/jgt.3190050310}{doi:10.1002/\allowbreak jgt.3190050310}.
 \bibitem{Mathar} R. J. Mathar, Lozenge tilings of the equilateral triangle, arXiv:1909.06336 [math.CO], 2019, revised 2020. \url{https://arxiv.org/abs/1909.06336}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, A273464 and A326367--A326369. \url{https://oeis.org/A273464}.

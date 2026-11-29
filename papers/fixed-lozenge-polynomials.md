@@ -4,7 +4,7 @@
 
 [Download the paper (PDF)](fixed-lozenge-polynomials.pdf) · [LaTeX source](fixed-lozenge-polynomials.tex) · [arXiv-format PDF with AI disclosure](arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format LaTeX](arxiv/fixed-lozenge-polynomials.tex)
 
-Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We prove the five- and six-lozenge formulas proposed by Richard J. Mathar in Conjectures 1 and 2. More generally, every fixed column is eventually a polynomial in $n$. We give an explicit stability threshold and determine the exact threshold for an associated family of quadratic polynomials. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
+Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We prove Richard J. Mathar’s Conjectures 1 and 2 for every $n\ge3$. The Lean theorem counts tilings that cover each unit triangle exactly once with either a singleton triangle or a lozenge. More generally, the rooted-tree proof below shows that every fixed column is eventually a polynomial in $n$. We give an explicit stability threshold and determine the exact threshold for an associated family of quadratic polynomials. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
 
 ## The fixed-column theorem
 
@@ -95,3 +95,9 @@ The same decorations also describe sides below the polynomial threshold. Let $A_
 | 6 | 729 | 9,774 | 11,850 | 1,464 |
 
 For example, the degree-twelve polynomial in Corollary 3 takes the value $-208$ at side two, where the actual six-lozenge count is zero. Thus side three is the exact first stable side for both formulas.
+
+## The kernel proof for five and six lozenges
+
+Give a downward triangle barycentric coordinates $(a,b,c)$ with $a+b+c=n-2$. Through degree six its deletion ratio depends only on $(\min(a,3),\min(b,3),\min(c,3))$. The local proof tracks which ancestors have been deleted in each recursive call. There are therefore just $4^3=64$ possible root configurations. Kernel evaluation checks all seven coefficients at each configuration against a table of 20 coordinate thresholds. A threshold $a\ge i$, $b\ge j$, $c\ge \ell$ contains $h(n-i-j-\ell)$ roots. Summing the table recovers the displayed coefficients $A_{j,b}$ and proves the six power-sum formulas simultaneously on every side $n\ge3$.
+
+The formal Newton identity applies these sums to the cardinality of matchings on the board’s actual edge set. Deleting the singleton triangles from a tiling is a bijection to a matching, since each unmatched triangle must be a singleton. Lean proves this bijection and both formulas for the cardinalities of the exact-cover tiling types. The proof for general $k$ uses the rooted-tree expansion in Theorem 1. [Final Lean theorem](https://github.com/cole-dexter/research/blob/677257d0f64669f78eebc4f9688600df62e2cc64/proofs/fixed-lozenges/LozengeMain.lean) · [Proof sources and replay guide](../notes/fixed-lozenge-polynomials.md)

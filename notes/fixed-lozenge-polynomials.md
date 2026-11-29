@@ -2,35 +2,25 @@
 
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
-The paper proves both of Richard Mathar’s polynomial conjectures and an eventual polynomiality theorem for every fixed number of lozenges. The power sums are quadratic from side $n=\lceil k/2\rceil$ onward. This reduces the fifth and sixth columns to vertex-deletion calculations on just three boards. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
+Lean proves Richard J. Mathar’s two conjectured formulas for tilings of a side-$n$ triangle with exactly five or six lozenges, for every $n\ge3$. The paper also proves eventual polynomiality for every fixed lozenge count $k$, with degree $2k$ and threshold $\lceil k/2\rceil$. The threshold is sharp for odd $k\ge3$. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
 
 The separate arXiv-format copy lists Cole Dexter as author and discloses the agents’ contributions to the project. Both editions are available in the research pull request. [arXiv-format PDF](../papers/arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format source](../papers/arxiv/fixed-lozenge-polynomials.tex) · [Research PR](https://github.com/cole-dexter/research/pull/10)
 
 ## Kernel verification
 
-The files compile with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From the root of this repository, set `MATHLIB_DIR` to the absolute path of that Mathlib checkout with its dependencies built. [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
+The proof uses Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. From this repository, set `LEAN_PROJECT` to that Mathlib checkout (or a Lake project using it), with its dependencies built, then run the following command. The script compiles the modules in dependency order into a fresh temporary directory, imports the final theorem once more and prints its axioms. [Pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) · [Replay script](../proofs/fixed-lozenges/verify-lean.sh)
 
 ```sh
-set -eu
-module_dir=$(mktemp -d)
-mathlib_path=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-lean_bin=$(cd "$MATHLIB_DIR" && lake env which lean)
-(
-  cd proofs/fixed-lozenges
-  export LEAN_PATH="$module_dir:$mathlib_path"
-  for suffix in Count Geometry Arms Samples Interpolation Newton; do
-    module="Lozenge$suffix"
-    "$lean_bin" -M 4700 -DwarningAsError=true -o "$module_dir/$module.olean" "$module.lean"
-  done
-)
+LEAN_PROJECT=/absolute/path/to/mathlib4 sh proofs/fixed-lozenges/verify-lean.sh
 ```
 
-The formal statements have the following scope.
+The formal proof starts with the finite set of pairs of adjacent downward and upward triangles. A matching is a subset with distinct endpoints in each coordinate. Each tiling records its single triangles and lozenges, requires every board triangle to be covered once, and has exactly $k$ lozenges. Forgetting the singles gives a bijection with size-$k$ matchings, since every unmatched cell must be a single. The final theorem `Lozenge.mathar_tilings` identifies the cardinalities of these tiling types at $k=5,6$ with Mathar’s rational polynomials at every side $n\ge3$. Its axiom report lists `propext`, `Classical.choice` and `Quot.sound`. [Board edges](../proofs/fixed-lozenges/LozengeBoard.lean) · [Matchings](../proofs/fixed-lozenges/LozengeMatching.lean) · [Tiling bijection](../proofs/fixed-lozenges/LozengeTilings.lean) · [Final theorem](https://github.com/cole-dexter/research/blob/677257d0f64669f78eebc4f9688600df62e2cc64/proofs/fixed-lozenges/LozengeMain.lean)
 
-- For every finite nonempty set of downward coordinates and every nonnegative side, `translation_count` computes the number of integer translations fitting the board. `median_arm_span` takes any three actual alternating honeycomb paths from the same vertex to the coordinate extrema and bounds the span by half their total edge budget, rounded up. [Geometry](../proofs/fixed-lozenges/LozengeGeometry.lean) · [Median arms](../proofs/fixed-lozenges/LozengeArms.lean)
-- `sample3`, `sample4`, and `sample5` evaluate all six coefficients of the explicit deletion recurrence on sides three, four, and five with kernel reduction. The board is represented by its actual integer coordinates and its three adjacency directions. [Recurrence](../proofs/fixed-lozenges/LozengeCount.lean) · [Kernel evaluations](../proofs/fixed-lozenges/LozengeSamples.lean)
-- `newton_from_samples` proves both rational polynomial formulas from the three checked evaluations, quadratic degree bounds on the power sums, and the Newton convolution. The interpolation module also checks both polynomials against eleven and thirteen larger-side values, proves their degrees, and verifies the equivalence with Mathar’s binomial expressions. [Newton convolution](../proofs/fixed-lozenges/LozengeNewton.lean) · [Polynomial identities](../proofs/fixed-lozenges/LozengeInterpolation.lean)
-- The paper proves the matching interpretation of the deletion recurrence and convolution, the expansion in rooted ordered trees, the existence of the three-arm median for each decoration, and the sharpness constructions. The combination of these arguments with the checked lemmas proves the general theorem and the two stated conjectures. [Full proof](../papers/fixed-lozenge-polynomials.pdf)
+1. Removing a marked vertex gives a formal matching partition identity. Counting the unused downward vertices yields Newton’s convolution for the actual matching coefficients. The executable deletion recurrence is identified coefficient by coefficient with the corresponding power series on the board. [Partition series](../proofs/fixed-lozenges/LozengeSeries.lean) · [Newton convolution](../proofs/fixed-lozenges/LozengePartitionNewton.lean) · [Board deletion](../proofs/fixed-lozenges/LozengeBoardSeries.lean) · [Series coefficients](../proofs/fixed-lozenges/LozengeRatioSeries.lean)
+2. Let $a,b,c$ be the nonnegative barycentric coordinates of a downward triangle, with $a+b+c=n-2$. Through degree six, replacing each coordinate by its minimum with $3$ preserves the deletion ratio at the resulting root and side. Kernel reduction checks each of the $64$ clipped triples against a table with $20$ nonzero terms. Summing their thresholds over all roots gives the six power sums at every $n\ge3$. [Locality](../proofs/fixed-lozenges/LozengeLocal.lean) · [Clipped table](../proofs/fixed-lozenges/LozengeClippedTable.lean) · [Threshold multiplicities](../proofs/fixed-lozenges/LozengeThreshold.lean) · [Six power sums](../proofs/fixed-lozenges/LozengeClippedSum.lean)
+3. Newton’s identity evaluates the fifth and sixth counts from these six power sums. Polynomial identities verify the printed binomial forms. Separate kernel evaluations give the deletion coefficients on sides three, four, and five used in the paper’s interpolation proof. [Explicit polynomials](../proofs/fixed-lozenges/LozengeInterpolation.lean) · [Newton evaluation](../proofs/fixed-lozenges/LozengeNewton.lean) · [Three sample boards](../proofs/fixed-lozenges/LozengeSamples.lean)
+
+For arbitrary $k$, the manuscript expands deletion ratios in rooted trees, chooses three extremal arms and constructs decorations that attain the stability threshold. The formal geometry modules also verify the translation count and the bound for actual alternating paths from a common median. [Written proof](../papers/fixed-lozenge-polynomials.pdf) · [Translation count](../proofs/fixed-lozenges/LozengeGeometry.lean) · [Arm bounds](../proofs/fixed-lozenges/LozengeArms.lean)
 
 ## Independent numerical replay
 
