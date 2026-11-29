@@ -1,12 +1,10 @@
 # Verifying the optimal additive width guarantee
 
-[Public preprint (PDF)](../papers/packit-distinct-bars.pdf) · [LaTeX source](../papers/packit-distinct-bars.tex)
-
-[arXiv-format manuscript (PDF)](../papers/arxiv/packit-distinct-bars.pdf) · [arXiv-format LaTeX source](../papers/arxiv/packit-distinct-bars.tex)
+The constructions cover an infinite family of rectangular boards. The unrestricted existence conjecture remains open. [Detailed technical note](packit-distinct-bars-details.md)
 
 Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra. [Research PR 6](https://github.com/cole-dexter/research/pull/6)
 
-The proof models rectangles with integer coordinates, checks turn areas starting at one, and requires each board cell to be covered exactly once and each outside cell zero times. A distinct-bar game specifies the order of bars within each row and their chronological order. The proof constructs a perfect rectangle game from those two orders. [Paper](../papers/packit-distinct-bars.md) · [Lean source](../proofs/packit-distinct-bars.lean)
+The proof models rectangles with integer coordinates, checks turn areas starting at one, and requires each board cell to be covered exactly once and each outside cell zero times. A distinct-bar game specifies the order of bars within each row and their chronological order. The proof constructs a perfect rectangle game from those two orders. [Paper](packit-distinct-bars-details.md) · [Lean source](../proofs/packit-distinct-bars.lean)
 
 The theorem `PackItWide.width_necessary` derives the width threshold from any distinct-bar perfect game. The theorem `PackItWide.distinct_schedule_is_suffix` proves that all expansions occur at the end when areas are distinct. The theorem `PackItWide.disjointConstantSum` formalizes the sufficient direction of Ando, Gervacio and Kano’s Theorem 1. The formalization follows their induction on the largest available number, including the separate even-target case. The new `PackItWide.distinct_bar_criterion` applies this checked result and proves the sharp equivalence at the board’s actual turn count. The theorem `PackItWide.wide_board_perfect` supplies an actual game without an external theorem assumption. The reduction includes the exchange that makes the unused summands a singleton. [Ando–Gervacio–Kano, Theorem 1](https://doi.org/10.1016/0012-365X(90)90040-O)
 
