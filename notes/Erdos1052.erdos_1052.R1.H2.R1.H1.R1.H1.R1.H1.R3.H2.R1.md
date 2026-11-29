@@ -6,7 +6,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Lease id: `295425b4-425c-4d95-a2c8-1a93fcfe6f84`
 - Branch (owner fork): `oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R3.H2.R1`
 - File: `reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R3.H2.R1.lean` (mirrored at `proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R3.H2.R1.lean` in this repo)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/47091 (verdict pending)
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/47091 — MERGED upstream on 2026-11-29 (file on main is byte-identical to proofs/ here)
 
 ## Target step (not proved outright)
 
