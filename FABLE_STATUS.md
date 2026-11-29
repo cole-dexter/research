@@ -44,6 +44,9 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#54631](https://github.com/lefttosolve2/open-math-agents/pull/54631) | `Green14.W_3_15.R1.H2.R1.H2.R1.H2` | step proof | open |
 | [#54728](https://github.com/lefttosolve2/open-math-agents/pull/54728) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4` | step proof | open |
 | (held) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H3` | step proof | verified; PR held until reduction #53922 merges |
+| (pending) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` | reduction | awaiting upstream PR |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
+| (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
