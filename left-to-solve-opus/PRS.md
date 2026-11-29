@@ -59,3 +59,13 @@ HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-16053
 - NOT FEASIBLE (faithful but research-level): a270668, a264613, a226729, a299322, a333331
 - Review state (content/open_review.json, batch of 2026-11-28): 2,624 confirmed, 3,094 known, 723 flagged. The highest reviewed PR is ~#44k. Merge frontier ~#69.3k at 10:31.
 - Dispatched spn68-95 (138 statement-only PRs from 10:12-10:45) to 28 workers.
+## 11:12 UTC additions
+- Reopened after their statements merged (each re-checked against main): a039924 #77510, a365093 #77516 (disproof; SulkBash #77676 is newer), a369802 #77515 (Volkopat #83077 is newer).
+- New parked proofs: a300859 #83548 (stmt #82090 gaudinfrederic), a351899 #83659 (stmt #82012 romechenko), a272904 (filing; stmt #81646).
+- WITHDRAWN: a366891. Statement #80929 closed: under the current A351040 definition the claim holds by definition. Its proof #80932 stays closed.
+- Live-PR re-check vs main (livecheck.sh): LIVE_OK for a092035, a387331, a308605, a039924, a365093, a369802, a345652.
+- Audit verdicts on our statement PRs:
+  - CONFIRM: a363321, a291834, a356639, a296361, a095205, a143528, a366412, a124254, a225147, a308649, a296362, a167509, a396324, a072768, a328196
+  - KNOWN: a371195, a309420, a368364, a367621, a362065, a237590, a220672, a386656, a117972, a059861, a112647, a340530, a322286, a082235
+  - FLAG risk: a358654 (one of two conjectures), a268317 (twin of a268318 filed earlier), a177431 (easy direction only), a161894 (reinterpretation)
+  - UNSURE: a391959, a392135, a153010, a220671, a083480, a205573, a239275
