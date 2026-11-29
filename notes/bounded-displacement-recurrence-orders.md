@@ -42,7 +42,7 @@ Its output is 38,307 modulo 65,521. To regenerate a proposed certificate with Nu
 
 The width-seven arithmetic module is self-contained in Lean 4.33.1 with its standard library. It packs all 16,384 mask coordinates in base $2^{24}$. Its 24 linked checkpoint theorems verify all 3,561 output residues of the packed transfer starting from the boundary state, comparing both the outputs and the frontier passed to the next block. A second packing in base $2^{64}$ holds the term list and the coefficients of $P,Q,U,V$. Kernel reduction verifies the modular product congruence, the Bézout identity $UP+VQ=1$ over the prime field, the degree and digit bounds, the numeric no-carry bound for 64-bit coefficient lanes, and trial-division residues through the square root of the modulus. The packed sequence and $P,Q$ values also agree byte-for-byte with the term generator and the text certificate when encoded as little-endian 64-bit residues. [Arithmetic module](../proofs/BoundedDisplacementSeven.lean)
 
-The Mathlib theorem `BoundedDisplacement.pade_lower_bound_on_rational_order` takes a reduced Padé certificate over a finite field and a matching prefix of an integer sequence generated modulo that field by an injective finite-state transfer. It proves the degree lower bound for rational recurrences beginning at any finite index. The proof constructs a right inverse from trivial finite-field kernel, transports the determinant through the integer matrix, and repeats the modular observation window past the recurrence onset. The file also verifies the paper’s backward-recursion argument under a rational recurrence with nonzero constant coefficient. At width seven, `seven_pade` and `seven_coprime` prove actual polynomial identities over the prime field. `width_seven_order_from_terms` needs only an identification of the packed numerical terms with the permutation counts. The four conditional subtractions and all incoming additions in the numerical transfer have also been interpreted lane by lane. Widths eight and nine use the two C++ transfers and the independent verifier. [Hankel and rational-order proof](../proofs/BoundedDisplacementHankel.lean)
+The Mathlib theorem `BoundedDisplacement.pade_lower_bound_on_rational_order` takes a reduced Padé certificate over a finite field and a matching prefix of an integer sequence generated modulo that field by an injective finite-state transfer. It proves the degree lower bound for rational recurrences beginning at any finite index. The proof constructs a right inverse from trivial finite-field kernel, transports the determinant through the integer matrix, and repeats the modular observation window past the recurrence onset. The file also verifies the paper’s backward-recursion argument under a rational recurrence with nonzero constant coefficient. At width seven, `seven_pade` and `seven_coprime` prove the polynomial identities over the prime field. The theorem `seven_terms_are_derangement_counts` identifies the certified numerical terms with the permutation counts and supplies the remaining input to `width_seven_order_from_terms`. Widths eight and nine use the two C++ transfers and the independent verifier. [Hankel and rational-order proof](../proofs/BoundedDisplacementHankel.lean)
 
 Run `LEAN_NUM_THREADS=1 lean -M 7200 proofs/BoundedDisplacementSeven.lean` in the repository root using Lean 4.33.1. To check the field-generic theorem, use `lake env lean /absolute/path/to/proofs/BoundedDisplacementHankel.lean` from a Mathlib checkout with the dependencies built. We used commit `0df444a360eaa60ab8c11dca51a86af692955474`. [Pinned Mathlib source](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474)
 
@@ -94,8 +94,18 @@ Using the same temporary module directory and Mathlib path as above, run the fol
   export LEAN_NUM_THREADS=1
   for module in BoundedDisplacementSeven PackedPolynomial ConvolutionBound SevenPolynomial SevenOrder \
       BoundedDisplacementCheckpoints PackedCompaction PackedIncoming PackedReduction PackedSimulation \
-      BoundedDisplacementObservation; do
+      BoundedDisplacementObservation PackedEdges PackedAdjoint BoundedDisplacementMinimalSeven; do
     "$lean_bin" -M 7200 -DwarningAsError=true -o "$module_dir/$module.olean" "$module.lean"
   done
 )
+```
+
+`predMask_eq_some_iff` identifies the predecessor for every offset and `advance_seven_adjoint` proves the missing one-step equality. The final declaration `BoundedDisplacement.width_seven_minimal_rational_order` joins this numerical lower bound to the exact monic upper bound for the permutation sequence. The following re-import prints its complete transitive axiom list. Lean 4.33.1 reports `propext`, `Classical.choice` and `Quot.sound`. [Complete theorem](../proofs/BoundedDisplacementMinimalSeven.lean)
+
+```sh
+cat > "$module_dir/Audit.lean" <<'EOF'
+import BoundedDisplacementMinimalSeven
+#print axioms BoundedDisplacement.width_seven_minimal_rational_order
+EOF
+LEAN_PATH="$module_dir:$mathlib_path" "$lean_bin" "$module_dir/Audit.lean"
 ```
