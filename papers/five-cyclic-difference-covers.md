@@ -2,6 +2,8 @@
 
 [Download the PDF](five-cyclic-difference-covers.pdf) · [LaTeX source](five-cyclic-difference-covers.tex)
 
+**arXiv manuscript copy (Cole Dexter)** · [PDF](arxiv/five-cyclic-difference-covers.pdf) · [LaTeX source](arxiv/five-cyclic-difference-covers.tex)
+
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 ## Abstract
