@@ -2,7 +2,7 @@
 
 Co-authors and owners are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
-**Theorem.** Every positive $h$-row, $w$-column board with $w\geq2h-5$ admits a perfect PackIt! game. Five is the largest integer $c$ for which $w\geq2h-c$ guarantees a perfect game on every positive board.
+**Theorem.** Every positive $h$-row, $w$-column board with $w\geq2h-5$ admits a perfect PackIt! game. Five is the largest integer $c$ for which $w\geq2h-c$ guarantees a perfect game on every positive board. On the whole region $w\geq2h-6$, the unique exception is the $6\times 6$ board.
 
 A perfect game using only horizontal bars exists exactly when $w\geq 2h-2$. Requiring the lengths also to be pairwise distinct gives the threshold $w\geq 2h-1$.
 
@@ -47,7 +47,22 @@ The horizontal classification handles $w\geq2h-2$. On the next three widths, use
 * **Odd widths $w=2q+1$.** For $q\geq1$, split the two-row strip into rectangles of widths $q$ and $q+1$. They have areas $w-1,w+1$. Add the $q-1$ ordinary rows $\{i,w-i\}$ for $2\leq i\leq q$. Those pairs use the integers $2,\ldots,w-2$. One further full-width row completes the board of height $q+2$, where $w=2h-3$. The chronological areas are $2,3,\ldots,w+1$, so every turn expands. Two full-width rows instead give height $q+3$, where $w=2h-5$. The areas are $2,3,\ldots,w,w,w+1$. Expand through turn $w-1$ and use ordinary areas on the last two turns. At $w=1$ the required boards of heights two and three are filled by one domino or by vertical bars of lengths one and two.
 * **Even widths $w=2q$.** For $q\geq2$, split the two-row strip into rectangles of widths $q-1$ and $q+1$, with areas $w-2$ and $w+2$. Place a full-width row and the $q-1$ ordinary rows $\{i,w-i\}$ for $1\leq i<q$. This fills a board of height $q+2$, where $w=2h-4$. The ordinary rows use $1,\ldots,w$ except $q$. Insert the additional area $w-2$ in the sorted list and append $w+2$. Moves before turn $q$ are unexpanded, moves $q$ through $w-3$ expand, moves $w-2$ through $w$ are unexpanded, and the last move expands. At $q=2$ the middle expansion interval is empty. The remaining $2\times3$ board fits vertical bars of lengths one and two in one column and a length-three bar in the other.
 
-For sharpness, Garrison, Heule and Subercaseaux give the $6\times6$ board. Its area is $36=T_8$, so all eight turns must be unexpanded. A rectangle of area seven has one side of length seven and cannot fit. This board meets $w=2h-6$ and defeats every guarantee with $c\geq6$. The formal theorem `optimal_additive_guarantee` proves the equivalence between the universal board guarantee and $c\leq5$. It leaves open which individual boards beyond the guaranteed region admit perfect games. [Original $6\times6$ obstruction, p. 14:5](https://doi.org/10.4230/LIPIcs.FUN.2024.14)
+For sharpness, Garrison, Heule and Subercaseaux give the $6\times6$ board. Its area is $36=T_8$, so all eight turns must be unexpanded. A rectangle of area seven has one side of length seven and cannot fit. This board meets $w=2h-6$ and defeats every guarantee with $c\geq6$. The formal theorem `optimal_additive_guarantee` proves the equivalence between the universal board guarantee and $c\leq5$. [Original $6\times6$ obstruction, p. 14:5](https://doi.org/10.4230/LIPIcs.FUN.2024.14)
+
+## The first width beyond the universal guarantee
+
+**Theorem.** If $w\geq2h-6$, a perfect game exists exactly when $(h,w)\ne(6,6)$.
+
+It remains to consider $w=2h-6$. Put $w=2q$ and $h=q+3$. The cases $q=1,2$ transpose to boards already covered by the universal guarantee. The case $q=3$ is the $6\times6$ obstruction.
+
+For $q\geq4$, take one full-width row and the rows $\{i,w-i\}$ for $1\leq i<q$ with $i\ne2$. These occupy $q-1$ rows. Split each of the two remaining height-two strips into rectangles with the following widths.
+
+| Strip | Widths | Areas |
+|---|---|---|
+| First | $q+1,\ q-1$ | $w+2,\ w-2$ |
+| Second | $q+1,\ 1,\ q-2$ | $w+2,\ 2,\ w-4$ |
+
+The unit rows use every area in $[1,w]$ except $2,q,w-2$. The strips restore $2$ and $w-2$ and supply $w-4,w+2,w+2$. Play all areas in increasing order. Relative to $1,\ldots,w$, the missing $q$ and extra $w-4$ expand precisely turns $q$ through $w-5$, an empty interval if $q=4$. After turn $w$, the two areas $w+2,w+2$ are legal on turns $w+1,w+2$. The rectangles fill all $q+3$ rows, giving the claimed classification on the larger region.
 
 ## A 3-by-11 example
 

@@ -1307,3 +1307,139 @@ theorem optimal_additive_guarantee (c : Nat) :
     exact additive_five_perfect h w hh hw (by omega)
 
 end PackItWide
+namespace PackItWide
+
+/-- Exchange row and column coordinates, preserving the played area at every turn. -/
+def Rectangle.transposed (r : Rectangle) : Rectangle := ⟨r.y,r.x,r.height,r.width⟩
+
+theorem PerfectGame.transpose {w h k : Nat} (game : PerfectGame w h k) : PerfectGame h w k := by
+  obtain ⟨moves,len,legal,cover⟩ := game
+  refine ⟨moves.map Rectangle.transposed,by simpa using len,?_,?_⟩
+  · have same : Rectangle.area ∘ Rectangle.transposed = Rectangle.area := by
+      funext r
+      exact Nat.mul_comm _ _
+    rwa [List.map_map,same]
+  · intro u v
+    have flip (r : Rectangle) : r.transposed.contains u v = r.contains v u := by
+      simp [Rectangle.transposed,Rectangle.contains,and_left_comm,and_assoc,and_comm]
+    rw [List.countP_map]
+    change moves.countP (fun r => r.transposed.contains u v) = _
+    simp only [flip]
+    simpa only [Rectangle.contains,and_assoc,and_left_comm,and_comm] using cover v u
+
+private theorem doubleRowAreas (x y : Nat) (row : List Nat) :
+    (rowTiles x y 1 2 row).map Rectangle.area = row.map (fun i => 2*i) := by
+  induction row generalizing x with
+  | nil => rfl
+  | cons a as ih => simp [rowTiles,Rectangle.area,ih,Nat.mul_comm]
+
+private theorem doubleStripGame (w : Nat) (rows : List (List Nat)) (u v areas : List Nat)
+    (sums : ∀ row ∈ rows,row.sum=w) (hu : u.sum=w) (hv : v.sum=w)
+    (order : (rows.flatten ++ u.map (fun i => 2*i) ++ v.map (fun i => 2*i)).Perm areas)
+    (legal : LegalFrom 1 areas) : PerfectGame w (rows.length+4) areas.length := by
+  let tiles := boardTiles 0 1 1 rows ++ rowTiles 0 rows.length 1 2 u ++
+    rowTiles 0 (rows.length+2) 1 2 v
+  have area := show tiles.map Rectangle.area =
+      rows.flatten ++ u.map (fun i => 2*i) ++ v.map (fun i => 2*i) by
+    simp [tiles,unitBoardAreas,doubleRowAreas]
+  obtain ⟨moves,perm,ordered⟩ := reorder_map Rectangle.area order tiles area
+  refine ⟨moves,by simpa using congrArg List.length ordered,by rwa [ordered],?_⟩
+  intro x y
+  rw [← perm.countP_eq]
+  dsimp only [tiles]
+  rw [List.countP_append,List.countP_append,board_covers 0 1 1 w rows sums x y,
+    row_covers 0 rows.length 1 2 u x y, row_covers 0 (rows.length+2) 1 2 v x y,hu,hv]
+  simp only [Nat.mul_one,Rectangle.contains,Nat.zero_add,decide_eq_true_eq]
+  repeat' split
+  all_goals omega
+
+theorem six_gap_large (a : Nat) :
+    PerfectGame (2*a+8) (a+7) (turnCount ((a+7)*(2*a+8))) := by
+  let w := 2*a+8
+  let q := a+4
+  obtain ⟨pairs,hlen,hs,hp⟩ := complementaryPairs (a+1) 3 1 w (by dsimp [w]; omega)
+  have source : (pairs.flatten ++ [q]).Perm (List.range' 3 (2*a+3)) := by
+    rw [show 2*(a+1)+1=2*a+3 by omega] at hp
+    simpa [q,Nat.mul_add,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hp
+  let rows := pairs ++ [[1,w-1],[w]]
+  let u := [q+1,q-1]
+  let v := [q+1,1,q-2]
+  let pre := List.range' 1 (a+3)
+  let expanded := List.range' (a+5) a
+  let late := List.range' (2*a+4) 5
+  let areas := pre ++ (expanded ++ (late ++ [w+2,w+2]))
+  have sums : ∀ row ∈ rows, row.sum=w := by
+    intro row hr
+    rcases List.mem_append.mp hr with hr|hr
+    · exact hs row hr
+    · simp only [List.mem_cons,List.not_mem_nil,or_false] at hr
+      rcases hr with rfl|rfl <;> simp [w] <;> omega
+  have sumU : u.sum=w := by simp [u,q,w]; omega
+  have sumV : v.sum=w := by simp [v,q,w]; omega
+  have order : (rows.flatten ++ u.map (fun i => 2*i) ++ v.map (fun i => 2*i)).Perm areas := by
+    apply List.perm_iff_count.mpr
+    intro z
+    have base := List.perm_iff_count.mp source z
+    simp only [rows,v,u,areas,pre,expanded,late,List.flatten_append,List.flatten_cons,
+      List.flatten_nil,List.append_nil,List.cons_append,List.nil_append,List.map_cons,
+      List.map_nil,List.count_append,List.count_cons,List.count_nil,List.count_range_1',
+      beq_iff_eq,Nat.zero_add,q,w] at base ⊢
+    repeat' first | omega | split at base | split
+    all_goals omega
+  have legal : LegalFrom 1 areas := by
+    apply legal_append (a:=pre) (by simpa [pre] using legal_shift_range 1 (a+3) 0 (by decide))
+    have next : 1+pre.length=a+4 := by simp [pre]; omega
+    rw [next]
+    apply legal_append (a:=expanded) (legal_shift_range (a+4) a 1 (by decide))
+    have next : a+4+expanded.length=2*a+4 := by simp [expanded]; omega
+    rw [next]
+    apply legal_append (a:=late) (by simpa [late] using legal_shift_range (2*a+4) 5 0 (by decide))
+    simp [late,w,LegalFrom]
+  have game := doubleStripGame w rows u v areas sums sumU sumV order legal
+  have height : rows.length+4=a+7 := by simp [rows,hlen]
+  have turns : areas.length=2*a+10 := by simp [areas,pre,expanded,late];omega
+  have canonical : turnCount ((a+7)*(2*a+8))=2*a+10 := by
+    apply determineTurnCount
+    · have := twice_triangular (2*a+10); grind
+    · have := twice_triangular (2*a+10+1); grind
+  rwa [canonical,← height,← turns]
+
+/-- On the entire next positive-width boundary the 6 by 6 board is the
+unique exception to perfect play. -/
+theorem six_gap_iff {w h : Nat} (hw : 0<w) (line : 2*h = w+6) :
+    PerfectGame w h (turnCount (h*w)) ↔ w ≠ 6 := by
+  constructor
+  · intro game six
+    have he : h=6 := by omega
+    subst w
+    subst h
+    exact no_perfect_six_by_six game
+  · intro allowed
+    by_cases small : w<8
+    · have cases : (h=4 ∧ w=2) ∨ (h=5 ∧ w=4) := by omega
+      rcases cases with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+      · exact (additive_five_perfect 2 4 (by decide) (by decide) (by decide)).transpose
+      · exact (additive_five_perfect 4 5 (by decide) (by decide) (by decide)).transpose
+    · let a := h-7
+      have we : w=2*a+8 := by dsimp [a]; omega
+      have he : h=a+7 := by dsimp [a]; omega
+      rw [we,he]
+      exact six_gap_large a
+
+end PackItWide
+
+namespace PackItWide
+
+/-- The entire region between and above width 2h−6 is classified. -/
+theorem six_region_criterion {h w : Nat} (hh : 0<h) (hw : 0<w) (region : 2*h≤w+6) :
+    PerfectGame w h (turnCount (h*w)) ↔ ¬(h=6 ∧ w=6) := by
+  constructor
+  · rintro game ⟨rfl,rfl⟩
+    exact no_perfect_six_by_six game
+  · intro allows
+    by_cases previous : 2*h≤w+5
+    · exact additive_five_perfect h w hh hw previous
+    · have line : 2*h = w+6 := by omega
+      exact (six_gap_iff hw line).mpr (fun eq => allows ⟨by omega,eq⟩)
+
+end PackItWide
