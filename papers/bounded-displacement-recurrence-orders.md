@@ -1,5 +1,7 @@
 # Minimal recurrence orders for bounded-displacement derangements
 
+[Journal-format PDF](bounded-displacement-recurrence-orders.pdf) · [LaTeX source](bounded-displacement-recurrence-orders.tex)
+
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 Let $a_k(n)$ count the permutations $\pi$ of $\{1,\ldots,n\}$ satisfying $1\leq |\pi(i)-i|\leq k$ for every $i$, and set $a_k(0)=1$. In 2015 Václav Kotesovec conjectured that the recurrence order of column $k$ is $d_k=(\binom{2k}{k}+2^k)/2$. His width-six entry gives a recurrence of order 494. The entries for widths seven through nine identify their orders as conjectural. [OEIS A259776](https://oeis.org/A259776) · [Width six](https://oeis.org/A259779) · [Width seven](https://oeis.org/A259780) · [Width eight](https://oeis.org/A259781) · [Width nine](https://oeis.org/A259782)

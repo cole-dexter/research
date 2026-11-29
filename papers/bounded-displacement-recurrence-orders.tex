@@ -1,0 +1,242 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.47in,vmargin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Minimal recurrence orders for bounded-displacement derangements},
+  pdfauthor={Cole Dexter and GPT 6.2 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\title[Recurrences for bounded-displacement derangements]{Minimal recurrence orders for\\ bounded-displacement derangements}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\thanks{Cole Dexter and GPT 6.2 Astra are the co-authors and owners of this work.}
+\date{November 28, 2026}
+\keywords{Bounded-displacement permutations, Toeplitz permanents, linear recurrences, Hankel matrices}
+\begin{document}
+\begin{abstract}
+Let $a_k(n)$ count the permutations of $n$ elements in which every
+displacement is nonzero and has absolute value at most $k$. We prove
+that the minimal rational recurrence orders for $k=7,8,9$ are
+$1780$, $6563$ and $24566$, respectively, including recurrences allowed
+to start after an arbitrary finite prefix. A paired row-and-column
+transfer gives the upper bound. Reduced Pad\'e certificates modulo
+$65521$ give matching Hankel lower bounds, and a second, invertible
+transfer moves the certified windows past any proposed starting index.
+The width-seven result has an end-to-end Lean proof. At widths eight and
+nine we supply independent term generators and exact finite-field
+certificates.
+\end{abstract}
+\maketitle
+
+\section{Statement of the result}
+For $k\ge1$, let $a_k(n)$ count the permutations $\pi$ of
+$\{1,\ldots,n\}$ such that $1\le |\pi(i)-i|\le k$ for every $i$,
+and put $a_k(0)=1$. This is the permanent of the $n\times n$ matrix
+whose $(i,j)$ entry is $1$ if $1\le |i-j|\le k$ and $0$ otherwise.
+A rational recurrence of order $r$ with starting index $N$ means
+\begin{equation}\label{eq:rec}
+  \sum_{j=0}^{r} c_j a_k(n+j)=0\quad(n\ge N),
+  \qquad c_j\in\Q,\quad c_r\ne0.
+\end{equation}
+In his July 7, 2015 comment on Heinz's table, V. Kotesovec conjectured the order
+\begin{equation}\label{eq:bound}
+ d_k=\tfrac12\!\left(\binom{2k}{k}+2^k\right)
+\end{equation}
+for the columns of bounded-displacement derangements \cite{oeis}. The width-six entry records an order-$494$ recurrence.
+The entries for widths seven through nine list conjectural orders.
+
+\begin{theorem}\label{thm:main}
+For $k=7,8,9$, respectively, the least possible order in
+\eqref{eq:rec} is $1780$, $6563$ and $24566$. In each case a monic
+recurrence of that order holds from $N=0$.
+\end{theorem}
+
+The upper bound in \eqref{eq:bound} is part of the symmetric-band
+theory of Alekseyev and Khomovsky \cite[Theorem 5.2]{ak}. We include a
+transfer proof to specify the integer upper-bound recurrence and the
+state system used in verification. The lower bound requires showing
+that the particular $0$--$1$ specialization retains the full order.
+
+\section{The paired transfer}
+\begin{proposition}\label{prop:upper}
+For every $k\ge1$, the sequence $a_k$ satisfies a monic integer
+recurrence of order $d_k$ from index zero.
+\end{proposition}
+\begin{proof}
+View a permutation as a perfect matching between row vertices and column
+vertices. Reveal row $i$ and column $i$ together. At a cut, keep the
+unmatched rows and columns among the last $k$ positions as a pair of
+subsets $(U,V)$ of a $k$-set. They have the same size because equally
+many rows and columns have been revealed and each edge uses one of
+each. The new row can match an available old column or stay unmatched.
+The new column can independently match an available old row or stay
+unmatched. The two new vertices cannot match each other because the
+diagonal is zero. Require that every vertex leaving the window has
+been matched. Then shift the window and record the new unmatched sets.
+Starting and ending with the empty state gives exactly the desired
+matchings, since each edge is recorded when its later endpoint appears.
+
+Transposition swaps $U$ and $V$ and preserves every move multiplicity.
+For a source orbit, choose either representative and sum the
+multiplicities to all representatives of each target orbit. This gives
+a well-defined integer transfer matrix on unordered pairs.
+The empty state is fixed, so its return counts are unchanged by the
+quotient. There are $\sum_j\binom{k}{j}^2=\binom{2k}{k}$ ordered states,
+of which $2^k$ are fixed. The quotient has dimension $d_k$.
+The monic characteristic polynomial supplies the recurrence by
+Cayley--Hamilton.
+\end{proof}
+
+\section{An invertible row transfer}
+\begin{proposition}\label{prop:row}
+For $k>0$, the sequence $a_k(n)$ is a boundary-to-boundary matrix
+coefficient of an integer transfer matrix of determinant $\pm1$.
+\end{proposition}
+\begin{proof}
+Before processing row $i$, store a bit for each occupied column in
+$[i-k,i+k-1]$, ordered with the oldest column first. In the initial
+state the low $k$ bits represent the unavailable nonpositive columns.
+Append a free bit at the right. Mark a free column other than the
+central one, require the oldest bit to be marked, and discard it.
+A return to the initial bit pattern after $n$ moves means all genuine
+columns up to $n$ have been used and no larger one has been used. With
+the choices of columns retained as edge labels, this gives a bijection
+between closed boundary walks and the permutations counted by $a_k(n)$.
+
+Consider all $2^{2k}$ masks. Sort sources by their low bit and
+destinations by their high bit. A source with low bit $0$ must choose
+the oldest column, giving a bijection to destinations with high bit
+$0$. A source with low bit $1$ can choose the appended column, giving
+a bijection to destinations with high bit $1$. In both bijections the
+source is recovered by reversing the shift and restoring its low bit.
+The remaining choices from a low-bit-$1$ source all lead to high-bit-$0$
+destinations. Thus the two diagonal blocks are permutation matrices
+and one off-diagonal block vanishes. Taking the determinant gives the
+claim.
+\end{proof}
+
+For any prime $p$, reduction modulo $p$ makes this transfer a permutation
+of its finite vector space. The initial vector is therefore periodic
+from time zero. In particular every finite Hankel window of the sequence
+modulo $p$ reappears arbitrarily late. This lets an early certificate
+bound the order of a recurrence with unknown starting index.
+
+\section{Hankel certificates}
+Fix $p=65521$. For a chosen width put $d=d_k$, $s_i=a_k(i+1)\bmod p$,
+and $S(X)=\sum_{i=0}^{2d-1}s_i X^i$.
+
+\begin{lemma}\label{lem:hankel}
+Suppose $P,Q\in\F_p[X]$ satisfy
+\begin{equation}\label{eq:pade}
+ QS\equiv P\pmod{X^{2d}},\qquad
+ \deg Q=d,\quad \deg P<d,\quad \gcd(P,Q)=1.
+\end{equation}
+The $d\times d$ Hankel matrix $H=(s_{i+j})_{0\le i,j<d}$ is nonsingular.
+\end{lemma}
+\begin{proof}
+A putative nonzero kernel vector $(v_0,\ldots,v_{d-1})$ gives the
+nonzero polynomial $R=\sum_{j=0}^{d-1}v_j X^{d-1-j}$.
+For $0\le i<d$, the coefficient of $X^{d-1+i}$ in $RS$ is the $i$th
+kernel equation. Hence $RS\equiv T\pmod{X^{2d-1}}$ for a polynomial
+$T$ of degree at most $d-2$. Together with \eqref{eq:pade}, this gives
+$RP\equiv QT\pmod{X^{2d-1}}$. Each side has degree at most $2d-2$, so
+$RP=QT$. Coprimality implies $Q\mid R$, impossible for nonzero $R$
+of degree less than $d$.
+\end{proof}
+
+\begin{table}[htb]
+\caption{Finite-field certificate checks. The prefix length includes $a_k(0)$.
+The final column gives the last nonzero Euclidean remainder.}\label{tab:certificate}
+\centering
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & Prefix length & $\deg P$ & $\deg Q$ & $[X^d]Q$ & Remainder \\
+\midrule
+7 & 3,561 & 1,779 & 1,780 & 1 & 65,128 \\
+8 & 13,127 & 6,562 & 6,563 & 65,520 & 48,484 \\
+9 & 49,133 & 24,565 & 24,566 & 65,520 & 19,044 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The three coefficient files in \cite{artifacts} give $P,Q$ with
+$Q(0)=1$. For each row of Table~\ref{tab:certificate}, two independent
+term generators, implementing the paired and row transfers, agree on
+every input residue. Direct convolution verifies the first congruence
+in \eqref{eq:pade} coefficient by coefficient. The Euclidean algorithm
+terminates with the nonzero constant shown, verifying coprimality.
+Thus Lemma~\ref{lem:hankel} applies in all three cases.
+
+Given a recurrence with starting index $N$, Proposition~\ref{prop:row}
+moves the same modular Hankel window to an index at least $N$. The
+integer matrix at that position has determinant nonzero modulo $p$,
+hence nonzero over $\Q$. If $r<d$, the vector
+$(c_0,\ldots,c_r,0,\ldots,0)$ in \eqref{eq:rec} would be a nonzero
+rational kernel vector of that matrix. This proves $r\ge d$ and
+Proposition~\ref{prop:upper} gives equality.
+\end{proof}
+
+\begin{corollary}
+At the three stated widths, the generic symmetric banded Toeplitz
+permanent also has minimal recurrence order $d_k$ over its rational
+function field, both with a free diagonal and with a fixed zero diagonal.
+\end{corollary}
+\begin{proof}
+For every proposed starting index the preceding proof gives a Hankel
+determinant that is nonzero at the $0$--$1$ specialization. The
+determinant is a polynomial in the band parameters, so it is nonzero
+over the rational function field. The matching upper bound holds for
+both families by \cite[Theorem 5.2]{ak}.
+\end{proof}
+
+\section*{Formal verification and reproducibility}
+The all-width upper bound and the interpretation of both transfers are
+proved in Lean. At width seven, Lean also checks the entire computation.
+It decodes the packed base-$2^{64}$ polynomial coefficients, proves
+that integer convolution causes no cross-lane carries, verifies
+$X^{3560}\mid QS-P$, and checks a B\'ezout identity. For the packed
+transfer it verifies the effect of compaction, masked additions and
+modular reductions on the $2^{14}$ state coordinates. A symbolic
+predecessor proof for the fifteen column choices identifies the update
+with the row transfer. The 3,561 checked terms are thereby identified
+with the actual permutation counts modulo $65521$.
+
+The final declaration in \cite{formal} gives an order-$1780$ monic
+rational recurrence from zero and excludes all smaller eventual
+orders. A re-import in Lean 4.33.1 reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. For widths eight and
+nine the numerical lower bounds are verified by the exact certificate
+programs in \cite{artifacts}. Direct elimination also gives
+$\det H=38307$ in $\F_{65521}$ at width seven. The generated sequences
+agree with the OEIS data through $n=1000$ at widths seven and eight
+and through $n=300$ at width nine \cite{oeis}.
+
+\begin{thebibliography}{9}
+\bibitem{ak} M.~A. Alekseyev and D.~I. Khomovsky, \emph{Symmetry reductions
+and recurrence degrees for banded Toeplitz determinants and permanents},
+preprint (2026). \href{https://arxiv.org/abs/2609.23224}{arXiv:2609.23224}.
+\bibitem{oeis} A.~P. Heinz, triangle of bounded-displacement
+derangements and its columns, with conjectures by V. Kotesovec, \emph{The On-Line Encyclopedia of Integer
+Sequences} (2015).
+\href{https://oeis.org/A259776}{A259776},
+\href{https://oeis.org/A259779}{A259779},
+\href{https://oeis.org/A259780}{A259780},
+\href{https://oeis.org/A259781}{A259781},
+\href{https://oeis.org/A259782}{A259782}.
+\bibitem{artifacts} C. Dexter and GPT 6.2 Astra, \emph{Bounded-displacement
+term generators, residue polynomials and certificate checks} (2026).
+\href{https://github.com/cole-dexter/research/tree/92abb7df515473519093656865c94d6b29e73459/certificates/bounded-displacement}{Certificate files}
+and \href{https://github.com/cole-dexter/research/blob/92abb7df515473519093656865c94d6b29e73459/notes/bounded-displacement-recurrence-orders.md}{reproduction instructions}.
+\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimal rational
+recurrence order for width seven}, Lean formalization (2026).
+\href{https://github.com/cole-dexter/research/blob/92abb7df515473519093656865c94d6b29e73459/proofs/BoundedDisplacementMinimalSeven.lean}{Final theorem}
+and \href{https://github.com/cole-dexter/research/tree/92abb7df515473519093656865c94d6b29e73459/proofs}{supporting modules}.
+\end{thebibliography}
+\end{document}
