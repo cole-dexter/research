@@ -81,3 +81,16 @@ the statement PR and the proof PR together. Brief: FORMALIZE_BRIEF.md; slices ca
 Deep CA attempts (codes 137 and 541): no-go, irregular 2D cores not shielded from the axis.
 Rejected-only competitor submissions: 105 ids; only mo-177426 in this lane and it has a live PR; 23 rejected-only
 roots fall in the Fable fleet's list (reported to the owner).
+
+## 08:05 UTC
+- oeis-a272685: ACCEPTED proof (fresh1 worker, fork branch oma/oeis-a272685, re-verified here in 37 s), no
+  competing PR at all. NOT submitted as a solve: the merged statement is misformalized. A265432(n) is the
+  smallest k with concat(1,k) and concat(n,k) squares; the conjecture is that every term of A272684 occurs as
+  a value of A265432, but the Lean statement says that for each k in A272684 some m has concat(1,m) and
+  concat(k,m) squares, i.e. that A265432 is defined at index k (roles swapped, minimality dropped). The proof
+  (true for every k >= 1, via density of 2^x 5^y) says nothing about the conjecture. Reported to the owner.
+- oeis-a138350 (flag1) and oeis-a120643 (chunk8): ACCEPTED, but beaten by earlier valid PRs (#69772 CydeWeys,
+  #69338 CubeJerry).
+- oeis-a092035: dedicated deep analytic session session_01DpPJSjPhpUyBZnH9KpR3nc.
+- fresh1 session takes form3 (the flag0 session declined a cross-session reassignment); fresh2 takes the second
+  half of form8 (oeis-a297440 was claimed by NOELOO6 #73422).
