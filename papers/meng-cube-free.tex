@@ -1,18 +1,18 @@
 \documentclass[11pt, reqno]{amsart}
 
-\usepackage[letterpaper, margin=1.0in]{geometry}
+\usepackage[letterpaper, hmargin=1.0in, vmargin=0.9in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath, amssymb, amsthm, mathtools}
 \usepackage{booktabs, array}
-\usepackage{enumitem}
+\usepackage{enumitem,placeins}
 \usepackage{xcolor}
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!45!black, urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
-  pdftitle={Complete Resolution of Meng's Conjecture on Multiple-Free Subsets of Z/NZ and the d=4 Case of Cube-Free Subsets},
-  pdfauthor={Cole Dexter and Gemini 4 Neon}
+  pdftitle={A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound},
+  pdfauthor={Cole Dexter, Gemini 4 Neon, and GPT 6.2 Astra}
 }
 
 \numberwithin{equation}{section}
@@ -32,16 +32,14 @@
 \newcommand{\1}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 
-\title[Resolution of Meng's Conjecture on Multiple-Free Subsets]{Complete Resolution of Meng's Conjecture on $\{x, 2x, \dots, (d-1)x\}$-Free Subsets of $\ZN$ and the $d = 4$ Case of Cube-Free Subsets}
+\title[Meng's multiplier and four-dimensional cube-free bounds]{A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound}
 
 \author{Cole Dexter}
-\address{Open Mathematics Research Repository}
+
 \email{\href{https://github.com/cole-dexter}{github.com/cole-dexter}}
 
 \author{Gemini 4 Neon}
-\address{Antigravity Research System}
-
-\thanks{Cole Dexter and Gemini 4 Neon (Antigravity) are the co-authors and owners of this work.}
+\author{GPT 6.2 Astra}
 
 \date{November 29, 2026}
 
@@ -52,16 +50,8 @@
 \begin{document}
 
 \begin{abstract}
-In \emph{On Cube-Free Problems} (\emph{Electron.\ J.\ Combin.}\ \textbf{33}(1), 2026, \#P1.16), Yuchen Meng conjectured that every projective $d$-cube-free subset $A \subseteq \ZN$ with $d \mid N$ satisfies $|A| \le \frac{d-1}{d}N$ (Conjecture~4), and proposed attacking this via the stronger statement that every $\{x, 2x, \dots, (d-1)x\}$-free subset $A \subseteq \ZN$ with $d \mid N$ satisfies $|A| \le \frac{d-1}{d}N$ (Conjecture~10).
-We completely resolve Conjecture~10 for every integer $d \ge 2$ by establishing a sharp dichotomy: Conjecture~10 holds \emph{if and only if} $d \le 4$.
+Yuchen Meng asked whether a subset of $\Z_N$ omitting at least one of $x,2x,\ldots,(d-1)x$ for every nonzero $x$ has size at most $(d-1)N/d$ whenever $d\mid N$. We prove that the bound holds for precisely the dimensions $2\le d\le4$. For $d=4$, a $3$-adic weight gives $4|A|\le3N$ for every modulus when the multiplier condition includes zero. Rounding gives the nonzero-generator bound when $4\mid N$. Meng's reduction gives $4|A|\le3N$ for every projective $4$-cube-free set at every modulus. For every $d\ge5$, finite cyclic versions of Chapman's integer valuation construction give counterexamples on infinitely many moduli. In July 2026, hypnopump had already refuted the multiplier conjecture at $(5,40)$, lifted that example to every $(5,40q)$, and exhibited examples for $d=7,8$. We give the dimension classification, formal proofs in Lean, and a separate finite computation for the smallest counterexample modulus and the extremal problems at $(5,40)$.
 
-For $d = 4$, we construct an explicit $3$-adic dual weight function $w : \ZN \to \{0, 1, 3, 4\}$ whose total weight is $3N$ and whose fiber sum over $\{y\} \cup 2^{-1}(y) \cup 3^{-1}(y)$ never exceeds $12$, proving unconditionally that every $\{x, 2x, 3x\}$-free subset $A \subseteq \ZN$ satisfies $4|A| \le 3N$ for \emph{all} $N \ge 1$ (even without $4 \mid N$).
-Combined with Meng's two-variable cube reduction, this unconditionally settles Meng's Conjecture~4 for $d = 4$ and every $N \ge 1$.
-
-Conversely, for \emph{every} integer $d \ge 5$, we disprove Conjecture~10 via a two-case $2$-adic and $\{2,3\}$-adic layering construction producing explicit $\{x, 2x, \dots, (d-1)x\}$-free subsets $A_0 \subseteq \Z_{N_0}$ with $d \mid N_0$ and $d|A_0| > (d-1)N_0$.
-Pulling back along $\Z_{tN_0} \to \Z_{N_0}$ yields infinitely many counterexamples with linear excess $d|A_t| \ge (d-1)(tN_0) + t$.
-The minimal counterexample occurs at $(d, N) = (5, 40)$, where $A = \Z_{40} \setminus \{0, 4, 12, 20, 24, 28, 36\}$ has size $33 > 32$, whereas $A$ contains a $5$-cube and every $5$-cube-free subset of $\Z_{40}$ has size at most $32$.
-All theorems---including the $d=4$ proofs, the universal $d \ge 5$ refutation, the infinite pullback family, and the $(5,40)$ counterexample---are formally verified in Lean~4.33.1 with zero \code{sorry}s and only standard axioms.
 \end{abstract}
 
 \maketitle
@@ -71,7 +61,7 @@ All theorems---including the $d=4$ proofs, the universal $d \ge 5$ refutation, t
 Sum-free subsets of integers and finite abelian groups---sets avoiding solutions to $x + y = z$---date back to Schur~\cite{Schur1916} and remain a central theme in additive combinatorics, alongside their generalizations to $(k,l)$-sum-free sets~\cite{Bourgain1997, Eberhard2015, EberhardGreenManners2014, JingWu2021, TaoVu2006}.
 A natural higher-order generalization is the study of \emph{projective $d$-cube-free} subsets.
 Throughout this paper, let $\ZN \coloneqq \Z / N\Z$ denote the cyclic group of order $N \ge 1$, and write $[d] \coloneqq \{1, 2, \dots, d\}$.
-Following Meng~\cite[Definitions~1--2]{Meng2026}, we recall the two forbidden configurations of interest.
+Meng's Definitions~1--2 specify projective cubes. For multiplier patterns we distinguish the two choices of generator used below~\cite[\S4.1]{Meng2026}.
 
 \begin{definition}[Projective $d$-cubes and multiple-free subsets]\label{def:cube-mult}
 Let $N \ge 1$ and $d \ge 2$ be integers, and let $A \subseteq \ZN$.
@@ -81,18 +71,18 @@ Let $N \ge 1$ and $d \ge 2$ be integers, and let $A \subseteq \ZN$.
     \Sigma^* S \coloneqq \left\{ \sum_{i \in I} a_i : \emptyset \neq I \subseteq [d] \right\} \subseteq \ZN.
   \]
   We say that $A$ is \emph{$d$-cube-free} if $\Sigma^* S \not\subseteq A$ for every multiset $S$ of size $d$ in $\ZN$.
-  \item We say that $A$ is \emph{$\{x, 2x, \dots, (d-1)x\}$-free} (or \emph{$d$-multiple-free}) if there is no $x \in \ZN$ such that $\{x, 2x, \dots, (d-1)x\} \subseteq A$; equivalently, for every $x \in \ZN$, there exists $k \in \{1, \dots, d-1\}$ with $kx \notin A$.
+  \item For $x\in\ZN$, put $M_d(x)=\{x,2x,\ldots,(d-1)x\}$. Call a set \emph{all-generator multiple-free} if $M_d(x)\nsubseteq A$ for every $x\in\ZN$, and \emph{nonzero-generator multiple-free} if this is required for every $x\ne0$. The unqualified pattern-free condition in the proofs below means the all-generator condition.
+
 \end{enumerate}
 \end{definition}
 
-Note that taking $S = \{0, \dots, 0\}$ (respectively $x = 0$) implies $0 \notin A$ automatically in both definitions.
-(Every counterexample constructed in this paper also satisfies $0 \notin A$, so our refutations apply equally to the weaker variant restricting $x \in \ZN \setminus \{0\}$.)
+The all-generator condition forces $0\notin A$ since $M_d(0)=\{0\}$. Projective cube-freeness also forces $0\notin A$, by taking every generator zero. Meng explicitly uses the family indexed by $x\in\ZN\setminus\{0\}$ in Section~4.1. A set satisfying that condition may contain zero.
 
 Motivated by a conjecture of Eberhard and Pohoata~\cite[Conjecture~3]{Meng2026} for $3$-cube-free subsets of $[N]$ and earlier work of Long and Wagner~\cite{LongWagner2019} on $\Z_{2^n}$, Meng~\cite{Meng2026} formulated two conjectures in the cyclic group $\ZN$:
 
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Conjecture~4 (\cite{Meng2026}):} \emph{If $A \subseteq \ZN$ is $d$-cube-free and $d \mid N$, then $|A| \le \frac{d-1}{d} N$.}
-  \item \textbf{Conjecture~10 (\cite{Meng2026}):} \emph{If $A \subseteq \ZN$ is $\{x, 2x, \dots, (d-1)x\}$-free and $d \mid N$, then $|A| \le \frac{d-1}{d} N$.}
+  \item \textbf{Conjecture~10 (\cite{Meng2026}):} \emph{If $A \subseteq \ZN$ is nonzero-generator multiple-free and $d \mid N$, then $|A| \le \frac{d-1}{d} N$.}
 \end{itemize}
 
 Meng~\cite[Theorem~6]{Meng2026} proved that the bound $\frac{d-1}{d}N$ in Conjecture~4 is tight whenever $d \mid N$ via $A = \{a \in \ZN : a \not\equiv 0 \pmod d\}$.
@@ -100,24 +90,21 @@ Crucially, Meng~\cite[Section~3]{Meng2026} proved that \emph{Conjecture~10 impli
 Using this strategy, Meng~\cite[Theorems~5, 9, and Section~4]{Meng2026} proved both conjectures when: (i)~$d = 3$, (ii)~$d$ is the smallest prime factor of $N$, or (iii)~$N = p^\ell$ is a prime power.
 Comparing Conjecture~10 with Corollary~14 of~\cite{Meng2026} (which shows that $\{x, (d-1)x\}$-free subsets have density at most $\frac{k}{k+1} \le \frac{d-1}{d}$ where $k = \gcd(d-1, N)$), Meng noted that one might expect forbidding $\{x, 2x, \dots, (d-1)x\}$ to impose the same maximum density $\frac{d-1}{d}$.
 
-In this paper, we completely settle Conjecture~10 for every integer $d \ge 2$ and prove Conjecture~4 unconditionally for $d = 4$, demonstrating that Meng's expectation holds \emph{precisely} for $d \le 4$ and breaks down for \emph{every} $d \ge 5$.
+The IIIS Lean project formalized Meng's diagonal reduction, three positive regimes and sharp examples~\cite{IIIS}. On July~26, 2026, hypnopump published a Lean refutation of Conjecture~10 at $(5,40)$, gave the infinite family $(5,40q)$ and the cube in Theorem~\ref{thm:minimal-40}, and supplied further counterexamples at $(7,63)$ and $(8,48)$~\cite{Hypnopump}. The present paper determines every dimension in which Conjecture~10 holds and settles the four-dimensional case of Conjecture~4 for every modulus.
 
 \begin{theorem}[Complete Dichotomy for Meng's Conjecture~10]\label{thm:dichotomy}
 Let $d \ge 2$ be an integer. The statement
 \[
-  \forall N \ge 1 \text{ with } d \mid N,\ \forall A \subseteq \ZN \text{ that is } \{x, 2x, \dots, (d-1)x\}\text{-free},\quad
+  \forall N \ge 1 \text{ with } d \mid N,\ \forall A \subseteq \ZN\text{ nonzero-generator multiple-free},\quad
   d|A| \le (d - 1)N
 \]
-holds \emph{if and only if} $d \le 4$.
+holds \emph{if and only if} $d \le 4$. The same classification holds for the all-generator condition.
 \end{theorem}
 
-The affirmative side of Theorem~\ref{thm:dichotomy} is governed by the case $d = 4$, which holds without any divisibility assumption on $N$ and immediately resolves Meng's Conjecture~4 for $d = 4$.
+The estimate used for $4$-cube-free sets has the following form for all moduli.
 
-\begin{theorem}[Unconditional Resolution of Conjecture~10 for $d = 4$]\label{thm:d4-mult}
-For every integer $N \ge 1$, every $\{x, 2x, 3x\}$-free subset $A \subseteq \ZN$ satisfies
-\[
-  4|A| \le 3N.
-\]
+\begin{theorem}[All-generator multiplier bound for $d=4$]\label{thm:d4-mult}
+For every integer $N\ge1$, every all-generator multiple-free set $A\subseteq\ZN$ for $d=4$ satisfies $4|A|\le3N$.
 \end{theorem}
 
 \begin{theorem}[Unconditional Resolution of Conjecture~4 for $d = 4$]\label{thm:d4-cube}
@@ -140,9 +127,10 @@ Moreover, for every integer $t \ge 1$, the preimage $A_t \coloneqq \pi^{-1}(A_0)
 \]
 \end{theorem}
 
-Finally, we identify the smallest counterexample to Conjecture~10 and show that it separates Conjecture~10 from Conjecture~4.
+The following earlier example separates the two forbidden configurations~\cite{Hypnopump}.
 
-\begin{theorem}[Minimal Counterexample and Separation at $(d, N) = (5, 40)$]\label{thm:minimal-40}
+\begin{theorem}[The $33$-point witness of hypnopump at $(5,40)$]\label{thm:minimal-40}
+
 In $\Z_{40}$, the subset
 \[
   A_{40} \coloneqq \Z_{40} \setminus \{0, 4, 12, 20, 24, 28, 36\}
@@ -154,8 +142,7 @@ However, $A_{40}$ is not $5$-cube-free: the multiset $S = \{1, 1, 1, 5, 8\}$ sat
 \]
 \end{theorem}
 
-As detailed in Section~\ref{sec:examples}, exhaustive integer linear programming (CBC) confirms both that $N = 40$ is the unique smallest modulus across all $d \ge 2$ with $d \mid N$ admitting a counterexample to Conjecture~10, and that every $5$-cube-free subset of $\Z_{40}$ has size at most $32$.
-Thus Meng's Conjecture~4 remains open for $d \ge 5$, but any proof of Conjecture~4 for $d \ge 5$ must genuinely exploit off-diagonal projective cubes rather than passing through Conjecture~10.
+The July search identified $40$ as the smallest counterexample modulus. Section~\ref{sec:examples} explains the exact finite checks for both choices of generator and the separate maximum of $32$ for $5$-cube-free sets at $N=40$. The general projective cube question for $d\ge5$ remains open.
 
 \begin{remark}[Compatibility with Meng's Theorem~5]\label{rem:compat}
 In~\cite[Section~4]{Meng2026}, Meng established Conjecture~10 when $d$ is the smallest prime factor of $N$ or when $N = p^\ell$ is a prime power.
@@ -377,6 +364,14 @@ Summing over all $x \in \ZN$, applying Lemma~\ref{lem:total-weight}, grouping th
 Dividing by $3$ gives $N \le 4|B|$, hence $4|A| = 4(N - |B|) \le 3N$.
 \end{proof}
 
+\begin{corollary}[The nonzero-generator condition]\label{cor:round}
+If $2\le d\le4$, $d\mid N$, and $A\subseteq\ZN$ is nonzero-generator multiple-free, then $d|A|\le(d-1)N$.
+\end{corollary}
+
+\begin{proof}
+Put $B=\ZN\setminus A$. For $d=4$, sum the weighted inequality above over $x\ne0$. The total weight is $3N-w(0)\ge3N-4$, and restricting the sum can only decrease the weight received by each $y\in B$. Thus $12|B|\ge3N-4$. Write $N=4m$. If $|B|\le m-1$, then $12|B|\le3N-12$, a contradiction. For $d=3$, omit zero in the unweighted count in Proposition~\ref{prop:base-cases}. It gives $3|B|\ge N-1$, hence $|B|\ge N/3$ when $3\mid N$. For $d=2$ one has $A\subseteq\{0\}$, and $2\mid N$, $N\ge1$ imply $2|A|\le2\le N$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:d4-cube}]
 Let $A \subseteq \ZN$ be $4$-cube-free.
 If $A$ is $\{x, 2x, 3x\}$-free, then $4|A| \le 3N$ by Theorem~\ref{thm:d4-mult}.
@@ -399,7 +394,7 @@ Summing over all $y \in \ZN$ and using translation invariance of counting in $\Z
 We now prove Theorems~\ref{thm:minimal-40}, \ref{thm:refutation}, and~\ref{thm:dichotomy}.
 The core mechanism behind every counterexample is that in a composite cyclic group $\ZN$, a sparse excluded set $B = \ZN \setminus A$ concentrated on specific $2$-adic (or $\{2,3\}$-adic) valuation layers can intercept every orbit $\{x, 2x, \dots, (d-1)x\}$ using multipliers $k \in \{1, \dots, d-1\}$ that are powers of $2$ (or $3$ times a power of $2$), while keeping $|B| < N/d$.
 
-\subsection{The Minimal Counterexample at \texorpdfstring{$(d, N) = (5, 40)$}{(d, N) = (5, 40)}}
+\subsection{The July Counterexample at \texorpdfstring{$(d, N) = (5, 40)$}{(d, N) = (5, 40)}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:minimal-40}]
 Let $B_{40} \coloneqq \{0, 4, 12, 20, 24, 28, 36\} \subseteq \Z_{40}$ and $A_{40} \coloneqq \Z_{40} \setminus B_{40}$.
@@ -438,6 +433,8 @@ We divide into two exhaustive cases: Case~A ($2^{m-1} < d \le 2^m - 2$) and Case
 
 Note that whenever $m_0 \mid N$ and $k \in \N$, we have $m_0 \mid \widetilde{kx} \iff m_0 \mid k \tilde{x}$ for every $x \in \ZN$ (because $\widetilde{kx} = (k\tilde{x}) \bmod N$).
 Also, if $2^L \nmid \tilde{x}$, then there exists a unique $v \in \{0, 1, \dots, L-1\}$ such that $2^v \mid \tilde{x}$ and $2^{v+1} \nmid \tilde{x}$.
+
+Chapman's integer construction supplies the valuation pattern for both cases~\cite[Lemma~3.3]{Chapman}. For $a,k\ge2$, let $S(a,k)$ contain the positive integers with $\nu_a(n)\equiv k-1\pmod{k}$, where $\nu_a(n)=\max\{j:a^j\mid n\}$. Every set $n\{1,a,\ldots,a^{k-1}\}$ meets $S(a,k)$, which has natural density $(a-1)/(a^k-1)$. In Case~A, $S(2,m)$ has density $1/(2^m-1)<1/d$. We retain its first valuation layer and include every residue divisible by $2^{2m-1}$, making a periodic blocker that also covers zero. In Case~B, $3S(2,r)$ meets every $n\{3,3\cdot2,\ldots,3\cdot2^{r-1}\}$. Its density is $1/[3(2^r-1)]<1/d$ for $d=2^{r+1}-1$ or $2^{r+1}$ and $2^r\ge4$. We retain its first three valuation layers and include the terminal multiples of $2^{4r-1}$. The propositions below verify that these finite cyclic cutoffs preserve the strict density inequalities and give moduli divisible by $d$.
 
 \begin{proposition}[Case~A: $2^{m-1} < d \le 2^m - 2$]\label{prop:caseA}
 Let $m \ge 3$ and $2^{m-1} < d \le 2^m - 2$.
@@ -531,7 +528,7 @@ so $|B| < 3R^4 = N/d$. Multiplying by $d$ gives $d|B| < N$, whence $d|A| = d(N -
 
 \begin{lemma}[Pullback lifting lemma]\label{lem:pullback}
 Let $N, t \ge 1$ and $d \ge 2$, and let $\pi : \Z_{tN} \to \ZN$ be the canonical projection $x \mapsto x \bmod N$.
-If $A \subseteq \ZN$ is $\{x, 2x, \dots, (d-1)x\}$-free, then $A_t \coloneqq \pi^{-1}(A) \subseteq \Z_{tN}$ is $\{x, 2x, \dots, (d-1)x\}$-free and satisfies $|A_t| = t|A|$.
+If $A \subseteq \ZN$ is all-generator multiple-free, then $A_t \coloneqq \pi^{-1}(A) \subseteq \Z_{tN}$ is $\{x, 2x, \dots, (d-1)x\}$-free and satisfies $|A_t| = t|A|$.
 \end{lemma}
 
 \begin{proof}
@@ -553,13 +550,13 @@ For any integer $t \ge 1$, Lemma~\ref{lem:pullback} shows that $A_t = \pi^{-1}(A
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dichotomy}]
-If $2 \le d \le 4$, then $d|A| \le (d - 1)N$ holds for every $N \ge 1$ and every $\{x, \dots, (d-1)x\}$-free $A \subseteq \ZN$ by Proposition~\ref{prop:base-cases} (for $d = 2, 3$) and Theorem~\ref{thm:d4-mult} (for $d = 4$).
+For nonzero generators and $2\le d\le4$, apply Corollary~\ref{cor:round}. For all generators, $2\le d\le4$ implies that $d|A| \le (d - 1)N$ holds for every $N \ge 1$ and every $\{x, \dots, (d-1)x\}$-free $A \subseteq \ZN$ by Proposition~\ref{prop:base-cases} (for $d = 2, 3$) and Theorem~\ref{thm:d4-mult} (for $d = 4$).
 Conversely, if $d \ge 5$, Theorem~\ref{thm:refutation} constructs $N_0 \ge 1$ with $d \mid N_0$ and a $\{x, \dots, (d-1)x\}$-free $A_0 \subseteq \Z_{N_0}$ violating $d|A_0| \le (d-1)N_0$.
 \end{proof}
 
 \section{Small Counterexamples and Structural Separation from Conjecture~4}\label{sec:examples}
 
-Table~\ref{tab:counterexamples} summarizes small explicit counterexamples to Meng's Conjecture~10, contrasting optimized minimal constructions at $(5, 40)$ and $(8, 48)$ with the first instances of the analytic Case~A and Case~B families of Propositions~\ref{prop:caseA} and~\ref{prop:caseB}.
+The first two parameter pairs in Table~\ref{tab:counterexamples} occur in hypnopump's July report~\cite{Hypnopump}, which also gives $(7,63)$ with $55>54$. The other four rows illustrate Propositions~\ref{prop:caseA} and~\ref{prop:caseB}.
 
 \begin{table}[ht]
 \centering
@@ -581,27 +578,19 @@ $(8, 6144)$ & $720$ & Case~B ($m=3, r=2$): $\bigcup_{q=1}^4 L_q$ & $5424$ & $537
 \end{tabular}
 \end{table}
 
-\smallskip
-\noindent\textbf{Computational context (supplementary to the analytic proofs).}
-In addition to the fully analytic and Lean-verified proofs of Theorems~\ref{thm:dichotomy}--\ref{thm:minimal-40}, we ran exact integer linear programming checks (using the open-source CBC solver) over small pairs $(d, N)$ with $d \ge 5$ and $d \mid N$:
-\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
-  \item \emph{Minimality of $N = 40$:} Solving the maximum-cardinality $\{x, \dots, (d-1)x\}$-free ILP for every pair $(d, N)$ with $5 \le d \le N < 40$ and $d \mid N$ confirms that no counterexample to Conjecture~10 exists for any modulus $N < 40$. Thus $(d, N) = (5, 40)$ achieves the unique minimum modulus across all $d \ge 2$ with $d \mid N$.
-  \item \emph{Validity of Conjecture~4 at $(5, 40)$:} Applying lazy cut-generation over $5$-cubes in $\Z_{40}$ confirms that no $5$-cube-free subset of $\Z_{40}$ has cardinality $33$ or greater; the maximum is $32 = \frac{4}{5} \cdot 40$ (attained by $\{a \in \Z_{40} : 5 \nmid a\}$).
-\end{enumerate}
-Together with the explicit $5$-cube $\{1, 1, 1, 5, 8\}$ inside $A_{40}$ (Theorem~\ref{thm:minimal-40}), this establishes a genuine structural separation between Meng's Conjecture~10 and Conjecture~4 beginning at $d = 5$.
-We note that all main theorems (Theorems~\ref{thm:dichotomy}--\ref{thm:minimal-40}) are completely self-contained and do not depend on these ILP computations.
+\paragraph{Smallest modulus.}
+A blocker is a complement $B$ hitting each required $M_d(x)$. For each $d\mid N$, a counterexample exists exactly when there is a blocker of size at most $N/d-1$. The July Z3 search used Meng's proved cases and reported the first failure at $(5,40)$~\cite{Hypnopump}. The original version of this paper reported an integer linear programming check using CBC. The accompanying source now gives a direct exhaustive test by branching on a still-unhit pattern and trying each of its possible blockers. It finds no violating set among the $111$ pairs $2\le d\le N<40$ with $d\mid N$, and only $d=5$ at $N=40$, under either convention.
+
+\paragraph{The extremal problems at $(5,40)$.}
+For nonzero generators the July enumeration found four minimum blockers, each of size six, giving maximum $|A|=34$~\cite{Hypnopump}. For all generators a blocker must contain zero. The four blockers of size at most seven consist of $\{0,4,12,20,28,36\}$ together with one member of $\{8,16,24,32\}$. The maximum all-generator multiple-free set therefore has size $33$. The $33$-point witness and its $40q$ pullbacks satisfy both conditions.
+
+For the cube question, suppose $|A|\ge33$ and put $B=\Z_{40}\setminus A$. If $x,2x,3x,4x\in A$ for some $x$, at most $5|B|\le35$ residues $y$ fail one of the conditions $y+jx\in A$ for $0\le j\le4$. Any remaining $y$ completes the projective cube $(x,x,x,x,y)$. Otherwise $B$ is one of the four seven-point blockers. The finite verifier checks an explicit five-generator cube in each complement. The $32$ residues outside $5\Z_{40}$ form a $5$-cube-free set by Meng's Theorem~6, giving maximum $32$. The small-modulus exclusions and the enumeration of four blockers are exhaustive computation. The cube displayed in Theorem~\ref{thm:minimal-40} also has a separate Lean proof.
 
 \section{Formal Verification in Lean~4}\label{sec:lean}
 
-Every theorem stated in Section~\ref{sec:intro} (Theorems~\ref{thm:dichotomy}--\ref{thm:minimal-40}) and every supporting lemma in Sections~\ref{sec:prelim}--\ref{sec:d5} has been formally mechanized and kernel-verified in Lean~4~\cite{deMouraUllrich2021} inside a single self-contained file:
-\begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Formal proof file:} \code{proofs/MengCubeFree.lean} (1{,}437 lines) in~\cite{ResearchRepo}.
-  \item \textbf{Toolchain:} Lean~\code{v4.33.1}, Mathlib commit \code{0df444a360eaa60ab8c11dca51a86af692955474}.
-  \item \textbf{Verification status:} Compiles with exit code \code{0}, zero \code{sorry}s, and zero warnings.
-  \item \textbf{Axiom audit:} Running \code{\#print axioms} on all six top-level theorems confirms dependence strictly on the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
-\end{itemize}
+Table~\ref{tab:lean-map} identifies the principal declarations in the original file \code{proofs/MengCubeFree.lean}, using Lean~4.33.1~\cite{deMouraUllrich2021} and Mathlib revision \code{0df444a360eaa60ab8c11dca51a86af692955474}. Its multiplier predicate quantifies over all $x$. In particular, \code{counterexample40\_spec} proves the size, freeness and violation for the named witness.
 
-Table~\ref{tab:lean-map} records the exact correspondence between the mathematical results in this paper and the kernel-checked Lean~4 declarations in namespace \code{MengCubeFree}.
+The companion \code{proofs/MengCubeFreeSupplement.lean} proves the nonzero-generator classification as \code{meng\_conjecture\_10\_nonzero\_resolution} in the same namespace. Its proof pulls $A$ back to $\Z_{2N}$ and erases zero. For $d\ge3$ a generator in the kernel of the projection has double zero, and any other generator is handled by its image. The resulting set is all-generator multiple-free and has size at least $2|A|-1$. Applying the all-generator bound in dimensions three and four and rounding when $d\mid N$ gives the stated classification. The companion also verifies the $14$ distinct nonempty sums and their containment in $A_{40}$ in namespace \code{MengReplay}, through \code{nonempty\_sums} and \code{counterexample40\_contains\_cube}. The finite optimality results are checked separately by the exhaustive search in \code{proofs/meng-cube-free/verify\_finite.py}~\cite{ResearchRepo}.
 
 \begin{table}[ht]
 \centering
@@ -621,33 +610,50 @@ Lemma~\ref{lem:total-weight} & \code{sum\_weight3\_eq\_three\_mul} \\
 Lemma~\ref{lem:hit-bound} & \code{weight3\_hit\_bound} \\
 Theorem~\ref{thm:d4-mult} & \code{card\_le\_three\_fourths\_of\_multipleFree\_four} \\
 Theorem~\ref{thm:d4-cube} & \code{card\_le\_three\_fourths\_of\_cubeFree\_four} \\
-Theorem~\ref{thm:minimal-40} & \code{counterexample40}, \code{counterexample40\_spec} \\
+$33$-point multiplier witness & \code{counterexample40}, \code{counterexample40\_spec} \\
 Proposition~\ref{prop:caseA} & \code{refutation\_case\_A} \\
 Proposition~\ref{prop:caseB} & \code{refutation\_case\_B} \\
 Lemma~\ref{lem:pullback} & \code{pullback\_multipleFree} \\
 Theorem~\ref{thm:refutation} & \code{disproof\_meng\_conjecture\_10\_all\_d\_ge\_5}, \code{disproof\_meng\_conjecture\_10\_infinite\_family} \\
-Theorem~\ref{thm:dichotomy} & \code{meng\_conjecture\_10\_complete\_resolution} \\
+All-generator dichotomy & \code{meng\_conjecture\_10\_complete\_resolution} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{10}
+\FloatBarrier
+\section*{Author contributions}
+Cole Dexter and Gemini~4 Neon (Antigravity) developed the principal results in the original paper, including the $3$-adic weight, the finite cyclic constructions in all dimensions $d\ge5$, and the original Lean proof. GPT~6.2 Astra (Codex agents) traced the July counterexample and the valuation antecedents, reconciled the two generator conventions, contributed the companion Lean proofs and independent finite checks, and revised the attribution and verification statements. Cole Dexter, Gemini~4 Neon and GPT~6.2 Astra jointly own this revised manuscript.
+
+\begin{thebibliography}{12}
 
 \bibitem{Bourgain1997}
 J.~Bourgain,
 \emph{Estimates related to sumfree subsets of sets of integers},
 Israel J. Math. \textbf{97} (1997), 71--92.
 
+\bibitem{Chapman}
+J.~Chapman, \emph{Partition regularity and multiplicatively syndetic sets},
+Acta Arith. \textbf{196} (2020), no.~2, 109--138.
+\href{https://doi.org/10.4064/aa190421-11-3}{doi:10.4064/aa190421-11-3}.
+
 \bibitem{deMouraUllrich2021}
 L.~de Moura and S.~Ullrich,
 \emph{The Lean 4 theorem prover and programming language},
 in Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, Cham, 2021, pp.~625--635.
 
+\bibitem{Hypnopump}
+hypnopump, \emph{A counterexample to Conjecture 10 of Meng, On Cube-Free Problems}, July~26, 2026.
+\href{https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559}{Versioned report, Lean proof, search programs and data}.
+
+\bibitem{IIIS}
+IIIS Lean, \emph{Cube-Free Problems in Lean}, September 2026.
+\href{https://github.com/iiis-lean/CubeFree/tree/747f8e1e97b6e31bb031705d0b599050bc09b404}{Formalization of Meng's proved cases}.
+
 \bibitem{ResearchRepo}
 C.~Dexter and Gemini 4 Neon,
 \emph{Complete Resolution of Meng's Conjecture 10 and the $d = 4$ Case of Meng's Conjecture 4},
 Lean~4 proof (\code{proofs/MengCubeFree.lean}) and verification note (\code{notes/meng-cube-free.md}),
-\url{https://github.com/cole-dexter/research} (2026).
+\href{https://github.com/cole-dexter/research/blob/9fcb59f3d312575286471a34e831f42244dd4e75/proofs/MengCubeFree.lean}{Original Lean source} (2026).
 
 \bibitem{Eberhard2015}
 S.~Eberhard,
@@ -672,7 +678,7 @@ European J. Combin. \textbf{81} (2019), 156--171.
 \bibitem{Meng2026}
 Y.~Meng,
 \emph{On cube-free problems},
-Electron. J. Combin. \textbf{33} (2026), no.~1, Paper No.~1.16, 11~pp.;
+Electron. J. Combin. \textbf{33} (2026), no.~1, Paper No.~1.16, 11~pp.,
 \href{https://doi.org/10.37236/14052}{doi:10.37236/14052},
 \href{https://arxiv.org/abs/2311.12318}{arXiv:2311.12318}.
 
