@@ -38,3 +38,13 @@ a367621 #80529/#80536 (likely known: arXiv 2401.14346 Thm 10.1) | a237590, a3405
 Parked proofs on others' statements: a386915 #80391 (#78820) | a386257 #80591 (#78826) | a347769 #80598 (#79034) |
 a338615 #79941 (#77640) | a385591 (filing, #78825)
 Merger frontier ~#68,200 at 10:05 (about 2,100 PR numbers/hour).
+
+## 10:22 UTC additions
+Stmt open / proof parked: a237590 #80642/#80645 | a340530 #80647/#80650 | a161894 #80734/#80740 | a095205 #80743/#80745 |
+a124254 #80906/#80911 | a322286 #80915/#80919 | a117972 #80922/#80926 | a366891 #80929/#80932 | a143528 #81091/#81093 |
+a291834 #81101/#81103 | a396324 #81280/#81284 | a362065 #81286/#81288
+Parked proofs on others' statements: a385591 #80684 (#78825) | a186232 #81231 (#80269, full statement incl. limit existence)
+| a342645 (filing, #80620)
+HELD (weak statements by Genbox; proving them would exploit a misformalization): mo-240253, mo-412192, mo-304087,
+mo-460644, mo-440796, mo-427973, mo-372134, mo-439675. Lost to earlier filers: mo-110147 (SulkBash #80506).
+Audit 10:18: none of our 36 open statement PRs has an older open rival statement PR.
