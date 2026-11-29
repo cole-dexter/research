@@ -12,7 +12,7 @@ Partial reductions, intermediate hypotheses, and work-in-progress formal proofs 
 
 ## Published Papers
 
-The [research index](../research-index.md) records the verification scope and both editions of each result. Papers on this branch include the [A386609 correction](alternating-decimal-block-sums.pdf), [PackIt! half-gap theorem](packit-half-gap.pdf), and [width-seven recurrence theorem](bounded-displacement-recurrence-orders.pdf).
+The [research index](../research-index.md) records the verification scope and both editions of each result. Completed papers on main include the [A386609 correction](alternating-decimal-block-sums.pdf), [PackIt! half-gap theorem](packit-half-gap.pdf), [width-seven recurrence theorem](bounded-displacement-recurrence-orders.pdf), [two-colour flip-graph order theorem](two-colour-flip-graph-order.pdf), and [palindromic Hamiltonian words in $S_4$](palindromic-hamiltonian-s4.pdf).
 
 ## Verification Standard
 
