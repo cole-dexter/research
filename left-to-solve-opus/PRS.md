@@ -69,3 +69,18 @@ HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-16053
   - KNOWN: a371195, a309420, a368364, a367621, a362065, a237590, a220672, a386656, a117972, a059861, a112647, a340530, a322286, a082235
   - FLAG risk: a358654 (one of two conjectures), a268317 (twin of a268318 filed earlier), a177431 (easy direction only), a161894 (reinterpretation)
   - UNSURE: a391959, a392135, a153010, a220671, a083480, a205573, a239275
+## 11:45 UTC additions
+- Reopened after their statements merged (each re-checked against main): a195204 #77508, a054394 #78305.
+- New parked proofs:
+  - a272904 #84126 (stmt #81646)
+  - a341743 #84535 (stmt #77644; T(n,n+1) = n!(n-4)/8)
+  - a054391 #84723 (stmt #83708)
+  - a341262 #84836 (stmt #82319; Wythoff ceiling-array gaps {2,3,5,10,13})
+  - a372864 #85196 (stmt #83733)
+  - a331761 #85480 (stmt #82870; constant C = 3/8)
+  - a145053 #86842 (stmt #83704; exact count of n x n arrays with 3x3 windows summing to 2)
+- New statement plus parked proof: a364367, stmt #86629, proof #86637. Likely KNOWN: Tenn proved it in arXiv:2608.13401, cited in the header.
+- Lost races (checker-accepted, not filed because a rival filed first): mo-360175 (caa1982 #85369), a378738 (DanielZagaynov #85416), mo-358282 (DanielZagaynov #85753).
+- a345652: Volkopat's #70661 merged first; our #71910 is the shorter proof (7424 vs 9712).
+- New watchers: livecheck.sh (re-checks live proofs when main's statement changes); depwatch.py (flags if any statement PR our parked proofs depend on gets rejected).
+- Lanes run since 11:30: merged-unclaimed (mfree0-23, 529 statements) and SudharsanAnimations' non-rejected statement-only PRs (sud0-23, 474 items). Mostly research-level residue.
