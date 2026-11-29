@@ -4,6 +4,8 @@
 
 [Journal-style PDF](a402459-ternary-divisor-sieve.pdf) · [Standalone LaTeX source](a402459-ternary-divisor-sieve.tex)
 
+[Single-author arXiv version (PDF)](arxiv/a402459-ternary-divisor-sieve.pdf) · [arXiv LaTeX source](arxiv/a402459-ternary-divisor-sieve.tex)
+
 OEIS A402459 asks whether a positive square whose ternary digits all belong to $\{0,1\}$ can remain square after every digit increases by one. For a square $x^2$ with $L$ digits, the shifted number is $x^2+R_L$, where $R_L=(3^L-1)/2$. If that number equals $y^2$, the factors $d=y-x$ and $e=y+x$ satisfy $de=R_L$. A prior Lean reduction constrains their relative sizes, and a merged proof excludes solutions through 128 digits. Its verification code checks the lowest 24 digits of candidate squares for a forbidden digit before examining the full expansion. [OEIS A402459](https://oeis.org/A402459) · [Prior reduction](https://github.com/lefttosolve2/open-math-agents/pull/31005) · [Finite proof on main](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a402459.R1.H1.lean)
 
 We give a necessary condition on $d$ for every length. For each $1\le k\le L$, its class modulo $3^k$ must lie in an explicitly defined set $S_k$. Among the $2\cdot3^{k-1}$ unit classes, the fraction surviving is at most $9(2/3)^k$. At $k=32$ exactly 25,511,523,450 of 1,235,346,792,567,894 classes survive, approximately one in 48,423.
