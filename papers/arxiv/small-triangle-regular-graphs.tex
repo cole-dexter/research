@@ -1,0 +1,125 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.10in}
+\setlength{\oddsidemargin}{.20in}
+\setlength{\evensidemargin}{.20in}
+\addtolength{\textheight}{.75in}
+\addtolength{\topmargin}{-.31in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Three triangle-regular minimum orders]{Minimum orders for three small triangle-regular parameter pairs}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 05C35; Secondary 05C07, 05C30}
+\keywords{Regular graph, triangle degree, graph certificate, vertex-transitive graph, graph complement}
+\hypersetup{pdftitle={Minimum orders for three small triangle-regular parameter pairs},pdfauthor={Cole Dexter}}
+\begin{document}
+\begin{abstract}
+Hak, Kozerenko, Lohvynov and Yarosh singled out four pairs of small vertex and triangle degrees for which they did not know an example. We determine the minimum orders for three of the pairs. They are $15$ for $(8,17)$, $18$ for $(9,17)$ and $18$ for $(10,23)$. We give explicit connected graphs of diameter two. The lower bounds use triangle incidence, complementation, and the impossibility of a cubic graph with two triangles at every vertex. For the latter two pairs we also identify minimum-order witnesses in the 2020 Royle--Holt census. Lean verifies the three minimum orders. A separate exhaustive enumeration shows that the order-$15$ witness for $(8,17)$ is unique up to isomorphism.
+\end{abstract}
+\maketitle
+\section{Three small parameter pairs}
+Let $G$ be a finite nonempty simple graph. It is $(r,c)$-triangle-regular if every vertex has degree $r$ and belongs to exactly $c$ distinct triangles. Equivalently, the open neighborhood of each vertex induces $c$ edges. Caro et al.~\cite[\S5.1]{Caro} studied the set of achievable $c$ at fixed $r$. For small degrees, Hak, Kozerenko, Lohvynov and Yarosh~\cite[\S5 and Appendix~A, Table~1]{HKLY} listed $(8,17)$, $(9,17)$, $(9,23)$ and $(10,23)$ as the first four pairs for which existence was unknown to them. Their accompanying matrices cover several lower parameter pairs~\cite{Examples}. For the remaining pair $(9,23)$, existence is still open. The incidence and complement bounds below show that any witness has at least $18$ vertices.
+\begin{theorem}\label{thm:main}
+The minimum order of an $(r,c)$-triangle-regular graph is $15$, $18$, and $18$ for $(r,c)=(8,17)$, $(9,17)$, and $(10,23)$, respectively. The minima are also attained by connected graphs of diameter two.
+\end{theorem}
+The 2020 vertex-transitive graph census of Royle and Holt~\cite{Archive} already contains order-$18$ witnesses for $(9,17)$ and $(10,23)$. We identify their records below. Our proof of minimality covers arbitrary finite graphs, including those without vertex transitivity. The three certificates tabulated here distinguish vertices by a local invariant, so each is non-vertex-transitive.
+
+\section{Lower bounds from complementation}
+Let $n=|V(G)|$ and put $d=n-1-r$. The handshake and triangle-incidence identities give
+\[
+ n>r,\qquad 2\mid nr,\qquad 3\mid nc .
+\]
+Indeed, the two products count the incidences of vertices with edges and with triangles. The complement identity below is due to Nair and Vijayakumar~\cite[Corollary~2.5]{NV}.
+\begin{lemma}\label{lem:comp}
+If $G$ has parameters $(r,c)$ and order $n$, its complement has parameters $(d,c')$, where
+\[
+ c'=\binom d2-\frac{r(n-2r)}2-c.
+\]
+In particular $0\le c'\le\binom d2$.
+\end{lemma}
+\begin{proof}
+For a vertex $v$, let $A=N_G(v)$ and $B=V(G)\setminus(A\cup\{v\})$. The $r$ vertices of $A$ account for $r^2$ degree incidences. Of these, $r$ go to $v$ and $2c$ remain inside $A$. There are therefore $r(r-1)-2c$ edges from $A$ to $B$. Subtracting these, the $r$ edges at $v$, and the $c$ edges in $A$ from $nr/2$ leaves $r(n-2r)/2+c$ edges in $B$. The complement induces precisely the other pairs in $B$, its open neighborhood of $v$.
+\end{proof}
+\begin{lemma}\label{lem:cubic}
+No nonempty cubic graph has exactly two triangles through each vertex.
+\end{lemma}
+\begin{proof}
+The case $(3,2)$ is also excluded in \cite[Appendix~A, Table~1]{HKLY}. For a direct proof, the three neighbors of any vertex $v$ must induce a two-edge path, say $a,b,c$ in order. The neighbors of $b$ are then $a,c,v$, and the neighbors of $v$ are $a,b,c$. In particular $a$ is adjacent to $b,v$ and not to $c$. Neither $b$ nor $v$ can be adjacent to the third neighbor of $a$, since both have their three neighbors already. Thus $a$ belongs only to triangle $abv$, a contradiction.
+\end{proof}
+The incidence conditions leave the following orders strictly below the claimed minima. Applying Lemma~\ref{lem:comp} gives a complete list of the complementary parameters at those orders.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(r,c)$&$n$&$d$&$c'$&$\binom d2$\\
+\midrule
+$(8,17)$&9&0&11&0\\
+        &12&3&2&3\\
+$(9,17)$&12&2&11&1\\
+$(10,23)$&12&1&17&0\\
+         &15&4&8&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+All but the second line have $c'>\binom d2$. Lemma~\ref{lem:cubic} excludes the remaining line. This proves the lower bounds in Theorem~\ref{thm:main}.
+
+\section{Finite certificates}
+Number the vertices from $0$ through $n-1$. In the table below, entry $R_i$ encodes the open neighborhood of vertex $i$. More precisely, the binary digit of weight $2^j$ in $R_i$ is one precisely when $ij$ is an edge. All entries are written in decimal. For $(8,17)$ the complement has a compact description. Label the rim edges of the ten-vertex M\"obius ladder $s_i=\{i,i+1\}$ for $i\in\mathbb Z/10$, and its rungs $h_j=\{j,j+5\}$ for $0\le j<5$. To its line graph add $s_i s_{i+3}$ for all $i$ modulo ten and $h_j h_{j+2}$ for all $j$ modulo five. These two cycles raise the degree to six and introduce no triangles. For instance two rim edges joined by a new edge have no common endpoint and no ladder edge joining their endpoints. The same holds for a joined pair of rungs. Two steps in either new cycle lead to disjoint ladder edges, and the new cycles have lengths ten and five. For the other two witnesses we used degree-preserving edge switches on graphs of order $18$, seeking complements with parameters $(8,11)$ and $(7,8)$.
+\begin{center}
+\begin{tabular}{@{}r rrr@{\qquad}r rrr@{}}
+\toprule
+$i$ & $(8,17)$ & $(9,17)$ & $(10,23)$ & $i$ & $(8,17)$ & $(9,17)$ & $(10,23)$\\
+\midrule
+0 & 22448 & 42358 & 186210 & 9 & 20853 & 40124 & 93515\\
+1 & 15720 & 233593 & 146161 & 10 & 25003 & 127557 & 226069\\
+2 & 27352 & 155281 & 183672 & 11 & 12510 & 221852 & 209694\\
+3 & 28038 & 170946 & 47988 & 12 & 2931 & 206478 & 117915\\
+4 & 23237 & 84775 & 89294 & 13 & 3310 & 252993 & 249386\\
+5 & 14147 & 181139 & 237967 & 14 & 1949 & 44468 & 46997\\
+6 & 14902 & 206219 & 164767 & 15 & -- & 26411 & 94445\\
+7 & 27677 & 23404 & 250226 & 16 & -- & 146770 & 179888\\
+8 & 22059 & 114937 & 20205 & 17 & -- & 79982 & 77031\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+For each column decode $R_i$ as a set $S_i$. The diagonal digits are zero and $j\in S_i$ is equivalent to $i\in S_j$. Each $S_i$ has respectively $8$, $9$, or $10$ entries. The number of triangles at $i$ can be recovered by counting each of the neighborhood's edges twice, giving
+\[
+ 2c_i=\sum_{j\in S_i}|S_i\cap S_j|.
+\]
+The sums are constant in their columns, with values $34$, $34$ and $46$. Any two nonadjacent vertices share a neighbor in each graph. None of the graphs is complete, so their diameters are exactly two. Together these checks give the asserted connected witnesses.
+\end{proof}
+As a second verification, direct enumeration of all unordered triples in the three matrices gives $85$, $102$ and $138$ triangles. They have $60$, $81$ and $90$ edges, respectively. For each vertex $i$, form the multiset of $|S_i\cap S_j|$ as $j$ ranges over $S_i$. The three graphs have respectively $2$, $11$ and $9$ distinct such multisets, proving the asserted failure of vertex transitivity. The Lean certificates define finite simple graphs from the row integers, prove the graph and neighborhood-count statements using kernel reduction, and derive the lower bounds from the incidence and complement identities.
+
+\section{Uniqueness at order fifteen}
+\begin{theorem}[Finite enumeration]\label{thm:unique}
+Up to isomorphism there is one $(8,17)$-triangle-regular graph on $15$ vertices.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:comp}, the complement $H$ has parameters $(6,2)$. It has ten triangles because $15\cdot2/3=10$. Form a multigraph $M$ on these ten triangles. Each point of $H$ lies in two distinct triangles and gives an edge of $M$ between them. Each triangle contains three points, so $M$ is cubic. Two distinct triangles share at most two points, so its edge multiplicities are at most two.
+
+The underlying simple graph $B$ of $M$ is triangle-free. Otherwise, from three pairwise adjacent triangles $A,B',C$ choose a point in each of the intersections $A\cap B'$, $B'\cap C$, $C\cap A$. Those three points are distinct and pairwise adjacent in $H$. Their new triangle cannot be any of $A,B',C$, since each point already belongs to its two specified triangles. This contradicts triangle degree two. The degrees in the support are therefore two or three, and the doubled edges match precisely the degree-two vertices.
+
+Now label each point by its edge of $M$. Pairs of edges incident at a common vertex of $M$ give forced adjacencies in $H$. These already contain all ten required triangles, so a completion to degree six may add only edges that create no further triangle. Conversely, such a completion gives the required complement: the only triangles in its forced adjacency graph are the ten stars of three edges, since the support is triangle-free.
+
+We enumerated triangle-free simple supports on ten vertices with minimum degree two and maximum degree three, including disconnected supports, using \texttt{geng}~\cite{nauty}. For each support we generated all matchings of its degree-two vertices and tried all degree-six completions. There were $167$ support classes, $38$ matching choices across these representatives, and exactly one completion before any isomorphism reduction. An independent vertex-augmentation enumeration reproduced the supports, and a separate Boolean satisfiability encoding of the allowed extra edges confirmed that there was one completion, isomorphic to the complement of the displayed matrix. The programs and commands accompany the paper. This finite uniqueness enumeration runs separately from the Lean proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Witnesses in the 2020 census}
+Royle and Holt deposited connected vertex-transitive graphs on fewer than $48$ vertices in September 2020~\cite{Archive}. In their order-$18$ archive \texttt{alltrans18.tar}, number the graph6 records inside each degree-specific gzip member starting at one. For degree $9$, records $35$, $36$, $44$ and $47$ of \texttt{alltrans18\_k=09.gz} each have triangle degree $17$. For degree $10$, records $31$ and $41$ of \texttt{alltrans18\_k=10.gz} each have triangle degree $23$. The record numbers can be checked by decoding the rows of the graph6 upper triangle in column order, and then counting the edges induced by the neighbors of each vertex. Thus the existence of graphs realizing those two pairs can also be read directly from the earlier census.
+\smallskip
+\noindent The \href{https://github.com/cole-dexter/research/tree/ff023f6672485be253b90e911385caf87d1b9a20/proofs/small-triangle-regular-graphs}{archived proof and certificate bundle} includes all three matrices, the Lean theorem combining attainment with minimality, and a separate verifier for the matrices and census records.
+\section*{Disclosure of AI assistance}
+Cole Dexter directed an open-mathematics project using OpenAI Codex agents powered by GPT 6.2 Astra. The agents identified the parameter questions in Hak and coauthors, searched for finite graph witnesses, derived the complement and minimum-order arguments, constructed the Lean proofs and prepared the manuscript. Independent agent calculations compared the frozen matrices against the Lean row encodings, counted unordered triples, and checked the degree-specific records of Royle and Holt. The agents also developed the triangle-incidence reduction, independent support and completion enumerations, and a separate satisfiability encoding for the order-$15$ uniqueness result. The archive’s order-$18$ graphs predate this project.
+\begin{thebibliography}{5}
+\bibitem{Caro} Y. Caro, J. Lauri, X. Mifsud, R. Yuster and C. Zarb, Flip colouring of graphs, \emph{Graphs Combin.} \textbf{40} (2024), article 106. \href{https://doi.org/10.1007/s00373-024-02838-w}{doi:10.1007/s00373-024-02838-w}.
+\bibitem{HKLY} A. Hak, S. Kozerenko, D. Lohvynov and Y. Yarosh, Regular $K_3$-regular graphs, arXiv:2602.23517v2 (2026), \S5 and Appendix A. \url{https://arxiv.org/abs/2602.23517}.
+\bibitem{Examples} D. Lohvynov and collaborators, \emph{Regular $K_3$-regular graphs: examples}, supplemental adjacency matrices, March 2026. \href{https://github.com/DenisLohvynov/Regular-K3-regular-graphs-examples/tree/04ed3b478948a155eafc4698524bac15eb6b2a85}{Archived source revision}.
+\bibitem{nauty} B. D. McKay and A. Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112. \href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}.
+\bibitem{Archive} G. Royle and D. Holt, \emph{Vertex-transitive graphs on fewer than 48 vertices}, Zenodo, September 2020. \href{https://doi.org/10.5281/zenodo.4010122}{doi:10.5281/zenodo.4010122}.
+\bibitem{NV} B. R. Nair and A. Vijayakumar, About triangles in a graph and its complement, \emph{Discrete Math.} \textbf{131} (1994), 205--210. \href{https://doi.org/10.1016/0012-365X(94)90385-9}{doi:10.1016/0012-365X(94)90385-9}.
+\end{thebibliography}
+\end{document}
