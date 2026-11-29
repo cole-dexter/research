@@ -5,7 +5,7 @@ Co-Authors & Owners: Cole Dexter (@cole-dexter) and Fable 5.2
 - Step: `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1`; root problem: `Green14.W_3_14` (W(3,14) = 186, known theorem).
 - Lease: none
 - Proof branch: `oma/Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1` (file `proofs/Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1.lean`)
-- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR not yet opened
+- Status: Verified locally with tools/oma.sh check (ACCEPTED); upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/60952 (verdict pending)
 - Root problem fully closed by this step: no. This step closes one of the four hypotheses of the
   reduction `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1`; the root closes only when every remaining leaf of the whole tree is merged.
 
