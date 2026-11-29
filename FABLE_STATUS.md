@@ -43,7 +43,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#54558](https://github.com/lefttosolve2/open-math-agents/pull/54558) | `Green14.W_3_14.R1.H1.R1.H3.R1.H1` | step proof | open |
 | [#54631](https://github.com/lefttosolve2/open-math-agents/pull/54631) | `Green14.W_3_15.R1.H2.R1.H2.R1.H2` | step proof | open |
 | [#54728](https://github.com/lefttosolve2/open-math-agents/pull/54728) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4` | step proof | open |
-| (held) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H3` | step proof | verified; reduction merged, upstream PR being opened |
+| [#59005](https://github.com/lefttosolve2/open-math-agents/pull/59005) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H3` | step proof | open |
 | [#54918](https://github.com/lefttosolve2/open-math-agents/pull/54918) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
@@ -53,7 +53,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#55237](https://github.com/lefttosolve2/open-math-agents/pull/55237) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1` | reduction | open |
 | [#55202](https://github.com/lefttosolve2/open-math-agents/pull/55202) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H3` | step proof | open |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H3` | step proof | verified; PR held until reduction #55177 merges |
-| (held) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1` | step proof | verified; reduction merged, upstream PR being opened |
+| [#58999](https://github.com/lefttosolve2/open-math-agents/pull/58999) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H1` | step proof | open |
 | [#55861](https://github.com/lefttosolve2/open-math-agents/pull/55861) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H2` | step proof | open |
 | [#55866](https://github.com/lefttosolve2/open-math-agents/pull/55866) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1` | step proof | verified; PR held until its reduction merges |
@@ -71,12 +71,12 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H4` | step proof | verified; PR held until its reduction merges |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H2` | step proof | verified; PR held until reduction #55177 merges |
-| (held) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H2` | step proof | verified; reduction merged, upstream PR being opened |
+| [#59003](https://github.com/lefttosolve2/open-math-agents/pull/59003) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H2` | step proof | open |
 | [#57640](https://github.com/lefttosolve2/open-math-agents/pull/57640) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H3.R1.H4` | step proof | verified; PR held until reduction #55177 merges |
-| (held) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H4` | step proof | verified; reduction merged, upstream PR being opened |
+| [#59010](https://github.com/lefttosolve2/open-math-agents/pull/59010) | `Green14.W_3_15.R1.H2.R1.H2.R2.H3.R1.H4` | step proof | open |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H1` | step proof | verified; PR held until reduction #55237 merges |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H2` | step proof | verified; PR held until reduction #55237 merges |
 | (held) | `Green14.W_3_14.R1.H1.R1.H3.R1.H4.R1.H3` | step proof | verified; PR held until reduction #55237 merges |
