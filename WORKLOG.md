@@ -26,4 +26,4 @@
 | Orchestrator (#1) | `Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.R1.H2` | Reduction (`R1`) | **PR OPEN** ([#48702](https://github.com/lefttosolve2/open-math-agents/pull/48702)), **ACCEPTED** locally, mirrored in `proofs/` & `notes/` |
 | Orchestrator (#2) | `Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` | Reduction (`R1`) | Lint `ok: true`, compiling via `tools/oma.sh check` |
 | Worker 1 | `Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R2.H2` | Step proof / reduction | Active (queued on Lean check lock) |
-| Worker 2 | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Step proof / reduction | Active (queued on Lean check lock) |
+| Worker 2 (#1) | `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H2` | Reduction (`R1`, 5 pts) | **ACCEPTED** (`tools/oma.sh check`), pushed to `oma/...H2.R1`, mirrored in `proofs/` & `notes/` (awaiting 1-click PR) |
