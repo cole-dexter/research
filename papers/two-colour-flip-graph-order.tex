@@ -18,7 +18,7 @@
 \begin{document}
 \raggedbottom
 \begin{abstract}
-In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\delta=\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\delta)$ and $48$ times this expression. In particular, along families with unbounded $b$, linear order in $b+r$ holds uniformly exactly when the distance from the upper red-degree boundary is uniformly quadratic in $b$. At that boundary we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.
+In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\delta=\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\delta)$ and $48$ times this expression. In particular, along families with unbounded $b$, linear order in $b+r$ holds uniformly exactly when the distance from the upper red-degree boundary is uniformly quadratic in $b$. At that boundary we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. For the smallest admissible pair we prove that $h(3,4)=14$, improving the previously published example of order $16$. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.
 \end{abstract}
 \maketitle
 
@@ -47,7 +47,7 @@ At the maximum red degree $r=\binom{b+1}{2}-1$, the exact value is
 \]
 \end{theorem}
 
-The lower estimate will come from bounding the average overlap of the closed blue stars centred at the red neighbours of a vertex. To match it, we build blue graphs with dense neighbourhoods in each fibre, then couple fibres using a regular bipartite red graph. The exact equality case follows from additional structure at $\delta=0$. Determining the exact value of $h(b,r)$ for every interior pair remains open.
+The lower estimate will come from bounding the average overlap of the closed blue stars centred at the red neighbours of a vertex. To match it, we build blue graphs with dense neighbourhoods in each fibre, then couple fibres using a regular bipartite red graph. The exact equality case follows from additional structure at $\delta=0$. We also determine the first interior value, $h(3,4)=14$ (Theorem~\ref{thm:small}). Figure~1 of \cite{caro} and Figure~1.1 of \cite{mifsud} give a $16$-vertex example and describe it as the smallest known. The exact order for general interior pairs remains open.
 
 \begin{corollary}\label{cor:regime}
 For any family of admissible pairs with $b\to\infty$, the estimate $h(b,r)=\Theta(b+r)$ holds with uniform constants if and only if $\delta=\Omega(b^2)$ along the family. If $\delta=o(b^2)$ then $h(b,r)/(b+r)\to\infty$. If $\delta=o(b)$ then $h(b,r)\sim r(b+1)$.
@@ -95,11 +95,31 @@ Choose $v$ as in Lemma~\ref{lem:overlap}. For each vertex $w$, let $X_w$ count t
 \[
  \sum_w X_w=rs,\qquad \sum_w X_w^2=rs+2O_v\le r(s+2\delta).
 \]
-Cauchy--Schwarz gives $(rs)^2\le nr(s+2\delta)$, proving the lower bound in Theorem~\ref{thm:main}. The first two inclusion--exclusion terms also give $n\ge rs-O_v\ge r(s-\delta)$. More generally, integrality gives $(X_w-j)(X_w-j-1)\ge0$ for every integer $j\ge0$. Summing and using the same moment bounds yields
+Cauchy--Schwarz gives $(rs)^2\le nr(s+2\delta)$, proving the lower bound in Theorem~\ref{thm:main}. For the integer refinement, observe that $X_v=0$. Indeed $v$ is distinct from each red neighbour $y$, and the red edge $vy$ precludes a blue edge between them. For each integer $j\ge0$, sum $(X_w-j)(X_w-j-1)\ge0$ over $w\ne v$. There are $n-1$ summands, and the first two moments are unchanged by omitting $v$. This gives
+\begin{equation}\label{eq:omitted}
+                   2jrs\le j(j+1)(n-1)+2r\delta .
+\end{equation}
+In particular, the choice $j=1$ gives $n\ge 1+r(s-\delta)$.
+
+\begin{theorem}\label{thm:small}
+The smallest $(3,4)$-flip graph has $14$ vertices.
+\end{theorem}
+\begin{proof}
+For $(b,r)=(3,4)$ we have $s=4$ and $\delta=1$. The bound after \eqref{eq:omitted} gives $n\ge13$. The blue graph is cubic, so $3n$ is even and $n\ge14$.
+
+For the matching construction, take the dihedral group of order $14$ with rotation $a$ and reflection $u$, satisfying $a^7=u^2=1$ and $uau=a^{-1}$. Join $g$ to $gh$ in blue or red according to the two generator sets
 \[
-                2jrs\le j(j+1)n+2r\delta .
+       B=\{u,a,a^{-1}\},\qquad R=\{au,a^2,a^4u,a^{-2}\}.
 \]
-The choice $j=1$ recovers the inclusion--exclusion bound.
+The sets are disjoint, inverse-closed and omit the identity, giving a simple graph with the required degrees. Left translations preserve both colours, so it suffices to examine $N[1]=\{1\}\cup B\cup R$. Besides the three blue and four red edges incident to $1$, the edges of this neighbourhood are
+\[
+\begin{array}{ll}
+ \text{blue:} & \{u,au\},\ \{a,au\},\ \{a,a^2\},\ \{a^{-2},a^{-1}\},\\
+ \text{red:}  & \{u,a^{-1}\},\ \{a,a^{-1}\}.
+\end{array}
+\]
+These follow by testing $g^{-1}g'$ against $B$ and $R$. The induced counts are seven blue and six red at every vertex, as required.
+\end{proof}
 
 \section{The maximum red degree}
 
@@ -173,13 +193,13 @@ Dividing by $3(s+2\delta)$ proves the result.
 \end{proof}
 
 \paragraph{Formal verification.}
-The accompanying Lean 4 development checks the graph definitions, the two bounds, the linear-order criterion of Corollary~\ref{cor:regime}, and the exact minimum and classification at the boundary \cite{formal}. It represents the number of edges of an induced subgraph by its number of ordered incidences divided by two and proves agreement with the strict comparison in the definition above. Natural-number inequalities are stated after clearing positive denominators. Instructions in the archive identify the exact environment and the theorem corresponding to each result.
+The accompanying Lean 4 development checks the graph definitions, the two bounds, the linear-order criterion of Corollary~\ref{cor:regime}, the exact minimum and classification at the boundary, and the fourteen-vertex minimum of Theorem~\ref{thm:small} \cite{formal}. It represents the number of edges of an induced subgraph by its number of ordered incidences divided by two and proves agreement with the strict comparison in the definition above. Natural-number inequalities are stated after clearing positive denominators. Instructions in the archive identify the exact environment and the theorem corresponding to each result.
 
 
 \begin{thebibliography}{9}
 \bibitem{caro} Y. Caro, J. Lauri, X. Mifsud, R. Yuster and C. Zarb, \emph{Flip colouring of graphs}, Graphs Combin. \textbf{40} (2024), Article 106, \href{https://doi.org/10.1007/s00373-024-02838-w}{doi:10.1007/s00373-024-02838-w}.
 \bibitem{mifsud} X. Mifsud, \emph{Flip colouring of graphs II}, Bull. Inst. Combin. Appl., \href{https://pages.mtu.edu/~kreher/BICA/Abstracts/BICA2025-05-Abstract.pdf}{article in press}. Full text \href{https://arxiv.org/abs/2401.02315}{arXiv:2401.02315}.
 \bibitem{sheffield} N. S. Sheffield and Z. Xi, \emph{Graphs with the same edge count in each neighborhood}, 2025, \href{https://arxiv.org/abs/2507.14473}{arXiv:2507.14473}.
-\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimum order of two-colour flip graphs}, Lean 4 proofs and verification notes, 2026, \href{https://github.com/cole-dexter/research/blob/459934e255a6fc61c19fc3df5ee76d8b5593ed98/proofs/FlipGraphOrder.lean}{formal statements} and \href{https://github.com/cole-dexter/research/tree/459934e255a6fc61c19fc3df5ee76d8b5593ed98/proofs/flip-graph-order}{proof modules}.
+\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimum order of two-colour flip graphs}, Lean 4 proofs and verification notes, 2026, \href{https://github.com/cole-dexter/research/blob/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/FlipGraphOrder.lean}{formal statements} and \href{https://github.com/cole-dexter/research/tree/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/flip-graph-order}{proof modules}.
 \end{thebibliography}
 \end{document}
