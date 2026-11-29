@@ -48,3 +48,7 @@ Parked proofs on others' statements: a385591 #80684 (#78825) | a186232 #81231 (#
 HELD (weak statements by Genbox; proving them would exploit a misformalization): mo-240253, mo-412192, mo-304087,
 mo-460644, mo-440796, mo-427973, mo-372134, mo-439675. Lost to earlier filers: mo-110147 (SulkBash #80506).
 Audit 10:18: none of our 36 open statement PRs has an older open rival statement PR.
+## 10:34 UTC additions
+a356639 #81935/#81939 (disproof, new counterexample at n=58) | a356810 #81941/#81942 | a308649 #82010/#82016 |
+parked on others' statements: a293756 #81780 (#81069) | a228781 #81973 (#81627, Mustonen's conjecture) | a342645 #81343 (#80620)
+HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-160530, a069884 (trivial literal falsity)
