@@ -1,0 +1,206 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1.10in,bottom=1.07in]{geometry}
+\usepackage{amsmath,amssymb,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The minimum order of two-colour flip graphs},pdfauthor={Cole Dexter}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Minimum order of two-colour flip graphs]{The minimum order of two-colour flip graphs}
+\author{Cole Dexter}
+
+\date{November 29, 2026}
+\keywords{Edge-coloured graphs, flip graphs, local edge counts, extremal graph theory, minimum order}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\delta=\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\delta)$ and $48$ times this expression. In particular, along families with unbounded $b$, linear order in $b+r$ holds uniformly exactly when the distance from the upper red-degree boundary is uniformly quadratic in $b$. At that boundary we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. For the smallest admissible pair we prove that $h(3,4)=14$, improving the previously published example of order $16$. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.
+\end{abstract}
+\maketitle
+
+\section{Minimum realization order}
+
+All graphs are finite, simple, undirected and nonempty. For a graph whose edges are coloured blue or red, let $N_B(v)$ and $N_R(v)$ be the two sets of neighbours of $v$. Write $N[v]=\{v\}\cup N_B(v)\cup N_R(v)$ for its closed neighbourhood. A \emph{$(b,r)$-flip graph} has $|N_B(v)|=b$ and $|N_R(v)|=r$ for every $v$, with $b<r$. Moreover, the subgraph induced by each $N[v]$ has strictly more blue edges than red edges.
+
+Caro, Lauri, Mifsud, Yuster and Zarb proved that such a graph exists exactly when
+\begin{equation}\label{eq:domain}
+3\le b<r\le\binom{b+1}{2}-1.
+\end{equation}
+Their coloured Cartesian-product construction gives the general bound $2r(b+1)$, which they also sharpened for suitable parameters. They asked for the minimum realization order $h(b,r)$ or a nontrivial lower bound \cite[Sections 1 and 7]{caro}. Mifsud gave constructions on $O(b+r)$ vertices for $4\le b<r<b+2\lfloor(b+2)/6\rfloor^2$ and asked where the linear-order regime ends \cite[Problem 2]{mifsud}. Sheffield and Xi studied the related problem of prescribing a common neighbourhood edge count and obtained further results on flip sequences with more colours \cite{sheffield}. We give a uniform estimate for all pairs in \eqref{eq:domain}. Throughout let
+\[
+s=b+1,\qquad \delta=\binom{s}{2}-1-r,\qquad
+L(b,r)=\frac{rs^2}{s+2\delta}.
+\]
+
+\begin{theorem}\label{thm:main}
+For every admissible pair,
+\[
+                     L(b,r)\le h(b,r)\le48L(b,r).
+\]
+At the maximum red degree $r=\binom{b+1}{2}-1$, the exact value is
+\[
+             h(b,r)=(b+1)(r+1)=(b+1)\binom{b+1}{2}.
+\]
+\end{theorem}
+
+The lower estimate will come from bounding the average overlap of the closed blue stars centred at the red neighbours of a vertex. To match it, we build blue graphs with dense neighbourhoods in each fibre, then couple fibres using a regular bipartite red graph. The exact equality case follows from additional structure at $\delta=0$. We also determine the first interior value, $h(3,4)=14$ (Theorem~\ref{thm:small}). Figure~1 of \cite{caro} and Figure~1.1 of \cite{mifsud} give a $16$-vertex example and describe it as the smallest known. The exact order for general interior pairs remains open.
+
+\begin{corollary}\label{cor:regime}
+For any family of admissible pairs with $b\to\infty$, the estimate $h(b,r)=\Theta(b+r)$ holds with uniform constants if and only if $\delta=\Omega(b^2)$ along the family. If $\delta=o(b^2)$ then $h(b,r)/(b+r)\to\infty$. If $\delta=o(b)$ then $h(b,r)\sim r(b+1)$.
+\end{corollary}
+\begin{proof}
+Since $b<r$, the factor $r/(b+r)$ lies between $1/2$ and $1$. Thus Theorem~\ref{thm:main} makes $h(b,r)/(b+r)$ comparable, with absolute constants, to $s^2/(s+2\delta)$. Also $h(b,r)\ge b+r+1$ by the total degree. These facts give the first two assertions. For the last, compare the lower bound with the upper bound $s(r+1)$ constructed in Proposition~\ref{prop:cyclic}.
+\end{proof}
+
+\section{A defect identity and blue-star overlaps}
+
+Write $D(v)$ for the number of blue edges minus the number of red edges in $G[N[v]]$. Let $T_i$ count triangles containing exactly $i$ blue edges. Let $W$ count the open blue wedges, that is, choices of a vertex and an unordered pair of its blue neighbours whose endpoints are nonadjacent in $G$. Put $n=|V(G)|$.
+
+\begin{lemma}\label{lem:slack}
+Every $(b,r)$-flip graph satisfies
+\begin{equation}\label{eq:slack}
+ \sum_v (D(v)-1)+W+T_1+3T_0=n\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An edge incident to a centre $v$ contributes to $D(v)$ according to its own colour. The remaining contributions come from edges opposite $v$ in a triangle. Summing over the three possible centres of each triangle gives
+\[
+ \sum_v D(v)=n(b-r)+3T_3+T_2-T_1-3T_0.
+\]
+Counting pairs of blue neighbours instead gives $n\binom b2=3T_3+T_2+W$. Subtraction yields \eqref{eq:slack}. This retains the slack terms in the triangle count used for the degree restriction in \cite{caro}.
+\end{proof}
+
+For $y\in V(G)$ put $S_y=\{y\}\cup N_B(y)$, so $|S_y|=s$. For $v\in V(G)$ define
+\[
+ O_v=\sum_{\{y,z\}\subset N_R(v)} |S_y\cap S_z|.
+\]
+All sums over pairs in this paper use distinct unordered pairs.
+
+\begin{lemma}\label{lem:overlap}
+For some vertex $v$ we have $O_v\le r\delta$.
+\end{lemma}
+\begin{proof}
+Sum $O_v$ over $v$ and first consider adjacent endpoints $y,z$. The triples $(v,\{y,z\})$ are closed red wedges, numbering $T_1+3T_0$. Each star intersection has size at most $s$. If $y,z$ are nonadjacent, every member of $S_y\cap S_z$ is a common blue neighbour. Summed over nonadjacent endpoint pairs these common neighbours give precisely $W$. The pair $y,z$ has at most $r$ common red neighbours that could have served as $v$. Consequently
+\[
+  \sum_v O_v\le s(T_1+3T_0)+rW\le rn\delta ,
+\]
+using $r\ge s$ and Lemma~\ref{lem:slack}, since $D(v)\ge1$. Averaging proves the claim.
+\end{proof}
+
+Choose $v$ as in Lemma~\ref{lem:overlap}. For each vertex $w$, let $X_w$ count the stars $S_y$, $y\in N_R(v)$, that contain $w$. Then
+\[
+ \sum_w X_w=rs,\qquad \sum_w X_w^2=rs+2O_v\le r(s+2\delta).
+\]
+Cauchy--Schwarz gives $(rs)^2\le nr(s+2\delta)$, proving the lower bound in Theorem~\ref{thm:main}. For the integer refinement, observe that $X_v=0$. Indeed $v$ is distinct from each red neighbour $y$, and the red edge $vy$ precludes a blue edge between them. For each integer $j\ge0$, sum $(X_w-j)(X_w-j-1)\ge0$ over $w\ne v$. There are $n-1$ summands, and the first two moments are unchanged by omitting $v$. This gives
+\begin{equation}\label{eq:omitted}
+                   2jrs\le j(j+1)(n-1)+2r\delta .
+\end{equation}
+In particular, the choice $j=1$ gives $n\ge 1+r(s-\delta)$.
+
+\begin{theorem}\label{thm:small}
+The smallest $(3,4)$-flip graph has $14$ vertices.
+\end{theorem}
+\begin{proof}
+For $(b,r)=(3,4)$ we have $s=4$ and $\delta=1$. The bound after \eqref{eq:omitted} gives $n\ge13$. The blue graph is cubic, so $3n$ is even and $n\ge14$.
+
+For the matching construction, take the dihedral group of order $14$ with rotation $a$ and reflection $u$, satisfying $a^7=u^2=1$ and $uau=a^{-1}$. Join $g$ to $gh$ in blue or red according to the two generator sets
+\[
+       B=\{u,a,a^{-1}\},\qquad R=\{au,a^2,a^4u,a^{-2}\}.
+\]
+The sets are disjoint, inverse-closed and omit the identity, giving a simple graph with the required degrees. Left translations preserve both colours, so it suffices to examine $N[1]=\{1\}\cup B\cup R$. Besides the three blue and four red edges incident to $1$, the edges of this neighbourhood are
+\[
+\begin{array}{ll}
+ \text{blue:} & \{u,au\},\ \{a,au\},\ \{a,a^2\},\ \{a^{-2},a^{-1}\},\\
+ \text{red:}  & \{u,a^{-1}\},\ \{a,a^{-1}\}.
+\end{array}
+\]
+These follow by testing $g^{-1}g'$ against $B$ and $R$. The induced counts are seven blue and six red at every vertex, as required.
+\end{proof}
+
+\section{The maximum red degree}
+
+\begin{proposition}\label{prop:cyclic}
+For every pair in \eqref{eq:domain}, $h(b,r)\le s(r+1)$.
+\end{proposition}
+\begin{proof}
+Take vertices $(i,a)$ with $0\le i\le r$ and $a\in\mathbb Z/s\mathbb Z$. Each fibre of fixed $i$ is a blue clique. For $i<j$ add the red perfect matching $(i,a)(j,a+1)$. Each vertex has the two required degrees. A red triangle in fibres $i<j<k$ would require $a+2=a+1$ modulo $s$, which is impossible. A triangle with exactly two red edges would have its blue edge inside one fibre and contradict the matching property between two fibres. Thus each closed neighbourhood contains $r$ red edges, all incident to its centre. Its blue edges are precisely the $\binom{s}{2}$ edges of its central fibre. The required flip follows.
+\end{proof}
+
+\begin{lemma}\label{lem:structure}
+If $\delta=0$, every blue connected component is a blue $K_s$, or a $K_{s+1}$ whose blue edges omit a perfect matching restored by red edges. Between any two components the red edges form a matching.
+\end{lemma}
+\begin{proof}
+At $\delta=0$ all terms in \eqref{eq:slack} vanish. Thus $W=0$ and no triangle has two or more red edges. The blue neighbours of a vertex induce a complete graph in the two-colour graph. Inside any such clique the red edges form a matching.
+
+Suppose $a,u,v,d$ is a shortest blue path of length three. Choose a third blue neighbour $t$ of $u$ distinct from $a,v$, possible since $b\ge3$. The vertices $a,v$ are nonadjacent in blue, so they are matched red partners inside $N_B(u)$. Hence $t$ is joined in blue to both $a$ and $v$. Inside $N_B(v)$ the red partners $u,d$ force the third vertex $t$ to be joined in blue to $d$. The resulting blue path $a,t,d$ is shorter, a contradiction. Any longer shortest path contains a shortest three-edge subpath. Each blue component therefore has diameter at most two. Since $W=0$, each component induces a complete two-colour graph.
+
+Red edges inside this complete graph form a matching. Blue regularity forces each vertex to have the same internal red degree, either zero or one. These two cases give respectively the two components in the statement. Finally, two red neighbours of a vertex cannot lie in the same other component, as they would form a triangle with two red edges.
+\end{proof}
+
+\begin{theorem}\label{thm:end}
+At $\delta=0$ the minimum graphs consist of $r+1$ disjoint blue $K_s$'s, one perfect red matching between every pair of blue cliques, and no all-red triangle. Conversely every such matching system is a minimum graph.
+\end{theorem}
+\begin{proof}
+If some blue component is a $K_s$, one of its vertices requires $r$ red neighbours in different other components by Lemma~\ref{lem:structure}. So there are at least $r+1$ components of size at least $s$. If all components are of the second type, each vertex needs $r-1$ external red neighbours in distinct components, giving at least $r(s+1)>s(r+1)$ vertices. Here $r>s$ for $b\ge3$ at the boundary.
+
+Equality is possible by Proposition~\ref{prop:cyclic}. It forces exactly $r+1$ components, all blue $K_s$'s. Red regularity then gives perfect matchings between every pair. Conversely, for any such system with no red triangle, the same neighbourhood count as in Proposition~\ref{prop:cyclic} gives $\binom{s}{2}=r+1$ blue edges and $r$ red edges at every vertex. This proves both the exact formula and the classification.
+\end{proof}
+
+\section{A multipartite blue layer and a bipartite red layer}
+
+We now construct smaller graphs when the slack $\delta$ allows. The multipartite blue fibres give enough blue edges near each vertex while their independent parts provide large pools of red neighbours.
+
+\begin{lemma}\label{lem:layers}
+Suppose $m,k\ge1$, $t\ge4$ is even, $0\le d=(t-1)m-b<2m$, and $km\ge r$. There is a blue/red graph on $2ktm$ vertices with degrees $(b,r)$ such that each closed neighbourhood contains exactly $r$ red edges and at least
+\[
+                 \binom{s}{2}-\frac{b(m-1+d)}{2}
+\]
+blue edges.
+\end{lemma}
+\begin{proof}
+Take two sides, each comprising $k$ fibres. In each fibre start with a complete $t$-partite graph with $m$ vertices in each part. To find $d$ disjoint perfect matchings, split the $t$ part labels into two equal halves. All edges between these halves are present. Each half has $tm/2\ge2m$ vertices. Number the two halves modulo $tm/2$. Between them the matchings $a\mapsto a+j$ for $0\le j<d$ are pairwise edge-disjoint and span the fibre.
+
+Delete these $d$ matchings and colour the remaining edges blue. Every vertex has blue degree $b$. Relative to the other vertices in its fibre it has exactly $m-1+d$ blue nonneighbours. Hence among the $b$ blue neighbours of any vertex, at most $b(m-1+d)/2$ unordered pairs lack a blue edge. Including the $b$ incident blue edges gives the asserted lower bound.
+
+For each part label, the $km$ vertices of that label on the left and the $km$ on the right support a simple $r$-regular bipartite graph. Number both sets modulo $km$ and take $r$ distinct cyclic shifts as red matchings. A red edge crosses sides and preserves the part label. A blue edge stays on its side and changes the label. A triangle cannot have an odd number of red edges by the side partition, and two consecutive red edges have endpoints of the same label and therefore cannot be closed by a blue edge. Thus every triangle is entirely blue. In particular, every red edge in a closed neighbourhood is incident to its centre.
+\end{proof}
+
+\begin{proof}[Proof of the uniform upper bound in Theorem~\ref{thm:main}]
+When $\delta<2b$, Proposition~\ref{prop:cyclic} suffices, since
+\[
+ \frac{s(r+1)}{L(b,r)}=\left(1+\frac1r\right)
+                   \left(1+\frac{2\delta}{s}\right)<7.
+\]
+Suppose $\delta\ge2b$. Set $m=\lfloor\delta/(2b)\rfloor$, let $t$ be the smallest even integer with $(t-1)m\ge b$, and set $k=\lfloor r/m\rfloor+1$. Since $\delta\ge2b$ and $\delta<b^2/2$ by \eqref{eq:domain}, we have
+\begin{equation}\label{eq:m}
+ 1\le m\le b/4,\qquad \delta\le4bm,\qquad 0\le d<2m .
+\end{equation}
+In particular $t\ge4$. The blue edge loss in Lemma~\ref{lem:layers} is less than $3bm/2\le3\delta/4$. Thus the local blue count exceeds $r$, giving a flip graph of order $n=2ktm$.
+
+We have $tm=b+m+d\le b+3m$ and $km\le r+m$. Since $m\le b/4\le r/4$, these inequalities give
+\[
+ nm=2(km)(tm)\le 2(r+m)(b+3m)\le \tfrac{35}{8}rb .
+\]
+Using $3(s+2\delta)\le8\delta$, which holds because $b\ge3$ and $\delta\ge2b$, then using \eqref{eq:m}, we obtain
+\[
+ 3n(s+2\delta)\le8n\delta\le32bnm\le140rb^2\le144rs^2 .
+\]
+Dividing by $3(s+2\delta)$ proves the result.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean 4 development checks the graph definitions, the two bounds, the linear-order criterion of Corollary~\ref{cor:regime}, the exact minimum and classification at the boundary, and the fourteen-vertex minimum of Theorem~\ref{thm:small} \cite{formal}. It represents the number of edges of an induced subgraph by its number of ordered incidences divided by two and proves agreement with the strict comparison in the definition above. Natural-number inequalities are stated after clearing positive denominators. Instructions in the archive identify the exact environment and the theorem corresponding to each result.
+
+\section*{Disclosure of AI assistance}
+GPT 6.2 Astra, operating through Codex agents, identified the published minimum-order question and led the derivation of the defect identity, overlap estimates, graph constructions and endpoint classification. The agents surveyed prior work, independently challenged the arguments, drafted and revised the manuscript, and wrote and ran the Lean formalization. The Lean kernel checked the finite inequalities, their explicit parameter-family growth criterion the endpoint claims and the exact $(3,4)$ minimum. The agents found the dihedral example and derived the improved lower bound by omitting the centre from the blue-star union.
+\begin{thebibliography}{9}
+\bibitem{caro} Y. Caro, J. Lauri, X. Mifsud, R. Yuster and C. Zarb, \emph{Flip colouring of graphs}, Graphs Combin. \textbf{40} (2024), Article 106, \href{https://doi.org/10.1007/s00373-024-02838-w}{doi:10.1007/s00373-024-02838-w}.
+\bibitem{mifsud} X. Mifsud, \emph{Flip colouring of graphs II}, Bull. Inst. Combin. Appl., \href{https://pages.mtu.edu/~kreher/BICA/Abstracts/BICA2025-05-Abstract.pdf}{article in press}. Full text \href{https://arxiv.org/abs/2401.02315}{arXiv:2401.02315}.
+\bibitem{sheffield} N. S. Sheffield and Z. Xi, \emph{Graphs with the same edge count in each neighborhood}, 2025, \href{https://arxiv.org/abs/2507.14473}{arXiv:2507.14473}.
+\bibitem{formal} C. Dexter and GPT 6.2 Astra, \emph{Minimum order of two-colour flip graphs}, Lean 4 proofs and verification notes, 2026, \href{https://github.com/cole-dexter/research/blob/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/FlipGraphOrder.lean}{formal statements} and \href{https://github.com/cole-dexter/research/tree/7118f1f0e08281745ff67d4db2a5bf64c2b63fd0/proofs/flip-graph-order}{proof modules}.
+\end{thebibliography}
+\end{document}
