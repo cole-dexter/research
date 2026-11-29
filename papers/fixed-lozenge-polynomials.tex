@@ -23,7 +23,7 @@
 \hypersetup{pdftitle={Matchings in a triangular patch of the honeycomb lattice},pdfauthor={Cole Dexter and GPT 6.2 Astra}}
 \begin{document}
 \begin{abstract}
-Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for odd $k\ge3$. A positive expansion of matching-polynomial deletion ratios by ordered trees gives the exact stability threshold for the associated quadratic power sums. This yields Mathar's conjectured formulas for five and six lozenges. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
+Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\ge\lceil k/2\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\ge2$ when the empty board is included. A positive expansion of matching-polynomial deletion ratios by ordered trees gives the exact stability threshold for the associated quadratic power sums. This yields Mathar's conjectured formulas for five and six lozenges. A separate Lean proof establishes both formulas for the matching counts on every side $n\ge3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.
 \end{abstract}
 \maketitle
 \section{The fixed-column problem}
@@ -34,7 +34,7 @@ For each $k\ge1$, there is a rational polynomial $P_k$ of degree $2k$ and leadin
 \[
 L_{n,k}=P_k(n)\qquad (n\ge1,\ n\ge\lceil k/2\rceil).
 \]
-For odd $k\ge3$ the threshold is sharp.
+With the empty board at side zero, $P_k(\lceil k/2\rceil-1)\ne L_{\lceil k/2\rceil-1,k}$ for every $k\ge2$. For $k=1$ the formula also holds at side zero.
 \end{theorem}
 Use the bipartite graph whose vertices are the unit triangles and whose edges join triangles sharing a side. A $k$-edge matching specifies the $k$ lozenges uniquely. Give downward triangles the integer coordinates
 
@@ -76,8 +76,110 @@ Choose downward vertices $A,B,C$ of the abstract tree attaining respectively the
 Thus the polynomial $Q_j(n)$ is the sum over decorations of $\binom{n-b(S)}2$. To see sharpness for $j=2r$, a simple path starting downward and moving $r$ times from one downward cell to the next in direction $(1,0)$ has span $r$. For $j=2r+1\ge3$, take the three downward neighbors $(-1,0),(0,-1),(0,0)$ of the upward origin. Root the three-edge tree at $(-1,0)$ and extend its $(0,0)$ branch by $r-1$ positive horizontal jumps between downward cells. The span is $r+1$. At one side length below maximal span, every maximal decoration contributes $\binom{-1}2=1$ to the polynomial and zero to the graph count. All smaller decorations agree there. Positivity gives strict inequality.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Apply~(\ref{eq:newton}) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem~\ref{thm:main}. At $n=(k-1)/2$ for odd $k\ge3$, all lower indexed $q_j$ and matching counts have stabilized. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma~\ref{lem:power} proves sharpness.
+Apply~(\ref{eq:newton}) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem~\ref{thm:main}. At $n=(k-1)/2$ for odd $k\ge3$, all lower indexed $q_j$ and matching counts have stabilized. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma~\ref{lem:power} proves odd-column sharpness. Section~\ref{sec:even} proves the remaining assertion.
 \end{proof}
+\section{Sharpness in the even columns}\label{sec:even}
+Let $A_{j,b}$ be the number of surviving rooted decorations of span $b$ in
+Lemma~\ref{lem:power}. Write $r=\lceil j/2\rceil$. For $j\ge2$, its proof gives
+$Q_j(r-1)-q_j(r-1)=A_{j,r}$. Two such discrepancies interact in an even
+matching column. We first count the odd one exactly.
+
+\begin{lemma}\label{lem:extreme}
+For $r\ge2$, put $U_r=A_{2r-1,r}/(2r-1)$ and $V_r=A_{2r,r}/(2r)$. Then
+\[
+ U_r=2^{r-1}\binom r2,\qquad
+ V_r\le 6(2r-1)U_r+2^{r+1}\binom{r+2}2 .
+\]
+\end{lemma}
+\begin{proof}
+For an unrooted decorated tree $T$ with $j$ edges let
+$W(T)=\prod_v(\deg v-1)!$. Fixing a downward vertex $v$ as root gives at
+most $\deg(v)W(T)$ orders of the children, by permuting the children
+independently at each vertex. Since the downward degrees sum to $j$, the
+total is at most $jW(T)$. Equality holds if the tree is embedded: all roots
+and orders then give distinct admissible decorations, even up to translation,
+since a finite nonempty image has no nonzero translational symmetry.
+
+Suppose $j=2r-1$ and the span is $r$. In the median proof of
+Lemma~\ref{lem:power} the median must be upward. Equality forces the three
+arms to use every edge and attain their individual displacement bounds.
+Translate the median to the origin. On the arm attaining minimum $x$,
+every upward-to-downward step decreases $x$, and every reverse-color step
+preserves $x$ with two choices. On the arm attaining minimum $y$ the
+corresponding assertions hold for $y$. On the third arm every
+upward-to-downward step preserves the coordinate sum, and every reverse-color
+step increases it with two choices. Outside the median these arms lie,
+respectively, in $x<0$, in $x\ge0,y<0$, and in $x,y\ge0$.
+Their downward extremal vertices are unique, and the three arms are simple
+because the chosen projection advances strictly at every second step.
+Consequently each construction gives a distinct embedded tree.
+
+Writing the three lengths as $2u+1,2v+1,2w+1$ gives $u+v+w=r-2$.
+There are $\binom r2$ length triples and $2^{r-2}$ decorations for each.
+Only the median has degree three, so $W=2$. This gives the value of $U_r$.
+
+Now let $j=2r$. For an upward median the three odd arm lengths must total
+$2r-1$, and all three displacement bounds are attained. The tree is
+therefore one of the preceding embedded trees with one additional pendant
+edge. At an attachment vertex $v$ there are at most three image directions,
+and $W$ increases by the factor $\deg(v)$. The degrees in the core sum to
+$2(2r-1)$. Summing the resulting upper bounds for rooted orders gives
+a contribution to $V_r$ of at most $6(2r-1)U_r$.
+
+For a downward median the even lengths must total $2r$. Write them as
+$2u,2v,2w$ with $u+v+w=r$, allowing zero lengths and coincident extrema.
+Each pair of steps realizing its extremal displacement has two choices:
+on the first two arms the downward-to-upward step preserves the chosen
+coordinate, and on the third it increases the coordinate sum.
+Thus there are at most $2^r\binom{r+2}2$ decorated trees, each with
+$W\le2$. Counting images which repeat along a branch or trees with
+multiple choices of extremal vertices only increases this bound.
+\end{proof}
+
+Let $\Delta_r=P_{2r}(r-1)-L_{r-1,2r}$. The formal logarithm of the
+matching generating polynomial has coefficients
+$[t^j]\log Z_{G_n}(t)=(-1)^{j-1}q_j(n)/j$, by~(\ref{eq:newton}).
+Replacing $q_j$ by $Q_j$ gives the same relation for the formal series
+with coefficients $P_j$. At side $r-1$, for $r\ge2$, these two logarithms
+agree through degree $2r-2$. At degrees $2r-1$ and $2r$ their differences
+are $U_r$ and $-V_r$. Exponentiating through degree $2r$ gives
+\[
+ \Delta_r=3\binom{r-1}2 U_r-V_r .
+\]
+For $r\ge11$, Lemma~\ref{lem:extreme} gives
+\[
+ \frac{V_r}{U_r}\le 6(2r-1)+\frac{4(r+2)(r+1)}{r(r-1)}
+ \le 12r < 3\binom{r-1}2 .
+\]
+Hence $\Delta_r>0$ for every such $r$.
+
+For completeness the remaining discrepancies, including the empty board
+at $r=1$, are
+\[
+\begin{array}{c|rrrrr}
+r&1&2&3&4&5\\
+\Delta_r&-3&-30&-208&-900&-2820\\[2pt]
+r&6&7&8&9&10\\
+\Delta_r&-6548&-9012&11532&148748&738828 .
+\end{array}
+\]
+Here is a finite recurrence for reproducing this table. For each side
+$n\le12$, process downward triangles in lexicographic order. For each
+set $T$ of occupied upward triangles adjacent to a remaining downward
+triangle store a polynomial $B_T(t)$ through degree $20$, initially
+$B_{\varnothing}=1$. At the next downward triangle $d$, add $B_T$ to
+the state $T$ and add $tB_T$ to the state $T\cup\{u\}$ for each unoccupied
+upward neighbor $u$ of $d$. Intersect each destination with the upward
+neighbors of the unprocessed triangles and combine identical states.
+Every matching follows a unique sequence of these choices. The final
+polynomial is $Z_{G_n}(t)$ through the required degree. Compute $q_j(n)$
+by~(\ref{eq:newton}); for $1\le j\le2r$, recover
+$Q_j(r-1)=3q_j(r)-3q_j(r+1)+q_j(r+2)$ by quadratic extrapolation.
+Applying~(\ref{eq:newton}) again gives the displayed differences.
+The accompanying Lean certificate checks the ten numbers using a diagonal
+matching transfer. A separate implementation evaluates the vertex-deletion
+recurrence directly and gives the same numbers.
+
 \section{Five and six lozenges}
 \begin{corollary}\label{cor:mathar}
 For $n\ge3$ put $M=3\binom n2$. Then
@@ -110,7 +212,7 @@ Substitution in~(\ref{eq:newton}), beginning with $L_{n,0}=1$, gives the asserte
 \end{proof}
 The six-lozenge formula also holds at side three, one side below the conjectured range. Its polynomial evaluates to $-208$ at side two, where no six-lozenge tiling exists. Thus side three is the exact first stable side for both formulas. The previously solved cases with two, three, and four lozenges are credited to Greg Dresden and Eldin Sijaric in the corresponding OEIS entries~\cite{OEIS}.
 \section{Positive coefficients and verification}
-Let $A_{j,b}$ count the surviving decorations of span $b$, let $h(m)=\binom m2$ for integers $m\ge2$, and put $h(m)=0$ otherwise. The proof of Lemma~\ref{lem:power} gives $q_j(n)=\sum_b A_{j,b}h(n-b)$ for every $n\ge0$. Consequently,
+With $A_{j,b}$ as above, put $h(m)=\binom m2$ for integers $m\ge2$, and put $h(m)=0$ otherwise. The proof of Lemma~\ref{lem:power} gives $q_j(n)=\sum_b A_{j,b}h(n-b)$ for every $n\ge0$. Consequently,
 \[
 \sum_{n\ge0} q_j(n)x^n =
 \frac{x^2\sum_b A_{j,b}x^b}{(1-x)^3}.
@@ -134,7 +236,7 @@ For these $4^3$ coordinate triples the seven coefficients from degree zero to si
 Lean verifies this second proof and the bijection that fills every unmatched triangle with a singleton tile. Its final theorem counts tilings in which each board triangle is covered exactly once~\cite{Formal}. The argument for arbitrary $k$ is the rooted-tree proof of Theorem~\ref{thm:main}. Two independent programs, using vertex deletion and a diagonal matching transfer, also agree on all $126$ values for $1\le n\le18$ and $0\le k\le6$.
 
 \begin{thebibliography}{4}
-\bibitem{Formal} C. Dexter and GPT 6.2 Astra, \emph{Lean proof of Mathar's five- and six-lozenge formulas}, 2026. \href{https://github.com/cole-dexter/research/blob/677257d0f64669f78eebc4f9688600df62e2cc64/proofs/fixed-lozenges/LozengeMain.lean}{Final theorems} and \href{https://github.com/cole-dexter/research/pull/10}{source and replay instructions}.
+\bibitem{Formal} C. Dexter and GPT 6.2 Astra, \emph{Lean proofs and finite certificates for matching counts on triangular honeycomb boards}, 2026. \href{https://github.com/cole-dexter/research/tree/9f547a9535e3105bb651008ecfa0bc8d56f5e5fb/proofs/fixed-lozenges}{Versioned source and replay script}.
 \bibitem{Godsil} C. D. Godsil, Matchings and walks in graphs, \emph{J. Graph Theory} \textbf{5} (1981), 285--297. \href{https://doi.org/10.1002/jgt.3190050310}{doi:10.1002/\allowbreak jgt.3190050310}.
 \bibitem{Mathar} R. J. Mathar, Lozenge tilings of the equilateral triangle, arXiv:1909.06336 [math.CO], 2019, revised 2020. \url{https://arxiv.org/abs/1909.06336}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, A273464 and A326367--A326369. \url{https://oeis.org/A273464}.

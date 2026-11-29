@@ -4,7 +4,7 @@
 
 [Download the paper (PDF)](fixed-lozenge-polynomials.pdf) · [LaTeX source](fixed-lozenge-polynomials.tex) · [arXiv-format PDF with AI disclosure](arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format LaTeX](arxiv/fixed-lozenge-polynomials.tex)
 
-Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We prove Richard J. Mathar’s Conjectures 1 and 2 for every $n\ge3$. The Lean theorem counts tilings that cover each unit triangle exactly once with either a singleton triangle or a lozenge. More generally, the rooted-tree proof below shows that every fixed column is eventually a polynomial in $n$. We give an explicit stability threshold and determine the exact threshold for an associated family of quadratic polynomials. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
+Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit lozenges and $n^2-2k$ unit triangles. The boundary and the three edge directions are fixed. We prove Richard J. Mathar’s Conjectures 1 and 2 for every $n\ge3$. The Lean theorem counts tilings that cover each unit triangle exactly once with either a singleton triangle or a lozenge. More generally, the rooted-tree proof below shows that every fixed column is eventually a polynomial in $n$. We determine the exact stabilization thresholds of the matching counts and of their quadratic power sums. [Mathar, §3.7](https://arxiv.org/abs/1909.06336) · [OEIS A273464](https://oeis.org/A273464)
 
 ## The fixed-column theorem
 
@@ -12,7 +12,7 @@ Let $L_{n,k}$ count tilings of an equilateral triangle of side $n$ by $k$ unit l
 
 $$L_{n,k}=P_k(n)\qquad\text{for every positive }n\ge\lceil k/2\rceil.$$
 
-For odd $k\ge3$ this threshold is sharp. The binomial coefficient $\binom{x}{2}$ in polynomial expressions below means $x(x-1)/2$ for all $x$.
+With the empty board included, $P_k(\lceil k/2\rceil-1)\ne L_{\lceil k/2\rceil-1,k}$ for every $k\ge2$. For $k=1$, the formula also holds at side zero. The binomial coefficient $\binom{x}{2}$ in polynomial expressions below means $x(x-1)/2$ for all $x$.
 
 To prove this, use the bipartite graph whose vertices are the unit triangles and whose edges join triangles sharing a side. A $k$-edge matching specifies the $k$ lozenges uniquely. Give downward triangles the integer coordinates
 
@@ -45,6 +45,14 @@ Choose downward vertices $A,B,C$ of the abstract tree attaining respectively the
 Thus the polynomial $Q_j(n)$ is the sum over decorations of $\binom{n-b(S)}2$. To see sharpness for $j=2r$, a simple path starting downward and moving $r$ times from one downward cell to the next in direction $(1,0)$ has span $r$. For $j=2r+1\ge3$, take the three downward neighbors $(-1,0),(0,-1),(0,0)$ of the upward origin. Root the three-edge tree at $(-1,0)$ and extend its $(0,0)$ branch by $r-1$ positive horizontal jumps between downward cells. The span is $r+1$. At one side length below maximal span, every maximal decoration contributes $\binom{-1}2=1$ to the polynomial and zero to the graph count. All smaller decorations agree there. Positivity gives strict inequality. ∎
 
 Apply (1) inductively in $k$. The term $q_1(n)L_{n,k-1}$ has degree $2k$ since $q_1(n)=3\binom n2$. Every $j\ge2$ contributes degree at most $2+2(k-j)\le2k-2$. This proves the degree and leading coefficient in Theorem 1. At $n=(k-1)/2$ for odd $k\ge3$, all lower indexed $q_j$ and matching counts have stabilized. Only $q_k$ differs, and its coefficient in (1) is $+1$. The strict discrepancy in Lemma 2 proves sharpness. ∎
+
+### Why the even thresholds are sharp
+
+For $r\ge2$, write $U_r=A_{2r-1,r}/(2r-1)$ and $V_r=A_{2r,r}/(2r)$, where $A_{j,b}$ counts the rooted decorations of span $b$. At side $r-1$ only the last two power sums can differ from their eventual polynomials. Taking the coefficient of degree $2r$ in the exponential of the log matching polynomial gives
+
+$$P_{2r}(r-1)-L_{r-1,2r}=3\binom{r-1}{2}U_r-V_r.$$
+
+A maximal odd decoration has an upward median and three distinguished arms. Counting their lengths, directions and downward roots gives $U_r=2^{r-1}\binom r2$. An even decoration with an upward median adds one edge to such a tree. With a downward median, its three even arms use every edge. Counting both possibilities gives $V_r\le6(2r-1)U_r+2^{r+1}\binom{r+2}{2}$, which makes the discrepancy positive for $r\ge11$. For $r=1,\ldots,10$, it equals $-3,-30,-208,-900,-2820,-6548,-9012,11532,148748,738828$, respectively. The finite transfer and a separate computation by vertex deletion give the same ten integers. [Paper, §3](fixed-lozenge-polynomials.pdf) · [Versioned proof files](https://github.com/cole-dexter/research/tree/9f547a9535e3105bb651008ecfa0bc8d56f5e5fb/proofs/fixed-lozenges)
 
 ## Five and six lozenges
 
