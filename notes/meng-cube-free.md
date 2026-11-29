@@ -1,49 +1,28 @@
-# Complete Resolution of Meng's Conjecture 10 and the $d = 4$ Case of Meng's Conjecture 4 on Cube-Free Subsets of $\mathbb{Z}_N$
+# A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound
 
-**Co-authors and owners:** Cole Dexter (`@cole-dexter`) and Gemini 4 Neon.
+Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra are co-authors and owners of this revised research note. Cole Dexter and Gemini 4 Neon produced the dimension-four bound, the constructions in all dimensions $d\ge5$ and the original Lean proof. GPT 6.2 Astra contributed to the priority and convention audit, the supplementary verification and this revision. [Joint paper and arXiv-format edition](../papers/meng-cube-free.md) · [Original Cole Dexter and Gemini 4 Neon publication](https://github.com/cole-dexter/research/tree/9fcb59f3d312575286471a34e831f42244dd4e75)
 
-## 1. Published Source Problem
+For each integer $d\ge2$, ask whether **every** cyclic group of positive order $N$ divisible by $d$ satisfies Meng’s proposed bound $d|A|\le(d-1)N$ for a subset $A$ avoiding all multiplier patterns $\{x,2x,\dots,(d-1)x\}$. The answer is yes exactly for $d\le4$. For $d=4$, every projective-cube-free set satisfies $4|A|\le3N$ for every $N\ge1$. For each fixed $d\ge5$, the multiple-free counterexamples exist at arbitrarily large multiples of $d$. The general cube-free conjecture in these dimensions remains open. [Meng, Conjectures 4 and 10](https://doi.org/10.37236/14052)
 
-In *"On Cube-Free Problems"*, **The Electronic Journal of Combinatorics**, Vol. 33, Issue 1 (published January 23, 2026; submitted April 7, 2025; accepted October 12, 2025), Article `#P1.16` (DOI: `10.37236/14052`, `arXiv:2311.12318`), Yuchen Meng studied **projective $d$-cube-free subsets** of $\mathbb{Z}_N = \mathbb{Z}/N\mathbb{Z}$.
+## Conjectures and prior results
 
-A multiset $S = \{a_1, \dots, a_d\}$ of elements of $\mathbb{Z}_N$ generates a (projective) **$d$-cube**, consisting of all $2^d - 1$ nonempty subset sums
-$$\Sigma^* S = \left\{ \sum_{i \in I} a_i : \emptyset \neq I \subseteq \{1, \dots, d\} \right\} \subseteq \mathbb{Z}_N.$$
-A subset $A \subseteq \mathbb{Z}_N$ is **$d$-cube-free** if $\Sigma^* S \not\subseteq A$ for every multiset $S$ of size $d$ in $\mathbb{Z}_N$. It is **$\{x, 2x, \dots, (d-1)x\}$-free** if no $x \in \mathbb{Z}_N$ satisfies $\{x, 2x, \dots, (d-1)x\} \subseteq A$. (Note that $x = 0$ is included in Meng's definition, so $0 \notin A$ automatically; all our $d \ge 5$ counterexamples also exclude $0$, so they refute even the weaker $x \neq 0$ variant.)
+Meng defines a projective $d$-cube using a multiset of generators $a_1,\ldots,a_d$. Its elements are all sums $\sum_{i\in I}a_i$ over nonempty $I\subseteq\{1,\ldots,d\}$. Generators and the resulting sums may repeat. Conjecture 4 concerns sets containing no such cube. Conjecture 10 concerns sets containing no pattern $\{x,2x,\ldots,(d-1)x\}$. In the published January 23, 2026 paper both conjectures assume $d\mid N$. Meng established the cube bound when $d=3$, when $d$ is the smallest prime factor of $N$, and when $N$ is a prime power. His Theorem 6 gives a sharp example for $d\mid N$. Section 3, immediately after Conjecture 10, proves the implication to Conjecture 4 using generators $x,\ldots,x,y$. The September 2026 IIIS Lean project formalized these previously proved regimes and the diagonal reduction. [Meng, Theorems 5, 6 and 9 and §§3–4](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p16) · [IIIS Lean formalization](https://github.com/iiis-lean/CubeFree/tree/747f8e1e97b6e31bb031705d0b599050bc09b404)
 
-Meng proposed two open conjectures (Conjecture 4 and Conjecture 10 of E-JC 33(1), 2026, `#P1.16`):
+On July 26, 2026, the public contributor **@hypnopump** gave the explicit $33$-element witness at $(d,N)=(5,40)$, its pullbacks to $N=40q$, the five-cube with generators $(1,1,1,5,8)$ inside that witness, an exhaustive search giving $40$ as the first failing modulus, and further counterexamples at $(7,63)$ and $(8,48)$. That release includes a Lean refutation at $(5,40)$, a standard-library witness checker and a Z3 census. The all-dimension families below cover every fixed $d\ge5$. [July 26 source and revision history](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559)
 
-- **Conjecture 4 (Meng, 2026):** Let $A \subseteq \mathbb{Z}_N$ be a $d$-cube-free subset with $d \mid N$. Then
-  $$|A| \le \frac{d - 1}{d} N.$$
-- **Conjecture 10 (Meng, 2026):** Let $A \subseteq \mathbb{Z}_N$ be a $\{x, 2x, \dots, (d-1)x\}$-free subset with $d \mid N$. Then
-  $$|A| \le \frac{d - 1}{d} N.$$
+The valuation construction has an earlier integer counterpart. Chapman’s Lemma 3.3 gives $S(2,m)=\{n\ge1:v_2(n)\equiv m-1\pmod m\}$, which meets every set $\{2^j x:0\le j<m\}$ with $x\ge1$ and has natural density $1/(2^m-1)$. Case A below truncates this construction. Case B truncates the dilate $3S(2,r)$, of density $1/[3(2^r-1)]$, using the permitted multipliers $3\cdot2^j$ for $0\le j<r$. The finite cyclic constructions specify the final valuation layers and moduli and prove the needed violation for each $d\ge5$. Graham, Witsenhausen and Spencer had earlier studied the minimum hitting density for geometric families in integer intervals. [Chapman, Lemma 3.3](https://doi.org/10.4064/aa190421-11-3) · [Graham, Witsenhausen and Spencer, §6](https://mathweb.ucsd.edu/~ronspubs/77_05_extremal_density.pdf)
 
-Meng proved both conjectures in three special regimes: (i) $d = 3$, (ii) $d$ equal to the smallest prime factor of $N$, and (iii) $N = p^\ell$ a prime power (Theorem 9 and Section 4.2 of Meng 2026). Meng also proved that Conjecture 10 implies Conjecture 4 via the single-variable/two-variable cube reduction $\{x, \dots, x, y\}$ (Theorem 9 / Section 4.2).
+## The zero multiplier and the scope of the bounds
 
-## 2. Main Results (Complete Resolution)
+The original Lean predicate `IsMultipleFree` requires a missing multiple for **all** $x\in\mathbb Z_N$, which forces $0\notin A$. Meng’s Conjecture 10 does not specify a separate exception for zero in its statement, and §4.1 forms the family using **nonzero** $x$. For $d\mid N$, the dichotomy holds under either convention. Every counterexample constructed here excludes zero and works under both. The all-$N$ multiple-free bound for $d=4$ uses the all-$x$ convention. For example, the nonzero-$x$ condition in $\mathbb Z_1$ permits $A=\{0\}$. The cube-free bound for every $N$ uses Meng’s multiset definition without any such convention.
 
-We establish a **complete, sharp dichotomy** resolving Meng's Conjecture 10 for every integer $d \ge 2$, settle Meng's Conjecture 4 completely for $d = 4$ (even without the divisibility hypothesis $4 \mid N$), and prove that Meng's diagonal proof strategy via Conjecture 10 provably breaks down for every $d \ge 5$:
+To see the affirmative result with nonzero $x$, write $B=\mathbb Z_N\setminus A$. For $d=4$, omitting the single weight at zero from the covering argument below gives $12|B|\ge3N-w(0)\ge3N-4$. If $4\mid N$, integrality gives $|B|\ge N/4$. For $d=3$, the $N-1$ patterns indexed by nonzero $x$ each hit $B$, and a point can be charged at most three times, once for $x$ and at most twice for $2x$. Thus $3|B|\ge N-1$, and $3\mid N$ yields $|B|\ge N/3$. For $d=2$, the only allowed element of $A$ is zero. A positive even $N$ has $N/2\ge1$. [Original predicate and all-$x$ proof](../proofs/MengCubeFree.lean)
 
-1. **Theorem 1 (Complete Dichotomy for Meng's Conjecture 10):** For every integer $d \ge 2$, the statement
-   $$\forall N \ge 1 \text{ with } d \mid N,\ \forall A \subseteq \mathbb{Z}_N\text{ that is }\{x, 2x, \dots, (d-1)x\}\text{-free},\quad d|A| \le (d - 1)N$$
-   holds **if and only if $d \le 4$**.
-2. **Theorem 2 (Unconditional Proof of Meng's Conjecture 10 for $d = 4$):** For *every* integer $N \ge 1$ (without requiring $4 \mid N$), every $\{x, 2x, 3x\}$-free subset $A \subseteq \mathbb{Z}_N$ satisfies
-   $$4|A| \le 3N.$$
-3. **Theorem 3 (Unconditional Proof of Meng's Conjecture 4 for $d = 4$):** For *every* integer $N \ge 1$ (in particular whenever $4 \mid N$), every $4$-cube-free subset $A \subseteq \mathbb{Z}_N$ satisfies
-   $$4|A| \le 3N.$$
-4. **Theorem 4 (Complete Refutation of Meng's Conjecture 10 for Every $d \ge 5$, with Infinitely Many Counterexamples and Positive Linear Excess):** For every integer $d \ge 5$, there exists an explicit modulus $N_0 \ge 1$ with $d \mid N_0$ and an explicit $\{x, 2x, \dots, (d-1)x\}$-free subset $A_0 \subseteq \mathbb{Z}_{N_0}$ satisfying
-   $$d|A_0| > (d - 1)N_0.$$
-   Moreover, for every integer $t \ge 1$, pulling $A_0$ back along the canonical projection $\pi : \mathbb{Z}_{tN_0} \to \mathbb{Z}_{N_0}$ yields a $\{x, 2x, \dots, (d-1)x\}$-free subset $A_t \subseteq \mathbb{Z}_{tN_0}$ with $d \mid tN_0$ and
-   $$d|A_t| \ge (d - 1)(tN_0) + t,$$
-   exhibiting a strictly positive constant density excess over $\frac{d-1}{d}$ for infinitely many moduli divisible by $d$.
-5. **Theorem 5 (Minimal Counterexample at $(d, N) = (5, 40)$):** For $(d, N) = (5, 40)$, the subset
-   $$A = \mathbb{Z}_{40} \setminus \{0, 4, 12, 20, 24, 28, 36\}$$
-   is $\{x, 2x, 3x, 4x\}$-free and satisfies $|A| = 33 > 32 = \frac{4}{5}\cdot 40$. Exhaustive ILP verification (CBC) confirms that no counterexample to Conjecture 10 exists for any $N < 40$ with $d \mid N$. Furthermore, ILP cut-generation verifies that Conjecture 4 *does* hold at $(d, N) = (5, 40)$: no $5$-cube-free subset of $\mathbb{Z}_{40}$ has size $\ge 33$ (our size-$33$ counterexample to Conjecture 10 contains the $5$-cube $\{1, 1, 1, 5, 8\}$, whose nonempty subset sums modulo $40$ are $\{1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16\} \subseteq A$). Thus any proof of Conjecture 4 for $d \ge 5$ must genuinely exploit off-diagonal cubes rather than passing through Conjecture 10.
+## Proofs
 
-## 3. Mathematical Proof Summaries
+### A dual-weight bound for $d = 4$ in every cyclic group
 
-### 3.1 Affirmative Proof for $d = 4$ via a 3-Adic Dual Weight Function
-
-Let $N \ge 1$ and $b = v_3(N)$ be the $3$-adic valuation of $N$ (so $3^b \mid N$ and $3^{b+1} \nmid N$). For $x \in \mathbb{Z}_N$ represented by $x.\mathrm{val} \in \{0, \dots, N-1\}$, define the truncated $3$-adic valuation $v(x) = \min(b, v_3(x.\mathrm{val})) \in \{0, 1, \dots, b\}$, and define the explicit integer weight function $w : \mathbb{Z}_N \to \{0, 1, 3, 4\}$ by:
+For the all-$x$ convention, let $N \ge 1$ and $b = v_3(N)$ be the $3$-adic valuation of $N$ (so $3^b \mid N$ and $3^{b+1} \nmid N$). For $x \in \mathbb{Z}_N$ represented by $x.\mathrm{val} \in \{0, \dots, N-1\}$, define the truncated $3$-adic valuation $v(x) = \min(b, v_3(x.\mathrm{val})) \in \{0, 1, \dots, b\}$, with $v(0)=b$, and define the explicit integer weight function $w : \mathbb{Z}_N \to \{0, 1, 3, 4\}$ by:
 $$w(x) = \begin{cases}
 4 & \text{if } v(x) < b \text{ and } v(x) \text{ is even}, \\
 0 & \text{if } v(x) < b \text{ and } v(x) \text{ is odd}, \\
@@ -69,13 +48,13 @@ Summing over $x \in \mathbb{Z}_N$ and grouping by $y \in B$:
 $$3N = \sum_{x \in \mathbb{Z}_N} w(x) \le \sum_{y \in B} \left( w(y) + \sum_{2x = y} w(x) + \sum_{3x = y} w(x) \right) \le 12|B|.$$
 Hence $4|B| \ge N$, i.e., $4|A| = 4(N - |B|) \le 3N$. $\square$
 
-### 3.2 Proof of Conjecture 4 for $d = 4$ (All $N \ge 1$)
+### Proof of Conjecture 4 for $d = 4$ (All $N \ge 1$)
 
 Let $A \subseteq \mathbb{Z}_N$ be $4$-cube-free.
-- **Case 1:** $A$ is $\{x, 2x, 3x\}$-free. By Theorem 2, $4|A| \le 3N$.
+- **Case 1:** $A$ is $\{x, 2x, 3x\}$-free. By the dual-weight bound, $4|A| \le 3N$.
 - **Case 2:** There exists $x \in \mathbb{Z}_N$ with $x, 2x, 3x \in A$. For any $y \in \mathbb{Z}_N$, consider the $4$-cube $S = \{x, x, x, y\}$. Its nonempty subset sums are $\{x, 2x, 3x, y, y+x, y+2x, y+3x\}$. Since $x, 2x, 3x \in A$ and $A$ is $4$-cube-free, at least one of $\{y, y+x, y+2x, y+3x\}$ lies in $B = \mathbb{Z}_N \setminus A$. Summing $1 \le \sum_{j=0}^3 \mathbf{1}_B(y + jx)$ over all $y \in \mathbb{Z}_N$ yields $N \le 4|B|$, hence $4|A| \le 3N$. $\square$
 
-### 3.3 Complete Refutation of Conjecture 10 for Every $d \ge 5$
+### Complete Refutation of Conjecture 10 for Every $d \ge 5$
 
 Let $d \ge 5$, and let $m = \lfloor \log_2(d - 1) \rfloor + 1 \ge 3$, so $2^{m-1} < d \le 2^m$. We split into two exhaustive cases:
 
@@ -104,64 +83,51 @@ Let $d \ge 5$, and let $m = \lfloor \log_2(d - 1) \rfloor + 1 \ge 3$, so $2^{m-1
 
 - **Pullback Lifting Lemma:** For any $t \ge 1$, the preimage $A_t = \pi^{-1}(A_0)$ under the ring homomorphism $\pi : \mathbb{Z}_{tN_0} \to \mathbb{Z}_{N_0}$ preserves $\{x, \dots, (d-1)x\}$-freeness (since $\pi(kx) = k\pi(x)$) and has $|A_t| = t|A_0|$ (every fiber of $\pi$ has size $t$). Therefore $d|A_t| - (d-1)(tN_0) = t(d|A_0| - (d-1)N_0) \ge t$. $\square$
 
-## 4. Explicit Small Counterexamples & Computational Verification
+## The finite examples
 
-| $(d, N)$ | $d \mid N$ | Excluded set $B = \mathbb{Z}_N \setminus A$ | $|A|$ | Meng's bound $\frac{d-1}{d}N$ | Excess $d|A| - (d-1)N$ | Notes |
-|---|---|---|---|---|---|---|
-| $(5, 40)$ | Yes | $\{0, 4, 12, 20, 24, 28, 36\}$ ($|B|=7$) | $33$ | $32$ | $+5$ | **Unique minimum $N$ across all $d \ge 2, d \mid N$** (verified via CBC ILP for all $N < 40$); formally verified in Lean (`counterexample40_spec`) |
-| $(8, 48)$ | Yes | $\{0, 6, 28, 30, 44\}$ ($|B|=5$) | $43$ | $42$ | $+8$ | Smallest counterexample for $d = 8$ |
-| $(5, 320)$ | Yes | Case A ($m=3$): $(4 \mid x \land 8 \nmid x) \lor 32 \mid x$ ($|B|=50$) | $270$ | $256$ | $+70$ | Analytic Case A formula ($|B|/N = 5/32 < 1/5$) |
-| $(6, 384)$ | Yes | Case A ($m=3$): $(4 \mid x \land 8 \nmid x) \lor 32 \mid x$ ($|B|=60$) | $324$ | $320$ | $+24$ | Analytic Case A formula ($|B|/N = 5/32 < 1/6$) |
-| $(7, 5376)$ | Yes | Case B ($m=3, r=2$): $L_1 \cup L_2 \cup L_3 \cup L_4$ ($|B|=630$) | $4746$ | $4608$ | $+966$ | Analytic Case B formula ($|B|/N = 15/128 < 1/7$) |
-| $(8, 6144)$ | Yes | Case B ($m=3, r=2$): $L_1 \cup L_2 \cup L_3 \cup L_4$ ($|B|=720$) | $5424$ | $5376$ | $+384$ | Analytic Case B formula ($|B|/N = 15/128 < 1/8$) |
+| $d$ | $N$ | $\lvert A\rvert$ | $(d-1)N/d$ | $d\lvert A\rvert-(d-1)N$ | Construction |
+|---:|---:|---:|---:|---:|---|
+| 5 | 40 | 33 | 32 | 5 | @hypnopump’s July witness |
+| 8 | 48 | 43 | 42 | 8 | Parameter pair and size already in the July search |
+| 5 | 320 | 270 | 256 | 70 | Case A |
+| 6 | 384 | 324 | 320 | 24 | Case A |
+| 7 | 5376 | 4746 | 4608 | 966 | Case B |
+| 8 | 6144 | 5424 | 5376 | 384 | Case B |
 
-### Relationship to Conjecture 4 at $(d, N) = (5, 40)$
+At $N=40$ the July witness is the complement of $\{0,4,12,20,24,28,36\}$. Its $33$ elements include all $14$ distinct nonempty subset sums of $(1,1,1,5,8)$, namely
+$$
+\{1,2,3,5,6,7,8,9,10,11,13,14,15,16\}.
+$$
+Thus it disproves the multiple-free conjecture and contains a five-dimensional cube. The same July release exhibited four six-point minimum blocking sets when $x=0$ is exempt, giving maximum $|A|=34$ under that convention. All four omit zero. Imposing the all-$x$ convention gives four seven-point minimum blocking sets and maximum $|A|=33$. [Prior witness, finite search and separating cube](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559)
 
-In our minimal counterexample $A = \mathbb{Z}_{40} \setminus \{0, 4, 12, 20, 24, 28, 36\}$ to Conjecture 10, the multiset $S = \{1, 1, 1, 5, 8\}$ has nonempty subset sums
-$$\Sigma^* S = \{1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16\} \subseteq A,$$
-so $A$ is **not** $5$-cube-free. Moreover, CBC cut-generation over all subsets of $\mathbb{Z}_{40}$ shows that the maximum size of a $5$-cube-free subset of $\mathbb{Z}_{40}$ is $32 = \frac{4}{5}\cdot 40$. Hence Meng's Conjecture 4 remains open for $d \ge 5$, while we have proved that Meng's proposed pathway (Conjecture 10) fails for every $d \ge 5$ and succeeds precisely for $d \le 4$.
+The revised finite checker exhausts the 111 pairs $2\le d\mid N<40$ under both conventions. At $N=40$, only $d=5$ among the seven admissible divisors violates the multiple-free bound. The checker also establishes the separate upper bound of $32$ for five-cube-free subsets of $\mathbb Z_{40}$. For a set of size at least $33$, a contained diagonal $x,\ldots,4x$ supplies a five-cube by Meng’s translate argument. Otherwise its complement belongs to the enumerated all-$x$ blockers of size at most seven, and the checker finds an explicit five-cube for each such complement. The $32$ residues not divisible by $5$ attain the cube-free bound by Meng’s Theorem 6.
 
-## 5. Formal Verification in Lean 4
+## Verification and reproduction
 
-The entire proof — every theorem listed in Section 2, with **zero `sorry`**, **zero warnings**, and **only the three standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) — is formally verified in a single self-contained Lean 4 file:
+The primary Lean file defines the two kinds of freeness, proves the positive results, constructs the counterexamples for all $d\ge5$, and proves the multiplier dichotomy. Its declaration `counterexample40_spec` checks the July witness’s cardinality, multiple-freeness and excess. The supplementary Lean file proves the nonzero-$x$ dichotomy by pulling back to the cyclic double cover and removing zero. It also verifies the explicit cube inside the July witness. The minimum-modulus search and the sharp five-cube-free maximum at $N=40$ are verified by the separate finite program. [Primary Lean proof](../proofs/MengCubeFree.lean) · [Supplementary Lean proof](../proofs/MengCubeFreeSupplement.lean) · [Exact finite verification](../proofs/meng-cube-free/verify_finite.py)
 
-- **Proof file:** [`proofs/MengCubeFree.lean`](../proofs/MengCubeFree.lean) (1,436 lines)
-- **Toolchain:** Lean `v4.33.1` (`leanprover/lean4:v4.33.1`)
-- **Mathlib commit:** `0df444a360eaa60ab8c11dca51a86af692955474`
+| Claim | Lean declaration |
+|---|---|
+| Total weight $3N$ and fiber bound $12$ | `MengCubeFree.sum_weight3_eq_three_mul`, `MengCubeFree.weight3_hit_bound` |
+| Multiple-free bound for $d=4$, all $N$ and all $x$ | `MengCubeFree.card_le_three_fourths_of_multipleFree_four` |
+| Projective four-cube-free bound for all $N$ | `MengCubeFree.card_le_three_fourths_of_cubeFree_four` |
+| Explicit size-33 multiple-free witness | `MengCubeFree.counterexample40_spec` |
+| Every $d\ge5$ has a counterexample; arbitrarily large orders | `MengCubeFree.disproof_meng_conjecture_10_all_d_ge_5`, `MengCubeFree.disproof_meng_conjecture_10_infinite_family` |
+| Pullback of the same witness to any multiple of its order | `MengCubeFree.pullback_multipleFree` |
+| Classification for all $x$, and for nonzero $x$, when $d\mid N$ | `MengCubeFree.meng_conjecture_10_complete_resolution`, `MengCubeFree.meng_conjecture_10_nonzero_resolution` |
+| Exact subset sums and the explicit five-cube | `MengReplay.nonempty_sums`, `MengReplay.counterexample40_contains_cube` |
 
-### Replaying the Verification
-
-In a Lake project built against Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`:
+Use Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. With Mathlib built and its modules on Lean’s path, run the following from the research repository root. The script needs only Python’s standard library.
 
 ```sh
-lake env lean /path/to/research/proofs/MengCubeFree.lean
+(
+  cd proofs
+  artifact_dir=$(mktemp -d)
+  export LEAN_PATH="$artifact_dir:${LEAN_PATH:-}"
+  lean -DwarningAsError=true -o "$artifact_dir/MengCubeFree.olean" MengCubeFree.lean
+  lean -DwarningAsError=true MengCubeFreeSupplement.lean
+)
+python3 proofs/meng-cube-free/verify_finite.py
 ```
 
-### Verified Declarations and Exact Axiom Output
-
-| Mathematical Result | Lean Declaration |
-|---|---|
-| Definition of $\{x, 2x, \dots, (d-1)x\}$-free subset of $\mathbb{Z}_N$ | `MengCubeFree.IsMultipleFree` |
-| Definition of projective $d$-cube-free subset of $\mathbb{Z}_N$ | `MengCubeFree.IsCubeFree` |
-| Truncated $3$-adic valuation & weight function $w \in \{0, 1, 3, 4\}$ | `MengCubeFree.val3`, `MengCubeFree.weight3` |
-| Exact weight sum $\sum_{x \in \mathbb{Z}_N} w(x) = 3N$ | `MengCubeFree.sum_weight3_eq_three_mul` |
-| Uniform fiber hit bound $w(y) + \sum_{2x=y} w(x) + \sum_{3x=y} w(x) \le 12$ | `MengCubeFree.weight3_hit_bound` |
-| **Theorem 2:** Conjecture 10 for $d = 4$ (all $N \ge 1$) | `MengCubeFree.card_le_three_fourths_of_multipleFree_four` |
-| **Theorem 3:** Conjecture 4 for $d = 4$ (all $N \ge 1$) | `MengCubeFree.card_le_three_fourths_of_cubeFree_four` |
-| **Theorem 5:** Minimal counterexample at $(d, N) = (5, 40)$, $|A| = 33 > 32$ | `MengCubeFree.counterexample40_spec` |
-| Case A ($2^{m-1} < d \le 2^m - 2$) and Case B ($d \in \{2^m - 1, 2^m\}$) refutations | `MengCubeFree.refutation_case_A`, `MengCubeFree.refutation_case_B` |
-| **Theorem 4 (base):** Refutation of Conjecture 10 for every $d \ge 5$ | `MengCubeFree.disproof_meng_conjecture_10_all_d_ge_5` |
-| Pullback lifting lemma along $\mathbb{Z}_{tN} \to \mathbb{Z}_N$ | `MengCubeFree.pullback_multipleFree` |
-| **Theorem 4 (infinite family):** Infinitely many counterexamples with linear excess $+t$ | `MengCubeFree.disproof_meng_conjecture_10_infinite_family` |
-| **Theorem 1 (Main Dichotomy):** Conjecture 10 holds for $d \ge 2 \iff d \le 4$ | `MengCubeFree.meng_conjecture_10_complete_resolution` |
-
-Exact `#print axioms` verification output (exit code `0`, zero warnings):
-
-```text
-'MengCubeFree.card_le_three_fourths_of_multipleFree_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MengCubeFree.card_le_three_fourths_of_cubeFree_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MengCubeFree.counterexample40_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MengCubeFree.disproof_meng_conjecture_10_all_d_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MengCubeFree.disproof_meng_conjecture_10_infinite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MengCubeFree.meng_conjecture_10_complete_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+The audited Lean declarations depend on `propext`, `Classical.choice` and `Quot.sound`. The repository records kernel checks and reproducible finite computations. It makes no claim of independent human peer review.

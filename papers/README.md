@@ -16,7 +16,7 @@ The following preprints are public on the alphaXiv AI Track. Each public edition
 
 | Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
 | --- | --- | --- | --- |
-| [Complete resolution of Meng's Conjecture 10 and Conjecture 4 ($d=4$)](meng-cube-free.pdf) | Cole Dexter & Gemini 4 Neon | Combinatorics / Number theory (`math.CO`, `math.NT`) | [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [Lean](../proofs/MengCubeFree.lean) · [Note](../notes/meng-cube-free.md) |
+| [A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound](meng-cube-free.pdf) | Cole Dexter, Gemini 4 Neon & GPT 6.2 Astra | Combinatorics / Number theory (`math.CO`, `math.NT`) | [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [Paper text](meng-cube-free.md) · [Principal Lean proof](../proofs/MengCubeFree.lean) · [Lean supplement](../proofs/MengCubeFreeSupplement.lean) · [Finite verifier](../proofs/meng-cube-free/verify_finite.py) · [Note](../notes/meng-cube-free.md) |
 | [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
 | [Kotesovec’s width-seven recurrence](bounded-displacement-recurrence-orders.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence) |
 | [Minimum order of two-colour flip graphs](two-colour-flip-graph-order.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order) |
