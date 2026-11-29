@@ -17,3 +17,20 @@ formalized: its own data lists 23 as a term below 100).
 - chunk8: session_01DpPJShLjgFafuZ4Lb3mtQ3
 - chunk9: session_01DpPJSjbWjJsYiLHbf271m4
 Cloud brief and chunks: fork branch opus-lane/targets (CLOUD_BRIEF.md, chunk4..9.txt).
+
+## Second wave (2026-11-29 ~07:30 UTC, ultracode)
+- Falsity hunters over all 2,303 untaken lane ids (exact-definition Python search for counterexamples):
+  hunt0 session_01DpPJSiG9NoUFu82gX6EXv2, hunt1 session_01DpPJSiJBQhQC6WT36wv167,
+  hunt2 session_01DpPJSj2iGRRBtzA8t8eTV9, hunt3 session_01DpPJSiPoG2EdVX5K8Dhjzp (brief: HUNT_BRIEF.md)
+- Flagged list (limits/asymptotics/series, 562 ids): flag0 session_01DpPJSiVUotxYnZpkj7TxWX,
+  flag1 session_01DpPJSh2HRCZL7yLPNmR7jB
+- Local workflow lts-fresh-triage-solve over the 159 statements merged 06:53 to 07:15 UTC
+  (triage in batches of 10, then one or two full Lean attempts per promising candidate).
+- Upstream re-fetched every 15 minutes for newly merged lane statements.
+
+## Dead ends checked by the orchestrator
+- oeis-a333874 (f(k) = f(k+1) implies 12 | f(k)): no counterexample up to 3e7 (105 pairs); no proof idea.
+- oeis-a371916 (zeroless tetranacci eventually periodic): no cycle in 4e8 steps (Brent), terms near 1e17.
+- mse-3219050 (2^n - n and 2^n + n both prime only for n = 3, 9): n = 3 mod 6 forced, but no covering
+  system (n = 171, 441, ... have no prime factor below 2000), so it stays open.
+- oeis-a287799: no counterexample up to 3e5.
