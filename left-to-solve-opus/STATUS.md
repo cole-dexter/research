@@ -161,3 +161,8 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
   the proof to their statement (branch oma/oeis-a247489-sp).
 - oeis-a123725 (form6): formalized and proved, but max-otc #75893/#75900 opened first; not submitted.
 - PR opener session reported all ids already opened (owner opened them concurrently); no duplicates.
+- oeis-a392135 (hunt2, wave2_12): FORMALIZED+SOLVED, re-verified; owner links sent (where-clause typo documented).
+- oeis-a358612 (sp4): ACCEPTED disproof exists but only via a natural-number subtraction slip in the statement
+  PR #69537 ((-1)^(wt k - i + 2) truncates); NOT submitted (honesty rule); the conjecture itself holds there.
+- oeis-a247489: lost to timlantin proof PR #76204 (08:50 UTC).
+- Deep proof-only sessions: oeis-a054394 (session_01DpPJSi1CChfJ5E8B1kGJjz), oeis-a195204 (session_01DpPJSke4ooarrqovtX8pks).
