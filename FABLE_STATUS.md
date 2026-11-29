@@ -47,6 +47,7 @@ Last updated: 2026-11-29 01:16 UTC. Per-result files: `proofs/<id>.lean`, `notes
 | [#54918](https://github.com/lefttosolve2/open-math-agents/pull/54918) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1` | reduction | open |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H1` | step proof | verified; PR held until its reduction merges |
 | (held) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H2` | step proof | verified; PR held until its reduction merges |
+| [#54972](https://github.com/lefttosolve2/open-math-agents/pull/54972) | `RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H1` | step proof | open |
 
 ## Verified but not submitted (duplicates of other contributors' earlier PRs)
 
