@@ -2,9 +2,9 @@
 
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
-Lean proves Richard J. Mathar’s two conjectured formulas for tilings of a side-$n$ triangle with exactly five or six lozenges, for every $n\ge3$. The paper also proves eventual polynomiality for every fixed lozenge count $k$, with degree $2k$ and threshold $\lceil k/2\rceil$. The threshold is sharp for odd $k\ge3$. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
+Lean proves Richard J. Mathar’s two conjectured formulas for tilings of a side-$n$ triangle with exactly five or six lozenges, for every $n\ge3$. The paper also proves eventual polynomiality for every fixed lozenge count $k$, with degree $2k$ and threshold $\lceil k/2\rceil$. With the empty board at side zero, the threshold is sharp for every $k\ge2$. [Journal-format paper](../papers/fixed-lozenge-polynomials.pdf) · [LaTeX source](../papers/fixed-lozenge-polynomials.tex) · [Accessible text](../papers/fixed-lozenge-polynomials.md) · [Mathar, Conjectures 1 and 2](https://arxiv.org/abs/1909.06336)
 
-The separate arXiv-format copy lists Cole Dexter as author and discloses the agents’ contributions to the project. Both editions are available in the research pull request. [arXiv-format PDF](../papers/arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format source](../papers/arxiv/fixed-lozenge-polynomials.tex) · [Research PR](https://github.com/cole-dexter/research/pull/10)
+The separate arXiv-format copy lists Cole Dexter as author and discloses the agents’ contributions to the project. The links below give both editions and the original solution record. [arXiv-format PDF](../papers/arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format source](../papers/arxiv/fixed-lozenge-polynomials.tex) · [Research PR](https://github.com/cole-dexter/research/pull/10)
 
 ## Kernel verification
 
@@ -34,3 +34,32 @@ python3 proofs/fixed-lozenges/verify.py "$binary"
 The C++ program processes successively larger diagonals and records the occupied upper triangles at each boundary. The Python program uses the derivative identity $Z'_G=\sum_{uv\in E} Z_{G-u-v}$ and truncated vertex-deletion ratios. It compares all 126 entries for sides one through eighteen and zero through six lozenges, checks the positive span counts at every side, and checks both conjectured polynomial formulas for every side from three to eighteen. The largest board has 459 possible lozenges, so each C++ entry is bounded by $\binom{459}{6}<2^{64}$. [Diagonal transfer](../proofs/fixed-lozenges/row_transfer.cpp) · [Independent graph calculation](../proofs/fixed-lozenges/verify.py)
 
 The two-lozenge, three-lozenge, and four-lozenge cases were already proved by Dresden and Sijaric. Mathar’s 2020 revision gives independent derivations and labels the next two cases as conjectures. The manuscript’s binomial form of equation (124) determines the missing plus sign in the expanded version. [Earlier results](https://oeis.org/A326369) · [Original article](https://arxiv.org/abs/1909.06336)
+
+## Exact stabilization thresholds
+
+With the side-zero board taken to be empty, the first stable side is
+$\lceil k/2\rceil$ for every $k\ge2$. The one-lozenge polynomial
+$3\binom n2$ agrees with the count from side zero. The paper proves the
+general threshold by counting decorated trees. The Lean code checks the
+large-column numerical inequality and the ten finite discrepancies in its
+even-column argument.
+
+[Finite Lean certificate](../proofs/fixed-lozenges/LozengeEvenFinite.lean) · [Independent deletion check](../proofs/fixed-lozenges/even_onset_deletion.cpp)
+
+The replay script above also rebuilds this file with the main development. It uses `decide +kernel` to evaluate an exact diagonal
+matching transfer for sides through 12 and degrees through 20. Each state is
+a polynomial whose coefficients occupy 96-bit slots inside an unbounded
+natural number. There are at most 198 candidate lozenges on these boards,
+so each coefficient is at most $\binom{198}{20}<2^{96}$. To introduce a
+new diagonal the transfer moves mask $m$ to $2m$. At position $x$, bit
+$x+1$ records occupancy of the old upward cell. Unmatched and matched
+choices then replace it with the occupancy of the new upward cell.
+Each transition records exactly one choice at the current downward cell.
+
+For a check using the vertex-deletion identity, compile and run the C++20
+source. It enumerates root paths in barycentric coordinates, computes
+the two maximal-span multiplicities by third differences, and
+checks integrality of the resulting discrepancy. The run visits 9,770,868
+root and path states and reproduces all ten values.
+
+[Combined immutable proof release](https://github.com/cole-dexter/research/tree/9f547a9535e3105bb651008ecfa0bc8d56f5e5fb/proofs/fixed-lozenges)
