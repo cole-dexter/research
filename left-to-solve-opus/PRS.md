@@ -84,3 +84,12 @@ HELD (weak / misformalized): mo-31767, mo-342000, mo-185742, mo-185818, mo-16053
 - a345652: Volkopat's #70661 merged first; our #71910 is the shorter proof (7424 vs 9712).
 - New watchers: livecheck.sh (re-checks live proofs when main's statement changes); depwatch.py (flags if any statement PR our parked proofs depend on gets rejected).
 - Lanes run since 11:30: merged-unclaimed (mfree0-23, 529 statements) and SudharsanAnimations' non-rejected statement-only PRs (sud0-23, 474 items). Mostly research-level residue.
+## 12:20 UTC additions
+- LIVE: a341261 #87081, on a statement already merged on main: Kimberling's twice-occurring Wythoff ceiling numbers, gaps {3,5,10,13}. Proof: a 7-letter Fibonacci-substitution coding, with occ m = 2 iff u m = 6.
+- New parked proofs: a293636 #87233, mo-456138 #87965, a063719 #87968, a398545 #87975, a060305 #88009, a372974 #88050 (EKG-style permutation), a046363 #87149.
+- Independent adversarial review of 16 new proofs (workflow wf_4ba4bfb8-576). No proof exploits a misformalization.
+  - CONFIRM: a145053, a341261, mo-456138, a398545, a293636, a300859, a054391, a351899
+  - KNOWN: a331761 (Haukkanen-Merikoski lemma), a341262 (public Lean proof from 2026-11-22), a341743 (Voblyi), a063719, a272904 (Kimberling 2004), a046363 (ternary Goldbach is a theorem), a060305 (Wall 1960)
+  - UNSURE: a372864 (twin risk with A372972)
+- HOLD_RIVAL a301483: Aijy0264561's #39257, an older PR with a proof, is rejected-open; our #72594 is not re-pushed.
+- Scooped, not filed: a341838 (npnelson #87062 and xor2k #87221 came first; our checked proof is kept as a backup).
