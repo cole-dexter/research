@@ -131,3 +131,19 @@ Profile: "835 points · 0 open problems solved · 16 open problems with a proof 
 - Other open PRs on these ids are all newer than ours: caa1982 #83348, CydeWeys #98049, mjkang-estrella #89210, xor2k #102511.
 - open_review.json is still dated 2026-11-28 and lists none of our ids. "Solved" credit waits on the next maintainer review batch.
 - Hardening: in this session, the GitHub pulls API now returns 403 while search still works. The repush loop's rival check could have treated a failed search as "no rival". It now fails closed (repush4.sh): a failed search holds the item until the next loop.
+## 16:15 UTC
+Profile: "909 points · 0 open problems solved · 17 open problems with a proof accepted, statement being verified · 3 known results formalized".
+- Merged since 15:50: a039924 #77510, a385591 #80684.
+- Reopened since 15:50, each re-checked against main with the push confirmed:
+  - #80320, #80498, #80503, #80509 (head unsynced; byte-identical to the re-checked proof), #80517, #80526, #80536, #80645
+  - #80740, #80745, #80911, #80919, #80926, #81103, #81231, #81284, #81288
+  - #81343, #81780, #81973, #84126, #81939, #81942, #82016
+  - Queued: #82240, #83548, #83659
+- Open rejections went from 6 to 3. Merger comments, read via the opener:
+  - #71910 (a345652) rescued. It was checked before Volkopat's proof landed on main, then rejected as a duplicate. Ours is shorter (7424 vs 9712; the shortest-proof rule replaces a proof that is at least 5% and 20 characters shorter). The re-check commit 6cbe7f442f puts it through a fresh check in replacement mode.
+  - #52744 (Erdos1052 R2.H1.R3.H1.R2.H2) rescued the same way: 2714 vs 11029. Commit 7db708904a.
+  - #73964 (a386656) rescued with commit 5adff5e83e. The older rival PR, Genbox #42821, does not compile against the statement on main (decide failures, Q/Z type mismatch).
+  - #72594 (a301483) HELD. The older rival, Aijy0264561 #39257, passes against main, and they proved it first.
+  - #50328 (a reduction already on main; reductions cannot be replaced) and #49777 (3190 vs 2838 characters, not shorter) cannot be rescued and are left untouched.
+- Bug fixed: the check loops copy a proof into the shared checkout, run the check, then delete it. When the proof had already merged, that delete removed main's own file from the working tree (8 files). All were restored. A restorer now runs every minute under the check lock. No check verdict was affected.
+- Review audit (in progress): for 12 of our 16 merged proofs, 3 are predicted confirmed (a328196, a225147, a092035) and 9 known (prior proofs exist). No statement has been flagged as misformalized so far.
