@@ -1,5 +1,7 @@
 # Fixed-deficit diagonals of A169940
 
+[Journal-format PDF](../papers/binary-polynomial-thickness.pdf) · [Standalone LaTeX source](../papers/binary-polynomial-thickness.tex)
+
 **Co-authors and owners** Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 For each degree $n$, count binary polynomials with constant coefficient one and leading coefficient one according to the largest coefficient of their square. For each fixed distance $d$ below the maximum possible thickness $n+1$, the count eventually agrees with a polynomial of degree at most $\lfloor d/2\rfloor$ on each parity of $n$. The degree equals this bound except for the identically zero first-deficit diagonal in odd degrees. The paper gives the leading coefficient at every deficit, quadratic formulas on the sixth diagonal and four cubic formulas on the seventh and eighth diagonals. For the sixth diagonal the even formula starts at degree 18 and the odd formula at degree 11. Factoring off the lowest power of $x$ gives an explicit eventual recurrence of minimal order $\lfloor d/2\rfloor+1$ on each parity of every fixed upper diagonal in the related A169950. [Paper](../papers/binary-polynomial-thickness.md) · [OEIS A169940](https://oeis.org/A169940)
