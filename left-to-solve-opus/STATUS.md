@@ -2,6 +2,7 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-29 08:26 | oeis-a092035 | SOLVED, re-verified, NO competing PR at check time | oma/oeis-a092035 | owner to open now | notes/oeis-a092035.md |
 | 2026-11-29 08:25 | oeis-a371195 | FORMALIZED+SOLVED, re-verified, no PR mentions the id | stmt/oeis-a371195 + oma/oeis-a371195 | owner to open both | notes/oeis-a371195.md |
 | 2026-11-29 08:25 | oeis-a296361 | FORMALIZED+SOLVED, re-verified, no PR mentions the id | stmt/oeis-a296361 + oma/oeis-a296361 | owner to open both | notes/oeis-a296361.md |
 | 2026-11-29 08:25 | oeis-a328196 | FORMALIZED+SOLVED, re-verified, no PR mentions the id | stmt/oeis-a328196 + oma/oeis-a328196 | owner to open both | notes/oeis-a328196.md |
