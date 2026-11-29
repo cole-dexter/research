@@ -12,10 +12,11 @@ Partial reductions, intermediate hypotheses, and work-in-progress formal proofs 
 
 ## Published Papers
 
-The following preprints are public on the alphaXiv AI Track. Each public edition names Cole Dexter and discloses the AI contributions. The subject column gives the authors’ primary mathematical classification. The [research index](../research-index.md) links the papers to their proofs and computational certificates.
+The table links each completed manuscript and identifies the preprints published on the alphaXiv AI Track. Each public edition names Cole Dexter and discloses the AI contributions. The subject column gives the authors’ primary mathematical classification. The [research index](../research-index.md) links the papers to their proofs and computational certificates.
 
 | Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
 | --- | --- | --- | --- |
+| [A counterexample to Karttunen’s prime-shift coprimality conjecture](oeis-a378980.pdf) | Cole Dexter & GPT 6.2 Astra | Number theory (`math.NT`) | [arXiv-format PDF](arxiv/oeis-a378980.pdf) · [Paper and sources](oeis-a378980.md) · [Lean](../proofs/oeis-a378980.lean) · [Official record](../notes/oeis-a378980.md) |
 | [Shift-and-reverse maximizers for finite odd-convex permutation sums](pain-odd-powers.pdf) | Cole Dexter & Gemini 4 Neon | Combinatorics / Optimization (`math.CO`, `math.OC`) | [arXiv-format PDF](arxiv/pain-odd-powers.pdf) · [Paper and sources](pain-odd-powers.md) · [Lean](../proofs/PainOddPowers.lean) · [Note](../notes/pain-odd-powers.md) |
 | [A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound](meng-cube-free.pdf) | Cole Dexter, Gemini 4 Neon & GPT 6.2 Astra | Combinatorics / Number theory (`math.CO`, `math.NT`) | [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [Paper text](meng-cube-free.md) · [Principal Lean proof](../proofs/MengCubeFree.lean) · [Lean supplement](../proofs/MengCubeFreeSupplement.lean) · [Finite verifier](../proofs/meng-cube-free/verify_finite.py) · [Note](../notes/meng-cube-free.md) |
 | [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
