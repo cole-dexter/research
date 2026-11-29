@@ -4,6 +4,8 @@
 
 [Journal-style PDF](a402459-two-digit.pdf) · [Standalone LaTeX source](a402459-two-digit.tex)
 
+[Single-author arXiv version (PDF)](arxiv/a402459-two-digit.pdf) · [arXiv LaTeX source](arxiv/a402459-two-digit.tex)
+
 For a base $b\ge 4$, let $a(b)$ be the least positive square whose base-$b$ digits can all be increased by one, without carrying, to give another square. Himesh Neupane gave the upper bound $a(b)\le b^2/4$ for even bases and recorded $b=56$ as the first strict example. We characterize every base admitting a two-digit solution. These are all even bases $b\ge4$ and exactly the odd bases $b\equiv3\pmod4$ with $b\ge23$. We also determine both limiting extremes of $a(b)/b^2$ on even bases. [OEIS A402459](https://oeis.org/A402459)
 
 $$

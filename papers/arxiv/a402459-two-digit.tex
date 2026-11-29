@@ -1,0 +1,93 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.00in,bottom=1.00in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-digit square shifts and their extremal values},pdfauthor={Cole Dexter}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title[Two-digit square shifts]{Two-digit square shifts and their extremal values}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\keywords{Squares, radix representations, Pell equation, extremal values}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For base $b$, let $a(b)$ be the least positive square that remains square when all of its base-$b$ digits increase by one without carrying, whenever such a square exists. We characterize all bases $b\ge4$ admitting a two-digit solution. For every even base we give a finite divisor formula for $a(b)$. Along even bases the lower and upper limits of $a(b)/b^2$ are $0$ and $1/4$. The upper envelope is attained when $b+1$ is prime, and an explicit Pell sequence attains the lower bound $a(b)=b$.
+\end{abstract}
+\maketitle
+
+\section{The two-digit question}
+A square is \emph{admissible} in base $b$ if its canonical expansion has no digit $b-1$ and raising every digit by one yields a square. Neupane introduced the minimum $a(b)$ in OEIS A402459, gave the even-base upper bound $b^2/4$, and observed that $23$ is the first odd base with a two-digit solution \cite{oeis}. We first identify all such bases.
+
+\begin{theorem}\label{thm:bases}
+A base $b\ge4$ admits an admissible two-digit square exactly when $b$ is even or when $b\equiv3\pmod4$ and $b\ge23$.
+\end{theorem}
+\begin{proof}
+For even $b=2t$ with $t\ge2$, write $t=2q+r$ with $r\in\{0,1\}$. We have $t^2=qb+tr$. Its leading digit $q$ is positive, and $q,tr<b-1$. Its shift equals $t^2+b+1=(t+1)^2$.
+
+For odd $b$, a two-digit solution $x^2$ and its shift $y^2$ satisfy $y^2-x^2=b+1$. The roots have the same parity, so their squares agree modulo four and $b\equiv3\pmod4$. Also $y\ge x+2$, whence
+\[
+4x+3\le b\le x^2.
+\]
+It follows that $x\ge5$ and $b\ge23$.
+
+Conversely write $b=4t+3$ with $t\ge5$. Then $b\le t^2<b^2$ and $(t+2)^2-t^2=b+1$. The leading digit of $t^2$ is less than $t$. If the units digit were $b-1$, then $b\mid t^2+1$. The identity
+\[
+16(t^2+1)-(4t+3)(4t-3)=25
+\]
+would give $b\mid25$. None of the divisors of $25$ is both at least $23$ and congruent to $3$ modulo four. Thus increasing both digits gives $(t+2)^2$.
+\end{proof}
+
+\section{A divisor formula for every even base}
+No positive one-digit square is admissible, since consecutive positive squares differ by at least three. In particular every admissible square is at least $b$. The construction for even $b=2t$ in Theorem~\ref{thm:bases} gives $a(b)\le t^2$. Hence the minimum is a two-digit square.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{thm:div}
+Let $b=2t\ge4$. For each factorization $uv=b+1$ with $0<u<v$, put $x=(v-u)/2$. Retain the factorization exactly when
+\[
+ b\le x^2\le t^2,\qquad x^2\bmod b\ne b-1.
+\]
+This set is nonempty, and $a(b)$ is the least retained $x^2$. Equivalently, the largest retained $u$ gives the minimum.
+\end{theorem}
+\begin{proof}
+For a minimizing square $x^2$ with shift $y^2$, take $u=y-x$ and $v=y+x$. Then $uv=y^2-x^2=b+1$. The size and residue conditions follow from the preceding bounds and the units digit. For the converse the factors of $b+1$ are odd, so $x$ and $y=(v+u)/2$ are integers. We have $y^2=x^2+b+1$. The inequality $x^2\le t^2<bt$ keeps the leading digit below $t$, and the residue condition allows the units digit to increase. Thus $x^2$ is admissible. The construction $x=t$ proves nonemptiness. Finally $(b+1)/u-u$ decreases strictly with $u$.
+\end{proof}
+
+At $b=56$, the factorization $57=3\cdot19$ gives $x=8$. Since $64$ is the first square at least $56$, it is the minimum. If $p=b+1$ is prime there is only the pair $(1,p)$, so Theorem~\ref{thm:div} gives $a(b)=t^2$.
+
+\section{Normalized extremes}
+\begin{theorem}
+Along the even bases,
+\[
+\liminf_{b\to\infty}\frac{a(b)}{b^2}=0,\qquad
+\limsup_{b\to\infty}\frac{a(b)}{b^2}=\frac14 .
+\]
+Moreover, $a(b)=b$ for an even base $b\ge4$ precisely when $b=x^2$ and $2b+1=y^2$ for positive integers $x,y$.
+\end{theorem}
+\begin{proof}
+The base-$b$ numeral $10$ shifts to $21$, which represents $2b+1$. The lower bound $a(b)\ge b$ now gives the equality criterion. To realize it infinitely often we use a Pell recurrence, an instance of multiplication of solutions to the Pell equation \cite{pell}. Starting with $(x,y)=(2,3)$, iterate
+\[
+ (x,y)\longmapsto(3x+2y,4x+3y).
+\]
+The relation $y^2-2x^2=1$ and the evenness of $x$ are preserved, and $x$ grows strictly. On the resulting bases $b=x^2$ the ratio equals $1/b$, which tends to zero. The pointwise upper bound is $1/4$ after normalization, and infinitely many odd primes $p\ge5$ give equality at $b=p-1$ by Theorem~\ref{thm:div}.
+\end{proof}
+
+\paragraph{Formal verification.}
+The Lean artifact \cite{lean} proves the base classification, divisor formula, and the equality criterion. It expresses the two limiting statements by a uniform integer inequality, arbitrarily large bases of equality, and arbitrarily small normalized values. The separate existence question in base three remains open.
+
+\section*{Disclosure of AI assistance}
+GPT 6.2 Astra, operating through Codex agents, led the mathematical investigation following Neupane's observations in \cite{oeis}. The agents derived the odd-base criterion and the factor-pair formula for even bases, and used the Pell recurrence to construct bases attaining the lower bound. They wrote and ran the Lean formalization, checked the numerical example in base $56$, and drafted and revised the manuscript. The Lean kernel checked the classification, the divisor characterization of the minimum, and the integer bounds and witnesses from which the limiting statements follow \cite{lean}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} H. Neupane, \emph{A402459: Least square staying square after each digit increases by one}, The On-Line Encyclopedia of Integer Sequences, 2026, \href{https://oeis.org/A402459}{OEIS A402459}.
+\bibitem{pell} H. W. Lenstra, Jr., \emph{Solving the Pell equation}, Notices Amer. Math. Soc. \textbf{49} (2002), 182--192, \href{https://www.ams.org/notices/200202/fea-lenstra.pdf}{published article}.
+\bibitem{lean} C. Dexter and GPT 6.2 Astra, \emph{Two-digit solutions and extremal values for OEIS A402459}, Lean 4 proof, 2026, \href{https://github.com/cole-dexter/research/blob/7be8b3efc01774f65441700b16712e5f736d3957/proofs/OEIS-A402459-two-digit.lean}{revision \texttt{7be8b3efc017}}.
+\end{thebibliography}
+
+\end{document}
