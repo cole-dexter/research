@@ -4,9 +4,9 @@
 \usepackage[expansion=false]{microtype}
 \usepackage{listings}
 \usepackage[hidelinks]{hyperref}
-\setlength{\textwidth}{5.85in}
-\setlength{\oddsidemargin}{.325in}\setlength{\evensidemargin}{.325in}
-\addtolength{\textheight}{.4in}\addtolength{\topmargin}{-.2in}
+\setlength{\textwidth}{6.0in}
+\setlength{\oddsidemargin}{.25in}\setlength{\evensidemargin}{.25in}
+\addtolength{\textheight}{.6in}\addtolength{\topmargin}{-.2in}
 \lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,showstringspaces=false}
 \newtheorem{theorem}{Theorem}
 \title[A counterexample for the prime shift]{A counterexample to Karttunen's prime-shift coprimality conjecture}
@@ -14,10 +14,12 @@
 \date{November 29, 2026}
 \subjclass[2020]{Primary 11A25; Secondary 11Y55}
 \keywords{Prime shift, sum of divisors, coprimality, integer sequences}
-\hypersetup{pdftitle={A counterexample to Karttunen's prime-shift coprimality conjecture},pdfauthor={Cole Dexter}}
+\hypersetup{pdfsubject={Number theory (math.NT): a counterexample for OEIS A378980},
+  pdfkeywords={math.NT, A378980, A003961, prime shift, coprimality, sum of divisors},
+  pdftitle={A counterexample to Karttunen's prime-shift coprimality conjecture},pdfauthor={Cole Dexter}}
 \begin{document}
 \begin{abstract}
-Let $T$ be the completely multiplicative function that sends each prime to the next prime, and let $\sigma$ denote the sum of divisors. Karttunen conjectured that $T(k)-2k\mid T(k)-\sigma(k)$ implies $\gcd(k,T(k))=1$ for every positive integer $k\ne6$. We give an explicit counterexample with greatest common divisor $37$ and divisibility quotient $1029$.
+Let $T$ be the completely multiplicative function that sends each prime to the next prime, and let $\sigma$ denote the sum of divisors. Karttunen conjectured that $T(k)-2k\mid T(k)-\sigma(k)$ implies $\gcd(k,T(k))=1$ for every positive integer $k\ne6$. For $k=25\,734\,745\,255\,498$ the divisibility quotient is $1029$ and $\gcd(k,T(k))=37$. This disproves the conjecture in OEIS A378980.
 \end{abstract}
 \maketitle
 \section{The counterexample}
@@ -25,7 +27,7 @@ For consecutive primes $p_j,p_{j+1}$ put $T(p_j)=p_{j+1}$, and extend $T$ comple
 \begin{equation}\label{eq:condition}
 T(k)-2k\mid T(k)-\sigma(k).
 \end{equation}
-On December 13 he conjectured that every term other than $6$ belongs to A319630 \cite{question,sigrist}. These are the positive integers divisible by no pair of consecutive primes. Indeed, a prime $q$ divides both $k$ and $T(k)$ precisely when $q>2$ and both $q$ and its predecessor prime divide $k$. The table linked to A378980 lists the 69 terms below $10^{11}$ \cite{table}.
+On December 13 he conjectured that every term other than $6$ belongs to A319630 \cite{question,sigrist}. A319630 consists of the positive integers divisible by no pair of consecutive primes. Indeed, a prime $q$ divides both $k$ and $T(k)$ precisely when $q>2$ and both $q$ and its predecessor prime divide $k$. The table linked to A378980 lists the 69 terms below $10^{11}$ \cite{table}.
 
 \begin{theorem}
 The integer $k=25\,734\,745\,255\,498$ satisfies \eqref{eq:condition} and $\gcd(k,T(k))=37$.
@@ -51,7 +53,7 @@ Consequently $T(k)-2k=10\,239\,535\,141$, whereas
 T(k)-\sigma(k)=10\,536\,481\,660\,089
               =1029\cdot10\,239\,535\,141 .
 \]
-This proves the divisibility and the stated greatest common divisor. Since $k\ne6$, the conjecture fails.
+This proves the divisibility and the stated greatest common divisor. Since $k\ne6$, the conjecture fails. The witness is even. Karttunen also conjectured coprimality for the odd terms, which form A349753~\cite{odd}. That question remains separate.
 \end{proof}
 \newpage
 \section{Finding and checking the integer}
@@ -64,7 +66,10 @@ For a chosen $b,m$, the integrality of $P$ in \eqref{eq:linear} gives a linear c
 b=2\cdot31\cdot37\cdot2161=4\,957\,334,
 \qquad (m,g)=(1029,6)
 \]
-gives $S=9\,916\,629$ and $B=7\,886\,976$. Equation \eqref{eq:linear} becomes $11\,784P=61\,173\,654\,648$, yielding $P=5\,191\,247$.
+gives $S=9\,916\,629$ and $B=7\,886\,976$. The bracket in \eqref{eq:linear} is $11\,784$.
+Since $\gcd((m-1)S,11\,784)=12$, the integrality condition simplifies to
+$g\equiv6\pmod{982}$. For $g=6$ the equation becomes
+$11\,784P=61\,173\,654\,648$, yielding $P=5\,191\,247$.
 
 The prime table in the proof can be reproduced by the following Python code. Trial division through the integer square root proves primality, and checking the intervening integers certifies that each displayed prime is the very next one.
 \begin{lstlisting}
@@ -80,8 +85,8 @@ assert all(prime(x) and prime(y) and
 \smallskip
 \noindent\textit{Formal verification.}
 In Lean~4.33.1 the theorem \texttt{OMA.disproof} negates
-\href{https://github.com/lefttosolve2/open-math-agents/pull/68600}{the registered statement}.
-The proof checks the prime successors, evaluates both arithmetic functions and refutes the claimed gcd.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/68600}{the statement formalized by Sudharsan Rajendiran}.
+The \href{https://github.com/cole-dexter/open-math-agents/blob/58083906df09f53fa3d5d227369c83472bf48d30/proofs/oeis-a378980.lean}{proof source} checks the prime successors, evaluates both arithmetic functions and proves that the gcd differs from one.
 The local Left to Solve checker accepted it with only the standard axioms of propositional extensionality, classical choice and quotient soundness.
 \section*{Disclosure of AI assistance}
 Codex agents running GPT 6.2 Astra located the conjecture, derived the search equation, implemented the search that found the counterexample, cross-checked the arithmetic by trial division, implemented the Lean disproof, and drafted and typeset this manuscript.
@@ -89,6 +94,7 @@ Codex agents running GPT 6.2 Astra located the conjecture, derived the search eq
 \bibitem{question} A. Karttunen, \emph{OEIS A378980}, The On-Line Encyclopedia of Integer Sequences, December 12, 2024. \url{https://oeis.org/A378980}. Conjecture in \href{https://oeis.org/history/view?seq=A378980&v=7}{revision 7, December 13, 2024}.
 \bibitem{shift} M. LeBrun, \emph{OEIS A003961}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A003961}.
 \bibitem{sigrist} R. Sigrist, \emph{OEIS A319630}, The On-Line Encyclopedia of Integer Sequences, September 25, 2018. \url{https://oeis.org/A319630}.
+\bibitem{odd} A. Karttunen, \emph{OEIS A349753}, The On-Line Encyclopedia of Integer Sequences, December 1, 2021. \url{https://oeis.org/A349753}.
 \bibitem{table} A. Eldar, \emph{Table of $n$, $a(n)$ for $n=1,\ldots,69$}, with terms 1--60 from A. Karttunen, accompanying A378980. \url{https://oeis.org/A378980/b378980.txt}.
 \end{thebibliography}
 \end{document}

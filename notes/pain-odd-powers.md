@@ -18,7 +18,7 @@ Pain's abstract calls the odd-power assertion a conjecture. Section 3.3 proposes
 
 The finite cubic case has an earlier solution. Blest introduced A049031 in 1999 and published the extremal cubic result in 2000. The sequence lists one third of the maximum. Its formula section credits Vladeta Jovovic (2004) with the four-factor expression at $s=\lfloor(n+1)/4\rfloor$. Inverting the permutation interchanges signs. [Blest, *Mathematical Gazette* 84, 509–513](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031)
 
-For uniform interval marginals and a smooth sum cost with one change of curvature, Iacò, Tichy and Thonhauser give a two-piece optimal map and its dual certificate. Reflecting the second coordinate turns their map into a continuous shift-and-reverse map. They draw on earlier work of Uckelmann. The theorem here uses finite permutation matrices and only weak inequalities on successive differences. [Iacò–Tichy–Thonhauser, Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003) · [Uckelmann (1997)](https://doi.org/10.1007/978-94-011-5532-8_32)
+For uniform interval marginals and a smooth sum cost with one change of curvature, Iacò, Thonhauser and Tichy give a two-piece optimal map and its dual certificate. Reflecting the second coordinate turns their map into a continuous shift-and-reverse map. They draw on earlier work of Uckelmann. The theorem here uses finite permutation matrices and only weak inequalities on successive differences. [Iacò–Thonhauser–Tichy (2015)](https://doi.org/10.1016/j.indag.2015.05.003) · [Preprint, Theorem 3.7](https://arxiv.org/abs/1502.06839) · [Uckelmann (1997)](https://doi.org/10.1007/978-94-011-5532-8_32)
 
 ## 2. Finite maximum and specializations
 

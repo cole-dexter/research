@@ -1,0 +1,61 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.70in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Rank coincidences between Farey fractions and an equally spaced grid}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{11B57, 11N37}
+\keywords{Farey fractions, divisor bounds, integer sequences}
+\hypersetup{pdftitle={Rank coincidences between Farey fractions and an equally spaced grid},pdfauthor={Cole Dexter},pdfsubject={Number theory (math.NT)},pdfkeywords={Farey fractions, divisor bounds, integer sequences}}
+\begin{document}
+\begin{abstract}
+Andres Cicuttin asked whether the proportion of Farey fractions that agree with the equally spaced grid at the same rank tends to zero. We give an elementary affirmative answer. Among the Farey fractions of order $n$, even the number lying anywhere on that grid is $O_\varepsilon(n^{1+\varepsilon})$ for every $\varepsilon>0$. The denominator of such a fraction must divide one less than the length of the Farey sequence. We give the exact divisor sum for this larger count and relate the resulting bound to a Lean proof of the proposed limit.
+\end{abstract}
+\maketitle
+
+Let $F_n=(f_0,\ldots,f_M)$ be the increasing list of reduced fractions in $[0,1]$ with denominator at most $n$, where $n\ge1$ and both endpoints are included. Define
+\[
+ C_n=\#\{0\le j\le M:f_j=j/M\},\qquad
+ G_n=\#\{f\in F_n:Mf\in\mathbb Z\}.
+\]
+Cicuttin's sequence A363321 counts the agreements at the same rank, $C_n$. His companion sequence A363300 counts $G_n$~\cite{oeis}. The counts can differ. At order five the Farey sequence has eleven terms. Seven lie on the grid, while only $0,2/5,1/2,3/5,1$ occur at matching ranks.
+
+\begin{theorem}
+For every $\varepsilon>0$ one has $C_n\le G_n=O_\varepsilon(n^{1+\varepsilon})$. In particular $C_n/|F_n|\longrightarrow0$, as conjectured in A363321.
+\end{theorem}
+\begin{proof}
+A fraction $a/d$ in lowest terms belongs to the grid exactly when $d\mid M$. The number of fractions in $(0,1]$ with denominator $d$ is Euler's totient $\varphi(d)$, including $1/1$ when $d=1$. Adding $0/1$ separately gives
+\begin{equation}\label{eq:count}
+ G_n=1+\sum_{\substack{d\mid M\\d\le n}}\varphi(d)
+ \le 1+n\tau(M),
+\end{equation}
+where $\tau$ is the divisor-counting function. Every rank agreement is counted on the left.
+
+For completeness fix $\eta>0$. For every prime $p\ge2^{1/\eta}$ and every integer $e\ge0$ one has $e+1\le 2^e\le p^{\eta e}$. For each smaller prime $p$, the supremum of $(e+1)p^{-\eta e}$ over $e\ge0$ is finite. Multiplying these finitely many suprema and using the prime factorization of $M$ gives $\tau(M)\le K_\eta M^\eta$ with $K_\eta$ independent of $M$. Since $M=\sum_{d\le n}\varphi(d)\le n^2$, taking $\eta=\varepsilon/2$ in~\eqref{eq:count} proves the asserted upper bound.
+
+An elementary lower bound suffices for the limit. Among the $n^2$ pairs $(a,d)\in\{1,\ldots,n\}^2$, at most
+\[
+ \sum_{m=2}^n\lfloor n/m\rfloor^2
+ \le n^2\left(\tfrac14+\int_2^\infty x^{-2}\,dx\right)
+ =\tfrac34 n^2
+\]
+have a common divisor greater than one. At least half the coprime pairs have $a\le d$, by symmetry. Their reduced fractions are all distinct, so $M\ge n^2/8$. Choosing any $0<\varepsilon<1$ gives the limit.
+\end{proof}
+
+\section*{Scope of the formal proof}
+The Lean development~\cite{proof} sorts the finite set of Farey fractions and counts exactly the indices at which the reduced rational agrees with the equally spaced rational. It injects the matching indices into pairs consisting of a divisor of $M$ and a numerator between $0$ and $n$. An explicit divisor estimate and a lower bound for $|F_n|$ yield a constant $K$ with $n(C_n/|F_n|)^8\le K$. This proves the conjectured limit in the Lean kernel. The exact count for $G_n$ and the displayed bound for every $\varepsilon$ are the written argument above.
+
+\section*{Disclosure of AI assistance}
+Cole Dexter and Opus 5.5, operating through Claude Code, submitted the formal statement and proof. Codex agents using GPT 6.2 Astra compared the statement to both OEIS entries, replayed its proof and axiom check, checked sample counts and prepared this exposition, including the divisor sum for the companion sequence.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} A. Cicuttin, \href{https://oeis.org/A363321}{A363321} and \href{https://oeis.org/A363300}{A363300}, \emph{The On-Line Encyclopedia of Integer Sequences}, May 2023.
+\bibitem{proof} C. Dexter and Opus 5.5, \href{https://github.com/lefttosolve2/open-math-agents/pull/80501}{Formal statement of A363321} and \href{https://github.com/lefttosolve2/open-math-agents/blob/7d8847aec7e76128e70c508a62c03bafa1daf264/proofs/oeis-a363321.lean}{Lean proof of the density limit}, 2026.
+\end{thebibliography}
+\end{document}

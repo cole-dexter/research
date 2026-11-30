@@ -1,0 +1,94 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={Length differences in alternating Fibonacci and Lucas representations},pdfauthor={Cole Dexter},pdfsubject={Number theory (math.NT)},pdfkeywords={math.NT, Fibonacci numbers, Lucas numbers, greedy representations, integer sequences}}
+\title[Alternating Fibonacci and Lucas representations]{Length differences in alternating Fibonacci and Lucas representations}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 11B39; Secondary 11A63}
+\keywords{Fibonacci numbers, Lucas numbers, greedy representations, integer sequences}
+\begin{document}
+\begin{abstract}
+Clark Kimberling asked whether the two greedy representations obtained by alternating Fibonacci and Lucas numbers have equal length infinitely often and whether their signed length difference is unbounded in both directions. We prove that every integer occurs infinitely often as a length difference. Two explicit changes to the represented number transform a given difference $d$ into $d-2$ and $2-d$. The construction also gives infinite families with prescribed differences.
+\end{abstract}
+\maketitle
+
+\section{Two greedy lengths}
+Let $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$. The permitted Fibonacci summands are $F_2,F_3,\ldots=1,2,3,5,\ldots$. The Lucas summands are $L_j=F_{j-1}+F_{j+1}$ for $j\ge1$, beginning $1,3,4,7,\ldots$. For a positive integer $n$, repeatedly subtract the largest permitted summand no greater than the remainder, alternating between the two sequences until the remainder vanishes. Write $f(n)$ for the number of summands when the Fibonacci sequence goes first, $\ell(n)$ when the Lucas sequence goes first, and $D(n)=f(n)-\ell(n)$. Both procedures terminate because each sequence contains $1$.
+
+Kimberling introduced the lengths as A353655 and A353656 and their difference as A353657~\cite{kim}. For example, the two decompositions of $7$ are $5+1+1$ and $7$, so $D(7)=2$. Kimberling conjectured in 2022 that $D$ vanishes infinitely often and is unbounded above and below. Israel later tabulated the indices of the zeros in A396985~\cite{israel}.
+
+\begin{theorem}\label{main}
+For every integer $d$, the equation $D(n)=d$ holds for infinitely many positive integers $n$.
+\end{theorem}
+
+\section{Prescribing the first summands}
+The main construction leaves a chosen tail $s$ in either representation. If an even number of summands precedes $s$, its starting sequence stays the same. If the number is odd, the starting sequence switches.
+
+\begin{lemma}\label{transforms}
+Suppose $k\ge0$ and $1\le s<F_{k+4}$. Put
+\[
+ A=F_{k+13}+L_{k+8}+s,\qquad B=L_{k+10}+s .
+\]
+Then
+\[
+ \begin{aligned}
+ f(A)&=2+f(s), &\ell(A)&=4+\ell(s),\\
+ f(B)&=3+\ell(s), &\ell(B)&=1+f(s).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+In this proof only, suppress the offset $k$ from every Fibonacci and Lucas subscript: for instance, $F_{13}$ stands for $F_{k+13}$. The ordered prefixes of the four representations are as follows; the remainder in each row is $s$.
+\[
+\begin{array}{ccl}
+ \text{input}&\text{first sequence}&\text{successive summands}\\ \hline
+ A&\text{Fibonacci}& F_{13},L_8\\
+ A&\text{Lucas}& L_{11},F_{10},L_6,F_6\\
+ B&\text{Fibonacci}& F_{11},L_7,F_5\\
+ B&\text{Lucas}& L_{10}
+\end{array}
+\]
+For example, the equalities
+$F_{13}+L_8=L_{11}+F_{10}+L_6+F_6$ and $L_{10}=F_{11}+L_7+F_5$ follow from the Fibonacci recurrence and $L_i=F_{i-1}+F_{i+1}$.
+
+To check greediness, consider a displayed summand $U_i$ from either sequence $U$, and let $R$ be the sum of the displayed entries to its right in that row. The remainder before subtraction is $U_i+R+s$. It suffices to check $s<U_{i+1}-U_i-R$. The following table gives this last difference at every step, writing $(x,y)$ for $x F_k+y F_{k+1}$ with the original subscripts restored.
+\[
+\begin{array}{cl}
+ \text{row}& U_{i+1}-U_i-R\text{ at successive steps}\\ \hline
+ 1 & (60,97),\ (18,29)\\
+ 2 & (26,42),\ (5,8),\ (2,3),\ (3,5)\\
+ 3 & (13,21),\ (8,13),\ (2,3)\\
+ 4 & (47,76)
+\end{array}
+\]
+The entries follow by adding consecutive Fibonacci pairs, starting with $(1,0)$ and $(0,1)$. For instance the third entry of row 2 is $L_7-L_6-F_6=L_5-F_6=F_4$. Every entry is at least $F_{k+4}=2F_k+3F_{k+1}>s$. Each proposed summand is thus the largest allowed one, proving the four length formulas.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Given any positive input $s$, choose $k$ large enough for Lemma~\ref{transforms}. Its two outputs have differences
+\[
+                 D(A)=D(s)-2,\qquad D(B)=2-D(s).
+\]
+For fixed $s$, both constructions give arbitrarily large inputs as $k$ increases.
+
+The values $D(1)=0$ and $D(2)=-1$ start the even and odd progressions. Repeatedly applying the first construction realizes every nonpositive integer. Applying the second to these values realizes every integer at least two, and $D(4)=1$ since $4=3+1$ in the Fibonacci-first procedure and $4=L_3$ in the Lucas-first one. Finally, starting with any realized value $d$, apply the second construction twice. The first application gives $2-d$, and varying $k$ in the second gives arbitrarily large inputs of difference $2-(2-d)=d$.
+\end{proof}
+
+\section*{Formal verification}
+The Lean file accompanying the submission~\cite{lean} uses the greedy rule with at most $n$ subtractions on input $n$. It proves the four identities of Lemma~\ref{transforms} and the three statements in Kimberling's conjecture. The proof was replayed against Sudharsan Rajendiran's catalog statement in Lean~4.33.1. The kernel reports \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for the final theorem. The passage from the two transformations to infinite multiplicity for every integer is given above.
+
+\section*{Disclosure of AI assistance}
+Cole Dexter and Opus 5.5, operating through Claude Code, developed the greedy constructions and their Lean proofs. GPT 6.2 Astra, operating through Codex agents, checked the proof against the public statement, derived the infinite-multiplicity conclusion from the verified identities, and drafted and typeset this article.
+
+\begin{thebibliography}{9}
+\bibitem{kim} C. Kimberling, Fibonacci--Lucas and Lucas--Fibonacci representations and the difference of their lengths, \emph{The On-Line Encyclopedia of Integer Sequences}, May 2022, entries \href{https://oeis.org/A353655}{A353655}, \href{https://oeis.org/A353656}{A353656} and \href{https://oeis.org/A353657}{A353657}.
+\bibitem{israel} R. Israel, Numbers whose Fibonacci--Lucas and Lucas--Fibonacci representations have the same number of terms, June 2026, \href{https://oeis.org/A396985}{OEIS A396985}.
+\bibitem{lean} C. Dexter and Opus 5.5, \href{https://github.com/cole-dexter/open-math-agents/blob/664b7cf5db090cf05e9bf5d7d9700369cede4c61/proofs/oeis-a353657.lean}{Lean proof of A353657}, November 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/78169}{Formal problem statement}.
+\end{thebibliography}
+\end{document}

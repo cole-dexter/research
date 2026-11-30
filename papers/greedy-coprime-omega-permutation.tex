@@ -1,0 +1,67 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={A greedy permutation with coprime neighbors of different prime-factor counts},pdfauthor={Cole Dexter, Opus 5.5, GPT 6.2 Astra},pdfsubject={Number theory (math.NT)},pdfkeywords={math.NT, greedy permutations, coprimality, distinct prime factors, integer sequences}}
+\title[A greedy coprime permutation]{A greedy permutation with coprime neighbors of different prime-factor counts}
+\author{Cole Dexter}
+\author{Opus 5.5}
+\author{GPT 6.2 Astra}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 11B83; Secondary 11A51}
+\keywords{greedy permutations, coprimality, distinct prime factors, integer sequences}
+\begin{document}
+\begin{abstract}
+Scott R. Shannon conjectured that the sequence starting with $1,2$ and continuing with the least unused positive integer coprime to its predecessor and having a different number of distinct prime factors is a permutation of the positive integers. We prove this for every nonempty finite initial list of distinct positive integers. If an integer were omitted, some prime power would also be omitted. Its omission would force prime powers to appear arbitrarily late while simultaneously excluding the products of pairs of three suitably chosen primes. These requirements are incompatible.
+\end{abstract}
+\maketitle
+
+\section{The greedy rule}
+Write $\omega(x)$ for the number of distinct prime factors of a positive integer $x$, with $\omega(1)=0$. Call two positive integers $x,y$ compatible if
+\[
+                     \gcd(x,y)=1\quad\text{and}\quad \omega(x)\ne\omega(y).
+\]
+Starting with a nonempty finite list of distinct positive integers, repeatedly append the least unused positive integer compatible with the last entry. Shannon's sequence A372974 starts with $1,2$ and continues $15,4,21,5,6,7,10,3,\ldots$~\cite{shannon}. For instance the least integer coprime to $2$ with at least two distinct prime factors is $15$. Shannon asked whether this particular sequence is a permutation.
+
+\begin{theorem}\label{main}
+For every nonempty finite initial list of distinct positive integers, the greedy rule extends the list to a permutation of the positive integers.
+\end{theorem}
+
+An earlier example of a greedy permutation defined by the prime divisors of neighboring terms is the EKG sequence of Ayres, studied by Lagarias, Rains and Sloane~\cite{ekg}. Its rule requires successive terms to have a common prime divisor. Here both coprimality and the change in $\omega$ enter the surjectivity argument.
+
+\section{Consequences of omitting a number}
+First, the procedure continues indefinitely. After a term $v$ with $\omega(v)\ne1$, a prime larger than all entries so far is eligible. After a prime power one can use the product of two distinct primes larger than all previous entries. Each chosen entry is unused, so the resulting sequence is injective. We call a positive integer \emph{omitted} if it never appears, including in the initial list.
+
+\begin{lemma}\label{omitted}
+If $m$ is omitted, only finitely many terms of the sequence are compatible with $m$. Consequently, all but finitely many of the positive integers compatible with $m$ are themselves omitted.
+\end{lemma}
+\begin{proof}
+Apart from the finitely many positions before the greedy rule takes effect, a term compatible with $m$ must have a successor smaller than $m$. Indeed $m$ is available, and the least eligible successor cannot equal $m$ by assumption. These successors are all distinct, and only $m-1$ positive integers are smaller than $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose that some $m$ is omitted. The integer $1$ is compatible with every other positive integer, so Lemma~\ref{omitted} excludes $m=1$. If $\omega(m)\ge2$, every prime not dividing $m$ is compatible with $m$. By the lemma, all but finitely many such primes are omitted. We may therefore choose an omitted prime power $q^e$, where $q$ is prime and $e\ge1$: if $m$ is already a prime power take $m$ itself, and otherwise take an omitted prime.
+
+Beyond some position every term is incompatible with $q^e$. Any such term that is not a prime power must be divisible by $q$, because its number of distinct prime factors differs from one. Two consecutive terms in this tail cannot both be divisible by $q$. It follows that prime powers occur arbitrarily late.
+
+Choose three distinct primes $p_1,p_2,p_3$ different from $q$, large enough that all three products $p_1p_2,p_1p_3,p_2p_3$ are omitted. This is possible by Lemma~\ref{omitted}: all products of two distinct primes different from $q$ are compatible with $q^e$, and only finitely many can occur. Apply the lemma in turn to the three omitted products. Beyond a single common cutoff, no term is compatible with any of them.
+
+Choose a prime power $p^b$ beyond this cutoff. At least two of the three primes $p_1,p_2,p_3$ differ from $p$. Their product is coprime to $p^b$ and has two distinct prime factors while $p^b$ has one. The two numbers are compatible, contrary to the choice of the cutoff. This proves surjectivity and completes the proof.
+\end{proof}
+
+\section*{Formal verification}
+The Lean development~\cite{lean} constructs Shannon's sequence from the seed $1,2$ and proves that it is bijective on the positive integers. The theorem was replayed in Lean~4.33.1 against Sudharsan Rajendiran's formal statement. The kernel reports \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for the final declaration. The proof above gives the extension to arbitrary finite seeds, whose terms need only be positive and distinct.
+
+\section*{Authorship and AI contributions}
+Cole Dexter and Opus 5.5, operating through Claude Code, proved Shannon's conjecture and wrote the Lean proof. GPT 6.2 Astra, operating through Codex agents, checked the catalog statement and proof, developed the arbitrary-seed argument from the omission criterion, and drafted and typeset the article.
+
+\begin{thebibliography}{9}
+\bibitem{shannon} S. R. Shannon, Greedy sequence with coprime successive terms having different numbers of distinct prime factors, May 26, 2024, \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A372974}{A372974}.
+\bibitem{ekg} J. C. Lagarias, E. M. Rains and N. J. A. Sloane, The EKG sequence, \emph{Experiment. Math.} \textbf{11} (2002), 437--446. \href{https://doi.org/10.1080/10586458.2002.10504486}{doi:10.1080/10586458.2002.10504486}.
+\bibitem{lean} C. Dexter and Opus 5.5, \href{https://github.com/cole-dexter/open-math-agents/blob/f2227b51eacee3edeec7d53638ddd0244ab36502/proofs/oeis-a372974.lean}{Lean proof of A372974}, November 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/88050}{Submission and statement}.
+\end{thebibliography}
+\end{document}

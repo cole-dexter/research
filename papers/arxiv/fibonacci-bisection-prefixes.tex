@@ -1,0 +1,91 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={First occurrences of prefixes across the two Fibonacci bisections},
+ pdfauthor={Cole Dexter},pdfsubject={Combinatorics (math.CO)},
+ pdfkeywords={math.CO, combinatorics on words, Fibonacci word, irrational rotations, first occurrences}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[First occurrences in Fibonacci bisections]{First occurrences of prefixes across the two Fibonacci bisections}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 68R15; Secondary 11B39, 11K38}
+\keywords{Fibonacci word, bisections, first occurrences, irrational rotations}
+\begin{document}
+\begin{abstract}
+Clark Kimberling asked whether the first positions of successively longer prefixes of one bisection of the Fibonacci word in the other take infinitely many distinct values. We answer this in both directions, for OEIS A339053 and A339054. More precisely, if $P(n)$ denotes either one-based first position for a prefix of length $n$, then $n/90<P(n)\le100n$ for $n\ge40$. The two words code the same irrational rotation at different starting points. Gap estimates for this rotation give the upper bound, and any sufficiently long match forces the difference of the starting points to be small. Every finite factor of either bisection occurs infinitely often in the other.
+\end{abstract}
+\maketitle
+
+\section{Two prefix-position sequences}
+With the indexing of OEIS A096270, the Fibonacci word is
+\[
+ w(j)=\lfloor(j+1)\alpha\rfloor-\lfloor j\alpha\rfloor
+ \quad(j\ge0),\qquad \alpha=\frac{\sqrt5-1}{2}.
+\]
+Equivalently one can replace $\alpha$ by the golden ratio $1+\alpha$ and subtract one from the difference of floors. Write $w_i(j)=w(2j+i)$ for $i=0,1$. These are Kimberling's even and odd bisections A339051 and A339052~\cite{oeis}. For $a,b\in\{0,1\}$ with $a\ne b$ and $n\ge1$, define
+\[
+ P_{a,b}(n)=1+\min\{j\ge0: w_b(j+i)=w_a(i)\text{ for }0\le i<n\}.
+\]
+Thus $P_{0,1}$ is A339053 and $P_{1,0}$ is A339054. For example, the first four letters of $w_1$ are $1100$ and first occur in $w_0$ at position eight. In December 2020 Kimberling conjectured that each sequence has infinitely many distinct values~\cite{053,054}.
+
+\begin{theorem}\label{main}
+For $a\ne b$, the minimum defining $P_{a,b}(n)$ exists for every $n\ge1$ and $P_{a,b}(n)\le100n$. For $n\ge40$ we also have $P_{a,b}(n)>n/90$.
+\end{theorem}
+This gives $P_{a,b}(n)=\Theta(n)$ in both directions. The proof uses the classical coding of words by irrational rotations~\cite{mh}. Cassaigne and Frid study the number of different words read along arithmetic progressions in Sturmian words~\cite{cf}. Here the progression has fixed step two and the quantity being measured is the first position of a prescribed word in the other progression.
+
+\section{Two estimates on the circle}
+Let $I=[1-\alpha,1)\subset\T$ and put $\beta=2\alpha-1=\sqrt5-2$. The floor formula gives
+\[
+ w_a(i)=\mathbf1_I(a\alpha+i\beta).
+\]
+For a real $x$ let $\norm{x}$ be its distance to the nearest integer. We use arc lengths on a circle of circumference one.
+
+\begin{lemma}\label{est}
+For every nonzero integer $m$, $\norm{m\alpha}>1/(3|m|)$. For every $N\ge1$ and every $x\in\T$, the largest gap between consecutive points of
+$\{x+i\beta:0\le i<N\}$ in circular order is less than $15/N$.
+\end{lemma}
+\begin{proof}
+Let $p$ be an integer nearest to $m\alpha$ and let $\alpha'=(-1-\sqrt5)/2$ be the algebraic conjugate of $\alpha$. The product
+$(p-m\alpha)(p-m\alpha')=p^2+pm-m^2$ is a nonzero integer. Since $|p-m\alpha'|\le1/2+\sqrt5\,|m|<3|m|$, the first inequality follows.
+
+For the other estimate, $1/\beta=4+\beta$, so the continued fraction of $\beta$ is $[0;4,4,\ldots]$. Take the last convergent $p/q$ whose denominator is at most $N$, and let $q'$ be the next denominator. The convergent recursions give $q'\le5q$ and $|\beta-p/q|<1/(qq')$. Indeed, writing $p_-/q_-$ for the preceding convergent (initially $1/0$), one has $q'=4q+q_-$ and $\beta=((4+\beta)p+p_-)/((4+\beta)q+q_-)$, with $|pq_- -p_-q|=1$. As $i$ runs from $0$ to $q-1$, the points $x+ip/q$ form a grid of spacing $1/q$. Each lies within $1/q'$ of $x+i\beta$. Every point of the circle is consequently within $1/(2q)+1/q'$ of the orbit. Considering the midpoint of a largest gap bounds its length by $1/q+2/q'<3/q<15/N$, since $N<q'\le5q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the upper bound, consider the $n$ target phases $x_i=(a+2i)\alpha$ on the circle, $0\le i<n$. The endpoints of $I$ are $0$ and $-\alpha$ modulo one. Whenever $x_i$ differs from an endpoint, its distance from that endpoint is $\norm{m\alpha}$ for some $1\le |m|\le2n$. By Lemma~\ref{est} this distance exceeds $1/(6n)$. If $x_i$ coincides with an endpoint, the half-open convention gives it the same symbol as a sufficiently small positive translate. It follows that adding any $h\in(0,1/(6n))$ to all the $x_i$ preserves the entire prefix.
+
+The phase at a potential start $j$ in $w_b$ differs from the target phase at zero by $(b-a)\alpha+j\beta$. For $0\le j<100n$ these differences have largest gap less than $15/(100n)<1/(6n)$. One therefore lies inside the open arc $(0,1/(6n))$, which gives a match at one-based position at most $100n$.
+
+For the lower bound, let $j$ be any matching start and put $h=(2j+b-a)\alpha$ modulo one. None of $x_0,\ldots,x_{n-1}$ lies in the symmetric difference of $I$ and $I-h$. This difference contains an open arc of length at least $\min(\norm{h},1-\alpha)$. To see this, take the shorter complementary interval $[0,1-\alpha)$ and its translate. Up to reflection the translation distance is $u=\norm h\le1/2$. Its translated right endpoint is at most $1-\alpha+u<1$; the part uncovered at the left has length $\min(u,1-\alpha)$. The two complementary intervals have the same symmetric difference as the original ones.
+
+The $n$ target phases have largest gap less than $15/n$. For $n\ge40$, $15/n<1-\alpha$, so $\norm{h}<15/n$. The integer $m=2j+b-a$ is odd and nonzero. Lemma~\ref{est} gives $1/(3|m|)<15/n$, hence $n/45<|m|\le2j+1$. This implies $j+1>n/90$.
+\end{proof}
+
+\begin{corollary}
+Every finite factor of either bisection occurs infinitely many times in the other.
+\end{corollary}
+\begin{proof}
+Suppose a factor starts at offset $d$ in $w_a$. For sufficiently large $n$ it lies in the length-$n$ prefix. The matching prefix of $w_b$ therefore contains the same factor at position $P_{a,b}(n)+d$. These positions tend to infinity by Theorem~\ref{main}.
+\end{proof}
+
+\section*{Formal verification and contributions}
+The two published Lean proofs~\cite{lean} establish that the image of each position sequence on positive lengths is infinite. They prove existence of every prefix match and construct a mismatch for every fixed candidate start using Fibonacci approximations to the golden ratio. Both proof files were checked against their respective catalog statements in Lean~4.33.1. The kernel reports \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for each final theorem. The explicit linear estimates in Theorem~\ref{main} are proved in this article.
+
+\section*{Disclosure of AI assistance}
+Cole Dexter and Opus 5.5, operating through Claude Code, produced the original proofs for both OEIS conjectures. Sudharsan Rajendiran formalized the two problem statements. GPT 6.2 Astra, operating through Codex agents, replayed the proofs, developed the quantitative rotation argument, checked sequence values, and drafted and typeset this article.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A096270}{A096270}, \href{https://oeis.org/A339051}{A339051} and \href{https://oeis.org/A339052}{A339052}.
+\bibitem{053} C. Kimberling, \emph{First occurrence of initial blocks of A339051 in A339052}, December 8, 2020, \href{https://oeis.org/A339053}{OEIS A339053}.
+\bibitem{054} C. Kimberling, \emph{First occurrence of initial blocks of A339052 in A339051}, December 8, 2020, \href{https://oeis.org/A339054}{OEIS A339054}.
+\bibitem{mh} M. Morse and G. A. Hedlund, Symbolic dynamics II. Sturmian trajectories, \emph{Amer. J. Math.} \textbf{62} (1940), 1--42. \href{https://doi.org/10.2307/2371431}{doi:10.2307/2371431}.
+\bibitem{cf} J. Cassaigne and A. E. Frid, On the arithmetical complexity of Sturmian words, \emph{Theoret. Comput. Sci.} \textbf{380} (2007), 304--316. \href{https://doi.org/10.1016/j.tcs.2007.03.022}{doi:10.1016/j.tcs.2007.03.022}.
+\bibitem{lean} C. Dexter and Opus 5.5, Lean proofs of \href{https://github.com/lefttosolve2/open-math-agents/blob/61f06390c94a632ac87e4eb7705f2cac484b7795/proofs/oeis-a339053.lean}{A339053} and \href{https://github.com/lefttosolve2/open-math-agents/blob/3e09913bcfe8fc04134c324f1b47b30c6440f2bc/proofs/oeis-a339054.lean}{A339054}, Left to Solve, November 29, 2026.
+\end{thebibliography}
+\end{document}

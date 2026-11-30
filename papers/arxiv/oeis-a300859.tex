@@ -1,0 +1,80 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.18in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Prime powers and records of the neutral counting function]{Prime powers and records of the neutral counting function}
+\author{Cole Dexter}
+
+\subjclass[2020]{Primary 11A25}
+\keywords{arithmetic functions, Euler totient, divisor function, record values, prime powers}
+\date{November 2026}
+\hypersetup{pdftitle={Prime powers and records of the neutral counting function},
+pdfauthor={Cole Dexter},
+pdfsubject={Number theory (math.NT)},
+pdfkeywords={math.NT, arithmetic functions, Euler totient, divisor function, prime powers, OEIS A300859}}
+\begin{document}
+\begin{abstract}
+For a positive integer $n$, let $f(n)$ count the integers $1\le m<n$ that neither divide $n$ nor are coprime to $n$. We prove Michael De Vlieger's conjecture that no prime power greater than one sets a strict record for $f$. For an odd prime power $p^e$ with $e\ge2$, the earlier index $2p^{e-1}$ attains at least the same value. For $2^e$ with $e\ge4$, the index $15\cdot2^{e-4}$ does so.
+\end{abstract}
+\maketitle
+
+\section{The record positions}
+The neutral counting function $f$ is OEIS A045763. The positive divisors of $n$ and the integers in $[1,n]$ coprime to $n$ intersect only at $1$. Their complement has cardinality
+\begin{equation}\label{eq:f}
+ f(n)=n+1-\varphi(n)-\tau(n),
+\end{equation}
+where $\varphi$ is Euler's totient and $\tau$ counts positive divisors. This convention gives $f(1)=0$. De Vlieger discusses the counting function in~\cite{neutral,states}.
+
+An index $n\ge1$ is a strict record if $f(j)<f(n)$ for every positive $j<n$. The first indices are $1,6,10,14,18,22,26,30$.
+In 2018, on the basis of $1255$ records below $36\,000\,000$, De Vlieger posed three conjectures in OEIS A300859~\cite{records}. The following theorem proves his first conjecture.
+
+\begin{theorem}
+For every prime $p$ and every integer $e\ge1$ there is a positive integer $j<p^e$ with $f(j)\ge f(p^e)$. Thus the intersection of A300859 with the prime powers including $1$ is $\{1\}$.
+\end{theorem}
+\begin{proof}
+Farideh Firoozbakht recorded the evaluation
+\begin{equation}\label{eq:pp}
+  f(p^e)=p^{e-1}-e
+\end{equation}
+in 2014, along with the evaluation at twice an odd prime~\cite{count}. Indeed, \eqref{eq:f} gives \eqref{eq:pp} on substituting $\varphi(p^e)=p^e-p^{e-1}$ and $\tau(p^e)=e+1$. In particular, $f(p)=f(1)=0$, so $j=1$ handles every prime.
+
+Suppose that $p$ is odd and $e\ge2$. Take $j=2p^{e-1}<p^e$. The factors $2$ and $p^{e-1}$ are coprime, so $\varphi(j)=p^{e-1}-p^{e-2}$ and $\tau(j)=2e$. Subtracting \eqref{eq:pp} from \eqref{eq:f} at $j$ gives
+\[
+ f(2p^{e-1})-f(p^e)=p^{e-2}-(e-1)\ge0.
+\]
+The inequality follows from $p^s\ge2^s\ge s+1$ for $s=e-2$. Equality at $e=2$ suffices to rule out a strict record.
+
+It remains to treat powers of two with $e\ge2$. Directly,
+\[
+ f(4)=f(1)=0,\qquad f(8)=f(6)=1,\qquad f(16)=f(15)=4.
+\]
+For $e\ge5$, write $t=e-4\ge1$ and take $j=15\cdot2^t<16\cdot2^t=2^e$.
+Multiplicativity gives $\varphi(j)=8\cdot 2^{t-1}=4\cdot2^t$ and $\tau(j)=4(t+1)$. It follows that
+\begin{align*}
+ f(j)&=11\cdot2^t-4t-3, & f(2^e)&=8\cdot2^t-t-4,\\
+ f(j)-f(2^e)&=3(2^t-t)+1\ge4 .
+\end{align*}
+Every case supplies the required earlier positive index. The first index $1$ is a record by definition.
+\end{proof}
+
+\section*{Formal verification and contributions}
+Frederic Gaudin supplied the formal statement~\cite{statement}. Cole Dexter's submission of November 29, 2026 records Claude Code running Opus~5.5 as the agent that produced the Lean proof~\cite{formal}. Its record predicate quantifies over all natural indices, including zero. The arithmetic expression in that file evaluates to $1$ at zero. For the OEIS convention we replayed the proof with the record predicate
+\[
+ \forall j\in\mathbb N,\quad 0<j<k\ \Longrightarrow\ f(j)<f(k).
+\]
+All five uses of the record hypothesis accept the extra positivity argument for the very same witness. Lean~4.33.1 accepted the resulting theorem using propositional extensionality, classical choice and quotient soundness.
+
+Isaac Martinez posted a second Lean proof later on the same day~\cite{other}. It uses the same two general witness families. OpenAI Codex, powered by GPT~6.2 Astra, assisted with exposition, the positive-index check and the literature review.
+
+\begin{thebibliography}{9}
+\bibitem{count} N. J. A. Sloane, \emph{A045763}, The On-Line Encyclopedia of Integer Sequences, including prime-power and twice-prime evaluations by F. Firoozbakht, December 23, 2014. \url{https://oeis.org/A045763}.
+\bibitem{records} M. De Vlieger, \emph{A300859}, The On-Line Encyclopedia of Integer Sequences, March 15, 2018. \url{https://oeis.org/A300859}.
+\bibitem{neutral} M. De Vlieger, \emph{Neutral numbers}, 2011, revised 2017. \url{https://vincico.com/proof/neutral.html}.
+\bibitem{states} M. De Vlieger, \emph{Constitutive state counting functions}, February 26, 2023, eq.~(1.5). \url{https://vincico.com/seq/SA20230226.pdf}.
+\bibitem{statement} F. Gaudin, \emph{Formal statement of OEIS A300859, conjecture 1}, Open Math Agents, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/82090}{Submission 82090}.
+\bibitem{formal} C. Dexter and Opus~5.5, \emph{Lean proof for OEIS A300859, conjecture 1}, Open Math Agents, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/83548}{Submission 83548} and \href{https://github.com/cole-dexter/open-math-agents/blob/06244e6fca80511c70f4dd111a5147a51c42a468/proofs/oeis-a300859.lean}{pinned proof}.
+\bibitem{other} I. Martinez, \emph{No prime power is a record of A045763}, Open Math Agents, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/85866}{Submission 85866}.
+\end{thebibliography}
+\end{document}

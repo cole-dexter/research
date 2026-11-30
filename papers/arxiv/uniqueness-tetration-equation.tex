@@ -1,0 +1,75 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.70in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A unique real root for an equation from tetration}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{26A06, 26D07}
+\keywords{Tetration, real powers, monotonicity}
+\hypersetup{pdftitle={A unique real root for an equation from tetration},pdfauthor={Cole Dexter},pdfsubject={Classical Analysis and ODEs (math.CA)},pdfkeywords={Tetration, real powers, monotonicity}}
+\begin{document}
+\begin{abstract}
+Baglioni and Ripà conjectured that the equation defining OEIS A356810 has no real solutions outside $[1,2]$. We prove that its only real root lies strictly between $7/4$ and $2$. The equation comes from setting the base equal to the height in the interpolation of tetration that Ueda proposed on this interval. An integral representation of the exponent makes it possible to compare a strictly increasing function with a strictly decreasing one. We also describe a Lean verification based on direct derivative bounds.
+\end{abstract}
+\maketitle
+
+\section{The equation}
+For $1<x<2$, the interpolation of tetration proposed by Ueda~\cite{ueda} at base and height both equal to $x$ takes the form $x^{x^{E(x)}}$, where
+\[
+ E(x)=\frac{(\log x)^{x-1}-1}{\log x-1}.
+\]
+Baglioni and Ripà~\cite{oeis} recorded the root $1.8441629749016\ldots$ in this interval, and conjectured that the displayed equation
+\begin{equation}\label{eq:root}
+ x^{x^{E(x)}}=x+1
+\end{equation}
+has no other real solutions. We consider this explicit equation throughout its real domain. The full interpolation in Ueda's withdrawn preprint uses a different number of iterated exponentials on each successive interval of heights.
+
+\begin{theorem}
+Equation~\eqref{eq:root} has exactly one real solution, and this solution belongs to $(7/4,2)$.
+\end{theorem}
+
+\begin{proof}
+A real logarithm requires $x>0$. For $0<x<1$, whenever $E(x)$ is real the outer power is strictly less than $1$, since $x^{E(x)}>0$. This also treats rational exponents for which a negative base admits a real power. If $0^0$ is assigned the value $1$ at $x=1$, the two sides are $1$ and $2$. The expression as written excludes $x=e$.
+
+For $x>1$, put $q=\log x$ and $t=x-1$. If $x\ge2$ then $t\ge1$. For $0<q<1$ we have $q^t\le q$, and for $q>1$ we have $q^t\ge q$. Thus $E(x)\ge1$ in either case, giving $x^{x^{E(x)}}\ge x^x\ge x^2>x+1$. The removable value $E(e)=e-1$ gives the same strict inequality.
+
+For $1<x\le7/4$, we have $0<q,t<1$ and $q^t\ge q$, hence $0<E(x)\le1$. Write $a=7/4$. Since $a^3<(11/7)^4$, we have $a^{a-1}<11/7=1+1/a$. Consequently
+\[
+ x^{x^{E(x)}}\le x^x=x\,x^{x-1}\le x\,a^{a-1}<x(1+1/a)\le x+1.
+\]
+
+It remains to prove uniqueness between $a$ and $2$. On this interval use the divided-difference formula
+\begin{equation}\label{eq:int}
+ E(x)=\int_0^1 t\,v^{t-1}\,ds,\qquad v=1-s+sq.
+\end{equation}
+It follows by integrating the derivative of $u^t$ from $1$ to $q$. For fixed $s$ the logarithmic derivative of the positive integrand with respect to $x$ is
+\[
+ \frac{1}{t}+\log v-\frac{(1-t)s}{xv}.
+\]
+Here $3/4\le t\le1$ and $v\ge q\ge\log(7/4)>1/2$. The last inequality follows from $\log u\ge2(u-1)/(u+1)$ for $u\ge1$, by differentiation. Hence the displayed derivative is bounded below by $1-\log 2-2/7>0$. Indeed, $e^{5/7}>1+5/7+(5/7)^2/2+(5/7)^3/6>2$. The integrand increases strictly with $x$ for every $s$, so~\eqref{eq:int} shows that $E(x)$ is positive and strictly increasing.
+
+Taking logarithms in~\eqref{eq:root} now gives
+\[
+ x^{E(x)}=1+\frac{\log(1+1/x)}{\log x}.
+\]
+The left side increases strictly on $[a,2]$. On the right the positive numerator decreases and the positive denominator increases. Thus at most one root exists there. At $a$ the left side of~\eqref{eq:root} is less than $a+1$, whereas at $2$ it equals $4$. Continuity gives a root strictly between them.
+\end{proof}
+
+\section*{Formal verification and attribution}
+Cole Dexter and Opus 5.5 submitted a Lean proof for $x\ge1$, $x\ne e$~\cite{proof}. It bounds the derivative of $E$ on subintervals of $[7/4,2]$ and proves the same comparison after taking logarithms. The argument for $0<x<1$ and the integral proof of monotonicity are supplied above.
+
+\section*{Disclosure of AI assistance}
+Opus 5.5, operating through Claude Code, supplied the formal statement and proof for Cole Dexter's submission. Codex agents using GPT 6.2 Astra checked the problem against the OEIS entry and Ueda's paper, replayed the Lean proof and axiom check, and developed the integral argument and this exposition.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} F.~N. Baglioni and M. Ripà, \href{https://oeis.org/A356810}{A356810}, \emph{The On-Line Encyclopedia of Integer Sequences}, August 2022.
+\bibitem{ueda} T. Ueda, \emph{Extension of tetration to real and complex heights}, \href{https://arxiv.org/abs/2105.00247v3}{arXiv:2105.00247v3}, 2021. \href{https://arxiv.org/abs/2105.00247v4}{Withdrawn by the author}, October 2025.
+\bibitem{proof} C. Dexter and Opus 5.5, \href{https://github.com/lefttosolve2/open-math-agents/pull/81941}{Formal statement of A356810} and \href{https://github.com/cole-dexter/open-math-agents/blob/e34ee3ece2613362def9159af0c72ba5c9b85d21/proofs/oeis-a356810.lean}{Lean proof of uniqueness}, 2026.
+\end{thebibliography}
+\end{document}

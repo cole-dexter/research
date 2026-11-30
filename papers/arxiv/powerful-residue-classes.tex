@@ -1,0 +1,56 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=8.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Residue classes of powerful integers]{A residue class for every powerful integer greater than four}
+\author{Cole Dexter}
+
+\date{November 2026}
+\subjclass[2020]{Primary 11A07; Secondary 11A25}
+\keywords{Powerful numbers, residue classes, radicals, OEIS A396324}
+\hypersetup{pdftitle={A residue class for every powerful integer greater than four},pdfauthor={Cole Dexter},pdfsubject={Number Theory (math.NT)},pdfkeywords={math.NT, Powerful numbers, residue classes, radicals, OEIS A396324}}
+\begin{document}
+\begin{abstract}
+Michael De Vlieger conjectured that every powerful integer $k>4$ belongs to OEIS A396324. The residue-class condition in his examples and program admits the uniform witness $k-\operatorname{rad}(k)$. More generally, among the multiples of $\operatorname{rad}(k)$ indexed by units modulo $k/\operatorname{rad}(k)$, we determine exactly which residues qualify. We also identify the discrepancy between the sequence name and its examples.
+\end{abstract}
+\maketitle
+\section{The residue-class condition}
+Let $R=\operatorname{rad}(k)$ be the product of the distinct primes dividing $k$, with $\operatorname{rad}(1)=1$. For a positive integer $k$, call a residue $0\le r<k$ \emph{qualifying} if every positive $s\equiv r\pmod k$ satisfies
+\begin{equation}\label{eq:condition}
+ R\mid \gcd(s,k)\qquad\text{and}\qquad \operatorname{rad}(s)\nmid k .
+\end{equation}
+This is the condition in De Vlieger's example for $k=36$ and in his program for A396324~\cite{entry}. The residue $r=0$ can always be discarded by taking $s=k$. As $R\mid k$, the first condition is equivalent to $R\mid r$. The second excludes exactly the residues represented by products of primes dividing $k$, including the empty product $1$. The program lists all powers of each such prime modulo $k$ and forms their products. Its extra exclusion of residues coprime to $k$ has no effect on positive multiples of $R$ when $k>1$. Thus the program implements~\eqref{eq:condition} for nonsquarefree $k$; for squarefree $k$, only $r=0$ could pass the first condition and it fails the second.
+
+The sequence name prints $\operatorname{rad}(s)\mid\gcd(s,k)$. Taken for every member of a residue class, this singles out no positive $k$. Indeed, choose a prime $\ell\nmid k$. Every progression $r+mk$ contains a positive multiple of $\ell$, for which $\ell\mid\operatorname{rad}(s)$ and $\ell\nmid\gcd(s,k)$. Already at the first listed term $k=8$ and its witness $r=6$, one has $\operatorname{rad}(6)=6$ and $\gcd(6,8)=2$.
+
+\section{Powerful integers}
+A positive integer $k$ is powerful if $p^2\mid k$ for every prime divisor $p$ of $k$. De Vlieger's conjecture in A396324 asserts that A359280 is a proper subset, completing the inclusion of all powerful integers above four~\cite{entry,excluded}. A related entry, A393869, records the existence of an individual $s<k$ with the requisite prime-divisor properties~\cite{individual}. The progression condition in~\eqref{eq:condition} must hold at every positive representative.
+
+\begin{theorem}\label{th:main}
+Let $k>1$ be powerful and put $M=k/R$. For every $1\le u<M$ with $\gcd(u,M)=1$, the residue $Ru$ qualifies if and only if $u>1$. In particular, every powerful $k>4$ has the qualifying residue $k-R$.
+\end{theorem}
+\begin{proof}
+Since $k$ is powerful, $R^2\mid k$, and the primes dividing $M$ are exactly those dividing $k$. Every positive integer in the class $Ru\pmod{k}$ is of the form $R(u+mM)$ with $m\ge0$. If $u>1$, then $u+mM>1$ is coprime to $M$ and hence has a prime divisor outside $k$. Both conditions of~\eqref{eq:condition} follow. For $u=1$, the representative $R$ has radical $R\mid k$ and fails the second condition.
+
+When $k>4$ we have $M\ge3$. Indeed, $2\le R\mid M$, and $M=2$ would force $R=2$ and $k=4$. Now $u=M-1$ is a unit greater than one and $Ru=k-R$.
+\end{proof}
+For example, $k=72$ gives $R=6$ and $M=12$. The units $5,7,11$ give the qualifying residues $30,42,66$. The OEIS example also has the qualifying residue $60$, whose quotient by $R$ is a nonunit.
+
+Neither $1$ nor $4$ occurs: modulo $1$ there is only the class of $1$, and modulo $4$ the multiples of its radical are represented by $2$ and $4$. A359280 consists of the powerful numbers that are neither prime powers nor powers of squarefree composites. Each exceeds $4$. The inclusion is strict since $8$ qualifies and is a prime power. This proves De Vlieger's conjecture. It also gives his equivalent partition in A396969~\cite{mixed}: every qualifying integer is either powerful and greater than four, or belongs to the intersection of A396324 with the nonsquarefree, nonpowerful integers.
+
+\smallskip\noindent\emph{Formal verification.}
+The Lean proof submitted by Cole Dexter establishes the proper inclusion and the existence of a witness for each powerful $k>4$~\cite{lean}. It chooses a multiplier coprime to $R$ and uses $R^2\mid k$. The unit criterion in Theorem~\ref{th:main} expresses that argument uniformly in $M$. A subsequently submitted independent Lean proof by bnb9001 was merged by Left to Solve~\cite{other}.
+\section*{Acknowledgment of AI assistance}
+Cole Dexter used Claude Code with Opus 5.5 to develop the mathematical argument and its Lean formalization. During manuscript preparation, OpenAI Codex using GPT 6.2 Astra checked the definition against the generating program, derived the unit criterion, and prepared the exposition.
+\begin{thebibliography}{9}
+\bibitem{entry} M. De Vlieger, OEIS A396324, June 2026. \url{https://oeis.org/A396324}. \href{https://github.com/oeis/oeisdata/blob/0e029532e66e236af80bf39da2be2c4e81e4493a/seq/A396/A396324.seq}{Archived entry with name, conjecture, examples and program}.
+\bibitem{excluded} OEIS Foundation, \emph{Powerful numbers that are neither prime powers nor powers of squarefree composites}, A359280. \url{https://oeis.org/A359280}.
+\bibitem{individual} OEIS Foundation, \emph{Numbers $k$ such that A053669$(k)<{}$A003557$(k)$}, A393869. \url{https://oeis.org/A393869}.
+\bibitem{mixed} M. De Vlieger, \emph{Intersection of A332785 and A396324}, OEIS A396969, June 2026. \url{https://oeis.org/A396969}.
+\bibitem{lean} C. Dexter, \emph{Proof for A396324}, Left to Solve, November 2026. \href{https://github.com/cole-dexter/open-math-agents/blob/2de4498a755da2471d6f1b90b35b6fc51f3f1884/proofs/oeis-a396324.lean}{Lean source} and \href{https://github.com/lefttosolve2/open-math-agents/pull/81284}{submission record}.
+\bibitem{other} bnb9001, \emph{Proof for A396324}, Left to Solve, November 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/82384}{Submission record}.
+\end{thebibliography}
+\end{document}

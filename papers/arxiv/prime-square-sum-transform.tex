@@ -1,0 +1,90 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.2in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[The product transform of OEIS A137326]{The first nonintegral term of the product transform of OEIS A137326}
+\author{Cole Dexter}
+\date{November 2026}
+\subjclass[2020]{Primary 11B83; Secondary 11Y55}
+\keywords{Integer sequences, product transform, consecutive differences, prime sums of squares}
+\hypersetup{pdftitle={The first nonintegral term of the product transform of OEIS A137326},pdfauthor={Cole Dexter},pdfsubject={Number theory (math.NT)},pdfkeywords={math.NT, integer sequences, prime sums of squares, OEIS A356639, OEIS A137326}}
+\begin{document}
+\begin{abstract}
+Thomas Scheuerle conjectured that his product transform maps the increasing sequence of square roots in Zak Seidov's greedy prime-sum construction to an integer sequence. We show that the first failure occurs at index $58$, where the reduced denominator is $9$. The obstruction arises from two consecutive gaps of $54$ at the end of the prefix.
+\end{abstract}
+\maketitle
+
+Zak Seidov defined a sequence of squares whose partial sums, beginning with the second, are prime~\cite{seidov}. Write $b_n$ for the positive square root of the $n$th term. Thus $b_1=s_1=1$ and, at each subsequent step,
+\begin{equation}\label{eq:greedy}
+ b_n=\min\{t>b_{n-1}:t\in\mathbb Z,\ s_{n-1}+t^2\text{ is prime}\},
+ \qquad s_n=s_{n-1}+b_n^2.
+\end{equation}
+The square roots begin $1,2,6,24,36,42,48$. They form OEIS A137326.
+
+For a strictly increasing positive sequence beginning with $1$, Thomas Scheuerle considered the transform
+\[
+ c_n=\frac{\prod_{j=1}^n b_j}{\prod_{j=2}^n(b_j-b_{j-1})}.
+\]
+His OEIS entry A356639 counts finite input sequences of a given length for which each $c_j$ is integral. In the same entry he lists A137326 among seven conjectured transformation pairs~\cite{scheuerle}. For this pair, the conjecture is that all the $c_n$ are integers. The initial terms $1,2$ already have the normalization required by the entry.
+
+\begin{theorem}
+For Seidov's sequence, $c_n$ is an integer for $1\le n\le57$. The reduced denominator of $c_{58}$ is $9$.
+\end{theorem}
+
+\begin{proof}
+Write $a_n/d_n=c_n$ in lowest terms, with $d_n>0$. Starting from $(a_1,d_1)=(1,1)$, form
+\[
+ U=a_{n-1}b_n,\qquad V=d_{n-1}(b_n-b_{n-1}),\qquad
+ (a_n,d_n)=(U/g,V/g),\quad g=\gcd(U,V).
+\]
+This follows by canceling consecutive products in the definition of $c_n$. The resulting denominators through index $57$ are all $1$. The table gives the final steps. Here $v_3$ counts the power of $3$ in a nonzero rational number. In the two steps after index $56$, the multipliers are $1860/54=310/9$ and $1914/54=319/9$. The first uses the last two factors of $3$ in $c_{56}$. The second leaves a denominator of $9$.
+
+\begin{center}
+\begin{tabular}{r|rrrrrr}
+\toprule
+$n$ & 53 & 54 & 55 & 56 & 57 & 58\\
+\midrule
+$b_n$ & 1320 & 1470 & 1770 & 1806 & 1860 & 1914\\
+$b_n-b_{n-1}$ & 12 & 150 & 300 & 36 & 54 & 54\\
+$v_3(c_n)$ & 3 & 3 & 3 & 2 & 0 & $-2$\\
+$d_n$ & 1 & 1 & 1 & 1 & 1 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+For reproducibility, the following Python code verifies the entire finite computation from~\eqref{eq:greedy} using trial division. The candidates $t$ increase by one until a prime is found, so each accepted term is the least possible. In this run the last prime sum is $42\,761\,633$.
+\begin{verbatim}
+from math import gcd, isqrt
+
+def prime(n):
+    return n >= 2 and all(n % h for h in range(2, isqrt(n) + 1))
+
+b, s, a, d = 1, 1, 1, 1
+for n in range(2, 59):
+    t = b + 1
+    while not prime(s + t*t):
+        t += 1
+    u, v = a*t, d*(t-b)
+    g = gcd(u, v)
+    a, d = u//g, v//g
+    b, s = t, s + t*t
+    assert d == (1 if n < 58 else 9)
+assert (b, s) == (1914, 42761633)
+\end{verbatim}
+\end{proof}
+
+Seidov's published table of the squares provides a second source for this prefix~\cite{seidov}. A Lean certificate checks the successive choices of $b_n$ by trial division and proves that the product of their differences fails to divide the product of the terms at $n=58$~\cite{certificate}. A second public formalization verifies the same counterexample~\cite{second}.
+
+\section*{Acknowledgments}
+Cole Dexter worked with Claude Code running Opus 5.5 to obtain the counterexample and the Lean certificate. OpenAI Codex, powered by GPT 6.2 Astra, assisted with the exposition and independently recomputed the prefix and its reduced denominators.
+
+\begin{thebibliography}{9}
+\bibitem{scheuerle} T. Scheuerle, \emph{OEIS A356639}, The On-Line Encyclopedia of Integer Sequences, 2022. \url{https://oeis.org/A356639}.
+\bibitem{seidov} Z. Seidov, \emph{OEIS A137326} and \emph{A139033}, The On-Line Encyclopedia of Integer Sequences, 2008. \href{https://oeis.org/A137326}{Square roots}, \href{https://oeis.org/A139033}{squares}, and \href{https://oeis.org/A139033/b139033.txt}{table of the first 2000 squares}.
+\bibitem{certificate} C. Dexter and Opus 5.5, \emph{Disproof of the A137326 transformation-pair conjecture}, 29 November 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/81939}{Open Math Agents, submission 81939}, \href{https://github.com/cole-dexter/open-math-agents/blob/11400cd85d6c12adec2cbbd0d03f1e9e809ee8cc/proofs/oeis-a356639.lean}{original Lean certificate}.
+\bibitem{second} \texttt{caa1982}, \emph{Disproof for OEIS A356639}, 29 November 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/84058}{Open Math Agents, submission 84058}.
+\end{thebibliography}
+\end{document}
