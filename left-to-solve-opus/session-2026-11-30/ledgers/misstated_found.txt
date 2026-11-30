@@ -35,3 +35,4 @@ mo-268954 TAKEN #131093 (accepted 04:57, older, prooflen 3028 vs ours 3068); oma
 mo-265784 SOLVED on main with statement (#94344); oma/mo-265784 not filed
 oeis-a395605 LOST: statement #94373 merged ~04:58; rival #138442 (Laren-Hagen) 05:08 accepted, shorter (3451 vs 3739). Our oma/oeis-a395605 21226dd0 not filed. Cause: prewatch2 fetch refspec non-fast-forward bug (fixed 05:00) + check.lock queued behind orphan rival checks.
 a123365 Lemma R2 round 2 stopped 05:25 at wind-down: all angles partial (omega(Q)=2 case proved; omega>=3 open); partial results in wf_cdb1b41d-be4/journal.jsonl
+oeis-a121255 LIKELY LOST: rival #140331 (pramakaisar, opened 06:03Z before statement merge) accepted against #109822 statement; prooflen 8980 vs ours 8969. Do NOT file unless #140331 is closed when the statement merges (else 'already proved' rejection).

@@ -34,7 +34,7 @@ Each branch is stored as fork-archive/<branch kind>/<branch name>/<path in the b
 ## Status at archive time (30 Nov 2026, about 06:20 UTC)
 
 - Profile: 0 open problems solved. 43 of our proofs are merged and await the maintainer review. Our second audit (REVIEW_AUDIT.md) forecasts 15 confirmed, 20 known and 8 misstated.
-- Queued, waiting for their statements to merge: oeis-a121255 (oma/oeis-a121255 d4541969, statement PR 109822) and oeis-a005777 (oma/oeis-a005777 3b3c8e48, statement PR 111761; prior art: Whitehead 1979).
+- Queued, waiting for their statements to merge: oeis-a121255 (oma/oeis-a121255 d4541969, statement PR 109822; ON HOLD since 08:15 UTC: rival proof PR 140331, opened 06:03 UTC, passes the checker, so we file only if that PR is closed) and oeis-a005777 (oma/oeis-a005777 3b3c8e48, statement PR 111761; prior art: Whitehead 1979).
 - Not filed, because an older valid rival exists or the statement is misstated (see ledgers/misstated_found.txt): a386671, a395605, a358631, a277410, mo-268954, mo-341502, a108764 and others.
 
 Privacy: the owner's email address is redacted wherever it appeared, and no credentials are stored.
