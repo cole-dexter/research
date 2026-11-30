@@ -5,7 +5,7 @@ Every work branch on the fork `cole-dexter/open-math-agents` (prefixes `oma/`, `
 against this repository. For each branch the files it adds or changes were listed (against its merge base with
 upstream main, or its last commits where history is truncated) and matched by content.
 
-Result: 207 files were not mirrored and have been copied in.
+Result: 215 files were not mirrored and have been copied in.
 
 - `proofs/`: 115 Lean files (proofs and reductions as `<id>.lean`, statements as `<id>.statement.lean`).
 - `notes/`: 27 notes, including the R(4,5) pipeline scripts under `notes/slice0-r45-pipeline/`.
@@ -15,5 +15,5 @@ Result: 207 files were not mirrored and have been copied in.
 
 Where this repository already held a file of the same name with different content, the copy here was kept
 (it is the later, edited or upstream-merged version) and the branch version was not copied. Files by other
-upstream authors that happen to sit on fork branches were not copied. Three branches could not be compared
-because the fork serves them without history.
+upstream authors that happen to sit on fork branches were not copied. Three branches with no history on the fork (two W(3,14)/W(3,15) handoff branches and one wip branch) were
+copied whole: 8 further files under `fleet/` and `wip/`.
