@@ -1,0 +1,7402 @@
+[
+{
+"id": "Erdos506.erdos_506.variants.small_n",
+"source": "Erd\u0151s Problems",
+"difficulty": 38,
+"file": "FormalConjectures/ErdosProblems/506.lean",
+"decl": "Erdos506.erdos_506.variants.small_n",
+"slice": 0
+},
+{
+"id": "Arxiv.math.0608009.dixmier_conjecture.variants.dimension_one",
+"source": "arXiv papers",
+"difficulty": 46,
+"file": "FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean",
+"decl": "Arxiv.\u00abmath.0608009\u00bb.dixmier_conjecture.variants.dimension_one",
+"slice": 1
+},
+{
+"id": "Arxiv.math.0608009.dixmier_conjecture.variants.dimension_two",
+"source": "arXiv papers",
+"difficulty": 46,
+"file": "FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean",
+"decl": "Arxiv.\u00abmath.0608009\u00bb.dixmier_conjecture.variants.dimension_two",
+"slice": 0
+},
+{
+"id": "Arxiv.math.0608009.poisson_conjecture.variants.dimension_one",
+"source": "arXiv papers",
+"difficulty": 46,
+"file": "FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean",
+"decl": "Arxiv.\u00abmath.0608009\u00bb.poisson_conjecture.variants.dimension_one",
+"slice": 1
+},
+{
+"id": "Erdos1055.erdos_1055.variants.selfridge_limit",
+"source": "Erd\u0151s Problems",
+"difficulty": 46,
+"file": "FormalConjectures/ErdosProblems/1055.lean",
+"decl": "Erdos1055.erdos_1055.variants.selfridge_limit",
+"slice": 0
+},
+{
+"id": "Green100.green_100.variants.higman_isHyperlinear",
+"source": "Green's 100 Open Problems",
+"difficulty": 46,
+"file": "FormalConjectures/GreensOpenProblems/100.lean",
+"decl": "Green100.green_100.variants.higman_isHyperlinear",
+"slice": 1
+},
+{
+"id": "Green100.green_100.variants.higman_isSofic",
+"source": "Green's 100 Open Problems",
+"difficulty": 46,
+"file": "FormalConjectures/GreensOpenProblems/100.lean",
+"decl": "Green100.green_100.variants.higman_isSofic",
+"slice": 0
+},
+{
+"id": "Green40.green_40.variants.all_n",
+"source": "Green's 100 Open Problems",
+"difficulty": 46,
+"file": "FormalConjectures/GreensOpenProblems/40.lean",
+"decl": "Green40.green_40.variants.all_n",
+"slice": 1
+},
+{
+"id": "Green64.green_64.variants.p_sub_one",
+"source": "Green's 100 Open Problems",
+"difficulty": 46,
+"file": "FormalConjectures/GreensOpenProblems/64.lean",
+"decl": "Green64.green_64.variants.p_sub_one",
+"slice": 0
+},
+{
+"id": "Green72.green_72.variants.eventually",
+"source": "Green's 100 Open Problems",
+"difficulty": 46,
+"file": "FormalConjectures/GreensOpenProblems/72.lean",
+"decl": "Green72.green_72.variants.eventually",
+"slice": 1
+},
+{
+"id": "KaplanskyUInvariant.u_invariant_values",
+"source": "Papers",
+"difficulty": 46,
+"file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+"decl": "KaplanskyUInvariant.u_invariant_values",
+"slice": 0
+},
+{
+"id": "KaplanskyUInvariant.u_invariant_values.variants.fifteen",
+"source": "Papers",
+"difficulty": 46,
+"file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+"decl": "KaplanskyUInvariant.u_invariant_values.variants.fifteen",
+"slice": 1
+},
+{
+"id": "KaplanskyUInvariant.u_invariant_values.variants.odd",
+"source": "Papers",
+"difficulty": 46,
+"file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+"decl": "KaplanskyUInvariant.u_invariant_values.variants.odd",
+"slice": 0
+},
+{
+"id": "KaplanskyUInvariant.u_invariant_values.variants.thirteen",
+"source": "Papers",
+"difficulty": 46,
+"file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+"decl": "KaplanskyUInvariant.u_invariant_values.variants.thirteen",
+"slice": 1
+},
+{
+"id": "ABC.abc.variants.lt_constant_mul",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/ABC.lean",
+"decl": "ABC.abc.variants.lt_constant_mul",
+"slice": 0
+},
+{
+"id": "AuslanderReiten.auslander_reiten.variants.commutative",
+"source": "Papers",
+"difficulty": 47,
+"file": "FormalConjectures/Paper/AuslanderReiten.lean",
+"decl": "AuslanderReiten.auslander_reiten.variants.commutative",
+"slice": 1
+},
+{
+"id": "AuslanderReiten.auslander_reiten.variants.local_free",
+"source": "Papers",
+"difficulty": 47,
+"file": "FormalConjectures/Paper/AuslanderReiten.lean",
+"decl": "AuslanderReiten.auslander_reiten.variants.local_free",
+"slice": 0
+},
+{
+"id": "CramerConjecture.cramer_conjecture.variants.strict_bound",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/CramerConjecture.lean",
+"decl": "CramerConjecture.cramer_conjecture.variants.strict_bound",
+"slice": 1
+},
+{
+"id": "Erdos100.erdos_100.variants.strong",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/100.lean",
+"decl": "Erdos100.erdos_100.variants.strong",
+"slice": 0
+},
+{
+"id": "Erdos1003.erdos_1003.variants.Icc",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1003.lean",
+"decl": "Erdos1003.erdos_1003.variants.Icc",
+"slice": 1
+},
+{
+"id": "Erdos1032.erdos_1032.variants.five",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1032.lean",
+"decl": "Erdos1032.erdos_1032.variants.five",
+"slice": 0
+},
+{
+"id": "Erdos1055.erdos_1055.variants.erdos_limit",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1055.lean",
+"decl": "Erdos1055.erdos_1055.variants.erdos_limit",
+"slice": 1
+},
+{
+"id": "Erdos1074.erdos_1074.variants.EHSNumbers_one",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1074.lean",
+"decl": "Erdos1074.erdos_1074.variants.EHSNumbers_one",
+"slice": 0
+},
+{
+"id": "Erdos1085.erdos_1085.variants.upper_d3",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1085.lean",
+"decl": "Erdos1085.erdos_1085.variants.upper_d3",
+"slice": 1
+},
+{
+"id": "Erdos1109.erdos_1109.variants.polylog",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1109.lean",
+"decl": "Erdos1109.erdos_1109.variants.polylog",
+"slice": 0
+},
+{
+"id": "Erdos1169.erdos_1169.variants.finite_blue_target",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1169.lean",
+"decl": "Erdos1169.erdos_1169.variants.finite_blue_target",
+"slice": 1
+},
+{
+"id": "Erdos1175.erdos_1175.variants.aleph_one",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/1175.lean",
+"decl": "Erdos1175.erdos_1175.variants.aleph_one",
+"slice": 0
+},
+{
+"id": "Erdos141.erdos_141.variants.eleven",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/141.lean",
+"decl": "Erdos141.erdos_141.variants.eleven",
+"slice": 1
+},
+{
+"id": "Erdos141.erdos_141.variants.infinite_general_case",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/141.lean",
+"decl": "Erdos141.erdos_141.variants.infinite_general_case",
+"slice": 0
+},
+{
+"id": "Erdos141.erdos_141.variants.infinite_three",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/141.lean",
+"decl": "Erdos141.erdos_141.variants.infinite_three",
+"slice": 1
+},
+{
+"id": "Erdos282.erdos_282.variants.general",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/282.lean",
+"decl": "Erdos282.erdos_282.variants.general",
+"slice": 0
+},
+{
+"id": "Erdos323.erdos_323.variants.k_gt_2",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/323.lean",
+"decl": "Erdos323.erdos_323.variants.k_gt_2",
+"slice": 1
+},
+{
+"id": "Erdos340.erdos_340.variants._33_mem_sub",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/340.lean",
+"decl": "Erdos340.erdos_340.variants._33_mem_sub",
+"slice": 0
+},
+{
+"id": "Erdos340.erdos_340.variants.co_density_zero_sub",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/340.lean",
+"decl": "Erdos340.erdos_340.variants.co_density_zero_sub",
+"slice": 1
+},
+{
+"id": "Erdos340.erdos_340.variants.cofinite_sub",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/340.lean",
+"decl": "Erdos340.erdos_340.variants.cofinite_sub",
+"slice": 0
+},
+{
+"id": "Erdos340.erdos_340.variants.isTheta",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/340.lean",
+"decl": "Erdos340.erdos_340.variants.isTheta",
+"slice": 1
+},
+{
+"id": "Erdos340.erdos_340.variants.sub_hasPosDensity",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/340.lean",
+"decl": "Erdos340.erdos_340.variants.sub_hasPosDensity",
+"slice": 0
+},
+{
+"id": "Erdos359.erdos_359.variants.isGoodFor_1_asymptotic",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/359.lean",
+"decl": "Erdos359.erdos_359.variants.isGoodFor_1_asymptotic",
+"slice": 1
+},
+{
+"id": "Erdos373.erdos_373.variants.suranyi",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/373.lean",
+"decl": "Erdos373.erdos_373.variants.suranyi",
+"slice": 0
+},
+{
+"id": "Erdos413.erdos_413.variants.bigOmega",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/413.lean",
+"decl": "Erdos413.erdos_413.variants.bigOmega",
+"slice": 1
+},
+{
+"id": "Erdos422.erdos_422.variants.surjective",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/422.lean",
+"decl": "Erdos422.erdos_422.variants.surjective",
+"slice": 0
+},
+{
+"id": "Erdos5.erdos_5.variants.dense",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/5.lean",
+"decl": "Erdos5.erdos_5.variants.dense",
+"slice": 1
+},
+{
+"id": "Erdos5.erdos_5.variants.limit_point_set",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/5.lean",
+"decl": "Erdos5.erdos_5.variants.limit_point_set",
+"slice": 0
+},
+{
+"id": "Erdos59.erdos_59.variants.c4",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/59.lean",
+"decl": "Erdos59.erdos_59.variants.c4",
+"slice": 1
+},
+{
+"id": "Erdos597.erdos_597.variants.finite",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/597.lean",
+"decl": "Erdos597.erdos_597.variants.finite",
+"slice": 0
+},
+{
+"id": "Erdos660.erdos_660.variants.Er75f",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/660.lean",
+"decl": "Erdos660.erdos_660.variants.Er75f",
+"slice": 1
+},
+{
+"id": "Erdos766.erdos_766.variants.minExtremalNumber_estimate",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/766.lean",
+"decl": "Erdos766.erdos_766.variants.minExtremalNumber_estimate",
+"slice": 0
+},
+{
+"id": "Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/766.lean",
+"decl": "Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn",
+"slice": 1
+},
+{
+"id": "Erdos769.erdos_769.variants.growth_rate",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/769.lean",
+"decl": "Erdos769.erdos_769.variants.growth_rate",
+"slice": 0
+},
+{
+"id": "Erdos789.erdos_789.variants.sq_isBigO",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/789.lean",
+"decl": "Erdos789.erdos_789.variants.sq_isBigO",
+"slice": 1
+},
+{
+"id": "Erdos813.erdos_813.variants.upper",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/813.lean",
+"decl": "Erdos813.erdos_813.variants.upper",
+"slice": 0
+},
+{
+"id": "Erdos912.erdos_912.variants.tao",
+"source": "Erd\u0151s Problems",
+"difficulty": 47,
+"file": "FormalConjectures/ErdosProblems/912.lean",
+"decl": "Erdos912.erdos_912.variants.tao",
+"slice": 1
+},
+{
+"id": "Green21.green_21.variants.fox_kleitman_sharp",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/21.lean",
+"decl": "Green21.green_21.variants.fox_kleitman_sharp",
+"slice": 0
+},
+{
+"id": "Green21.green_21.variants.milicevic",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/21.lean",
+"decl": "Green21.green_21.variants.milicevic",
+"slice": 1
+},
+{
+"id": "Green31.green_31.variants.lower_eventually",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/31.lean",
+"decl": "Green31.green_31.variants.lower_eventually",
+"slice": 0
+},
+{
+"id": "Green31.green_31.variants.sidon_01n",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/31.lean",
+"decl": "Green31.green_31.variants.sidon_01n",
+"slice": 1
+},
+{
+"id": "Green31.green_31.variants.zmod_p",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/31.lean",
+"decl": "Green31.green_31.variants.zmod_p",
+"slice": 0
+},
+{
+"id": "Green32.green_32.variants.log_regime",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/32.lean",
+"decl": "Green32.green_32.variants.log_regime",
+"slice": 1
+},
+{
+"id": "Green39.green_39.variant_theta",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/39.lean",
+"decl": "Green39.green_39.variant_theta",
+"slice": 0
+},
+{
+"id": "Green41.green_41.variants.polynomial_bound",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/41.lean",
+"decl": "Green41.green_41.variants.polynomial_bound",
+"slice": 1
+},
+{
+"id": "Green43.green_43.variants.alon_peres",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/43.lean",
+"decl": "Green43.green_43.variants.alon_peres",
+"slice": 0
+},
+{
+"id": "Green43.green_43.variants.range_N051_N052_linear",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/43.lean",
+"decl": "Green43.green_43.variants.range_N051_N052_linear",
+"slice": 1
+},
+{
+"id": "Green5.green_5.variants.sl_two",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/5.lean",
+"decl": "Green5.green_5.variants.sl_two",
+"slice": 0
+},
+{
+"id": "Green68.green_68.variants.f_four_little_o",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/68.lean",
+"decl": "Green68.green_68.variants.f_four_little_o",
+"slice": 1
+},
+{
+"id": "Green68.green_68.variants.f_four_polynomial",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/68.lean",
+"decl": "Green68.green_68.variants.f_four_polynomial",
+"slice": 0
+},
+{
+"id": "Green7.green_7.variants.positive_density",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/7.lean",
+"decl": "Green7.green_7.variants.positive_density",
+"slice": 1
+},
+{
+"id": "Green74.green_74.variants.order",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/74.lean",
+"decl": "Green74.green_74.variants.order",
+"slice": 0
+},
+{
+"id": "Green75.green_75.variants.exists_constant",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/75.lean",
+"decl": "Green75.green_75.variants.exists_constant",
+"slice": 1
+},
+{
+"id": "Green76.green_76.variants.weak_net",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/76.lean",
+"decl": "Green76.green_76.variants.weak_net",
+"slice": 0
+},
+{
+"id": "Green97.green_97.variants.alpha",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/97.lean",
+"decl": "Green97.green_97.variants.alpha",
+"slice": 1
+},
+{
+"id": "Green97.green_97.variants.toroidal",
+"source": "Green's 100 Open Problems",
+"difficulty": 47,
+"file": "FormalConjectures/GreensOpenProblems/97.lean",
+"decl": "Green97.green_97.variants.toroidal",
+"slice": 0
+},
+{
+"id": "HajosConjecture.hajos_conjecture.variants.five_six",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/HajosConjecture.lean",
+"decl": "HajosConjecture.hajos_conjecture.variants.five_six",
+"slice": 1
+},
+{
+"id": "Kurepa.kurepa_conjecture.variants.prime",
+"source": "Papers",
+"difficulty": 47,
+"file": "FormalConjectures/Paper/Kurepa.lean",
+"decl": "Kurepa.kurepa_conjecture.variants.prime",
+"slice": 0
+},
+{
+"id": "LamLitt.lam_litt.variants.integrality_implies_algebraicity",
+"source": "Litt's Problems",
+"difficulty": 47,
+"file": "FormalConjectures/LittProblems/1.lean",
+"decl": "LamLitt.lam_litt.variants.integrality_implies_algebraicity",
+"slice": 1
+},
+{
+"id": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/MaximalPrimeGap.lean",
+"decl": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices",
+"slice": 0
+},
+{
+"id": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/PrimorialPrime.lean",
+"decl": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite",
+"slice": 1
+},
+{
+"id": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_euclid",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/PrimorialPrime.lean",
+"decl": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_euclid",
+"slice": 0
+},
+{
+"id": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/PrimorialPrime.lean",
+"decl": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer",
+"slice": 1
+},
+{
+"id": "PrimorialPrime.infinitely_many_primorial_primes.variants.kummer",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/PrimorialPrime.lean",
+"decl": "PrimorialPrime.infinitely_many_primorial_primes.variants.kummer",
+"slice": 0
+},
+{
+"id": "SerreUniformity.serre_uniformity.variants.bound_37",
+"source": "Papers",
+"difficulty": 47,
+"file": "FormalConjectures/Paper/SerreUniformity.lean",
+"decl": "SerreUniformity.serre_uniformity.variants.bound_37",
+"slice": 1
+},
+{
+"id": "SkewesNumber.skewes_number.variants.no_crossover_below_known_region",
+"source": "Wikipedia",
+"difficulty": 47,
+"file": "FormalConjectures/Wikipedia/SkewesNumber.lean",
+"decl": "SkewesNumber.skewes_number.variants.no_crossover_below_known_region",
+"slice": 0
+},
+{
+"id": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one",
+"source": "Wikipedia",
+"difficulty": 48,
+"file": "FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+"decl": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one",
+"slice": 1
+},
+{
+"id": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+"source": "Wikipedia",
+"difficulty": 48,
+"file": "FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+"decl": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+"slice": 0
+},
+{
+"id": "ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias.variants.general_modulus",
+"source": "Wikipedia",
+"difficulty": 48,
+"file": "FormalConjectures/Wikipedia/ChebyshevBias.lean",
+"decl": "ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias.variants.general_modulus",
+"slice": 1
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree",
+"source": "Wikipedia",
+"difficulty": 48,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.squarefree",
+"slice": 0
+},
+{
+"id": "Erdos1044.erdos_1044.variants.fixed_degree",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/1044.lean",
+"decl": "Erdos1044.erdos_1044.variants.fixed_degree",
+"slice": 1
+},
+{
+"id": "Erdos1095.erdos_1095.variants.lower_conjecture",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/1095.lean",
+"decl": "Erdos1095.erdos_1095.variants.lower_conjecture",
+"slice": 0
+},
+{
+"id": "Erdos11.erdos_11.variants.all_odd",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/11.lean",
+"decl": "Erdos11.erdos_11.variants.all_odd",
+"slice": 1
+},
+{
+"id": "Erdos1167.erdos_1167.variants.binary_colors",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/1167.lean",
+"decl": "Erdos1167.erdos_1167.variants.binary_colors",
+"slice": 0
+},
+{
+"id": "Erdos1167.erdos_1167.variants.infinite_targets",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/1167.lean",
+"decl": "Erdos1167.erdos_1167.variants.infinite_targets",
+"slice": 1
+},
+{
+"id": "Erdos1167.erdos_1167.variants.r_eq_two",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/1167.lean",
+"decl": "Erdos1167.erdos_1167.variants.r_eq_two",
+"slice": 0
+},
+{
+"id": "Erdos1175.erdos_1175.variants.threshold_formulation",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/1175.lean",
+"decl": "Erdos1175.erdos_1175.variants.threshold_formulation",
+"slice": 1
+},
+{
+"id": "Erdos282.erdos_282.variants.sq",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/282.lean",
+"decl": "Erdos282.erdos_282.variants.sq",
+"slice": 0
+},
+{
+"id": "Erdos291.erdos_291.variants.shiu_heuristic_asymptotic",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/291.lean",
+"decl": "Erdos291.erdos_291.variants.shiu_heuristic_asymptotic",
+"slice": 1
+},
+{
+"id": "Erdos291.erdos_291.variants.shiu_heuristic_density_zero",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/291.lean",
+"decl": "Erdos291.erdos_291.variants.shiu_heuristic_density_zero",
+"slice": 0
+},
+{
+"id": "Erdos329.erdos_329.variants.converse_implication",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/329.lean",
+"decl": "Erdos329.erdos_329.variants.converse_implication",
+"slice": 1
+},
+{
+"id": "Erdos338.erdos_338.variants.eq_order",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/338.lean",
+"decl": "Erdos338.erdos_338.variants.eq_order",
+"slice": 0
+},
+{
+"id": "Erdos349.erdos_349.variants.floor_3_halves_even",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/349.lean",
+"decl": "Erdos349.erdos_349.variants.floor_3_halves_even",
+"slice": 1
+},
+{
+"id": "Erdos349.erdos_349.variants.floor_3_halves_odd",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/349.lean",
+"decl": "Erdos349.erdos_349.variants.floor_3_halves_odd",
+"slice": 0
+},
+{
+"id": "Erdos357.erdos_357.variants.monotone.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/357.lean",
+"decl": "Erdos357.erdos_357.variants.monotone.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos393.erdos_393.variants.infinitely_often_one",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/393.lean",
+"decl": "Erdos393.erdos_393.variants.infinitely_often_one",
+"slice": 0
+},
+{
+"id": "Erdos394.erdos_394.variants.factorial_gap_conjecture",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/394.lean",
+"decl": "Erdos394.erdos_394.variants.factorial_gap_conjecture",
+"slice": 1
+},
+{
+"id": "Erdos409.erdos_409.variants.sigma",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.variants.sigma",
+"slice": 0
+},
+{
+"id": "Erdos409.erdos_409.variants.sigma_isBigO",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.variants.sigma_isBigO",
+"slice": 1
+},
+{
+"id": "Erdos409.erdos_409.variants.sigma_isLittleO",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.variants.sigma_isLittleO",
+"slice": 0
+},
+{
+"id": "Erdos409.erdos_409.variants.sigma_isTheta",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.variants.sigma_isTheta",
+"slice": 1
+},
+{
+"id": "Erdos409.erdos_409.variants.sigma_termination",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.variants.sigma_termination",
+"slice": 0
+},
+{
+"id": "Erdos418.erdos_418.variants.density",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/418.lean",
+"decl": "Erdos418.erdos_418.variants.density",
+"slice": 1
+},
+{
+"id": "Erdos554.erdos_554.variants.n_eq_two",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/554.lean",
+"decl": "Erdos554.erdos_554.variants.n_eq_two",
+"slice": 0
+},
+{
+"id": "Erdos654.erdos_654.variants.erdos_pach",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/654.lean",
+"decl": "Erdos654.erdos_654.variants.erdos_pach",
+"slice": 1
+},
+{
+"id": "Erdos654.erdos_654.variants.general_position_one_sub_eps",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/654.lean",
+"decl": "Erdos654.erdos_654.variants.general_position_one_sub_eps",
+"slice": 0
+},
+{
+"id": "Erdos655.erdos_655.variants.general_position",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/655.lean",
+"decl": "Erdos655.erdos_655.variants.general_position",
+"slice": 1
+},
+{
+"id": "Erdos683.erdos_683.variant.exp_sqrt",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/683.lean",
+"decl": "Erdos683.erdos_683.variant.exp_sqrt",
+"slice": 0
+},
+{
+"id": "Erdos700.erdos_700.variants.prime_power_divisor",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/700.lean",
+"decl": "Erdos700.erdos_700.variants.prime_power_divisor",
+"slice": 1
+},
+{
+"id": "Erdos739.erdos_739.variants.gch",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/739.lean",
+"decl": "Erdos739.erdos_739.variants.gch",
+"slice": 0
+},
+{
+"id": "Erdos918.erdos_918.variants.all_subgraphs.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/918.lean",
+"decl": "Erdos918.erdos_918.variants.all_subgraphs.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos918.erdos_918.variants.all_subgraphs.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/918.lean",
+"decl": "Erdos918.erdos_918.variants.all_subgraphs.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos940.erdos_940.variants.three_cubes",
+"source": "Erd\u0151s Problems",
+"difficulty": 48,
+"file": "FormalConjectures/ErdosProblems/940.lean",
+"decl": "Erdos940.erdos_940.variants.three_cubes",
+"slice": 1
+},
+{
+"id": "Green36.green_36.variants.cks05",
+"source": "Green's 100 Open Problems",
+"difficulty": 48,
+"file": "FormalConjectures/GreensOpenProblems/36.lean",
+"decl": "Green36.green_36.variants.cks05",
+"slice": 0
+},
+{
+"id": "Green68.green_68.variants.blocking_set",
+"source": "Green's 100 Open Problems",
+"difficulty": 48,
+"file": "FormalConjectures/GreensOpenProblems/68.lean",
+"decl": "Green68.green_68.variants.blocking_set",
+"slice": 1
+},
+{
+"id": "Green68.green_68.variants.bounded_intersection",
+"source": "Green's 100 Open Problems",
+"difficulty": 48,
+"file": "FormalConjectures/GreensOpenProblems/68.lean",
+"decl": "Green68.green_68.variants.bounded_intersection",
+"slice": 0
+},
+{
+"id": "MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture.variants.general_interval",
+"source": "Wikipedia",
+"difficulty": 48,
+"file": "FormalConjectures/Wikipedia/MontgomeryPairCorrelationConjecture.lean",
+"decl": "MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture.variants.general_interval",
+"slice": 1
+},
+{
+"id": "Erdos1056.erdos_1056.variants.noll_simmons",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/1056.lean",
+"decl": "Erdos1056.erdos_1056.variants.noll_simmons",
+"slice": 0
+},
+{
+"id": "Erdos218.erdos_218.variants.infinite_equal_prime_gap",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/218.lean",
+"decl": "Erdos218.erdos_218.variants.infinite_equal_prime_gap",
+"slice": 1
+},
+{
+"id": "Erdos218.erdos_218.variants.le",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/218.lean",
+"decl": "Erdos218.erdos_218.variants.le",
+"slice": 0
+},
+{
+"id": "Erdos357.erdos_357.variants.infinite_set_density",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/357.lean",
+"decl": "Erdos357.erdos_357.variants.infinite_set_density",
+"slice": 1
+},
+{
+"id": "Erdos357.erdos_357.variants.monotone.parts.ii.bigTheta_version",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/357.lean",
+"decl": "Erdos357.erdos_357.variants.monotone.parts.ii.bigTheta_version",
+"slice": 0
+},
+{
+"id": "Erdos366.erdos_366",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/366.lean",
+"decl": "Erdos366.erdos_366",
+"slice": 1
+},
+{
+"id": "Erdos386.erdos_386.variants.forall",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/386.lean",
+"decl": "Erdos386.erdos_386.variants.forall",
+"slice": 0
+},
+{
+"id": "Erdos388.erdos_388.variants.classification",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/388.lean",
+"decl": "Erdos388.erdos_388.variants.classification",
+"slice": 1
+},
+{
+"id": "Erdos647.erdos_647.variants.lim",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/647.lean",
+"decl": "Erdos647.erdos_647.variants.lim",
+"slice": 0
+},
+{
+"id": "Erdos672.erdos_672",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/672.lean",
+"decl": "Erdos672.erdos_672",
+"slice": 1
+},
+{
+"id": "Erdos694.erdos_694.variants.carmichael",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/694.lean",
+"decl": "Erdos694.erdos_694.variants.carmichael",
+"slice": 0
+},
+{
+"id": "Erdos931.erdos_931.variants.additional_condition",
+"source": "Erd\u0151s Problems",
+"difficulty": 49,
+"file": "FormalConjectures/ErdosProblems/931.lean",
+"decl": "Erdos931.erdos_931.variants.additional_condition",
+"slice": 1
+},
+{
+"id": "Erdos125.erdos_125.variants.positive_upper_density",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/125.lean",
+"decl": "Erdos125.erdos_125.variants.positive_upper_density",
+"slice": 0
+},
+{
+"id": "Erdos307.erdos_307",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/307.lean",
+"decl": "Erdos307.erdos_307",
+"slice": 1
+},
+{
+"id": "Erdos358.erdos_358.variants.prime_set",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/358.lean",
+"decl": "Erdos358.erdos_358.variants.prime_set",
+"slice": 0
+},
+{
+"id": "Erdos506.erdos_506",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/506.lean",
+"decl": "Erdos506.erdos_506",
+"slice": 1
+},
+{
+"id": "Erdos583.erdos_583",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/583.lean",
+"decl": "Erdos583.erdos_583",
+"slice": 0
+},
+{
+"id": "Erdos743.erdos_743",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/743.lean",
+"decl": "Erdos743.erdos_743",
+"slice": 1
+},
+{
+"id": "Erdos850.erdos_850",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/850.lean",
+"decl": "Erdos850.erdos_850",
+"slice": 0
+},
+{
+"id": "Erdos963.erdos_963.variants.positive",
+"source": "Erd\u0151s Problems",
+"difficulty": 50,
+"file": "FormalConjectures/ErdosProblems/963.lean",
+"decl": "Erdos963.erdos_963.variants.positive",
+"slice": 1
+},
+{
+"id": "Erdos686.erdos_686.variants.four",
+"source": "Erd\u0151s Problems",
+"difficulty": 51,
+"file": "FormalConjectures/ErdosProblems/686.lean",
+"decl": "Erdos686.erdos_686.variants.four",
+"slice": 0
+},
+{
+"id": "Erdos686.erdos_686.variants.square",
+"source": "Erd\u0151s Problems",
+"difficulty": 51,
+"file": "FormalConjectures/ErdosProblems/686.lean",
+"decl": "Erdos686.erdos_686.variants.square",
+"slice": 1
+},
+{
+"id": "Erdos686.erdos_686.variants.twenty_five",
+"source": "Erd\u0151s Problems",
+"difficulty": 51,
+"file": "FormalConjectures/ErdosProblems/686.lean",
+"decl": "Erdos686.erdos_686.variants.twenty_five",
+"slice": 0
+},
+{
+"id": "Erdos951.erdos_951.variants.beurling",
+"source": "Erd\u0151s Problems",
+"difficulty": 51,
+"file": "FormalConjectures/ErdosProblems/951.lean",
+"decl": "Erdos951.erdos_951.variants.beurling",
+"slice": 1
+},
+{
+"id": "OeisA100474.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/100474.lean",
+"decl": "OeisA100474.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA101779.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/101779.lean",
+"decl": "OeisA101779.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA102847.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/102847.lean",
+"decl": "OeisA102847.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA107247.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/107247.lean",
+"decl": "OeisA107247.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA108301.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/108301.lean",
+"decl": "OeisA108301.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA109227.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/109227.lean",
+"decl": "OeisA109227.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA109845.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/109845.lean",
+"decl": "OeisA109845.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA109905.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/109905.lean",
+"decl": "OeisA109905.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA111114.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/111114.lean",
+"decl": "OeisA111114.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA113010.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/113010.lean",
+"decl": "OeisA113010.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA113257.conjecture1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/113257.lean",
+"decl": "OeisA113257.conjecture1",
+"slice": 0
+},
+{
+"id": "OeisA113257.conjecture2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/113257.lean",
+"decl": "OeisA113257.conjecture2",
+"slice": 1
+},
+{
+"id": "OeisA113271.conjecture1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/113271.lean",
+"decl": "OeisA113271.conjecture1",
+"slice": 0
+},
+{
+"id": "OeisA114137.conjecture1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/114137.lean",
+"decl": "OeisA114137.conjecture1",
+"slice": 1
+},
+{
+"id": "OeisA116150.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/116150.lean",
+"decl": "OeisA116150.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA119563.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/119563.lean",
+"decl": "OeisA119563.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA119591.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/119591.lean",
+"decl": "OeisA119591.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA120424.conjecture2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/120424.lean",
+"decl": "OeisA120424.conjecture2",
+"slice": 1
+},
+{
+"id": "OeisA130911.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/130911.lean",
+"decl": "OeisA130911.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA145355.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/145355.lean",
+"decl": "OeisA145355.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA160324.conjecture3",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/160324.lean",
+"decl": "OeisA160324.conjecture3",
+"slice": 0
+},
+{
+"id": "OeisA167604.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/167604.lean",
+"decl": "OeisA167604.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA167918.conjecture1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/167918.lean",
+"decl": "OeisA167918.conjecture1",
+"slice": 0
+},
+{
+"id": "OeisA167918.conjecture2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/167918.lean",
+"decl": "OeisA167918.conjecture2",
+"slice": 1
+},
+{
+"id": "OeisA167918.conjecture_infinite",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/167918.lean",
+"decl": "OeisA167918.conjecture_infinite",
+"slice": 0
+},
+{
+"id": "OeisA181391.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/181391.lean",
+"decl": "OeisA181391.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA185150.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/185150.lean",
+"decl": "OeisA185150.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA189409.conjecture_2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/189409.lean",
+"decl": "OeisA189409.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA191004.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/191004.lean",
+"decl": "OeisA191004.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA196697.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/196697.lean",
+"decl": "OeisA196697.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA196697.conjecture_2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/196697.lean",
+"decl": "OeisA196697.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA196698.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/196698.lean",
+"decl": "OeisA196698.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA196698.conjecture_2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/196698.lean",
+"decl": "OeisA196698.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA197630.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/197630.lean",
+"decl": "OeisA197630.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA2.density_one",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/2.lean",
+"decl": "OeisA2.density_one",
+"slice": 0
+},
+{
+"id": "OeisA210186.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/210186.lean",
+"decl": "OeisA210186.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA210186.conjecture_2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/210186.lean",
+"decl": "OeisA210186.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA212496.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/212496.lean",
+"decl": "OeisA212496.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA212496.conjecture_2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/212496.lean",
+"decl": "OeisA212496.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA212496.conjecture_4",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/212496.lean",
+"decl": "OeisA212496.conjecture_4",
+"slice": 1
+},
+{
+"id": "OeisA212496.conjecture_5",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/212496.lean",
+"decl": "OeisA212496.conjecture_5",
+"slice": 0
+},
+{
+"id": "OeisA214497.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/214497.lean",
+"decl": "OeisA214497.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA216265.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/216265.lean",
+"decl": "OeisA216265.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA218585.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/218585.lean",
+"decl": "OeisA218585.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA218656.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/218656.lean",
+"decl": "OeisA218656.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA223086.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/223086.lean",
+"decl": "OeisA223086.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA227923.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/227923.lean",
+"decl": "OeisA227923.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA228425.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/228425.lean",
+"decl": "OeisA228425.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA228591.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/228591.lean",
+"decl": "OeisA228591.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA228623.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/228623.lean",
+"decl": "OeisA228623.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA228828.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/228828.lean",
+"decl": "OeisA228828.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA229232.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/229232.lean",
+"decl": "OeisA229232.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA229969.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/229969.lean",
+"decl": "OeisA229969.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA230241.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/230241.lean",
+"decl": "OeisA230241.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA230507.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/230507.lean",
+"decl": "OeisA230507.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA231201.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/231201.lean",
+"decl": "OeisA231201.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA232174.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/232174.lean",
+"decl": "OeisA232174.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA232194.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/232194.lean",
+"decl": "OeisA232194.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA233544.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/233544.lean",
+"decl": "OeisA233544.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA233864.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/233864.lean",
+"decl": "OeisA233864.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA234694.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/234694.lean",
+"decl": "OeisA234694.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA234809.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/234809.lean",
+"decl": "OeisA234809.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA236998.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/236998.lean",
+"decl": "OeisA236998.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA237578.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/237578.lean",
+"decl": "OeisA237578.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA237720.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/237720.lean",
+"decl": "OeisA237720.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA238224.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/238224.lean",
+"decl": "OeisA238224.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA238568.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/238568.lean",
+"decl": "OeisA238568.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA2407.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/2407.lean",
+"decl": "OeisA2407.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA242775.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/242775.lean",
+"decl": "OeisA242775.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA250131.conjecture_2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/250131.lean",
+"decl": "OeisA250131.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA253187.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/253187.lean",
+"decl": "OeisA253187.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA262403.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/262403.lean",
+"decl": "OeisA262403.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA262446.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/262446.lean",
+"decl": "OeisA262446.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA262781.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/262781.lean",
+"decl": "OeisA262781.conjecture_1",
+"slice": 1
+},
+{
+"id": "OeisA303656.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/303656.lean",
+"decl": "OeisA303656.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA37274.home_prime_conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/37274.lean",
+"decl": "OeisA37274.home_prime_conjecture",
+"slice": 1
+},
+{
+"id": "OeisA401006.eventually_prime",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/401006.lean",
+"decl": "OeisA401006.eventually_prime",
+"slice": 0
+},
+{
+"id": "OeisA5132.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/5132.lean",
+"decl": "OeisA5132.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA67836.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/67836.lean",
+"decl": "OeisA67836.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA69004.conjecture1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/69004.lean",
+"decl": "OeisA69004.conjecture1",
+"slice": 1
+},
+{
+"id": "OeisA69191.conjecture_1",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/69191.lean",
+"decl": "OeisA69191.conjecture_1",
+"slice": 0
+},
+{
+"id": "OeisA69922.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/69922.lean",
+"decl": "OeisA69922.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA71524.conjecture2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/71524.lean",
+"decl": "OeisA71524.conjecture2",
+"slice": 0
+},
+{
+"id": "OeisA71532.conjecture2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/71532.lean",
+"decl": "OeisA71532.conjecture2",
+"slice": 1
+},
+{
+"id": "OeisA77408.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/77408.lean",
+"decl": "OeisA77408.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA80326.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/80326.lean",
+"decl": "OeisA80326.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA81091.conjectureA81091",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/81091.lean",
+"decl": "OeisA81091.conjectureA81091",
+"slice": 0
+},
+{
+"id": "OeisA87571.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/87571.lean",
+"decl": "OeisA87571.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA92243.conjecture2",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/92243.lean",
+"decl": "OeisA92243.conjecture2",
+"slice": 0
+},
+{
+"id": "OeisA92243.conjecture3",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/92243.lean",
+"decl": "OeisA92243.conjecture3",
+"slice": 1
+},
+{
+"id": "OeisA92243.conjecture4",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/92243.lean",
+"decl": "OeisA92243.conjecture4",
+"slice": 0
+},
+{
+"id": "OeisA92243.conjecture5",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/92243.lean",
+"decl": "OeisA92243.conjecture5",
+"slice": 1
+},
+{
+"id": "OeisA93818.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/93818.lean",
+"decl": "OeisA93818.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA945.every_prime_occurs",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/945.lean",
+"decl": "OeisA945.every_prime_occurs",
+"slice": 1
+},
+{
+"id": "OeisA96535.conjecture",
+"source": "OEIS",
+"difficulty": 52,
+"file": "FormalConjectures/OEIS/96535.lean",
+"decl": "OeisA96535.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA105210.conjecture",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/105210.lean",
+"decl": "OeisA105210.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA113609.conjecture",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/113609.lean",
+"decl": "OeisA113609.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA114362.conjecture1",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/114362.lean",
+"decl": "OeisA114362.conjecture1",
+"slice": 1
+},
+{
+"id": "OeisA117545.conjecture",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/117545.lean",
+"decl": "OeisA117545.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA153330.conjecture1",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/153330.lean",
+"decl": "OeisA153330.conjecture1",
+"slice": 1
+},
+{
+"id": "OeisA159829.conjecture2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/159829.lean",
+"decl": "OeisA159829.conjecture2",
+"slice": 0
+},
+{
+"id": "OeisA182126.conjecture1",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/182126.lean",
+"decl": "OeisA182126.conjecture1",
+"slice": 1
+},
+{
+"id": "OeisA182510.conjecture2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/182510.lean",
+"decl": "OeisA182510.conjecture2",
+"slice": 0
+},
+{
+"id": "OeisA191004.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/191004.lean",
+"decl": "OeisA191004.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA212496.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/212496.lean",
+"decl": "OeisA212496.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA212496.conjecture_6",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/212496.lean",
+"decl": "OeisA212496.conjecture_6",
+"slice": 1
+},
+{
+"id": "OeisA219055.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/219055.lean",
+"decl": "OeisA219055.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA219838.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/219838.lean",
+"decl": "OeisA219838.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA219838.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/219838.lean",
+"decl": "OeisA219838.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA228425.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/228425.lean",
+"decl": "OeisA228425.conjecture_3",
+"slice": 1
+},
+{
+"id": "OeisA228425.conjecture_4",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/228425.lean",
+"decl": "OeisA228425.conjecture_4",
+"slice": 0
+},
+{
+"id": "OeisA229232.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/229232.lean",
+"decl": "OeisA229232.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA229232.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/229232.lean",
+"decl": "OeisA229232.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA233544.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/233544.lean",
+"decl": "OeisA233544.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA233544.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/233544.lean",
+"decl": "OeisA233544.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA233549.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/233549.lean",
+"decl": "OeisA233549.conjecture_3",
+"slice": 1
+},
+{
+"id": "OeisA233864.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/233864.lean",
+"decl": "OeisA233864.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA234246.conjecture_4",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/234246.lean",
+"decl": "OeisA234246.conjecture_4",
+"slice": 1
+},
+{
+"id": "OeisA234360.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/234360.lean",
+"decl": "OeisA234360.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA234694.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/234694.lean",
+"decl": "OeisA234694.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA234694.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/234694.lean",
+"decl": "OeisA234694.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA234694.conjecture_4",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/234694.lean",
+"decl": "OeisA234694.conjecture_4",
+"slice": 1
+},
+{
+"id": "OeisA234694.conjecture_5",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/234694.lean",
+"decl": "OeisA234694.conjecture_5",
+"slice": 0
+},
+{
+"id": "OeisA236566.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/236566.lean",
+"decl": "OeisA236566.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA237578.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/237578.lean",
+"decl": "OeisA237578.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA238568.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/238568.lean",
+"decl": "OeisA238568.conjecture_3",
+"slice": 1
+},
+{
+"id": "OeisA238585.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/238585.lean",
+"decl": "OeisA238585.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA238585.conjecture_5",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/238585.lean",
+"decl": "OeisA238585.conjecture_5",
+"slice": 1
+},
+{
+"id": "OeisA238902.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/238902.lean",
+"decl": "OeisA238902.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA242174.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/242174.lean",
+"decl": "OeisA242174.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA253187.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/253187.lean",
+"decl": "OeisA253187.conjecture_2",
+"slice": 0
+},
+{
+"id": "OeisA262403.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/262403.lean",
+"decl": "OeisA262403.conjecture_3",
+"slice": 1
+},
+{
+"id": "OeisA262781.conjecture_3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/262781.lean",
+"decl": "OeisA262781.conjecture_3",
+"slice": 0
+},
+{
+"id": "OeisA262880.conjecture_2",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/262880.lean",
+"decl": "OeisA262880.conjecture_2",
+"slice": 1
+},
+{
+"id": "OeisA34693.a_isBigO",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/34693.lean",
+"decl": "OeisA34693.a_isBigO",
+"slice": 0
+},
+{
+"id": "OeisA34693.a_unbounded",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/34693.lean",
+"decl": "OeisA34693.a_unbounded",
+"slice": 1
+},
+{
+"id": "OeisA34693.exists_k_stronger",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/34693.lean",
+"decl": "OeisA34693.exists_k_stronger",
+"slice": 0
+},
+{
+"id": "OeisA38552.isA038552_eq_largestNegFundDisc",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/38552.lean",
+"decl": "OeisA38552.isA038552_eq_largestNegFundDisc",
+"slice": 1
+},
+{
+"id": "OeisA40.conjecture",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/40.lean",
+"decl": "OeisA40.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA53067.conjecture",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/53067.lean",
+"decl": "OeisA53067.conjecture",
+"slice": 1
+},
+{
+"id": "OeisA70518.conjecture",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/70518.lean",
+"decl": "OeisA70518.conjecture",
+"slice": 0
+},
+{
+"id": "OeisA71532.conjecture3_value",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/71532.lean",
+"decl": "OeisA71532.conjecture3_value",
+"slice": 1
+},
+{
+"id": "OeisA86766.conjecture1",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/86766.lean",
+"decl": "OeisA86766.conjecture1",
+"slice": 0
+},
+{
+"id": "OeisA86766.conjecture3",
+"source": "OEIS",
+"difficulty": 53,
+"file": "FormalConjectures/OEIS/86766.lean",
+"decl": "OeisA86766.conjecture3",
+"slice": 1
+},
+{
+"id": "OeisA153330.conjecture4",
+"source": "OEIS",
+"difficulty": 54,
+"file": "FormalConjectures/OEIS/153330.lean",
+"decl": "OeisA153330.conjecture4",
+"slice": 0
+},
+{
+"id": "OeisA262403.conjecture_4",
+"source": "OEIS",
+"difficulty": 54,
+"file": "FormalConjectures/OEIS/262403.lean",
+"decl": "OeisA262403.conjecture_4",
+"slice": 1
+},
+{
+"id": "AmicableNumbers.infinitely_many_amicable",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/AmicableNumbers.lean",
+"decl": "AmicableNumbers.infinitely_many_amicable",
+"slice": 0
+},
+{
+"id": "AmicableNumbers.opposite_parity_amicable",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/AmicableNumbers.lean",
+"decl": "AmicableNumbers.opposite_parity_amicable",
+"slice": 1
+},
+{
+"id": "AmicableNumbers.relatively_prime_amicable",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/AmicableNumbers.lean",
+"decl": "AmicableNumbers.relatively_prime_amicable",
+"slice": 0
+},
+{
+"id": "Arxiv.1207.5099.conjecture",
+"source": "arXiv papers",
+"difficulty": 58,
+"file": "FormalConjectures/Arxiv/1207.5099/SubprimeFibonacci.lean",
+"decl": "Arxiv.\u00ab1207.5099\u00bb.conjecture",
+"slice": 1
+},
+{
+"id": "Arxiv.1609.08688.maximalLength_le_strong",
+"source": "arXiv papers",
+"difficulty": 58,
+"file": "FormalConjectures/Arxiv/1609.08688/sIncreasingrTuples.lean",
+"decl": "Arxiv.\u00ab1609.08688\u00bb.maximalLength_le_strong",
+"slice": 0
+},
+{
+"id": "BetrothedNumbers.same_parity_betrothed",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/BetrothedNumbers.lean",
+"decl": "BetrothedNumbers.same_parity_betrothed",
+"slice": 1
+},
+{
+"id": "Borsuk.borsuk_conjecture.four",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/BorsukConjecture.lean",
+"decl": "Borsuk.borsuk_conjecture.four",
+"slice": 0
+},
+{
+"id": "Buchi.buchi_problem",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Buchi.lean",
+"decl": "Buchi.buchi_problem",
+"slice": 1
+},
+{
+"id": "Bugeaud09.problem_10_9",
+"source": "Books",
+"difficulty": 58,
+"file": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean",
+"decl": "Bugeaud09.problem_10_9",
+"slice": 0
+},
+{
+"id": "BusyBeaver.BB_6",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
+"decl": "BusyBeaver.BB_6",
+"slice": 1
+},
+{
+"id": "Constant14.c14_upper_bound_improved",
+"source": "Optimization Constants",
+"difficulty": 58,
+"file": "FormalConjectures/OptimizationConstants/14.lean",
+"decl": "Constant14.c14_upper_bound_improved",
+"slice": 0
+},
+{
+"id": "Constant1a.c1a_eq",
+"source": "Optimization Constants",
+"difficulty": 58,
+"file": "FormalConjectures/OptimizationConstants/1a.lean",
+"decl": "Constant1a.c1a_eq",
+"slice": 1
+},
+{
+"id": "Constant7b.c7b_lower_bound_improved",
+"source": "Optimization Constants",
+"difficulty": 58,
+"file": "FormalConjectures/OptimizationConstants/7b.lean",
+"decl": "Constant7b.c7b_lower_bound_improved",
+"slice": 0
+},
+{
+"id": "Constant7b.c7b_upper_bound_improved",
+"source": "Optimization Constants",
+"difficulty": 58,
+"file": "FormalConjectures/OptimizationConstants/7b.lean",
+"decl": "Constant7b.c7b_upper_bound_improved",
+"slice": 1
+},
+{
+"id": "DeGiorgi.DeGiorgi_five",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DeGiorgi.lean",
+"decl": "DeGiorgi.DeGiorgi_five",
+"slice": 0
+},
+{
+"id": "DeGiorgi.DeGiorgi_four",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DeGiorgi.lean",
+"decl": "DeGiorgi.DeGiorgi_four",
+"slice": 1
+},
+{
+"id": "DeGiorgi.DeGiorgi_le_eight",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DeGiorgi.lean",
+"decl": "DeGiorgi.DeGiorgi_le_eight",
+"slice": 0
+},
+{
+"id": "DeGiorgi.DeGiorgi_seven",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DeGiorgi.lean",
+"decl": "DeGiorgi.DeGiorgi_seven",
+"slice": 1
+},
+{
+"id": "DeGiorgi.DeGiorgi_six",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DeGiorgi.lean",
+"decl": "DeGiorgi.DeGiorgi_six",
+"slice": 0
+},
+{
+"id": "DedekindNumber.Dedekind_10",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/DedekindNumber.lean",
+"decl": "DedekindNumber.Dedekind_10",
+"slice": 1
+},
+{
+"id": "DedekindNumber.M_eq",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/DedekindNumber.lean",
+"decl": "DedekindNumber.M_eq",
+"slice": 0
+},
+{
+"id": "Dickson.infinite_cousin_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Dickson.lean",
+"decl": "Dickson.infinite_cousin_primes",
+"slice": 1
+},
+{
+"id": "Dickson.infinite_safe_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Dickson.lean",
+"decl": "Dickson.infinite_safe_primes",
+"slice": 0
+},
+{
+"id": "Dickson.infinite_sexy_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Dickson.lean",
+"decl": "Dickson.infinite_sexy_primes",
+"slice": 1
+},
+{
+"id": "DiophantineTuple.hasUniqueExtension_of_forall",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
+"decl": "DiophantineTuple.hasUniqueExtension_of_forall",
+"slice": 0
+},
+{
+"id": "DiophantineTuple.rational_7_tuple",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
+"decl": "DiophantineTuple.rational_7_tuple",
+"slice": 1
+},
+{
+"id": "DisjointNPPairs.no_complete_disjoint_NP_pair",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DisjointNPPairs.lean",
+"decl": "DisjointNPPairs.no_complete_disjoint_NP_pair",
+"slice": 0
+},
+{
+"id": "DisjointNPPairs.no_complete_disjoint_coNP_pair",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/DisjointNPPairs.lean",
+"decl": "DisjointNPPairs.no_complete_disjoint_coNP_pair",
+"slice": 1
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo",
+"slice": 0
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank",
+"slice": 1
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture",
+"slice": 0
+},
+{
+"id": "EllipticCurveRank.WeierstrassCurve.rank_elkies28",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.WeierstrassCurve.rank_elkies28",
+"slice": 1
+},
+{
+"id": "EllipticCurveRank.WeierstrassCurve.rank_elkiesKlagsbrun29",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.WeierstrassCurve.rank_elkiesKlagsbrun29",
+"slice": 0
+},
+{
+"id": "EllipticCurveRank.WeierstrassCurve.rank_ranksunbounded30",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.WeierstrassCurve.rank_ranksunbounded30",
+"slice": 1
+},
+{
+"id": "Erdos1055.erdos_1055",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/1055.lean",
+"decl": "Erdos1055.erdos_1055",
+"slice": 0
+},
+{
+"id": "Erdos1059.erdos_1059",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/1059.lean",
+"decl": "Erdos1059.erdos_1059",
+"slice": 1
+},
+{
+"id": "Erdos1086.erdos_1086",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/1086.lean",
+"decl": "Erdos1086.erdos_1086",
+"slice": 0
+},
+{
+"id": "Erdos1162.erdos_1162",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/1162.lean",
+"decl": "Erdos1162.erdos_1162",
+"slice": 1
+},
+{
+"id": "Erdos1186.erdos_1186",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/1186.lean",
+"decl": "Erdos1186.erdos_1186",
+"slice": 0
+},
+{
+"id": "Erdos1203.erdos_1203",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/1203.lean",
+"decl": "Erdos1203.erdos_1203",
+"slice": 1
+},
+{
+"id": "Erdos195.erdos_195",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/195.lean",
+"decl": "Erdos195.erdos_195",
+"slice": 0
+},
+{
+"id": "Erdos295.erdos_295",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/295.lean",
+"decl": "Erdos295.erdos_295",
+"slice": 1
+},
+{
+"id": "Erdos507.erdos_507.equivalent",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/507.lean",
+"decl": "Erdos507.erdos_507.equivalent",
+"slice": 0
+},
+{
+"id": "Erdos538.erdos_538",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/538.lean",
+"decl": "Erdos538.erdos_538",
+"slice": 1
+},
+{
+"id": "Erdos555.erdos_555",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/555.lean",
+"decl": "Erdos555.erdos_555",
+"slice": 0
+},
+{
+"id": "Erdos560.erdos_560",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/560.lean",
+"decl": "Erdos560.erdos_560",
+"slice": 1
+},
+{
+"id": "Erdos567.erdos_567.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/567.lean",
+"decl": "Erdos567.erdos_567.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos567.erdos_567.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/567.lean",
+"decl": "Erdos567.erdos_567.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos567.erdos_567.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/567.lean",
+"decl": "Erdos567.erdos_567.parts.iii",
+"slice": 0
+},
+{
+"id": "Erdos688.erdos_688.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/688.lean",
+"decl": "Erdos688.erdos_688.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos688.erdos_688.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/688.lean",
+"decl": "Erdos688.erdos_688.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos789.erdos_789",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/789.lean",
+"decl": "Erdos789.erdos_789",
+"slice": 1
+},
+{
+"id": "Erdos805.erdos_805.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/805.lean",
+"decl": "Erdos805.erdos_805.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos830.erdos_830.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/830.lean",
+"decl": "Erdos830.erdos_830.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos840.erdos_840",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/840.lean",
+"decl": "Erdos840.erdos_840",
+"slice": 0
+},
+{
+"id": "Erdos893.erdos_893",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/893.lean",
+"decl": "Erdos893.erdos_893",
+"slice": 1
+},
+{
+"id": "Erdos959.erdos_959",
+"source": "Erd\u0151s Problems",
+"difficulty": 58,
+"file": "FormalConjectures/ErdosProblems/959.lean",
+"decl": "Erdos959.erdos_959",
+"slice": 0
+},
+{
+"id": "EulerBrick.cuboidThree",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+"decl": "EulerBrick.cuboidThree",
+"slice": 1
+},
+{
+"id": "EulerBrick.cuboidTwo",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+"decl": "EulerBrick.cuboidTwo",
+"slice": 0
+},
+{
+"id": "EulerBrick.perfect_euler_brick_existence",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+"decl": "EulerBrick.perfect_euler_brick_existence",
+"slice": 1
+},
+{
+"id": "FactorialPrime.infinitely_many_factorial_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/FactorialPrime.lean",
+"decl": "FactorialPrime.infinitely_many_factorial_primes",
+"slice": 0
+},
+{
+"id": "Fermat.exists_fermat_not_squarefree",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Fermat.lean",
+"decl": "Fermat.exists_fermat_not_squarefree",
+"slice": 1
+},
+{
+"id": "Fermat.infinite_fermat_composite",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Fermat.lean",
+"decl": "Fermat.infinite_fermat_composite",
+"slice": 0
+},
+{
+"id": "Fermat.infinite_fermat_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Fermat.lean",
+"decl": "Fermat.infinite_fermat_primes",
+"slice": 1
+},
+{
+"id": "Firoozbakht.firoozbakht_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Firoozbakht.lean",
+"decl": "Firoozbakht.firoozbakht_conjecture",
+"slice": 0
+},
+{
+"id": "Green14.W_3_21_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_21_eq",
+"slice": 1
+},
+{
+"id": "Green14.W_3_22_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_22_eq",
+"slice": 0
+},
+{
+"id": "Green14.W_3_23_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_23_eq",
+"slice": 1
+},
+{
+"id": "Green14.W_3_24_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_24_eq",
+"slice": 0
+},
+{
+"id": "Green14.W_3_25_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_25_eq",
+"slice": 1
+},
+{
+"id": "Green14.W_3_26_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_26_eq",
+"slice": 0
+},
+{
+"id": "Green14.W_3_27_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_27_eq",
+"slice": 1
+},
+{
+"id": "Green14.W_3_28_eq",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/14.lean",
+"decl": "Green14.W_3_28_eq",
+"slice": 0
+},
+{
+"id": "Green24.green_24",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/24.lean",
+"decl": "Green24.green_24",
+"slice": 1
+},
+{
+"id": "Green25.green_25",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/25.lean",
+"decl": "Green25.green_25",
+"slice": 0
+},
+{
+"id": "Green32.green_32",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/32.lean",
+"decl": "Green32.green_32",
+"slice": 1
+},
+{
+"id": "Green41.green_41",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/41.lean",
+"decl": "Green41.green_41",
+"slice": 0
+},
+{
+"id": "Green43.green_43",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/43.lean",
+"decl": "Green43.green_43",
+"slice": 1
+},
+{
+"id": "Green51.green_51",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/51.lean",
+"decl": "Green51.green_51",
+"slice": 0
+},
+{
+"id": "Green64.green_64",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/64.lean",
+"decl": "Green64.green_64",
+"slice": 1
+},
+{
+"id": "Green72.NoKInLine",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/72.lean",
+"decl": "Green72.NoKInLine",
+"slice": 0
+},
+{
+"id": "Green72.green_72",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/72.lean",
+"decl": "Green72.green_72",
+"slice": 1
+},
+{
+"id": "Green74.green_74",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/74.lean",
+"decl": "Green74.green_74",
+"slice": 0
+},
+{
+"id": "Green82.green_82",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/82.lean",
+"decl": "Green82.green_82",
+"slice": 1
+},
+{
+"id": "Green92.green_92",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/92.lean",
+"decl": "Green92.green_92",
+"slice": 0
+},
+{
+"id": "Green97.green_97",
+"source": "Green's 100 Open Problems",
+"difficulty": 58,
+"file": "FormalConjectures/GreensOpenProblems/97.lean",
+"decl": "Green97.green_97",
+"slice": 1
+},
+{
+"id": "Hall.hall_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Hall.lean",
+"decl": "Hall.hall_conjecture",
+"slice": 0
+},
+{
+"id": "Hall.weak_hall_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Hall.lean",
+"decl": "Hall.weak_hall_conjecture",
+"slice": 1
+},
+{
+"id": "HopfAlgebraCohomology.cohomologyRing_finiteType",
+"source": "arXiv papers",
+"difficulty": 58,
+"file": "FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean",
+"decl": "HopfAlgebraCohomology.cohomologyRing_finiteType",
+"slice": 0
+},
+{
+"id": "InverseGalois.inverse_galois_problem",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/InverseGalois.lean",
+"decl": "InverseGalois.inverse_galois_problem",
+"slice": 1
+},
+{
+"id": "Irrational.algebraicIndependent_e_pi",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.algebraicIndependent_e_pi",
+"slice": 0
+},
+{
+"id": "Irrational.irrational_e_plus_pi",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.irrational_e_plus_pi",
+"slice": 1
+},
+{
+"id": "Irrational.irrational_e_times_pi",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.irrational_e_times_pi",
+"slice": 0
+},
+{
+"id": "Irrational.irrational_e_to_e",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.irrational_e_to_e",
+"slice": 1
+},
+{
+"id": "Irrational.irrational_eulerMascheroniConstant",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.irrational_eulerMascheroniConstant",
+"slice": 0
+},
+{
+"id": "Irrational.irrational_ln_pi",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.irrational_ln_pi",
+"slice": 1
+},
+{
+"id": "Irrational.irrational_pi_to_pi",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Irrational.lean",
+"decl": "Irrational.irrational_pi_to_pi",
+"slice": 0
+},
+{
+"id": "KeithNumber.keith_numbers_infinite",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/KeithNumber.lean",
+"decl": "KeithNumber.keith_numbers_infinite",
+"slice": 1
+},
+{
+"id": "Kourovka.1.35c.kourovka_1_35c",
+"source": "Kourovka Notebook",
+"difficulty": 58,
+"file": "FormalConjectures/Kourovka/1_35c.lean",
+"decl": "Kourovka.\u00ab1.35c\u00bb.kourovka_1_35c",
+"slice": 0
+},
+{
+"id": "LatinSquare.latinSquareOrder11Transversal",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/LatinSquare.lean",
+"decl": "LatinSquare.latinSquareOrder11Transversal",
+"slice": 1
+},
+{
+"id": "LatinSquare.molsExistenceProblem",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/LatinSquare.lean",
+"decl": "LatinSquare.molsExistenceProblem",
+"slice": 0
+},
+{
+"id": "LatinSquare.molsOrder12",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/LatinSquare.lean",
+"decl": "LatinSquare.molsOrder12",
+"slice": 1
+},
+{
+"id": "LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/LehmerMahlerMeasureProblem.lean",
+"decl": "LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem",
+"slice": 0
+},
+{
+"id": "LehmerTotient.lehmer_totient",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/LehmerTotient.lean",
+"decl": "LehmerTotient.lehmer_totient",
+"slice": 1
+},
+{
+"id": "LychrelNumbers.isLychrel10_196",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/LychrelNumbers.lean",
+"decl": "LychrelNumbers.isLychrel10_196",
+"slice": 0
+},
+{
+"id": "Mahler32.mahler_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Mahler32.lean",
+"decl": "Mahler32.mahler_conjecture",
+"slice": 1
+},
+{
+"id": "Mandelbrot.MLC",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+"decl": "Mandelbrot.MLC",
+"slice": 0
+},
+{
+"id": "Mandelbrot.MLC_general_exponent",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+"decl": "Mandelbrot.MLC_general_exponent",
+"slice": 1
+},
+{
+"id": "Mandelbrot.volume_frontier_mandelbrotSet_eq_zero",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+"decl": "Mandelbrot.volume_frontier_mandelbrotSet_eq_zero",
+"slice": 0
+},
+{
+"id": "Mersenne.catalans_mersenne_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Mersenne.lean",
+"decl": "Mersenne.catalans_mersenne_conjecture",
+"slice": 1
+},
+{
+"id": "Mersenne.infinitely_many_mersenne_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Mersenne.lean",
+"decl": "Mersenne.infinitely_many_mersenne_primes",
+"slice": 0
+},
+{
+"id": "MultivariableMahlerMeasure.boyd_mahler_measure_set_closed_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/MultivariableMahlerMeasure.lean",
+"decl": "MultivariableMahlerMeasure.boyd_mahler_measure_set_closed_conjecture",
+"slice": 1
+},
+{
+"id": "NormalNumber.pi_normal_base_ten",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/NormalityOfPi.lean",
+"decl": "NormalNumber.pi_normal_base_ten",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem23.hasSICPOVM_69",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/23.lean",
+"decl": "OpenQuantumProblem23.hasSICPOVM_69",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem35.ame_10_10_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_10_10_open",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem35.ame_10_6_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_10_6_open",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem35.ame_11_3_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_11_3_open",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem35.ame_11_6_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_11_6_open",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem35.ame_12_10_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_12_10_open",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem35.ame_12_6_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_12_6_open",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem35.ame_8_10_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_8_10_open",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem35.ame_8_4_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_8_4_open",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem35.ame_8_6_open",
+"source": "Open Quantum Problems",
+"difficulty": 58,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.ame_8_6_open",
+"slice": 0
+},
+{
+"id": "PellNumbers.infinite_pellNumber_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Pell.lean",
+"decl": "PellNumbers.infinite_pellNumber_primes",
+"slice": 1
+},
+{
+"id": "PerfectNumbers.infinitely_many_perfect",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/PerfectNumbers.lean",
+"decl": "PerfectNumbers.infinitely_many_perfect",
+"slice": 0
+},
+{
+"id": "PierpontPrime.infinitely_many_pierpont_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+"decl": "PierpontPrime.infinitely_many_pierpont_primes",
+"slice": 1
+},
+{
+"id": "PolyTime.isPolyTime_squareRootSum",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/SquareRootSum.lean",
+"decl": "PolyTime.isPolyTime_squareRootSum",
+"slice": 0
+},
+{
+"id": "PrimesAndPerfectSquares.infinite_prime_sq_add_one",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/PrimesAndPerfectSquares.lean",
+"decl": "PrimesAndPerfectSquares.infinite_prime_sq_add_one",
+"slice": 1
+},
+{
+"id": "ProthPrime.infinitely_many_proth_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/ProthPrime.lean",
+"decl": "ProthPrime.infinitely_many_proth_primes",
+"slice": 0
+},
+{
+"id": "PudlakFiniteDomain.tfnp_no_complete_problem",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/PudlakFiniteDomainConjectures.lean",
+"decl": "PudlakFiniteDomain.tfnp_no_complete_problem",
+"slice": 1
+},
+{
+"id": "PudlakFiniteDomain.up_no_complete_language",
+"source": "Papers",
+"difficulty": 58,
+"file": "FormalConjectures/Paper/PudlakFiniteDomainConjectures.lean",
+"decl": "PudlakFiniteDomain.up_no_complete_language",
+"slice": 0
+},
+{
+"id": "QuasiperfectNumbers.exists_quasiperfect",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/QuasiperfectNumbers.lean",
+"decl": "QuasiperfectNumbers.exists_quasiperfect",
+"slice": 1
+},
+{
+"id": "RamseyNumbers.ramsey_number_five_five",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+"decl": "RamseyNumbers.ramsey_number_five_five",
+"slice": 0
+},
+{
+"id": "RamseyNumbers.ramsey_number_six_six",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+"decl": "RamseyNumbers.ramsey_number_six_six",
+"slice": 1
+},
+{
+"id": "RegularPrimes.regularprime_conjecture",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RegularPrimes.lean",
+"decl": "RegularPrimes.regularprime_conjecture",
+"slice": 0
+},
+{
+"id": "RepunitPrime.infinitely_many_repunit_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RepunitPrime.lean",
+"decl": "RepunitPrime.infinitely_many_repunit_primes",
+"slice": 1
+},
+{
+"id": "RiemannZetaValues.irrational_eleven",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+"decl": "RiemannZetaValues.irrational_eleven",
+"slice": 0
+},
+{
+"id": "RiemannZetaValues.irrational_nine",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+"decl": "RiemannZetaValues.irrational_nine",
+"slice": 1
+},
+{
+"id": "RiemannZetaValues.irrational_seven",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+"decl": "RiemannZetaValues.irrational_seven",
+"slice": 0
+},
+{
+"id": "RiemannZetaValues.transcendental_three",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+"decl": "RiemannZetaValues.transcendental_three",
+"slice": 1
+},
+{
+"id": "RudinsConjecture.rudins_conjecture_strong",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+"decl": "RudinsConjecture.rudins_conjecture_strong",
+"slice": 0
+},
+{
+"id": "Rule30.centerColumn_frequency_half",
+"source": "Other",
+"difficulty": 58,
+"file": "FormalConjectures/Other/Rule30.lean",
+"decl": "Rule30.centerColumn_frequency_half",
+"slice": 1
+},
+{
+"id": "SmarandacheWellinPrime.conjecture",
+"source": "Other",
+"difficulty": 58,
+"file": "FormalConjectures/Other/SmarandacheWellinPrime.lean",
+"decl": "SmarandacheWellinPrime.conjecture",
+"slice": 0
+},
+{
+"id": "SnakeInBox.snake_dim_nine",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/SnakeInTheBox.lean",
+"decl": "SnakeInBox.snake_dim_nine",
+"slice": 1
+},
+{
+"id": "SolitaryNumber.infinite_club_exists",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/SolitaryNumber.lean",
+"decl": "SolitaryNumber.infinite_club_exists",
+"slice": 0
+},
+{
+"id": "SteinerSystems.large_steiner_systems",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/SteinerSystem.lean",
+"decl": "SteinerSystems.large_steiner_systems",
+"slice": 1
+},
+{
+"id": "SternPrime.stern_primes_finite",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/SternPrime.lean",
+"decl": "SternPrime.stern_primes_finite",
+"slice": 0
+},
+{
+"id": "Taxicab.taxicab_for_5_2_2",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Taxicab.lean",
+"decl": "Taxicab.taxicab_for_5_2_2",
+"slice": 1
+},
+{
+"id": "Taxicab.taxicab_for_5_2_n",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Taxicab.lean",
+"decl": "Taxicab.taxicab_for_5_2_n",
+"slice": 0
+},
+{
+"id": "ThabitNumber.infinitely_many_thabit_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/ThabitNumber.lean",
+"decl": "ThabitNumber.infinitely_many_thabit_primes",
+"slice": 1
+},
+{
+"id": "Transcendental.exp_add_pi_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.exp_add_pi_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.exp_exp_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.exp_exp_transcendental",
+"slice": 1
+},
+{
+"id": "Transcendental.exp_mul_pi_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.exp_mul_pi_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.exp_pow_pi_sq_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.exp_pow_pi_sq_transcendental",
+"slice": 1
+},
+{
+"id": "Transcendental.pi_pow_exp_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.pi_pow_exp_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer",
+"slice": 1
+},
+{
+"id": "Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.pi_pow_pi_pow_pi_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.pi_pow_pi_pow_pi_transcendental",
+"slice": 1
+},
+{
+"id": "Transcendental.pi_pow_pi_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.pi_pow_pi_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.pi_pow_sqrt_two_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.pi_pow_sqrt_two_transcendental",
+"slice": 1
+},
+{
+"id": "Transcendental.rlog_pi_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.rlog_pi_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.rlog_rlog_two_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.rlog_rlog_two_transcendental",
+"slice": 1
+},
+{
+"id": "Transcendental.sin_exp_transcendental",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.sin_exp_transcendental",
+"slice": 0
+},
+{
+"id": "Transcendental.transcendental_catalanConstant",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.transcendental_catalanConstant",
+"slice": 1
+},
+{
+"id": "Transcendental.transcendental_gompertzConstant",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.transcendental_gompertzConstant",
+"slice": 0
+},
+{
+"id": "WallSunSun.exists_isWallSunSunPrime",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/WallSunSun.lean",
+"decl": "WallSunSun.exists_isWallSunSunPrime",
+"slice": 1
+},
+{
+"id": "WieferichPrime.exists_isWieferichPrimeBase_47",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/WieferichPrime.lean",
+"decl": "WieferichPrime.exists_isWieferichPrimeBase_47",
+"slice": 0
+},
+{
+"id": "WieferichPrime.infinite_isWieferichPrime",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/WieferichPrime.lean",
+"decl": "WieferichPrime.infinite_isWieferichPrime",
+"slice": 1
+},
+{
+"id": "WilsonPrime.infinitely_many_wilson_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/WilsonPrime.lean",
+"decl": "WilsonPrime.infinitely_many_wilson_primes",
+"slice": 0
+},
+{
+"id": "WolstenholmePrime.wolstenholme_prime_infinite",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/WolstenholmePrime.lean",
+"decl": "WolstenholmePrime.wolstenholme_prime_infinite",
+"slice": 1
+},
+{
+"id": "WoodallPrimes.infinitely_many_woodall_primes",
+"source": "Wikipedia",
+"difficulty": 58,
+"file": "FormalConjectures/Wikipedia/WoodalPrimes.lean",
+"decl": "WoodallPrimes.infinitely_many_woodall_primes",
+"slice": 0
+},
+{
+"id": "AlgebraicGeometry.Scheme.harthshorne_conjecture",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/HartshorneConjecture.lean",
+"decl": "AlgebraicGeometry.Scheme.harthshorne_conjecture",
+"slice": 1
+},
+{
+"id": "AlgebraicGeometry.resolution_of_singularities",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ResolutionOfSingularities.lean",
+"decl": "AlgebraicGeometry.resolution_of_singularities",
+"slice": 0
+},
+{
+"id": "AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/AlmostPerfectNumbers.lean",
+"decl": "AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two",
+"slice": 1
+},
+{
+"id": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+"decl": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i",
+"slice": 0
+},
+{
+"id": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+"decl": "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii",
+"slice": 1
+},
+{
+"id": "Arxiv.0805.3777.isMaxRank_cube",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/0805.3777/TensorRank.lean",
+"decl": "Arxiv.\u00ab0805.3777\u00bb.isMaxRank_cube",
+"slice": 0
+},
+{
+"id": "Arxiv.1701.08900.second_moment",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/1701.08900/SecondMoment.lean",
+"decl": "Arxiv.\u00ab1701.08900\u00bb.second_moment",
+"slice": 1
+},
+{
+"id": "Arxiv.math.0703548.bass_conjecture_integral_domain",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/math.0703548/FarrellJonesConsequences.lean",
+"decl": "Arxiv.\u00abmath.0703548\u00bb.bass_conjecture_integral_domain",
+"slice": 0
+},
+{
+"id": "BabaiSeressConjectures.babai_seress_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/DiameterSimpleFiniteGroups.lean",
+"decl": "BabaiSeressConjectures.babai_seress_conjecture",
+"slice": 1
+},
+{
+"id": "BabaiSeressConjectures.babai_seress_conjecture_alternating",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/DiameterSimpleFiniteGroups.lean",
+"decl": "BabaiSeressConjectures.babai_seress_conjecture_alternating",
+"slice": 0
+},
+{
+"id": "BalancedPrimes.balanced_primes_order",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/BalancedPrimes.lean",
+"decl": "BalancedPrimes.balanced_primes_order",
+"slice": 1
+},
+{
+"id": "BetrothedNumbers.infinitely_many_betrothed",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/BetrothedNumbers.lean",
+"decl": "BetrothedNumbers.infinitely_many_betrothed",
+"slice": 0
+},
+{
+"id": "BingBorsuk.bing_borsuk_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/BingBorsuk.lean",
+"decl": "BingBorsuk.bing_borsuk_conjecture",
+"slice": 1
+},
+{
+"id": "Bloch.landauConstant_exact_value",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Bloch.lean",
+"decl": "Bloch.landauConstant_exact_value",
+"slice": 0
+},
+{
+"id": "Bugeaud01.problem_10_1",
+"source": "Books",
+"difficulty": 59,
+"file": "FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+"decl": "Bugeaud01.problem_10_1",
+"slice": 1
+},
+{
+"id": "Bugeaud01.problem_10_2",
+"source": "Books",
+"difficulty": 59,
+"file": "FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+"decl": "Bugeaud01.problem_10_2",
+"slice": 0
+},
+{
+"id": "Bugeaud07.problem_10_7",
+"source": "Books",
+"difficulty": 59,
+"file": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_7.lean",
+"decl": "Bugeaud07.problem_10_7",
+"slice": 1
+},
+{
+"id": "Bugeaud61.problem_10_61",
+"source": "Books",
+"difficulty": 59,
+"file": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_61.lean",
+"decl": "Bugeaud61.problem_10_61",
+"slice": 0
+},
+{
+"id": "CardinalityLindelof.HasG-Singletons.lindelof_card",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/CardinalityLindelof.lean",
+"decl": "CardinalityLindelof.HasG\u03b4Singletons.lindelof_card",
+"slice": 1
+},
+{
+"id": "ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ChebyshevBias.lean",
+"decl": "ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias",
+"slice": 0
+},
+{
+"id": "ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean",
+"decl": "ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture",
+"slice": 1
+},
+{
+"id": "CongruentNumber.Tunnell_even_converse",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/CongruentNumber.lean",
+"decl": "CongruentNumber.Tunnell_even_converse",
+"slice": 0
+},
+{
+"id": "CongruentNumber.Tunnell_odd_converse",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/CongruentNumber.lean",
+"decl": "CongruentNumber.Tunnell_odd_converse",
+"slice": 1
+},
+{
+"id": "ElliottHalberstamConjecture.elliott_halberstam",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ElliottHalberstamConjecture.lean",
+"decl": "ElliottHalberstamConjecture.elliott_halberstam",
+"slice": 0
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture",
+"slice": 1
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.half_rank_zero_and_half_rank_one",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.half_rank_zero_and_half_rank_one",
+"slice": 0
+},
+{
+"id": "EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+"decl": "EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic",
+"slice": 1
+},
+{
+"id": "EllipticDivisibilitySequence.einsiedler_everest_ward_finite_primes",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EllipticDivisibilitySequence.lean",
+"decl": "EllipticDivisibilitySequence.einsiedler_everest_ward_finite_primes",
+"slice": 0
+},
+{
+"id": "Equidistribution.isAccumulationPoint_three_halves_pow",
+"source": "Books",
+"difficulty": 59,
+"file": "FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean",
+"decl": "Equidistribution.isAccumulationPoint_three_halves_pow",
+"slice": 1
+},
+{
+"id": "Equidistribution.isEquidistributedModuloOne_three_halves_pow",
+"source": "Books",
+"difficulty": 59,
+"file": "FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean",
+"decl": "Equidistribution.isEquidistributedModuloOne_three_halves_pow",
+"slice": 0
+},
+{
+"id": "Erdos10.erdos_10",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/10.lean",
+"decl": "Erdos10.erdos_10",
+"slice": 1
+},
+{
+"id": "Erdos100.erdos_100",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/100.lean",
+"decl": "Erdos100.erdos_100",
+"slice": 0
+},
+{
+"id": "Erdos1003.erdos_1003",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1003.lean",
+"decl": "Erdos1003.erdos_1003",
+"slice": 1
+},
+{
+"id": "Erdos103.erdos_103",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/103.lean",
+"decl": "Erdos103.erdos_103",
+"slice": 0
+},
+{
+"id": "Erdos1053.erdos_1053",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1053.lean",
+"decl": "Erdos1053.erdos_1053",
+"slice": 1
+},
+{
+"id": "Erdos1057.erdos_1057",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1057.lean",
+"decl": "Erdos1057.erdos_1057",
+"slice": 0
+},
+{
+"id": "Erdos1065.erdos_1065.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1065.lean",
+"decl": "Erdos1065.erdos_1065.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1065.erdos_1065.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1065.lean",
+"decl": "Erdos1065.erdos_1065.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos1066.erdos_1066",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1066.lean",
+"decl": "Erdos1066.erdos_1066",
+"slice": 1
+},
+{
+"id": "Erdos1072.erdos_1072.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1072.lean",
+"decl": "Erdos1072.erdos_1072.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos1072.erdos_1072.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1072.lean",
+"decl": "Erdos1072.erdos_1072.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos1074.erdos_1074.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1074.lean",
+"decl": "Erdos1074.erdos_1074.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos1074.erdos_1074.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1074.lean",
+"decl": "Erdos1074.erdos_1074.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos1074.erdos_1074.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1074.lean",
+"decl": "Erdos1074.erdos_1074.parts.iii",
+"slice": 0
+},
+{
+"id": "Erdos1074.erdos_1074.parts.iv",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1074.lean",
+"decl": "Erdos1074.erdos_1074.parts.iv",
+"slice": 1
+},
+{
+"id": "Erdos1093.erdos_1093.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1093.lean",
+"decl": "Erdos1093.erdos_1093.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos1101.erdos_1101.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1101.lean",
+"decl": "Erdos1101.erdos_1101.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1106.erdos_1106.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1106.lean",
+"decl": "Erdos1106.erdos_1106.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos1142.erdos_1142",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1142.lean",
+"decl": "Erdos1142.erdos_1142",
+"slice": 1
+},
+{
+"id": "Erdos1146.erdos_1146",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1146.lean",
+"decl": "Erdos1146.erdos_1146",
+"slice": 0
+},
+{
+"id": "Erdos1154.erdos_1154.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1154.lean",
+"decl": "Erdos1154.erdos_1154.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1157.erdos_1157",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1157.lean",
+"decl": "Erdos1157.erdos_1157",
+"slice": 0
+},
+{
+"id": "Erdos1168.erdos_1168",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1168.lean",
+"decl": "Erdos1168.erdos_1168",
+"slice": 1
+},
+{
+"id": "Erdos1169.erdos_1169",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1169.lean",
+"decl": "Erdos1169.erdos_1169",
+"slice": 0
+},
+{
+"id": "Erdos1171.erdos_1171",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1171.lean",
+"decl": "Erdos1171.erdos_1171",
+"slice": 1
+},
+{
+"id": "Erdos1173.erdos_1173",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1173.lean",
+"decl": "Erdos1173.erdos_1173",
+"slice": 0
+},
+{
+"id": "Erdos1175.erdos_1175",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1175.lean",
+"decl": "Erdos1175.erdos_1175",
+"slice": 1
+},
+{
+"id": "Erdos1184.erdos_1184",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1184.lean",
+"decl": "Erdos1184.erdos_1184",
+"slice": 0
+},
+{
+"id": "Erdos1204.erdos_1204.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1204.lean",
+"decl": "Erdos1204.erdos_1204.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos1206.erdos_1206.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1206.lean",
+"decl": "Erdos1206.erdos_1206.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos1206.erdos_1206.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/1206.lean",
+"decl": "Erdos1206.erdos_1206.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos148.erdos_148",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/148.lean",
+"decl": "Erdos148.erdos_148",
+"slice": 0
+},
+{
+"id": "Erdos15.erdos_15",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/15.lean",
+"decl": "Erdos15.erdos_15",
+"slice": 1
+},
+{
+"id": "Erdos153.erdos_153",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/153.lean",
+"decl": "Erdos153.erdos_153",
+"slice": 0
+},
+{
+"id": "Erdos155.erdos_155",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/155.lean",
+"decl": "Erdos155.erdos_155",
+"slice": 1
+},
+{
+"id": "Erdos170.erdos170",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/170.lean",
+"decl": "Erdos170.erdos170",
+"slice": 0
+},
+{
+"id": "Erdos188.erdos_188",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/188.lean",
+"decl": "Erdos188.erdos_188",
+"slice": 1
+},
+{
+"id": "Erdos197.erdos_197",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/197.lean",
+"decl": "Erdos197.erdos_197",
+"slice": 0
+},
+{
+"id": "Erdos200.erdos_200",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/200.lean",
+"decl": "Erdos200.erdos_200",
+"slice": 1
+},
+{
+"id": "Erdos208.erdos_208.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/208.lean",
+"decl": "Erdos208.erdos_208.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos208.erdos_208.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/208.lean",
+"decl": "Erdos208.erdos_208.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos212.erdos_212",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/212.lean",
+"decl": "Erdos212.erdos_212",
+"slice": 0
+},
+{
+"id": "Erdos234.erdos_234",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/234.lean",
+"decl": "Erdos234.erdos_234",
+"slice": 1
+},
+{
+"id": "Erdos244.erdos_244",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/244.lean",
+"decl": "Erdos244.erdos_244",
+"slice": 0
+},
+{
+"id": "Erdos249.erdos_249",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/249.lean",
+"decl": "Erdos249.erdos_249",
+"slice": 1
+},
+{
+"id": "Erdos263.erdos_263.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/263.lean",
+"decl": "Erdos263.erdos_263.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos273.erdos_273",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/273.lean",
+"decl": "Erdos273.erdos_273",
+"slice": 1
+},
+{
+"id": "Erdos276.erdos_276",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/276.lean",
+"decl": "Erdos276.erdos_276",
+"slice": 0
+},
+{
+"id": "Erdos282.erdos_282",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/282.lean",
+"decl": "Erdos282.erdos_282",
+"slice": 1
+},
+{
+"id": "Erdos291.erdos_291.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/291.lean",
+"decl": "Erdos291.erdos_291.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos302.erdos_302.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/302.lean",
+"decl": "Erdos302.erdos_302.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos313.erdos_313",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/313.lean",
+"decl": "Erdos313.erdos_313",
+"slice": 0
+},
+{
+"id": "Erdos319.erdos_319",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/319.lean",
+"decl": "Erdos319.erdos_319",
+"slice": 1
+},
+{
+"id": "Erdos324.erdos_324",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/324.lean",
+"decl": "Erdos324.erdos_324",
+"slice": 0
+},
+{
+"id": "Erdos329.erdos_329",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/329.lean",
+"decl": "Erdos329.erdos_329",
+"slice": 1
+},
+{
+"id": "Erdos340.erdos_340",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/340.lean",
+"decl": "Erdos340.erdos_340",
+"slice": 0
+},
+{
+"id": "Erdos359.erdos_359.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/359.lean",
+"decl": "Erdos359.erdos_359.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos359.erdos_359.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/359.lean",
+"decl": "Erdos359.erdos_359.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos361.erdos_361",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/361.lean",
+"decl": "Erdos361.erdos_361",
+"slice": 1
+},
+{
+"id": "Erdos368.erdos_368.upper_bound",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/368.lean",
+"decl": "Erdos368.erdos_368.upper_bound",
+"slice": 0
+},
+{
+"id": "Erdos376.erdos_376",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/376.lean",
+"decl": "Erdos376.erdos_376",
+"slice": 1
+},
+{
+"id": "Erdos377.erdos_377",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/377.lean",
+"decl": "Erdos377.erdos_377",
+"slice": 0
+},
+{
+"id": "Erdos382.erdos_382.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/382.lean",
+"decl": "Erdos382.erdos_382.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos383.erdos_383",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/383.lean",
+"decl": "Erdos383.erdos_383",
+"slice": 0
+},
+{
+"id": "Erdos408.erdos_408.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/408.lean",
+"decl": "Erdos408.erdos_408.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos410.erdos_410",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/410.lean",
+"decl": "Erdos410.erdos_410",
+"slice": 0
+},
+{
+"id": "Erdos412.erdos_412",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/412.lean",
+"decl": "Erdos412.erdos_412",
+"slice": 1
+},
+{
+"id": "Erdos413.erdos_413.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/413.lean",
+"decl": "Erdos413.erdos_413.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos414.erdos_414",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/414.lean",
+"decl": "Erdos414.erdos_414",
+"slice": 1
+},
+{
+"id": "Erdos416.erdos_416.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/416.lean",
+"decl": "Erdos416.erdos_416.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos420.erdos_420.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/420.lean",
+"decl": "Erdos420.erdos_420.parts.iii",
+"slice": 1
+},
+{
+"id": "Erdos422.erdos_422",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/422.lean",
+"decl": "Erdos422.erdos_422",
+"slice": 0
+},
+{
+"id": "Erdos445.erdos_445",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/445.lean",
+"decl": "Erdos445.erdos_445",
+"slice": 1
+},
+{
+"id": "Erdos452.erdos_452",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/452.lean",
+"decl": "Erdos452.erdos_452",
+"slice": 0
+},
+{
+"id": "Erdos456.erdos_456.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/456.lean",
+"decl": "Erdos456.erdos_456.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos456.erdos_456.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/456.lean",
+"decl": "Erdos456.erdos_456.parts.iii",
+"slice": 0
+},
+{
+"id": "Erdos463.erdos_463",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/463.lean",
+"decl": "Erdos463.erdos_463",
+"slice": 1
+},
+{
+"id": "Erdos472.erdos_472",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/472.lean",
+"decl": "Erdos472.erdos_472",
+"slice": 0
+},
+{
+"id": "Erdos483.erdos_483",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/483.lean",
+"decl": "Erdos483.erdos_483",
+"slice": 1
+},
+{
+"id": "Erdos507.erdos_507.upper",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/507.lean",
+"decl": "Erdos507.erdos_507.upper",
+"slice": 0
+},
+{
+"id": "Erdos508.HadwigerNelsonProblem",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/508.lean",
+"decl": "Erdos508.HadwigerNelsonProblem",
+"slice": 1
+},
+{
+"id": "Erdos513.erdos_513",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/513.lean",
+"decl": "Erdos513.erdos_513",
+"slice": 0
+},
+{
+"id": "Erdos517.erdos_517",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/517.lean",
+"decl": "Erdos517.erdos_517",
+"slice": 1
+},
+{
+"id": "Erdos544.erdos_544.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/544.lean",
+"decl": "Erdos544.erdos_544.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos544.erdos_544.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/544.lean",
+"decl": "Erdos544.erdos_544.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos563.erdos_563",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/563.lean",
+"decl": "Erdos563.erdos_563",
+"slice": 0
+},
+{
+"id": "Erdos579.erdos_579",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/579.lean",
+"decl": "Erdos579.erdos_579",
+"slice": 1
+},
+{
+"id": "Erdos596.erdos_596",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/596.lean",
+"decl": "Erdos596.erdos_596",
+"slice": 0
+},
+{
+"id": "Erdos600.erdos_600.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/600.lean",
+"decl": "Erdos600.erdos_600.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos600.erdos_600.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/600.lean",
+"decl": "Erdos600.erdos_600.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos609.erdos_609",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/609.lean",
+"decl": "Erdos609.erdos_609",
+"slice": 1
+},
+{
+"id": "Erdos611.erdos_611.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/611.lean",
+"decl": "Erdos611.erdos_611.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos611.erdos_611.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/611.lean",
+"decl": "Erdos611.erdos_611.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos614.erdos_614",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/614.lean",
+"decl": "Erdos614.erdos_614",
+"slice": 0
+},
+{
+"id": "Erdos626.erdos_626.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/626.lean",
+"decl": "Erdos626.erdos_626.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos627.erdos_627",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/627.lean",
+"decl": "Erdos627.erdos_627",
+"slice": 0
+},
+{
+"id": "Erdos629.erdos_629",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/629.lean",
+"decl": "Erdos629.erdos_629",
+"slice": 1
+},
+{
+"id": "Erdos643.erdos_643.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/643.lean",
+"decl": "Erdos643.erdos_643.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos644.erdos_644.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/644.lean",
+"decl": "Erdos644.erdos_644.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos654.erdos_654.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/654.lean",
+"decl": "Erdos654.erdos_654.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos665.erdos_665",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/665.lean",
+"decl": "Erdos665.erdos_665",
+"slice": 1
+},
+{
+"id": "Erdos667.erdos_667",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/667.lean",
+"decl": "Erdos667.erdos_667",
+"slice": 0
+},
+{
+"id": "Erdos669.erdos_669.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/669.lean",
+"decl": "Erdos669.erdos_669.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos669.erdos_669.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/669.lean",
+"decl": "Erdos669.erdos_669.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos680.erdos_680.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/680.lean",
+"decl": "Erdos680.erdos_680.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos70.erdos_70",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/70.lean",
+"decl": "Erdos70.erdos_70",
+"slice": 0
+},
+{
+"id": "Erdos706.erdos_706",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/706.lean",
+"decl": "Erdos706.erdos_706",
+"slice": 1
+},
+{
+"id": "Erdos709.erdos_709",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/709.lean",
+"decl": "Erdos709.erdos_709",
+"slice": 0
+},
+{
+"id": "Erdos724.erdos_724",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/724.lean",
+"decl": "Erdos724.erdos_724",
+"slice": 1
+},
+{
+"id": "Erdos725.erdos_725",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/725.lean",
+"decl": "Erdos725.erdos_725",
+"slice": 0
+},
+{
+"id": "Erdos761.erdos_761.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/761.lean",
+"decl": "Erdos761.erdos_761.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos766.erdos_766.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/766.lean",
+"decl": "Erdos766.erdos_766.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos770.erdos_770.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/770.lean",
+"decl": "Erdos770.erdos_770.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos770.erdos_770.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/770.lean",
+"decl": "Erdos770.erdos_770.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos782.erdos_782.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/782.lean",
+"decl": "Erdos782.erdos_782.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos782.erdos_782.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/782.lean",
+"decl": "Erdos782.erdos_782.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos787.erdos_787",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/787.lean",
+"decl": "Erdos787.erdos_787",
+"slice": 1
+},
+{
+"id": "Erdos790.erdos_790.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/790.lean",
+"decl": "Erdos790.erdos_790.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos792.erdos_792",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/792.lean",
+"decl": "Erdos792.erdos_792",
+"slice": 1
+},
+{
+"id": "Erdos805.erdos_805.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/805.lean",
+"decl": "Erdos805.erdos_805.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos812.erdos_812.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/812.lean",
+"decl": "Erdos812.erdos_812.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos812.erdos_812.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/812.lean",
+"decl": "Erdos812.erdos_812.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos813.erdos_813",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/813.lean",
+"decl": "Erdos813.erdos_813",
+"slice": 1
+},
+{
+"id": "Erdos819.erdos_819",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/819.lean",
+"decl": "Erdos819.erdos_819",
+"slice": 0
+},
+{
+"id": "Erdos820.erdos_820",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/820.lean",
+"decl": "Erdos820.erdos_820",
+"slice": 1
+},
+{
+"id": "Erdos826.erdos_826",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/826.lean",
+"decl": "Erdos826.erdos_826",
+"slice": 0
+},
+{
+"id": "Erdos827.erdos_827",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/827.lean",
+"decl": "Erdos827.erdos_827",
+"slice": 1
+},
+{
+"id": "Erdos829.erdos_829",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/829.lean",
+"decl": "Erdos829.erdos_829",
+"slice": 0
+},
+{
+"id": "Erdos831.erdos_831",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/831.lean",
+"decl": "Erdos831.erdos_831",
+"slice": 1
+},
+{
+"id": "Erdos837.erdos_837",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/837.lean",
+"decl": "Erdos837.erdos_837",
+"slice": 0
+},
+{
+"id": "Erdos838.erdos_838.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/838.lean",
+"decl": "Erdos838.erdos_838.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos838.erdos_838.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/838.lean",
+"decl": "Erdos838.erdos_838.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos839.erdos_839.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/839.lean",
+"decl": "Erdos839.erdos_839.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos839.erdos_839.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/839.lean",
+"decl": "Erdos839.erdos_839.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos853.erdos_853.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/853.lean",
+"decl": "Erdos853.erdos_853.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos855.erdos_855",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/855.lean",
+"decl": "Erdos855.erdos_855",
+"slice": 0
+},
+{
+"id": "Erdos857.erdos_857",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/857.lean",
+"decl": "Erdos857.erdos_857",
+"slice": 1
+},
+{
+"id": "Erdos859.erdos_859",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/859.lean",
+"decl": "Erdos859.erdos_859",
+"slice": 0
+},
+{
+"id": "Erdos860.erdos_860",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/860.lean",
+"decl": "Erdos860.erdos_860",
+"slice": 1
+},
+{
+"id": "Erdos864.erdos_864",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/864.lean",
+"decl": "Erdos864.erdos_864",
+"slice": 0
+},
+{
+"id": "Erdos87.erdos_87.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/87.lean",
+"decl": "Erdos87.erdos_87.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos876.erdos_876.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/876.lean",
+"decl": "Erdos876.erdos_876.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos876.erdos_876.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/876.lean",
+"decl": "Erdos876.erdos_876.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos887.erdos_887.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/887.lean",
+"decl": "Erdos887.erdos_887.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos887.erdos_887.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/887.lean",
+"decl": "Erdos887.erdos_887.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos889.erdos_889",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/889.lean",
+"decl": "Erdos889.erdos_889",
+"slice": 0
+},
+{
+"id": "Erdos891.erdos_891",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/891.lean",
+"decl": "Erdos891.erdos_891",
+"slice": 1
+},
+{
+"id": "Erdos9.erdos_9",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/9.lean",
+"decl": "Erdos9.erdos_9",
+"slice": 0
+},
+{
+"id": "Erdos901.erdos_901",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/901.lean",
+"decl": "Erdos901.erdos_901",
+"slice": 1
+},
+{
+"id": "Erdos902.erdos_902",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/902.lean",
+"decl": "Erdos902.erdos_902",
+"slice": 0
+},
+{
+"id": "Erdos917.erdos_917.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/917.lean",
+"decl": "Erdos917.erdos_917.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos929.erdos_929.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/929.lean",
+"decl": "Erdos929.erdos_929.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos929.erdos_929.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/929.lean",
+"decl": "Erdos929.erdos_929.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos934.erdos_934",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/934.lean",
+"decl": "Erdos934.erdos_934",
+"slice": 0
+},
+{
+"id": "Erdos938.erdos_938",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/938.lean",
+"decl": "Erdos938.erdos_938",
+"slice": 1
+},
+{
+"id": "Erdos943.erdos_943",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/943.lean",
+"decl": "Erdos943.erdos_943",
+"slice": 0
+},
+{
+"id": "Erdos950.erdos_950.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/950.lean",
+"decl": "Erdos950.erdos_950.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos950.erdos_950.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/950.lean",
+"decl": "Erdos950.erdos_950.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos950.erdos_950.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/950.lean",
+"decl": "Erdos950.erdos_950.parts.iii",
+"slice": 1
+},
+{
+"id": "Erdos954.erdos_954",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/954.lean",
+"decl": "Erdos954.erdos_954",
+"slice": 0
+},
+{
+"id": "Erdos955.erdos_955",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/955.lean",
+"decl": "Erdos955.erdos_955",
+"slice": 1
+},
+{
+"id": "Erdos961.erdos_961",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/961.lean",
+"decl": "Erdos961.erdos_961",
+"slice": 0
+},
+{
+"id": "Erdos969.erdos_969",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/969.lean",
+"decl": "Erdos969.erdos_969",
+"slice": 1
+},
+{
+"id": "Erdos972.erdos_972",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/972.lean",
+"decl": "Erdos972.erdos_972",
+"slice": 0
+},
+{
+"id": "Erdos976.erdos_976",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/976.lean",
+"decl": "Erdos976.erdos_976",
+"slice": 1
+},
+{
+"id": "Erdos976.erdos_976.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/976.lean",
+"decl": "Erdos976.erdos_976.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos976.erdos_976.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/976.lean",
+"decl": "Erdos976.erdos_976.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos98.erdos_98",
+"source": "Erd\u0151s Problems",
+"difficulty": 59,
+"file": "FormalConjectures/ErdosProblems/98.lean",
+"decl": "Erdos98.erdos_98",
+"slice": 0
+},
+{
+"id": "ErdosUlamProblem.erdos_ulam_problem",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ErdosUlamProblem.lean",
+"decl": "ErdosUlamProblem.erdos_ulam_problem",
+"slice": 1
+},
+{
+"id": "EswarathasanLevineConjecture.eswarathasan_levine_harmonic_primes_infinite",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EswarathasanLevineConjecture.lean",
+"decl": "EswarathasanLevineConjecture.eswarathasan_levine_harmonic_primes_infinite",
+"slice": 0
+},
+{
+"id": "EulerBrick.four_dim_euler_brick_existence",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+"decl": "EulerBrick.four_dim_euler_brick_existence",
+"slice": 1
+},
+{
+"id": "EulerBrick.n_dim_euler_brick_existence",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+"decl": "EulerBrick.n_dim_euler_brick_existence",
+"slice": 0
+},
+{
+"id": "Exponentials.four_exponentials_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Exponentials.lean",
+"decl": "Exponentials.four_exponentials_conjecture",
+"slice": 1
+},
+{
+"id": "Exponentials.two_pow_three_pow_transcendental",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Exponentials.lean",
+"decl": "Exponentials.two_pow_three_pow_transcendental",
+"slice": 0
+},
+{
+"id": "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean",
+"decl": "FiniteLocallyFreeGroupSchemeExponent.optimal_exponent",
+"slice": 1
+},
+{
+"id": "GapConjecture.gap_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/GapConjecture.lean",
+"decl": "GapConjecture.gap_conjecture",
+"slice": 0
+},
+{
+"id": "GaussCircleProblem.error_isBigO",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/GaussCircleProblem.lean",
+"decl": "GaussCircleProblem.error_isBigO",
+"slice": 1
+},
+{
+"id": "Green16.green_16",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/16.lean",
+"decl": "Green16.green_16",
+"slice": 0
+},
+{
+"id": "Green16.zhao_question",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/16.lean",
+"decl": "Green16.zhao_question",
+"slice": 1
+},
+{
+"id": "Green17.green_17.parts.i",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/17.lean",
+"decl": "Green17.green_17.parts.i",
+"slice": 0
+},
+{
+"id": "Green17.green_17.parts.ii",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/17.lean",
+"decl": "Green17.green_17.parts.ii",
+"slice": 1
+},
+{
+"id": "Green18.green_18",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/18.lean",
+"decl": "Green18.green_18",
+"slice": 0
+},
+{
+"id": "Green2.green_2",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/2.lean",
+"decl": "Green2.green_2",
+"slice": 1
+},
+{
+"id": "Green21.green_21",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/21.lean",
+"decl": "Green21.green_21",
+"slice": 0
+},
+{
+"id": "Green22.green_22",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/22.lean",
+"decl": "Green22.green_22",
+"slice": 1
+},
+{
+"id": "Green27.green_27.upper",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/27.lean",
+"decl": "Green27.green_27.upper",
+"slice": 0
+},
+{
+"id": "Green31.green_31.lower",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/31.lean",
+"decl": "Green31.green_31.lower",
+"slice": 1
+},
+{
+"id": "Green33.green_33",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/33.lean",
+"decl": "Green33.green_33",
+"slice": 0
+},
+{
+"id": "Green37.green_37",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/37.lean",
+"decl": "Green37.green_37",
+"slice": 1
+},
+{
+"id": "Green37.green_37_asymptotic",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/37.lean",
+"decl": "Green37.green_37_asymptotic",
+"slice": 0
+},
+{
+"id": "Green37.green_37_theta",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/37.lean",
+"decl": "Green37.green_37_theta",
+"slice": 1
+},
+{
+"id": "Green38.green_38.upper",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/38.lean",
+"decl": "Green38.green_38.upper",
+"slice": 0
+},
+{
+"id": "Green39.green_39",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/39.lean",
+"decl": "Green39.green_39",
+"slice": 1
+},
+{
+"id": "Green4.green_4",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/4.lean",
+"decl": "Green4.green_4",
+"slice": 0
+},
+{
+"id": "Green45.green_45",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/45.lean",
+"decl": "Green45.green_45",
+"slice": 1
+},
+{
+"id": "Green46.green_46.improve_lower",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/46.lean",
+"decl": "Green46.green_46.improve_lower",
+"slice": 0
+},
+{
+"id": "Green46.green_46.improve_upper_conjectured",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/46.lean",
+"decl": "Green46.green_46.improve_upper_conjectured",
+"slice": 1
+},
+{
+"id": "Green5.green_5",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/5.lean",
+"decl": "Green5.green_5",
+"slice": 0
+},
+{
+"id": "Green50.green_50",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/50.lean",
+"decl": "Green50.green_50",
+"slice": 1
+},
+{
+"id": "Green52.green_52",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/52.lean",
+"decl": "Green52.green_52",
+"slice": 0
+},
+{
+"id": "Green58.green_58",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/58.lean",
+"decl": "Green58.green_58",
+"slice": 1
+},
+{
+"id": "Green59.green_59",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/59.lean",
+"decl": "Green59.green_59",
+"slice": 0
+},
+{
+"id": "Green60.green_60",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/60.lean",
+"decl": "Green60.green_60",
+"slice": 1
+},
+{
+"id": "Green68.green_68",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/68.lean",
+"decl": "Green68.green_68",
+"slice": 0
+},
+{
+"id": "Green69.green_69",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/69.lean",
+"decl": "Green69.green_69",
+"slice": 1
+},
+{
+"id": "Green76.green_76",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/76.lean",
+"decl": "Green76.green_76",
+"slice": 0
+},
+{
+"id": "Green87.green_87.asymptotic",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/87.lean",
+"decl": "Green87.green_87.asymptotic",
+"slice": 1
+},
+{
+"id": "Green87.green_87.decreasing",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/87.lean",
+"decl": "Green87.green_87.decreasing",
+"slice": 0
+},
+{
+"id": "Green88.green_88",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/88.lean",
+"decl": "Green88.green_88",
+"slice": 1
+},
+{
+"id": "Green9.green_9_ii",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/9.lean",
+"decl": "Green9.green_9_ii",
+"slice": 0
+},
+{
+"id": "Green9.green_9_iii",
+"source": "Green's 100 Open Problems",
+"difficulty": 59,
+"file": "FormalConjectures/GreensOpenProblems/9.lean",
+"decl": "Green9.green_9_iii",
+"slice": 1
+},
+{
+"id": "GyarfasSumnerConjecture.gyarfas_sumner_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean",
+"decl": "GyarfasSumnerConjecture.gyarfas_sumner_conjecture",
+"slice": 0
+},
+{
+"id": "HasseWeil.exists_hasAnalyticContinuation",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/HasseWeil.lean",
+"decl": "HasseWeil.exists_hasAnalyticContinuation",
+"slice": 1
+},
+{
+"id": "HasseWeil.exists_hasMeromorphicContinuation",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/HasseWeil.lean",
+"decl": "HasseWeil.exists_hasMeromorphicContinuation",
+"slice": 0
+},
+{
+"id": "Homogeneous.countablyMonolithicSpace_card_lt",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/Homogenous.lean",
+"decl": "Homogeneous.countablyMonolithicSpace_card_lt",
+"slice": 1
+},
+{
+"id": "Homogeneous.firstCountableTopology_of_countablyMonolithicSpace",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/Homogenous.lean",
+"decl": "Homogeneous.firstCountableTopology_of_countablyMonolithicSpace",
+"slice": 0
+},
+{
+"id": "Homogeneous.homogeneousSpace_exists_inj_tendsto",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/Homogenous.lean",
+"decl": "Homogeneous.homogeneousSpace_exists_inj_tendsto",
+"slice": 1
+},
+{
+"id": "Homogeneous.homogeneousSpace_exists_surjective",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/Homogenous.lean",
+"decl": "Homogeneous.homogeneousSpace_exists_surjective",
+"slice": 0
+},
+{
+"id": "Homogeneous.monolithicSpace_exists_nhds_generated_countable",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/Homogenous.lean",
+"decl": "Homogeneous.monolithicSpace_exists_nhds_generated_countable",
+"slice": 1
+},
+{
+"id": "HopfAlgebraCohomology.cohomology_finite",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean",
+"decl": "HopfAlgebraCohomology.cohomology_finite",
+"slice": 0
+},
+{
+"id": "InscribedSquare.inscribed_rectangle_problem",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/InscribedSquare.lean",
+"decl": "InscribedSquare.inscribed_rectangle_problem",
+"slice": 1
+},
+{
+"id": "Kourovka.1.74.kourovka_1_74",
+"source": "Kourovka Notebook",
+"difficulty": 59,
+"file": "FormalConjectures/Kourovka/1_74.lean",
+"decl": "Kourovka.\u00ab1.74\u00bb.kourovka_1_74",
+"slice": 0
+},
+{
+"id": "Kourovka.8.8.kourovka_8_8b",
+"source": "Kourovka Notebook",
+"difficulty": 59,
+"file": "FormalConjectures/Kourovka/8_8.lean",
+"decl": "Kourovka.\u00ab8.8\u00bb.kourovka_8_8b",
+"slice": 1
+},
+{
+"id": "KummerVandiver.kummer_vandiver",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/KummerVandiver.lean",
+"decl": "KummerVandiver.kummer_vandiver",
+"slice": 0
+},
+{
+"id": "Lemoine.lemoine_conjecture_extension",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Lemoine.lean",
+"decl": "Lemoine.lemoine_conjecture_extension",
+"slice": 1
+},
+{
+"id": "LocalUniformization.local_uniformization",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/LocalUniformization.lean",
+"decl": "LocalUniformization.local_uniformization",
+"slice": 0
+},
+{
+"id": "MagicSquares.exists_semi_magic_square_cubes",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/MagicSquares.lean",
+"decl": "MagicSquares.exists_semi_magic_square_cubes",
+"slice": 1
+},
+{
+"id": "Mandelbrot.density_of_hyperbolicity",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+"decl": "Mandelbrot.density_of_hyperbolicity",
+"slice": 0
+},
+{
+"id": "Mandelbrot.volume_frontier_multibrotSet_eq_zero",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+"decl": "Mandelbrot.volume_frontier_multibrotSet_eq_zero",
+"slice": 1
+},
+{
+"id": "Margulis.conjecture_1_1",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
+"decl": "Margulis.conjecture_1_1",
+"slice": 0
+},
+{
+"id": "MathOverflow434111.restricted_prime_number_theorem",
+"source": "MathOverflow",
+"difficulty": 59,
+"file": "FormalConjectures/Mathoverflow/434111.lean",
+"decl": "MathOverflow434111.restricted_prime_number_theorem",
+"slice": 1
+},
+{
+"id": "Mathoverflow21003.mathoverflow_21003",
+"source": "MathOverflow",
+"difficulty": 59,
+"file": "FormalConjectures/Mathoverflow/21003.lean",
+"decl": "Mathoverflow21003.mathoverflow_21003",
+"slice": 0
+},
+{
+"id": "Mathoverflow34145.rectangles_cover_unit_square",
+"source": "MathOverflow",
+"difficulty": 59,
+"file": "FormalConjectures/Mathoverflow/34145.lean",
+"decl": "Mathoverflow34145.rectangles_cover_unit_square",
+"slice": 1
+},
+{
+"id": "Mathoverflow34145.rectangles_pack_unit_square",
+"source": "MathOverflow",
+"difficulty": 59,
+"file": "FormalConjectures/Mathoverflow/34145.lean",
+"decl": "Mathoverflow34145.rectangles_pack_unit_square",
+"slice": 0
+},
+{
+"id": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/MaximalPrimeGap.lean",
+"decl": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture",
+"slice": 1
+},
+{
+"id": "MoserWorm.convex_mosers_worm_problem",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/MoserWorm.lean",
+"decl": "MoserWorm.convex_mosers_worm_problem",
+"slice": 0
+},
+{
+"id": "MoserWorm.mosers_worm_problem",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/MoserWorm.lean",
+"decl": "MoserWorm.mosers_worm_problem",
+"slice": 1
+},
+{
+"id": "MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/MultivariableMahlerMeasure.lean",
+"decl": "MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture",
+"slice": 0
+},
+{
+"id": "NowhereDenseSpectralSet.exists_nowhereDense_spectralSet",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean",
+"decl": "NowhereDenseSpectralSet.exists_nowhereDense_spectralSet",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem13.mutuallyUnbiasedBases",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/13.lean",
+"decl": "OpenQuantumProblem13.mutuallyUnbiasedBases",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim10",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/13.lean",
+"decl": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim10",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim12",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/13.lean",
+"decl": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim12",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim14",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/13.lean",
+"decl": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim14",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim15",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/13.lean",
+"decl": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim15",
+"slice": 0
+},
+{
+"id": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim6",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/13.lean",
+"decl": "OpenQuantumProblem13.mutuallyUnbiasedBases_dim6",
+"slice": 1
+},
+{
+"id": "OpenQuantumProblem35.oqp_35",
+"source": "Open Quantum Problems",
+"difficulty": 59,
+"file": "FormalConjectures/OpenQuantumProblems/35.lean",
+"decl": "OpenQuantumProblem35.oqp_35",
+"slice": 0
+},
+{
+"id": "PebblingNumberConjecture.pebbling_number_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/PebblingNumberConjecture.lean",
+"decl": "PebblingNumberConjecture.pebbling_number_conjecture",
+"slice": 1
+},
+{
+"id": "PfisterPythagorasNumber.pfister_problem",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/PfisterPythagorasNumber.lean",
+"decl": "PfisterPythagorasNumber.pfister_problem",
+"slice": 0
+},
+{
+"id": "PrimeTriplets.prime_triplets",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/PrimeTriplets.lean",
+"decl": "PrimeTriplets.prime_triplets",
+"slice": 1
+},
+{
+"id": "PrimeTuplesConjecture.prime_tuples_conjecture",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/PrimeTuples.lean",
+"decl": "PrimeTuplesConjecture.prime_tuples_conjecture",
+"slice": 0
+},
+{
+"id": "ProthPrime.infinitely_many_proth_primes_multiplier_three",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ProthPrime.lean",
+"decl": "ProthPrime.infinitely_many_proth_primes_multiplier_three",
+"slice": 1
+},
+{
+"id": "PudlakFiniteDomain.np_inter_conp_no_complete_language",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/PudlakFiniteDomainConjectures.lean",
+"decl": "PudlakFiniteDomain.np_inter_conp_no_complete_language",
+"slice": 0
+},
+{
+"id": "PudlakFiniteDomain.sat_no_p_optimal_proof_system",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/PudlakFiniteDomainConjectures.lean",
+"decl": "PudlakFiniteDomain.sat_no_p_optimal_proof_system",
+"slice": 1
+},
+{
+"id": "RationalDistanceProblem.rational_distance_problem",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/RationalDistanceProblem.lean",
+"decl": "RationalDistanceProblem.rational_distance_problem",
+"slice": 0
+},
+{
+"id": "ReedOmegaDeltaChi.reed_conjecture_-_6_-_2",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/ReedOmegaDeltaChi.lean",
+"decl": "ReedOmegaDeltaChi.reed_conjecture_\u0394_6_\u03c9_2",
+"slice": 1
+},
+{
+"id": "RiemannZetaMoments.moment_isEquiv",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+"decl": "RiemannZetaMoments.moment_isEquiv",
+"slice": 0
+},
+{
+"id": "RiemannZetaMoments.moment_isEquiv-115",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+"decl": "RiemannZetaMoments.moment_isEquiv\u2084",
+"slice": 1
+},
+{
+"id": "RiemannZetaMoments.moment_isEquiv-122",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+"decl": "RiemannZetaMoments.moment_isEquiv\u2096",
+"slice": 0
+},
+{
+"id": "RowlandSequence.rowland_generates_all_odd_primes",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/RowlandSequence.lean",
+"decl": "RowlandSequence.rowland_generates_all_odd_primes",
+"slice": 1
+},
+{
+"id": "RudinsConjecture.rudins_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+"decl": "RudinsConjecture.rudins_conjecture",
+"slice": 0
+},
+{
+"id": "Schanuel.schanuel_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Schanuel.lean",
+"decl": "Schanuel.schanuel_conjecture",
+"slice": 1
+},
+{
+"id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean",
+"decl": "SerreMultiplicityConjectures.intersectionMultiplicity_pos",
+"slice": 0
+},
+{
+"id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean",
+"decl": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient",
+"slice": 1
+},
+{
+"id": "SerreUniformity.serre_uniformity",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/SerreUniformity.lean",
+"decl": "SerreUniformity.serre_uniformity",
+"slice": 0
+},
+{
+"id": "Singmaster.singmaster",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Singmaster.lean",
+"decl": "Singmaster.singmaster",
+"slice": 1
+},
+{
+"id": "SkewesNumber.skewes_number",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SkewesNumber.lean",
+"decl": "SkewesNumber.skewes_number",
+"slice": 0
+},
+{
+"id": "SmallCohenMacaulayModules.exists_isSmallCohenMacaulay",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SmallCohenMacaulayModules.lean",
+"decl": "SmallCohenMacaulayModules.exists_isSmallCohenMacaulay",
+"slice": 1
+},
+{
+"id": "SmithNumber.infinite_smith_brothers",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SmithNumber.lean",
+"decl": "SmithNumber.infinite_smith_brothers",
+"slice": 0
+},
+{
+"id": "SparseRuler.wichmann_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SparseRuler.lean",
+"decl": "SparseRuler.wichmann_conjecture",
+"slice": 1
+},
+{
+"id": "SpectralSetProduct.isSpectral_right_of_product_of_convexBody",
+"source": "arXiv papers",
+"difficulty": 59,
+"file": "FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean",
+"decl": "SpectralSetProduct.isSpectral_right_of_product_of_convexBody",
+"slice": 0
+},
+{
+"id": "SquarePacking.least_eleven_square_packing_in_square",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+"decl": "SquarePacking.least_eleven_square_packing_in_square",
+"slice": 1
+},
+{
+"id": "SquarePacking.least_fifteen_circle_packing_in_circle",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+"decl": "SquarePacking.least_fifteen_circle_packing_in_circle",
+"slice": 0
+},
+{
+"id": "SquarePacking.least_seventeen_square_packing_in_square",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+"decl": "SquarePacking.least_seventeen_square_packing_in_square",
+"slice": 1
+},
+{
+"id": "SquarePacking.least_twenty_one_circle_packing_in_square",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+"decl": "SquarePacking.least_twenty_one_circle_packing_in_square",
+"slice": 0
+},
+{
+"id": "SymbolLengthMilnorKTheory.symbol_length_problem",
+"source": "Other",
+"difficulty": 59,
+"file": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
+"decl": "SymbolLengthMilnorKTheory.symbol_length_problem",
+"slice": 1
+},
+{
+"id": "TarskiExponentialFunctionProblem.tarski_exponential_function_problem",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean",
+"decl": "TarskiExponentialFunctionProblem.tarski_exponential_function_problem",
+"slice": 0
+},
+{
+"id": "ThabitNumber.exists_thabit_amicable_exponent_gt_seven",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/ThabitNumber.lean",
+"decl": "ThabitNumber.exists_thabit_amicable_exponent_gt_seven",
+"slice": 1
+},
+{
+"id": "Toronto.DiscreteTopology.of_t2_of_torontoSpace",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Toronto.lean",
+"decl": "Toronto.DiscreteTopology.of_t2_of_torontoSpace",
+"slice": 0
+},
+{
+"id": "Transcendental.transcendental_gamma_one_div",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/Transcendental.lean",
+"decl": "Transcendental.transcendental_gamma_one_div",
+"slice": 1
+},
+{
+"id": "VaughtConjecture.vaught_conjecture",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/VaughtConjecture.lean",
+"decl": "VaughtConjecture.vaught_conjecture",
+"slice": 0
+},
+{
+"id": "WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyFirstCountable_of_countableSouslinNumber",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/WeaklyFirstCountable.lean",
+"decl": "WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyFirstCountable_of_countableSouslinNumber",
+"slice": 1
+},
+{
+"id": "WeaklyFirstCountable.existsWeaklyFirstCountableCompactBig",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/WeaklyFirstCountable.lean",
+"decl": "WeaklyFirstCountable.existsWeaklyFirstCountableCompactBig",
+"slice": 0
+},
+{
+"id": "WeaklyFirstCountable.existsWeaklyFirstCountableCompactNotFirstCountable",
+"source": "Papers",
+"difficulty": 59,
+"file": "FormalConjectures/Paper/WeaklyFirstCountable.lean",
+"decl": "WeaklyFirstCountable.existsWeaklyFirstCountableCompactNotFirstCountable",
+"slice": 1
+},
+{
+"id": "WieferichMirimanoffPrime.exists_isWieferichPrime_and_isMirimanoffPrime",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/WieferichMirimanoffPrime.lean",
+"decl": "WieferichMirimanoffPrime.exists_isWieferichPrime_and_isMirimanoffPrime",
+"slice": 0
+},
+{
+"id": "WieferichPrime.infinite_isWieferichPrimeBase",
+"source": "Wikipedia",
+"difficulty": 59,
+"file": "FormalConjectures/Wikipedia/WieferichPrime.lean",
+"decl": "WieferichPrime.infinite_isWieferichPrimeBase",
+"slice": 1
+},
+{
+"id": "Arxiv.id2303_01089.conjecture_1_3",
+"source": "arXiv papers",
+"difficulty": 60,
+"file": "FormalConjectures/Arxiv/2303.01089/FurstenbergTimesPTimesQ.lean",
+"decl": "Arxiv.id2303_01089.conjecture_1_3",
+"slice": 0
+},
+{
+"id": "Arxiv.math.0110202.banach_mazur_rotation_problem",
+"source": "arXiv papers",
+"difficulty": 60,
+"file": "FormalConjectures/Arxiv/math.0110202/BanachMazurRotation.lean",
+"decl": "Arxiv.\u00abmath.0110202\u00bb.banach_mazur_rotation_problem",
+"slice": 1
+},
+{
+"id": "Arxiv.math.0703548.projective_module_isStablyFree",
+"source": "arXiv papers",
+"difficulty": 60,
+"file": "FormalConjectures/Arxiv/math.0703548/FarrellJonesConsequences.lean",
+"decl": "Arxiv.\u00abmath.0703548\u00bb.projective_module_isStablyFree",
+"slice": 0
+},
+{
+"id": "BeaverMathOlympiad.beaver_math_olympiad_problem_1",
+"source": "Other",
+"difficulty": 60,
+"file": "FormalConjectures/Other/BeaverMathOlympiad.lean",
+"decl": "BeaverMathOlympiad.beaver_math_olympiad_problem_1",
+"slice": 1
+},
+{
+"id": "BeaverMathOlympiad.beaver_math_olympiad_problem_5",
+"source": "Other",
+"difficulty": 60,
+"file": "FormalConjectures/Other/BeaverMathOlympiad.lean",
+"decl": "BeaverMathOlympiad.beaver_math_olympiad_problem_5",
+"slice": 0
+},
+{
+"id": "BeaverMathOlympiad.beaver_math_olympiad_problem_8",
+"source": "Other",
+"difficulty": 60,
+"file": "FormalConjectures/Other/BeaverMathOlympiad.lean",
+"decl": "BeaverMathOlympiad.beaver_math_olympiad_problem_8",
+"slice": 1
+},
+{
+"id": "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture",
+"source": "Wikipedia",
+"difficulty": 60,
+"file": "FormalConjectures/Wikipedia/CohenLenstraHeuristics.lean",
+"decl": "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture",
+"slice": 0
+},
+{
+"id": "CohenLenstraHeuristics.cohen_lenstra_real_quadratic_p_sylow_conjecture",
+"source": "Wikipedia",
+"difficulty": 60,
+"file": "FormalConjectures/Wikipedia/CohenLenstraHeuristics.lean",
+"decl": "CohenLenstraHeuristics.cohen_lenstra_real_quadratic_p_sylow_conjecture",
+"slice": 1
+},
+{
+"id": "Erdos1004.erdos_1004",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1004.lean",
+"decl": "Erdos1004.erdos_1004",
+"slice": 0
+},
+{
+"id": "Erdos1030.erdos_1030",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1030.lean",
+"decl": "Erdos1030.erdos_1030",
+"slice": 1
+},
+{
+"id": "Erdos1035.erdos_1035",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1035.lean",
+"decl": "Erdos1035.erdos_1035",
+"slice": 0
+},
+{
+"id": "Erdos1060.erdos_1060.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1060.lean",
+"decl": "Erdos1060.erdos_1060.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1060.erdos_1060.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1060.lean",
+"decl": "Erdos1060.erdos_1060.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos1070.erdos_1070.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1070.lean",
+"decl": "Erdos1070.erdos_1070.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1100.erdos_1100.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1100.lean",
+"decl": "Erdos1100.erdos_1100.parts.iii",
+"slice": 0
+},
+{
+"id": "Erdos1132.erdos_1132.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1132.lean",
+"decl": "Erdos1132.erdos_1132.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos1137.erdos_1137",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1137.lean",
+"decl": "Erdos1137.erdos_1137",
+"slice": 0
+},
+{
+"id": "Erdos1159.erdos_1159",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1159.lean",
+"decl": "Erdos1159.erdos_1159",
+"slice": 1
+},
+{
+"id": "Erdos1167.erdos_1167",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1167.lean",
+"decl": "Erdos1167.erdos_1167",
+"slice": 0
+},
+{
+"id": "Erdos1174.erdos_1174.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1174.lean",
+"decl": "Erdos1174.erdos_1174.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1174.erdos_1174.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1174.lean",
+"decl": "Erdos1174.erdos_1174.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos1176.erdos_1176",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1176.lean",
+"decl": "Erdos1176.erdos_1176",
+"slice": 1
+},
+{
+"id": "Erdos1183.erdos_1183.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1183.lean",
+"decl": "Erdos1183.erdos_1183.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos1183.erdos_1183.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1183.lean",
+"decl": "Erdos1183.erdos_1183.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos1189.erdos_1189.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1189.lean",
+"decl": "Erdos1189.erdos_1189.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos1194.erdos_1194",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1194.lean",
+"decl": "Erdos1194.erdos_1194",
+"slice": 1
+},
+{
+"id": "Erdos1209.erdos_1209.parts.iii.b",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1209.lean",
+"decl": "Erdos1209.erdos_1209.parts.iii.b",
+"slice": 0
+},
+{
+"id": "Erdos1209.erdos_1209.parts.iii.c",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1209.lean",
+"decl": "Erdos1209.erdos_1209.parts.iii.c",
+"slice": 1
+},
+{
+"id": "Erdos1209.erdos_1209.parts.iii.d",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1209.lean",
+"decl": "Erdos1209.erdos_1209.parts.iii.d",
+"slice": 0
+},
+{
+"id": "Erdos1210.erdos_1210",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/1210.lean",
+"decl": "Erdos1210.erdos_1210",
+"slice": 1
+},
+{
+"id": "Erdos160.erdos_160.better_lower",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/160.lean",
+"decl": "Erdos160.erdos_160.better_lower",
+"slice": 0
+},
+{
+"id": "Erdos168.erdos_168.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/168.lean",
+"decl": "Erdos168.erdos_168.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos217.erdos_217",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/217.lean",
+"decl": "Erdos217.erdos_217",
+"slice": 0
+},
+{
+"id": "Erdos236.erdos_236",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/236.lean",
+"decl": "Erdos236.erdos_236",
+"slice": 1
+},
+{
+"id": "Erdos25.erdos_25",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/25.lean",
+"decl": "Erdos25.erdos_25",
+"slice": 0
+},
+{
+"id": "Erdos272.erdos_272",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/272.lean",
+"decl": "Erdos272.erdos_272",
+"slice": 1
+},
+{
+"id": "Erdos274.erdos_274",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/274.lean",
+"decl": "Erdos274.erdos_274",
+"slice": 0
+},
+{
+"id": "Erdos274.herzog_schonheim",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/274.lean",
+"decl": "Erdos274.herzog_schonheim",
+"slice": 1
+},
+{
+"id": "Erdos288.erdos_288",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/288.lean",
+"decl": "Erdos288.erdos_288",
+"slice": 0
+},
+{
+"id": "Erdos311.erdos_311",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/311.lean",
+"decl": "Erdos311.erdos_311",
+"slice": 1
+},
+{
+"id": "Erdos321.erdos_321",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/321.lean",
+"decl": "Erdos321.erdos_321",
+"slice": 0
+},
+{
+"id": "Erdos33.erdos_33",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/33.lean",
+"decl": "Erdos33.erdos_33",
+"slice": 1
+},
+{
+"id": "Erdos349.erdos_349",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/349.lean",
+"decl": "Erdos349.erdos_349",
+"slice": 0
+},
+{
+"id": "Erdos36.erdos_36",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/36.lean",
+"decl": "Erdos36.erdos_36",
+"slice": 1
+},
+{
+"id": "Erdos365.erdos_365.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/365.lean",
+"decl": "Erdos365.erdos_365.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos367.erdos_367.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/367.lean",
+"decl": "Erdos367.erdos_367.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos409.erdos_409.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos409.erdos_409.parts.i.isTheta",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.parts.i.isTheta",
+"slice": 1
+},
+{
+"id": "Erdos409.erdos_409.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos409.erdos_409.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/409.lean",
+"decl": "Erdos409.erdos_409.parts.iii",
+"slice": 1
+},
+{
+"id": "Erdos425.erdos_425.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/425.lean",
+"decl": "Erdos425.erdos_425.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos456.erdos_456.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/456.lean",
+"decl": "Erdos456.erdos_456.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos478.erdos_478",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/478.lean",
+"decl": "Erdos478.erdos_478",
+"slice": 0
+},
+{
+"id": "Erdos51.erdos_51",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/51.lean",
+"decl": "Erdos51.erdos_51",
+"slice": 1
+},
+{
+"id": "Erdos539.erdos_539",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/539.lean",
+"decl": "Erdos539.erdos_539",
+"slice": 0
+},
+{
+"id": "Erdos568.erdos_568",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/568.lean",
+"decl": "Erdos568.erdos_568",
+"slice": 1
+},
+{
+"id": "Erdos598.erdos_598",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/598.lean",
+"decl": "Erdos598.erdos_598",
+"slice": 0
+},
+{
+"id": "Erdos60.erdos_60",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/60.lean",
+"decl": "Erdos60.erdos_60",
+"slice": 1
+},
+{
+"id": "Erdos616.erdos_616",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/616.lean",
+"decl": "Erdos616.erdos_616",
+"slice": 0
+},
+{
+"id": "Erdos623.erdos_623",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/623.lean",
+"decl": "Erdos623.erdos_623",
+"slice": 1
+},
+{
+"id": "Erdos657.erdos_657",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/657.lean",
+"decl": "Erdos657.erdos_657",
+"slice": 0
+},
+{
+"id": "Erdos660.erdos_660",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/660.lean",
+"decl": "Erdos660.erdos_660",
+"slice": 1
+},
+{
+"id": "Erdos663.erdos_663",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/663.lean",
+"decl": "Erdos663.erdos_663",
+"slice": 0
+},
+{
+"id": "Erdos668.erdos_668.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/668.lean",
+"decl": "Erdos668.erdos_668.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos675.erdos_675.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/675.lean",
+"decl": "Erdos675.erdos_675.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos679.erdos_679.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/679.lean",
+"decl": "Erdos679.erdos_679.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos683.erdos_683",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/683.lean",
+"decl": "Erdos683.erdos_683",
+"slice": 0
+},
+{
+"id": "Erdos685.erdos_685.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/685.lean",
+"decl": "Erdos685.erdos_685.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos700.erdos_700.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/700.lean",
+"decl": "Erdos700.erdos_700.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos704.erdos_704.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/704.lean",
+"decl": "Erdos704.erdos_704.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos727.erdos_727",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/727.lean",
+"decl": "Erdos727.erdos_727",
+"slice": 0
+},
+{
+"id": "Erdos731.erdos_731",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/731.lean",
+"decl": "Erdos731.erdos_731",
+"slice": 1
+},
+{
+"id": "Erdos734.erdos_734",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/734.lean",
+"decl": "Erdos734.erdos_734",
+"slice": 0
+},
+{
+"id": "Erdos739.erdos_739",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/739.lean",
+"decl": "Erdos739.erdos_739",
+"slice": 1
+},
+{
+"id": "Erdos757.erdos_757",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/757.lean",
+"decl": "Erdos757.erdos_757",
+"slice": 0
+},
+{
+"id": "Erdos854.erdos_854.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/854.lean",
+"decl": "Erdos854.erdos_854.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos854.erdos_854.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/854.lean",
+"decl": "Erdos854.erdos_854.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos873.erdos_873",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/873.lean",
+"decl": "Erdos873.erdos_873",
+"slice": 1
+},
+{
+"id": "Erdos875.erdos_875",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/875.lean",
+"decl": "Erdos875.erdos_875",
+"slice": 0
+},
+{
+"id": "Erdos878.erdos_878.parts.vi",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/878.lean",
+"decl": "Erdos878.erdos_878.parts.vi",
+"slice": 1
+},
+{
+"id": "Erdos91.erdos_91",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/91.lean",
+"decl": "Erdos91.erdos_91",
+"slice": 0
+},
+{
+"id": "Erdos911.erdos_911",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/911.lean",
+"decl": "Erdos911.erdos_911",
+"slice": 1
+},
+{
+"id": "Erdos918.erdos_918.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/918.lean",
+"decl": "Erdos918.erdos_918.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos918.erdos_918.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/918.lean",
+"decl": "Erdos918.erdos_918.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos962.erdos_962",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/962.lean",
+"decl": "Erdos962.erdos_962",
+"slice": 0
+},
+{
+"id": "Erdos971.erdos_971",
+"source": "Erd\u0151s Problems",
+"difficulty": 60,
+"file": "FormalConjectures/ErdosProblems/971.lean",
+"decl": "Erdos971.erdos_971",
+"slice": 1
+},
+{
+"id": "FusibleNumber.conj_7_1",
+"source": "Papers",
+"difficulty": 60,
+"file": "FormalConjectures/Paper/FusibleNumber.lean",
+"decl": "FusibleNumber.conj_7_1",
+"slice": 0
+},
+{
+"id": "Green12.green_12",
+"source": "Green's 100 Open Problems",
+"difficulty": 60,
+"file": "FormalConjectures/GreensOpenProblems/12.lean",
+"decl": "Green12.green_12",
+"slice": 1
+},
+{
+"id": "Green25.green_25.lower",
+"source": "Green's 100 Open Problems",
+"difficulty": 60,
+"file": "FormalConjectures/GreensOpenProblems/25.lean",
+"decl": "Green25.green_25.lower",
+"slice": 0
+},
+{
+"id": "Green29.green_29",
+"source": "Green's 100 Open Problems",
+"difficulty": 60,
+"file": "FormalConjectures/GreensOpenProblems/29.lean",
+"decl": "Green29.green_29",
+"slice": 1
+},
+{
+"id": "Green36.green_36",
+"source": "Green's 100 Open Problems",
+"difficulty": 60,
+"file": "FormalConjectures/GreensOpenProblems/36.lean",
+"decl": "Green36.green_36",
+"slice": 0
+},
+{
+"id": "Green53.green_53",
+"source": "Green's 100 Open Problems",
+"difficulty": 60,
+"file": "FormalConjectures/GreensOpenProblems/53.lean",
+"decl": "Green53.green_53",
+"slice": 1
+},
+{
+"id": "MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture",
+"source": "Wikipedia",
+"difficulty": 60,
+"file": "FormalConjectures/Wikipedia/MontgomeryPairCorrelationConjecture.lean",
+"decl": "MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture",
+"slice": 0
+},
+{
+"id": "WallSunSun.infinite_isWallSunSunPrime_of_disc_eq",
+"source": "Wikipedia",
+"difficulty": 60,
+"file": "FormalConjectures/Wikipedia/WallSunSun.lean",
+"decl": "WallSunSun.infinite_isWallSunSunPrime_of_disc_eq",
+"slice": 1
+},
+{
+"id": "EisenbudGreenHarris.eisenbud_green_harris",
+"source": "Papers",
+"difficulty": 61,
+"file": "FormalConjectures/Paper/EisenbudGreenHarris.lean",
+"decl": "EisenbudGreenHarris.eisenbud_green_harris",
+"slice": 0
+},
+{
+"id": "Erdos1013.erdos_1013.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/1013.lean",
+"decl": "Erdos1013.erdos_1013.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1062.erdos_1062.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/1062.lean",
+"decl": "Erdos1062.erdos_1062.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos1152.erdos_1152",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/1152.lean",
+"decl": "Erdos1152.erdos_1152",
+"slice": 1
+},
+{
+"id": "Erdos12.erdos_12.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/12.lean",
+"decl": "Erdos12.erdos_12.parts.iii",
+"slice": 0
+},
+{
+"id": "Erdos124.erdos124.ne_zero",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/124.lean",
+"decl": "Erdos124.erdos124.ne_zero",
+"slice": 1
+},
+{
+"id": "Erdos126.erdos_126.variants.isLittleO",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/126.lean",
+"decl": "Erdos126.erdos_126.variants.isLittleO",
+"slice": 0
+},
+{
+"id": "Erdos233.erdos_233",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/233.lean",
+"decl": "Erdos233.erdos_233",
+"slice": 1
+},
+{
+"id": "Erdos264.erdos_264.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/264.lean",
+"decl": "Erdos264.erdos_264.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos312.erdos_312",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/312.lean",
+"decl": "Erdos312.erdos_312",
+"slice": 1
+},
+{
+"id": "Erdos357.erdos_357.parts.ii.bigTheta_version",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/357.lean",
+"decl": "Erdos357.erdos_357.parts.ii.bigTheta_version",
+"slice": 0
+},
+{
+"id": "Erdos386.erdos_386",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/386.lean",
+"decl": "Erdos386.erdos_386",
+"slice": 1
+},
+{
+"id": "Erdos400.erdos_400.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/400.lean",
+"decl": "Erdos400.erdos_400.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos501.erdos_501",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/501.lean",
+"decl": "Erdos501.erdos_501",
+"slice": 1
+},
+{
+"id": "Erdos503.erdos_503",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/503.lean",
+"decl": "Erdos503.erdos_503",
+"slice": 0
+},
+{
+"id": "Erdos65.erdos_65.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/65.lean",
+"decl": "Erdos65.erdos_65.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos749.erdos_749",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/749.lean",
+"decl": "Erdos749.erdos_749",
+"slice": 0
+},
+{
+"id": "Erdos75.erdos_75",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/75.lean",
+"decl": "Erdos75.erdos_75",
+"slice": 1
+},
+{
+"id": "Erdos773.erdos_773",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/773.lean",
+"decl": "Erdos773.erdos_773",
+"slice": 0
+},
+{
+"id": "Erdos810.erdos_810",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/810.lean",
+"decl": "Erdos810.erdos_810",
+"slice": 1
+},
+{
+"id": "Erdos856.erdos_856",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/856.lean",
+"decl": "Erdos856.erdos_856",
+"slice": 0
+},
+{
+"id": "Erdos932.erdos_932",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/932.lean",
+"decl": "Erdos932.erdos_932",
+"slice": 1
+},
+{
+"id": "Erdos935.erdos_935.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/935.lean",
+"decl": "Erdos935.erdos_935.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos935.erdos_935.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/935.lean",
+"decl": "Erdos935.erdos_935.parts.iii",
+"slice": 1
+},
+{
+"id": "Erdos983.erdos_983.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 61,
+"file": "FormalConjectures/ErdosProblems/983.lean",
+"decl": "Erdos983.erdos_983.parts.ii",
+"slice": 0
+},
+{
+"id": "Erdos342.erdos_342.parts.ii",
+"source": "Erd\u0151s Problems",
+"difficulty": 62,
+"file": "FormalConjectures/ErdosProblems/342.lean",
+"decl": "Erdos342.erdos_342.parts.ii",
+"slice": 1
+},
+{
+"id": "Erdos342.erdos_342.parts.iii",
+"source": "Erd\u0151s Problems",
+"difficulty": 62,
+"file": "FormalConjectures/ErdosProblems/342.lean",
+"decl": "Erdos342.erdos_342.parts.iii",
+"slice": 0
+},
+{
+"id": "Erdos545.erdos_545",
+"source": "Erd\u0151s Problems",
+"difficulty": 62,
+"file": "FormalConjectures/ErdosProblems/545.lean",
+"decl": "Erdos545.erdos_545",
+"slice": 1
+},
+{
+"id": "Erdos82.erdos_82",
+"source": "Erd\u0151s Problems",
+"difficulty": 62,
+"file": "FormalConjectures/ErdosProblems/82.lean",
+"decl": "Erdos82.erdos_82",
+"slice": 0
+},
+{
+"id": "Erdos872.erdos_872.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 62,
+"file": "FormalConjectures/ErdosProblems/872.lean",
+"decl": "Erdos872.erdos_872.parts.i",
+"slice": 1
+},
+{
+"id": "Erdos1038.erdos_1038.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 63,
+"file": "FormalConjectures/ErdosProblems/1038.lean",
+"decl": "Erdos1038.erdos_1038.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos601.erdos_601.variants.omega_1_omega_plus_2",
+"source": "Erd\u0151s Problems",
+"difficulty": 63,
+"file": "FormalConjectures/ErdosProblems/601.lean",
+"decl": "Erdos601.erdos_601.variants.omega_1_omega_plus_2",
+"slice": 1
+},
+{
+"id": "Erdos601.erdos_601.variants.universal",
+"source": "Erd\u0151s Problems",
+"difficulty": 63,
+"file": "FormalConjectures/ErdosProblems/601.lean",
+"decl": "Erdos601.erdos_601.variants.universal",
+"slice": 0
+},
+{
+"id": "Erdos500.erdos_500.variants.asymptotic",
+"source": "Erd\u0151s Problems",
+"difficulty": 64,
+"file": "FormalConjectures/ErdosProblems/500.lean",
+"decl": "Erdos500.erdos_500.variants.asymptotic",
+"slice": 1
+},
+{
+"id": "Green55.green_55",
+"source": "Green's 100 Open Problems",
+"difficulty": 64,
+"file": "FormalConjectures/GreensOpenProblems/55.lean",
+"decl": "Green55.green_55",
+"slice": 0
+},
+{
+"id": "Erdos32.erdos_32",
+"source": "Erd\u0151s Problems",
+"difficulty": 69,
+"file": "FormalConjectures/ErdosProblems/32.lean",
+"decl": "Erdos32.erdos_32",
+"slice": 1
+},
+{
+"id": "Erdos142.erdos_142.variants.isTheta",
+"source": "Erd\u0151s Problems",
+"difficulty": 71,
+"file": "FormalConjectures/ErdosProblems/142.lean",
+"decl": "Erdos142.erdos_142.variants.isTheta",
+"slice": 0
+},
+{
+"id": "Erdos142.erdos_142.variants.three",
+"source": "Erd\u0151s Problems",
+"difficulty": 71,
+"file": "FormalConjectures/ErdosProblems/142.lean",
+"decl": "Erdos142.erdos_142.variants.three",
+"slice": 1
+},
+{
+"id": "Erdos165.erdos_165",
+"source": "Erd\u0151s Problems",
+"difficulty": 74,
+"file": "FormalConjectures/ErdosProblems/165.lean",
+"decl": "Erdos165.erdos_165",
+"slice": 0
+},
+{
+"id": "Erdos77.erdos_77",
+"source": "Erd\u0151s Problems",
+"difficulty": 74,
+"file": "FormalConjectures/ErdosProblems/77.lean",
+"decl": "Erdos77.erdos_77",
+"slice": 1
+},
+{
+"id": "Erdos601.erdos_601",
+"source": "Erd\u0151s Problems",
+"difficulty": 75,
+"file": "FormalConjectures/ErdosProblems/601.lean",
+"decl": "Erdos601.erdos_601",
+"slice": 0
+},
+{
+"id": "Erdos712.erdos_712",
+"source": "Erd\u0151s Problems",
+"difficulty": 75,
+"file": "FormalConjectures/ErdosProblems/712.lean",
+"decl": "Erdos712.erdos_712",
+"slice": 1
+},
+{
+"id": "Erdos161.erdos_161.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 76,
+"file": "FormalConjectures/ErdosProblems/161.lean",
+"decl": "Erdos161.erdos_161.parts.i",
+"slice": 0
+},
+{
+"id": "Erdos592.erdos_592",
+"source": "Erd\u0151s Problems",
+"difficulty": 77,
+"file": "FormalConjectures/ErdosProblems/592.lean",
+"decl": "Erdos592.erdos_592",
+"slice": 1
+},
+{
+"id": "Erdos687.erdos_687.parts.i",
+"source": "Erd\u0151s Problems",
+"difficulty": 77,
+"file": "FormalConjectures/ErdosProblems/687.lean",
+"decl": "Erdos687.erdos_687.parts.i",
+"slice": 0
+},
+{
+"id": "Hilbert5.hilbert_smith_padic_formulation",
+"source": "Hilbert's Problems",
+"difficulty": 77,
+"file": "FormalConjectures/HilbertProblems/5.lean",
+"decl": "Hilbert5.hilbert_smith_padic_formulation",
+"slice": 1
+},
+{
+"id": "Hilbert5.hilbert_smith_conjecture",
+"source": "Hilbert's Problems",
+"difficulty": 78,
+"file": "FormalConjectures/HilbertProblems/5.lean",
+"decl": "Hilbert5.hilbert_smith_conjecture",
+"slice": 0
+},
+{
+"id": "ComplexityTheory.NP_ne_coNP",
+"source": "Millennium Prize",
+"difficulty": 100,
+"file": "FormalConjectures/Millennium/PvsNP.lean",
+"decl": "ComplexityTheory.NP_ne_coNP",
+"slice": 1
+},
+{
+"id": "ComplexityTheory.P_ne_NP",
+"source": "Millennium Prize",
+"difficulty": 100,
+"file": "FormalConjectures/Millennium/PvsNP.lean",
+"decl": "ComplexityTheory.P_ne_NP",
+"slice": 0
+},
+{
+"id": "NavierStokes.navier_stokes_existence_and_smoothness_periodic",
+"source": "Millennium Prize",
+"difficulty": 100,
+"file": "FormalConjectures/Millennium/NavierStokes.lean",
+"decl": "NavierStokes.navier_stokes_existence_and_smoothness_periodic",
+"slice": 1
+},
+{
+"id": "WeierstrassCurve.Affine.NumberField.strongBSD",
+"source": "Millennium Prize",
+"difficulty": 100,
+"file": "FormalConjectures/Millennium/BSD.lean",
+"decl": "WeierstrassCurve.Affine.NumberField.strongBSD",
+"slice": 0
+},
+{
+"id": "WeierstrassCurve.Affine.NumberField.weakBSD",
+"source": "Millennium Prize",
+"difficulty": 100,
+"file": "FormalConjectures/Millennium/BSD.lean",
+"decl": "WeierstrassCurve.Affine.NumberField.weakBSD",
+"slice": 1
+},
+{
+"id": "WeierstrassCurve.Affine.Rat.strongBSD",
+"source": "Millennium Prize",
+"difficulty": 100,
+"file": "FormalConjectures/Millennium/BSD.lean",
+"decl": "WeierstrassCurve.Affine.Rat.strongBSD",
+"slice": 0
+}
+]

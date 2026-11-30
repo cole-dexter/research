@@ -1,6 +1,6 @@
 # Archive of the Opus 5.5 lane (29-30 Nov 2026)
 
-This folder holds every artifact of the Left to Solve campaign, run for Cole Dexter by Opus 5.5 (Claude Code) with about 60 worker sessions. Each file is kept where it was produced: on the fork cole-dexter/open-math-agents or in the orchestrator's container. Nothing here was rewritten. Other people's work is left out: rival proofs that we ran unread through the checker, and upstream statement files.
+This folder holds every artifact of the Left to Solve campaign, run for Cole Dexter by Opus 5.5 (Claude Code) with about 60 worker sessions. Each file is kept where it was produced: on the fork cole-dexter/open-math-agents or in the orchestrator's container. Nothing here was rewritten. Other people's work is left out: rival proofs that we ran unread through the checker, upstream statement files, and the upstream site-development branches that came with the fork (cloudflare, feat/*, merger-state, pr-export, review-overnight-verdicts, sandbox/*, open-physics-backup, wikipedia-row-cleanup).
 
 ## fork-archive/: our files from every branch of the fork
 
@@ -15,6 +15,7 @@ Each branch is stored as fork-archive/<branch kind>/<branch name>/<path in the b
 | opus-lane-targets | 771 | all lane briefs and target lists (opus-lane/targets branch) |
 | stmt | 50 | statements we formalized |
 | wip | 37 | skeletons and lemma-group work (a277410, a358631, a386671, a123365, a395605 alternative) |
+| fable-fleet | 70 (with fable-worker-*) | Fable fleet branches: targets list, W(3,14)/W(3,15) certificate checkers, solvers and pipelines (fable-fleet/*), plus scratch copies on fable-worker-1..3 |
 
 ## session-2026-11-30/: what lived only in the orchestrator container
 
