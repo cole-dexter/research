@@ -282,3 +282,267 @@
   - **a351899:** the contents of thatnealpatel/proofs, which made Beisel's other conjecture "known", were not searched.
 - **One unverifiable:** for mo-456138 nothing was found off MathOverflow, and neither sequence is in the OEIS. The MO thread itself (unreachable, and access was refused) remains the decisive unchecked source.
 - **Not searched for any id:** MathOverflow, paywalled journals, Google Scholar, GitHub Lean libraries and the full text of Zenodo PDFs.
+
+---
+
+## Second batch
+
+**Date:** 2026-11-30. **Scope:** read-only. I posted nothing, committed nothing and deleted nothing. **Ids:** oeis-a341262, oeis-a124254, oeis-a363321, oeis-a228781, oeis-a308605, oeis-a220672, oeis-a092035, and our own oeis-a225147 and oeis-a386656.
+
+**Method:** the same as the first batch.
+- **OEIS JSON** for each entry, its cross-references and the entries that cite it.
+- **arXiv export API** (titles, abstracts, authors and comments), with the full PDFs of the closest hits grepped or read.
+- **Zenodo:** per-id queries, plus a fresh harvest of all 1312 records matching "OEIS". I grepped their titles, descriptions and keywords for every A-number in this batch and its siblings (A341260/1, A228780, A030057/8, A220671, A217475, A100074, A156201, A156377, A188458, A386655/7) and for key words (orchard, Mustonen, Melham, Farey, practical numbers, Gladkovskii, Lambert).
+
+**New sources this time:**
+- Several hosts outside the brief turned out to be reachable: Crossref, Semantic Scholar, cs.umd.edu, mathworld.wolfram.com, raw.githubusercontent.com and trureturing.org.
+- github.com pages and api.github.com returned 403 for the-omega-institute/trureturing and lefttosolve2/open-math-agents ("GitHub access to this repository is not enabled for this session"). I did not call add_repo.
+
+**Correction to REVIEW_PRESCREEN.md:** the Kruskal DOI given there (10.1016/j.jcss.2007.10.002) is wrong; it resolves to Guerraoui–Kuznetsov's consensus paper. The correct DOI is **10.1016/j.jcss.2007.06.004** (JCSS 74(4), 2008, 587–597).
+
+### B1. oeis-a124254: forest-and-trees visibility, radius 1/n ⇒ visible trees are the primitive (x, y) with x² + y² < n²
+
+**OEIS findings:**
+- **A124254:** revision 30, 2023-04-07. Cicuttin's conjecture (Feb 2023) is unproved in the entry.
+- **A124255** ("square of distance to most distant visible tree", same model, last edited 2019-01-16) contains this comment by **Charlie Neder, Jan 15 2019**:
+
+  > "It is known that, for any coprime x and y, the closest point to the line from (0,0) to (x,y) is 1/sqrt(x^2 + y^2) units away from it (see e.g. the first linked paper in A047896). Since tree trunks intersect lines that are closer than 1/n units, we must have that a(n) < n^2. In addition, a(n) cannot be divisible by the square of any prime p not congruent to 1 modulo 4 [...] we have that a(n) is the largest number < n^2 that is either a product of primes congruent to 1 modulo 4 or twice such a product."
+
+  This is an informal sketch of exactly our characterization, posted four years before the A124254 conjecture:
+  - The hiding direction is "lines closer than 1/n units".
+  - The claim that the largest primitive norm below n² is attained silently uses the visibility direction.
+  - It is not rigorous: tangency, and obscuring the whole trunk rather than the centre ray, are not addressed. But a reviewer may cite it.
+- **A124256** and **A344533** have nothing relevant.
+
+**Kruskal 2008 (read in full):** author's PDF, https://www.cs.umd.edu/~kruskal/papers/orchard.pdf, dated January 14, 2008.
+- **What it does not contain:** it never asks which individual trees are visible. Its questions are (i) the minimal radius that blocks every line of sight out of a circular orchard and (ii) the radius that blocks the view between some pair of trees.
+- **What it does contain, which hurts us:**
+  - **Lemma 4.2:** "Let W be an irreducible point outside of an orchard that is closest to the orchard. Then the orchard has a line-of-sight if and only if the radius of the trees is less than 1/|W|." The proof uses Stern–Brocot neighbours P, Q and the distance 1/|P+Q| from P to the ray (C, P+Q).
+  - **Corollary 4.3:** with S_{i−1} ≤ R < S_i (the primitive norms), there is a line of sight iff r < 1/S_i.
+  - **Theorem 4.4:** for integer R, there is a line of sight iff r < 1/√(R²+1).
+  - Take R = √(n²−1). The orchard is then exactly the primitive points with |P| < n, and S_i ≥ n. Corollary 4.3 then says that trunks of radius 1/n (tangency blocks, as in our closed-disc model) block every ray beyond the disc. That is essentially our "hidden" direction, up to a short extra step: a far trunk must be blocked before the segment reaches it.
+  - Our "visible" direction is the elementary fact that every lattice point off the line OP is at distance ≥ 1/|P| from it. That is Fact 3.2 / Lemma 4.2 again, and the fact Neder quotes.
+- **Allen 1986** (Amer. Math. Monthly 93(2), 98–104, DOI 10.1080/00029890.1986.11971759): paywalled, **not read**. Kruskal says Allen "solves it using trigonometric techniques" and generalizes it to non-integer radius; that is the see-out problem, not per-tree visibility. I cannot confirm whether Allen states per-tree visibility.
+- **Chamizo, arXiv:math/0607699** (hyperbolic orchard problem), §5: "One can also consider, so to speak, negative orchard problem, asking for the maximal ε such that it is possible to see all the visible points in the circle of radius R. In Euclidean setting the solution is the same as that of the original problem". This asserts the "every primitive point in the disc is visible" direction in the Euclidean case, without proof or citation.
+- **Not readable:**
+  - Hening & Kelly, "On Pólya's orchard problem", Rose-Hulman Undergrad. Math. J. 7(2) (2006): the PDF endpoint returned an HTML challenge page.
+  - MathWorld's page gives only the see-out bounds.
+
+**Zenodo, one hit (closest in kind, but NOT a proof of our statement):**
+- **Mark Kim, "Coprime Lattice Points in a Disc: A Möbius Formula and an O(sqrt M) Algorithm for the Sequences A304651, A175341 and A124254"**, Zenodo 23764050, 2026-10-29.
+- The abstract says it proves "A124254(n) = P(n^2 − 1)/8 ... proving the combinatorial conjecture regarding the forest-and-trees problem in A124254".
+- The PDF's Corollary 1(c) proves only the counting identity: the number of coprime pairs x ≤ y with x² + y² < n² equals P(n²−1)/8.
+- Remark 1 says explicitly: **"We do not discuss the geometric definition of that entry."** So it does not prove the visibility claim. A reviewer skimming the abstract may think it does; Remark 1 is the rebuttal.
+
+**arXiv** (16 queries):
+- `all:orchard+AND+all:visibility` (19 hits): Sarkar 2605.00918 (Big-Line-Big-Clique; not relevant), Chamizo math/0607699 (see above), Adiceam–Tsokanos 2111.01843 (spiral sets). The rest are agriculture or phylogenetics.
+- `all:%22orchard+problem%22` (11 hits): Sylvester–Gallai/orchard-planting papers, plus Chamizo.
+- `au:kruskal+AND+all:orchard`, `all:polya+AND+all:orchard`, `all:P%C3%B3lya+AND+all:orchard`, `all:%22orchard+visibility%22`, `all:orchard+AND+all:%22lattice+points%22`, `all:%22forest+problem%22+AND+all:lattice+AND+all:visible`, `all:%22forest+problem%22+AND+all:polya`, `all:%22visible+lattice+points%22+AND+all:disks`, `all:%22visible+points%22+AND+all:%22lattice%22+AND+all:radius+AND+all:trees`, `all:%22visible+trees%22+AND+all:lattice`, `all:%22orchard%22+AND+all:%22Stern-Brocot%22` and `all:A124254`: 0 hits each.
+- `all:visibility+AND+all:%22tree+trunks%22` (1 hit) and `all:%22forest-and-trees%22` (174 hits, top 20 read): irrelevant.
+- **Papers citing Kruskal (via Semantic Scholar), grepped for Allen/Kruskal/orchard:**
+  - Adiceam 1509.04188 ("Allen extended this result to the case when the disk has a non-integer radius and Kruskal dealt with ... any lattice").
+  - Boshernitzan 1805.11679 ("this problem was solved by Allen").
+  - 2603.16332.
+  - None describes per-tree visibility.
+
+**Zenodo queries:** "124254" (4 records, irrelevant), `"orchard problem"` (3 records: orchard-planting t3(15) and a hexagonal visibility-degree paper, not relevant), `orchard visibility lattice`, `OEIS forest trees visible` and `Polya orchard` (noise). In the OEIS harvest, only Kim 23764050 matched.
+
+**Verdict: POSSIBLE PRIOR ART.** No written rigorous proof of the full visibility statement was found. However:
+- (1) Neder's 2019 comment in A124255 sketches exactly this characterization.
+- (2) Kruskal's Corollary 4.3 (2008) gives the hiding direction almost immediately.
+- (3) Chamizo (2006) asserts the visibility direction as known.
+
+A reviewer could reasonably call the result "known/folklore (A124255, Kruskal 2008)". Our best case is "first rigorous proof of a folklore fact". Not searched: Allen 1986, Hening–Kelly 2006 and Honsberger's *Mathematical Gems* (none readable), MathOverflow and Google Scholar.
+
+### B2. oeis-a092035: (π/e)² = 12 Σ (−1)^(k+1)/k² cos(√(2k²π²/3 − 4))
+
+**OEIS findings:**
+- Revision 22, 2026-11-16. Bala's conjecture is dated Jun 20 2022.
+- The cross-reference A100074 credits Gosper–Ismail–Zhang (1993) for the x = 3 case.
+
+**Prior proof found (by direct substitution):**
+- **Qian, "A Characterization of Umbral Calculus Inspired by Fractional Sums", arXiv:2103.09117** (submitted 2021-03-16, 15 months before Bala's conjecture). Corollary 3.3 ("Gosper series"), eq. (3.8), p. 20.
+- **Hypotheses:** J(z) = Σ a_{2n} z^{2n}/(2n)! with |a_n| ≤ C(1+n)^{ν_a} and |J(z)| ≤ C e^{|Im z|}(1+|z|)^{ν_J}, where ν_a, ν_J < 1, and b ∈ ℂ.
+- **Conclusion:** Σ (−1)^n/n² · J(√(b² + π²n²)) = −π²J(b)/12 − π²J′(b)/(4b). It is printed as Σ from n = 0; the n = 0 term must be read as excluded.
+- **Substitution:**
+  - Take J(z) = cos(cz) with c = √(2/3), so the growth hypotheses hold because c < 1, and take b = i√6.
+  - The argument becomes √(2π²n²/3 − 4).
+  - J(b) = cosh 2 and J′(b)/b = −(1/3) sinh 2.
+  - So Σ_{n≥1} (−1)^n cos(√(2π²n²/3 − 4))/n² = −π²(cosh 2 − sinh 2)/12 = −π²e^{−2}/12, which is exactly Bala's identity.
+- The same substitution with c² = x/3 gives Bala's whole family π²/(12eˣ). The condition c ≤ 1 explains his range 0 ≤ x ≤ 3.
+- Our own `notes/open-problem-publication-review.md` already records this; I re-derived it from the PDF.
+- **Caveats:** Qian's paper is an unrefereed arXiv preprint, and it says it generalizes Gosper–Ismail–Zhang [5] "to every complex number" b. Gosper–Ismail–Zhang (Illinois J. Math. 37 (1993)) itself was **not read**: Project Euclid returned an HTML page.
+
+**arXiv:** `all:A092035`, `all:%22strange+summation+formulas%22`, `au:gosper+AND+au:ismail`, `all:%22sampling+theorem%22+AND+all:%22cos%22+AND+all:series+AND+all:%22pi%5E2%22` and `all:bala+AND+all:%22pi%2Fe%22`: 0 hits each. Qian was found through our earlier notes, then verified.
+
+**Zenodo:** "092035" (irrelevant), `"strange summation"` (0), `Bala conjecture pi e cosine series` (Ma & Zhang Bala papers on other entries; none on A092035 or A100074). Nothing matched in the OEIS harvest.
+
+**Verdict: PRIOR PROOF FOUND** (Qian 2021, arXiv:2103.09117, Cor. 3.3 eq. (3.8), by direct substitution). Expect "known".
+
+### B3. oeis-a225147 (own fleet): Gladkovskii's 2013 continued fraction −T(0)/(1+2x)
+
+**OEIS findings:**
+- **The entry itself already contains, unmarked as a conjecture:**
+  - Gladkovskii's Sep 29 2014 J-fraction "G.f.: −1/T(0), T(k) = 1 + 2x + (k+1)²(3x)²/T(k+1)";
+  - the e.g.f. −exp(−2x) sech(3x);
+  - Luschny's a(n) = −(−3)^n skp(n, 2/3) (Swiss-Knife polynomials, A153641);
+  - Bala's a(n) = −6^n E(n, 1/6).
+- **The conjectured 2013 form is an algebraic rewrite of the 2014 J-fraction.**
+  - Put u = 1+2x and c_k = 9(k+1)²x². The 2013 recursion T(k) = 1 − c_k/(c_k + u²/T(k+1)) simplifies to T(k) = u²/(c_k·T(k+1) + u²).
+  - Substituting T(k) = u/R(k) gives R(k) = u + c_k/R(k+1), which is the 2014 J-fraction, and −T(0)/u = −1/R(0).
+  - So the only non-trivial content is the 2014 J-fraction, which the OEIS lists as a plain formula.
+- **The 2014 J-fraction follows from material already in the OEIS:**
+  - **A153641** (Bala, Mar 11 2012): "O.g.f. as a J-fraction: z/(1−x·z+z²/(1−x·z+4z²/(1−x·z+9z²/...)))" for the Swiss-Knife polynomials.
+  - Setting x = 2/3 and z = −3t and applying Luschny's formula gives exactly −1/(1+2t+9·1²t²/(1+2t+9·2²t²/...)).
+  - Alternatively, use the classical Stieltjes (1889) / Rogers (1907) J-fraction for sech, which **A122045** cites with a Stieltjes link, together with the standard shift-by-binomial-transform and scaling rules.
+  - The e.g.f. follows from Bala's Euler-polynomial formula, since 2e^t/(e^{6t}+1) = e^{−2t} sech(3t).
+- **Siblings:** the same Gladkovskii Nov 12 2013 "conjecture T(0)/(1+cx)" pattern appears in A156201, A156377, A156746, A188458 and A212435. The site has already confirmed a156201, a156377 and a156746 as routine (pre-screen).
+
+**arXiv:**
+- `all:A225147` (0).
+- `all:gladkovskii` (2 hits): 2411.07513 (ζ(3) continued fraction) and 1208.2243 (sec + tan continued fraction). Neither covers this family.
+- `all:%22continued+fraction%22+AND+all:%22euler+polynomials%22+AND+all:%22generating+function%22` (0).
+- `all:%22J-fraction%22+AND+all:%22Euler+polynomials%22` (1 hit): Dilcher–Jiu 2006.15236, J-fractions for E_{2k+ν}(x). Related, but not this g.f.
+- `all:%22euler+polynomials%22+AND+all:%22continued+fraction%22` (2 hits): also Ofir David 2308.02567 (polynomial continued fractions; not this).
+- `all:sokal+AND+all:zeng+AND+all:%22continued+fractions%22` (4 hits): Sokal–Zeng 2003.08192 and Deb–Sokal. These are general master J/S-fractions; I did not check whether they specialize to this one.
+- `all:%22secant+numbers%22+AND+all:%22continued+fraction%22+AND+all:%22binomial+transform%22` (0).
+
+**Zenodo:** "225147" (114 records, all chemistry or irrelevant), `Gladkovskii continued fraction` and `Euler polynomials continued fraction OEIS` (no relevant record). Nothing in the OEIS harvest for A225147/A156201/A156377/A188458 or Gladkovskii.
+
+**Verdict: PRIOR ART: effectively KNOWN.**
+- The conjectured fraction is a two-line equivalence transform of the entry's own unconditional 2014 J-fraction.
+- That J-fraction follows from Bala's 2012 J-fraction (A153641) with Luschny's formula, or from Stieltjes–Rogers for sech.
+- No written proof of the 2013 form itself was found. Expect "known/routine", and also "twin" of a156201, from which our proof was adapted.
+
+### B4. oeis-a386656 (own fleet): Hanna's Lambert-W e.g.f., a(n) mod 6 = 4, 3, 2, 1, 0, 1 for n ≥ 6
+
+**OEIS findings:**
+- Revision 11, 2025-08-24. Still "Conjecture"; no proof or link.
+- The siblings A386655 and A386657 are in the same state.
+
+**trureturing (read via raw.githubusercontent.com): PRIOR PROOF FOUND.**
+- `D5/S3/Combinatorics/HannaLambertW/OeisA386656LambertWEgfModSix.lean` at commit 607344834be7f70e4c459ca1cc19f46072332be1 (57 lines) proves `theorem result : claim`, where:
+  - `claim` is `∀ n : ℕ, 6 ≤ n → ∃ z : ℤ, (z : ℚ) = a n ∧ z % 6 = ([4, 3, 2, 1, 0, 1] : List ℤ).getD ((n - 6) % 6) 0`, which is the same as ours because (n−6) % 6 = n % 6;
+  - `a m := egf 3 m`.
+- The parent file `OeisA386655LambertWEgfModSix.lean` (513 lines, no `sorry` found by grep) defines:
+  - `W := mk fun m => if m = 0 then 0 else (-(m:ℚ))^(m-1)/m!`, the same series as ours;
+  - `egf q m := m! * Σ_{n ∈ range (m+1)} coeff m ((C (q^n) * X + W)^n) / n!`, the same finite-sum formalization as ours.
+- The parent file proves `egf_closed`, the integer closed form, via Lagrange inversion and T = W. It also proves a general mod-6 reduction `closedZ_reduce` for every base q, with result theorems for q = 2, 3, 4, 5.
+- trureturing.org/research/oeis-a386655-hanna-lambert-w-egf-mod-six/ reports: "Repository record: proved". It says the four result declarations "settle the four explicitly published congruence conjectures". It describes the route as "The classical Abel–Lagrange exponential-of-W identity and the finite-ring binomial calculation", the same mathematics as our proof (Abel's identity, closed form, then mod 2 and mod 3).
+- **Limits of this check:**
+  - The file header itself says "Escape audit unfinished: issues/19849". I checked only these two files, not their imported dependencies (NonnestingOneThreeTwoTwo.lagrange_coefficient and QuarticEGFModFour.F).
+  - The **date** (committed Oct 22 2026, merged in trureturing PR #20334 at 17:28:53 UTC) comes from our own `notes/oeis-a386656.md`. I could **not** re-verify it: GitHub commit, PR and API pages returned 403.
+  - I also could **not open upstream PR #58605** (403). Its content, that @MasonEAX1337 links this theorem and proposes delisting A386655/6/7, comes from our own notes only.
+- **Also earlier on the site itself** (per our notes, not re-checked): @Genbox's integer-closed-form proof #42821 (Nov 28) and @caa1982's #62646 (Nov 29), both before our #73964.
+
+**arXiv:** `all:A386656`, `all:hanna+AND+all:%22lambert+w%22+AND+all:congruence`, `all:%22lambert+w%22+AND+all:%22generating+function%22+AND+all:%22mod+6%22`, `all:%22abel+identity%22+AND+all:%22lambert%22+AND+all:OEIS` and `all:%22Lambert+W%22+AND+all:OEIS+AND+all:conjecture`: 0 hits each.
+
+**Zenodo:** "386656" (0 results), `Hanna LambertW` and `Lambert W generating function congruence mod 6` (noise). The OEIS harvest has "Lambert" matches (24399358, 24366920, 23861147, 23051121), but their titles concern other generating functions, and none mentions A38665x.
+
+**Verdict: PRIOR PROOF FOUND.** trureturing's Lean theorem `OeisA386656LambertWEgfModSix.result` has the same definitions, the same claim and the same classical route, dated (per our notes) Oct 22 2026, five weeks before ours. Expect "known". The only possible distinction is independent authorship.
+
+### B5. oeis-a341262: complement of the Wythoff ceiling array has gaps {2, 3, 5, 10, 13}
+
+**OEIS findings:** revision 8; the only later edit is the 2021-12-24 "cf." fix. No links. The only entries that cite it are A341260 and A341261.
+
+**arXiv** (new queries; the first batch's Wythoff/Walnut searches for a341261 also cover this, see §2):
+- `all:A341262`, `all:%22wythoff%22+AND+all:%22complement%22+AND+all:array`, `all:%22Fibonacci+word%22+AND+all:%22difference+sequence%22+AND+all:kimberling` and `all:walnut+AND+all:%22Wythoff%22+AND+all:%22difference%22`: 0 hits each.
+- In the first batch I grepped Ashburn 2610.04842 (with its Walnut ancillary file), Shallit 2502.03312, Bosma et al. 2503.04122 and Shallit 2006.04177 for A341260/1/2, with no match.
+
+**Zenodo:** "341262" (1 irrelevant record) and `"Wythoff ceiling"` (0). Nothing in the OEIS harvest.
+
+**Verdict: NO PRIOR PROOF FOUND.** Caveats as for a341261: the statement is Walnut-decidable, and non-arXiv Walnut material was not searched. It is also a near-twin of our own a341261.
+
+### B6. oeis-a363321: Farey coincidences, a(n)/|F_n| → 0
+
+**OEIS findings:**
+- Revision 23, 2025-02-16. The conjecture is unproved; the links are MathWorld and Wikipedia only.
+- The siblings A363300, A262669 and A262670 (same author family) have no relevant proof.
+
+**arXiv:**
+- `all:A363321`, `all:%22farey+sequence%22+AND+all:%22equally+spaced%22`, `all:%22farey+fractions%22+AND+all:%22uniform+distribution%22+AND+all:coincid`, `all:%22farey+sequence%22+AND+all:%22i%2F%28N-1%29%22`, `all:farey+AND+all:%22fixed+points%22+AND+all:index` and `all:%22farey+sequence%22+AND+all:%22rank%22+AND+all:%22position%22`: 0 hits each.
+- Control queries: `all:farey+AND+all:sequence` (139 hits; top 20 read) and `all:%22farey+sequence%22+AND+all:%22equidistributed%22` (11 hits). These are equidistribution and fine-scale statistics papers (Marklof; Kesseböhmer–Stratmann; Saha 1811.02768, whose abstract is unrelated). None counts coincidences of F_n(i) with i/(|F_n|−1).
+
+**Zenodo:** "363321" (irrelevant) and `"Farey sequence" equally spaced` (no relevant record). Nothing in the OEIS harvest.
+
+**Verdict: NO PRIOR PROOF FOUND.** The risk is "trivial": a(n) ≤ n·τ(|F_n|−1) against |F_n| ~ 3n²/π².
+
+### B7. oeis-a228781: Mustonen's minimal polynomial of S2(p) for odd primes p
+
+**OEIS findings:**
+- Revision 36, 2025-11-05. The formula is still "Conjecture from Seppo Mustonen".
+- **Mustonen's paper** (OEIS local copy /A108716/a108716.pdf, read) presents the formula as an experimental conjecture:
+  - "my conjecture is that L(n) is the square root of the greatest root of equation (6) ... So far I have tested this conjecture for all n ≤ 301 numerically".
+  - Equation (5), "at least for primes n", is ours up to scaling by n².
+  - He proves the separate chord-squares polynomial facts, not this one.
+- **Lang, arXiv:1210.1018** (grepped): no mention of Mustonen's formula or of S2(p).
+
+**arXiv:** `all:mustonen` (64 hits, all physics or other Mustonens), `all:A228781`, `all:%22regular+polygon%22+AND+all:diagonals+AND+all:%22minimal+polynomial%22`, `all:%22sum+of+all+diagonals%22+AND+all:%22regular%22`, `all:%22chords%22+AND+all:%22regular+polygon%22+AND+all:%22total+length%22` and `all:%22regular+polygon%22+AND+all:%22diagonal+lengths%22` (0 hits each).
+
+**Zenodo:** "228781" (irrelevant) and `Mustonen polygon diagonals`. The second returned Grubb–Wolird, Integers 21 (2021) #A40 (Zenodo 10816775), which I read: it is about ratios of diagonals and metallic means, not this. Nothing in the OEIS harvest.
+
+**Verdict: NO PRIOR PROOF FOUND.** The risk is "classical": telescoping to cot(π/2p), the tan² root polynomial, and Eisenstein at p.
+
+### B8. oeis-a308605: every value of A030057 is a value of A308605
+
+**OEIS findings:**
+- Revision 40, 2024-11-29. The conjecture is unproved.
+- **A030057** has Marcus's comment (2013): "a(n) > n if and only if n belongs to A005153 [practical], and then a(n) = sigma(n) + 1".
+- **A119347** links Stewart, "Sums of distinct divisors", Amer. J. Math. 76 (1954), which is paywalled and **was not read**.
+- The only entries citing A308605 are A083207 and A119347.
+- The result is a short elementary consequence:
+  - Let m be the largest practical "prefix" of n. Then every divisor of n not dividing m exceeds σ(m)+1, so A030057(n) = σ(m)+1 = A308605(m).
+  - I did not find this lemma stated anywhere, but Stewart 1954 may contain it.
+
+**arXiv:**
+- `all:A308605` (0).
+- `all:%22practical+numbers%22+AND+all:%22subset+sums%22` (1 hit): Pomerance–Weingartner 2007.11062, not this.
+- `all:%22distinct+subset+sums%22+AND+all:divisors` and `all:%22practical+numbers%22+AND+all:stewart+AND+all:sigma` (0 hits each).
+
+**Zenodo:** "308605" (irrelevant) and `"practical numbers" divisors subset sums` (Somu–Li 8349076; Hughes, "Sums of Distinct Divisors of Factorials", 24473994; titles only, neither about this). Nothing in the OEIS harvest.
+
+**Verdict: NO PRIOR PROOF FOUND**, with a "classical (Stewart 1954)/trivial" risk.
+
+### B9. oeis-a220672: Lang's Chebyshev generalization of Melham's conjecture, fifth powers (m = 2)
+
+**OEIS findings:**
+- Revision 13, 2020-01-22.
+- A220671 says that x = i gives "the original Melham conjecture for Fibonacci numbers". Lang's h(2,n,x²) structure is still conjectural there.
+
+**Related literature (partial prior art):**
+- **Sun, Xie & Yang, arXiv:1502.03294 (2015)**, read: proves Melham's Conjecture 1.1 for Fibonacci numbers, all m. The sum L1L3···L_{2m+1}·Σ F_{2k}^{2m+1} equals (F_{2n+1}−1)²·P_{2m−1}(F_{2n+1}) with integer P. This is the x = i case of a whole family, including our m = 2 numeric specialization (cf. our sibling oeis-a217475).
+- It quotes **Wang & Zhang, Bull. Math. Soc. Sci. Math. Roum. 55 (2012) 95–103, Cor. 2**: the Fibonacci-polynomial version L1(x)···L_{2m+1}(x)·Σ F_{2j}(x)^{2m+1} = (F_{2n+1}(x) − x)·H_{2m}(x; F_{2n+1}(x)) with integer H. That is a polynomial analogue, but with only a single factor rather than Lang's squared denominator P(n,x²)², and without the fixed cubic part −3z + 8z² + 4z³ or the degree claim. Wang–Zhang was **not read**: journal, not on arXiv.
+- Others cited (Ozeki; Prodinger, Fibonacci Quart.; Chu–Li) were not read.
+
+**arXiv:**
+- `all:A220672` (0).
+- `all:melham+AND+all:conjecture` (1 hit) and `all:melham+AND+all:fibonacci+AND+all:%22odd+powers%22` (1 hit): both Sun–Xie–Yang.
+- `all:%22Chebyshev+polynomials%22+AND+all:melham` (1 hit): Belbachir 2610.24667, about arctan identities, not this.
+- `all:melham` (22 hits): also Martinjak–Vrsaljko 1508.04953 (Melham sums for Pell sequences) and Adegoke 1706.00407 (fourth powers). Neither covers this.
+- `all:%22alternating+sums%22+AND+all:%22fifth+powers%22`, `all:%22alternating+sums%22+AND+all:%22fifth+powers%22+AND+all:fibonacci` and `all:%22Lang%22+AND+all:%22Chebyshev%22+AND+all:%22Melham%22` (0 hits each).
+- `all:%22odd+power+sums%22+AND+all:%22Lucas%22` (1 hit): Sun–Xie–Yang again.
+
+**Zenodo:** "220672" (irrelevant) and `Melham conjecture Chebyshev` (Melham's own reciprocal-sum papers; not this). Nothing in the OEIS harvest.
+
+**Verdict: POSSIBLE PRIOR ART (partial).** Sun–Xie–Yang 2015 gives the Fibonacci-number (x = i) case for all m, and Wang–Zhang 2012 a single-factor polynomial version. No proof was found of Lang's full polynomial statement (squared factor, exact cubic part, deg h = 3n, h(−1) = −14). The risk is "routine extension of the Wang–Zhang / Sun–Xie–Yang method".
+
+### Not searched (all nine ids)
+
+- MathOverflow.
+- Paywalled journals: Allen 1986, Stewart 1954, Wang–Zhang 2012, Gosper–Ismail–Zhang 1993, Fibonacci Quarterly.
+- Google Scholar.
+- The contents of other Lean collections (thatnealpatel/proofs, formal-conjectures), and trureturing beyond the two A38665x files.
+- The full text of Zenodo PDFs, apart from Kim 23764050 and Grubb–Wolird 10816775.
+- The two GitHub PRs (#58605 and trureturing #20334), which were unreachable (403).
+
+### Summary (second batch)
+
+Of the nine ids, three are effectively known and two more carry real prior-art risk:
+- **oeis-a386656 (ours):** PRIOR PROOF FOUND. The-omega-institute/trureturing holds a sorry-free Lean theorem `OeisA386656LambertWEgfModSix.result` with identical definitions and claim and the same Abel–Lagrange route, dated Oct 22 2026 according to our notes (date not re-verified; GitHub pages returned 403).
+- **oeis-a092035:** PRIOR PROOF FOUND by direct substitution. Qian 2021 (arXiv:2103.09117, Cor. 3.3 eq. (3.8)) with J(z) = cos(√(2/3)·z) and b = i√6 gives (π/e)² exactly, 15 months before Bala's conjecture.
+- **oeis-a225147 (ours):** effectively KNOWN. The conjectured 2013 fraction is an equivalence transform of Gladkovskii's own unconditional 2014 J-fraction in the same entry. That J-fraction follows from Bala's 2012 Swiss-Knife J-fraction (A153641) with Luschny's formula, or from Stieltjes–Rogers for sech.
+- **oeis-a124254:** POSSIBLE PRIOR ART. Charlie Neder's 2019 comment in A124255 sketches the same characterization. Kruskal 2008 (read in full; correct DOI 10.1016/j.jcss.2007.06.004) does not state per-tree visibility, but his Corollary 4.3 gives the hiding direction almost immediately. Chamizo 2006 asserts the visibility direction as known. Kim's Zenodo 23764050 claims to prove "the combinatorial conjecture" but, by its own Remark 1, proves only the counting identity. Allen 1986 was not readable.
+- **oeis-a220672:** POSSIBLE PRIOR ART (partial). Sun–Xie–Yang 2015 settles the Fibonacci (x = i) case, and Wang–Zhang 2012 gives a weaker polynomial version.
+- **No prior proof found** (each with a routine/trivial/classical risk): oeis-a341262 (also a twin of our a341261), oeis-a363321, oeis-a228781 (Mustonen's paper itself calls it a numerically tested conjecture) and oeis-a308605 (Stewart 1954 unread).
+
+The realistic confirmable core of this batch is a341262, a363321, a228781 and a308605, all at risk of being discounted as routine. a124254 is the best of the rest but should be expected to be contested.
