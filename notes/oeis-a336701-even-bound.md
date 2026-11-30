@@ -91,3 +91,5 @@ is at most (5/4)Pᵉ for P ≥ 5, and hence the final multiplication produces a
 value below 10K. The square-only case gives (2x−1)c < 8K. These bounds are
 below 2⁶⁴. The finite census is an external calculation. The accompanying
 Lean file documents which algebraic implications were checked by the kernel.
+
+The [independent Python audit](../computations/oeis-a336701/independent_audit.py) compares the reconstruction with a direct divisor-sum sieve through 400,000 and exercises the inverse calculation on 420 constructed cases.
