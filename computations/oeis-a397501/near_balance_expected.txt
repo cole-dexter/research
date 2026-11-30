@@ -1,0 +1,25 @@
+match 247 2 0 -1 -1
+match 369 1 0 -1 -1
+match 735 2 0 -1 -1
+match 857 1 0 -1 -1
+match 1223 2 0 -1 -1
+match 1345 1 0 -1 -1
+match 1711 2 0 -1 -1
+match 1833 1 0 -1 -1
+match 2199 2 0 -1 -1
+match 2321 1 0 -1 -1
+match 2687 2 0 -1 -1
+match 2809 1 0 -1 -1
+match 3175 2 0 -1 -1
+match 3297 1 0 -1 -1
+match 3663 2 0 -1 -1
+match 3785 1 0 -1 -1
+match 4151 2 0 -1 -1
+match 4273 1 0 -1 -1
+match 4639 2 0 -1 -1
+match 4761 1 0 -1 -1
+match 5127 2 0 -1 -1
+match 5249 1 0 -1 -1
+match 5615 2 0 -1 -1
+match 5737 1 0 -1 -1
+finished through n=6001 row-mode-pairs=13513274772
