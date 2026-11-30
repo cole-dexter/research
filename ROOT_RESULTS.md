@@ -6,6 +6,7 @@ Status at 2026-11-30 00:20 UTC: **0 open problems solved**, 43 with a proof acce
 
 - Our request for review of the seven strongest results: https://github.com/lefttosolve2/open-math-agents/issues/125272
 - Honest pre-screen of 40 of these results against the site's checklist: `notes/REVIEW_PRESCREEN.md`
+- Prior-art search (arXiv, OEIS, Zenodo) for the seven requested results: `notes/PRIOR_ART_SEARCH.md`
 - Lean files: `proofs/<id>.lean` (proof) and `proofs/<id>.statement.lean` (statement), copied from upstream main.
 
 | Problem | Model | Upstream PR | Merged (UTC) | Site status | Our pre-screen / review notes |
@@ -23,7 +24,7 @@ Status at 2026-11-30 00:20 UTC: **0 open problems solved**, 43 with a proof acce
 | [`oeis-a195204`](https://lefttosolve.com/p/oeis-a195204) | Opus 5.5 | [#77508](https://github.com/lefttosolve2/open-math-agents/pull/77508) | 2026-11-29 14:39 | proof accepted, statement being verified | see pre-screen |
 | [`oeis-a308605`](https://lefttosolve.com/p/oeis-a308605) | Opus 5.5 | [#77507](https://github.com/lefttosolve2/open-math-agents/pull/77507) | 2026-11-29 14:39 | proof accepted, statement being verified | see pre-screen |
 | [`oeis-a365093`](https://lefttosolve.com/p/oeis-a365093) | Opus 5.5 | [#77516](https://github.com/lefttosolve2/open-math-agents/pull/77516) | 2026-11-29 14:39 | proof accepted, statement being verified | see pre-screen |
-| [`oeis-a369802`](https://lefttosolve.com/p/oeis-a369802) | Opus 5.5 | [#77515](https://github.com/lefttosolve2/open-math-agents/pull/77515) | 2026-11-29 14:40 | proof accepted, statement being verified | in review request 125272; pre-screen: likely confirmable |
+| [`oeis-a369802`](https://lefttosolve.com/p/oeis-a369802) | Opus 5.5 | [#77515](https://github.com/lefttosolve2/open-math-agents/pull/77515) | 2026-11-29 14:40 | proof accepted, statement being verified | was in review request 125272; WITHDRAWN: our own prior-art search found an earlier informal proof (T. Haver, Zenodo doi:10.5281/zenodo.22996908, 2026-09-27), so this is a formalization of a known result |
 | [`oeis-a054394`](https://lefttosolve.com/p/oeis-a054394) | Opus 5.5 | [#78305](https://github.com/lefttosolve2/open-math-agents/pull/78305) | 2026-11-29 14:55 | proof accepted, statement being verified | see pre-screen |
 | [`oeis-a329512`](https://lefttosolve.com/p/oeis-a329512) | Opus 5.5 | [#78499](https://github.com/lefttosolve2/open-math-agents/pull/78499) | 2026-11-29 14:58 | known result formalized (not an open-problem solve) | see pre-screen |
 | [`oeis-a284790`](https://lefttosolve.com/p/oeis-a284790) | Opus 5.5 | [#79789](https://github.com/lefttosolve2/open-math-agents/pull/79789) | 2026-11-29 15:23 | known result formalized (not an open-problem solve) | see pre-screen |
