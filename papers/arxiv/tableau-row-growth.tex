@@ -1,0 +1,110 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.2in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Two row sums of tableau products]{A common growth constant for two row sums of tableau products}
+\author{Cole Dexter}
+\date{November 2026}
+\subjclass[2020]{Primary 05A16; Secondary 05E10}
+\keywords{Asymptotic enumeration, Young tableaux, product formulas, row sums}
+\hypersetup{pdftitle={A common growth constant for two row sums of tableau products},pdfauthor={Cole Dexter},pdfsubject={Combinatorics (math.CO)},pdfkeywords={math.CO, asymptotic enumeration, tableau products, OEIS A186232, OEIS A343032}}
+\begin{document}
+\begin{abstract}
+Václav Kotešovec conjectured that OEIS A186232 and A343032 have the same limit after taking the $n^2$th root of the $n$th term. An exact factor of $2^k$ relates corresponding products in their defining triangles. It gives a two-sided comparison of the row sums, despite the parity restriction in A186232. We evaluate their common limit as $1.113022855718664\ldots$, the value Kotešovec had recorded for A343032.
+\end{abstract}
+\maketitle
+
+\section{The two triangles}
+For $m,k\ge0$, define
+\[
+ P(m,k)=\prod_{1\le i\le j\le k}\frac{m+i+j}{i+j},
+ \qquad
+ Q(m,k)=\prod_{1\le i\le j\le k}\frac{m+i+j-1}{i+j-1}.
+\]
+Empty products equal one. De Sainte-Catherine and Viennot gave $P(2h,k)$ as a product formula for tableaux with even column lengths and height at most $2h$~\cite{tableaux}. Hadjicostas records this product for A185249, with zeros in the positions of the opposite parity. Stephan records $Q$ for A073165~\cite{triangles}. The respective row sums are
+\[
+ a_n=\sum_{\substack{0\le k\le n\\k\equiv n\pmod2}}P(n-k,k),
+ \qquad
+ b_n=\sum_{k=0}^n Q(n-k,k).
+\]
+They begin $1,1,2,3,7,18$ and $1,2,4,9,24,78$. In 2021 Kotešovec recorded a formula for the growth constant of $b_n$ in A343032. In 2023, after computing 750 terms of A186232, he conjectured that $a_n$ has the same growth constant~\cite{sequences}.
+
+\begin{theorem}\label{thm:main}
+There is a unique $r\in(0,1)$ satisfying
+\[
+ 2^{4r}(1-r)^{1-r}r^{2r}=(1+r)^{1+r}.
+\]
+For this $r$,
+\[
+ \lim_{n\to\infty} a_n^{1/n^2}
+  =\lim_{n\to\infty} b_n^{1/n^2}
+  =2^r r^{r/2}(1-r)^{(1-r)/2}
+  =1.113022855718664\ldots .
+\]
+\end{theorem}
+
+\section{Comparison of the row sums}
+The numerator of $P(m,k)$ is the numerator of $Q(m+1,k)$. For fixed $i$ the quotient of their denominator factors telescopes as $j$ runs from $i$ to $k$. Consequently
+\begin{equation}\label{eq:bridge}
+ \frac{Q(m+1,k)}{P(m,k)}
+   =\prod_{i=1}^k\frac{i+k}{2i-1}
+   =\frac{(2k)!/k!}{(2k)!/(2^k k!)}=2^k.
+\end{equation}
+In particular every summand of $a_n$ is at most the corresponding summand of $b_{n+1}$. For the reverse bound, fix a term $Q(m,k)$ of $b_n$, so $m=n-k$. The function $Q$ increases weakly in both arguments, since its factors exceed or equal one and increase with $m$.
+If $m$ is odd, then
+\[
+ Q(m,k)\le Q(m+2,k)=2^k P(m+1,k).
+\]
+If $m$ is even, then
+\[
+ Q(m,k)\le Q(m+1,k+1)=2^{k+1}P(m,k+1).
+\]
+In each case the displayed $P$ occurs in $a_{n+1}$. Summing the bounds gives
+\begin{equation}\label{eq:squeeze}
+  a_n\le b_{n+1},\qquad b_n\le (n+1)2^{n+1}a_{n+1}.
+\end{equation}
+The logarithm of the factor $(n+1)2^{n+1}$ is $o(n^2)$. Thus the existence of $\lim n^{-2}\log b_n$ implies that $n^{-2}\log a_n$ converges to the same limit.
+
+\section{Evaluation of the constant}
+For $0\le t\le1$ put
+\[
+ F(t)=\frac12\int_0^t\!\int_0^t
+    \log\!\left(1+\frac{1-t}{x+y}\right)\,dx\,dy .
+\]
+If $0\le k_n\le n$ and $k_n/n\to t$, then
+\begin{equation}\label{eq:limit}
+ n^{-2}\log Q(n-k_n,k_n)\longrightarrow F(t).
+\end{equation}
+Indeed, the logarithm on the left is a triangular Riemann sum with summands
+$\log(1+(n-k_n)/(i+j-1))$. On $i+j\ge\varepsilon n$ the summands converge uniformly to the displayed integrand evaluated at $(i/n,j/n)$, and the triangular regions converge up to their boundaries. For each $s=i+j\ge2$ there are at most $s-1$ terms, each at most $n/(s-1)$ by $\log(1+u)\le u$. Hence the omitted indices contribute at most $\varepsilon$ to the normalized sum. The integral over $x+y<\varepsilon$ is bounded in absolute value by $\varepsilon$ as well, using $\log(1+1/(x+y))\le1/(x+y)$. Taking $\varepsilon\downarrow0$ proves~\eqref{eq:limit}. Symmetry of the integrand gives the factor $1/2$.
+
+The largest summand of $b_n$ lies between $b_n/(n+1)$ and $b_n$. Along a subsequence on which $k_n/n$ for maximizing indices converges, equation~\eqref{eq:limit} bounds the limiting normalized logarithm from above by $\max F$. Taking $k_n=\lfloor tn\rfloor$ at a maximizer gives the reverse bound. Compactness of $[0,1]$ therefore gives $\lim n^{-2}\log b_n=\max_{[0,1]}F$.
+
+To find the maximizer, set $J(u)=u^2\log u$, with $J(0)=0$. Two integrations give
+\[
+ 4 F(t)=J(1+t)+J(1-t)-J(2t)+2J(t).
+\]
+For example a second antiderivative of $\log u$ is $J(u)/2-3u^2/4$, whose quadratic terms cancel in the difference of the two integrals. This formula also gives continuity at both endpoints. For $0<t<1$,
+\begin{align*}
+ 2F'(t)&=(1+t)\log(1+t)-(1-t)\log(1-t)-4t\log2-2t\log t,\\
+ 2F''(t)&=\log\!\left(\frac{1-t^2}{16t^2}\right).
+\end{align*}
+The derivative $F'$ starts at $0$, increases up to $t=1/\sqrt{17}$, then decreases to $-\log2$. Its unique zero in the open interval is therefore the maximizer $r$. Exponentiating $2F'(r)=0$ gives the equation in Theorem~\ref{thm:main}. Substituting the same equation into $F(r)$ gives
+\[
+ F(r)=r\log 2+\tfrac r2\log r+\tfrac{1-r}{2}\log(1-r).
+\]
+Numerically $r=0.6298693837283278\ldots$. Exponentiation and~\eqref{eq:squeeze} finish the proof.
+
+\section*{Acknowledgments}
+Sudharsan Rajendiran formalized the statement of the equality of the limits. Cole Dexter worked with Claude Code running Opus 5.5 on the original comparison proof and Lean certificate. OpenAI Codex, powered by GPT 6.2 Astra, sharpened the product comparison, developed the integral evaluation in this manuscript and checked the numerical values. The formal proof establishes existence and equality by product comparisons and a block estimate~\cite{lean}.
+
+\begin{thebibliography}{9}
+\bibitem{tableaux} M. de Sainte-Catherine and G. Viennot, \emph{Enumeration of certain Young tableaux with bounded height}, Combinatoire énumérative, Lecture Notes in Mathematics \textbf{1234} (1986), 58--67. \href{https://doi.org/10.1007/BFb0072509}{doi:10.1007/BFb0072509}.
+\bibitem{triangles} The OEIS Foundation, \href{https://oeis.org/A185249}{A185249} and \href{https://oeis.org/A073165}{A073165}, The On-Line Encyclopedia of Integer Sequences. Product formulas recorded by P. Hadjicostas and R. Stephan, respectively.
+\bibitem{sequences} The OEIS Foundation, \href{https://oeis.org/A186232}{A186232} and \href{https://oeis.org/A343032}{A343032}, The On-Line Encyclopedia of Integer Sequences. Growth formulas and conjecture of V. Kotešovec, 2021 and 2023.
+\bibitem{lean} S. Rajendiran, \href{https://github.com/lefttosolve2/open-math-agents/pull/80269}{Formal statement of A186232}. C. Dexter and Opus 5.5, \href{https://github.com/lefttosolve2/open-math-agents/pull/81231}{Proof of the equality of the growth constants}, 29 November 2026, \href{https://github.com/cole-dexter/open-math-agents/blob/d8186f42812f4ee2368febf7473eb952ca714e7c/proofs/oeis-a186232.lean}{original Lean certificate}.
+\end{thebibliography}
+\end{document}

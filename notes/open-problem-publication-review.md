@@ -20,10 +20,15 @@ The review began at [research main, 7b57276](https://github.com/cole-dexter/rese
 | [A153010](https://oeis.org/A153010) | Equality with the triangular number occurs exactly at stage two and the stages immediately before powers of two. The proof gives the minimum deficit on each intervening block. | [Equality in the triangular bound for the corner toothpick sequence](https://www.alphaxiv.org/abs/2611.corner-toothpick-triangular-equality) |
 | [A293636](https://oeis.org/A293636) | The recurrence grows as a constant times the golden ratio to the nth power. An exact enclosure certifies the proposed fourteen decimal digits. | [Golden-ratio growth in a recurrence over divisors of consecutive integers](https://www.alphaxiv.org/abs/2611.golden-ratio-growth-divisor-recurrence) |
 | [A356639, proposed pair A137326](https://oeis.org/A356639) | The first nonintegral value of the stated transformation pair occurs at index 58 and has reduced denominator nine. | [The first nonintegral term of the product transform of OEIS A137326](https://www.alphaxiv.org/abs/2611.first-nonintegral-prime-square-sum-transform) |
+| [A356810](https://oeis.org/A356810) | The displayed tetration equation has exactly one real solution, between 7/4 and 2. This settles the global exclusion conjecture. | [A unique real root for an equation from tetration](https://www.alphaxiv.org/abs/2611.unique-real-root-tetration-equation) |
+| [A300859, Conjecture 1](https://oeis.org/A300859) | No prime power greater than one sets a strict record for the neutral counting function. The proof supplies a smaller positive witness in every case. | [Prime powers and records of the neutral counting function](https://www.alphaxiv.org/abs/2611.prime-powers-neutral-counting-records) |
+| [A143528, Conjectures 5 and 6](https://oeis.org/A143528) | In row n of the upper-approximation array the determinant of each successive pair is n, and its difference vector is a lower principal convergent to the square root of two. | [Convergents and determinants in Kimberling's array of upper approximates to the square root of two](https://www.alphaxiv.org/abs/2611.kimberling-upper-approximates-square-root-two) |
+| [A396324](https://oeis.org/A396324) | Every powerful k greater than four has the required residue class under the author’s program and examples. The paper also resolves the incompatible literal wording. | [A residue class for every powerful integer greater than four](https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers) |
+| [A186232](https://oeis.org/A186232) | Two tableau-product row sums have the same limiting growth constant. The argument proves convergence and evaluates the constant predicted from the second sequence. | [A common growth constant for two row sums of tableau products](https://www.alphaxiv.org/abs/2611.common-growth-tableau-row-sums) |
 
 ## Public record checks
 
-Each public landing page names Cole Dexter. The PDF downloaded from its citation metadata matched the reviewed submission byte for byte. Each public edition discloses the project’s AI contributions. The subject codes below give the authors’ classification. The public tags are the values reported by alphaXiv at verification time.
+Each public landing page names Cole Dexter. Each public PDF linked below matched its reviewed submission byte for byte. For the tetration paper the link selects version 2, which records the withdrawal of the cited interpolation preprint. Each public edition discloses the project’s AI contributions. The subject codes below give the authors’ classification. The public tags are the values reported by alphaXiv at verification time.
 
 | Paper | Author subjects | Public tags | Reviewed PDF SHA-256 |
 | --- | --- | --- | --- |
@@ -41,6 +46,11 @@ Each public landing page names Cole Dexter. The PDF downloaded from its citation
 | [A153010](https://www.alphaxiv.org/abs/2611.corner-toothpick-triangular-equality.pdf) | `math.CO` | math.CO, Mathematics | `38eb2064ec73b8630b91756fedf09312001b3cca2dd0f40d03975050fabbb5e2` |
 | [A293636](https://www.alphaxiv.org/abs/2611.golden-ratio-growth-divisor-recurrence.pdf) | `math.NT` | Mathematics, math.NT | `c1ddfe851ebafeb08e542f3da941090a1f6f5697150289649896ace871d41c97` |
 | [A356639, proposed pair A137326](https://www.alphaxiv.org/abs/2611.first-nonintegral-prime-square-sum-transform.pdf) | `math.NT` | Mathematics, math.NT | `8246190cc4d8ce6685f9d70cf0fb984918ba2d427d50c3d5a5393f16604c090f` |
+| [A356810](https://www.alphaxiv.org/abs/2611.unique-real-root-tetration-equationv2.pdf) | `math.CA` | math.CA, Mathematics | `148ae091e0a6986c00c1c4b441acdf7f6bcbf58d9162875e5748464304985a80` |
+| [A300859, Conjecture 1](https://www.alphaxiv.org/abs/2611.prime-powers-neutral-counting-records.pdf) | `math.NT` | Mathematics | `4bafdd38faa02050bd7ecceca3ccdebc704676f6bde79f2c7a63849e09a97852` |
+| [A143528, Conjectures 5 and 6](https://www.alphaxiv.org/abs/2611.kimberling-upper-approximates-square-root-two.pdf) | `math.NT` | Mathematics, math.NT | `ed47c8dd852919114040cc37913502deb5e4204eda031ca1301e399c936f5599` |
+| [A396324](https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers.pdf) | `math.NT` | Mathematics, math.NT | `2fda9d076200d1567cc5f2cc8fcd9d6bc97e34320c0580ee4ed3ba98148f0612` |
+| [A186232](https://www.alphaxiv.org/abs/2611.common-growth-tableau-row-sums.pdf) | `math.CO` | Mathematics | `85c75557805f2a07832a4040348db3c68ea8d3a0aaff75a1df30b781213128e2` |
 
 ## Results held back
 

@@ -1,0 +1,88 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Kimberling's upper approximates]{Convergents and determinants in Kimberling's array of upper approximates to the square root of two}
+\author{Cole Dexter}
+
+\date{November 2026}
+\subjclass[2020]{Primary 11J70; Secondary 11A55}
+\keywords{Continued fractions, one-sided Diophantine approximation, lattice points, OEIS A143528}
+\hypersetup{pdftitle={Convergents and determinants in Kimberling's array of upper approximates to the square root of two},pdfauthor={Cole Dexter},pdfsubject={Number Theory (math.NT)},pdfkeywords={math.NT, Continued fractions, one-sided Diophantine approximation, lattice points, OEIS A143528}}
+\begin{document}
+\begin{abstract}
+Clark Kimberling conjectured that successive entries in row $n$ of his array of best remaining upper approximates to $\sqrt2$ have determinant $n$, and that their difference vector is directed along a lower principal convergent. We prove both assertions by assigning a positive integer to each lattice point above the line of slope $\sqrt2$. This integer is the row in which its denominator occurs. The coordinates of the point in a pair of consecutive convergent directions determine its successor.
+\end{abstract}
+\maketitle
+\section{The array}
+Write $\alpha=\sqrt2$ and $p(q)=\lceil\alpha q\rceil$ for $q\ge1$. Starting with all positive denominators available, form a row by taking every available $q$ for which $p(q)/q$ is strictly smaller than $p(d)/d$ at every available $d<q$. List the chosen denominators in increasing order, remove the entire row, and repeat. Thus the first two rows of fractions begin
+\[
+ 2/1,\ 3/2,\ 10/7,\ 17/12,\ldots\qquad\text{and}\qquad
+ 5/3,\ 6/4,\ 13/9,\ 20/14,\ldots.
+\]
+We keep fractions in the indicated numerator--denominator pairs. The comparison with available denominators expresses the deletion rule in Kimberling's OEIS entry A143528 and gives its displayed rows~\cite{oeis}. If already removed denominators continued to compete, the global records would exhaust all possible rows after the first. Kimberling's earlier work identifies the ordinary best one-sided approximates using principal and intermediate convergents~\cite{kim}.
+
+\begin{theorem}\label{th:main}
+Suppose $p/q$ and $p'/q'$ are consecutive entries in row $n$, in that order. Then $p q'-q p'=n$. Moreover, $(p'-p,q'-q)$ is the numerator--denominator pair of a lower principal convergent to $\sqrt2$.
+\end{theorem}
+For example, the step from $6/4$ to $13/9$ in row two is $(7,5)$, and $6\cdot9-4\cdot13=2$. The two conclusions give conjectures (6) and (5), respectively, of A143528.
+
+\section{An integer attached to each denominator}
+Write $z=(p,q)$, $h(z)=p-\alpha q$ and $[z,w]=p q_w-q p_w$. Call a point admissible if $q>0$ and $0<h(z)\le1$. Exactly one such lattice point has each positive denominator. Put $U_0=(1,0)$, $L_0=(1,1)$, and define
+\[
+ U_{j+1}=U_j+2L_j,\qquad L_{j+1}=2U_j+5L_j.
+\]
+The recurrence for $[1;2,2,\ldots]$ shows that $L_j$ is its convergent of index $2j$ and $U_{j+1}$ that of index $2j+1$, counting $1/1$ at index zero. Consecutive substitutions give
+\[
+ [U_j,L_j]=1,\qquad h(U_j)=(3-2\sqrt2)^j,\qquad
+ h(L_j)=-c\,h(U_j),\quad c=\sqrt2-1.
+\]
+In particular $0<c<1/2$. For an admissible point $z$, set $r_j=[z,L_j]$ and $s_j=[U_j,z]$. Then
+\[
+ z=r_jU_j+s_jL_j,\qquad
+ h(z)=h(U_j)(r_j-cs_j),\qquad
+ s_{j+1}=s_j-2r_j,\quad r_{j+1}-r_j=-2s_{j+1}.
+\]
+Each $r_j$ is a positive integer, since $r_j=h(z)q_{L_j}-q h(L_j)>0$. Thus $s_j$ decreases by at least two at each step, beginning at $s_0=q$. There is a unique $j$ with $s_j\ge0>s_{j+1}$, equivalently $0\le s_j<2r_j$. The differences of $r_j$ change sign at this crossing, so $\ell(z)=\min_i r_i$ equals $r_j$. The same minimum is attained at any index with $0\le s_i\le2r_i$, including a boundary tie.
+
+\begin{lemma}\label{lem:level}
+The points of row $n$ are precisely those with $\ell(z)=n$.
+\end{lemma}
+\begin{proof}
+Say $w$ blocks $z$ if its denominator is smaller and $p_w/q_w\le p/q$. In that case
+\[
+ \frac{[w,L_i]}{q_w}=q_{L_i}\frac{p_w}{q_w}-p_{L_i}
+ \le q_{L_i}\frac{p}{q}-p_{L_i}=\frac{[z,L_i]}q .
+\]
+Taking $i$ that realizes $\ell(z)$, and using $0<q_w<q$ and $[z,L_i]>0$, gives $\ell(w)<\ell(z)$.
+
+Conversely, every $z$ of level $n\ge2$ has a blocker of level $n-1$. At the crossing index write $z=nU+sL$, suppressing $j$, with $0\le s<2n$. If $s<n$, take $w=(n-1)U+sL=z-U$. Here $j>0$, since at $j=0$ the height $n-cs$ would exceed one. Hence $q_U>0$ and $0<q_w<q$. Its height is positive because $s\le n-1$, and is less than $h(z)$ since $h(U)>0$. Also $[w,z]=-s\le0$.
+
+If $n\le s<2n$, take $w=(n-1)U+(s-1)L=z-U-L$. Its denominator is positive and smaller than $q$. Its height is positive because $s-1\le2(n-1)$ and $2c<1$. It is less than $h(z)$ since $h(U+L)>0$. Here $[w,z]=n-s\le0$. In both cases $w$ is admissible, and its coordinates satisfy $r=n-1$ and $0\le s_w\le2(n-1)$, so $\ell(w)=n-1$.
+
+Points of level one therefore have no blockers. Once all levels below $n$ have been removed, points of level $n$ have no remaining blockers, while every higher-level point retains one. Induction proves the lemma.
+\end{proof}
+
+\section{The next point}
+Each level $n\ge1$ occurs, since $nU_j$ is admissible for all sufficiently large $j$ and has coordinates $(n,0)$ in the $j$th basis. Let $z=nU+sL$ be any point of this level at its crossing index. Then $z+L=nU+(s+1)L$ has level $n$, since $s+1\le2n$. It is admissible: its height is smaller than $h(z)$ and is still positive because $n-c(s+1)\ge n(1-2c)>0$.
+
+Let $y=aU+bL$ be any point of level $n$ with larger denominator. By the minimum formula $a=[y,L]\ge n$. Its slope must be strictly below that of $z$, since otherwise $z$ would block $y$ and have lower level. Consequently $[y,z]=as-bn<0$, whence $b>s$. Thus
+\[
+ q_y-q=(a-n)q_U+(b-s)q_L\ge q_L .
+\]
+It follows that $z+L$ is the immediate successor of $z$. The step is the lower principal convergent $L$, and $[z,z+L]=[z,L]=n$. This proves Theorem~\ref{th:main}.
+
+\smallskip\noindent\emph{Formal verification.}
+The Lean proof associated with this note constructs the rows by successive deletion and proves both conclusions for every positive row and column. The proof uses the coordinate description above~\cite{lean}. An independent solution was subsequently posted by CydeWeys~\cite{other}.
+\section*{Acknowledgment of AI assistance}
+Cole Dexter used Claude Code with Opus 5.5 to develop the mathematical argument and its Lean formalization. During manuscript preparation, OpenAI Codex using GPT 6.2 Astra checked the deletion rule and the literature, independently compared the coordinate formula with all denominators through 16,000, and prepared the exposition.
+\begin{thebibliography}{9}
+\bibitem{oeis} C. Kimberling, \emph{Array D of denominators of Best Remaining Upper Approximates of $x=\sqrt2$, by antidiagonals}, OEIS A143528, 2008. \url{https://oeis.org/A143528}.
+\bibitem{kim} C. Kimberling, Best lower and upper approximates to irrational numbers, \emph{Elemente der Mathematik} \textbf{52} (1997), 122--126. \url{https://doi.org/10.1007/s000170050020}.
+\bibitem{lean} C. Dexter, \emph{Proof of the conjectures in A143528}, Left to Solve, 2026. \href{https://github.com/cole-dexter/open-math-agents/blob/4bfd58f5c4fb3074cc2507d79487b7d1329202bb/proofs/oeis-a143528.lean}{Lean source} and \href{https://github.com/lefttosolve2/open-math-agents/pull/81093}{proof submission}.
+\bibitem{other} CydeWeys, \emph{A proof of the conjectures in A143528}, Left to Solve, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/109159}{Proof submission}.
+\end{thebibliography}
+\end{document}

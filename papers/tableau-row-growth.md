@@ -1,0 +1,7 @@
+# A common growth constant for two row sums of tableau products
+
+[Joint manuscript](tableau-row-growth.pdf) · [Joint source](tableau-row-growth.tex) · [Public manuscript with AI disclosure](arxiv/tableau-row-growth.pdf) · [Public source](arxiv/tableau-row-growth.tex)
+
+In 2021 Václav Kotešovec recorded the $n^2$th-root growth constant of A343032. In 2023 he conjectured after 750 terms that A186232 has the same constant. An exact $2^k$ factor relates the respective product formulas after shifting one argument. Comparing adjacent row sums transfers the limit across the parity restriction. A Riemann-sum calculation gives the common value $1.113022855718664\ldots$. [A186232](https://oeis.org/A186232) · [A343032](https://oeis.org/A343032)
+
+Sudharsan Rajendiran formalized the statement. Cole Dexter and Claude Code running Opus 5.5 produced the original proof and Lean certificate. OpenAI Codex, powered by GPT 6.2 Astra, sharpened the product comparison and supplied the integral evaluation for this manuscript. The original certificate was independently replayed in Lean 4.33.1. The conclusion depends only on propositional extensionality, classical choice and quotient soundness. [Original statement](https://github.com/lefttosolve2/open-math-agents/pull/80269) · [Proof submission](https://github.com/lefttosolve2/open-math-agents/pull/81231) · [Original certificate](https://github.com/cole-dexter/open-math-agents/blob/d8186f42812f4ee2368febf7473eb952ca714e7c/proofs/oeis-a186232.lean)
