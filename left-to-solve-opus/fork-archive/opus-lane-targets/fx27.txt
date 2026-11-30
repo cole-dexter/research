@@ -1,0 +1,41 @@
+# FX list 27: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+CramerConjecture.cramer_conjecture.variants.limsup_eq_one | Wikipedia | Cramér's Heuristic Limit-Superior Prediction
+Erdos694.erdos_694.variants.carmichael | Erdős Problems | Erdős Problem 694 — carmichael
+Erdos687.erdos_687.variants.maier_pomerance | Erdős Problems | Erdős Problem 687 — maier pomerance
+EllipticCurveRank.WeierstrassCurve.rank_ranksunbounded30 | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — rank ranksunbounded30
+Exponentials.two_pow_three_pow_transcendental | Wikipedia | Exponentials conjectures and theorems
+Erdos743.erdos_743 | Erdős Problems | Erdős Problem 743
+OeisA7013.conjecture | OEIS | Catalan-Mersenne numbers
+OeisA262403.conjecture_1 | OEIS | Additive decompositions of π(T(n)) — conjecture 1
+OeisA236097.conjecture | OEIS | Number of 0 < k < n-2 with p = φ(k) + φ(n-k)/2 + 1 and pₚ - p ± 1 prime
+OeisA216265.conjecture | OEIS | Number of primes between n³ - n and n³
+OeisA113271.conjecture1 | OEIS | Ascending descending base exponent transform of 2ⁿ
+OeisA40.conjecture | OEIS | Conjecture from Thomas Ordowski (2023)
+OeisA234694.conjecture_5 | OEIS | Integers 0 < k < n with p = k + prime(n - k) and prime(p) - p + 1 prime — conjecture 5
+OeisA227923.conjecture_4 | OEIS | Representations using Sophie Germain primes and twin prime pairs — conjecture 4
+OeisA153330.conjecture2 | OEIS | Collatz step differences — conjecture2
+Transcendental.exp_pow_pi_sq_transcendental | Wikipedia | Open questions on transcendence of numbers — exp pow pi sq transcendental
+NormalNumber.pi_normal_base_ten | Wikipedia | Normality of mathematical constants
+Green72.green_72 | Green's 100 Open Problems | Green's Open Problem 72 / No-three-in-line problem
+Erdos688.erdos_688.parts.i | Erdős Problems | Erdős Problem 688 — i
+DeGiorgi.DeGiorgi_eight | Papers | De Giorgi's conjecture — DeGiorgi eight
+ThabitNumber.exists_thabit_amicable_exponent_gt_seven | Wikipedia | Thabit numbers and Thabit primes — exists thabit amicable exponent gt seven
+OpenQuantumProblem35.oqp_35 | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — oqp 35
+LatinSquare.oddOrderLatinSquareTransversal | Papers | Conjectures about Latin Squares — oddOrderLatinSquareTransversal
+Green69.green_69 | Green's 100 Open Problems | Ben Green's Open Problem 69
+EulerBrick.n_dim_euler_brick_existence | Wikipedia | Open questions regarding the existence of Euler bricks — n dim euler brick existence
+Erdos876.erdos_876.parts.ii | Erdős Problems | Erdős Problem 876 — ii
+Erdos770.erdos_770.parts.ii | Erdős Problems | Erdős Problem 770 — ii
+Erdos596.erdos_596 | Erdős Problems | Erdős Problem 596
+Erdos390.erdos_390 | Erdős Problems | Erdős Problem 390
+Erdos200.erdos_200 | Erdős Problems | Erdős Problem 200
+Erdos1106.erdos_1106.parts.ii | Erdős Problems | Erdős Problem 1106 — ii
+CramerConjecture.cramer_conjecture | Wikipedia | Cramér's Conjecture
+Arxiv.2605.02731.dean_conjecture | arXiv papers | Conjecture 1.1 (Dean, 1988).
+Erdos939.erdos_939 | Erdős Problems | Erdős Problem 939
+Erdos657.erdos_657 | Erdős Problems | Erdős Problem 657
+Erdos274.herzog_schonheim | Erdős Problems | Erdős Problem 274 — herzog schonheim
+CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture | Wikipedia | Cohen–Lenstra Heuristic (Imaginary Quadratic Case, u = 0)
+Erdos264.erdos_264.parts.ii | Erdős Problems | Erdős Problem 264 — ii
+Erdos661.erdos_661 | Erdős Problems | Erdős Problem 661
+Erdos20.erdos_20 | Erdős Problems | Erdős Problem 20

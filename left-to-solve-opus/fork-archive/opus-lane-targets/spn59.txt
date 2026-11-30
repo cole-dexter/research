@@ -1,0 +1,6 @@
+oeis-a179793 | statementPR #80520 by SudharsanAnimations | OEIS A179793: record minima of positive distances x^11 - y^2 | : ∀ p ∈ records, ∀ x y : ℕ, p.1 ≤ x → ¬ IsSquare x → y ^ 2 < x ^ 11 → p.2 ≤ x ^ 11 - y ^ 2
+oeis-a242247 | statementPR #80188 by romechenko | OEIS A242247: Growth and least summands of Goldbach representations | : (∀ N : ℕ, ∃ m : ℕ, ∀ k > m, N < representations k) ∧ ∀ n : ℕ, 3 ≤ n → (extremalIndex n : ℝ) < n * (Real.log (2 * n)) ^ 2
+oeis-a139544 | statementPR #79919 by SudharsanAnimations | OEIS A139544: numbers which are not the difference of two squares of positive integers | : ∀ n m : ℕ, 1 ≤ n → 1 ≤ m → SamePrimes n m → IsDiffSq m
+mo-240253 | statementPR #79984 by Genbox | Generating function of the numbers divisible by 2 or 3 | : (PowerSeries.mk fun t : ℕ => if 2 ∣ t ∨ 3 ∣ t then (1 : ℚ) else 0) = (1 - PowerSeries.X ^ 2 : PowerSeries ℚ)⁻¹ + (1 - PowerSeries.X ^ 3 : 
+oeis-a349325 | statementPR #80716 by romechenko | OEIS A349325: Infinitely many trajectories with each prescribed crossing count | : ∀ k : ℕ, 0 < k → {n : ℕ | 0 < n ∧ {j : ℕ | Crosses n j}.encard + 1 = (k : ENat)}.Infinite
+oeis-a092356 | statementPR #79911 by SudharsanAnimations | OEIS A092356: UO-sigma multiperfect numbers | : ∀ k : ℕ, 2 ≤ k → ∃ n : ℕ, 1 ≤ n ∧ uoSigma n = k * n

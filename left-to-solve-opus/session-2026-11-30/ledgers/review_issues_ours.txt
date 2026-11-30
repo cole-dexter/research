@@ -1,0 +1,5 @@
+115983 open jswiergo Review: oeis-a387331 \u2014 main only restates the finite computation (n \u2264 2000); the conjecture (all n with 8 \u2224 n, Artin-type) is untouched
+121971 open jswiergo Review: oeis-a293756 \u2014 main is a conditional implication the entry already states/derives; no open conjecture is settled
+121975 open jswiergo Review: oeis-a046363 \u2014 main is a conditional implication the entry already states/derives; no open conjecture is settled
+125272 open cole-dexter Review request from the author: seven pending results with evidence (oeis-a328196, oeis-a341261, oeis-a145053, oeis-a291834, oeis-a351899, oeis-a369802, mo-456138)
+135301 open cole-dexter Review: oeis-a369802 — already proved (Haver, Zenodo 2026-09-27) before the PR; reported by the proof's author

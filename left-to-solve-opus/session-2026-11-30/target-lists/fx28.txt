@@ -1,0 +1,40 @@
+# FX list 28: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+CramerConjecture.cramer_conjecture.variants.granville | Wikipedia | Cramér–Granville Conjecture
+Erdos647.erdos_647.variants.lim | Erdős Problems | Erdős Problem 647 — lim
+Erdos30.erdos_30.variants.O_one | Erdős Problems | Erdős Problem 30 — O one
+EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — unbounded rank conjecture
+EswarathasanLevineConjecture.eswarathasan_levine_harmonic_primes_infinite | Wikipedia | Eswarathasan–Levine conjectures on harmonic numerators — eswarathasan levine harmonic prim
+Erdos699.erdos_699 | Erdős Problems | Erdős Problem 699.
+OeisA69923.conjecture | OEIS | Number of primes p such that 2ⁿ ≤ p ≤ 2ⁿ + prime(n)
+OeisA261876.conjecture_1 | OEIS | Refining Lagrange's four-square theorem with (5x² + 7y² + 9z²)yz a square — conjecture 1
+OeisA234809.conjecture | OEIS | Number of integers 0 < k < n such that p = k + φ(n - k) and 2(n - p) + 1 are both prime
+OeisA215926.conjecture_1 | OEIS | Smallest deficient multiplier for non-deficiency — conjecture 1
+OeisA113257.conjecture2 | OEIS | Ascending descending base exponent transform of squares — conjecture2
+OeisA38771.conjecture1 | OEIS | Smallest composite c such that primorial(n) + c is prime — conjecture1
+OeisA234694.conjecture_4 | OEIS | Integers 0 < k < n with p = k + prime(n - k) and prime(p) - p + 1 prime — conjecture 4
+OeisA227923.conjecture_3 | OEIS | Representations using Sophie Germain primes and twin prime pairs — conjecture 3
+OeisA153330.conjecture1 | OEIS | Collatz step differences — conjecture1
+Transcendental.exp_mul_pi_transcendental | Wikipedia | Open questions on transcendence of numbers — exp mul pi transcendental
+MultivariableMahlerMeasure.boyd_mahler_measure_set_closed_conjecture | Wikipedia | Boyd's Closedness Conjecture
+Green72.NoKInLine | Green's 100 Open Problems | Ben Green's Open Problem 72 — NoKInLine
+Erdos680.erdos_680.parts.i | Erdős Problems | Erdős Problem 680 — i
+Constant6a.c6a_eq_half | Optimization Constants | Tao's Optimization Constant 6a / The Union-Closed Sets Conjecture — c6a eq half
+TarskiExponentialFunctionProblem.tarski_exponential_function_problem | Wikipedia | Tarski's exponential function problem.
+OpenQuantumProblem13.mutuallyUnbiasedBases_dim6 | Open Quantum Problems | Open Quantum Problem 13: Mutually unbiased bases — mutuallyUnbiasedBases dim6
+LatinSquare.latinSquareNearTransversal | Papers | Conjectures about Latin Squares — latinSquareNearTransversal
+Green68.green_68 | Green's 100 Open Problems | Ben Green's Open Problem 68
+EulerBrick.four_dim_euler_brick_existence | Wikipedia | Open questions regarding the existence of Euler bricks — four dim euler brick existence
+Erdos876.erdos_876.parts.i | Erdős Problems | Erdős Problem 876 — i
+Erdos770.erdos_770.parts.i | Erdős Problems | Erdős Problem 770 — i
+Erdos579.erdos_579 | Erdős Problems | Erdős Problem 579
+Erdos385.erdos_385.parts.ii | Erdős Problems | Erdős Problem 385 — ii
+Erdos197.erdos_197 | Erdős Problems | Erdős Problem 197
+Erdos1101.erdos_1101.parts.i | Erdős Problems | Erdős Problem 1101 — i
+Conway99Graph.conway99Graph | Wikipedia | Conway's 99-graph problem
+Arxiv.2501.03234.conjecture_4_3 | arXiv papers | Conjecture 4.3
+Erdos933.erdos_933 | Erdős Problems | Erdős Problem 933
+Erdos647.erdos_647 | Erdős Problems | Erdős Problem 647
+Erdos274.erdos_274 | Erdős Problems | Erdős Problem 274 — erdos 274
+ChowlaLiouvilleConjecture.chowla_liouville_conjecture | Wikipedia | Chowla's Conjecture
+Erdos243.erdos_243 | Erdős Problems | Erdős Problem 243
+Erdos32.erdos_32 | Erdős Problems | Erdős Problem 32

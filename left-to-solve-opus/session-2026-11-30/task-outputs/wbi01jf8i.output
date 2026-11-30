@@ -1,0 +1,25 @@
+{
+  "summary": "Triage unformalized OEIS conjectures with explicit definitions, then formalize faithfully and prove the best ones",
+  "agentCount": 0,
+  "logs": [],
+  "result": [],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Triage"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Formalize+Prove"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 3,
+      "title": "Faithfulness"
+    }
+  ],
+  "totalTokens": 0,
+  "totalToolCalls": 0
+}

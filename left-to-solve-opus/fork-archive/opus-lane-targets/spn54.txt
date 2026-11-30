@@ -1,0 +1,6 @@
+oeis-a213894 | statementPR #80267 by SudharsanAnimations | OEIS A213894: fixed points of the minimal number of 5's in n*[n,5,...,5,n] = [x,...,x] | : {n : ℕ | 2 ≤ n ∧ h n = n} = {p : ℕ | DividesAll p}
+oeis-a225064 | statementPR #80562 by trnorga | OEIS A225064: the decimal digits of `frac (e^e^e^e)` | : ¬ ∃ p : ℕ, 0 < p ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → digit (n + p) = digit n
+oeis-a157656 | statementPR #80253 by SudharsanAnimations | OEIS A157656: maximal number of distinct reachable sets in an n-room labyrinth | : {n : ℕ | 1 ≤ n ∧ a n = (n - 1) ^ 2 + 2} = Set.Icc 1 19 ∪ {22, 23}
+mo-240196 | statementPR #80324 by jarrettbranch | Density of the set of unique sums | : ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ n, N ≤ n ∧ 0 < n ∧ ((((Finset.Icc 1 n).filter fun m => m ∈ U).card : ℝ) / n) < ε
+oeis-a358337 | statementPR #80639 by romechenko | OEIS A358337: Coverage of the four-neighbor sum spiral | : ∃ a : ℕ → ℤ, IsSumSpiral a ∧ (∀ b : ℕ → ℤ, IsSumSpiral b → ∀ n : ℕ, (∀ i < n, a i = b i) → priority (a n) ≤ priority (b n)) ∧ ∀ x : ℤ, x ∈
+mo-289137 | statementPR #79957 by jarrettbranch | Integers as determinants of 2×2 matrices with prime entries | : ∀ n : ℤ, ∃ a b c d : ℕ, a.Prime ∧ b.Prime ∧ c.Prime ∧ d.Prime ∧ n = (a : ℤ) * b - (c : ℤ) * d

@@ -1,0 +1,5 @@
+Erdos766.erdos_766.variants.minExtremalNumber_estimate
+Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn
+Erdos769.erdos_769.variants.growth_rate
+Erdos789.erdos_789.variants.sq
+Erdos789.erdos_789.variants.sq_isBigO

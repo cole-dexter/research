@@ -1,0 +1,6 @@
+oeis-a345654 | statementPR #79476 by romechenko | OEIS A345654: Five prime neighbors on the hexagonal odd-number spiral | : {i | HasFive i}.Infinite ∧ ∀ i, HasFive i → label i ≠ 1 → label i ≠ 15 → InRegion i
+oeis-a132075 | statementPR #79327 by romechenko | OEIS A132075: The limit of reversed greedy prime-sum rows | : ∃ a : ℕ → ℕ, BuiltFromRows a ∧ (∀ m : ℕ, 0 < m → ∃! i, a i = m) ∧ (∀ n, IsGreatest {m : ℕ | (∃ i ≤ n, a i = m) ∧ (m + a (n + 1)).Prime} (a
+arxiv-2610.36179 | statementPR #78814 by AkiRA-COM-FP |  | : ∀ B : QuiverMatrix, (∀ i j, B i j = -B j i) → (∃ word : List (Fin 4), Acyclic (runMutations B word)) → ∃ word : List (Fin 4), Acyclic (run
+oeis-a369228 | statementPR #79585 by romechenko | OEIS A369228: Runs of every length on which i + Ω(i) is constant | : ∀ length : ℕ, 0 < length → ∃ i : ℕ, IsLeast {j | StartsRun length j} i
+oeis-a396915 | statementPR #78844 by SudharsanAnimations | OEIS A396915: composite squarefree k with k' + 2k a perfect square | : Set.Infinite {k : ℕ | IsTerm k}
+oeis-a209272 | statementPR #79442 by SudharsanAnimations | OEIS A209272: greedy continued fraction with squarefree convergents | : (∀ B : ℕ, ∃ n : ℕ, 1 ≤ n ∧ B < a n) ∧ ∃ L : ℝ, L ≠ khinchin ∧ Filter.Tendsto (fun n : ℕ => (∏ i ∈ Finset.Icc 1 n, (a i : ℝ)) ^ (1 / (n : ℝ

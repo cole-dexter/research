@@ -1,0 +1,5 @@
+oeis-a126700 | statementPR #81412 by romechenko | OEIS A126700: Infinitely many twin simili-primes of order 2 | : ∃ a : ℕ → ℕ, FollowsSieve a ∧ Set.Infinite {p : ℕ | (∃ i, a i = p) ∧ ∃ j, a j = p + 3}
+mo-54115 | statementPR #81580 by marcusbuffett |  | : ∀ (C A B : Type) [CommRing C] [IsDomain C] [IsDiscreteValuationRing C] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] 
+mo-397273 | statementPR #81953 by marcusbuffett | Degree of a vertex in the power graph of `ℤ/nℤ` | : (∀ n : ℕ, 0 < n → ∀ x : ZMod n, Nat.card {y : ZMod n // PowAdj x y} = (∑ d ∈ n.divisors.filter (addOrderOf x ∣ ·), d.totient) + addOrderOf
+mo-192308 | statementPR #81384 by Genbox | Roots and values of P(x) = sum_{s in S} (x - s)^((p-1)/2) over F_p for a one-element set S | : ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ s : ZMod p, (Finset.univ.filter (fun x : ZMod p => (x - s) ^ ((p - 1) / 2) = 0)).card = 1 ∧ (Finset.un
+arxiv-2605.02186 | statementPR #81898 by mushfique-dgist |  | : ∀ (n : ℕ) (Φ Q : Symbol n) (T : Hardy n →L[ℂ] Hardy n), BoundedSymbol Φ → FiniteBP Q → (∀ᵐ x ∂AddCircle.haarAddCircle, Φ x = Q x * (Φ x)ᴴ)

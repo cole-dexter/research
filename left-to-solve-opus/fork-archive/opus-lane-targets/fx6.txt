@@ -1,0 +1,41 @@
+# FX list 6: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos535.erdos_535.variants.first_open_case | Erdős Problems | Erdős Problem 535 — first open case
+Erdos490.erdos_490.variants.limit | Erdős Problems | Erdős Problem 490 — limit
+Erdos125.erdos_125.variants.zero_density | Erdős Problems | Erdős Problem 125 — zero density
+RamseyNumbers.ramsey_number_five_five | Wikipedia | Ramsey numbers — ramsey number five five
+WeaklyFirstCountable.cardinalMk_le_continuum_of_weaklyFirstCountable_of_countableSouslinNumber | Papers | Conjectures about Weakly First Countable spaces — cardinalMk le continuum of weaklyFirstCo
+AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two | Wikipedia | Non-Power-of-2 Almost Perfect Numbers Conjecture.
+OeisA92243.conjecture3 | OEIS | Tug of war score between prime gap increases and decreases — conjecture3
+OeisA401006.eventually_prime | OEIS | Decimal concatenation of a cofactor and the largest prime factor
+OeisA2426.conjecture | OEIS | Central trinomial coefficients
+OeisA230241.conjecture | OEIS | Partitions n = p + q with p, 3p - 10, and (p - 1)q - 1 prime
+OeisA181391.conjecture | OEIS | Van Eck's sequence (OEIS A181391)
+OeisA103151.conjecture | OEIS | Number of decompositions of 2n+1 into 2p+q, where p and q are both odd primes
+OeisA255916.conjecture_2 | OEIS | Representations of n as a sum of generalized heptagonal, octagonal, and nonagonal numbers 
+OeisA2326.conjecture2 | OEIS | Multiplicative order of 2 mod 2n+1 — conjecture2
+OeisA217785.conjecture_3 | OEIS | Smallest integer s > n such that 1 + 2s + 3s² + … + n sⁿ⁻¹ is prime — conjecture 3
+OeisA38552.largestEven_lt_largestOdd_negFundDisc | OEIS | Conjectures associated with A038552 — largestEven lt largestOdd negFundDisc
+RudinsConjecture.rudins_conjecture_strong | Wikipedia | Rudin's conjecture on squares in arithmetic progressions — rudins conjecture strong
+Kakeya.kakeya_set_conjecture | Wikipedia | Kakeya problem — kakeya set conjecture
+Green14.W_3_22_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 22 eq
+Erdos1086.erdos_1086 | Erdős Problems | Erdős Problem 1086
+AmicableNumbers.opposite_parity_amicable | Wikipedia | Amicable numbers with opposite parity conjecture.
+Schinzel.schinzel_conjecture | Wikipedia | Schinzel conjecture (H hypothesis)
+Mathoverflow339137.mathoverflow_339137 | MathOverflow | Mathoverflow 339137
+Homogeneous.firstCountableTopology_of_countablyMonolithicSpace | Papers | Conjectures around homogeneous topological spaces — firstCountableTopology of countablyMon
+Green33.green_33 | Green's 100 Open Problems | Ben Green's Open Problem 33
+Erdos945.erdos_945 | Erdős Problems | Erdős Problem 945
+Erdos831.erdos_831 | Erdős Problems | Erdős Problem 831
+Erdos669.erdos_669.parts.i | Erdős Problems | Erdős Problem 669 — i
+Erdos462.erdos_462 | Erdős Problems | Erdős Problem 462
+Erdos323.erdos_323.parts.i | Erdős Problems | Erdős Problem 323 — i
+Erdos1184.erdos_1184 | Erdős Problems | Erdős Problem 1184
+Erdos1057.erdos_1057 | Erdős Problems | Erdős Problem 1057
+Bugeaud01.waldschmidt | Books | Bugeaud Collection of Conjectures and Open Questions: Fractional Parts of Powers — waldsch
+SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton | Wikipedia | Tournament Anti-Sidorenko (TAS) Trees Conjecture (Tournamenton limit version).
+Erdos757.erdos_757 | Erdős Problems | Erdős Problem 757
+Erdos425.erdos_425.parts.i | Erdős Problems | Erdős Problem 425 — i
+Erdos1176.erdos_1176 | Erdős Problems | Erdős Problem 1176
+Erdos932.erdos_932 | Erdős Problems | Erdős Problem 932
+Erdos82.erdos_82 | Erdős Problems | Erdős Problem 82
+Erdos89.erdos_89 | Erdős Problems | Erdős Problem 89

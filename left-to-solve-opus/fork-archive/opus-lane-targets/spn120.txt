@@ -1,0 +1,4 @@
+mo-131248 | statementPR #84178 by Aryan-Poonacha | Monoidal category | : ¬ ∀ (M : Type) [SmallCategory M] [MonoidalCategory M] [SymmetricCategory M], ∃ (r : M → M) (φ : ∀ A : M, A ≅ r A) (hr : ∀ A B : M, Nonempt
+mo-510708 | statementPR #84228 by romechenko | A planar monotile forcing distinct tile orientations | : ∃ shape : Set Plane, IsCompact shape ∧ (interior shape).Nonempty ∧ closure (interior shape) = shape ∧ (∃ tiles, TilesPlane shape tiles) ∧ 
+oeis-a007473 | statementPR #84170 by max-otc | OEIS A007473: Dimension of space of Vassiliev knot invariants of order n. | : ∀ n : ℕ, a n = a n
+mo-387237 | statementPR #84736 by Genbox | Derivatives of exp(-1/x^2) | : ∀ n : ℕ, ∀ x : ℝ, x ≠ 0 → iteratedDeriv n (fun t : ℝ => Real.exp (-1 / t ^ 2)) x = (P n).eval x / x ^ (3 * n) * Real.exp (-1 / x ^ 2)

@@ -1,0 +1,41 @@
+# FX list 20: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos125.erdos_125.variants.zero_lower_positive_upper_density | Erdős Problems | Erdős Problem 125 — zero lower positive upper density
+Erdos1210.erdos_1210.variants.er80_correction | Erdős Problems | Erdős Problem 1210 — er80 correction
+Erdos601.erdos_601.variants.universal | Erdős Problems | Erdős–Hajnal–Milner conjecture
+KeithNumber.keith_numbers_infinite | Wikipedia | Keith numbers — keith numbers infinite
+Green46.green_46.improve_upper_conjectured | Green's 100 Open Problems | Ben Green's Open Problem 46 — improve upper conjectured
+Erdos151.erdos_151 | Erdős Problems | Erdős Problem 151
+OeisA76495.conjecture | OEIS | Smallest x such that σ(x) mod x = n
+OeisA262813.conjecture_2 | OEIS | Sums of a cube, a square, and a positive triangular number — conjecture 2
+OeisA237720.conjecture_1 | OEIS | Number of primes p ≤ (n+1)/2 with ⌊√(n-p)⌋ prime — conjecture 1
+OeisA219838.conjecture_1 | OEIS | Partitions of n into x + y with (xy)² + xy + 1 prime — conjecture 1
+OeisA119591.conjecture | OEIS | Least k ≥ 1 such that 2 · nᵏ - 1 is prime
+OeisA71532.conjecture3 | OEIS | Alternating sum of signs of powers of 3/2 — conjecture3
+OeisA237720.conjecture_3 | OEIS | Number of primes p ≤ (n+1)/2 with ⌊√(n-p)⌋ prime — conjecture 3
+OeisA229969.conjecture_2 | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 2
+OeisA182126.conjecture2 | OEIS | Product of two consecutive primes modulo the next prime — conjecture2
+Transcendental.sin_exp_transcendental | Wikipedia | Open questions on transcendence of numbers — sin exp transcendental
+OpenQuantumProblem35.ame_8_10_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 8 1
+Hall.weak_hall_conjecture | Wikipedia | Hall's conjecture — weak hall conjecture
+Erdos959.erdos_959 | Erdős Problems | Erdős Problem 959
+DiophantineTuple.rational_7_tuple | Wikipedia | Diophantine m-tuples — rational 7 tuple
+VaughtConjecture.vaught_conjecture | Wikipedia | Vaught conjecture
+PolyTime.isPolyTime_squareRootSumTwoSided | Wikipedia | Is the square-root sum problem polynomial time (two sum version)?
+LittlewoodConjecture.padic_littlewood_conjecture | Wikipedia | Littlewood conjectures — padic littlewood conjecture
+Green87.green_87.decreasing | Green's 100 Open Problems | Green's Open Problem 87 — decreasing
+GaussCircleProblem.error_isBigO | Wikipedia | Gauss circle problem — error isBigO
+Erdos9.erdos_9 | Erdős Problems | Erdős Problem 9
+Erdos80.erdos_80.parts.ii | Erdős Problems | Erdős Problem 80 — ii
+Erdos626.erdos_626.parts.i | Erdős Problems | Erdős Problem 626 — i
+Erdos420.erdos_420.parts.i | Erdős Problems | Erdős Problem 420 — i
+Erdos249.erdos_249 | Erdős Problems | Erdős Problem 249
+Erdos1142.erdos_1142 | Erdős Problems | Erdős Problem 1142
+DirichletDivisorProblem.dirichlet_divisor_problem | Wikipedia | Dirichlet divisor problem
+BalancedPrimes.balanced_primes | Wikipedia | Balanced prime conjecture — balanced primes
+Green12.green_12 | Green's 100 Open Problems | Green's Open Problem 12
+Erdos685.erdos_685.parts.i | Erdős Problems | Erdős Problem 685 — i
+Erdos357.erdos_357.parts.i | Erdős Problems | Erdős Problem 357 — i
+Erdos1035.erdos_1035 | Erdős Problems | Erdős Problem 1035
+Erdos501.erdos_501 | Erdős Problems | Erdős Problem 501
+Erdos470.erdos_470.parts.i | Erdős Problems | Erdős Problem 470 — i
+Erdos687.erdos_687.parts.iii | Erdős Problems | Erdős Problem 687 — iii

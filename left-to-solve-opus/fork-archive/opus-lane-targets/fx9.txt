@@ -1,0 +1,41 @@
+# FX list 9: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound | arXiv papers | The Maxwell conjecture — polynomial bound
+Erdos338.erdos_338.variants.eq_order | Erdős Problems | Erdős Problem 338 — eq order
+Erdos661.erdos_661.variants.little_o_distinct_distances | Erdős Problems | Erdős Problem 661 — little o distinct distances
+ProthPrime.infinitely_many_proth_primes | Wikipedia | Proth primes — infinitely many proth primes
+ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture_for_finite_graphs | Papers | Reed's omega, delta, and chi conjecture — reed omega delta chi conjecture for finite graph
+Erdos160.erdos_160.better_lower | Erdős Problems | Erdős Problem 160 — better lower
+OeisA87571.conjecture | OEIS | Smallest prime formed by concatenation n, n-1, …, n-k
+OeisA37274.home_prime_conjecture | OEIS | Home primes (OEIS A037274)
+OeisA240088.conjecture | OEIS | Ways of writing n as an ordered sum of a triangular, square, and pentagonal number
+OeisA228828.conjecture | OEIS | Numbers n such that n² + π(n) is prime
+OeisA167918.conjecture1 | OEIS | Smallest index k > n such that (pₖ+pₖ₊₁)/(pₙ+pₙ₊₁) is an integer ≥ 2 — conjecture1
+OeisA100474.conjecture | OEIS | Conjectures associated with A100474
+OeisA242174.conjecture_2 | OEIS | Least primitive prime divisor of the Franel numbers of order 4 — conjecture 2
+OeisA232194.conjecture_5 | OEIS | Ways to write n = x + y with nx + y and ny - x both prime — conjecture 5
+OeisA215926.conjecture_2 | OEIS | Smallest deficient multiplier for non-deficiency — conjecture 2
+OeisA238281.conjecture_3 | OEIS | Equal prime counts in adjacent intervals (kn, (k+1)n) and ((k+1)n, (k+2)n) — conjecture 3
+RamanujanTau.lehmer_ramanujan_tau | Wikipedia | Ramanujan τ-function — lehmer ramanujan tau
+Irrational.irrational_pi_to_e | Wikipedia | Open questions on irrationality of numbers — irrational pi to e
+FortuneConjecture.fortune_conjecture | Wikipedia | Fortune's Conjecture
+Erdos1055.erdos_1055 | Erdős Problems | Erdős Problem 1055 — erdos 1055
+WrittenOnTheWallII.GraphConjecture40.conjecture40 | Written on the Wall II | Written on the Wall II - Conjecture 40
+RudinsConjecture.rudins_conjecture | Wikipedia | Rudin's conjecture.
+MathOverflow434111.restricted_prime_number_theorem | MathOverflow | Are prime numbers among sums of prime numbers distributed as frac n2ln(n)?
+HasseWeil.exists_hasAnalyticContinuation | Wikipedia | The Hasse--Weil conjecture for elliptic curves — exists hasAnalyticContinuation
+Green21.green_21 | Green's 100 Open Problems | Ben Green's Open Problem 21
+Erdos934.erdos_934 | Erdős Problems | Erdős Problem 934
+Erdos828.erdos_828 | Erdős Problems | Erdős Problem 828
+Erdos654.erdos_654.parts.ii | Erdős Problems | Erdős Problem 654 — ii
+Erdos455.erdos_455 | Erdős Problems | Erdős Problem 455
+Erdos313.erdos_313 | Erdős Problems | Erdős Problem 313
+Erdos1173.erdos_1173 | Erdős Problems | Erdős–Hajnal Problem 1173
+Erdos103.erdos_103 | Erdős Problems | Erdős Problem 103
+Bugeaud01.problem_10_1 | Books | Bugeaud Collection of Conjectures and Open Questions: Fractional Parts of Powers — problem
+PartitionParity.ono.polynomial | Papers | Parities of partition numbers — polynomial
+Erdos731.erdos_731 | Erdős Problems | Erdős Problem 731
+Erdos409.erdos_409.parts.iii | Erdős Problems | Erdős Problem 409 — iii
+Erdos1167.erdos_1167 | Erdős Problems | Erdős Problem 1167.
+Erdos810.erdos_810 | Erdős Problems | Erdős Problem 810
+Erdos352.erdos_352 | Erdős Problems | Erdős Problem 352
+Erdos601.erdos_601 | Erdős Problems | Erdős Problem 601

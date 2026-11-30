@@ -1,0 +1,5 @@
+Erdos344.erdos_344.variants.sqrt_two
+Erdos359.erdos_359.variants.isGoodFor_1_asymptotic
+Erdos385.erdos_385.variants.lb
+Erdos422.erdos_422.variants.growth_rate
+Erdos422.erdos_422.variants.surjective

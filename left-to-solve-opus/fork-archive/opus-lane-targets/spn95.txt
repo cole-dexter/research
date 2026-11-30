@@ -1,0 +1,4 @@
+oeis-a282901 | statementPR #81571 by romechenko | OEIS A282901: An inversion bound for odd labeled chip-firing | : ∀ n : ℕ, ∀ a : Fin (2 * n + 1) → ℤ, Relation.ReflTransGen Fires (fun _ => 0) a → Function.Injective a → inversionCount a ≤ n
+mo-360277 | statementPR #81927 by joaonevess |  | : ∀ n (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ), A ∈ orthogonalGroup (Fin n) ℝ → (∀ i, RowMax hn A i < 1) → A ∈ closure {B | B ∈ orthogona
+oeis-a401737 | statementPR #82077 by gaudinfrederic | A401737: least `k` with `T(k,k) = n` in the greedy no-square array | : ∀ T : ℕ → ℕ → ℕ, Good T → ∀ n : ℕ, ∃ k : ℕ, T k k = n
+oeis-a341362 | statementPR #82098 by gaudinfrederic | A341362: first starts of `n` consecutive integers with equal Collatz | : ∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, Nat.iterate collatz t n = 1

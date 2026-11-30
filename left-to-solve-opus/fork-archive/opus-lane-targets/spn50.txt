@@ -1,0 +1,6 @@
+oeis-a309393 | statementPR #80226 by romechenko | OEIS A309393: Two proposed record positions for iterated digit-sum preimages | : Nat.nth IsRecord 7 = 20000000000000046 ∧ Nat.nth IsRecord 8 = 8900000000000000000000127
+oeis-a214926 | statementPR #80522 by SudharsanAnimations | OEIS A214926: Prime count between Ramanujan primes bounding maximal gap primes | : ∀ p : ℕ, IsRecordGap p → 1 < Nat.primeCounting (hi p) - Nat.primeCounting (lo p)
+oeis-a343464 | statementPR #80195 by Alienchisel | A343464: Minimal obstructions to induced Hamming embeddings are planar | : ∀ (n : ℕ) (G : SimpleGraph (Fin n)), ¬ HammingEmbeddable G → (∀ v : Fin n, HammingEmbeddable (G.induce {w | w ≠ v})) → HasPlaneDrawing G
+oeis-a387890 | statementPR #80428 by romechenko | OEIS A387890: Even perfect-power gap descents | : IsLeast {gap | DescentTo gap} 8
+mo-487157 | statementPR #79993 by romechenko | Congruent polyomino tilings of a square of prime side | : ∀ (p : ℕ) (tiles : Fin p → Finset Cell), p.Prime → (∀ i, (tiles i).card = p ∧ SideConnected (tiles i)) → (∀ i j, Congruent (tiles i) (tile
+oeis-a359868 | statementPR #80524 by SudharsanAnimations | OEIS A359868: smallest prime q making A305411(n) + q a square | : Set.ncard {p : ℕ | IsA305411 p} = 103

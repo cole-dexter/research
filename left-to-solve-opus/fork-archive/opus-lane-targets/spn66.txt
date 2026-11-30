@@ -1,0 +1,6 @@
+oeis-a293756 | statementPR #81069 by SudharsanAnimations | OEIS A293756: under the prime k-tuple conjecture, A293756 is infinite | : KTuple → ∀ n : ℕ, ∃ k : ℕ, k.primeFactors.card = n ∧ Good k
+arxiv-2210.02711 | statementPR #81309 by AkiRA-COM-FP |  | : ∀ (X : Type u) (Y : Type v) (H : SimpleGraph X) (G : SimpleGraph Y), H.Connected → (∀ x, (H.neighborSet x).Finite) → (∀ n : ℕ, HasPacking 
+oeis-a224197 | statementPR #81073 by SudharsanAnimations | OEIS A224197: least base b > p_n^2 making [p_1^2, ..., p_n^2] prime | : ∀ n : ℕ, 2 ≤ n → Set.Infinite {b : ℕ | p n ^ 2 < b ∧ (val n b).Prime} ∧ a n ≤ (n + 1) ^ 2 * (n + 2) ^ 2 ∧ a n < p (n + 1) * p (n + 2)
+arxiv-2602.19989 | statementPR #81194 by AkiRA-COM-FP |  | : ∃ c : ℝ, 0 < c ∧ ∀ k : ℕ, 2 ≤ k → ∀ A : Finset (ZMod k), 0 ∉ A → (A.card : ℝ) ≤ Real.exp (c * Real.rpow (Real.log (k.minFac : ℝ)) (1 / 3 :
+oeis-a253241 | statementPR #81304 by romechenko | OEIS A253241 | : ∀ k : ℕ, step^[k] 237 ≠ reverseDigits (step^[k] 237)
+mo-486518 | statementPR #81275 by jarrettbranch | A series for `π^10` with converging rate `1/64` | : HasSum (fun k : ℕ => term (k + 1)) (31 * Real.pi ^ 10 / 3780)

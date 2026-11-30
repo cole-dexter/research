@@ -1,0 +1,5 @@
+mo-422147 | statementPR #81825 by joaonevess | Extensions containing the Schur cover II | : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G), commutator H = ⊤ → ∀ (E : Type) [Group E] [Finite E] (p : E →* H), IsSchurCover p → ∃ 
+oeis-a091675 | statementPR #81609 by SudharsanAnimations | OEIS A091675: base-4 Reverse and Add! trajectories that do not join | : ∀ a ∈ terms, ∀ b ∈ terms, a ≠ b → ∀ i j : ℕ, R^[i] a ≠ R^[j] b
+oeis-a324713 | statementPR #81979 by romechenko | OEIS A324713: Zeros of the XOR of a factorization encoding and its divisor sum | : ∀ n : ℕ, 1 < n → a n = 0 → ∃ r : ℕ, 0 < r ∧ (2 ^ r - 1).Prime ∧ n = Nat.nth Nat.Prime (r - 1) ^ r
+oeis-a212279 | statementPR #81446 by faddat | A212279: (A002144(n)^2 + 1) mod A002144(n+1), for the Pythagorean primes A002144 | : ∀ n : ℕ, 159 < n → a n = gap n ^ 2 + 1
+mo-487361 | statementPR #81403 by jarrettbranch | Hypergeometric series with converging rate `-1/27` for `log 2` and `ζ(3)` | : HasSum (fun k : ℕ => g (k + 1) * (28 * ((k + 1 : ℕ) : ℝ) ^ 2 - 8 * ((k + 1 : ℕ) : ℝ) + 1) / ((2 * ((k + 1 : ℕ) : ℝ) - 1) ^ 2 * ((k + 1 : ℕ

@@ -1,0 +1,6 @@
+oeis-a341670 | statementPR #77420 by SudharsanAnimations | OEIS A341670: largest prime p with q^n - 1 having more divisors than p^n - 1 for all prime | : ∀ n : ℕ, 1 ≤ n → ∀ p : ℕ, IsGreatest (S1 n) p ↔ IsGreatest (S2 n) p
+oeis-a396608 | statementPR #78147 by Alienchisel | A396608: Every positive integer occurs in the binary spiral with no diagonal pair of 1-bit | : ∃ a : ℕ → ℕ, a 0 = 1 ∧ (∀ n : ℕ, 0 < n → IsLeast {v : ℕ | Eligible a n v} (a n)) ∧ ∀ v : ℕ, 0 < v → ∃ n : ℕ, a n = v
+oeis-a343448 | statementPR #78173 by SudharsanAnimations | OEIS A343448: primes p with p + q*(r+s) prime, p, q, r, s consecutive primes | : (∀ p : ℕ, Special p → IsTerm p) ∧ (HypothesisH → Set.Infinite {p : ℕ | Special p})
+oeis-a279419 | statementPR #76345 by SudharsanAnimations | OEIS A279419: terms of A284919 adjacent to a term of A277688 | : Set.Infinite {k : ℕ | InA284919 k ∧ ((1 ≤ k ∧ InA277688 (k - 1)) ∨ InA277688 (k + 1))}
+mo-369969 | statementPR #78244 by jarrettbranch | Twin primes between consecutive triangular numbers | : ∀ n : ℕ, 188805 ≤ T n → ∃ p : ℕ, p.Prime ∧ (p + 2).Prime ∧ T n < p ∧ p + 2 < T (n + 1)
+oeis-a328936 | statementPR #77409 by SudharsanAnimations | OEIS A328936: imprimitive Carmichael numbers below 10^n | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (carmCount n : ℝ)) Filter.atTop (nhds 0)

@@ -1,0 +1,5 @@
+oeis-a269234 | statementPR #76337 by SudharsanAnimations | OEIS A269234: record (maximal) gaps between primes of the form 10k + 3 | : AlmostAlways (fun n => (a n : ℝ) < 4 * Real.log (e n) ^ 2)
+oeis-a307823 | statementPR #77356 by SudharsanAnimations | OEIS A307823: number of nonunitary abundant numbers below 10^n | : ∃ d : ℝ, (809 : ℝ) / 10000 ≤ d ∧ d < (810 : ℝ) / 10000 ∧ Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (10 : ℝ) ^ n) Filter.atTop (nhds d)
+oeis-a261280 | statementPR #76084 by SudharsanAnimations | OEIS A261280: n successive partitions starting from {1,...,n} | : ∃ c : ℝ, 7.7889 ≤ c ∧ c < 7.789 ∧ Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => c * (n : ℝ) ^ (2 * (n : ℝ) 
+arxiv-2606.08325 | statementPR #76385 by AkiRA-COM-FP |  | : ∀ d : ℕ, 2 ≤ d → ∃ Γ : ℝ, ∀ (P : Polynomial ℝ), P.natDegree = d → ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ
+oeis-a337608 | statementPR #77651 by SudharsanAnimations | OEIS A337608: Lal's constant, the Hardy-Littlewood constant for A217795 | : Asymptotics.IsEquivalent Filter.atTop (fun x : ℕ => (count x : ℝ)) (fun x : ℕ => lalConst * li2 (x : ℝ))

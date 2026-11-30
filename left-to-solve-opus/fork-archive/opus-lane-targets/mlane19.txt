@@ -1,0 +1,15 @@
+oeis-a343099
+oeis-a395477
+arxiv-2406.19715
+oeis-a013597
+oeis-a262944
+oeis-a055173
+oeis-a214873
+oeis-a137248
+oeis-a358354
+oeis-a366111
+oeis-a064114
+oeis-a249943
+oeis-a357271
+wpc-new-digraph-reconstruction-conjecture
+arxiv-2601.17314

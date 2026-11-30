@@ -1,0 +1,6 @@
+mo-228080 | statementPR #78319 by jarrettbranch | Commuting pairs in finite nilpotent Lie rings | : ∀ (L : Type) [LieRing L] [Finite L], LieRing.IsNilpotent L → Nat.card L ∣ Nat.card {xy : L × L // ⁅xy.1, xy.2⁆ = 0}
+mo-129865 | statementPR #76508 by petepp2 | Orders of products of two class transpositions | : {k : ℕ | 0 < k ∧ ∃ r₁ m₁ r₂ m₂ r₃ m₃ r₄ m₄ : ℤ, Admissible r₁ m₁ r₂ m₂ ∧ Admissible r₃ m₃ r₄ m₄ ∧ (classTransposition r₁ m₁ r₂ m₂ ∘ classT
+oeis-a079098 | statementPR #78296 by gaudinfrederic | A079098: greatest k forcing sqrt(q') - sqrt(q) < 1/n on primes ≥ k | : ∀ i : ℕ, 1 ≤ i → Real.sqrt (prime (i + 1) : ℝ) - Real.sqrt (prime i : ℝ) < 1
+oeis-a293559 | statementPR #77377 by SudharsanAnimations | OEIS A293559: least prime p such that n*(p^n-1)-1 is prime | : HypothesisH → ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, p.Prime ∧ (n * (p ^ n - 1) - 1).Prime
+mo-378298 | statementPR #77990 by jarrettbranch | Primes q > p with (p + q)/2 prime | : ∀ p : ℕ, p.Prime → p ≠ 2 → ∃ q : ℕ, q.Prime ∧ p < q ∧ ((p + q) / 2).Prime
+oeis-a356591 | statementPR #77909 by SudharsanAnimations | OEIS A356591: Numbers k such that A225205(k) is in A354513 | : Filter.Tendsto (fun N : ℕ => ({k | k ∈ S ∧ k ≤ N ∧ Odd k}.ncard : ℝ) / {k | k ∈ S ∧ k ≤ N}.ncard) Filter.atTop (nhds (Real.goldenRatio⁻¹))

@@ -1,0 +1,15 @@
+oeis-a277147
+oeis-a087357
+oeis-a279486
+oeis-a075082
+oeis-a300059
+oeis-a296615
+oeis-a352968
+oeis-a271076
+oeis-a088643
+oeis-a393030
+oeis-a372030
+oeis-a294745
+mo-478297
+oeis-a257881
+oeis-a005563

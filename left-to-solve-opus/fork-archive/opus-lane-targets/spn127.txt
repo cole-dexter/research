@@ -1,0 +1,4 @@
+mse-2903100 | statementPR #84752 by Genbox | The first three finite twin-prime rows | : (twins 10).length = 2 ∧ (selected 10).length = 1 ∧ (twins 100).length = 8 ∧ selected 100 = [5,17]
+mo-338173 | statementPR #84589 by Genbox | Fermat curve modulo S_3: the Newton recursion for the polynomials p_n(e_1, e_2, e_3) | : ∀ x y z : ℤ, ∀ n : ℕ, 1 ≤ n → P (x + y + z) (x * y + x * z + y * z) (x * y * z) (n - 1) = x ^ n + y ^ n + z ^ n
+oeis-a063337 | statementPR #84389 by Aijy0264561 | OEIS A063337 | : ∀ n : ℕ, n > 2 → a n = 72 * n - 155
+mo-280422 | statementPR #84755 by max-otc |  | : ∀ n : ℕ, (∫⁻ red, ∫⁻ blue : Fin (n+1) → Point, ENNReal.ofReal (nearest red blue) ∂Measure.pi (fun _ => square) ∂square) = ∫⁻ red, ∫⁻ r in 

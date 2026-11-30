@@ -1,0 +1,6 @@
+oeis-a214980 | statementPR #80515 by SudharsanAnimations | OEIS A214980: Positions of zeros in A214979 (Zeckendorf minus Lucas term counts) | : Set.Infinite {n : ℕ | 1 ≤ n ∧ V n = U n}
+oeis-a374379 | statementPR #80593 by mradon1337 | OEIS A374379: a primorial-kernel sequence with primes in order | : ∀ a : ℕ → ℕ, IsA374379 a → (Set.InjOn a {n | 1 ≤ n} ∧ ∀ m : ℕ, 0 < m → ∃ n, 1 ≤ n ∧ a n = m) ∧ ∀ i j : ℕ, 1 ≤ i → i < j → (a i).Prime → (a
+oeis-a087711 | statementPR #79914 by SudharsanAnimations | OEIS A087711: smallest k such that k - n and k + n are both prime | : ∀ n m : ℕ, 1 ≤ n → Composite (m - n) → (Nat.totient (m - n) + ArithmeticFunction.sigma 1 (m + n) = 2 * m ∨ Nat.totient (m + n) + Arithmeti
+arxiv-2610.21210 | statementPR #80376 by romechenko | Minimum order of a planar hypohamiltonian graph | : IsLeast {n : ℕ | ∃ G : SimpleGraph (Fin n), IsPlanar G ∧ IsHypohamiltonian G} 34
+oeis-a358048 | statementPR #80693 by romechenko | OEIS A358048: Coverage of the square spiral with shared decimal digits | : ∃ a : ℕ → ℕ, (∀ n, IsLeast {x | Eligible a n x} (a n)) ∧ ∀ x : ℕ, x ∈ Set.range a
+mo-326659 | statementPR #80231 by Genbox | The value a_12 = 110 for strings of consecutive integers divisible by 1, ..., n | : IsLeast {a : ℕ | 12 < a ∧ ∃ σ : Fin 12 → Fin 12, Function.Bijective σ ∧ ∀ i : Fin 12, ((σ i : ℕ) + 1) ∣ a + (i : ℕ)} 110

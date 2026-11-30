@@ -1,0 +1,5 @@
+Erdos357.erdos_357.variants.monotone.parts.i
+Erdos393.erdos_393.variants.infinitely_often_one
+Erdos394.erdos_394.variants.factorial_gap_conjecture
+Erdos409.erdos_409.variants.sigma
+Erdos409.erdos_409.variants.sigma_isBigO

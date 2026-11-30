@@ -1,0 +1,6 @@
+oeis-a357578 | statementPR #81324 by romechenko | OEIS A357578 | : ∃ a : ℕ → ℕ, FollowsRule a ∧ Set.BijOn a Set.univ (Set.Ioi 0)
+mo-253782 | statementPR #80921 by jarrettbranch | A lower bound for a signed count of generalized derangements | : ∃ ε : ℝ, 0 < ε ∧ ∀ (N : ℕ) (n : Fin 4 → ℕ), 1 ≤ N → n 0 + n 1 = N → n 2 + n 3 = N → ε * 4 ^ N / N ≤ B n
+oeis-a322467 | statementPR #81081 by romechenko | Repeated decimal blocks at a forward offset | : ∃ a : ℕ → ℕ, Allowed a ∧ (∀ b, Allowed b → a = b ∨ Earlier a b) ∧ ∀ m : ℕ, 0 < m → ∃ i, a i = m
+arxiv-2310.05248 | statementPR #81198 by romechenko | A Hall-type condition for path covers in bipartite graphs | : ∀ (m n : ℕ) (G : SimpleGraph (Fin m ⊕ Fin n)), (∀ a b : Fin m, ¬ G.Adj (Sum.inl a) (Sum.inl b)) → (∀ a b : Fin n, ¬ G.Adj (Sum.inr a) (Sum
+mo-462360 | statementPR #80914 by jarrettbranch | Real-rootedness of set-partition polynomials counting big blocks | : ∀ n j : ℕ, 1 ≤ j → ∀ z ∈ ((T n j).map (algebraMap ℝ ℂ)).roots, z.im = 0
+mo-492147 | statementPR #81278 by jarrettbranch | Series for `1/π` involving `a_n(x) = Σ C(n,i)^2 C(n,j)^2 C(i+j,i) x^{i+j}` | : HasSum (fun k : ℕ => (7 * (k : ℝ) + 1) * a k (1 / 11) / 9 ^ k) (5445 / (104 * Real.sqrt 39 * Real.pi)) ∧ HasSum (fun k : ℕ => (1365 * (k :

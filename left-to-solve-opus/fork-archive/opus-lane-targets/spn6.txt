@@ -1,0 +1,6 @@
+oeis-a381810 | statementPR #77775 by NOELOO6 | The binary partition matrix and its odd and even columns | : (∀ n : ℕ, 0<n → ∃ p : ℚ[X], p.natDegree=n.log2+1 ∧ ∀ k : ℕ,p.eval (k:ℚ)=array n k) ∧ (∀ n : ℕ, 0<n → array n 0=binary n) ∧ (∀ n k : ℕ, 0<n
+mse-5133875 | statementPR #77749 by jarrettbranch | Signs of polynomials in e and π | : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → SignType.sign (P n) = SignType.sign (Q n)
+oeis-a164901 | statementPR #77419 by mradon1337 | OEIS A164901: no two consecutive primes are missing (except 3, 5) | : ∀ a : ℕ → ℕ, IsA164901 a → ∀ k : ℕ, ¬ IsTerm a (Nat.nth Nat.Prime k) → ¬ IsTerm a (Nat.nth Nat.Prime (k + 1)) → Nat.nth Nat.Prime k = 3 ∧ 
+oeis-a336088 | statementPR #77647 by SudharsanAnimations | OEIS A336088: k with L(H(k,2)) = 2 L(H(k,1)) for continued-fraction lengths of harmonic nu | : Set.Infinite {k : ℕ | 1 ≤ k ∧ L (H k 2) = 2 * L (H k 1)}
+oeis-a275494 | statementPR #77385 by SudharsanAnimations | OEIS A275494: Primitive weird numbers between 2^n and 2^(n+1) | : Set.Infinite {n : ℕ | PrimitiveWeird n}
+mo-372572 | statementPR #77839 by jarrettbranch | Bias of consecutive primes towards being incongruent mod 3 | : (∀ n, f2 n ≤ f1 n) ∧ Tendsto (fun n : ℕ => Real.log ((f1 n : ℝ) - f2 n) / Real.log n) atTop (𝓝 1)

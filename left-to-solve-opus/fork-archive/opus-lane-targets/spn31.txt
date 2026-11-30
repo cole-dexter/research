@@ -1,0 +1,6 @@
+mo-513565 | statementPR #79628 by jarrettbranch | A conjecture on minimal upper bounds in posets with a top element | : ∀ (P : Type) [PartialOrder P] [Fintype P], 2 ≤ Fintype.card P → (∃ t : P, ∀ p, p ≤ t) → ∃ a b : P, a ≠ b ∧ ∃ m : ℕ, (Fintype.card P - 1) /
+oeis-a366278 | statementPR #78865 by romechenko | Perfect powers preserved in the Cat's tongue permutation | : ∃ f : ℕ → ℕ, HasPermutationRule f ∧ ∀ n : ℕ, 1 < powerExponent n → powerExponent n = powerExponent (f (reverseOddPart n)) → powerExponent 
+arxiv-2402.01006 | statementPR #79363 by AkiRA-COM-FP |  | : ∀ t : ℕ, 3 ≤ t → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → IsGreatest (attainable t n) ((t - 1) * (n - t + 1) + (t - 1).choose 2 + (t - 1))
+oeis-a070830 | statementPR #79153 by SudharsanAnimations | OEIS A070830: Number of wide partitions of n | : ∀ (n : ℕ) (p : Nat.Partition n), IsWide p.parts ↔ IsLatin p.parts
+mo-504069 | statementPR #79618 by jarrettbranch | Cases `n = 7, 8` of a conjecture on commutative semigroups | : Conj 7 ∧ Conj 8
+oeis-a285770 | statementPR #79157 by SudharsanAnimations | OEIS A285770: Zeros of a Lemoine-Levy type prime index sequence | : Set.Finite {n : ℕ | 1 ≤ n ∧ IsZero n}

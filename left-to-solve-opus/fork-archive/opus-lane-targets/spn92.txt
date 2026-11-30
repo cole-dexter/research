@@ -1,0 +1,5 @@
+arxiv-1912.03680 | statementPR #81538 by xor2k | Analytic properties of sextet polynomials of hexagonal systems | : ∀ H : Finset (ℤ × ℤ), IsHexagonalSystem H → ∀ k : ℕ, s H k * s H (k + 2) ≤ s H (k + 1) ^ 2
+mo-92596 | statementPR #81904 by marcusbuffett | Perfect matching in a vertex-transitive hypergraph | : ∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (E : Set (Fin r → V)), E.Nonempty → VertexTransitive E → HasPerfectMatching E
+mo-258258 | statementPR #81642 by Genbox | Number of 0/1 matrices with pairwise distinct rows and pairwise distinct columns | : count 1 1 = 2 ∧ count 2 2 = 10 ∧ count 2 3 = 24 ∧ count 3 3 = 264 ∧ count 3 4 = 1608
+oeis-a303603 | statementPR #82078 by gaudinfrederic | A303603: maximum distance between primes in Goldbach partitions of `2n` | : ∀ n : ℕ, 4 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p < q ∧ p + q = 2 * n
+oeis-a338089 | statementPR #82031 by SudharsanAnimations | OEIS A338089: cyclic Tower of Hanoi with 4 pegs, final peg three steps away | : (∀ n : ℕ, 9 < n → (a n : ℤ) = a (n - 1) + a (n - 2) + a (n - 3) - 2 * a (n - 5)) ∧ (∀ r : ℝ, r ^ 3 - r ^ 2 - 2 = 0 → Asymptotics.IsEquival

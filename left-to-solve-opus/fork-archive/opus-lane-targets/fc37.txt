@@ -1,0 +1,5 @@
+Erdos269.erdos_269.variants.irrational
+Erdos317.erdos_317.variants.claim2
+Erdos321.erdos_321.variants.isLittleO
+Erdos349.erdos_349.variants.floor_3_halves_even
+Erdos349.erdos_349.variants.floor_3_halves_odd

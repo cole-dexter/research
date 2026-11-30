@@ -1,0 +1,5 @@
+Erdos813.erdos_813.variants.upper
+Erdos824.erdos_824.variants.squarefree
+Erdos828.erdos_828.variants.lehmer_conjecture
+Erdos889.erdos_889.variants.general
+Erdos889.erdos_889.variants.v1_eq_1_finite

@@ -1,0 +1,4 @@
+mo-227805 | statementPR #84179 by Aryan-Poonacha | system of complex number equations | : ∀ (a : Fin 4 → ℂ), Function.Injective a → (∑ j : Fin 4, (a j) ^ 3) = 0 → (∑ j : Fin 4, (1 + (Complex.normSq (a j) : ℂ)) * (a j) ^ 2) = 0 →
+mo-397935 | statementPR #84676 by mushfique-dgist |  | : ∀ (n m : ℕ) (_ : 0 < n) (_ : 0 < m) (α L r : ℝ), 0 < α → α ≤ 1 → 0 < L → 0 < r → ∀ ε : ℝ≥0, 0 < ε → 3 * (ε : ℝ) ≤ r → 6 * (ε : ℝ) ≤ L → (2
+mo-362193 | statementPR #84677 by Genbox | Reciprocity theorem for 2 with n = 3, 4 | : (∀ p : ℕ, p < 500 → p.Prime → p % 3 = 1 → (2 ^ ((p - 1) / 3) % p = 1 ↔ ∃ x y : ℕ, p = x ^ 2 + 27 * y ^ 2)) ∧ (∀ p : ℕ, p < 500 → p.Prime →
+mo-401107 | statementPR #84652 by Aryan-Poonacha | Strong convergence after rearranging a subsequence | : ∀ (u : ℕ → I → ℝ) (f : I → ℝ), (∀ i, MemLp (u i) 1 volume ∧ MemLp (u i) ∞ volume) → (∃ M : ℝ, 0 < M ∧ (⨆ i, eLpNorm (u i) ∞ volume) < ENNR

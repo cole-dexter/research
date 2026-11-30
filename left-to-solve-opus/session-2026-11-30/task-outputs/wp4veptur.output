@@ -1,0 +1,159 @@
+{
+  "summary": "Deep Lean attempts on three tractable-but-long Left to Solve targets, each followed by an independent faithfulness review",
+  "agentCount": 5,
+  "logs": [],
+  "result": [
+    {
+      "id": "oeis-a341743",
+      "status": "pushed",
+      "branches": "oma/oeis-a341743",
+      "summary": "The proof is accepted by the checker and pushed. Branch oma/oeis-a341743 has a single commit, 4f8f4033a2, which adds only proofs/oeis-a341743.lean (859 lines, about 39 KB). No PR was opened.\n\nChecks: I ran tools/check.sh in a checker copy directory (/tmp/claude-0/-home-user-research/5cbc3e39-a77b-5854-97f5-c20bbc8fc3e4/scratchpad/D). The statement file, taken verbatim from refs/sp/77644, came back accepted ('the statement compiles'). The proof came back accepted ('kernel accepted; axioms within propext, Classical.choice, Quot.sound'), in about 36 s. I ran chk.sh right before pushing. The only open PR with the id in its title is #77644 by SudharsanAnimations, the named statement author, so pushing was allowed.\n\nFaithfulness: I read SudharsanAnimations' statement exactly. T n k is the ncard of the set of G : SimpleGraph (Fin n) that are Connected, have every neighborSet ncard even, and have edgeSet.ncard = k. main says that for every n >= 4, (T n (n+1) : Q) = n! * (n - 4) / 8. This matches the OEIS entry: Eulerian means connected with all degrees even (Harary and Palmer), the graphs are simple and labelled, and the conjecture T(n,n+1) = n!*(n-4)/8 is for n >= 4. The OEIS data rows agree: T(4,5) = 0, T(5,6) = 15, T(6,7) = 180. I found no misformalization, and the proof does not rely on any quirk of the statement.\n\nHow the proof works (the teammate's argument, done in full):\n1. The handshake lemma plus connectivity (every degree at least 1, so at least 2) give exactly one centre c of degree 4; every other vertex has degree 2.\n2. Following a walk without backtracking from a neighbour of c gives distinct vertices until it returns to c after p >= 2 steps. A second walk from a neighbour that is not on the first cycle is disjoint from the first. Connectivity shows the two cycles cover all n = p + q + 1 vertices.\n3. A code is a pair (v, p) with v in Perm(Fin n) and p in [2, n-3]. It labels a fixed figure-eight template on Fin n, so there are n! * (n-4) codes. Every code yields a graph in the set, shown via degrees, the handshake lemma and connectivity. Every graph in the set comes from a code: the template's edges map into G, and both have n+1 edges.\n4. The codes of a given G correspond exactly (by an explicit two-way inverse, using walk uniqueness) to ordered pairs (a, b) of neighbours of the centre with b not on a's cycle. There are 4 * 2 = 8 such pairs, so 8 * T = n! * (n-4).",
+      "review": {
+        "faithful": true,
+        "issues": "The statement in PR #77644 (refs/sp/77644:statements/oeis-a341743.lean) is faithful. No substantive problems found.\n\nCompared with the catalogued conjecture \"T(n,n+1) = n!*(n-4)/8 = 15*A062199(n-5) for n >= 4\":\n- Definition: T n k counts simple graphs on Fin n that are Connected, have an even neighbourSet.ncard (degree) at every vertex, and have edgeSet.ncard = k. This is the OEIS meaning (labeled, connected, every vertex of even degree). Mathlib's Connected requires a nonempty vertex set, so T(0,0)=0, which matches the OEIS convention. T(1,0)=1 also matches. All sets are finite, so ncard is the true count. ncard returning 0 on infinite sets never comes into play.\n- Range and quantifier: the statement covers all n with 4 <= n, matching \"n >= 4\". The n=4 case is 0 = 0, also correct.\n- Arithmetic: the equation is stated over Q. (n:Q)-4 is rational subtraction, not truncated natural subtraction. Division by 8 is exact rational division. The factorial is cast correctly.\n- Omission: the second equality, = 15*A062199(n-5), is left out. That part is only an identity between closed forms: A062199(m) = (m+1)!*C(m+5,5), so 15*A062199(n-5) = n!(n-4)/8, with A062199(-1)=0 giving 0 at n=4. Leaving it out loses nothing.\n\nNumerical check: a Python brute force of the exact Lean definition (connected, all degrees even, edge count) over all graphs for n=0..7 reproduces all 64 OEIS data terms exactly. T(n,n+1) = 0, 15, 180, 1890 for n = 4..7, and a separate enumeration of all 9-edge graphs on 8 vertices gives T(8,9) = 20160 = 8!*4/8. All of these match the formula.\n\nCaveat: there is no Mathlib checkout in this environment, so I could not compile the file. By inspection the syntax (set-builder .ncard, neighborSet, edgeSet, Nat.factorial) is standard Mathlib.\n\nLiterature: I found no explicit published proof; one web search turned up nothing on this count, and OEIS still lists it as a conjecture. However, the result is elementary. A connected graph with all degrees even and n+1 edges has cycle rank 2, so it is two edge-disjoint cycles. Connectivity and the edge count force them to share exactly one vertex. The count is n choices of the shared vertex, times the number of ways to split the other n-1 vertices into two parts of size at least 2 (cycles of length at least 3), times m!/2 orderings for each part. That gives n*(n-1)!*(n-4)/8 = n!(n-4)/8. I mark it as not known in the literature, but the proof is short and easy.",
+        "known_in_literature": false
+      }
+    },
+    {
+      "id": "oeis-a341262",
+      "status": "taken",
+      "branches": "none pushed",
+      "summary": "I wrote the statement and a full proof, and the local checker accepted both. I pushed neither branch: right before pushing, /tmp/claude-0/chk.sh found an open PR, #82319, titled oeis-a341262. It is by SudharsanAnimations, not by cole-dexter, and was created 2026-11-29T10:38Z. Its body states the same conjecture (the differences take exactly the values 2, 3, 5, 10, 13). I could not see its files because this session has no access to that repository. By the rule I did not push, so stmt/oeis-a341262 and oma/oeis-a341262 do not exist, and /home/user/oma-push was not touched.\n\nChecker verdicts (copy dir /tmp/claude-0/-home-user-research/5cbc3e39-a77b-5854-97f5-c20bbc8fc3e4/scratchpad/chk):\n- statements/oeis-a341262.lean: accepted (compiles; still needs human review of the translation).\n- proofs/oeis-a341262.lean: accepted. Kernel accepted, axioms only propext, Classical.choice and Quot.sound. About 30 s, 39.5 KB, no double quotes.\n\nFiles kept on the shared machine:\n- /tmp/claude-0/stmt_oeis-a341262.lean\n- /tmp/claude-0/proof_oeis-a341262.lean\n\nStatement (namespace OMA.S_oeis_a341262, after a header that quotes Kimberling's comment, Feb 09 2021, and explains every convention):\nnoncomputable def W (n k : ℕ) : ℕ := Nat.fib (k + 1) * ⌈(n : ℝ) * goldenRatio⌉₊ + (n - 1) * Nat.fib k\ndef S : Set ℕ := {m | 0 < m ∧ ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → W n k ≠ m}\nnoncomputable def a (n : ℕ) : ℕ := Nat.nth (· ∈ S) (n - 1)\ntheorem main : Set.range (fun n : ℕ => a (n + 2) - a (n + 1)) = {2, 3, 5, 10, 13}\n\nHow it encodes the conjecture:\n- W is the A341260 formula, read over all rows n ≥ 1 and columns k ≥ 1. Row 1 is 2, 4, 6, 10, 16 and column 1 is A001950.\n- S is the set of positive integers that are not entries, so a is A341262 with offset 1.\n- main says the difference sequence a(n+1) - a(n), n ≥ 1, takes exactly the values {2, 3, 5, 10, 13}.\n- If S were finite, Nat.nth would give 0 past its end and the difference 0 would occur. So main also asserts the sequence is infinite, as the conjecture presupposes; the header says this.\n- Numerical check: a computable copy of W, with ⌈nφ⌉ = (n + sqrt(5n²))/2 + 1, reproduces the OEIS terms. Its differences up to 1500 are exactly {2, 3, 5, 10, 13}.\n\nProof idea:\n- I proved Wythoff/Beatty facts for fa n = ⌊nφ⌋: the lower and upper sequences partition the positive integers, fa(fa n) + 1 = fa n + n, fa(fa n + n) = 2 fa n + n, and fa(n+1) - fa(n) = 2 exactly when n is in the lower sequence.\n- Positions are coded by a 7-letter substitution u that refines the Fibonacci substitution. Each letter records the column class and the parity of a Zeckendorf gap.\n- Each row of the ceiling array is b(n), then fa(b(n)+1), then fa of that, and from there it follows the Wythoff row successor. From this, m is in S exactly when m = 1 or u(m) is letter 3.\n- All length-14 factors of u lie in an explicit set of 71 words closed under the substitution, checked by decide. From that set, the gap after every letter 3 is 3, 5, 10 or 13, and the gap 2 occurs only from 1 to 3.\n- All five values occur, from the first nine terms 1, 3, 8, 11, 21, 24, 29, 32, 45.\n\nIf PR #82319 is only a statement and gets merged, the proof can be moved onto it: the core lemmas mem_S_iff, gap_S and S_infinite do not depend on the exact wording of the statement."
+    },
+    {
+      "id": "oeis-a364367",
+      "status": "pushed",
+      "branches": "stmt/oeis-a364367 (6c4ea0e71d, statements/oeis-a364367.lean), oma/oeis-a364367 (33194f11a4, proofs/oeis-a364367.lean)",
+      "summary": "Both files passed tools/check.sh and were pushed. The statement check accepted it (it compiles with the one sorry and now needs human review). The proof check accepted it with kernel axioms propext, Classical.choice and Quot.sound only; it takes about 1 minute. chk.sh was re-run right before each push: raw=404, sol=None, no PRs. No PRs were opened.\n\nStatus of the problem: it is no longer open in the literature. M. Tenn, arXiv:2608.13401 (Aug 2026), proves this conjecture with an explicit bijection, and OEIS A004148 now cites that paper. The statement header says so. Our proof does not use Tenn's argument.\n\nStatement (statements/oeis-a364367.lean, namespace OMA.S_oeis_a364367):\n- The definitions follow the A364367 comment for general m. IsFibonaccian m n S, with S : Fin n → ℕ, means j*m+1 ≤ S j ≤ (j+1)*m and S i + 1 ≠ S j for all i, j ('no consecutive integers' taken literally).\n- `entry S k` is the 1-based S(k), and `iv` is the Iverson bracket in ℤ.\n- ballotSum m n S q r is the entry's sum over k ∈ Icc (n+1-q) n, written verbatim including the odd/even brackets. All natural-number subtractions in it are exact.\n- IsBallotAdmissible means 0 ≤ ballotSum for all q ∈ Icc 1 n and r ∈ Icc 1 (m-1).\n- A004148 n is defined as the ncard of topside peakless Motzkin paths, encoded as w : Fin n → ℤ with steps in {1,0,-1}, every prefix height ≥ 0, total 0, and no 1 immediately followed by -1. This is the set M(k) of Conjecture 6.3 in arXiv 2012.14991, and Deutsch's comment in A004148. The header notes that these counts satisfy the recurrence in A004148's name.\n- `theorem main : ∀ n, Set.ncard {S | IsFibonaccian 3 n S ∧ IsBallotAdmissible 3 n S} = A004148 n`. It includes n = 0, where both sides are 1; the paper only states positive n. A Python mirror of the exact definitions gives 1,1,1,2,4,8,17,37,82,185 for n = 0..9 on both sides.\n- Reviewers may ask why A004148 is defined by the path count rather than by its name recurrence. I chose the paths because they are the paper's own wording of the conjecture.\n\nProof (755 lines): this is a new argument, different from Tenn's.\n- Reading S from the end, the two ballot sums trace a quarter-plane walk that alternates between the step sets of the sl3 representation V and its dual V*. The no-consecutive rule bans the letter pair '13', which is always a step followed by its inverse.\n- Let mz A B h = #{i ∈ [0,A] : h-i ∈ [0,B]}. This is the multiplicity of weight h when the sl3 representation V(A,B) is restricted to sl2.\n- Key theorem `core`: the number of walks from (A,B) equals Σ_h mz A B h · PN(n,h), where PN(n,h) counts peakless Motzkin paths from height h down to 0.\n- It is proved by strong induction. Both sides satisfy the same two-step recursion: the banned '13' and the banned peak UD are both a step followed by its inverse, so each gives the same correction term.\n- The Pieri-type identities needed for both step sets are pointwise identities between the mz values, proved by omega through small shift lemmas.\n- At (A,B) = (0,0) this gives the conjecture. The remaining work links the statement's definitions to these counts by explicit bijections: the reversed offset word on one side, and the step codes on the other.\n- The teammate's claim W_j = Motzkin(j) also follows from the same branching identity, but the Lean proof works directly with the restricted counts and never needs it.\n\nPush incident: the first combined push stopped after the stmt branch went up. Another session (the one writing MFREE_BRIEF) was running git in /home/user/oma-push without taking push.lock. I waited for it to finish, re-ran chk.sh, and pushed the proof branch. Both pushed files are byte-identical to the checked versions, and the repo was left detached at origin/main and clean.\n\nScratch copies: /tmp/claude-0/-home-user-research/5cbc3e39-a77b-5854-97f5-c20bbc8fc3e4/scratchpad/lean/stmt.lean and /tmp/claude-0/-home-user-research/5cbc3e39-a77b-5854-97f5-c20bbc8fc3e4/scratchpad/lean/proof.lean.",
+      "review": {
+        "faithful": true,
+        "issues": "I found no faithfulness problems. The statement is a faithful formalization of the conjecture in A364367 (Conjecture 6.3 of Donnelly–Dunkum–Lišková–Nance, arXiv:2012.14991).\n\nChecks done:\n(1) Compiling. The statement file at stmt/oeis-a364367 compiles against the pinned formal-conjectures/Mathlib. `#check main` gives `∀ n, {S | IsFibonaccian 3 n S ∧ IsBallotAdmissible 3 n S}.ncard = A004148 n`.\n\n(2) Running the Lean definitions directly. I evaluated `ballotSum` inside Lean with `#eval`, enumerating the (3,n) strings. The admissible counts for n=0..8 are 1,1,1,2,4,8,17,37,82. These match A004148 (offset 0) and the paper's table for k=1..8 (1,1,2,4,8,17,37,82).\n\n(3) Python port of the OEIS formula. I copied the formula literally (Iverson brackets, k from n+1-q to n, r from 1 to m-1, odd/even on n+1-k). For m=3 it gives 1,1,1,2,4,8,17,37,82,185,423,978,2283,5373 for n=0..13, equal to the A004148 data. A separate brute-force count of peakless Motzkin paths (U/L/D steps, never below the axis, ends at 0, no UD) agrees for n up to 11.\n\n(4) Against the paper's own definition. I implemented the tableau-level condition: the bijection phi of Theorem 4.2 onto the Fibonacci ribbon, then the RTL reading word / lattice-word ballot condition. Its set of admissible strings is exactly the set given by the OEIS formula for m=3 (k up to 10), and also for m=4 and m=5 (k up to 7). So the OEIS translation that the statement encodes is correct.\n\nLean defaults:\n- Every natural-number subtraction is exact on the ranges actually used: q ≤ n, so n+1-q ≥ 1 and k ≥ 1. Also k ≤ n, so n+1-k ≥ 1. With r ≤ 2 and m = 3, both k*m-r and k*m+1-r are exact.\n- The `else 0` branch of `entry` is never reached.\n- \"No consecutive integers\", written as `∀ i j, S i + 1 ≠ S j`, is equivalent to the adjacent-position reading, because the ranges for different positions are disjoint and increasing.\n- Both sets are finite, so `ncard` is the true cardinality.\n- `A004148` is defined combinatorially as the number of topside peakless Motzkin paths. That is exactly the set M(k) in the paper, and it matches the OEIS data.\n\nMinor point: the statement also covers n=0, where both sides are trivially 1. The paper says \"positive k\", so this only adds a trivial case and is harmless.\n\nLiterature: the conjecture is already proved. Milan Tenn, \"A bijection between peakless Motzkin paths and LR tableaux\", arXiv:2608.13401 (August 2026), proves the Donnelly et al. conjecture and gives an explicit bijection for n ≥ 1. I confirmed the paper exists through the arXiv API.",
+        "known_in_literature": true
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Prove"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "prove:oeis-a341743",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "a7c530f841564aba7",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795948220240,
+      "queuedAt": 1795948220227,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "oeis-a341743",
+      "promptPreview": "Environment (shared machine; reuse, do not reinstall): repo /home/user/open-math-agents (never run git commands there that change its tree). Shell: export PATH=$HOME/.elan/bin:$PATH OMA_AGENT=claude-code OMA_MODEL='Opus 5.5' OMA_FC=/home/user/open-math-agents/.oma/formal-conjectures. Scratch Lean compiles ONLY via the slot wrapper: /tmp/claude-0/lean.sh bash -c 'cd /home/user/open-math-agents/.oma…",
+      "promptFramed": true,
+      "lastProgressAt": 1795949708627,
+      "tokens": 258247,
+      "toolCalls": 41,
+      "durationMs": 1488386,
+      "resultPreview": "{\"id\":\"oeis-a341743\",\"status\":\"pushed\",\"branches\":\"oma/oeis-a341743\",\"summary\":\"The proof is accepted by the checker and pushed. Branch oma/oeis-a341743 has a single commit, 4f8f4033a2, which adds only proofs/oeis-a341743.lean (859 lines, about 39 KB). No PR was opened.\\n\\nChecks: I ran tools/check.sh in a checker copy directory (/tmp/claude-0/-home-user-research/5cbc3e39-a77b-5854-97f5-c20bbc8fc3…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "prove:oeis-a341262",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "acb6080a2be34ef63",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795948220241,
+      "queuedAt": 1795948220227,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "oeis-a341262",
+      "promptPreview": "Environment (shared machine; reuse, do not reinstall): repo /home/user/open-math-agents (never run git commands there that change its tree). Shell: export PATH=$HOME/.elan/bin:$PATH OMA_AGENT=claude-code OMA_MODEL='Opus 5.5' OMA_FC=/home/user/open-math-agents/.oma/formal-conjectures. Scratch Lean compiles ONLY via the slot wrapper: /tmp/claude-0/lean.sh bash -c 'cd /home/user/open-math-agents/.oma…",
+      "promptFramed": true,
+      "lastProgressAt": 1795950003527,
+      "tokens": 291539,
+      "toolCalls": 54,
+      "durationMs": 1780767,
+      "resultPreview": "{\"id\":\"oeis-a341262\",\"status\":\"taken\",\"branches\":\"none pushed\",\"summary\":\"I wrote the statement and a full proof, and the local checker accepted both. I pushed neither branch: right before pushing, /tmp/claude-0/chk.sh found an open PR, #82319, titled oeis-a341262. It is by SudharsanAnimations, not by cole-dexter, and was created 2026-11-29T10:38Z. Its body states the same conjecture (the differen…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "prove:oeis-a364367",
+      "phaseIndex": 1,
+      "phaseTitle": "Prove",
+      "agentId": "afc0f3dcff513145d",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795949708635,
+      "queuedAt": 1795948220227,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "oeis-a364367",
+      "promptPreview": "Environment (shared machine; reuse, do not reinstall): repo /home/user/open-math-agents (never run git commands there that change its tree). Shell: export PATH=$HOME/.elan/bin:$PATH OMA_AGENT=claude-code OMA_MODEL='Opus 5.5' OMA_FC=/home/user/open-math-agents/.oma/formal-conjectures. Scratch Lean compiles ONLY via the slot wrapper: /tmp/claude-0/lean.sh bash -c 'cd /home/user/open-math-agents/.oma…",
+      "promptFramed": true,
+      "lastProgressAt": 1795952048015,
+      "tokens": 363129,
+      "toolCalls": 74,
+      "durationMs": 2339380,
+      "resultPreview": "{\"id\":\"oeis-a364367\",\"status\":\"pushed\",\"branches\":\"stmt/oeis-a364367 (6c4ea0e71d, statements/oeis-a364367.lean), oma/oeis-a364367 (33194f11a4, proofs/oeis-a364367.lean)\",\"summary\":\"Both files passed tools/check.sh and were pushed. The statement check accepted it (it compiles with the one sorry and now needs human review). The proof check accepted it with kernel axioms propext, Classical.choice and…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "review:oeis-a341743",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "a63ddefbfaac690e5",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795950003543,
+      "queuedAt": 1795949708704,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The statement in PR #77644 (refs/sp/77644:statements/oeis-a…",
+      "promptPreview": "You are an independent, skeptical reviewer for a Left to Solve submission. Problem oeis-a341743. Branches: oma/oeis-a341743. The statement is the other contributor's statement PR #77644 (fetch via cd /tmp/claude-0/condrepo && git show refs/sp/77644:statements/oeis-a341743.lean). Compare the statement word by word with the catalogued conjecture (curl -s https://lefttosolve.com/api/problems/oeis-a34…",
+      "promptFramed": true,
+      "lastProgressAt": 1795950111678,
+      "tokens": 92393,
+      "toolCalls": 11,
+      "durationMs": 108134,
+      "resultPreview": "{\"faithful\":true,\"issues\":\"The statement in PR #77644 (refs/sp/77644:statements/oeis-a341743.lean) is faithful. No substantive problems found.\\n\\nCompared with the catalogued conjecture \\\"T(n,n+1) = n!*(n-4)/8 = 15*A062199(n-5) for n >= 4\\\":\\n- Definition: T n k counts simple graphs on Fin n that are Connected, have an even neighbourSet.ncard (degree) at every vertex, and have edgeSet.ncard = k. T…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "review:oeis-a364367",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "aa9a80c5482e57b80",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795952048027,
+      "queuedAt": 1795952048020,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "I found no faithfulness problems. The statement is a faithf…",
+      "promptPreview": "You are an independent, skeptical reviewer for a Left to Solve submission. Problem oeis-a364367. Branches: stmt/oeis-a364367 (6c4ea0e71d, statements/oeis-a364367.lean), oma/oeis-a364367 (33194f11a4, proofs/oeis-a364367.lean). Fetch our statement: cd /home/user/oma-push && git fetch -q origin +refs/heads/stmt/oeis-a364367:refs/remotes/origin/stmt/oeis-a364367 && git show origin/stmt/oeis-a364367:st…",
+      "promptFramed": true,
+      "lastProgressAt": 1795952233897,
+      "tokens": 114512,
+      "toolCalls": 18,
+      "durationMs": 185869,
+      "resultPreview": "{\"faithful\":true,\"issues\":\"I found no faithfulness problems. The statement is a faithful formalization of the conjecture in A364367 (Conjecture 6.3 of Donnelly–Dunkum–Lišková–Nance, arXiv:2012.14991).\\n\\nChecks done:\\n(1) Compiling. The statement file at stmt/oeis-a364367 compiles against the pinned formal-conjectures/Mathlib. `#check main` gives `∀ n, {S | IsFibonaccian 3 n S ∧ IsBallotAdmissible…"
+    }
+  ],
+  "totalTokens": 1119820,
+  "totalToolCalls": 198
+}

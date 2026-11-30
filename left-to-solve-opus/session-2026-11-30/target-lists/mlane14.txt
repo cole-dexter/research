@@ -1,0 +1,15 @@
+oeis-a279141
+oeis-a002106
+oeis-a262857
+oeis-a350072
+oeis-a209315
+oeis-a352923
+oeis-a358209
+oeis-a356851
+oeis-a305884
+oeis-a268477
+oeis-a394514
+oeis-a355611
+oeis-a293462
+mo-178849
+oeis-a157261

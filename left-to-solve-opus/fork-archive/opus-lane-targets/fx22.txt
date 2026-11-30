@@ -1,0 +1,41 @@
+# FX list 22: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+InvariantSubspaceProblem.Invariant_subspace_problem | Wikipedia | Invariant Subspace Problem
+Erdos1167.erdos_1167.variants.binary_colors | Erdős Problems | Binary-color case.
+Erdos500.erdos_500.variants.turan_conjecture | Erdős Problems | Erdős Problem 500 — turan conjecture
+FibonacciPrimes.fib_primes_infinite | Wikipedia | Fibonacci Primes
+Green38.green_38.upper | Green's 100 Open Problems | Green's Open Problem 38 — upper
+Erdos1160.erdos_1160 | Erdős Problems | Erdős Problem 1160
+OeisA7406.conjecture | OEIS | Wolstenholme numbers
+OeisA262781.conjecture_2 | OEIS | Representations of n as x² + φ(y²) + φ(z²) — conjecture 2
+OeisA237578.conjecture_1 | OEIS | Number of 0 < k < n such that π(kn) is prime — conjecture 1
+OeisA219023.conjecture_1 | OEIS | Primes p < n with n² - n + p and n² + n - p prime — conjecture 1
+OeisA117027.conjecture | OEIS | Determinants of 2 X 2 matrices of non-overlapping blocks of 4 consecutive primes
+OeisA69191.conjecture_2 | OEIS | Determinant of prime sum indicator matrix — conjecture 2
+OeisA237348.conjecture_1 | OEIS | Ordered ways to write n = k + m with pₖ + 4 and p_(pₘ) + 4 both prime — conjecture 1
+OeisA229232.conjecture_2 | OEIS | Undirected circular permutations with adjacent products minus one all prime — conjecture 2
+OeisA166944.conjecture | OEIS | Rowland-style prime-generating recurrence
+Transcendental.pi_pow_pi_transcendental | Wikipedia | Open questions on transcendence of numbers — pi pow pi transcendental
+OpenQuantumProblem35.ame_12_10_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 12 
+Hadamard.HadamardConjecture | Wikipedia | Hadamard's conjecture
+Erdos840.erdos_840 | Erdős Problems | Erdős Problem 840
+DescartesNumber.descartes_number_unique | Wikipedia | Descartes Numbers
+UnionClosed.union_closed | Wikipedia | Union-closed sets conjecture
+PebblingNumberConjecture.pebbling_number_conjecture | Wikipedia | Pebbling number conjecture
+LinearArboricityConjecture.linear_arboricity_conjecture | Wikipedia | The linear arboricity conjecture
+Green86.green_86 | Green's 100 Open Problems | Ben Green's Open Problem 86
+FlintCooksonHills.flint_hills_series_converges | Wikipedia | Convergence of the Flint Hills and Cookson Hills series — flint hills series converges
+Erdos889.erdos_889 | Erdős Problems | Erdős Problem 889
+Erdos790.erdos_790.parts.i | Erdős Problems | Erdős Problem 790 — i
+Erdos611.erdos_611.parts.ii | Erdős Problems | Erdős Problem 611 — ii
+Erdos414.erdos_414 | Erdős Problems | Erdős Problem 414
+Erdos244.erdos_244 | Erdős Problems | Erdős Problem 244
+Erdos1113.erdos_1113 | Erdős Problems | Erdős Problem 1113.
+DirichletCharacter.simple_prop_lt | Papers | Simple zeros of the Riemann zeta function on the critical line — simple prop lt
+BabaiSeressConjectures.babai_seress_conjecture | Wikipedia | Babai–Seress Conjecture (Conjecture 1.7)
+Erdos975.erdos_975 | Erdős Problems | Erdős Problem 975
+Erdos679.erdos_679.parts.i | Erdős Problems | Erdős Problem 679 — i
+Erdos345.erdos_345 | Erdős Problems | Erdős Problem 345 — erdos 345
+Erdos1004.erdos_1004 | Erdős Problems | Erdős Problem 1004
+Erdos400.erdos_400.parts.i | Erdős Problems | Erdős Problem 400 — i
+Erdos114.erdos_114 | Erdős Problems | Erdős Problem 114
+Erdos592.erdos_592 | Erdős Problems | Erdős Problem 592

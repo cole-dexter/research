@@ -1,0 +1,22 @@
+oeis-a371673 | MERGED on main (no proof, no open PR at 11:30) | OEIS A371673: [x^(n-1)] A(x)^(n^2) = A000108(n-1) * n^n | : ∀ A : PowerSeries ℚ, IsGF A → ∀ n : ℕ, 0 < n → ((∃ z : ℤ, PowerSeries.coeff n A = 2 * (z : ℚ) + 1) ↔ ∃ k, Fibbinary k ∧ n = 2 * k + 1)
+oeis-a355323 | MERGED on main (no proof, no open PR at 11:30) | Common diagonal terms of two expulsion arrays (OEIS A355323) | : {n : ℕ | row false n n = row true n n}.Infinite
+arxiv-2403.20111 | MERGED on main (no proof, no open PR at 11:30) |  | : ∀ (d : ℕ), 1 ≤ d → ∀ f : Laurent d, Irreducible f → HasQuasiInverse f → ∀ H : ℕ, 1 ≤ H → ∃ M : ℕ, 1 ≤ M ∧ ∀ (S T : Set (Exponent d)), S.No
+mo-330350 | MERGED on main (no proof, no open PR at 11:30) | Colouring k cliques of order k that pairwise share at most one vertex | : ∀ (k : ℕ) (V : Type) [Fintype V] [DecidableEq V] (C : Fin k → Finset V), 1 ≤ k → (∀ i, (C i).card = k) → (∀ i j, i ≠ j → (C i ∩ C j).card 
+oeis-a087612 | MERGED on main (no proof, no open PR at 11:30) | A087612: a divisibility sequence derived from Lehmer's polynomial | : Set.Infinite {n : ℕ | 0 < n ∧ (a n).Prime}
+oeis-a178473 | MERGED on main (no proof, no open PR at 11:30) | OEIS A178473: triangle of generalized binomial coefficients C^(4)(n,m) | : ∀ Q : ℕ → Polynomial ℚ, IsQ 4 Q → (∀ p k : ℕ, p.Prime → p = 4 * k + 1 → ∀ m, 0 < m → m < k → ∃ z : ℤ, C Q k m = (p : ℚ) * z) ∧ (∀ p k : ℕ,
+oeis-a214444 | MERGED on main (no proof, no open PR at 11:30) | OEIS A214444: Arithmetic mean of next a(n) successive squares is prime | : ∃ k m : ℕ, 1 ≤ k ∧ 1 ≤ m ∧ ∀ i : ℕ, a (k + i) = b (m + i)
+oeis-a256448 | MERGED on main (no proof, no open PR at 11:30) | OEIS A256448: a(n) = A250474(n+1) - A250477(n) | : ∀ n : ℕ, 2 ≤ n → 0 < a n
+oeis-a281370 | MERGED on main (no proof, no open PR at 11:30) | OEIS A281370: orbit of 25 under the inverse of the map m -> A280864(m) | : ∃ b : ℕ → ℕ, b 0 = 25 ∧ (∀ k, 1 ≤ b k) ∧ (∀ k, t (b (k + 1)) = b k) ∧ Function.Injective b
+oeis-a329573 | MERGED on main (no proof, no open PR at 11:30) | OEIS A329573: twelve primes among pairwise sums of any 7 consecutive terms (positive varia | : Set.BijOn a (Set.Ici 1) (Set.Ici 1)
+oeis-a350577 | MERGED on main (no proof, no open PR at 11:30) | A350577: Infinitely many primes with balanced binary suffixes | : Set.Infinite {p : ℕ | p.Prime ∧ HasBalancedBinarySuffixes p}
+oeis-a366724 | MERGED on main (no proof, no open PR at 11:30) | OEIS A366724: first index where A366574 takes the value n | : ∀ n : ℕ, 1 < n → (24 : ℤ) * firstIdx n = ((n : ℤ) - 1) * ((n : ℤ) ^ 3 + 3 * (n : ℤ) ^ 2 - 10 * n + 72)
+oeis-a390352 | MERGED on main (no proof, no open PR at 11:30) | Ratios of sums of m consecutive primes (conjecture accompanying OEIS A390352) | : ∀ m : ℕ, 1 < m → (Even m → ∀ r : ℚ, 0 < r → ∃ p ∈ P m, ∃ q ∈ P m, r = (p : ℚ) / q) ∧ (Odd m → ∀ a b : ℕ, Odd a → Odd b → ∃ p ∈ P m, ∃ q ∈ 
+oeis-a285320 | MERGED on main (no proof, no open PR at 11:30) | A285320: all terms are well-defined (finite) | : ∀ n : ℕ, ∃ k : ℕ, f^[k] n = 0 ∨ ¬ Squarefree (f^[k] n)
+mo-34669 | MERGED on main (no proof, no open PR at 11:30) | Gilbreath's conjecture | : ∀ k : ℕ, 1 ≤ k → d k 0 = 1
+mo-514708 | MERGED on main (no proof, no open PR at 11:30) | Are there infinitely many permutable primes? | : {p : ℕ | Permutable p}.Infinite
+oeis-a185091 | MERGED on main (no proof, no open PR at 11:30) | A185091: Lemoine's conjecture | : ∀ n : ℕ, 2 ≤ n → ∃ p q : ℕ, noncomposite p ∧ noncomposite q ∧ 2 * n - 1 = 2 * p + q
+oeis-a268212 | MERGED on main (no proof, no open PR at 11:30) | A268212 conjecture: prime terms differ from A249759 | : {n : ℕ | n.Prime ∧ InA268212 n} ≠ {p : ℕ | InA249759 p}
+oeis-a335817 | MERGED on main (no proof, no open PR at 11:30) | OEIS A335817 / A208884: A208884 contains every odd number | : ∀ m : ℕ, Odd m → ∃ n : ℕ, 1 ≤ n ∧ A n = m
+arxiv-2109.03767 | MERGED on main (no proof, no open PR at 11:30) | Odd moments in the distribution of primes: the size of `R_k(h)` for odd `k` | : ∀ k : ℕ, Odd k → 3 ≤ k → (fun h : ℕ => R k h) =Θ[atTop] (fun h : ℕ => (h : ℝ) ^ ((k - 1) / 2) * Real.log h ^ ((k + 1) / 2))
+oeis-a161622 | MERGED on main (no proof, no open PR at 11:30) | OEIS A161622: limit of ratios of prime counts in consecutive square intervals | : Filter.Tendsto R Filter.atTop (nhds (1 / 2 : ℝ))
+mo-275513 | MERGED on main (no proof, no open PR at 11:30) | Stable acute triangles in a grid | : ∀ ε : ℝ, 0 < ε → Asymptotics.IsBigO Filter.atTop (fun N : ℕ => (lam N : ℝ)) (fun N : ℕ => (N : ℝ) ^ (1 + ε))

@@ -1,0 +1,5 @@
+oeis-a401268 | statementPR #81481 by Aryan-Poonacha | A401268: a(n) = q - (7*p+4)/3, where p = A001359(n) and q is the least term of A001359 tha | : (∀ p, LesserTwin p → 3 < p → 3 * ((p + 1) / 3) = p + 1 ∧ p = 3 * ((p + 1) / 3) - 1 ∧ 3 * ((7 * p + 4) / 3) = 7 * p + 4 ∧ (7 * p + 4) / 3 =
+oeis-a218333 | statementPR #81895 by romechenko | OEIS A218333: The first qualifying isolated prime is never first overall | : ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, IsLeast {r : ℕ | Qualifies n r} p ∧ ∃ q < p, Isolated n q
+oeis-a274189 | statementPR #82104 by gaudinfrederic | A274189: even numbers satisfying an extended Goldbach conjecture | : Set.ncard {m : ℕ | spec m ∧ m ≤ 15702604} = 7838315 ∧ {m : ℕ | 15702604 < m ∧ spec m} = {m : ℕ | Even m ∧ 15702604 < m}
+oeis-a319800 | statementPR #82001 by SudharsanAnimations | OEIS A319800: numbers equal to the sum of nphi over their nonunitary divisors | : ∀ k : ℕ, 1 ≤ k → nsum k = k → Even k
+oeis-a400983 | statementPR #82073 by gaudinfrederic | A400983: first coincidence time of the Collatz orbits of `m` and `m+1` | : Filter.Tendsto (fun N : ℕ => ((Set.ncard (GaoSet ∩ Set.Icc 1 N) : ℕ) : ℝ) / N) Filter.atTop (𝓝 1)

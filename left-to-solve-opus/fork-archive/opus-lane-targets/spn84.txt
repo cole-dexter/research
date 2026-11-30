@@ -1,0 +1,5 @@
+mo-34896 | statementPR #81402 by yhay81 | Minimizing variance of distances between points when mean distance is fixed | : ∀ n : ℕ, 2 ≤ n → ∀ (x : Fin n → ℝ) (t : ℝ), (∑ i, ∑ j, |x i - x j|) = (∑ i : Fin n, ∑ j : Fin n, |t * (i : ℝ) - t * (j : ℝ)|) → (∑ i : Fin
+oeis-a368133 | statementPR #81815 by romechenko | OEIS A368133: A greedy permutation from earlier prime divisors | : ∃ a : ℕ → ℕ, FollowsRule a ∧ ∀ m : ℕ, 0 < m → ∃ n, a n = m
+oeis-a352189 | statementPR #82052 by romechenko | OEIS A352189: Primes as the record entry times of a greedy sequence | : ∃ a : ℕ → ℕ, Greedy a ∧ ∀ m : ℕ, 0 < m → (SetsRecord a m ↔ m = 1 ∨ m.Prime)
+mo-345359 | statementPR #81859 by marcusbuffett |  | : ∀ (R : Type) [CommRing R] [Nontrivial R], ringChar R ≠ 0 → ∀ n : ℕ, 2 ≤ n → ∃ a : Fin n → R, (∀ i, a i ≠ 0) ∧ ∑ i, a i = ∏ i, a i
+oeis-a160433 | statementPR #81618 by SudharsanAnimations | OEIS A160433: least k such that (k-th prime after n!+1) - n! is not prime | : ((∀ n : ℕ, 2 ≤ a n) ∧ (∀ n : ℕ, 2 ≤ n → 3 ≤ a n)) ∧ Filter.Tendsto a Filter.atTop Filter.atTop ∧ (∀ n : ℕ, Real.log ((n : ℝ) + 1) * Real.s

@@ -1,0 +1,7 @@
+mo-368160 | statementPR #81359 by mushfique-dgist |  | : ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F], Nat.card F = p → ∀ (G : Type) [Group G] [Finite G], IsPGroup p G → HasRetraction F G → ∀ (H
+oeis-a088647 | statementPR #81350 by romechenko | OEIS A088647: Finiteness of a prime concatenation sequence | : ¬ ∃ a : ℕ → ℕ, FollowsRule a
+oeis-a344960 | statementPR #80931 by darylmartis | The binary-complement permutation A344960 | : ∀ n : ℕ, 1 ≤ n → a344960 n = a345253 (a348366 (n + 1)) - 1
+oeis-a341816 | statementPR #81107 by romechenko | Coverage of the greedy sequence constrained by its own decimal digits | : ∃ a : ℕ → ℕ, Allowed a ∧ (∀ b, Allowed b → a = b ∨ Earlier a b) ∧ ∀ m : ℕ, 0 < m → ∃ i, a i = m
+oeis-a361534 | statementPR #81218 by Alienchisel | A361534: A greedy permutation with prime terms in increasing order | : ∃ a : ℕ → ℕ, a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 3 ∧ (∀ n : ℕ, ∃ p : ℕ, IsChosenPrime (a n) (a (n + 1)) (a (n + 2)) p ∧ IsLeast {v : ℕ | 0 < v ∧ p ∣
+oeis-a101044 | statementPR #81053 by SudharsanAnimations | OEIS A101044: primes in order of first appearance in A020483 | : ∀ p : ℕ, p.Prime → ∃ n : ℕ, IsA020483 n p
+mo-456433 | statementPR #81175 by jarrettbranch | A series for `√3/π` and two harmonic-number companions | : HasSum (fun k : ℕ => (66 * k ^ 2 + 37 * k + 4) * c k) (27 * Real.sqrt 3 / (2 * Real.pi)) ∧ HasSum (fun k : ℕ => c k * ((66 * k ^ 2 + 37 * 

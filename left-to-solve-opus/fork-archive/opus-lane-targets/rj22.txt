@@ -1,0 +1,10 @@
+# RJ list 22: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+mo-322446 | rejected rivals: 84585:mushfique-dgist@2026-11-29T11:11
+opg-3-decomposition-conjecture | rejected rivals: 14886:joshuadc11@2026-11-27T23:56
+oeis-a329412 | rejected rivals: 79192:mradon1337@2026-11-29T09:46
+oeis-a089392 | rejected rivals: 18580:luciusacarr@2026-11-28T03:07
+oeis-a282494 | rejected rivals: 18913:ceejcake@2026-11-28T03:26
+oeis-a046060 | rejected rivals: 28077:darealpandaboi@2026-11-28T11:31
+oeis-a248354 | rejected rivals: 28336:azmiozgen@2026-11-28T11:40
+mo-133378 | rejected rivals: 91911:max-otc@2026-11-29T13:05
+opg-erdos-szekeres-conjecture | rejected rivals: 15403:joshuadc11@2026-11-28T00:11

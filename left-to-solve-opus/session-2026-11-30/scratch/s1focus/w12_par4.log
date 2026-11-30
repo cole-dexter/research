@@ -1,0 +1,57 @@
+W 12 pre-nodes 14265 leaves 0 sols [] flags 0 tasks 4135
+done 82 / 4135 nodes 25557 time 3
+done 164 / 4135 nodes 66849 time 4
+done 246 / 4135 nodes 7464987 time 38
+done 328 / 4135 nodes 7479910 time 38
+done 410 / 4135 nodes 9213287 time 47
+done 492 / 4135 nodes 17994537 time 68
+done 574 / 4135 nodes 22101762 time 76
+done 656 / 4135 nodes 22111227 time 76
+done 738 / 4135 nodes 22115771 time 76
+done 820 / 4135 nodes 22120275 time 76
+done 902 / 4135 nodes 22133268 time 76
+done 984 / 4135 nodes 22142357 time 76
+done 1066 / 4135 nodes 22152059 time 77
+done 1148 / 4135 nodes 22161045 time 77
+done 1230 / 4135 nodes 22170688 time 77
+done 1312 / 4135 nodes 22180241 time 77
+done 1394 / 4135 nodes 23670136 time 79
+done 1476 / 4135 nodes 25053689 time 82
+done 1558 / 4135 nodes 25064907 time 82
+done 1640 / 4135 nodes 25073175 time 82
+done 1722 / 4135 nodes 25078315 time 82
+done 1804 / 4135 nodes 25081622 time 82
+done 1886 / 4135 nodes 25084176 time 82
+done 1968 / 4135 nodes 25087604 time 82
+done 2050 / 4135 nodes 25089552 time 82
+done 2132 / 4135 nodes 25090642 time 82
+done 2214 / 4135 nodes 25093052 time 82
+done 2296 / 4135 nodes 25099808 time 83
+done 2378 / 4135 nodes 25116661 time 83
+done 2460 / 4135 nodes 25125049 time 83
+done 2542 / 4135 nodes 25135395 time 83
+done 2624 / 4135 nodes 25142833 time 83
+done 2706 / 4135 nodes 25156945 time 83
+done 2788 / 4135 nodes 25166889 time 83
+done 2870 / 4135 nodes 25183824 time 83
+done 2952 / 4135 nodes 25189647 time 83
+done 3034 / 4135 nodes 25205035 time 83
+done 3116 / 4135 nodes 25217870 time 84
+done 3198 / 4135 nodes 25232096 time 84
+done 3280 / 4135 nodes 25243017 time 84
+done 3362 / 4135 nodes 27365811 time 95
+done 3444 / 4135 nodes 27376721 time 95
+done 3526 / 4135 nodes 27382816 time 95
+done 3608 / 4135 nodes 27397453 time 96
+done 3690 / 4135 nodes 27410038 time 96
+done 3772 / 4135 nodes 27426185 time 96
+done 3854 / 4135 nodes 27439749 time 96
+done 3936 / 4135 nodes 27456776 time 96
+done 4018 / 4135 nodes 27473270 time 96
+done 4100 / 4135 nodes 27489915 time 96
+FINAL W= 12 nodes 34667665 leaves 1012 sols [] flags 54 time 116
+('prime_limit', [(2, 19, False), (5, 6, True), (11, 5, True), (17, 5, False), (23, 2, True), (29, 2, True), (41, 2, True), (47, 2, True), (53, 2, True), (59, 2, True), (83, 2, True)], 1)
+('prime_limit', [(2, 13, True), (5, 5, True), (11, 5, True), (17, 5, True), (23, 2, True), (29, 2, True), (41, 2, True), (47, 2, True), (53, 3, False), (59, 2, True), (83, 3, False)], 1)
+('prime_limit', [(2, 10, True), (5, 6, False), (11, 3, False), (17, 2, True), (23, 3, False), (29, 2, True), (41, 2, True), (47, 3, False), (53, 3, False), (59, 2, True), (71, 2, False)], 1)
+('prime_limit', [(2, 10, True), (5, 8, False), (11, 5, True), (17, 2, True), (23, 3, True), (29, 3, False), (41, 3, False), (47, 3, False), (53, 3, False), (59, 3, False), (83, 3, False)], 1)
+('prime_limit', [(2, 13, True), (5, 5, True), (11, 6, False), (17, 2, True), (23, 3, True), (29, 3, False), (41, 3, False), (47, 2, True), (53, 2, True), (59, 3, False), (83, 2, True)], 1)

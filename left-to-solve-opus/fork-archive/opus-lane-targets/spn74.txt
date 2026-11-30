@@ -1,0 +1,5 @@
+mo-311345 | statementPR #81883 by Genbox | The polynomial basis 1, x, x^2+2, x^3+3x, x^4+4x^2+6, ... | : P 0 = 1 ∧ P 1 = X ∧ P 2 = X ^ 2 + 2 ∧ P 3 = X ^ 3 + 3 * X ∧ P 4 = X ^ 4 + 4 * X ^ 2 + 6 ∧ P 5 = X ^ 5 + 5 * X ^ 3 + 10 * X ∧ P 6 = X ^ 6 +
+oeis-a234604 | statementPR #81616 by SudharsanAnimations | OEIS A234604: floor of the solutions to c = exp(1 + n/c), using recursion | : ∀ n : ℕ, 13 < n → ∀ l u : ℝ, 0 < l → l < u → Real.exp (1 + n / u) = l → Real.exp (1 + n / l) = u → ⌊u⌋ = ⌊F n⌋
+oeis-a295339 | statementPR #81993 by SudharsanAnimations | OEIS A295339: least k for the inner Theodorus spiral to complete n revolutions | : ∀ n : ℕ, 1 ≤ n → a n + 2 = theodorus n
+mo-414791 | statementPR #81468 by jarrettbranch | `w^4 + x^4 + y^2 + z^2` over a number field | : (∀ (K : Type) [Field K] [NumberField K] (a : K), (∀ σ : K →+* ℝ, 0 ≤ σ a) → ∃ w x y z : K, a = w ^ 4 + x ^ 4 + y ^ 2 + z ^ 2) ∧ (∀ n : ℕ, 
+mo-250714 | statementPR #81499 by marcusbuffett | Outer approximation of bounded open sets by finitely many dyadic cubes | : ¬ ∀ (n : ℕ) (S : Set (Fin n → ℝ)), IsOpen S → Bornology.IsBounded S → ∀ ε : ℝ, 0 < ε → ∃ C : Finset (ℤ × (Fin n → ℤ)), S ⊆ (⋃ c ∈ C, {x : 

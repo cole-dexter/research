@@ -1,0 +1,7 @@
+mo-185818 | statementPR #81323 by Genbox | Subsets of {1, ..., n} with no nonempty subset sum divisible by n | : ∀ p ∈ ([(2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3), (8, 3), (9, 4)] : List (ℕ × ℕ)), maxSize p.1 = p.2
+oeis-a346298 | statementPR #80998 by mradon1337 | OEIS A346298: greedy starting row of an XOR-triangle with distinct rows | : ∀ a : ℕ → ℕ, IsA346298 a → Function.Bijective a
+oeis-a074980 | statementPR #80944 by gaudinfrederic | A074980: numbers not of the form `m^p - n^q` with `p, q ∈ {2, 3}` | : {k : ℕ | ∀ m n : ℕ, 0 < m → 0 < n → m ^ 2 ≠ n ^ 2 + k ∧ m ^ 2 ≠ n ^ 3 + k ∧ m ^ 3 ≠ n ^ 2 + k ∧ m ^ 3 ≠ n ^ 3 + k} = {6, 10, 14, 34, 42, 4
+oeis-a322466 | statementPR #81043 by romechenko | Parity in a forward decimal digit | : ∃ a : ℕ → ℕ, Allowed a ∧ (∀ b, Allowed b → a = b ∨ Earlier a b) ∧ ∀ m : ℕ, 0 < m → ∃ i, a i = m
+oeis-a226625 | statementPR #81068 by SudharsanAnimations | OEIS A226625: lengths of the primitive cycles of the Collatz-like 3x-k function | : ∀ k : ℤ, Odd k → 1 < k → ∀ x y : ℤ, OnPrimitiveCycle k x → OnPrimitiveCycle k y → oddCount k x * Function.minimalPeriod (T k) y = oddCount
+oeis-a305677 | statementPR #81061 by SudharsanAnimations | OEIS A305677: subsets whose product has the same squarefree part as n | : ∀ n : ℕ, 1 ≤ n → 0 < a n
+oeis-a307121 | statementPR #80968 by Alienchisel | A307121: Relative density of Lucasian primes among Sophie Germain primes | : Filter.Tendsto (fun x : ℕ => ((lucasianPrimesBelow x).card : ℝ) / ((sophieGermainPrimesBelow x).card : ℝ)) Filter.atTop (nhds (1 / 2 : ℝ))

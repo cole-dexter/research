@@ -1,0 +1,10 @@
+# RJ list 8: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+opg-obstacle-number-of-planar-graphs | rejected rivals: 15950:Dugongue@2026-11-28T00:25
+arxiv-1911.05456 | rejected rivals: 82863:jarrettbranch@2026-11-29T10:46
+wp-sunflower-conjecture | rejected rivals: 13813:Bondyboy2001@2026-11-27T23:00
+arxiv-2210.03789 | rejected rivals: 82621:jarrettbranch@2026-11-29T10:42
+oeis-a179776 | rejected rivals: 86217:DanielZagaynov@2026-11-29T11:34
+oeis-a089948 | rejected rivals: 30571:darealpandaboi@2026-11-28T13:17
+oeis-a259712 | rejected rivals: 22656:divmxnd0x@2026-11-28T07:30
+opg-degenerate-colorings-of-planar-graphs | rejected rivals: 14967:joshuadc11@2026-11-28T00:00
+opg-multicolour-erdos-hajnal-conjecture | rejected rivals: 15240:joshuadc11@2026-11-28T00:07

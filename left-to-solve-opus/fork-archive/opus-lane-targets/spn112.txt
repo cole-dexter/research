@@ -1,0 +1,9 @@
+arxiv-1906.06174 | statementPR #82889 by caa1982 | Palindromes, antipalindromes and the Thue-Morse morphism | : (∀ w, IsPal w ↔ IsPal (exch w)) ∧ (∀ w, IsAntipal w ↔ IsAntipal (exch w)) ∧ (∀ w, thue (mirror w) = exch (thue w)) ∧ (∀ w, IsPal (thue w) 
+oeis-a186189 | statementPR #82553 by romechenko | Iterating the count of twos in the Kolakoski sequence | : ∀ n : ℕ, 0 < n → ∃ k : ℕ, IsLeast {j : ℕ | 0 < j ∧ (countTwos^[j]) n ≤ 1} k ∧ (k = Nat.log 2 n ∨ k = Nat.log 2 n + 1)
+oeis-a060699 | statementPR #82967 by max-otc | OEIS A060699 | : True
+oeis-a380033 | statementPR #83138 by SudharsanAnimations | OEIS A380033: numbers that set records in A380032 | : (∀ k : ℕ, IsRecord k → k ≠ 12 → k ≠ 720 → k ≠ 2880 → IsSquare k) ∧ (∀ m : ℕ, IsRecord (primorial m ^ 2) → primorial m ^ 2 ∈ ({36, 900, 441
+oeis-a143527 | statementPR #83692 by SudharsanAnimations | OEIS A143527: Best Remaining Lower Approximates of sqrt(2) | : (∀ m k : ℕ, ∃ j : ℕ, ratio m k = (GenContFract.of (Real.sqrt 2)).convs j ∧ Real.sqrt 2 < ratio m k) ∧ ∀ m k : ℕ, (D m k : ℤ) * N m (k + 1)
+mo-405922 | statementPR #83781 by Genbox | Largest digit sum of the square of an n-digit number (A348300), first terms | : a 1 = 13 ∧ a 2 = 31 ∧ a 3 = 46
+arxiv-1904.09392 | statementPR #83139 by faddat | Algebraic numbers of degree at least 3 are not badly approximable | : ∀ θ : ℝ, IsAlgebraic ℚ θ → 3 ≤ (minpoly ℚ θ).natDegree → ¬ ∃ C : ℝ, 0 < C ∧ ∀ (p : ℤ) (q : ℕ), 0 < q → C / (q : ℝ) < |(p : ℝ) - (q : ℝ) * 
+mo-66955 | statementPR #83537 by mushfique-dgist |  | : ∀ (n d : ℕ) (p : MvPolynomial (Fin n) ℝ), p.IsHomogeneous (2 * d) → (∀ x : Fin n → ℝ, (∑ i, x i ^ 2) = 1 → 0 < eval x p) → ∃ m : ℕ, 0 < m 
+arxiv-1911.00168 | statementPR #82653 by faddat | The radical of the least common multiple of polynomial values | : ∀ f : ℤ[X], 2 ≤ f.natDegree → Irreducible (f.map (Int.castRingHom ℚ)) → Asymptotics.IsEquivalent Filter.atTop (fun N : ℕ => Real.log (rad 

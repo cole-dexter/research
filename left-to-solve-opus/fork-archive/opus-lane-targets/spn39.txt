@@ -1,0 +1,6 @@
+oeis-a262942 | statementPR #79794 by mradon1337 | OEIS A262942: greedy permutation avoiding arithmetic progressions at equally spaced positi | : ∀ a : ℕ → ℕ, IsA262942 a → Set.InjOn a {n | 1 ≤ n} ∧ ∀ m : ℕ, 0 < m → ∃ n, 1 ≤ n ∧ a n = m
+oeis-a211204 | statementPR #79133 by SudharsanAnimations | OEIS A211204: greedy primes avoiding a full residue system modulo every odd prime | : Set.Infinite {n : ℕ | 2 ≤ n ∧ a n = a (n - 1) + 6}
+oeis-a252868 | statementPR #78689 by mradon1337 | OEIS A252868: the squarefree version of A252867 is a permutation of the squarefree numbers | : ∀ a : ℕ → ℕ, IsA252868 a → Set.InjOn a {n | 1 ≤ n} ∧ a '' {n | 1 ≤ n} = {m | Squarefree m}
+oeis-a377307 | statementPR #79256 by romechenko | OEIS A377307: A winning extension for every Jumping Frogs position | : ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ Winning (startingPosition n k)
+mo-405101 | statementPR #79343 by jarrettbranch | Lines through many points `(c^n, c^m)` | : ∃ M : ℕ, ∀ c α β : ℝ, 1 < c → α ≠ 0 → β ≠ 0 → ∀ S : Finset (ℤ × ℤ), (∀ p ∈ S, c ^ p.2 = α * c ^ p.1 + β) → S.card ≤ M
+oeis-a218046 | statementPR #79568 by gaudinfrederic | A218046: primes p such that 8p + 2r is a primorial for some | : {p : ℕ | Nat.Prime p ∧ ∃ r : ℕ, Nat.Prime (r - 2) ∧ Nat.Prime r ∧ IsPrimorial (8 * p + 2 * r)}.Infinite

@@ -1,0 +1,86 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+typedef __int128 i128;
+typedef long long ll;
+static int n;
+static int e[16];
+static int adj[16][16]; static int outdeg[16];
+static ll dp[1<<14][14];
+static ll H[1<<14];
+i128 det_sub(int mask){ // det of L restricted to mask, Bareiss
+  int idx[16],m=0;
+  for(int i=0;i<n;i++) if(mask>>i&1) idx[m++]=i;
+  if(m==0) return 1;
+  i128 A[16][16];
+  for(int i=0;i<m;i++)for(int j=0;j<m;j++){
+    int u=idx[i],w=idx[j];
+    A[i][j]= (i==j)? outdeg[u] : (adj[u][w]? -1:0);
+  }
+  i128 prev=1; int sign=1;
+  for(int k=0;k<m-1;k++){
+    if(A[k][k]==0){
+      int p=-1; for(int i=k+1;i<m;i++) if(A[i][k]!=0){p=i;break;}
+      if(p<0) return 0;
+      for(int j=0;j<m;j++){i128 t=A[k][j];A[k][j]=A[p][j];A[p][j]=t;} sign=-sign;
+    }
+    for(int i=k+1;i<m;i++){
+      for(int j=k+1;j<m;j++){
+        A[i][j]=(A[i][j]*A[k][k]-A[i][k]*A[k][j])/prev;
+      }
+    }
+    prev=A[k][k];
+  }
+  return sign*A[m-1][m-1];
+}
+i128 countG(){
+
+  int full=1<<n;
+  memset(H,0,sizeof(ll)*full);
+  for(int s=0;s<n;s++){
+    // masks whose lowest bit is s
+    // dp over masks containing s with all other bits > s
+    int rest = (full-1) & ~((1<<(s+1))-1);
+    // iterate submasks of rest in increasing order
+    // simple: iterate all masks with lowbit s
+    for(int mask=(1<<s); mask<full; mask+=(1<<(s+1))) { // masks with bit s set and bits below s clear
+      // mask has bit s set, bits < s are 0 only if we step by 2^(s+1) starting from 2^s
+      for(int v=0;v<n;v++) dp[mask][v]=0;
+    }
+    dp[1<<s][s]=1;
+    for(int mask=(1<<s); mask<full; mask+=(1<<(s+1))){
+      for(int v=s;v<n;v++){
+        ll val=dp[mask][v]; if(!val) continue;
+        if(!(mask>>v&1)) continue;
+        for(int w=s+1;w<n;w++) if(!(mask>>w&1) && adj[v][w]) dp[mask|(1<<w)][w]+=val;
+      }
+      if(mask!=(1<<s)){
+        ll h=0; for(int v=s+1;v<n;v++) if((mask>>v&1) && adj[v][s]) h+=dp[mask][v];
+        H[mask]=h;
+      }
+    }
+    (void)rest;
+  }
+  i128 tot=0;
+  for(int U=1;U<full;U++){ if(H[U]==0) continue; tot += (i128)H[U]*det_sub((full-1)&~U); }
+  return tot;
+}
+
+void pr(i128 x){char buf[64];int l=0; if(x==0){printf("0");return;} if(x<0){putchar('-');x=-x;} while(x>0){buf[l++]='0'+(int)(x%10);x/=10;} while(l--)putchar(buf[l]);}
+void setE(){ for(int u=0;u<n;u++){outdeg[u]=0; for(int w=0;w<n;w++){adj[u][w]=(u!=w && w!=e[u]); outdeg[u]+=adj[u][w];}}}
+int main(int argc,char**argv){
+  n=atoi(argv[1]);
+  while(1){
+    for(int i=0;i<n;i++) if(scanf("%d",&e[i])!=1) return 0;
+    for(int i=0;i<n;i++) printf("%d ",e[i]); printf(":");
+    for(int v=0;v<n;v++){
+      for(int x=0;x<n;x++){
+        if(x==v){printf(" -");continue;}
+        setE(); for(int w=0;w<n;w++) adj[v][w]=(w==x); outdeg[v]=1;
+        printf(" "); pr(countG());
+      }
+      printf(" ;");
+    }
+    printf("\n");
+  }
+}

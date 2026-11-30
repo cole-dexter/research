@@ -1,0 +1,21 @@
+# RX list 18: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2010.01390 | blocking-only-steps: 123098:Corcholog
+arxiv-2304.14167 | blocking-only-steps: 101173:DevinWatson 123317:xyzzyy
+arxiv-2506.00360 | blocking-only-steps: 117135:DevinWatson
+arxiv-2609.08012 | blocking-only-steps: 114393:DevinWatson
+mo-105613 | blocking-only-steps: 111929:UlteriorAI
+mo-149326 | blocking-only-steps: 118509:UlteriorAI
+mo-195250 | blocking-only-steps: 118936:dogaozden
+mo-218521 | blocking-only-steps: 119558:LordMike 119510:LordMike
+mo-308886 | blocking-only-steps: 115072:KoaOkano
+mo-338377 | blocking-only-steps: 111424:manolosake
+mo-379560 | blocking-only-steps: 111186:volcase
+mo-461569 | blocking-only-steps: 116107:RobVanProd
+mo-504693 | blocking-only-steps: 113217:perturbedmuffin
+mo-516513 | blocking-only-steps: 114342:dotneet
+mse-1855226 | blocking-only-steps: 125205:DataCraftsmanAU
+opg-4-flow-conjecture | blocking-only-steps: 116755:DevinWatson
+opg-gaos-theorem-for-nonabelian-groups | blocking-only-steps: 113577:LordMike 113428:LordMike 114119:LordMike 113866:LordMike
+opg-saturated-k-sperner-systems-of-minimum-size | blocking-only-steps: 117892:LordMike 117796:LordMike
+opg-wide-partition-conjecture | blocking-only-steps: 114859:LordMike 115333:LordMike 115259:LordMike
+wp-what-is-the-exact-value-of-landau-s-constants-including-bloch-s-constant | blocking-only-steps: 116100:Ciphore

@@ -1,0 +1,2 @@
+oeis-a268317 | statementPR #80316 (ours, branch stmt/oeis-a268317) | proofPR #80317 (branch oma/oeis-a268317)
+oeis-a296362 | statementPR #78291 (ours, branch stmt/oeis-a296362) | proofPR #78298 (branch oma/oeis-a296362)

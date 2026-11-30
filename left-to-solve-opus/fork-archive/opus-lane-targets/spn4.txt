@@ -1,0 +1,6 @@
+mo-360058 | statementPR #78432 by jarrettbranch | Perfect DTI-groups | : ∀ (G : Type) [Group G] [Finite G], Nontrivial G → commutator G = ⊤ → IsDTI G → IsSimpleGroup G
+mo-457553 | statementPR #77686 by petepp2 | Does a critical graph have to be product-irreducible? | : ∃ (V₁ V₂ : Type) (_ : Fintype V₁) (_ : Fintype V₂) (H₁ : SimpleGraph V₁) (H₂ : SimpleGraph V₂), 1 < Fintype.card (V₁ × V₂) ∧ IsVertexCriti
+oeis-a304525 | statementPR #77368 by SudharsanAnimations | OEIS A304525: star chromatic indices of complete graphs | : ∃ C : ℝ, ∀ n : ℕ, (a n : ℝ) ≤ C * n
+oeis-a341743 | statementPR #77644 by SudharsanAnimations | OEIS A341743: labeled Eulerian graphs with n vertices and k edges | : ∀ n : ℕ, 4 ≤ n → (T n (n + 1) : ℚ) = (n.factorial : ℚ) * ((n : ℚ) - 4) / 8
+oeis-a269458 | statementPR #76343 by SudharsanAnimations | OEIS A269458: primes where the counts of negabinary evil and odious primes are equal | : Set.Infinite {p : ℕ | p.Prime ∧ evilCount p = odiousCount p}
+oeis-a059987 | statementPR #77404 by rleshner |  | : (∀ first : ℕ, Tendsto (fun N : ℕ => (survivors first (Nat.primeCounting N) : ℝ) / Nat.primeCounting N) atTop (𝓝 0)) ∧ (∀ first, StrictMono

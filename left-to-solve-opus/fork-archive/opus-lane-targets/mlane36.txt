@@ -1,0 +1,15 @@
+oeis-a060003
+oeis-a376337
+oeis-a090075
+oeis-a083518
+oeis-a380386
+oeis-a329107
+oeis-a395284
+oeis-a117149
+oeis-a380582
+wp-isomorphism-problem-of-coxeter-groups
+oeis-a084760
+oeis-a282972
+oeis-a086537
+oeis-a254629
+mo-60011

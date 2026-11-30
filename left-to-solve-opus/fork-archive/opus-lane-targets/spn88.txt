@@ -1,0 +1,5 @@
+arxiv-2009.11077 | statementPR #81478 by AkiRA-COM-FP |  | : ∀ (n : ℕ) (G : SimpleGraph (Fin n)), (∀ U : Set (Fin n), ContractibleSpace (IndependenceRealization G U) ∨ ∃ d : ℕ, Nonempty (ContinuousMa
+oeis-a288247 | statementPR #81872 by romechenko | OEIS A288247: Minimum area of lattice polygons with distinct edge directions | : ∀ n : ℕ, 15 < n → IsLeast {a : ℕ | ∃ x y : Equiv.Perm (Fin n), Valid (point x y) ∧ twiceArea (point x y) = a} (n - 2)
+oeis-a349179 | statementPR #82102 by gaudinfrederic | A349179: records for the number of divisor subsets with integral | : {k : ℕ | rec_ k ∧ k < 36} = {1, 2, 4, 6, 12, 18, 24, 30} ∧ {k : ℕ | 36 ≤ k ∧ rec_ k} = {k : ℕ | 36 ≤ k ∧ hcn k}
+oeis-a300004 | statementPR #81997 by SudharsanAnimations | OEIS A300004: first differences of the numbers avoiding all Fibonacci congruences | : ∀ m : ℕ, 0 < m → Even m → ∃ n, a n = m
+oeis-a346575 | statementPR #82039 by SudharsanAnimations | OEIS A346575: 6-tuples in {1..n} that are the edge lengths of a tetrahedron | : (∃ c : ℝ, Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ) ^ 6) Filter.atTop (nhds c)) ∧ ¬ ∃ p : Polynomial ℚ, ∀ n : ℕ, (a n : ℚ) = p.eval

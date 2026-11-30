@@ -1,0 +1,46 @@
+mse-359158 | How to classify principal bundles over a 2 dimensional surface? | I just want to how much people know about this at the moment? I thought this is elementary and may be of execrise level, but a quick google search showed serious papers written on this subject (like this). Maybe I asked this prematurely and more research on my side is needed. If some expert at here knows the answer already, please provide a hint instead of a straightforward answer. This way I can 
+mse-4945262 | Is there a "nice" description of Bousfield localisation at $H \mathbb{Z}$? | Let $\newcommand{\Sp}{\mathrm{Sp}}\Sp$ denote the $\infty$-category of spectra and $\newcommand{\Z}{\mathbb{Z}} H\Z$ the Eilenberg-Mac Lane spectrum of the integers. Given any spectrum $X \in \Sp$, I am interested in understanding its Bousfield localisation $\newcommand{\LZ}{L_{H\Z}}l\colon X \to \LZ X$ at $H\Z$, i.e. the unique (up to equivalence) pair $(l, \LZ X)$ such that $\LZ X$ is $H\Z$-loca
+mse-104012 | Cube nets hexomino tilings. | 
+mse-1141526 | Are all $\delta$-hyperbolic groups CAT(0)? | 
+mse-1244240 | Comparing Category Theory and Model Theory for Master's Thesis. | 
+mse-1463216 | Asymptotic value of card drawing game | A deck consisting of $r_0$ red cards and $b_0$ black cards is randomly shuffled. The host turns up the cards one at a time; if it is red, you get $\$1$; otherwise you pay the host $\$1$ (and you're allowed to go into debt). You can stop the game at any time (even at the beginning of the game). Let $f(r_0,b_0)$ denote the value of the game. Question: What is the asymptotic behavior of $f(n,n)$? Mor
+mse-1542692 | Covering unit square | 
+mse-1726236 | How close are we to knowing the rate of convergence to $0$ of $\prod_{p\le x}(1-1/p)^{-1}-e^\gamma\log x $? | 
+mse-1817572 | Classification of irreducible (g,K)-modules for other g than sl2 | Harish Chandra showed how to associate to an admissible representation $(\pi,V)$ of a real semisimple Lie group $G$ the so-called Harish-Chandra module $V_K$ of $K$-finite vectors in $V$. This is a $(\mathfrak g, K)$-module which is essentially a $\mathfrak g$-module ($\mathfrak g$ being the complexification of the Lie algebra of $G$) with compatible action of $K$ (a maximal compact subgroup of $G
+mse-2012619 | Name for Unsolved Problem | 
+mse-2069657 | Complete this table of formulas for $_2F_1\big(a,b;c;u) =v $ with algebraic numbers $u,v$ and $a+b=c$? | (This extends this post.) Given fixed rationals $a,b,c,$ the problem of determining, $$_2F_1\big(a,b;c;u) =v $$ such that both $u,v$ are algebraic numbers may be solved by appealing to modular functions/forms like the j-function $j(\tau)$ and Dedekind eta function $\eta(\tau)$. In the tables below, I derived the formulas empirically using data from Zucker and Joyce in "Special values of the hyperg
+mse-2084716 | Connecting $\sum\limits_{n=0}^\infty\frac{n!\,(2n)!}{(3n+2)!}$ and $\sum\limits_{n=1}^\infty\frac{1}{n \binom{ | 
+mse-2279379 | What is the latest verified research on the 3x+1 Problem? | 
+mse-229733 | Which side has winning strategy in Go? | 
+mse-2378141 | A characterization of the "Direct Integral" construction in terms of the properties it satisfies? | Fortunately there's a wonderful thing called the "direct integral" which enables one to make sense of direct sums of uncountably infinite families of Hilbert spaces. Unfortunately I've tried to read about the constructions several times and while every time I walked away with a bit more confidence i'm still not sure how to spell out precisely what properties it satisfies - which is in practice muc
+mse-253518 | Dissecting a polyomino to tile a copy rotated $45^\circ$ and scaled by $\sqrt{2}$ | 
+mse-2633765 | à la Shafarevich conjecture for the moduli space of Calabi-Yau manifolds | Suppose that $\pi: X \to C$ is a family of polarized Calabi-Yau manifolds over a Riemann surfaces $C$. Suppose that the family of fibers $\pi$ contains a point $τ_0 \in C$ such that around it the monodromy operator $T$ has large complex structure limit, i.e maximal index of unipotency, i.e. $(T^N − id)^{n+1} = 0$ and $(T^N − id)^n\neq 0$. Then the family is rigid. Now assume that $\pi: X \to B$ is
+mse-2861089 | Is there any function whose limit at $x_0$ is unknown? | 
+mse-2944333 | Dividing a polynomial by a polynomial of higher degree | 
+mse-2994725 | Is there a categorification of "(virtually) solvable"? | If this question doesn't make sense or is otherwise poor quality, then I'm sorry. Motivation: As part of my research, I study virtually solvable (1) groups. These are goups that have a solvable subgroup of finite index. I am interested in looking at this group theoretic property from a wider perspective to see if I can get inspiration for proving various things about virtually solvable groups. The
+mse-3145465 | Proof of Validity of My Polynomial Time Algorithm for $co-NP$ Complete Problem | 
+mse-3268475 | Collatz conjecture, Tao-Collatz remainder and mod n. | 
+mse-3506375 | Are there any known Collatz-like results? | The usual argument in favor of the Collatz conjecture (or at least in favor of there being no unbounded trajectories) essentially argues that, if we have the "shortcut" function defined by: $$f(2x)=x$$ $$f(2x+1)=3x+2$$ then the parity of a number in the trajectory $x,\,f(x),\,f^2(x),\ldots$ of iterates of the Collatz function should be randomly distributed and therefore that the geometric mean of 
+mse-3566870 | Improvement on the concept of separating families for the union-closed sets conjecture? | 
+mse-3616238 | Could be in mathematics an open problem solved by another open problem ?if yes any example? | 
+mse-3676029 | Interpretation and Implications of the Abundance Conjecture | 
+mse-3775949 | What are the currently conjectures around symmetric group? | 
+mse-384902 | Classification of local Artin (commutative) rings which are finite over an algebraically closed field | A result in deformation theory states that if every morphism $Y=\operatorname{Spec}(\mathcal{A})\rightarrow X$ where $\mathcal A$ is a local Artin ring finite over $k$ can be extended to every $Y'\supset Y$ where $Y'$ is an infinitesimal thickening of $Y$, then $X$ is non-singular. My question is: If $k$ is algebraically closed, can we say explicitly what every local Artin ring finite over $k$ is?
+mse-391917 | Is there a general algorithm to find a primitive element of a given finite extension (with a finite number of  | I just want to know if there is an algorithm to find the primitive element of a given finite extension $F/k$ if the intermediate fields are given. I know how to approach it in particular examples picking linear combinations (the case $\mathbb{Q}(\sqrt{2}, \sqrt{3})/\mathbb{Q}$ for instance). If it does not exists, is there, then, an algorithm for the finite separable extension case or for extensio
+mse-4170595 | On odd perfect numbers $p^k m^2$ with special prime $p$ satisfying $m^2 - p^k = 2^r t$ - Part II | 
+mse-4191843 | Another 6 points circle associated with a triangle? | 
+mse-4248961 | Open problems in Proof theory and Logic | 
+mse-4265002 | On odd perfect numbers $p^k m^2$ with special prime $p$ satisfying $m^2 - p^k = 2^r t$ - Part V | 
+mse-447334 | Asymptotics of the lower approximation of a pair of natural numbers by a coprime pair | When we are working, for instance, in combinatorics or graph theory, sometimes we can have the following situation. For each number $m$ from an infinite set $\mathbb M\subset\mathbb N$ we can construct an example $\mathcal E(m)$ having the required properties. Moreover, for each $n\ge m$ we can use the example $\mathcal E(m)$ for the construction of the example $\mathcal E(n)$ having properties si
+mse-4655227 | Marjorie Senechal (2011): "The question of packing tetrahedra is still unsolved" Is it still unsolved? | 
+mse-4805933 | Galois theory in combinatorics | 
+mse-4891945 | How do you find constants in an k-Tuple conjectures? | 
+mse-4932367 | Implications of having access to the Busy Beaver oracle | 
+mse-4969667 | Can Dickson's conjecture with $b_i=1$ be proven for one $n,$ given that there are no obvious divisibility rest | 
+mse-5091826 | Riemann-Liouville fractional integral operator norm and related singular value problem | 
+mse-5109464 | Rational points and sections on a family of genus-2 hyperelliptic curves | 
+mse-5116875 | Exotic Smooth/PL Structures on Projective Spaces | 
+mse-608898 | A light beam enters a closed room. What is the maximal number of reflections? | 
+mse-74502 | Is there a ccc but not separable space $X$ with a zeroset-diagonal, that isn't submetrizable? | 
+mse-823134 | Zhang's theorem and Polignac's conjecture | 
+mse-8921 | A conjecture of parallelogram inside convex and central symmetric curve | 

@@ -1,0 +1,6 @@
+oeis-a069884 | statementPR #79479 by gaudinfrederic | A069884: smallest nontrivial palindromic n-th perfect power with | : ∃ a : ℕ → ℕ, Spec a ∧ ∃ C : ℕ, ∀ n : ℕ, 2 ≤ n → a n ≤ C
+oeis-a377236 | statementPR #79352 by romechenko | OEIS A377236: Every number greater than one occurs as a remainder | : ∃ a : ℕ → ℕ, Valid a ∧ (∀ b, Valid b → a = b ∨ Earlier a b) ∧ ∀ m : ℕ, 1 < m → ∃ i : ℕ, remainder a i = m
+arxiv-2603.04876 | statementPR #78829 by romechenko | Regularity and v-numbers of connected chordal graphs | : ∀ n r v : ℕ, 3 ≤ n → ((∃ G : SimpleGraph (Fin n), G.Connected ∧ Chordal G ∧ IsGreatest (inducedMatchingSizes G) r ∧ IsLeast (vWitnessSizes
+oeis-a357993 | statementPR #79607 by romechenko | OEIS A357993: An upper bound for positions of powers of two | : ∃ a : ℕ → ℕ, a 1 = 1 ∧ (∀ n : ℕ, 0 < n → Unused a n (a (n + 1)) ∧ unusedBelow a n (a (n + 1)) + 1 = (Nat.digits 2 (a n)).sum) ∧ ∀ e : ℕ, 2
+oeis-a226135 | statementPR #79151 by SudharsanAnimations | OEIS A226135: Iterations of the alternating power map to reach a single digit | : ∀ n : ℕ, ∃ k : ℕ, f^[k] n < 10
+oeis-a332603 | statementPR #79444 by SudharsanAnimations | OEIS A332603: squarefree words over {1,2,3} grown by rightmost insertions | : (∀ n : ℕ, 1 ≤ n → a n ≠ none) ∧ ∃ x : ℕ → ℕ, ∀ i : ℕ, ∀ᶠ n in Filter.atTop, (a n).bind (fun l => l[i]?) = some (x i)

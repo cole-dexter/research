@@ -1,0 +1,41 @@
+# FX list 0: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos151.erdos_151.variants.cliqueFree_four | Erdős Problems | Erdős Problem 151 — cliqueFree four
+Erdos700.erdos_700.variants.prime_power_divisor | Erdős Problems | Erdős Problem 700 — prime power divisor
+Erdos358.erdos_358.variants.prime_set_density_representation | Erdős Problems | Erdős Problem 358 — prime set density representation
+Transcendental.rlog_rlog_two_transcendental | Wikipedia | Open questions on transcendence of numbers — rlog rlog two transcendental
+Constant6a.c6a_upper_bound_improved | Optimization Constants | Tao's Optimization Constant 6a / The Union-Closed Sets Conjecture — c6a upper bound improv
+CunninghamChain.infinitely_many_firstKind_chains | arXiv papers | Cunningham chains — Jones's conjecture — infinitely many firstKind chains
+Erdos699.erdos_szekeres_strengthening | Erdős Problems | Erdős Problem 699
+OeisA53000.conjecture | OEIS | a(n) = (smallest prime > n²) - n²
+OeisA249609.conjecture | OEIS | Smallest m ∈ [1, n] such that C(n, m) is evil
+OeisA232174.conjecture | OEIS | Zhi-Wei Sun's Conjecture (A232174)
+OeisA196697.conjecture_2 | OEIS | Number of primes of the form 2ⁿ ± 2ᵏ ± 1 with 0 ≤ k < n — conjecture 2
+OeisA109671.conjecture | OEIS | Conjectures associated with A109671
+OeisA262824.conjecture_3 | OEIS | Sums of a square and three weighted cubes — conjecture 3
+OeisA233549.conjecture_3 | OEIS | Number of ways to write n = p + q (q > 0) with p and (φ(p)φ(q))⁴ + 1 prime — conjecture 3
+OeisA219023.conjecture_2 | OEIS | Primes p < n with n² - n + p and n² + n - p prime — conjecture 2
+OeisA110475.conjecture | OEIS | Number of symbols '' and '^' to write the canonical prime factorization of n
+SierpinskiNumber.selfridge_conjecture | Wikipedia | The Sierpiński problem (Selfridge's conjecture).
+LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem | Wikipedia | Lehmer's Mahler measure problem
+Green14.W_3_28_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 28 eq
+Erdos213.erdos_213 | Erdős Problems | Erdős Problem 213
+Arxiv.2607.05739.tan_arctan_sum_not_integer | arXiv papers | Conjecture (Amdeberhan-Medina-Moll, 2008).
+Singmaster.singmaster | Wikipedia | Singmaster's conjecture
+MinimalPrime.base_seventeen_f19_family_minimal_prime_question | Wikipedia | Minimal primes in radix bases — base seventeen f19 family minimal prime question
+InscribedSquare.inscribed_square_problem | Wikipedia | Inscribed square problem
+Green45.green_45 | Green's 100 Open Problems | Ben Green's Open Problem 45
+Erdos961.erdos_961 | Erdős Problems | Erdős Problem 961
+Erdos849.erdos_849 | Erdős Problems | Erdős Problem 849
+Erdos695.erdos_695 | Erdős Problems | Erdős Problem 695
+Erdos495.erdos_495 | Erdős Problems | Erdős Problem 495
+Erdos359.erdos_359.parts.i | Erdős Problems | Erdős Problem 359 — i
+Erdos141.erdos_141 | Erdős Problems | Erdős Problem 141
+Erdos1072.erdos_1072.parts.ii | Erdős Problems | Erdős Problem 1072 — ii
+CardinalityLindelof.HasG-Singletons.lindelof_card | Papers | Conjecture about cardinality of Lindelöf spaces — lindelof card
+AlgebraicNormality.irrational_algebraic_absolutely_normal | Wikipedia | Normality of Irrational Algebraic Numbers — irrational algebraic absolutely normal
+Erdos875.erdos_875 | Erdős Problems | Erdős Problem 875
+Erdos51.erdos_51 | Erdős Problems | Erdős Problem 51
+Erdos1209.erdos_1209.parts.iii.c | Erdős Problems | Erdős Problem 1209 — c
+GracefulLabeling.graceful_tree_conjecture | Wikipedia | Graceful Tree Conjecture (Ringel–Kotzig conjecture)
+Erdos1013.erdos_1013.parts.i | Erdős Problems | Erdős Problem 1013 — i
+Erdos86.erdos_86 | Erdős Problems | Erdős Problem 86

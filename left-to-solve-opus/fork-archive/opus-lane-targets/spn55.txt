@@ -1,0 +1,6 @@
+oeis-a298483 | statementPR #80276 by romechenko | OEIS A298483: Multiples of prime starts of Möbius disagreement triples | : ∀ p : ℕ, p.Prime → IsStart p → (∃ m r : ℕ, p < m ∧ IsStart m ∧ r % 4 = 1 ∧ m = p * r) ∧ (∃ m r : ℕ, p < m ∧ IsStart m ∧ Even r ∧ Squarefre
+mo-439675 | statementPR #80574 by Genbox | Maximal coprime-free subsets of `[n]` | : let S : Finset ℕ
+oeis-a398738 | statementPR #79902 by SudharsanAnimations | OEIS A398738: no three collinear and no point in an earlier circumcircle | : Set.Infinite {n : ℕ | 3 ≤ n ∧ d2 n ≠ 1}
+mo-427623 | statementPR #80330 by jarrettbranch | Chain lengths in a "balls in boxes" poset | : ∃ lam : ℝ, 0 < lam ∧ ∀ (k : ℕ) (c : Fin k → ℝ), (∀ i, 0 < c i) → ∀ (L : ℕ) (s : ℕ → Fin k → ℕ), (∀ t < L, Move c (s t) (s (t + 1))) → (L :
+oeis-a358151 | statementPR #80661 by romechenko | OEIS A358151: Coverage of the eight-neighbor sum spiral | : ∃ a : ℕ → ℤ, IsSumSpiral a ∧ (∀ b : ℕ → ℤ, IsSumSpiral b → ∀ n : ℕ, (∀ i < n, a i = b i) → priority (a n) ≤ priority (b n)) ∧ ∀ x : ℤ, x ∈
+mo-460644 | statementPR #80611 by Genbox | The Rudin-Shapiro sequence satisfies the stated recursion | : ∀ n : ℕ, WS (2 * n) = WS n ∧ WS (2 * n + 1) = (-1) ^ n * WS n

@@ -1,0 +1,5 @@
+Erdos270.erdos_270.variants.monotone
+Erdos282.erdos_282.variants.general
+Erdos313.erdos_313.variants.primary_pseudoperfect_are_infinite
+Erdos324.erdos_324.variants.quintic
+Erdos373.erdos_373.variants.maximal_solution

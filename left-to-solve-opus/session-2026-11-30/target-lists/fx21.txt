@@ -1,0 +1,41 @@
+# FX list 21: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos366.erdos_366.variants.weaker | Erdős Problems | Erdős Problem 366 — weaker
+Erdos1175.erdos_1175.variants.threshold_formulation | Erdős Problems | Threshold reformulation variant.
+Erdos601.erdos_601.variants.omega_1_omega_plus_2 | Erdős Problems | Erdős–Hajnal–Milner conjecture at ω₁^(ω+2)
+HopfAlgebraCohomology.cohomologyRing_finiteType | arXiv papers | Finite generation conjecture — cohomologyRing finiteType
+Green46.green_46.improve_lower | Green's 100 Open Problems | Ben Green's Open Problem 46 — improve lower
+Erdos137.erdos_137 | Erdős Problems | Erdős Problem 137
+OeisA7468.conjecture | OEIS | Sum of next n primes
+OeisA262813.conjecture_1 | OEIS | Sums of a cube, a square, and a positive triangular number — conjecture 1
+OeisA237578.conjecture_2 | OEIS | Number of 0 < k < n such that π(kn) is prime — conjecture 2
+OeisA219055.conjecture_1 | OEIS | Representations of n using prime pairs with prime gaps of 6 — conjecture 1
+OeisA119563.conjecture | OEIS | Sum of Fermat number and Mersenne number minus 1: 2^(2ⁿ) + 2ⁿ - 1
+OeisA70518.conjecture | OEIS | Value of n-th cyclotomic polynomial at n
+OeisA237578.conjecture_3 | OEIS | Number of 0 < k < n such that π(kn) is prime — conjecture 3
+OeisA229232.conjecture_3 | OEIS | Undirected circular permutations with adjacent products minus one all prime — conjecture 3
+OeisA182126.conjecture1 | OEIS | Product of two consecutive primes modulo the next prime — conjecture1
+Transcendental.rlog_pi_transcendental | Wikipedia | Open questions on transcendence of numbers — rlog pi transcendental
+OpenQuantumProblem35.ame_12_6_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 12 
+Hall.hall_conjecture | Wikipedia | Hall's conjecture — hall conjecture
+Erdos893.erdos_893 | Erdős Problems | Erdős Problem 893
+DiophantineTuple.hasUniqueExtension_of_forall | Wikipedia | Diophantine m-tuples — hasUniqueExtension of forall
+UntouchableNumber.unique_odd_untouchable_conjecture | Wikipedia | Unique Odd Untouchable Conjecture
+PfisterPythagorasNumber.pfister_problem | Papers | Pfister's problem
+LittlewoodConjecture.littlewood_conjecture | Wikipedia | Littlewood conjectures
+Green87.green_87.asymptotic | Green's 100 Open Problems | Green's Open Problem 87 — asymptotic
+GapConjecture.gap_conjecture | Wikipedia | Gap conjecture
+Erdos891.erdos_891 | Erdős Problems | Erdős Problem 891
+Erdos792.erdos_792 | Erdős Problems | Erdős Problem 792
+Erdos614.erdos_614 | Erdős Problems | Erdős Problem 614
+Erdos416.erdos_416.parts.ii | Erdős Problems | Erdős Problem 416 — ii
+Erdos247.erdos_247 | Erdős Problems | Erdős Problem 247
+Erdos1122.erdos_1122 | Erdős Problems | Erdős Problem 1122
+DirichletCharacter.simple_prop_one_hundred | Papers | Simple zeros of the Riemann zeta function on the critical line — simple prop one hundred
+BabaiSeressConjectures.babai_seress_conjecture_alternating | Wikipedia | Babai–Seress Conjecture (Conjecture 1.5)
+FusibleNumber.conj_7_1 | Papers | Main conjecture on fusible numbers
+Erdos683.erdos_683 | Erdős Problems | Erdős Problem 683
+Erdos349.erdos_349 | Erdős Problems | Erdos349
+Erdos1030.erdos_1030 | Erdős Problems | Erdős Problem 1030
+Erdos400.erdos_400.parts.ii | Erdős Problems | Erdős Problem 400 — ii
+Erdos128.erdos_128 | Erdős Problems | Erdős Problem 128
+Erdos687.erdos_687.parts.i | Erdős Problems | Erdős Problem 687 — i

@@ -1,0 +1,4 @@
+oeis-a283991 | statementPR #84671 by max-otc | OEIS A283991 | : ∀ n : ℕ, a n = if n = 1 then 0 else if n = 2 ∨ n = 3 ∨ n = 5 ∨ n = 7 ∨ n = 9 ∨ n = 11 ∨ n = 13 ∨ n = 17 ∨ n = 19 ∨ n = 23 ∨ n = 25 ∨ n = 2
+mo-412000 | statementPR #84577 by Genbox | Largest n covered by m integers using sums and differences of at most two of them | : IsGreatest {n | Good 1 n} 2 ∧ IsGreatest {n | Good 2 n} 6
+oeis-a179988 | statementPR #84214 by max-otc | OEIS A179988 | : ∀ n : ℕ, 18 ≤ n → a n = Nat.choose (n + 1) 2 + 7 * (10 ^ (n / 9) - 1) / 9 - 3 * (n % 2)
+mo-69690 | statementPR #84191 by joaonevess | Monotonicity of the hard EM algorithm | : ∀ (Θ L Ω : Type) [Fintype L] [MeasurableSpace Ω] (ν : Measure Ω) (p : Θ → L → Ω → ℝ), IsLatentModel ν p → ∀ (y : Ω) (θ : Θ) (x' : L) (θ' :

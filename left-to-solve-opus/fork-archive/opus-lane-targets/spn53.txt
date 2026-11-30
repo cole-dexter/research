@@ -1,0 +1,6 @@
+oeis-a174531 | statementPR #80263 by SudharsanAnimations | OEIS A174531: coefficients of the Shevelev polynomials P_n | : (∀ n : ℕ, Even n → 2 ≤ n → ∀ j : ℕ, j ≤ (n - 2) / 2 → (P n).coeff j ≤ (P (n - 1)).coeff j ∧ ((P n).coeff j = (P (n - 1)).coeff j ↔ j = 0))
+oeis-a339602 | statementPR #80551 by romechenko | OEIS A339602: Eventual odd-even frequency comparison in the XOR recurrence | : ∀ p : ℕ, Odd p → ∃ N : ℕ, ∀ m ≥ N, prefixCount m (p + 1) < prefixCount m p
+arxiv-2610.01216 | statementPR #80233 by AkiRA-COM-FP |  | : ∀ n : ℕ, 6 ≤ n → ∃ K : ShapeMatrix n, HasRegularMorley K ∧ NoReflection K
+oeis-a231366 | statementPR #80297 by romechenko | OEIS A231366: Multiplicity of the sum of nondivisors | : IsGreatest (Set.range multiplicity) 2 ∧ ∀ k : ℕ, multiplicity k = 2 ↔ ∃ n : ℕ, 0 < n ∧ antisigma n = k ∧ antisigma (n + 1) = k
+oeis-a342645 | statementPR #80620 by darylmartis | OEIS A342645: diagonals of the stable major-index triangle | : ∀ m : ℕ, ∃ P : ℚ[X], P.natDegree = 2 * m ∧ P.leadingCoeff = ((2 : ℚ) ^ m * (m.factorial : ℚ))⁻¹ ∧ ∀ n : ℕ, m ≤ n → P.eval (n : ℚ) = triang
+oeis-a135535 | statementPR #80343 by gaudinfrederic | A135535: primes of the form `4^k - 3` | : {p : ℕ | p.Prime ∧ ∃ k : ℕ, p = 4 ^ k - 3}.Infinite

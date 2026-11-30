@@ -1,0 +1,6 @@
+oeis-a164736
+oeis-a262242
+oeis-a279142
+oeis-a284027
+oeis-a338024
+oeis-a372214

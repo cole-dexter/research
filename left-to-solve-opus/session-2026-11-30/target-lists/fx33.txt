@@ -1,0 +1,40 @@
+# FX list 33: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos940.erdos_940.variants.large_integers | Erdős Problems | Erdős Problem 940 — large integers
+Erdos357.erdos_357.variants.monotone.parts.ii.bigTheta_version | Erdős Problems | Erdős Problem 357 — bigTheta version
+WoodallPrimes.infinitely_many_woodall_primes | Wikipedia | WoodallPrimes
+DeGiorgi.DeGiorgi_le_eight | Papers | De Giorgi's conjecture — DeGiorgi le eight
+Equidistribution.isAccumulationPoint_three_halves_pow | Books | Equidistributed Sequences — isAccumulationPoint three halves pow
+Erdos506.erdos_506 | Erdős Problems | Erdős Problem 506
+OeisA67720.prime_add_one_of_a | OEIS | Conjectures associated with A067720
+OeisA259667.conjecture_1 | OEIS | Catalan numbers modulo 6 — conjecture 1
+OeisA233566.conjecture_1 | OEIS | Number of primes p < n such that p φ(n - p) - 1 is also prime — conjecture 1
+OeisA210186.conjecture_1 | OEIS | Least integer m > 1 dividing no sum of two distinct primorials up to Pₙ — conjecture 1
+OeisA110835.conjecture | OEIS | Smallest m > 0 such that there are no primes between nm and n(m+1) inclusive.
+OeisA34693.a_isBigO | OEIS | Smallest number k such that kn + 1 is prime — a isBigO
+OeisA234246.conjecture_4 | OEIS | Number of integers 0 < k < n such that k φ(n - k) + 1 is a square — conjecture 4
+OeisA219791.conjecture_2 | OEIS | Partitions of n into x + y with (xy)² + 1 prime — conjecture 2
+OeisA115366.conjecture | OEIS | a(n) = the number of values of k <= 10ⁿ such that √(k(k+1)(k+2)(k+3)+1) is prime
+Superperfect.twoFivePerfect | Wikipedia | (m,k)-perfect numbers
+Mandelbrot.MLC | Wikipedia | Conjectures about the Mandelbrot and Multibrot sets — MLC
+Green40.green_40.f_eq_one_for_all | Green's 100 Open Problems | Ben Green's Open Problem 40 — f eq one for all
+Erdos555.erdos_555 | Erdős Problems | Erdős Problem 555
+Buchi.buchi_problem_M5 | Wikipedia | Büchi's problem (first open case, M = 5)
+SquarePacking.least_fifteen_circle_packing_in_circle | Wikipedia | Packing — least fifteen circle packing in circle
+OpenQuantumProblem13.mutuallyUnbiasedBases | Open Quantum Problems | Open Quantum Problem 13: Mutually unbiased bases — mutuallyUnbiasedBases
+Kourovka.1.74.kourovka_1_74 | Kourovka Notebook | Conjecture 1.74 (Minimal topological groups)
+Green59.green_59 | Green's 100 Open Problems | Ben Green's Open Problem 59
+Erdos976.erdos_976.parts.ii | Erdős Problems | Erdős Problem 976 — ii
+Erdos859.erdos_859 | Erdős Problems | Erdős Problem 859
+Erdos724.erdos_724 | Erdős Problems | Erdős Problem 724
+Erdos517.erdos_517 | Erdős Problems | Erdős Problem 517
+Erdos377.erdos_377 | Erdős Problems | Erdős Problem 377
+Erdos155.erdos_155 | Erdős Problems | Erdős Problem 155
+Erdos1083.erdos_1083 | Erdős Problems | Erdős Problem 1083
+ClassNumberProblem.class_number_problem | Wikipedia | Class number problem for real quadratic fields
+ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.ii | Wikipedia | Artin's Conjecture on Primitive Roots — ii
+Erdos890.erdos_890.parts.b | Erdős Problems | Erdős Problem 890
+Erdos572.erdos_572 | Erdős Problems | Erdős Problem 572
+Erdos236.erdos_236 | Erdős Problems | Erdős Problem 236
+Arxiv.math.0703548.projective_module_isStablyFree | arXiv papers | Vanishing of the reduced projective class group for integral group rings.
+Erdos1201.erdos_1201 | Erdős Problems | Erdős Problem 1201
+Erdos120.erdos_120 | Erdős Problems | Erdős Problem 120

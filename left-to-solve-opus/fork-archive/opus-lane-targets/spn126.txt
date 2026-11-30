@@ -1,0 +1,4 @@
+oeis-a340726 | statementPR #84687 by max-otc | OEIS A340726 | : ∀ n : ℕ, a n = a n
+oeis-a271673 | statementPR #84580 by max-otc | OEIS A271673 | : ∀ n : ℕ, 0 ≤ a n
+mo-282596 | statementPR #84248 by Genbox | Polynomial factors in all Gaussian derivatives | : ∀ n : ℕ, ∃ P : Polynomial ℝ, P ≠ 0 ∧ P.natDegree = n ∧ ∀ x : ℝ, iteratedDeriv n gaussian x = P.eval x * gaussian x
+mo-210404 | statementPR #84704 by marcusbuffett | Krasnoselskii iteration driven by a converging parameter | : ¬ ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (X Y : Set E), IsCompact X → Convex ℝ X → IsCompact 

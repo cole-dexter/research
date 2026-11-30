@@ -1,0 +1,9 @@
+mo-448396 | statementPR #82603 by Genbox | Even and odd Dyck paths: the sequence a_n = E_n - O_n for small n | : a 1 = 1 ∧ a 2 = -1 ∧ a 3 = 0 ∧ a 4 = 1 ∧ a 5 = 2 ∧ a 6 = 2 ∧ a 7 = -2
+mo-314606 | statementPR #82449 by mushfique-dgist |  | : (∀ (G : Type u) [Group G], (∀ x y : G, commutatorElement.bracket x y ∈ Subgroup.center G) → Function.Bijective (fun c : Subgroup.center G 
+oeis-a242970 | statementPR #82931 by max-otc | OEIS A242970 | : True
+oeis-a358153 | statementPR #83117 by SudharsanAnimations | OEIS A358153: a square-spiral Enots Wolley sequence | : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ m : ℕ, 1 < m → ¬ IsPrimePow m → ∃ n : ℕ, a n = m
+oeis-a143105 | statementPR #83629 by max-otc | OEIS A143105 | : ∀ n : ℕ, n < 54 → a n % 2 = 1
+oeis-a327969 | statementPR #83749 by SudharsanAnimations | OEIS A327969: Shortest path to zero using the arithmetic derivative and A276086 | : ∃ n : ℕ, 1 ≤ n ∧ ¬ Relation.ReflTransGen Move n 0
+oeis-a386563 | statementPR #83042 by max-otc | OEIS A386563 | : ∀ n : ℕ, a n < 10
+mo-321713 | statementPR #82971 by marcusbuffett | Hopf algebras without coderivation | : ∃ (H : Type) (_ : Ring H) (_ : HopfAlgebra ℂ H), ¬ Function.Surjective (algebraMap ℂ H) ∧ ∀ d : H →ₗ[ℂ] H, IsCoderivation d → d = 0
+arxiv-1905.08203 | statementPR #82711 by AkiRA-COM-FP |  | : ∀ n m : ℕ, 3 ≤ n → n ≤ 5 → 0 < m → ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧ ∀ (u : Space n → ℝ) (g : Space n → Space n), HasWeakGradient u g → ∀ (z : Fi

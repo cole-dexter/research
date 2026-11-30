@@ -1,0 +1,6 @@
+oeis-a336744 | statementPR #77462 by gaudinfrederic | A336744: bases where the digit-square-sum map has exactly three cycles | : {b : ℕ | 2 ≤ b ∧ Cycles b = {({1} : Set ℕ)}} = ({2, 4} : Set ℕ)
+oeis-a354516 | statementPR #78161 by SudharsanAnimations | OEIS A354516: smallest k such that m - gpf(m) = k has exactly n solutions | : NoMinusOne → StrictMono a ∧ (∀ n : ℕ, Squarefree (a n)) ∧ (∀ n : ℕ, InA354525 (a n))
+oeis-a358002 | statementPR #78179 by SudharsanAnimations | OEIS A358002: k - sopfr(k) and k + sopfr(k) are a prime and a prime square | : (∀ q : ℕ, Special q → IsTerm (27 * ((q ^ 2 + 9) / 26))) ∧ (HypothesisH → Set.Infinite {q : ℕ | Special q})
+mo-152689 | statementPR #76490 by petepp2 | Consecutive averages of a sequence always square | : ∃ K : ℕ, 0 < K ∧ ∀ a : ℕ → ℤ, (∀ n k : ℕ, 1 ≤ k → k ≤ K → ∃ m : ℤ, ∑ i ∈ Finset.range k, a (n + i) = k * m ^ 2) → ∀ n, a n = a 0
+oeis-a069160 | statementPR #78288 by gaudinfrederic | A069160: primes in the interval (n^2, n^2 + pi(n)) | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, Nat.Prime p ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2
+oeis-a328937 | statementPR #77410 by SudharsanAnimations | OEIS A328937: imprimitive 3-Carmichael numbers below 10^n | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (threeCount n : ℝ)) Filter.atTop (nhds 1)

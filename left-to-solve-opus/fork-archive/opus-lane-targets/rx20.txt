@@ -1,0 +1,21 @@
+# RX list 20: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2010.05775 | blocking-only-steps: 113068:DevinWatson
+arxiv-2309.16252 | blocking-only-steps: 113476:ehsanmok 112988:ilpoli
+arxiv-2510.01509 | blocking-only-steps: 112632:DevinWatson 112632:DevinWatson
+arxiv-2609.25016 | blocking-only-steps: 114406:betaww
+mo-107534 | blocking-only-steps: 112065:tox5tox5
+mo-149560 | blocking-only-steps: 113201:UlteriorAI
+mo-195995 | blocking-only-steps: 122949:UlteriorAI
+mo-232009 | blocking-only-steps: 113527:LordMike 113298:LordMike
+mo-314293 | blocking-only-steps: 115076:KoaOkano
+mo-34669 | blocking-only-steps: 126003:gitprivclaude
+mo-379789 | blocking-only-steps: 116335:minimumnz
+mo-468145 | blocking-only-steps: 119569:AndrewG179
+mo-506281 | blocking-only-steps: 111683:DevinWatson
+mo-516812 | blocking-only-steps: 113816:masmt555
+mse-2049089 | blocking-only-steps: 111435:perturbedmuffin 111940:ehsanmok
+opg-5-flow-conjecture | blocking-only-steps: 116861:DevinWatson
+opg-graphs-with-a-forbidden-induced-tree-are-chi-bounded | blocking-only-steps: 116045:DevinWatson
+opg-seagull-problem | blocking-only-steps: 115824:DevinWatson 116300:ehsanmok
+wp-artin-conjecture-l-functions | blocking-only-steps: 117984:samuelkahessay
+wpc-factoring-in-p | blocking-only-steps: 105362:julianibarz 110581:julianibarz

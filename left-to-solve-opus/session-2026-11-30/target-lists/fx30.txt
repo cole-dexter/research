@@ -1,0 +1,40 @@
+# FX list 30: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+ABC.abc.variants.lt_constant_mul | Wikipedia | abc conjecture — lt constant mul
+Erdos388.erdos_388.variants.classification | Erdős Problems | Erdős Problem 388 — classification
+Erdos142.erdos_142.variants.isTheta | Erdős Problems | Erdős Problem 142 — isTheta
+Dickson.infinite_sexy_primes | Wikipedia | The infinitude of sexy primes
+Erdos368.erdos_368.upper_bound | Erdős Problems | Erdős Problem 368 — upper bound
+Erdos628.erdos_628 | Erdős Problems | Erdős Problem 628
+OeisA69191.conjecture_1 | OEIS | Determinant of prime sum indicator matrix — conjecture 1
+OeisA261627.conjecture_1 | OEIS | Primes p such that n - (p n' - 1) and n + (p n' - 1) are both prime — conjecture 1
+OeisA234642.conjecture | OEIS | Smallest x such that x mod φ(x) = n, or 0 if no such x exists
+OeisA214497.conjecture | OEIS | Twin primes of the form (3ⁿ - k) 2ⁿ ± 1
+OeisA113010.conjecture | OEIS | Number of digits of n raised to the power of the sum of the digits of n
+OeisA38107.conjecture | OEIS | Number of primes < n²
+OeisA234694.conjecture_2 | OEIS | Integers 0 < k < n with p = k + prime(n - k) and prime(p) - p + 1 prime — conjecture 2
+OeisA224.conjecture | OEIS | Number of squares mod n
+OeisA117545.conjecture | OEIS | Least k such that cyclotomic polynomial Φₖ(n) is prime
+Transcendental.exp_add_pi_transcendental | Wikipedia | Open questions on transcendence of numbers — exp add pi transcendental
+Mersenne.catalans_mersenne_conjecture | Wikipedia | Conjectures about Mersenne primes — catalans mersenne conjecture
+Green51.green_51 | Green's 100 Open Problems | Green's Open Problem 51
+Erdos567.erdos_567.parts.ii | Erdős Problems | Erdős Problem 567 (K33)
+CarmichaelTotient.charmichaelTotient | Wikipedia | Carmichael's totient function conjecture — charmichaelTotient
+SumOfThreeCubes.isSumOfThreeCubes_iff_mod_9 | Wikipedia | Sum of three cubes
+OpenQuantumProblem13.mutuallyUnbiasedBases_dim14 | Open Quantum Problems | Open Quantum Problem 13: Mutually unbiased bases — mutuallyUnbiasedBases dim14
+KummerVandiver.kummer_vandiver | Wikipedia | Kummer–Vandiver conjecture
+Green62.green_62 | Green's 100 Open Problems | Ben Green's Open Problem 62
+ErdosUlamProblem.erdos_ulam_problem | Wikipedia | The Erdős–Ulam problem (Ulam 1945).
+Erdos87.erdos_87.parts.i | Erdős Problems | Erdős Problem 87 — i
+Erdos761.erdos_761.parts.ii | Erdős Problems | Erdős Problem 761 — ii
+Erdos562.erdos_562 | Erdős Problems | Erdős Problem 562
+Erdos383.erdos_383 | Erdős Problems | Erdős Problem 383
+Erdos170.erdos170 | Erdős Problems | Erdős Problem 170
+Erdos1093.erdos_1093.parts.ii | Erdős Problems | Erdős Problem 1093 — ii
+CongruentNumber.Tunnell_even_converse | Wikipedia | Congruent Number — Tunnell even converse
+Arxiv.2110.04263.multiplicative_persistence_conjecture | arXiv papers | Multiplicative persistence
+Erdos918.erdos_918.parts.i | Erdős Problems | Erdős Problem 918 — i
+Erdos61.erdos_61 | Erdős Problems | Erdős Problem 61 -- Erdős–Hajnal Conjecture
+Erdos257.erdos_257 | Erdős Problems | Erdős Problem 257
+BeaverMathOlympiad.beaver_math_olympiad_problem_5 | Other | Beaver Math Olympiad (BMO) — beaver math olympiad problem 5
+Erdos233.erdos_233 | Erdős Problems | Erdős Problem 233
+Erdos552.erdos_552.parts.ii | Erdős Problems | Erdős Problem 552 — ii

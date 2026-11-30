@@ -1,0 +1,131 @@
+# PT list 26: 130 ids, free as of open-PR snapshot 2026-11-29 23:54 UTC; best first
+oeis-a389860 | : ∀ n k : ℕ, (n = 1 ∨ n = 2 ∨ n = 3) → ∀ s : Finset ℕ, (∀ x : ℕ, x ∈ s ↔ 0 < x ∧ Nat.totient x = k) → s.card = n → ¬ n ∣ ∑ x ∈ s, x
+oeis-a338162 | : ∀ n : ℕ, 0 < a n
+oeis-a263020 | : ∀ n : ℕ, 1 < n → 0 < a n
+oeis-a154263 | : ∀ n : ℕ, 5 ≤ n → 0 < a n
+oeis-a235330 | : ∀ n : ℕ, 2480 ≤ n → 0 < a n
+oeis-a275972 | : ∀ n : ℕ, a n < a (n + 1) ↔ (Even n ∧ 0 < n)
+oeis-a330024 | : ∀ k m : ℕ, k ≤ 9 → {n : ℕ | (Nat.digits 10 (2 ^ n)).count k = m}.Finite
+oeis-a305931 | : (∀ k : ℕ, 68 < k → 0 ∈ Nat.digits 10 (3 ^ k)) ∧ ∀ n : ℕ, {k : ℕ | (Nat.digits 10 (3 ^ k)).count 0 = n}.Finite
+oeis-a373848 | : ∀ x : ℕ, D x = pbe x → x = 6
+oeis-a281181 | : ∀ (C S : PowerSeries ℚ) (a : ℕ → ℤ), constantCoeff C = 1 → constantCoeff S = 0 → derivative ℚ S = C ^ 4 → derivative ℚ C = C ^ 3 * S → (∀ n : ℕ, (a n : ℚ) = ((2 * n).factorial : ℚ) * coeff (2 * n) C) → ∀ k : ℕ, 0 < k →
+oeis-a356714 | : (∀ (F : Type) [Field F] [DecidableEq F] (n : ℕ) (A : Fin n → Finset F), 3 < n → (∀ i, 2 * n < (A i).card) → min (pF F) ((∑ i, (A i).card - n ^ 2 + 1 : ℕ) : ℕ∞) ≤ ((((Fintype.piFinset A).filter fun v => ∀ i j : Fin n, i
+oeis-a264752 | : ∀ n : ℕ, 1 < n → a n < 4
+oeis-a334138 | : ∀ n : ℕ, a n = 0 → n = 64
+oeis-a080651 | : ∀ n : ℕ, 21 ≤ n → a n = b (n - 8)
+oeis-a279522 | : ∀ n : ℕ, a n = 0 ↔ ∃ k : ℕ, n = 16 ^ k * 28
+oeis-a084827 | : ∀ n : ℕ, 1 ≤ n → n ≤ 85 → a n = data.getD (n - 1) 0
+oeis-a047849 | : ∀ n : ℕ, 1 ≤ n → (LineCocycles n).ncard = 2 ^ ((4 ^ n + 2) / 3)
+oeis-a094087 | : ∀ n : ℕ, 1 ≤ n → a (5 * n - 1) = 5 * n ^ 2 - n ∧ a (5 * n + 1) = 5 * n ^ 2 + 4 * n - 1
+oeis-a350857 | : ∀ n : ℕ, (∃ w x y z : ℕ, (IsSquare w ∨ IsSquare x) ∧ n = 2 * w ^ 4 + x ^ 4 + y ^ 2 + z ^ 2) ↔ (n ≠ 95 ∧ n ≠ 255)
+oeis-a335641 | : ∀ n : ℕ, 0 < n → (0 < a n ∧ (a n = 1 → n ∈ ({1, 4, 5, 7, 8, 18, 24, 25, 42, 68, 70, 85, 117, 118, 196, 238, 287, 497, 628, 677, 732} : Finset ℕ)))
+oeis-a322293 | : Set.Finite S
+oeis-a351228 | : ∀ k : ℕ, ad k = A276086 k ↔ k = 6
+oeis-a234515 | : ∀ m n : ℕ, 0 < m → 0 < n → k m = k n → m = n
+oeis-a348319 | : ∀ n k : ℕ, 1 < n → 5 ≤ k → ¬ IsDecimalPalindrome (n ^ k)
+oeis-a362001 | : ∀ k : ℕ, 327 < k → (Nat.digits 10 (k ^ 2)).Sublist (Nat.digits 10 (2 ^ k))
+oeis-a252868 | : ∀ a : ℕ → ℕ, IsA252868 a → Set.InjOn a {n | 1 ≤ n} ∧ a '' {n | 1 ≤ n} = {m | Squarefree m}
+oeis-a358782 | : ∀ n : ℕ, Odd n → 3 ≤ n → ∀ p : ℂ, (∀ k : Fin n, p ≠ z n k) → Set.ncard {q : Fin n × Fin n | q.1 < q.2 ∧ OnCircle n q.1 q.2 p} ≤ 2
+oeis-a373116 | : {F : ℕ | ∃ k, F = Nat.fib k ∧ 0 < (Nat.digits 10 F).prod ∧ IsPerfectPower (Nat.digits 10 F).prod}.Finite
+oeis-a283806 | : ∀ n : ℕ, InA283806 n → ¬ InA101036 n
+oeis-a328302 | : ∀ k : ℕ, 2 ≤ k → b k ≤ 1 + (Finset.Icc 1 (k - 1)).sup b
+oeis-a304119 | : ∀ n : ℕ, 1 ≤ n → (1840049047529878113 / 2305843009213693952 : ℚ) ≤ ratio n ∧ ratio n ≤ 1
+oeis-a273404 | : ∀ n : ℕ, 0 < a n ∧ (a n = 1 → n = 0 ∨ (∃ k m : ℕ, m ∈ ({8, 12, 23, 24, 47, 71, 168, 344, 632} : Finset ℕ) ∧ n = 16 ^ k * m))
+oeis-a356446 | : ∀ n : ℕ, 5 < n → ∃ σ : Equiv.Perm (Fin n), (∀ k : Fin n, k.val = 0 → (σ k).val = 1) ∧ (∀ k : Fin n, k.val = 1 → (σ k).val = 0) ∧ Set.InjOn (g σ) (Finset.range (n - 1) : Set ℕ) ∧ ∑ i ∈ Finset.range (n - 1), (1 : ℚ) / g 
+oeis-a369615 | : ∀ q ∈ terms, q ≤ 1594323
+oeis-a282226 | : ∀ n : ℕ, 0 < n → ∃ m : ℕ, r m = n
+oeis-a076449 | : ∀ n : ℕ, ∃ m : ℕ, 0 < m ∧ A039993 m = n
+oeis-a358213 | : ∀ n : ℕ, 2 ≤ n → Nat.nth IsRecord (n - 1) = a n
+oeis-a034383 | : ∃ R : ℕ, ∀ r : ℕ, R ≤ r → a (2 ^ r + 1) < a (2 ^ r)
+oeis-a351376 | : ∀ n : ℕ, ∃ m x y z : ℕ, z ≤ m ∧ n + z ^ 5 + m ^ 5 = x ^ 3 + y ^ 3
+oeis-a076957 | : (¬ ∃ k : ℕ, 1 ≤ k ∧ c k = 1) ∧ ∀ n : ℕ, 2 ≤ n → ∃ k : ℕ, 1 ≤ k ∧ c k = n
+oeis-a057896 | : {n : ℕ | IsTerm n} = ({0, 6, 30, 210, 240, 2184, 8190, 78120, 24299970} : Set ℕ)
+oeis-a351206 | : ∀ n : ℕ, ∃ m x y z w : ℕ, 0 < m ∧ y ≤ z ∧ m ^ 4 * n = m ^ 4 * x ^ 4 + y ^ 4 + z ^ 4 + 7 * w ^ 2
+oeis-a328983 | : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ k : ℕ, 0 < k → (¬ InA328982 k ↔ ∀ i : ℕ, (a (i + 1) : ℤ) - a i ≠ -(k : ℤ))
+oeis-a270073 | : ∀ n : ℕ, ∃ x y z : ℕ, ∃ w : ℤ, x ≤ y ∧ |w| ≤ z ∧ (n : ℤ) = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ IsSquare ((x * y : ℤ) + 2 * z * w)
+oeis-a273110 | : ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2)
+oeis-a182049 | : IsGreatest {m : ℕ | ¬ ∀ d < 10, d ∈ Nat.digits 10 (Nat.factorial m)} 41
+oeis-a249093 | : ∀ k : ℕ, ∃ n : ℕ, 2 ≤ n ∧ a n = b k
+oeis-a364119 | : ∀ p : ℕ, p.Prime → 7 ≤ p → a p ≡ a 1 [ZMOD (p : ℤ) ^ 5]
+oeis-a175402 | : (∀ n : ℕ, ∃ k ≤ 4, step^[k] n < 10) ∧ (∃ n : ℕ, ∀ k < 4, 10 ≤ step^[k] n)
+oeis-a337924 | : {x : ℕ | Odd x ∧ ∀ p q : ℕ, p.Prime → q.Prime → x = p + 2 * q → ¬ (x + 2 * p).Prime ∧ ¬ (x + 2 * q).Prime} = ({1, 3, 5, 59, 151} : Finset ℕ)
+oeis-a329475 | : (∀ p : ℕ, p.Prime → p % 12 = 1 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + 9 * y ^ 2 → S p = ((4 * x ^ 2 - 2 * p : ℤ) : ZMod (p ^ 2))) ∧ (∀ p : ℕ, p.Prime → p % 12 = 5 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + y ^ 2 → x ≡ y [ZMOD 3] → S p = (
+oeis-a331460 | : ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, f^[k] n = 1
+oeis-a254595 | : ∀ n : ℕ, 0 < n → ∃ m : ℕ, 0 < m ∧ ways m = n
+oeis-a264789 | : ∀ n : ℕ, 1 ≤ n → ∃ i j : ℕ, i < j ∧ T^[i] n = T^[j] n
+oeis-a243958 | : ∀ n : ℕ, 1 ≤ n → (f n).Prime → f n ≠ 521 → ¬ (2 ^ f n - 1).Prime
+oeis-a060199 | : ∀ n : ℕ, 1 ≤ n → 4 ≤ ((Finset.Ioo (n ^ 3) ((n + 1) ^ 3)).filter Nat.Prime).card
+oeis-a099742 | : ∀ n : ℕ, 1 ≤ n → ∃ B : ℕ, 0 < B ∧ IsLesserTwin ((((lesserTwin n : ℤ) - (B : ℤ) ^ 2) ^ 2 + (B : ℤ)).toNat)
+oeis-a002290 | : ∃ c : ℝ, 2.19 ≤ c ∧ c < 2.20 ∧ Tendsto (fun n : ℕ => (∑ k ∈ Finset.range (n + 1), (a k : ℝ) ^ 2) / (n : ℝ) ^ 6) atTop (nhds c)
+oeis-a306242 | : (∀ n : ℕ, 0 < a n ∧ (a n = 1 → n ∈ ({0, 1, 2, 3, 4, 9, 13} : Finset ℕ))) ∧ (∀ n : ℕ, ∃ x y z w : ℕ, (Even x ∨ Even y) ∧ x * (3 * x + 1) + y * (3 * y - 1) + z * (3 * z + 2) + w * (3 * w - 2) = n)
+oeis-a271824 | : (∀ n : ℕ, 0 < n → (0 < a n ∧ (a n = 1 → n ∈ ({9, 11, 15, 23, 33, 71, 129, 167, 187, 473} : Finset ℕ) ∨ (∃ k m : ℕ, m ∈ ({1, 22, 38, 278} : Finset ℕ) ∧ n = 4 ^ k * m)))) ∧ (∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < x ∧ IsSqua
+oeis-a230360 | : ∀ N : ℕ, ∃ n : ℕ, N < n ∧ 0 < a n
+oeis-a397219 | : ∀ m : ℕ, 2 ≤ m → ∃ i : ℕ, 1 ≤ i ∧ a i = m
+oeis-a399681 | : ∀ x : ℕ, 0 < x → ∃ k : ℕ, (history k).headD 1 = x
+oeis-a117825 | : ∀ h : ℕ, IsHighlyComposite h → 1 < dist h → (dist h).Prime
+oeis-a100348 | : {n : ℕ | 4 < n ∧ ∀ k : ℕ, 0 < k → 4 ^ k < n → (n - 4 ^ k).Prime}.Finite
+oeis-a290633 | : ∀ x y : ℕ, 1 ≤ x → 1 ≤ y → 1 < Nat.gcd x y → ∃ n : ℕ, 1 ≤ n ∧ a n = x ∧ a (n + 1) = y
+oeis-a176545 | : ∀ k : ℕ, 0 < k → (2 * k ^ 2 + 14 * k + 5).Prime → ¬ (2 ^ (2 * k ^ 2 + 14 * k + 5) - 1).Prime
+oeis-a256438 | : ∀ m : ℕ, 2 ≤ m → (sigma 1 (sigma 1 (m - 1)) = 2 * (m - 1) ↔ ∃ k : ℕ, m = 2 ^ k + 1 ∧ (sigma 1 (2 ^ k)).Prime)
+oeis-a220091 | : ∀ n : ℕ, ((Even n ∧ 8070 ≤ n) ∨ (Odd n ∧ 18680 ≤ n)) → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ q < p ∧ (6 * q - 1).Prime ∧ (6 * q + 1).Prime ∧ n = p + q + (n % 2) * q
+oeis-a316141 | : ∀ n : ℕ, 3 < n → ∃ p k m : ℕ, Nat.Prime p ∧ p ≠ 2 ∧ 0 < k ∧ 0 < m ∧ p + Nat.fib k * lucas m = n
+oeis-a361825 | : Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m}
+oeis-a370502 | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a296615 | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a353006 | : (∀ n, 0 < a n) ∧ Function.Injective a ∧ ∀ m, 0 < m → ∃ n, a n = m
+oeis-a238703 | : ∀ n m : ℕ, 0 < m → m < n → ¬ m ∣ n → ∃ k : ℕ, 0 < k ∧ k < n ∧ Nat.Prime (k * n / m)
+oeis-a342877 | : ∃ L : ℝ, Filter.Tendsto (fun n : ℕ => (∑ i ∈ Finset.Icc 3 n, (a i : ℝ)) / (n : ℝ)) Filter.atTop (nhds L) ∧ L < 1 / 2
+oeis-a237112 | : ∀ p : ℕ, Nat.Prime p → 7 < p → ∃ q : ℕ, Nat.Prime q ∧ 2 * q < p ∧ IsPrimitiveRootMod q.factorial p
+oeis-a395477 | : ¬ ∃ n : ℕ, Semiprime n ∧ partitionCount n = 542
+oeis-a326406 | : (∀ n : ℕ, 1 ≤ n → a n < 5) ∧ Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = 4}
+oeis-a234516 | : ∀ m n : ℕ, 2 ≤ m → ¬ m.Prime → 2 ≤ n → ¬ n.Prime → m ≠ n → alpha m ≠ alpha n
+oeis-a075469 | : ∀ n : ℕ, 2 ≤ n → ∃ m : ℕ, m < n ^ n ∧ Nat.Prime (n ^ n - m) ∧ Nat.Prime (n ^ n + m)
+oeis-a225057 | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, Nat.Prime p ∧ Nat.Prime (p * 6 ^ n - 1) ∧ Nat.Prime (p * 6 ^ n + 1)
+oeis-a327701 | : ∀ n : ℕ, 2 ≤ n → (IsGreatest (Set.range (b n)) (n - 1) ↔ (n - 1 = 1 ∨ (Nat.Prime (n - 1) ∧ Odd (n - 1))))
+oeis-a223942 | : ∀ p : ℕ, Nat.Prime p → ∃ q : ℕ, Nat.Prime q ∧ Irreducible (Polynomial.cyclotomic p (ZMod q)) ∧ q ^ 2 ≤ 7 * p
+oeis-a152484 | : {n : ℕ | Odd n ∧ ¬ ∃ a b : ℕ, Even a ∧ IsSemiprime a ∧ Odd b ∧ IsSemiprime b ∧ n = a + b} = {1, 3, 5, 7, 9, 11, 17, 33}
+oeis-a233867 | : (∀ n : ℕ, 1 < n → 0 < a n) ∧ ∀ n : ℕ, 3 ≤ n → ∃ k, 0 < k ∧ k < 2 * n ∧ (2 * n - 1 - Nat.totient k).Prime ∧ (2 * n - 1 + Nat.totient k).Prime
+oeis-a238570 | : ∀ n : ℕ, 1 < n → ∃ k : ℕ, 0 < k ∧ k < n ∧ (Nat.primeCounting ((k + 1) ^ 2) - Nat.primeCounting (k ^ 2)).Prime ∧ (Nat.primeCounting (n ^ 2) - Nat.primeCounting (k ^ 2)).Prime
+oeis-a260882 | : (∀ n : ℕ, 1 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 * prime (p * n) + 1 = prime (q * n)) ∧ ∀ a b : ℤ, 1 < a → Odd (a + b) → Int.gcd a b = 1 → ∀ n : ℕ, 1 ≤ n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ a * prime (p * n) + b = prime
+oeis-a259678 | : S.Infinite
+oeis-a109875 | : Set.Infinite S
+oeis-a189555 | : a189555Set.Infinite
+oeis-a242754 | : Set.Infinite {k : ℕ | T k}
+oeis-a214852 | : Set.Infinite {k : ℕ | IsTerm k}
+oeis-a365048 | : ∀ p : ℕ, p.Prime → p ≠ 2 → ∃ k : ℕ, step^[k] p = 3
+oeis-a109863 | : {q : ℕ | ∃ p : ℕ, IsA109862 p ∧ q = tensComplement p}.Infinite
+oeis-a369228 | : ∀ length : ℕ, 0 < length → ∃ i : ℕ, IsLeast {j | StartsRun length j} i
+oeis-a196934 | : ∀ p : ℕ, p.Prime → 11 < p → ∃ k : ℕ, 0 < k ∧ (p - 6 * k).Prime ∧ (p + 6 * k).Prime
+oeis-a272860 | : Set.Infinite {n : ℕ | ∃ p q : ℕ, D n p q} ∧ ∀ n p q p' q' : ℕ, D n p q → D n p' q' → p = p' ∧ q = q'
+oeis-a112859 | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => 28 * (n : ℝ) * Real.log (n : ℝ))
+oeis-a222114 | : ∀ n m : ℕ, 3 ≤ n → IsLeast (S n) m → IsLeast {p : ℕ | p.Prime ∧ pr n ≤ p ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n → ¬ p ∣ pr i + pr j - 1} m
+oeis-a096537 | : Filter.Tendsto (fun n : ℕ => ((a n : ℝ) / (2 * Real.pi * (n : ℝ) ^ (2 * (n : ℝ) + 1 / 2) / (Real.exp (n : ℝ) * (Real.exp 1 - 1) ^ n)))) Filter.atTop (nhds 1)
+oeis-a321859 | : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n < 0}
+oeis-a096469 | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 ≤ m ∧ Nat.Prime (concatPowers m n)
+oeis-a246782 | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, p.Prime ∧ pr n < p ∧ (p : ℝ) < (pr n : ℝ) ^ (1 + 1 / (n : ℝ))
+oeis-a214981 | : ∃ c : ℝ, 6 / 5 ≤ c ∧ c ≤ 7 / 5 ∧ Filter.Tendsto (fun n : ℕ => (a179180 n : ℝ) / (a214981 n : ℝ)) Filter.atTop (nhds c)
+oeis-a229597 | : ∃ c : ℝ, Tendsto (fun n => f^[n] (Real.exp 1)) atTop (nhds c) ∧ ∀ x : ℝ, Irrational x → 2 < x → x < 3 → Tendsto (fun n => f^[n] x) atTop (nhds c)
+oeis-a063544 | : (∀ h : ℕ, 3 ≤ h → (minimum (2 * h) : ℤ) = doubleCircleCount h) ∧ (∃ c C : ℝ, 0 < c ∧ c ≤ C ∧ ∃ N : ℕ, 3 ≤ N ∧ ∀ n : ℕ, N ≤ n → (Real.sqrt 12) ^ ((n : ℝ) - C * Real.log n) ≤ (minimum n : ℝ) ∧ (minimum n : ℝ) ≤ (Real.sqr
+oeis-a270360 | : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = 2}
+oeis-a085917 | : {n : ℕ | cardFactors (509203 * 2 ^ n - 1) = 2}.Infinite
+oeis-a268790 | : ∀ p : ℕ, p.Prime → 859 < p → ∃ M : Fin 3 → Fin 3 → ℕ, IsPrimeMagic M (3 * p)
+oeis-a393669 | : Tendsto (fun n : ℕ => Real.log (count (n + 1) : ℝ) / (count n : ℝ)) atTop (nhds 1)
+oeis-a253257 | : ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, 1 ≤ k ∧ ∃ p : ℕ, p.Prime ∧ Nat.nth Nat.Prime (k * n - 1) = p ^ 2 - 2
+oeis-a031924 | : {p : ℕ | isGap6Prime p}.Infinite ∧ ∀ n : ℕ, 7746 ≤ n → (a (n + 1) : ℝ) < (a n : ℝ) ^ (1 + 1 / (n : ℝ))
+oeis-a397903 | : ∀ p : ℕ, p.Prime → 23 < p → ∃ s : Finset ℕ, (s.card = 2 ∨ s.card = 3) ∧ s.sum id = p ∧ ∀ q ∈ s, RecursivePrime q
+oeis-a134876 | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => 1 / (2 * Real.log 2) * (2 : ℝ) ^ n / (n : ℝ))
+oeis-a402157 | : (∀ M : ℝ, Filter.Tendsto (ratio {k | M < (A034694 k : ℝ) / A061026 k}) Filter.atTop (nhds 1)) ∧ Filter.Tendsto (ratio S) Filter.atTop (nhds 1)
+oeis-a236472 | : ∀ n : ℕ, 330 ≤ n → ∃ k p : ℕ, 0 < k ∧ k < n ∧ p = Nat.nth Nat.Prime (k - 1) + Nat.totient (n - k) ∧ p.Prime ∧ (Nat.nth Nat.Prime (p - 1) + 2).Prime ∧ (Nat.nth Nat.Prime (p - 1) + 6).Prime
+oeis-a076980 | : (∀ d : ℕ, 11 < d → sInf {m : ℕ | IsLeyland m ∧ 10 ^ (d - 1) ≤ m ∧ m < 10 ^ d} = 10 ^ (d - 1) + (d - 1) ^ 10) ∧ (∀ n : ℕ, 0 < n → ∃ p : ℕ, Nat.Prime p ∧ a n ≤ p + 1 ∧ p + 1 < a (n + 1)) ∧ (∀ n : ℕ, 0 < n → n ≠ 5 → ∃ p :
+oeis-a166040 | : (∀ m : ℕ, Odd m → ∃ n, a n = m) ∧ (∀ m : ℕ, Odd m → {n : ℕ | a n = m}.Infinite) ∧ (∀ m : ℕ, Even m → ∃ n, a n = m)
+oeis-a088252 | : (∀ n : ℕ, 1 ≤ n → ∃ d : ℕ, Good n d) ∧ (∀ n : ℕ, 1 ≤ n → Set.Infinite {d : ℕ | Good n d})
+oeis-a362855 | : (∀ p : ℕ, p.Prime → ∃ n : ℕ, 1 ≤ n ∧ a n = p) ∧ ((∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m) ∧ ∀ i j : ℕ, 1 ≤ i → 1 ≤ j → a i = a j → i = j) ∧ (∀ n : ℕ, 1 ≤ n → (sInf {m : ℕ | 0 < m ∧ ∀ i : ℕ, 1 ≤ i → i ≤ n → a i ≠ m})
+oeis-a255746 | : {n : ℕ | IsSqfSemiprime n ∧ IsSqfSemiprime (n + 4)}.Infinite
+oeis-a129813 | : {p : ℕ | ∃ q : ℕ, ConsecutivePrimes p q ∧ LastDigitsDifferBy 8 p q}.Infinite
+oeis-a356109 | : {k : ℕ | (k ^ 2 + 1).Prime ∧ (k ^ 2 + 3).Prime ∧ (k ^ 2 + 7).Prime ∧ (k ^ 2 + 13).Prime}.Infinite
+oeis-a395338 | : {p : ℕ | p.Prime ∧ ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x ≠ y ∧ IsSquare x ∧ IsSquare y ∧ p ^ 2 = x * 10 ^ (Nat.digits 10 y).length + y}.Infinite
+oeis-a109134 | : (∀ r : ℝ, r ∈ Set.Ico (3 / 2 : ℝ) (5 / 3) → ∃ L : ℝ, Filter.Tendsto (fun k : ℕ => c r (k + 1) / c r k) Filter.atTop (nhds L)) ∧ ∀ φ : ℝ, 0 < φ → 1 / φ = (φ - 1) ^ 2 → ∀ L : ℝ → ℝ, (∀ r : ℝ, r ∈ Set.Ico (3 / 2 : ℝ) (5 /
+oeis-a033631 | : {p : ℕ | Nat.Prime p ∧ Nat.Prime ((p - 1) / 2)}.Infinite
+oeis-a308816 | : ∀ q : ℕ, q.Prime → {p : ℕ | p.Prime ∧ 2 * q ^ 2 < p ^ 2 ∧ (p ^ 2 - 2 * q ^ 2).Prime}.Infinite
+oeis-a338929 | : Filter.Tendsto (fun N : ℕ => (((Finset.range (N + 1)).filter (fun p => p.Prime ∧ IsTerm p)).card : ℝ) / (((Finset.range (N + 1)).filter (fun p => p.Prime)).card : ℝ)) Filter.atTop (nhds 1) ∧ Set.Infinite {p : ℕ | p.Pri
+oeis-a005597 | : ∀ m : ℕ, 1 ≤ m → Asymptotics.IsEquivalent atTop (fun n : ℕ => (pairCount m n : ℝ)) (fun n : ℕ => (2 * twinPrimeConstant * gapCorrection m) * liTwo n)

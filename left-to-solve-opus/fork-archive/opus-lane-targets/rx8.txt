@@ -1,0 +1,21 @@
+# RX list 8: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-1810.01210 | blocking-only-steps: 113311:DevinWatson
+arxiv-2209.09843 | blocking-only-steps: 124620:OriRune
+arxiv-2406.01778 | blocking-only-steps: 110974:moltobenegesserit
+arxiv-2604.01061 | blocking-only-steps: 115475:DevinWatson
+erdos-336 | blocking-only-steps: 98365:mucoucah
+mo-140261 | blocking-only-steps: 113962:Ico-NLE
+mo-176296 | blocking-only-steps: 124168:UlteriorAI
+mo-207565 | blocking-only-steps: 123308:UlteriorAI
+mo-277969 | blocking-only-steps: 42556:sntntHb
+mo-331060 | blocking-only-steps: 98579:Ciphore 99409:shakayami
+mo-368675 | blocking-only-steps: 111647:DevinWatson 111647:DevinWatson 112450:ehsanmok 112450:ehsanmok
+mo-423065 | blocking-only-steps: 119661:LordMike 119621:LordMike
+mo-490792 | blocking-only-steps: 98019:GoodBadBitcoin
+mo-513823 | blocking-only-steps: 119154:AndrewG179 124862:cgaray
+mo-91375 | blocking-only-steps: 118863:dogaozden
+mse-5008052 | blocking-only-steps: 117809:LordMike 117751:LordMike
+opg-double-critical-graph-conjecture | blocking-only-steps: 111283:shunendo181-boop 111880:ehsanmok
+opg-monochromatoc-reachability-in-arc-colored-digraphs | blocking-only-steps: 115534:DevinWatson
+opg-three-4-flows-conjecture | blocking-only-steps: 120133:dogaozden
+wp-hadwiger-conjecture | blocking-only-steps: 122938:goncalomsdias

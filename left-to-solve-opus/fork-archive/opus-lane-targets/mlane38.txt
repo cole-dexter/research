@@ -1,0 +1,15 @@
+oeis-a351327
+oeis-a342358
+oeis-a351876
+oeis-a342172
+oeis-a077220
+oeis-a373887
+oeis-a367746
+oeis-a394555
+oeis-a025416
+oeis-a083754
+oeis-a214321
+wpc-nakayama-conjecture
+oeis-a398550
+oeis-a089337
+oeis-a340630

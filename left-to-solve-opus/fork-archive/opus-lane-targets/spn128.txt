@@ -1,0 +1,4 @@
+mo-393440 | statementPR #84792 by Genbox | Symbol sets of contiguous substrings of a string using every symbol | : (best 1 1 = 2 ∧ best 1 2 = 2 ∧ best 1 3 = 2 ∧ best 1 4 = 2) ∧ (best 2 2 = 4 ∧ best 2 3 = 4 ∧ best 2 4 = 4) ∧ (best 3 3 = 7 ∧ best 3 4 = 8)
+mo-327481 | statementPR #84617 by mushfique-dgist |  | : ∀ (K : Type) [Field K] [NumberField K] [Algebra.IsQuadraticExtension ℚ K] [NumberField.IsTotallyComplex K], Nonempty (Residue (𝓞 K) 2 ≃+* 
+mo-23134 | statementPR #84624 by marcusbuffett | Lower bounds for the period length of the continued fraction of `√d` | : ∀ n : ℕ, 1 ≤ n → (GenContFract.of (Real.sqrt ((n : ℝ) ^ 2 + 1))).h = n ∧ ∀ k : ℕ, (GenContFract.of (Real.sqrt ((n : ℝ) ^ 2 + 1))).s.get? k
+mo-268498 | statementPR #84184 by jarrettbranch | Are the prime gaps 2 and 4 equally common? | : Tendsto (fun N : ℕ => (count 2 N : ℝ) / count 4 N) atTop (𝓝 1)

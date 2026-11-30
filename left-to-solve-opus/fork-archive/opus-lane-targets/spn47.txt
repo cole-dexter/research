@@ -1,0 +1,6 @@
+oeis-a059686 | statementPR #79475 by gaudinfrederic | A059686: Grimm numbers | : ∀ n m : ℕ, (∀ i : ℕ, 1 ≤ i → i ≤ m → ¬ Nat.Prime (n + i)) → ∃ f : ℕ → ℕ, Assigns n m f
+mo-368072 | statementPR #79323 by petepp2 | Hankel determinants of Domb numbers modulo `p²` | : ∀ p : ℕ, p.Prime → 3 < p → (∀ x y : ℤ, (p : ℤ) = x ^ 2 + 3 * y ^ 2 → hankelDet p ≡ jacobiSym (-1) p * (4 * x ^ 2 - 2 * p) [ZMOD (p : ℤ) ^ 
+oeis-a383540 | statementPR #78809 by SudharsanAnimations | OEIS A383540: record values of (sin k)^k and semiconvergents of Pi/2 | : ∀ k : ℕ, IsRecord k → ∃ n j : ℕ, 1 ≤ j ∧ j ≤ cf n ∧ Odd (Q n + j * Q (n + 1)) ∧ ((k = P n + j * P (n + 1) ∧ (Even (P n + j * P (n + 1)) ∨ 
+oeis-a195307 | statementPR #79573 by gaudinfrederic | A195307: record positions of the number of oblong divisors | : ∀ k : ℕ, isRec k → 1 < k → ∃ p : ℕ, Nat.Prime p ∧ p ∣ k ∧ isRec (k / p)
+oeis-a025043 | statementPR #78834 by SudharsanAnimations | OEIS A025043: a(n) is not of the form prime + a(k), k < n | : ∀ T : Set ℕ, IsTermSet T → {m | m ∈ T ∧ Even m}.Finite
+mo-91375 | statementPR #79598 by petepp2 | Growth of the least `n` with a non-trivial solution to `x₁ᵏ + ⋯ + xₙᵏ = yᵏ` | : (fun k : ℕ => (leastTerms k : ℝ)) =o[Filter.atTop] fun k : ℕ => (k : ℝ) * Real.log k

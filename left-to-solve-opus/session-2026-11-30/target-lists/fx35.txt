@@ -1,0 +1,40 @@
+# FX list 35: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos918.erdos_918.variants.all_subgraphs.parts.i | Erdős Problems | Erdős Problem 918 — i
+Erdos218.erdos_218.variants.ge | Erdős Problems | Erdős Problem 218 — ge
+WilsonPrime.infinitely_many_wilson_primes | Wikipedia | Wilson primes
+DeGiorgi.DeGiorgi_five | Papers | De Giorgi's conjecture — DeGiorgi five
+EllipticDivisibilitySequence.einsiedler_everest_ward_finite_primes | Wikipedia | Prime values and primitive divisors in elliptic divisibility sequences — einsiedler everes
+Erdos307.erdos_307 | Erdős Problems | Erdős Problem 307
+OeisA63880.unique_primitive_108 | OEIS | Conjectures associated with A063880 — unique primitive 108
+OeisA253187.conjecture_1 | OEIS | Representations of n as the sum of two pentagonal and a generalized decagonal number — con
+OeisA233544.conjecture_1 | OEIS | Representations n = k² + m (0 < k² ≤ m) with σ(k²) + φ(m) prime — conjecture 1
+OeisA197630.conjecture | OEIS | Lerch quotients of odd primes
+OeisA109908.conjecture | OEIS | Conjectures associated with A109908
+OeisA262880.conjecture_1 | OEIS | Sums of a triangular number and three weighted cubes — conjecture 1
+OeisA234246.conjecture_2 | OEIS | Number of integers 0 < k < n such that k φ(n - k) + 1 is a square — conjecture 2
+OeisA219055.conjecture_2 | OEIS | Representations of n using prime pairs with prime gaps of 6 — conjecture 2
+OeisA114362.conjecture1 | OEIS | Numerator of ζ(4n)/ζ(2n)² (with a(0)=2 instead of -2)
+SolitaryNumber.is_ten_solitary | Wikipedia | Is 10 a solitary number?
+LychrelNumbers.no_lychrel_numbers_base10 | Wikipedia | Lychrel conjecture (base 10)
+Green32.green_32 | Green's 100 Open Problems | Green's Open Problem 32
+Erdos507.erdos_507.equivalent | Erdős Problems | Erdős Problem 507 — equivalent
+Borsuk.borsuk_conjecture.four | Wikipedia | Borsuk's conjecture — four
+SpectralSetProduct.isSpectral_right_of_product_of_convexBody | arXiv papers | Spectral sets and weak tiling — isSpectral right of product of convexBody
+MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture | Wikipedia | Boyd's Strict Hierarchy Conjecture
+Kaplansky.idempotent_conjecture | Wikipedia | The idempotent conjecture
+Green52.green_52 | Green's 100 Open Problems | Green's Open Problem 52
+Erdos976.erdos_976 | Erdős Problems | Erdős Problem 976
+Erdos853.erdos_853.parts.ii | Erdős Problems | Erdős Problem 853 — ii
+Erdos709.erdos_709 | Erdős Problems | Erdős Problem 709
+Erdos509.erdos_509 | Erdős Problems | Erdős Problem 509
+Erdos373.erdos_373 | Erdős Problems | Erdős Problem 373
+Erdos15.erdos_15 | Erdős Problems | Erdős Problem 15: Convergence of Series with Primes
+Erdos1074.erdos_1074.parts.iii | Erdős Problems | Erdős Problem 1074 — iii
+CernyConjecture.cerny_conjecture | Wikipedia | Černý Conjecture
+Andrica.andrica_conjecture | Wikipedia | Andrica's conjecture
+Erdos883.erdos_883.parts.i | Erdős Problems | Erdős Problem 883 — i
+Erdos554.erdos_554 | Erdős Problems | Erdős Problem 554 — erdos 554
+Erdos168.erdos_168.parts.ii | Erdős Problems | Erdős Problem 168 — ii
+Arxiv.id2303_01089.conjecture_1_3 | arXiv papers | Conjecture 1.3
+Erdos1152.erdos_1152 | Erdős Problems | Erdős Problem 1152
+Erdos1029.erdos_1029 | Erdős Problems | Erdős Problem 1029

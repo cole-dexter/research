@@ -1,0 +1,10 @@
+# RJ list 4: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+mo-355521 | rejected rivals: 92073:ChaloupeMusic@2026-11-29T13:07
+oeis-a376478 | rejected rivals: 65037:bear20252026@2026-11-29T05:32
+wp-erdos-gyarfas-conjecture-on-cycles-with-power-of-two-lengths-in-cubic-graphs | rejected rivals: 15754:joshuadc11@2026-11-28T00:20
+oeis-a079411 | rejected rivals: 117502:samyycX@2026-11-29T20:28
+opg-diracs-conjecture | rejected rivals: 14907:Hyvok@2026-11-27T23:58
+oeis-a338489 | rejected rivals: 30891:darealpandaboi@2026-11-28T13:32
+oeis-a100952 | rejected rivals: 17988:keiichisince1986-bot@2026-11-28T02:30
+oeis-a047704 | rejected rivals: 17951:jagraj28@2026-11-28T02:27
+oeis-a005385 | rejected rivals: 4968:ajs808@2026-11-27T09:57 16273:jagraj28@2026-11-28T00:42

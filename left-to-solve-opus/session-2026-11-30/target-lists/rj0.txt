@@ -1,0 +1,10 @@
+# RJ list 0: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a245853 | rejected rivals: 32136:darealpandaboi@2026-11-28T14:18
+oeis-a256776 | rejected rivals: 15386:unserus@2026-11-28T00:11
+oeis-a273045 | rejected rivals: 32146:darealpandaboi@2026-11-28T14:18
+mo-358940 | rejected rivals: 35006:Spinausore@2026-11-28T16:03
+mo-9731 | rejected rivals: 10384:antonumias24-tech@2026-11-27T18:30
+oeis-a108315 | rejected rivals: 17386:cjchaffin@2026-11-28T01:54
+opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube | rejected rivals: 22597:AkiRA-COM-FP@2026-11-28T07:26
+wp-rota-s-basis-conjecture | rejected rivals: 13697:Bondyboy2001@2026-11-27T22:52
+mo-300412 | rejected rivals: 91934:ChaloupeMusic@2026-11-29T13:05

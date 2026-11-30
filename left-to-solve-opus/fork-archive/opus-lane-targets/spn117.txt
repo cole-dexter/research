@@ -1,0 +1,4 @@
+mo-514559 | statementPR #84154 by marcusbuffett |  | : ∀ g : ℕ → ℕ → ℕ → ℕ, IsNimberFunction g ↔ ∀ x y z, g x y z = min (min (x + y) (x + z)) (min (y + z) ((x + y + z) / 2))
+mo-512343 | statementPR #84200 by Aryan-Poonacha | Decreasing sequences in C*-algebras | : ∀ (A : Type*) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (h : A), 0 ≤ h → h ≠ 0 → ∀ a : ℕ → A, Antitone a → (∀ n, a n ∈ orderId
+mse-3163862 | statementPR #84712 by Genbox | Two solutions of the constrained equations | : satisfies 95 14 ∧ satisfies 119 19
+oeis-a397806 | statementPR #84744 by max-otc | OEIS A397806 | : ∀ n : ℕ, n < 8 → a n = [1, 1, 2, 5, 18, 66, 306, 1423][n]!

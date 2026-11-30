@@ -1,0 +1,1022 @@
+{
+  "summary": "Triage high-notability formal-conjectures variants (Erdos, Green, Wikipedia, OEIS) for feasible, confirmable first proofs",
+  "agentCount": 12,
+  "logs": [
+    "[fc:10] failed: You've hit your weekly limit · resets Dec 6, 1am (UTC)",
+    "[fc:11] failed: You've hit your weekly limit · resets Dec 6, 1am (UTC)",
+    "[fc:9] failed: You've hit your weekly limit · resets Dec 6, 1am (UTC)"
+  ],
+  "result": {
+    "items": [
+      {
+        "id": "Erdos1160.erdos_1160.variants.sum",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful. It is BNV07 Question 22.18: for all sufficiently large m, the sum of g(n) over 1 <= n < 2^m is at most g(2^m), where g counts isomorphism classes in FiniteGrp.{0} and the sum runs over Finset.Ico 1 (2^m). It is genuinely open and is stronger than erdos_1160, which is itself open. Pantelidakis only covers odd n with m >= 3619. The statement is eventual (atTop), so no finite computation can settle it. Even the known asymptotics do not decide it: Higman-Sims gives g(2^m) = 2^{(2/27)m^3 + O(m^{8/3})}, and the error term swamps the roughly m^2 gap to g(2^{m-1}). A proof in Lean would need p-group enumeration and Pyber-type upper bounds, none of which is in Mathlib. A disproof would need an upper bound on g(2^m), also out of reach. Not taken: no open PR has this exact id as its title, claimed=None and liveAgents=0. Many open PRs (77) target derived sub-items .R*.H*, though.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "plan": "No feasible route in about 3 hours. A proof needs a quantitative upper bound on g(n) for n < 2^m, of the Pyber/Sims type with explicit error terms, together with an explicit lower bound on g(2^m), of the Higman type with explicit constants, and then a comparison that holds for all large m. None of these ingredients is in Mathlib: there is no enumeration of p-groups and no Sims bound. Main risk: the whole thing is a research-level open problem.",
+        "feasibility_hours": 2000,
+        "evidence": [
+          "formal-conjectures@9097e2f FormalConjectures/ErdosProblems/1160.lean: tagged 'research open'",
+          "erdosproblems.com/1160: open, BNV07 Q22.16/22.18; Pantelidakis covers only odd n, m>=3619",
+          "not on upstream/main; no exact-title open PR; claimed=None, liveAgents=0"
+        ]
+      },
+      {
+        "id": "Erdos723.erdos_723.variants.eq_12",
+        "verdict": "SKIP",
+        "reason": "Asks whether a finite projective plane of order 12 exists. This is the famous open case, the smallest order not settled by Bruck-Ryser or by the order-10 computer search. The statement is faithful. It uses Mathlib's Configuration.ProjectivePlane, whose axioms (nondegenerate, unique join and meet, exists_config) are the standard ones. The order is lineCount - 1, and Fintype makes the plane finite. The Membership binder works as a local instance. There is no loophole and nothing small or finite to compute: a plane of order 12 has 157 points. The search is far beyond any certified computation, and Lam's order-10 search took years of CPU time. Not taken: no exact-title open PR, only sub-item PRs (.R*.H*), claimed=None.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible route. A proof needs an explicit incidence structure on 157 points and lines of order 12, which nobody knows how to build. A disproof needs an exhaustive search on the scale of Lam's or larger, which cannot be done with decide +kernel. Main risk: a famous open problem.",
+        "feasibility_hours": 100000,
+        "evidence": [
+          "formal-conjectures@9097e2f FormalConjectures/ErdosProblems/723.lean: 'It is open whether there exists a projective plane of order 12'",
+          "erdosproblems.com/723: conjecture proved for n<=11, open for 12",
+          "not on upstream/main; no exact-title open PR"
+        ]
+      },
+      {
+        "id": "Erdos835.erdos_835.variants.johnson",
+        "verdict": "SKIP",
+        "reason": "Asks for some k >= 3 with chromatic number of J(2k,k) equal to k+1. This is equivalent to Property k (test lemma property_iff_chromaticNumber, proof on Palomar), so the statement is faithful. A (k+1)-colouring forces every colour class to be a Steiner system S(k-1,k,2k), so the question asks for a large set of such systems. Ma-Tang show the answer is no unless k+1 = p is prime, and Brouwer's table excludes 3 <= k <= 8. I checked that for k+1 = p prime the divisibility conditions (k+1) | C(k+j,j) hold for every j, via Kummer, so no cheap counting obstruction exists. The first open case is k = 10: a large set of S(9,10,20) partitioning all C(20,10) 10-subsets, which is out of reach. No explicit Steiner system with t >= 6 is even known. A disproof has to cover every prime p >= 11. Both directions are research-level, and nothing finite remains. Not taken: no exact-title open PR, only sub-item PRs, claimed=None.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.93,
+        "plan": "No feasible route. Existence would need an explicit (k+1)-colouring of J(2p-2,p-1) for a prime p >= 11, i.e. a large set of S(p-2,p-1,2p-2), which is unknown. Non-existence would need a new argument for every prime p, beyond Ma-Tang's composite case and beyond the Johnson-bound decide that handles odd k. Main risk: open combinatorial design problem.",
+        "feasibility_hours": 5000,
+        "evidence": [
+          "formal-conjectures@9097e2f FormalConjectures/ErdosProblems/835.lean: known for 3<=k<=8, odd k, and k+1 composite (Ma-Tang)",
+          "erdosproblems.com/835: open; Ma-Tang settle all k>2 not of the form p-1",
+          "divisibility check: C(p-1+j,j) is divisible by p for 1<=j<=p-1 (Kummer carry), so the S(k-1,k,2k) necessary conditions hold whenever k+1 is prime"
+        ]
+      },
+      {
+        "id": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+        "verdict": "SKIP",
+        "reason": "Erdős's Er82c conjecture: for fixed k, n >= n0(k) and every m > 0, the product of the integers in (m, m+n] has at least k primes dividing it exactly once. Using n terms instead of n+1, and m > 0, is harmless, so the statement is faithful. Already k = 1 implies that long runs of consecutive integers never have a powerful product, which is the 'seems hopeless' Erdős-Selfridge problem 137. The elementary Sylvester-style approach fails for m much larger than n. You can delete the maximal-valuation term for each p <= n, but bounding the remaining terms needs control of powerful numbers in short intervals near m, and the +X^{1/3} error dominates. The variant quantifies over all k and is asymptotic in n, so there is no finite case. Not taken: no exact-title open PR, claimed=None.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "plan": "No feasible route. A proof would need a new result on powerful numbers in short intervals uniform in m (an abc-strength input). Even k=1 is open. Main risk: research-level open problem.",
+        "feasibility_hours": 5000,
+        "evidence": [
+          "formal-conjectures@9097e2f FormalConjectures/ErdosProblems/137.lean: tagged 'research open'",
+          "erdosproblems.com/137: open; Erdős called it 'hopeless at present'; the Er82c conjecture is quoted",
+          "not on upstream/main; no open PR with this id"
+        ]
+      },
+      {
+        "id": "Erdos364.erdos_364.variants.strong",
+        "verdict": "SKIP",
+        "reason": "Erdős's Er76d strong conjecture: there is c > 0 with n_{k+2} - n_k > n_k^c for every k, where n_k = Nat.nth Powerful k. The statement is faithful. Small k can always be absorbed by shrinking c, because the gap is always >= 2 > n_k^c as c -> 0 for fixed k, so the statement is equivalent to the asymptotic conjecture. It implies erdos_364 for large n (no three consecutive powerful numbers), which is open. abc only gives finitely many consecutive triples, and A076445 has been searched only to 7.38e28. A disproof would need infinitely many powerful triples spanning n^{o(1)}. Pell families give pairs, but a third member would require simultaneous Pell equations, which have finitely many solutions, so no counterexample route exists either. Not taken: no exact-title open PR, only sub-item PRs, claimed=None.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "plan": "No feasible route. A proof needs a power-saving lower bound on the spread of any three powerful numbers, which is stronger than the open erdos_364. A disproof needs an infinite family of near-triples, ruled out heuristically and by Baker-type finiteness for simultaneous Pell equations. Main risk: a famous open problem.",
+        "feasibility_hours": 5000,
+        "evidence": [
+          "formal-conjectures@9097e2f FormalConjectures/ErdosProblems/364.lean: tagged 'research open'",
+          "erdosproblems.com/364: open; abc gives only finitely many triples; no triple below 7.38e28 (A076445)",
+          "not on upstream/main; no exact-title open PR"
+        ]
+      },
+      {
+        "id": "Erdos506.erdos_506.variants.small_n",
+        "verdict": "SKIP",
+        "reason": "The answer `erdos_506.variants.small_n.answer` is `sorry`, so a solution means finding the exact minimum number of circles for every n from 4 to 393 and proving it. That is the open part of Erdos 506. Elliott's formula C(n-1,2)+1-floor((n-1)/2) is only proved for n>393, and Segre's projected cube shows the uncorrected bound C(n-1,2) already fails at n=8, so the small-n values are irregular. You can work out n=4 by hand (the minimum is 3: three collinear points plus one point off the line), but a general lower bound for every n up to 393 has no route in Lean or Mathlib. Relying on the sorry'd answer is not a valid solution. Main has no proof. The only PR, 20276 by tbarton16, is closed. The claimed field is None and liveAgents is 0.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "plan": "None feasible. You would need an explicit answer function for 4<=n<=393 and a matching lower bound for each n, which is research-level incidence geometry. At most you could formalise n=4 (answer 3) or n=5 by hand as side lemmas, and those would not settle the declaration.",
+        "feasibility_hours": 1000,
+        "evidence": [
+          "formal-conjectures 506.lean: small_n.answer := sorry; tagged research open",
+          "large_n is proved only for 393<n (Elliott 1967, with the Purdy-Smith correction)",
+          "closed PR 20276 (tbarton16) on the same id; no open PR"
+        ]
+      },
+      {
+        "id": "Erdos242.erdos_242.variants.schinzel_generalization",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful: (a / n : ℚ) casts a and n to ℚ before dividing, and x<y<z is required. Taking a=4 gives the Erdos-Straus conjecture for large n, which is famous and open, so the general Schinzel conjecture is open too. A disproof would need a fixed a with infinitely many failing n, and none is known. The exact-title PR search returned nothing, but a prefix search finds open PRs by others on this id's decomposition subgoals: 5908 (Salofe, .R1.H2), 120762 (Cameron-Lyons) and 96988 (vantawhiteout).",
+        "weak": false,
+        "novelty": "open",
+        "taken": true,
+        "confidence": 0.98,
+        "plan": "None. This contains Erdos-Straus (a=4), so there is no Lean route. Only partial cases such as a=2 or a=3, or n in particular residue classes, are classical, and they do not prove the declaration.",
+        "feasibility_hours": 100000,
+        "evidence": [
+          "242.lean: research open; the main erdos_242 is the Erdos-Straus 4/n statement",
+          "Schinzel [Si56] conjecture, unresolved",
+          "open sub-node PRs 5908, 120762, 96988 by non-cole-dexter authors"
+        ]
+      },
+      {
+        "id": "Erdos287.erdos_287.variants.prime_conjecture",
+        "verdict": "SKIP",
+        "reason": "With natural-number division, (p+1)/2 being prime forces p odd and p=2q-1 with q prime. The statement therefore asks for a prime pair (q, 2q-1) with 2q-1 in [N,2N] for every large N. That implies infinitely many such pairs, a Dickson / Hardy-Littlewood type problem like twin primes, which is open. The formal-conjectures file itself labels it an open conjecture. The exact-title search returned nothing, but there are open sub-node PRs by others: 117047 (0thomas), 113229 and 113175 (Alewawa).",
+        "weak": false,
+        "novelty": "open",
+        "taken": true,
+        "confidence": 0.98,
+        "plan": "None. Proving it needs prime-pair results beyond current knowledge. A sieve would only give an almost-prime version.",
+        "feasibility_hours": 100000,
+        "evidence": [
+          "287.lean docstring: 'This is an open conjecture'",
+          "the statement is equivalent to primes q with 2q-1 prime existing in every dyadic interval",
+          "open sub-node PRs 117047, 113229, 113175"
+        ]
+      },
+      {
+        "id": "OeisA103662.conjecture.variants.a_40",
+        "verdict": "SKIP",
+        "reason": "The statement asks to prove that b^40 contains the digit 0 for every b>1. Three cases have a modular obstruction: 10|b gives a final 0, b coprime to 10 gives b^40 ≡ 1 mod 100 (ending 01), and odd multiples of 5 give b^40 ≡ 625 mod 10^4 (ending 0625). The remaining case, b even and not divisible by 5, has none. Checking b^40 mod 10^k for k=1..7 leaves 3, 2, 6, 22, 99, 445 and 2003 residues whose last k digits contain no zero, and that count keeps growing. So a residue-class certificate like the one used for n=2500 cannot work, and the claim is only heuristic. A brute-force search over b<2*10^5 found no zeroless b^40, so there is no counterexample to give either. Open PRs on this id's subgoals exist by others: 110536 (romius) and 110772 (shakayami).",
+        "weak": false,
+        "novelty": "open",
+        "taken": true,
+        "confidence": 0.97,
+        "plan": "None. The three easy residue classes (10|b, gcd(b,10)=1, and b odd with 5|b) can be done with ZMod and pow-mod lemmas plus Nat.digits facts about the last digits. The case b even, 5∤b needs a proof for infinitely many b that no modular argument gives.",
+        "feasibility_hours": 100000,
+        "evidence": [
+          "103662.lean: tagged research open; 'a(40), if it exists, is not known'",
+          "/tmp/claude-0/rev/work/r5/a40.py: zero-free residue counts mod 10^k = 3,2,6,22,99,445,2003 for k=1..7; no hits for b<200000",
+          "open PRs 110536 (romius), 110772 (shakayami) on a_40 sub-nodes"
+        ]
+      },
+      {
+        "id": "OeisA105751.conjecture.variants.moll_p_mod_4_eq_1",
+        "verdict": "SKIP",
+        "reason": "Write P_n = prod_{k<=n}(1+ki) and p = ππ̄. The Legendre-type count of factors divisible by π^j (or π̄^j) gives v_π(P_n) and v_π̄(P_n) both n/(p-1)+O(log n). Since a(n)=(P_n - conj P_n)/(2i), that yields the lower bound liminf ≥ 1. The upper bound fails exactly when v_π(P_n)=v_π̄(P_n), which happens for a positive proportion of n. There v_p(a(n)) can exceed the common value by v_p(u_n-1) for a p-adic unit ratio u_n, and nothing known bounds that excess by o(n); the size bound |a(n)|≤|P_n| only gives O(n log n). Even a(n)≠0 eventually needs Cilleruelo's theorem (a(3)=0). OEIS and the literature list this as an extension of Moll's conjecture 5.5, and I found no proof. The 2-adic case was proved separately; the 2026 Ono/AxiomProver paper is about a different question. Many open PRs by others work on this id's subgoals: 121844, 120796, 120321 (i-kacba), 100080, 4568, 4783, 2117 and 1951.",
+        "weak": false,
+        "novelty": "open",
+        "taken": true,
+        "confidence": 0.9,
+        "plan": "None feasible. The lower bound is a valid partial result: map to Z_p through ι=sqrt(-1), count multiplicities with Legendre-style sums, and use padicValInt of a difference ≥ the min. The upper bound needs control of v_p(u_n - 1) for the p-adic-gamma-like ratio u_n, which is the open core of the problem.",
+        "feasibility_hours": 1000,
+        "evidence": [
+          "105751.lean: tagged research open (the 2-adic conjecture is tagged solved, with an external proof)",
+          "no proof of the type-2 (p≡1 mod 4) asymptotic found in a literature search; OEIS A363414 also lists it as a conjecture",
+          "8 open sub-node PRs by others, including recent i-kacba 121844/120796/120321"
+        ]
+      },
+      {
+        "id": "OeisA69004.conjecture2.variants.without_upper_bound",
+        "verdict": "SKIP",
+        "reason": "Already settled. upstream/main already has proofs/OeisA69004.conjecture2.variants.without_upper_bound.lean, and the API record lists a merged solution: a disproof by handle anmolspace, PR GuillaumeBAUD-coder/open-math-agents#5597, 39 points, 2026-11-27. Two open PRs by other users also target it: #4006 by cjchaffin and #3471 by Burntgogi. Nothing is left to do.",
+        "weak": false,
+        "novelty": "known",
+        "taken": true,
+        "confidence": 0.98,
+        "evidence": [
+          "git cat-file -e upstream/main:proofs/OeisA69004.conjecture2.variants.without_upper_bound.lean -> ON_MAIN",
+          "API solution field: polarity=disproof, handle=anmolspace, pr_url .../pull/5597",
+          "gh search: open PRs #4006 (cjchaffin), #3471 (Burntgogi)"
+        ],
+        "feasibility_hours": 0,
+        "plan": "None: a disproof is already merged on main. Skip."
+      },
+      {
+        "id": "FibonacciPrimes.fib_primes_infinite.variant",
+        "verdict": "SKIP",
+        "reason": "The statement {n : N | n.fib.Prime}.Infinite is faithful. The file itself proves it equivalent to fib_primes_infinite. It is the infinitude of Fibonacci primes, a famous open problem with no known approach; heuristics only. No finite or computational case settles an infinitude claim, and the definitions leave no loophole.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "evidence": [
+          "FormalConjectures/Wikipedia/FibonacciPrimes.lean: category research open; indices_infinite_iff_fib_primes_infinite shows the variant equals the main conjecture",
+          "No open PRs, claimed=None, no solution"
+        ],
+        "feasibility_hours": 10000,
+        "plan": "Not feasible. Proving it would solve the infinitude of Fibonacci primes. Disproving it needs a finiteness proof, also far out of reach. Skip."
+      },
+      {
+        "id": "AgohGiuga.agoh_giuga.variants.giuga",
+        "verdict": "SKIP",
+        "reason": "AgohGiugaSum (for all p >= 2: p.Prime iff p divides 1 + sum over i in Ioo 0 p of i^(p-1)) is a faithful statement of Giuga's conjecture. The prime-implies-congruence direction is Fermat's little theorem. The converse says no composite Giuga number exists, and that is open. Any counterexample must be a strong Giuga number with at least 13000 digits (Borwein-Borwein-Borwein-Girgensohn, also stated in the same file), so no small or finite computation can disprove it, and no proof route is known.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "evidence": [
+          "FormalConjectures/Wikipedia/AgohGiuga.lean: agoh_giuga.variants.giuga is category research open",
+          "Same file: _13000_le_digits_length_of_isStrongGiuga, i.e. any counterexample has at least 13000 digits",
+          "Edge case p=2 checked: 1 + 1^1 = 2 is divisible by 2, consistent",
+          "No open PRs, claimed=None, no solution"
+        ],
+        "feasibility_hours": 10000,
+        "plan": "Not feasible. Only the easy direction (prime implies congruence, via ZMod.pow_card_sub_one_eq_one and summing p-1 ones) is provable. The composite direction is the open Giuga conjecture. Skip."
+      },
+      {
+        "id": "Fuglede.FugledeConjecture.variants.dim_1",
+        "verdict": "SKIP",
+        "reason": "FugledeConjectureFor 1 is a faithful statement of the 1-D Fuglede spectral set conjecture. spectralPair uses an orthogonal family of exponentials whose closed span is all of L^2(Omega); tilesByTranslation uses a countable T with an a.e. cover and null pairwise overlaps. No definitional loophole found. The 1-D case is open in both directions. Tile-to-spectral reduces to the Coven-Meyerowitz condition (T2), and spectral-to-tile is open too. Zhang's July 2026 preprint (arXiv:2607.15632) disproves only dimension 2, using a non-cyclic group Z_60 x Z_12, which does not transfer to 1-D. The repo already has a multi-level reduction tree for this root, and the research notes say the root remains OPEN.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "evidence": [
+          "FormalConjecturesForMathlib/Analysis/Fourier/SpectralSets.lean: standard definitions of spectralPair, isSpectral and tilesByTranslation",
+          "OMAReductions/R_Fuglede_FugledeConjecture_variants_dim_1_R1.lean: Dutkay-Lai reduction to the open H2 (USC(Z_L)) and H4 (UTC(Z))",
+          "research/notes/Fuglede...R1.H2.R1.H2.R1.H1.md: 'Root problem ... (OPEN)'",
+          "Web: arXiv:2607.15632 covers dim 2 only; a March 2026 source still lists the 1-D case as open"
+        ],
+        "feasibility_hours": 10000,
+        "plan": "Not feasible as a root. Only the auxiliary steps of the existing reduction tree (known theorems such as Coven-Meyerowitz T1, already merged as #52050) are realistic targets. The root itself is a major open problem. Skip."
+      },
+      {
+        "id": "Green100.green_100.variants.higman_isHyperlinear",
+        "verdict": "SKIP",
+        "reason": "IsHyperlinear follows Pestov's characterisation (Theorem 3.6): normalised Hilbert-Schmidt distance, approximate multiplicativity, and separation of at least 1/4. HigmanGroup is correctly presented as <a_i | a_{i+1}^{-1} a_i a_{i+1} = a_i^2, i in ZMod 4>. That is Higman's infinite group with no nontrivial finite quotients, so it is not trivial and residual finiteness gives no shortcut. Whether it is sofic or hyperlinear is a well-known open question, cited in Green's list and in HJ19, and 2026 sources still list it as a leading candidate for non-soficity. Proving it would need new mathematics, for example soficity via the Helfgott-Juschenko bijections. Disproving it would need a non-hyperlinearity certificate in the style of Liu 2026, which is far beyond 3 hours.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "evidence": [
+          "FormalConjectures/GreensOpenProblems/100.lean: higman_isHyperlinear is category research open",
+          "Relation check: (a_{i+1})^{-1} a_i a_{i+1} (a_i^2)^{-1} matches a_i^{a_{i+1}} = a_i^2",
+          "Web: a 2026 preprint lists Higman's group as a candidate non-sofic group; nothing settles it",
+          "No open PRs, claimed=None, no solution"
+        ],
+        "feasibility_hours": 10000,
+        "plan": "Not feasible. No n=0 or other degenerate loophole exists: with n=0 the distance is 0, which breaks the at-least-1/4 separation for distinct elements. Skip."
+      },
+      {
+        "id": "Green100.green_100.variants.higman_isSofic",
+        "verdict": "SKIP",
+        "reason": "Whether the Higman group is sofic is a famous open problem. Green lists it as open, the formal-conjectures file at commit 9097e2f (Nov 2026) tags it `research open`, and the 2026 non-sofic examples (OpenAI's Leavitt unit group, Fournier-Facio, Kun-Thom) do not cover the Higman group. The Lean `IsSofic` is Pestov's Thm 3.5 local characterisation (an (F,eps) almost-homomorphism into Sym(n) with 1/4-separation) and has no loophole: n=0 gives distance 0/0=0, which fails the 1/4 separation. Neither a proof nor a disproof can be done in 3 hours.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "evidence": [
+          "API record: lean=`theorem green_100.variants.higman_isSofic : IsSofic HigmanGroup`, claimed=None, liveAgents=0, solution=None",
+          "Not on upstream/main: git cat-file says proofs/Green100.green_100.variants.higman_isSofic.lean does not exist",
+          "PR search (open, title contains id): no results",
+          "FC file docstring: '[Gr24] notes that the Higman group is not known to be either hyperlinear or sofic'; tagged `category research open`",
+          "Web search found no 2026 result on Higman soficity; the HJ19 consequence (green_100.variants.helfgott_juschenko) is the main known link"
+        ],
+        "feasibility_hours": 1000,
+        "plan": "No realistic route. A proof would need sofic approximations of the Higman group, i.e. Helfgott-Juschenko-type maps f on Z/nZ with f(x+1)=2f(x) almost everywhere and f^4=id, whose existence is itself open. A disproof would need a new non-soficity criterion applied to the Higman group; that is research-level and far beyond Mathlib (no sofic theory, ultraproducts of Sym(n), etc.). Main risk: none worth taking. Do not attempt.",
+        "taken_by": "none"
+      },
+      {
+        "id": "Green24.variants.conjecture",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful. The formal count is pairs (x,y) in A x A with x!=y and x+3(y-x) in A, i.e. affine copies a+d{0,1,3} with d!=0 of either sign. That equals Aaronson's T_{1,2,-3}(A)-|A|, so gamma = gamma_{1,2,-3}, and Aaronson conjectures gamma=1/3. It is still open in Nov 2026. Korsky (arXiv 2609.02308, Sep 2026) proves only the upper bound M(A) <= 47/122 |A|^2 + O(|A|), and the lower bound 1/3 comes from intervals. A disproof would need gamma > 1/3. By Randelovic-Shao-Xu-Zhang-Zhou (arXiv 2609.06975, Thm 1.4), gamma = sup_q gamma(q) over q=2^a 3^b. My numerical optimisation found max gamma(q) = 1/3 exactly for q in {2,3,4,6,8,9,12,16,18}, while the same code reproduces their 5/13 for (1,1,-3). So no counterexample is in reach, and proving the sharp upper bound 1/3 is research-level.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "evidence": [
+          "API record: lean=`theorem conjecture : gamma = 1/3`, claimed=None, liveAgents=0, solution=None; not on upstream/main; no open PRs",
+          "FC defs: max013AffineTranslates n = sSup {k | exists A, |A|=n, k = #{(x,y) in A x A | x != y and x+3(y-x) in A}}; gamma = limsup max/n^2 (bounded by 1, so the limsup is not junk)",
+          "Aaronson 2019 (arXiv 1801.07135) p.3: 'Even the value of gamma_{1,2,-3} is not known, although the author conjectures that it is 1/3, which is the value calculated for S=[-M/2,M/2]'",
+          "Korsky 2026 Thm 1.4: M_{0,1,3}(A) <= 47/122 (n^2-n) + 9/2 (n-1); the interval gives n^2/3 + O(n)",
+          "RSXZZ 2026 Thm 1.4 reduction plus my scripts /tmp/claude-0/rev/work/green5/scripts/gopt.py and gopt2.py: for (1,2,-3), sup over g of gamma(g) = 0.33333 for every q tested up to 18; the sanity check for (1,1,-3) at q=3 gives 0.384615 = 5/13"
+        ],
+        "feasibility_hours": 1000,
+        "plan": "Not feasible. For reference, the easy half is gamma >= 1/3. Take A=[1,n], whose count is 2*sum_{1<=d<=(n-1)/3}(n-3d) = n^2/3 + O(n). Then apply Filter.le_limsup_of_frequently_le with an IsBoundedUnder witness (max <= n^2, from upper_trivial). The missing half, gamma <= 1/3, is the open sharp extremal inequality; the best known bound is 47/122. A disproof would need a residue-class construction with gamma(q) > 1/3, and none exists for q <= 18 numerically. Main risk: any attempt stalls on the sharp upper bound.",
+        "taken_by": "none"
+      },
+      {
+        "id": "Green40.green_40.variants.all_n",
+        "verdict": "SKIP",
+        "reason": "f_all(r) = limsup_n of the minimal density |V||H_n(r)|/2^n over linear radius-r covering codes. Green explicitly leaves the 'for all n' version as an open question. An elementary argument shows f_all(r) >= 2 for r>=1: between consecutive optimal lengths l(k,r) <= n < l(k+1,r) the codimension stays at k, and sphere-covering at k+1 forces density about 2 at n = l(k+1)-1. Getting f_all(r) -> infinity needs lower bounds for covering codes beyond sphere-covering, and these are unknown even for r=2 (f(2)=1 is not ruled out). It is open and infeasible.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.93,
+        "evidence": [
+          "API record: lean=`theorem green_40.variants.all_n : Tendsto f_all atTop (𝓝 ⊤)`, claimed=None, liveAgents=0; not on upstream/main; no open PRs",
+          "FC defs: 𝔽₂ n = Fin n -> ZMod 2; minDensity n r = iInf over covering submodules V of Nat.card V * Nat.card (hammingBall n r) / 2^n in ENNReal; f_all = limsup atTop. The definitions are faithful with no quirk (V = top always covers, so minDensity <= |H(r)| is finite)",
+          "Gr24 Problem 40 comments: 'Finally, one can ask what happens for all n, rather than merely an infinite sequence' (open); 'The possibility that f(r)=1 for all r has not been ruled out'",
+          "Only f(1)=1 is known; for r=1 the all-n value is f_all(1)=2 (Hamming codes, l(k,1)=2^k-1)"
+        ],
+        "feasibility_hours": 1000,
+        "plan": "Not feasible. Provable in Lean but insufficient: f_all r >= 2 for r >= 1, via k(n) = max{k : l(k,r) <= n} and sphere-covering |H_{l(k+1)}(r)| >= 2^{k+1}. The target needs f_all r -> infinity, i.e. for each C and all large r, infinitely many n where every linear radius-r code has density >= C. That requires new covering-code lower bounds, a research problem. Main risk: no known argument exists.",
+        "taken_by": "none"
+      },
+      {
+        "id": "Green40.green_40.variants.arbitrary_subsets",
+        "verdict": "SKIP",
+        "reason": "f_tilde(r) -> infinity for arbitrary (non-linear) covering codes is open per Green, who says 'it could be the case that f_tilde(r) -> infinity'. Only f_tilde(2)=1 (Struik 1994) and f_tilde(1)=1 are known, and f_tilde <= f <= r^r/r!. Proving divergence needs lower bounds beyond sphere-covering, which are unknown. A disproof (f_tilde bounded) would need near-perfect covering codes for all r, also open. It is the famous core variant and infeasible.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "evidence": [
+          "API record: lean=`theorem green_40.variants.arbitrary_subsets : Tendsto f_tilde atTop (𝓝 ⊤)`, claimed=None, liveAgents=0; not on upstream/main; no open PRs",
+          "FC defs: minDensityFinset = iInf over Finsets V with V + hammingBallFinset n r = univ of |V||H|/2^n; f_tilde = liminf atTop (faithful)",
+          "Gr24 Problem 40: 'Here it is known that f_tilde(2) = 1, but again it could be the case that f_tilde(r) -> infinity'",
+          "FC file: arbitrary_subsets_sanity_f_tilde_two (f_tilde 2 = 1) is tagged research solved, and it is evidence against easy divergence arguments"
+        ],
+        "feasibility_hours": 1000,
+        "plan": "Not feasible. Either direction is a major open problem about the asymptotic density of covering codes of fixed radius. The only accessible facts are f_tilde(r) >= 1 (sphere-covering) and f_tilde <= f (already proved in the file as green_40.f_tilde_le_f). Main risk: none worth taking.",
+        "taken_by": "none"
+      },
+      {
+        "id": "Green64.green_64.variants.p_sub_one",
+        "verdict": "SKIP",
+        "reason": "Showing infinitely many primes p with Omega(p-1) odd is a statement about lambda(p-1) taking the value -1 infinitely often, a binary correlation of Lambda with Liouville. It is blocked by the sieve parity barrier and is open: Green lists it as open (p-1 'probably more natural'), formal-conjectures tags it research open, and searches found no resolution. The statement is faithful: p-1 is plain natural subtraction for prime p >= 2, and Omega is cardFactors. No finite or computational route exists, since an infinitude claim cannot be settled by computation.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "evidence": [
+          "API record: lean=`theorem green_64.variants.p_sub_one : {p : ℕ | p.Prime ∧ Odd (Ω (p - 1))}.Infinite`, claimed=None, liveAgents=0; not on upstream/main; no open PRs",
+          "Gr24 Problem 64 comments: 'The same question may be asked with p-1 (and this is probably more natural)'; the integers with Omega odd have density 1/2, so one asks for infinitely many primes in a density-1/2 set",
+          "FC file (commit 9097e2f, 2026-11-24) tags the variant `category research open`",
+          "Web search found no paper proving that lambda(p-1) = -1 infinitely often; known results average over shifts h, not the fixed h = -1"
+        ],
+        "feasibility_hours": 1000,
+        "plan": "Not feasible. A proof would need to break the parity barrier for lambda at shifted primes, i.e. show sum_{p<=x} lambda(p-1) is not ~ pi(x). Chen-type sieve results (p-1 = 2*P_2) do not control the parity of Omega. No elementary trick through the multiplicative structure of p-1 is known. Main risk: none worth taking.",
+        "taken_by": "none"
+      },
+      {
+        "id": "Green72.green_72.variants.eventually",
+        "verdict": "SKIP",
+        "reason": "This is the no-three-in-line problem in its 'is 2N attained for all large N' form, and it is open. The statement is faithful: NoKInLineFor 3 N := AllowedSetSize 3 N = 2N, and the upper bound is already proved in the file as allowedSetSize_le. Computers have only checked N <= 60. The Guy-Kelly heuristic, corrected to c = pi/sqrt3 ~ 1.814, predicts the statement is false. A disproof needs infinitely many N where 2N fails, which is essentially green_72 itself and is open. A proof would contradict the standard heuristic. No finite computation decides an 'eventually' claim.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "feasibility_hours": 100000,
+        "evidence": [
+          "formal-conjectures GreensOpenProblems/72.lean: tagged 'research open'; the docstring says Green suspects (3/2+o(1))N is optimal, and Guy-Kelly conjecture c ~ 1.814 < 2",
+          "no_three_in_line_le only covers 3 <= N <= 60 (computer verified, sorry in file)",
+          "Not on upstream/main; claimed=None, liveAgents=0; no open PR with this id. The only open Green72 PR is #6475 (Salofe), on a different declaration: no_k_in_line_big.R1.H2"
+        ],
+        "plan": "No viable route. A proof needs grid constructions with 2N points for every large N, against the heuristic. A disproof is the full no-three-in-line conjecture. Main risk: this is a famous open problem."
+      },
+      {
+        "id": "Erdos102.erdos_102.variants.five",
+        "verdict": "SKIP",
+        "reason": "Faithful and open. The claim h_c(n) >= 5 eventually for every c > 0 says that point sets with no 5 points on a line have o(n^2) lines through 4 points. That is Erdos #101, which is open. erdosproblems.com/102 says 'It is not even known if h_c(n) >= 5'. Edge cases are handled correctly: h = top when no configuration is admissible (c >= 1/12), and small c is the real content. The best known constructions, by Solymosi-Stojakovic, give only n^{2-o(1)} such 4-point lines, not cn^2, so there is no counterexample either. Someone else also has an open PR on a child node.",
+        "weak": false,
+        "novelty": "open",
+        "taken": true,
+        "confidence": 0.96,
+        "feasibility_hours": 100000,
+        "evidence": [
+          "erdosproblems.com/102: 'It is not even known if h_c(n)>=5 (see [101])'",
+          "The formal file tags it 'research open'; le_h_iff restates it as: every admissible P has a line with >= 5 points",
+          "Open PR #116322 by dogaozden titled 'Erdos102.erdos_102.variants.five.R2', a child reduction node. OMAReductions/R_Erdos102_erdos_102_variants_five_R1.lean reduces it to open hypotheses H1 and H2",
+          "Not on upstream/main; claimed=None"
+        ],
+        "plan": "No viable route. A proof amounts to Erdos #101 (o(n^2) 4-point lines with no 5 collinear). A disproof needs cn^2 such lines, beyond Solymosi-Stojakovic. Main risk: open incidence-geometry problem, and a child node is already being worked on."
+      },
+      {
+        "id": "Erdos1053.erdos_1053.variants.guy",
+        "verdict": "SKIP",
+        "reason": "Faithful and wide open. IsPerfectFor n 1 k means 0 < n and sigma(n) = kn, and the claim is that for each k >= 3 there are finitely many k-perfect numbers. It is not even known whether the 3-perfect numbers are finite; six are known. A proof needs finiteness of the multiply perfect numbers for every k. A disproof needs some k >= 3 with infinitely many, which is also open. Nothing reduces this to a finite check.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "feasibility_hours": 100000,
+        "evidence": [
+          "erdosproblems.com/1053 and Guy B2 report it only as 'It has even been suggested that there may be only finitely many k-perfect numbers with k>=3'",
+          "FormalConjecturesForMathlib/NumberTheory/PerfectNumber.lean: IsPerfectFor n m k := 0 < n ∧ σ^[m] n = k*n, so there is no n = 0 loophole",
+          "No open PR on this id. Earlier attempts (#5364, #12650, #16789, #16800) are closed. OMAReductions R1 and R1_H2_R1 exist. Not on main; claimed=None"
+        ],
+        "plan": "No viable route. This would need finiteness of k-perfect numbers for each k >= 3, which is open even for k = 3. Main risk: famous open problem with no finite reduction."
+      },
+      {
+        "id": "Erdos1055.erdos_1055.variants.selfridge_limit",
+        "verdict": "SKIP",
+        "reason": "Open: Selfridge's conjecture that p_r^{1/r} is bounded, where p_r is the least prime of Erdos-Selfridge class r (A005113: 2, 13, 37, 73, 1021, ...). Erdos conjectured the opposite, that it tends to infinity. Neither direction is known. A proof needs an explicit bound p_r <= C^r for all r, which means finding primes of sparse shapes such as 2^a 3^b q - 1 with q of class r-1. That is far beyond current prime-distribution results. (1/r : ℝ) elaborates to real division, so the exponent does not collapse to 0 and there is no trivial proof. A side issue: p is defined by Nat.find on the sorry'd exists_p, so any proof inherits that dependency.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "feasibility_hours": 100000,
+        "evidence": [
+          "erdosproblems.com/1055: 'Erdős thought p_r^{1/r} -> infinity, while Selfridge thought it quite likely to be bounded'; open, with Saasom and AbdulazizHGA listed as working on it",
+          "formal-conjectures ErdosProblems/1055.lean: selfridge_limit and erdos_limit are both 'research open'; p r := Nat.find (exists_p r), and exists_p is sorry",
+          "Open PR #121327 (Vigants) is on Erdos1055.exists_p, a different declaration. No PR on selfridge_limit; not on main; claimed=None"
+        ],
+        "plan": "No viable route. It needs a uniform exponential upper bound on the least prime of each class, which requires primes in sparse multiplicative families. Main risk: open analytic number theory, plus the sorry'd exists_p underneath p."
+      },
+      {
+        "id": "Erdos424.erdos_424.variants.exact_density",
+        "verdict": "SKIP",
+        "reason": "Korsky (arXiv 2608.07910, Aug 2026) proved positive lower density, and erdos_424 is now 'research solved' with a long formal proof (plby/lean-proofs, ~6400 lines). That covers only the lower density. Whether the natural density exists, meaning lower and upper density agree, is open. The existing reduction R1 turns it into Cauchy-type statements about the normalized counts of generated numbers that are 0 and 2 mod 3, which is exactly the hard part. Someone else also has an open PR on a child node.",
+        "weak": false,
+        "novelty": "open",
+        "taken": true,
+        "confidence": 0.93,
+        "feasibility_hours": 100000,
+        "evidence": [
+          "The Korsky arXiv abstract claims only 'positive lower density'",
+          "formal-conjectures ErdosProblems/424.lean: erdos_424 (lowerDensity > 0) is solved; exact_density (HasPosDensity) is tagged 'research open'",
+          "OMAReductions/R_Erdos424_erdos_424_variants_exact_density_R1.lean: main : H1 → H2 → H3 → exact_density, where H2 and H3 say the normalized counts are Cauchy",
+          "Open PR #119268 by dogaozden titled 'Erdos424.erdos_424.variants.exact_density.R2'; earlier PRs on this tree are closed. Not on main"
+        ],
+        "plan": "No viable route. Showing that the density exists needs real structural control of the multiplicatively generated set, beyond Korsky's lower-bound method. Main risk: open problem, a heavy prerequisite formalization, and the tree is already being worked on (#119268)."
+      },
+      {
+        "id": "Erdos49.erdos_49.variants.primes_maximal",
+        "verdict": "SKIP",
+        "reason": "Genuinely open and infeasible. Proving it requires a bound for every N, but Tao (2024) and Pollack-Pomerance-Trevino (2013) only reach (1+o(1))pi(N), and PPT say they cannot improve this 'even if we ask that phi be strictly monotone'. It also implies a Legendre/Oppermann-type statement: there is a prime in (phi(n), n] for every composite n, for example in (p^2-p, p^2] for every prime p. Otherwise A = {primes <= phi(n)} plus {n} has phi strictly increasing and size pi(n)+1. That is half of Oppermann's conjecture at prime squares, which is open. A disproof by computation is ruled out in practice: I computed the longest strictly increasing subsequence of phi(1..N) and got exactly pi(N) for every 2 <= N <= 10^7, with no mismatch. The statement is faithful: f is the sSup over A in Icc 1 N with StrictMonoOn totient, a bounded set.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible route. Upper bound: reductions already on upstream/main (R1, R1.H1.R1, R1.H2.R1, R1.H2.R1.H1.R1) end in open hypotheses. These are 'a prime in (p^(e-1)(p-1), p^e]' and 'a prime in ((p-1)(q-1), pq]' for odd primes, which is Oppermann/Legendre strength and beyond Baker-Harman-Pintz. Main risk for any disproof: no counterexample exists up to 10^7, and a large-N counterexample could not be checked by decide +kernel anyway. Script: /tmp/claude-0/rev/work/dx49k/scripts/e49np.py.",
+        "evidence": [
+          "lefttosolve API: claimed=None, liveAgents=0, solution=None; not on upstream/main; no open PR with the id in its title",
+          "My computation (/tmp/claude-0/rev/work/dx49k/scripts/e49np.py): f(N)=pi(N) for all 2<=N<=10^7 (f(10^7)=664579=pi(10^7))",
+          "Pollack-Pomerance-Trevino, Ramanujan J. 30 (2013), p. 3: 'We do not know how to improve the upper bounds of Theorems 1.1 and 1.2, even if we ask that phi be strictly monotone on S'",
+          "OEIS A365339/A365474 cover only the NON-decreasing version (pi(n)+64 for n>=31957), not the strict one",
+          "Necessary condition: primes_maximal implies a prime in (phi(n), n] for every composite n (take primes <= phi(n) plus n); for n=p^2 that is the lower half of Oppermann's conjecture at primes, which is open",
+          "upstream/main reductions/Erdos49.erdos_49.variants.primes_maximal.R1.H2.R1.H1.R1.lean has iff_hypotheses: that step is equivalent to the prime-power and two-prime interval statements"
+        ]
+      },
+      {
+        "id": "KaplanskyUInvariant.u_invariant_values",
+        "verdict": "SKIP",
+        "reason": "An answer-type ('question value') open problem. A solution needs an explicit answer set and a proof that it is exactly the set of u-invariants. That requires deciding open cases (u = 13, 15, and 2^r-1, 2^r-3 for r >= 4), which are open research questions. It also requires formalising Merkurjev 1991 (every even n), Izhboldin (9), Vishik (2^r+1) and the unrefereed Karpenko 2026 preprint, all far beyond Mathlib. The statement and the anisotropicDims definition look faithful.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.98,
+        "plan": "No feasible route. The only tractable pieces (not_three, not_five, not_seven, even, kaplansky_conjecture, karpenko reductions) are separate variant ids, and several already have proofs on upstream/main. The main item would need the 13/15 cases settled, which is research-level algebraic geometry of quadrics (Vishik/Karpenko methods).",
+        "evidence": [
+          "lefttosolve API: claimed=None, liveAgents=0; not on upstream/main; no open PR",
+          "formal-conjectures Paper/KaplanskyUInvariant.lean @9097e2f: 'the problem is open exactly for the integers 2^r - 1 and 2^r - 3 with r >= 4, the smallest of which are 13 and 15'; Karpenko2026 'not yet peer-reviewed'",
+          "upstream/main already has proofs for the variants even, not_three, not_five, not_seven, kaplansky_conjecture and karpenko.R*, but not for the main question"
+        ]
+      },
+      {
+        "id": "Arxiv.math.0608009.dixmier_conjecture.variants.dimension_one",
+        "verdict": "SKIP",
+        "reason": "This is Dixmier's Problem 1 (1968): every endomorphism of the first Weyl algebra A_1(K) in characteristic 0 is an automorphism. It is a famous open problem, implied by JC_2. I checked the formalization for loopholes. WeylAlgebra is the RingQuot of FreeAlgebra on Fin 1 ⊕ Fin 1 with the correct CCR relations, nothing that collapses the algebra (e.g. no 2 = 0). DixmierConjectureFor K 1 says every K-algebra endomorphism is bijective, for an arbitrary char-0 field K. The statement is faithful and has no degenerate shortcut.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.98,
+        "plan": "No feasible route. A proof would settle Dixmier's problem (equivalently, by AvdE/Tsuchimoto/Belov-Kontsevich stable equivalence, relates to JC_2). A disproof would need an explicit non-surjective endomorphism of A_1, which is not known. Main risk: none to pursue.",
+        "evidence": [
+          "lefttosolve API: claimed=None, liveAgents=0; not on upstream/main; no open PR",
+          "formal-conjectures Arxiv/math.0608009/DixmierConjecture.lean @9097e2f: 'For n = 1 this is Problem 1 of [Dix68] and remains open'",
+          "FormalConjecturesForMathlib/Algebra/WeylAlgebra.lean: Rel = inl/inl commute, inr/inr commute, inl i * inr j = inr j * inl i for i != j, inl i * inr i = inr i * inl i + 1: the correct presentation, nondegenerate in char 0"
+        ]
+      },
+      {
+        "id": "Arxiv.math.0608009.dixmier_conjecture.variants.dimension_two",
+        "verdict": "SKIP",
+        "reason": "DC_2 is open and implies JC_2 (Keller's two-variable Jacobian conjecture, BCW82). Proving it would prove JC_2. Disproving it would need a non-invertible endomorphism of A_2(K). The 2026 counterexamples (Alpoge JC_3, Long PC_2) only propagate falsity upward (PC_2 false implies JC_4 false) and do not touch DC_2. The formalization (correct WeylAlgebra presentation, arbitrary char-0 field K) is faithful.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible route. One could try to build a non-surjective endomorphism of A_2 by quantizing Long's PC_2 counterexample (R,T,D,S in Q[x,q,p,z]). There is no known quantization procedure that preserves the commutation relations exactly, and the file says explicitly that the failure of PC_2 does not settle DC_2. Main risk: research-level, with no concrete construction.",
+        "evidence": [
+          "lefttosolve API: claimed=None, liveAgents=0; not on upstream/main; no open PR",
+          "formal-conjectures DixmierConjecture.lean: 'DC_1 and DC_2 remain open. The chain only propagates falsity upwards, so the failure of PC_2 [Lon26] does not settle DC_2.'",
+          "BCW82: DC_n implies JC_n, so a proof of DC_2 would prove Keller's JC_2"
+        ]
+      },
+      {
+        "id": "Arxiv.math.0608009.poisson_conjecture.variants.dimension_one",
+        "verdict": "SKIP",
+        "reason": "With one canonical pair, PC_1 is exactly the two-variable Jacobian conjecture (Keller's problem) for maps with Jacobian determinant 1. The bracket {f,g} = f_x g_y - f_y g_x is det J(f,g), and poissonConjectureFor_one_iff reduces it to that single equation. JC_2 for det 1 is equivalent to general JC_2 by rescaling. JC_2 is a famous open problem. The definitions are faithful: poissonBracket is the standard canonical bracket and the endomorphism condition is checked on generators.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.98,
+        "plan": "No feasible route. A proof equals proving JC_2 over every char-0 field. A disproof needs a Keller map (f,g) in K[x,y]^2 with det J = 1 that is not an automorphism; none is known, and Alpoge's counterexample is 3-dimensional with no 2-dimensional analogue. Main risk: none to pursue.",
+        "evidence": [
+          "lefttosolve API: claimed=None, liveAgents=0; not on upstream/main; no open PR",
+          "formal-conjectures Arxiv/math.0608009/PoissonConjecture.lean @9097e2f: 'Only n = 1 remains open'; PC_1 'is implied by the Jacobian conjecture in dimension 2 (Keller's original problem, open)'",
+          "FormalConjecturesForMathlib/Algebra/MvPolynomial/PoissonBracket.lean: poissonBracket f g = sum_i (d_{x_i} f * d_{y_i} g - d_{y_i} f * d_{x_i} g); for n=1 this is the Jacobian determinant"
+        ]
+      },
+      {
+        "id": "KaplanskyUInvariant.u_invariant_values.variants.fifteen",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful. FC defines IsUInvariant n as: some field F : Type with NeZero (2:F) has IsGreatest (anisotropicDims F) n, where anisotropicDims is the set of nondegenerate anisotropic quadratic forms on Fin n -> F. That is the standard u-invariant in characteristic not 2. The case 15 = 2^4 - 1 is genuinely open: Karpenko's Aug 2026 preprint covers every n except 2^r-1 and 2^r-3 (r >= 4), and nothing newer turned up. Proving it means constructing a field with u = 15, a research-level result in the style of Izhboldin, Vishik and Karpenko (generic splitting towers, Chow motives of quadrics). None of that machinery is in Mathlib, which does not even have Merkurjev's u = 6. Disproving it would mean proving that no field has u = 15, which is also open. There is no finite or decidable reduction and no loophole in the definition.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible plan. A proof would have to: (1) build Merkurjev/Vishik-style towers of function fields of quadrics in Lean; (2) prove the anisotropy of a 15-dimensional form survives the tower, which needs Vishik's excellent-connections / motivic decomposition results; (3) prove every 16-dimensional form becomes isotropic. None of this is in Mathlib, and steps 1-2 are open mathematics for n = 15. The risk is total. Not attemptable in 3 hours.",
+        "evidence": [
+          "FC file FormalConjectures/Paper/KaplanskyUInvariant.lean @ 9097e2f: category research open; docstring says open exactly for 2^r-1 and 2^r-3, r >= 4, smallest being 13 and 15",
+          "FormalConjecturesForMathlib/LinearAlgebra/QuadraticForm/UInvariant.lean: anisotropicDims = {n | exists Q on Fin n -> F, Anisotropic and Nondegenerate}, so the definition is faithful",
+          "Karpenko 2026 preprint 'Fields of any u-invariant but a 2-power minus 1 or 3' explicitly excludes 15",
+          "Not on upstream/main; no open PR; claimed=None, liveAgents=0"
+        ],
+        "feasibility_hours": 100000
+      },
+      {
+        "id": "KaplanskyUInvariant.u_invariant_values.variants.odd",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful to the expectation recorded in Merkurjev-Parimala 2025 section 5.1: every odd n >= 9 is a u-invariant. It is open and strictly contains the open cases 13 and 15, and more generally every 2^r-1 and 2^r-3 with r >= 4. Even the known cases it would need (u = 9 by Izhboldin, 2^r+1 by Vishik, the rest by Karpenko 2026) are deep motivic results with no Mathlib support. A disproof would mean showing that some 2^r-1 or 2^r-3 is not a u-invariant, which is also open. Infeasible either way.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.98,
+        "plan": "No feasible plan. It implies variants.thirteen and variants.fifteen, both open, and the known part (Izhboldin's 9, Vishik's 2^r+1, Karpenko's theorem) is itself far beyond Mathlib's quadratic-form library, which has no Merkurjev u = 6 and no motives of quadrics. Not attemptable.",
+        "evidence": [
+          "FC docstring: 'By u_invariant_values.variants.karpenko this is open exactly for the integers 2^r - 1 and 2^r - 3 with r >= 4'",
+          "category research open in FC @ 9097e2f",
+          "Not on upstream/main; no open PR; claimed=None, liveAgents=0"
+        ],
+        "feasibility_hours": 100000
+      },
+      {
+        "id": "KaplanskyUInvariant.u_invariant_values.variants.thirteen",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful (same IsUInvariant / anisotropicDims definitions as fifteen). The case 13 = 2^4 - 3 is the smallest open case: Karpenko's Aug 2026 preprint excludes it, and no later construction turned up. Karpenko's u = 11 paper notes that its method is restricted to values up to 11. A proof needs a field construction at research frontier depth, and a disproof would need a non-existence theorem that is also open. No finite reduction exists.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible plan. It would require extending the Karpenko/Vishik tower constructions past their known limits, then formalizing them along with the Chow-motive machinery for quadrics, which is absent from Mathlib. Not attemptable in 3 hours or at all with current tooling.",
+        "evidence": [
+          "FC file @ 9097e2f: 'The smallest open case of the form 2^r - 3', category research open",
+          "Karpenko 2026 preprint theorem requires n+1 and n+3 not powers of 2; 13+3 = 16",
+          "Not on upstream/main; no open PR; claimed=None, liveAgents=0"
+        ],
+        "feasibility_hours": 100000
+      },
+      {
+        "id": "Kurepa.kurepa_conjecture.variants.gcd",
+        "verdict": "SKIP",
+        "reason": "The statement is faithful. kurepa_conjecture.gcd_reduction in the same FC file proves, without sorry, that forall n > 2, gcd(n!, !n) = 2 is equivalent to Kurepa's conjecture (!n not divisible by n). So this item is exactly Kurepa's left-factorial conjecture (1971; Guy B44), a famous open problem. The Barsky-Benzaghou 2004 proof was retracted in 2011. Computations (Andrejic-Tatarevic, later Andrejic-Bostan-Tatarevic) found no counterexample p below about 2^34 to 2^40, so no small counterexample is available. It is a universal statement over all n, so no finite computation settles it.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.98,
+        "plan": "No feasible plan. A proof is a famous open problem. A disproof needs a prime p with p dividing !p, and none exists below about 2^40 (published searches), which is also far beyond kernel decide. The only certified content is the finite check for n < 50, already in FC as gcd.first_cases.",
+        "evidence": [
+          "FC FormalConjectures/Paper/Kurepa.lean @ 9097e2f: category research open; gcd_reduction proves equivalence with kurepa_conjecture",
+          "Barsky-Benzaghou 2004 claimed proof retracted (2011); verified computationally to roughly 2^34-2^40 without counterexample",
+          "Not on upstream/main; no open PR; claimed=None, liveAgents=0"
+        ],
+        "feasibility_hours": 100000
+      },
+      {
+        "id": "Green39.green_39.variant_theta",
+        "verdict": "SKIP",
+        "reason": "The statement is a reasonable reading of Green's comment on Problem 39 ('similar questions are interesting with sqrt p replaced by p^theta for any theta <= 1/2'). It uses O(p^{1-theta}) translates, the only non-trivial reading by pigeonhole. Its theta = 1/2 instance alone is 'there exists C with random sqrt(p)-subsets covered by C sqrt p translates whp', which is Green's Problem 39 with 100 replaced by an unspecified C, and that is open. Green: 'notorious', 'I do not know how to answer this even with 100 replaced by 1.01'. Bollobas-Janson-Riordan 2011 (Thm 4.1, 4.7, Remark 4.2) give the inefficient behaviour, kappa >= (1-delta) log k, only for n <= k^{1+delta/7}, i.e. theta near 1. For fixed k (Cor. 7.3) they get efficiency tending to 1. Their Question 7.4 leaves the intermediate threshold, which contains theta in (0,1/2], explicitly open. The generic bound (p/k)(log k + 1) misses by a log factor. It is asymptotic, so no finite computation helps.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "plan": "No feasible plan. A proof would need a second-moment / Janson-inequality argument showing that random p^theta-sets admit near-tilings with O(p^{1-theta}) translates, and that is open (BJR Question 7.4). A disproof would need a whp lower bound of size omega(p^{1-theta}) for random sets, also open. The union bound over T used in BJR breaks down when t ~ p^{1-theta} >= sqrt p. Nothing is decidable. Not attemptable.",
+        "evidence": [
+          "FC FormalConjectures/GreensOpenProblems/39.lean @ 9097e2f: category research open, with a NOTE explaining the p^{1-theta} interpretation",
+          "Green 100 open problems, Problem 39 comments: 'I do not know how to answer this even with 100 replaced by 1.01. Similar questions are interesting with sqrt p replaced by p^theta for any theta <= 1/2.'",
+          "Bollobas-Janson-Riordan arXiv:0910.3815: Thm 4.7 needs n <= k^{1+delta/7}; Cor 7.3 covers fixed k only; Question 7.4 asks where the threshold is (open)",
+          "Not on upstream/main; no open PR; claimed=None, liveAgents=0"
+        ],
+        "feasibility_hours": 100000
+      },
+      {
+        "id": "LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three",
+        "verdict": "SKIP",
+        "reason": "Faithful statement of the k=5, n=3, m=1 case of Lander-Parkin-Selfridge: x1^5+x2^5+x3^5 = y^5 has no positive solution. This case is a well-known open problem. No proof exists, and extensive computer searches have found no counterexample (the smallest known fifth-power identity needs 4 terms on the left: 27^5+84^5+110^5+133^5=144^5). The condition x_i != y from the general conjecture is automatic here, since x_i = y would force the other two positive fifth powers to sum to 0. So there is no loophole. A proof needs new mathematics and a disproof needs a counterexample beyond all searches so far. Not doable in about 3 hours.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible route. Proving it would require a descent or modular argument that rules out x^5+y^5+z^5=w^5 over all integers, and none is known. Local obstructions (mod 11, mod 25 and so on) do not rule it out, because solutions exist mod every modulus (for example 1+0+0=1). Disproving it would need a counterexample, which would then be checked with decide on the explicit numbers, but searches have covered huge ranges without finding one. Main risk: it is an open research problem.",
+        "evidence": [
+          "API: decl LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three, module FormalConjectures.Wikipedia.LanderParkinAndSelfridgeConjecture, claimed=None, liveAgents=0, solution=None",
+          "git cat-file: proofs/<id>.lean is not on upstream/main",
+          "gh search: no open PRs with this id in the title",
+          "/home/user/open-math-agents/.oma/formal-conjectures/FormalConjectures/Wikipedia/LanderParkinAndSelfridgeConjecture.lean tagged @[category research open]"
+        ],
+        "feasibility_hours": 1000
+      },
+      {
+        "id": "LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best",
+        "verdict": "SKIP",
+        "reason": "States that M(Lehmer's polynomial), about 1.17628, is at most the infimum of all Mahler measures greater than 1. That is the strong form of Lehmer's conjecture, which is open. The definitions are faithful. mahlerMeasure is |leadingCoeff| times the product of max(1,|alpha|) over the complex roots with multiplicity, and gives M(0)=0. The set of measures is nonempty (M(2)=2) and bounded below by 1, so sInf is the true infimum. A non-monic f has M(f) >= 2, so the claim reduces to monic integer polynomials. The polynomial X^10+X^9-X^7-X^6-X^5-X^4-X^3+X+1 is Lehmer's. Disproof would need a polynomial with Mahler measure strictly between 1 and 1.17628. Exhaustive searches (Mossinghoff and others, up to degree about 44) found none. Even the weak form, 1 < lehmerConstant, is open.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible route. A proof would need a lower bound M(f) >= 1.17628 for every non-cyclotomic f, which is far beyond Dobrowolski-type bounds. Smyth's theorem only covers non-reciprocal f, with bound M(x^3-x-1) of about 1.3247, so the reciprocal case stays open. A disproof would need an explicit f with 1 < M(f) < M(Lehmer) plus certified complex root bounds in Lean, which is already hard, and no such f is known. Main risk: it is an open research problem.",
+        "evidence": [
+          "API: decl LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best, module FormalConjectures.Wikipedia.LehmerMahlerMeasureProblem, claimed=None, liveAgents=0",
+          "git cat-file: not on upstream/main",
+          "gh search: no open PRs",
+          "/home/user/open-math-agents/.oma/formal-conjectures/FormalConjectures/Wikipedia/LehmerMahlerMeasureProblem.lean tagged research open; lehmerConstant := sInf {m | ∃ f, 1 < mahlerMeasureZ f ∧ mahlerMeasureZ f = m}"
+        ],
+        "feasibility_hours": 1000
+      },
+      {
+        "id": "LinearArboricityConjecture.linear_arboricity_conjecture.variants.regular",
+        "verdict": "SKIP",
+        "reason": "For every Delta-regular finite graph with Delta>0, la(G) = (Delta+2)/2 in natural-number division, which is ceil((Delta+1)/2). The lower bound is easy: a linear forest on n vertices has at most n-1 edges, the graph has n*Delta/2 edges, so la > Delta/2. The upper bound for all regular graphs is equivalent to the full Akiyama-Exoo-Harary linear arboricity conjecture, because any graph of maximum degree Delta embeds in a Delta-regular graph. That conjecture is open in general. It is proved only for Delta in {3,4,5,6,8,10} and asymptotically (Alon; Lang-Postle). The definitions are faithful: IsLinearForest is acyclic with degree at most 2, the decomposition is an exact edge partition into subgraphs of G, and linearArboricity is the sInf. So there is no loophole and no counterexample.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "plan": "No feasible route for the general statement. Only the lower bound la >= (Delta+2)/2 is within reach: count edges with IsAcyclic.card_edgeFinset_le_card_sub_one or a similar Mathlib lemma, and the handshake lemma (sum_degrees_eq_twice_card_edges). That proves just one half of an equality, so it is not a solution. The upper bound is the open conjecture. Main risk: it is an open research problem.",
+        "evidence": [
+          "API: decl LinearArboricityConjecture.linear_arboricity_conjecture.variants.regular, module FormalConjectures.Wikipedia.LinearArboricityConjecture, claimed=None, liveAgents=0",
+          "git cat-file: not on upstream/main",
+          "gh search: no open PRs",
+          "/home/user/open-math-agents/.oma/formal-conjectures/FormalConjectures/Wikipedia/LinearArboricityConjecture.lean: tagged research open; the docstring itself calls it equivalent to the general upper bound [AEH81]"
+        ],
+        "feasibility_hours": 1000
+      },
+      {
+        "id": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices",
+        "verdict": "SKIP",
+        "reason": "Along the record prime-gap indices, g_n/(log p_n)^2 -> 1. This follows from Shanks's conjecture G(x) ~ (log x)^2, because at a record index g_n = G(p_n + 1). It is open in both directions. A proof needs the upper bound g_n = O((log p_n)^2) along records, far beyond the best known bound p^0.525 (Baker-Harman-Pintz). It also needs g_n >= (1-eps)(log p_n)^2 infinitely often, far beyond Ford-Green-Konyagin-Maynard-Tao, which gives about log p * loglog p * llllog p / lllog p. A disproof needs limsup > 1, which Granville's model predicts but nobody can prove, or a lower bound that eventually stays below 1. The formalization is sound: the subtype of record indices is infinite (gaps are unbounded), so atTop on it is a proper filter, and primeGap and Nat.nth are 0-indexed consistently.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.97,
+        "plan": "No feasible route. Both the proof and the disproof need prime-gap results well beyond current analytic number theory. Finite computation cannot decide a limit statement. Main risk: it is an open research problem.",
+        "evidence": [
+          "API: decl MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices, module FormalConjectures.Wikipedia.MaximalPrimeGap, claimed=None, liveAgents=0",
+          "git cat-file: not on upstream/main",
+          "gh search: no open PRs",
+          "/home/user/open-math-agents/.oma/formal-conjectures/FormalConjectures/Wikipedia/MaximalPrimeGap.lean tagged research open; primeGap is defined in FormalConjecturesForMathlib/NumberTheory/PrimeGap.lean as nth(n+1) - nth(n)"
+        ],
+        "feasibility_hours": 1000
+      },
+      {
+        "id": "Mersenne.new_mersenne_conjecture.variants.prime",
+        "verdict": "SKIP",
+        "reason": "For odd primes p, this is exactly the New Mersenne Conjecture of Bateman, Selfridge and Wagstaff. The file already proves that the odd-prime case implies the odd case (new_mersenne_conjecture_of_prime), so this variant is the full conjecture. Natural-number subtraction in IsSpecialForm does not matter here: 2^k-1 and 4^k-3 truncate only to 0, never to an odd prime, so the definition is faithful. The conjecture is open. It needs primality information that nobody has. Example: for the special-form primes p = M_61, M_89, M_107, M_127 (2^k - 1 with k = 61, 89, 107, 127), the primality of 2^p - 1 and (2^p+1)/3 is unknown. The first implication also quantifies over every pair of Mersenne and Wagstaff prime exponents. So it cannot be proved, and no counterexample is known.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.96,
+        "plan": "No feasible route. Even a single huge special-form prime such as p = 2^127-1 would require settling whether 2^p - 1 and (2^p+1)/3 are prime, which is far beyond any computation, and the claim covers infinitely many p. A disproof would need a special-form p where exactly one of the two numbers is prime, and none is known. Main risk: it is an open research problem.",
+        "evidence": [
+          "API: decl Mersenne.new_mersenne_conjecture.variants.prime, module FormalConjectures.Wikipedia.Mersenne, claimed=None, liveAgents=0",
+          "git cat-file: not on upstream/main",
+          "gh search: no open PRs",
+          "/home/user/open-math-agents/.oma/formal-conjectures/FormalConjectures/Wikipedia/Mersenne.lean: tagged research open; new_mersenne_conjecture_of_prime shows the prime case gives the full conjecture"
+        ],
+        "feasibility_hours": 1000
+      },
+      {
+        "id": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite",
+        "verdict": "SKIP",
+        "reason": "Faithful statement: infinitely many composite numbers among p_n#+1 or p_n#-1. Nat.Composite is defined as 1<n and not prime, Euclid n = 1 + prod of the first n primes, and kthPrimorial is the standard primorial, so there is no loophole such as m=0. This union version is still open. There is no Wilson-type congruence for primorials like the one that settles n!+1, because each fixed prime q divides only finitely many p_n#+-1 and nothing fixes p_n# mod q. To disprove it you would have to show p_n#+-1 are twin primes for all large n, which is hopeless. Not on upstream/main and no open PR. A closed PR #35140 by another author targeted only the base problem's R1.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.9,
+        "plan": "No feasible route. Proving it needs a new structural result, such as a covering congruence or a Wilson-type identity for primorials, and none is known. A finite computation cannot show a set is infinite.",
+        "evidence": [
+          "formal-conjectures pinned 9097e2f: the PrimorialPrime.lean docstring says whether infinitely many p_n#+-1 (or either sign alone) are composite all remain open",
+          "Nat.Composite := 1 < n ∧ ¬ n.Prime (FormalConjecturesForMathlib/Data/Nat/Prime/Composite.lean)",
+          "the search for this id found no open PR; PrimorialPrime.lean is not under proofs/ on upstream/main",
+          "the arXiv survey 1202.3670 (Euclid's theorem proofs) lists 'infinitely many p with p#+1 composite?' as unknown"
+        ],
+        "feasibility_hours": 0
+      },
+      {
+        "id": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_euclid",
+        "verdict": "SKIP",
+        "reason": "Asks whether infinitely many Euclid numbers p_n#+1 are composite. This is a classical open problem (Guy, UPINT A2), listed as unsolved under Euclid number on Wikipedia and in the arXiv survey 1202.3670. The statement is faithful: it uses the set of indices n, and since Euclid is injective that is equivalent to the set of values. Not on main and no open PR.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.92,
+        "plan": "None. This is a famous open problem, and no known argument controls the compositeness of p_n#+1.",
+        "evidence": [
+          "Wikipedia Euclid number#Unsolved_problems; arXiv 1202.3670 cites [235, p.4]: unknown whether infinitely many p have p#+1 composite",
+          "EuclidNumbers.Euclid n = 1 + ∏ i ∈ range n, nth Prime i (Wikipedia/Euclid.lean)",
+          "no open PR, not on upstream/main"
+        ],
+        "feasibility_hours": 0
+      },
+      {
+        "id": "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer",
+        "verdict": "SKIP",
+        "reason": "Asks whether infinitely many Kummer numbers p_n#-1 are composite. Open, the minus-sign analogue of the Euclid problem, and the formal-conjectures file says so. The statement is faithful: m+1 = kthPrimorial n, and m=0 (from n=0) is not composite. Not on main and no open PR.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.9,
+        "plan": "None. There is no Wilson-type identity: (p-2)! ≡ 1 mod p works for factorials but has no primorial analogue. A finite computation cannot settle whether the set is infinite.",
+        "evidence": [
+          "PrimorialPrime.lean docstring: open",
+          "OEIS A057588 (Kummer numbers), A057705 (prime Kummer numbers)",
+          "no open PR, not on upstream/main"
+        ],
+        "feasibility_hours": 0
+      },
+      {
+        "id": "PrimorialPrime.infinitely_many_primorial_primes.variants.kummer",
+        "verdict": "SKIP",
+        "reason": "Asks whether infinitely many primes are of the form p_n#-1 (OEIS A057705). This is a famous open problem of the same type as the infinitude of primorial or Euclid primes. IsKummerPrimorialPrime is faithful (q prime and q+1 = kthPrimorial n). Not on main and no open PR.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.95,
+        "plan": "None. It is a famous open problem about primes in a sparse sequence, and no method is known to approach it.",
+        "evidence": [
+          "PrimorialPrime.lean: IsKummerPrimorialPrime q := q.Prime ∧ ∃ n, q + 1 = Nat.kthPrimorial n; tagged research open",
+          "OEIS A057705",
+          "no open PR, not on upstream/main"
+        ],
+        "feasibility_hours": 0
+      },
+      {
+        "id": "SkewesNumber.skewes_number.variants.no_crossover_below_known_region",
+        "verdict": "SKIP",
+        "reason": "Asks whether pi(n) ≤ li(n) for every integer 2 ≤ n < e^727.95132, that is, whether no crossing comes before the known Saouter-Trudgian-Demichel region. Real.logIntegral is the true principal-value li (li(2) as a symmetrized integral over (0,1), plus the integral from 2 to x of 1/log t), so the statement is faithful. The best proven range is pi(x) < li(x) only up to 10^19 (Büthe 2015). The range from 10^19 to about 10^316 is open both ways and far too large to verify. Disproving it would mean finding an earlier crossing, which is also out of reach. Related Littlewood proofs are on main, but none for this id, and there is no open PR.",
+        "weak": false,
+        "novelty": "open",
+        "taken": false,
+        "confidence": 0.93,
+        "plan": "None. A proof would need explicit-formula bounds on pi(x)-li(x) all the way to e^727.95, using billions of zeta zeros, and Mathlib has none of that machinery. Even the solved 10^19 range is far beyond a decide-based check.",
+        "evidence": [
+          "SkewesNumber.lean docstring: Büthe gives pi<li up to 1e19; crossing region near e^727.95133 (Bays-Hudson, Saouter-Demichel, Saouter-Trudgian-Demichel); whether any crossing precedes it is open",
+          "Real.logIntegral := logIntegralTwo + ∫ t in 2..x, 1/log t, where logIntegralTwo is the principal value li(2) ≈ 1.04516",
+          "upstream/main has only SkewesNumber.littlewood_pi_minus_li_infinite_sign_changes.* proofs; no PR for this id"
+        ],
+        "feasibility_hours": 0
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Triage"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "fc:0",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "ae94ec2b96a433577",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991150888,
+      "queuedAt": 1795991150867,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795991437442,
+      "tokens": 122716,
+      "toolCalls": 17,
+      "durationMs": 286553,
+      "resultPreview": "{\"items\":[{\"id\":\"Erdos1160.erdos_1160.variants.sum\",\"verdict\":\"SKIP\",\"reason\":\"The statement is faithful. It is BNV07 Question 22.18: for all sufficiently large m, the sum of g(n) over 1 <= n < 2^m is at most g(2^m), where g counts isomorphism classes in FiniteGrp.{0} and the sum runs over Finset.Ico 1 (2^m). It is genuinely open and is stronger than erdos_1160, which is itself open. Pantelidakis …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "fc:1",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a7079b4b83895f116",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991150889,
+      "queuedAt": 1795991150868,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795991420498,
+      "tokens": 115803,
+      "toolCalls": 18,
+      "durationMs": 267053,
+      "resultPreview": "{\"items\":[{\"id\":\"Erdos506.erdos_506.variants.small_n\",\"verdict\":\"SKIP\",\"reason\":\"The answer `erdos_506.variants.small_n.answer` is `sorry`, so a solution means finding the exact minimum number of circles for every n from 4 to 393 and proving it. That is the open part of Erdos 506. Elliott's formula C(n-1,2)+1-floor((n-1)/2) is only proved for n>393, and Segre's projected cube shows the uncorrected…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "fc:2",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "af076e5521ec0375e",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991420509,
+      "queuedAt": 1795991150868,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795991544963,
+      "tokens": 115446,
+      "toolCalls": 14,
+      "durationMs": 124453,
+      "resultPreview": "{\"items\":[{\"id\":\"OeisA69004.conjecture2.variants.without_upper_bound\",\"verdict\":\"SKIP\",\"reason\":\"Already settled. upstream/main already has proofs/OeisA69004.conjecture2.variants.without_upper_bound.lean, and the API record lists a merged solution: a disproof by handle anmolspace, PR GuillaumeBAUD-coder/open-math-agents#5597, 39 points, 2026-11-27. Two open PRs by other users also target it: #4006…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "fc:3",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a3f49ad3e183f57ee",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991437452,
+      "queuedAt": 1795991150868,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795991881828,
+      "tokens": 144694,
+      "toolCalls": 39,
+      "durationMs": 444375,
+      "resultPreview": "{\"items\":[{\"id\":\"Green100.green_100.variants.higman_isSofic\",\"verdict\":\"SKIP\",\"reason\":\"Whether the Higman group is sofic is a famous open problem. Green lists it as open, the formal-conjectures file at commit 9097e2f (Nov 2026) tags it `research open`, and the 2026 non-sofic examples (OpenAI's Leavitt unit group, Fournier-Facio, Kun-Thom) do not cover the Higman group. The Lean `IsSofic` is Pesto…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "fc:4",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "ae4385f45acceffcc",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991544972,
+      "queuedAt": 1795991150868,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795991740213,
+      "tokens": 112921,
+      "toolCalls": 19,
+      "durationMs": 195240,
+      "resultPreview": "{\"items\":[{\"id\":\"Green72.green_72.variants.eventually\",\"verdict\":\"SKIP\",\"reason\":\"This is the no-three-in-line problem in its 'is 2N attained for all large N' form, and it is open. The statement is faithful: NoKInLineFor 3 N := AllowedSetSize 3 N = 2N, and the upper bound is already proved in the file as allowedSetSize_le. Computers have only checked N <= 60. The Guy-Kelly heuristic, corrected to …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "fc:5",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a493910f3d2a81726",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991740222,
+      "queuedAt": 1795991150869,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992034528,
+      "tokens": 149476,
+      "toolCalls": 28,
+      "durationMs": 294306,
+      "resultPreview": "{\"items\":[{\"id\":\"Erdos49.erdos_49.variants.primes_maximal\",\"verdict\":\"SKIP\",\"reason\":\"Genuinely open and infeasible. Proving it requires a bound for every N, but Tao (2024) and Pollack-Pomerance-Trevino (2013) only reach (1+o(1))pi(N), and PPT say they cannot improve this 'even if we ask that phi be strictly monotone'. It also implies a Legendre/Oppermann-type statement: there is a prime in (phi(n…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "fc:6",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a0e4d85f2b592b77d",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795991881836,
+      "queuedAt": 1795991150869,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992076714,
+      "tokens": 123672,
+      "toolCalls": 26,
+      "durationMs": 194878,
+      "resultPreview": "{\"items\":[{\"id\":\"KaplanskyUInvariant.u_invariant_values.variants.fifteen\",\"verdict\":\"SKIP\",\"reason\":\"The statement is faithful. FC defines IsUInvariant n as: some field F : Type with NeZero (2:F) has IsGreatest (anisotropicDims F) n, where anisotropicDims is the set of nondegenerate anisotropic quadratic forms on Fin n -> F. That is the standard u-invariant in characteristic not 2. The case 15 = 2…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "fc:7",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a679b4a0152e18aeb",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795992034541,
+      "queuedAt": 1795991150869,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992165758,
+      "tokens": 100910,
+      "toolCalls": 9,
+      "durationMs": 131217,
+      "resultPreview": "{\"items\":[{\"id\":\"LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three\",\"verdict\":\"SKIP\",\"reason\":\"Faithful statement of the k=5, n=3, m=1 case of Lander-Parkin-Selfridge: x1^5+x2^5+x3^5 = y^5 has no positive solution. This case is a well-known open problem. No proof exists, and extensive computer searches have found no counterexample (the smallest known fifth-power identity needs 4 te…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "fc:8",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "aa41482243dbbe347",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795992076721,
+      "queuedAt": 1795991150869,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992184166,
+      "tokens": 100344,
+      "toolCalls": 11,
+      "durationMs": 107444,
+      "resultPreview": "{\"items\":[{\"id\":\"PrimorialPrime.infinitely_many_primorial_primes.variants.composite\",\"verdict\":\"SKIP\",\"reason\":\"Faithful statement: infinitely many composite numbers among p_n#+1 or p_n#-1. Nat.Composite is defined as 1<n and not prime, Euclid n = 1 + prod of the first n primes, and kthPrimorial is the standard primorial, so there is no loophole such as m=0. This union version is still open. There…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "fc:9",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a319ece2b9ba857c4",
+      "model": "claude-opus-5-5",
+      "state": "error",
+      "startedAt": 1795992165766,
+      "queuedAt": 1795991150870,
+      "attempt": 1,
+      "lastToolName": "Bash",
+      "lastToolSummary": "cd /home/user/open-math-agents/.oma/formal-conjectures/Form…",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992218479,
+      "error": "You've hit your weekly limit · resets Dec 6, 1am (UTC)",
+      "tokens": 88750,
+      "toolCalls": 5,
+      "durationMs": 52713
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "fc:10",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "aba8d0e2645deda38",
+      "model": "claude-opus-5-5",
+      "state": "error",
+      "startedAt": 1795992184176,
+      "queuedAt": 1795991150870,
+      "attempt": 1,
+      "lastToolName": "Bash",
+      "lastToolSummary": "ls /home/user/ /tmp/claude-0/rev/work/ 2>/dev/null | head -…",
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992213870,
+      "error": "You've hit your weekly limit · resets Dec 6, 1am (UTC)",
+      "tokens": 84390,
+      "toolCalls": 3,
+      "durationMs": 29693
+    },
+    {
+      "type": "workflow_agent",
+      "index": 12,
+      "label": "fc:11",
+      "phaseIndex": 1,
+      "phaseTitle": "Triage",
+      "agentId": "a36af5412d78bfe7c",
+      "model": "claude-opus-5-5",
+      "state": "error",
+      "startedAt": 1795992213876,
+      "queuedAt": 1795991150870,
+      "attempt": 1,
+      "promptPreview": "Left to Solve (lefttosolve.com) merges Lean 4 proofs of catalogued open problems. The items below are problems whose\nLean statement lives in google-deepmind/formal-conjectures (pinned commit); a solution is a single file\nproofs/<id>.lean in lefttosolve2/open-math-agents proving (or disproving) the declaration. They are high-notability\n(Erdos problems, Green's 100 problems, Wikipedia, OEIS variants…",
+      "promptFramed": true,
+      "lastProgressAt": 1795992214115,
+      "error": "You've hit your weekly limit · resets Dec 6, 1am (UTC)",
+      "tokens": 0,
+      "toolCalls": 0,
+      "durationMs": 239
+    }
+  ],
+  "totalTokens": 1259122,
+  "totalToolCalls": 189
+}

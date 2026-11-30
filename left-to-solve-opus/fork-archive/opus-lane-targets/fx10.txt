@@ -1,0 +1,41 @@
+# FX list 10: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos647.erdos_647.variants.infinite | Erdős Problems | Erdős Problem 647 — infinite
+Erdos329.erdos_329.variants.converse_implication | Erdős Problems | Erdős Problem 329: Maximum Density of Sidon Sets — converse implication
+Erdos94.erdos_94.variants.regular_ngon | Erdős Problems | Erdős Problem 94 — regular ngon
+PrimorialPrime.infinitely_many_primorial_primes | Wikipedia | Infinitude of primorial primes
+PudlakFiniteDomain.sat_no_p_optimal_proof_system | Papers | SAT has no p-optimal proof system
+Erdos982.erdos_982 | Erdős Problems | Erdős Problem 982
+OeisA87455.conjecture | OEIS | Expansion of (1 - x)/(1 - 2 x + 3 x²)
+OeisA34694.conjecture | OEIS | Smallest prime ≡ 1 pmod n
+OeisA239957.conjecture | OEIS | Zhi-Wei Sun's Conjecture (A239957)
+OeisA228624.conjecture_2 | OEIS | Determinant of square/cube sum matrix — conjecture 2
+OeisA167604.conjecture | OEIS | Chua's Euclidean prime sequence
+Erdos242.erdos_242 | Erdős Problems | Erdős Problem 242
+OeisA238902.conjecture_2 | OEIS | Number of integers 0 < k ≤ n such that π(π(k n)) is a square — conjecture 2
+OeisA232194.conjecture_4 | OEIS | Ways to write n = x + y with nx + y and ny - x both prime — conjecture 4
+OeisA212496.conjecture_6 | OEIS | Partial sums of (-1)^(k - Ω(k)) — conjecture 6
+OeisA237348.conjecture_2 | OEIS | Ordered ways to write n = k + m with pₖ + 4 and p_(pₘ) + 4 both prime — conjecture 2
+QuasiperfectNumbers.exists_quasiperfect | Wikipedia | Quasiperfect Numbers Conjecture.
+Irrational.irrational_ln_pi | Wikipedia | Open questions on irrationality of numbers — irrational ln pi
+Firoozbakht.firoozbakht_conjecture | Wikipedia | Firoozbakht's conjecture — firoozbakht conjecture
+Erdos102.erdos_102 | Erdős Problems | Erdős Problem 102
+WrittenOnTheWallII.GraphConjecture199.conjecture199 | Written on the Wall II | Written on the Wall II - Conjecture 199
+RowlandSequence.rowland_generates_all_odd_primes | Wikipedia | Rowland's GCD prime-generating recurrence — rowland generates all odd primes
+Margulis.conjecture_1_1 | arXiv papers | A conjecture by Margulis on matrix groups
+HardyLittlewood.second_hardy_littlewood_conjecture | Wikipedia | First Hardy–Littlewood conjecture — second hardy littlewood conjecture
+Green2.green_2 | Green's 100 Open Problems | Ben Green's Open Problem 2 — green 2
+Erdos930.erdos_930 | Erdős Problems | Erdős Problem 930
+Erdos827.erdos_827 | Erdős Problems | Erdős Problem 827
+Erdos644.erdos_644.parts.ii | Erdős Problems | Erdős Problem 644 — ii
+Erdos454.erdos_454 | Erdős Problems | Erdős Problem 454
+Erdos302.erdos_302.parts.i | Erdős Problems | Erdős Problem 302 — i
+Erdos1171.erdos_1171 | Erdős Problems | Erdős Problem 1171.
+Erdos1003.erdos_1003 | Erdős Problems | Erdős Problem 1003
+Brocard.brocard_conjecture | Wikipedia | Brocard's Conjecture
+MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture | Wikipedia | Montgomery's GUE pair correlation conjecture for zeta zeros
+Erdos727.erdos_727 | Erdős Problems | Erdős Problem 727
+Erdos409.erdos_409.parts.ii | Erdős Problems | Erdős Problem 409 — ii
+Erdos1159.erdos_1159 | Erdős Problems | Erdős Problem 1159
+Erdos773.erdos_773 | Erdős Problems | Erdős Problem 773
+Erdos342.erdos_342.parts.iii | Erdős Problems | Erdős Problem 342 — iii
+Erdos564.erdos_564 | Erdős Problems | Erdős Problem 564

@@ -1,0 +1,5 @@
+Erdos422.erdos_422.variants.well_defined
+Erdos560.erdos_560.variants.conlon_fox_wigderson
+Erdos59.erdos_59.variants.big_o
+Erdos59.erdos_59.variants.c4
+Erdos596.erdos_596.variants.K4_K3_exceptional_iff

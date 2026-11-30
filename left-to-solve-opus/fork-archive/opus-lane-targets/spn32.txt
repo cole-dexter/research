@@ -1,0 +1,6 @@
+oeis-a117351 | statementPR #79683 by romechenko | OEIS A117351: The prime-row, composite-column array is a permutation | : ∃ A : ℕ → ℕ → ℕ, (∀ r c, IsLeast {m | Eligible A r c m} (A r c)) ∧ ∀ m : ℕ, 0 < m → ∃! cell : ℕ × ℕ, A cell.1 cell.2 = m
+arxiv-2504.04478 | statementPR #78883 by romechenko | The v-numbers of powers of the edge ideal of a path | : ∀ (K : Type*) [Field K] (n k : ℕ), 1 ≤ k → k ≤ n / 2 → ∃ d, IsLeast (witnessDegrees (pathIdeal K n ^ k)) d ∧ IsLeast (witnessDegrees (squa
+oeis-a377182 | statementPR #79384 by romechenko | OEIS A377182: Composite numbers in the distinct-remainder sequence | : ∃ a : ℕ → ℕ, Valid a ∧ (∀ b, Valid b → a = b ∨ Earlier a b) ∧ ∀ m : ℕ, 1 < m → ¬ m.Prime → ∃ i : ℕ, a i = m
+oeis-a210465 | statementPR #79158 by SudharsanAnimations | OEIS A210465: an analog of A195871 for primes congruent to 1 mod 3 | : (∀ n : ℕ, 2 ≤ n → nextPrime (a n) = a n + 4 ∨ nextPrime (a n) = a n + 6) ∧ Set.Infinite {n : ℕ | 2 ≤ n ∧ nextPrime (a n) = a n + 4} ∧ Set.
+mo-396997 | statementPR #79383 by petepp2 | The missing Moore graph | : ¬ ∃ G : SimpleGraph (Fin 3250), ∃ _ : DecidableRel G.Adj, G.IsRegularOfDegree 57 ∧ G.diam = 2
+oeis-a265733 | statementPR #79160 by SudharsanAnimations | OEIS A265733: n-digit primes with at least n - 1 digits equal to 1 | : ∀ n : ℕ, 1 ≤ n → r n ≤ r 2

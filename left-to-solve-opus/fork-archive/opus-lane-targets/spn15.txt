@@ -1,0 +1,6 @@
+arxiv-1909.09870 | statementPR #77486 by AkiRA-COM-FP |  | : ∀ (k v e : ℕ) (source target : Fin e → Fin v), 0 < k → 0 < v → v ≤ 8 * k + 8 → (∀ i, source i ≠ target i) → (∀ x, (Finset.univ.filter (fun
+oeis-a343454 | statementPR #78170 by SudharsanAnimations | OEIS A343454: k with k^2 + 2 sopfr(k) and k^2 - 2 sopfr(k) both prime | : (∀ p : ℕ, Special p → IsTerm (3 * p)) ∧ (HypothesisH → Set.Infinite {k : ℕ | ∃ p : ℕ, Special p ∧ k = 3 * p})
+oeis-a326409 | statementPR #78183 by SudharsanAnimations | OEIS A326409: Minesweeper sequence along the Hilbert curve | : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = 4}
+mo-271972 | statementPR #76652 by LordMike | Iriyeh-Shibata equipartition lemma for origin-symmetric convex bodies in R^3 | : ∀ K : Set (EuclideanSpace ℝ (Fin 3)), Convex ℝ K → IsCompact K → (interior K).Nonempty → (∀ x ∈ K, -x ∈ K) → ∃ n : Fin 3 → EuclideanSpace 
+oeis-a045911 | statementPR #78300 by gaudinfrederic | A045911: neither a cube nor a cube plus a prime | : {n : ℕ | ¬ IsCube n ∧ ¬ CubePlusPrime n}.Finite
+oeis-a344427 | statementPR #77422 by SudharsanAnimations | OEIS A344427: Iterating the Riemann zeta function from a point beyond its fixed point | : ∀ α : ℝ, 1 < α → zetaR α = α → ∀ s0 : ℝ, α < s0 → StrictMono (fun n : ℕ => orbit s0 (2 * n)) ∧ StrictAnti (fun n : ℕ => orbit s0 (2 * n + 

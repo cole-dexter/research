@@ -1,0 +1,10 @@
+# RJ list 2: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+erdos-870 | rejected rivals: 15289:joshuadc11@2026-11-28T00:08
+mo-376929 | rejected rivals: 80431:Genbox@2026-11-29T10:06 79977:Genbox@2026-11-29T09:59
+oeis-a237659 | rejected rivals: 27422:darealpandaboi@2026-11-28T11:08
+arxiv-2306.14550 | rejected rivals: 58282:marcusbuffett@2026-11-29T03:33
+wp-polignac-s-conjecture | rejected rivals: 15508:joshuadc11@2026-11-28T00:14
+oeis-a383244 | rejected rivals: 27639:darealpandaboi@2026-11-28T11:16
+oeis-a236509 | rejected rivals: 44203:chmillera-hub@2026-11-28T21:53
+oeis-a145231 | rejected rivals: 22378:divmxnd0x@2026-11-28T07:15
+erdos-172 | rejected rivals: 14999:joshuadc11@2026-11-28T00:01

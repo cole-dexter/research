@@ -1,0 +1,6 @@
+oeis-a105974 | statementPR #75952 by asefal | OEIS A105974: (A001035(n) - 1)/2, posets on n labeled elements, eventually periodic modulo | : ∀ m : ℕ, 1 ≤ m → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → a (n + periodLength m) ≡ a n [MOD m]
+oeis-a355885 | statementPR #77907 by SudharsanAnimations | OEIS A355885: Smallest odd k with k + 2^m a de Polignac number for m = 1..n | : (∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, Good n k) ∧ ∃ K N : ℕ, ∀ n : ℕ, N ≤ n → a n = K
+oeis-a282175 | statementPR #76160 by R-Dson | A282175: two products of n distinct primes at distance 2^n | : ∀ n : ℕ, 0 < n → 0 < a n
+oeis-a053289 | statementPR #78098 by gaudinfrederic | A053289: first differences of consecutive perfect powers | : ∀ k : ℕ, 1 ≤ k → (sol k).Finite
+oeis-a344448 | statementPR #77898 by SudharsanAnimations | OEIS A344448: primes p with p^(2*3^k) + p^(3^k) + 1 prime | : ∀ k : ℕ, (column k).Infinite
+oeis-a268343 | statementPR #76081 by SudharsanAnimations | OEIS A268343: hermit primes have relative density 1/4 among the primes | : Filter.Tendsto (fun x : ℕ => (hermitCount x : ℝ) / (Nat.primeCounting x : ℝ)) Filter.atTop (nhds (1 / 4))

@@ -1,0 +1,15 @@
+oeis-a240886
+oeis-a048820
+wpc-jones-unknot
+oeis-a099118
+oeis-a209253
+oeis-a055185
+oeis-a365059
+oeis-a210533
+oeis-a257497
+oeis-a375824
+oeis-a397263
+oeis-a387682
+oeis-a333398
+arxiv-2007.06066
+oeis-a258020

@@ -1,0 +1,5 @@
+oeis-a292389 | statementPR #81847 by romechenko | OEIS A292389: Infinitely many 2s among greedy partial XOR sums | : ∃ a : ℕ → ℕ, FollowsRule a ∧ Set.Infinite {n : ℕ | partialXor a (n + 1) = 2}
+oeis-a256557 | statementPR #81615 by SudharsanAnimations | OEIS A256557: a(n) = A166133(n)^2 - 1 | : (∀ k : ℕ, (cand (tab k)).Nonempty) ∧ (∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m ^ 2 - 1)
+mo-222059 | statementPR #81989 by marcusbuffett | Misere nim variant | : (∀ p : Multiset ℕ, Lose p ↔ nimSum p = 0) ∧ (∀ p : Multiset ℕ, MLose p ↔ if ∀ a ∈ p, a ≤ 1 then Odd (p.count 1) else nimSum p = 0)
+oeis-a234515 | statementPR #81467 by faddat | A234515: natural numbers n sorted by decreasing k(n) = log_n(sigma(n)) | : ∀ m n : ℕ, 0 < m → 0 < n → k m = k n → m = n
+oeis-a275022 | statementPR #81466 by romechenko | OEIS A275022: Prime pairs at distance six after greedy deletions | : Set.Infinite terms ∧ Summable (terms.indicator fun p : ℕ => (1 : ℝ) / p)

@@ -86,6 +86,8 @@ For every positive order and odd positive exponent, a shift followed by a revers
 
 - **Ternary finite exclusions, A402459.** The checked test rules out lengths 129–167 and every odd length 169–255. One candidate survives 29 digit places at length 144 and another survives 34 at length 168. Neither supplies a full solution. [Research PR #9](https://github.com/cole-dexter/research/pull/9) · [Lean](https://github.com/cole-dexter/research/blob/c48c7912c4645965b00b1efdfe5b308f113beb63/proofs/OEIS-A402459-ternary-finite-range.lean) · [Verification note](https://github.com/cole-dexter/research/blob/c48c7912c4645965b00b1efdfe5b308f113beb63/notes/OEIS-A402459-ternary-finite-range.md)
 
+- **Left to Solve campaign archive (Opus 5.5 lane, 29-30 Nov 2026).** All proofs, statements, skeletons, findings (misstated, known and lost-race calls), lane reports, workflow results and tools from the campaign, together with the forecast for the 43 merged proofs awaiting maintainer review. No open problem had been confirmed solved at archive time. [Archive index](left-to-solve-opus/ARCHIVE.md) · [Review audit](left-to-solve-opus/REVIEW_AUDIT.md)
+
 ## Left to Solve credit
 
 The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. For new work we identify the original statement and official assignment before proof development, and link accepted submissions to their public credit records.

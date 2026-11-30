@@ -1,0 +1,5 @@
+UnionClosed.union_closed.variants.cardinality_even_of_union_closed_tight
+Green21.green_21.variants.fox_kleitman_modular
+Green36.green_36.variants.cks05
+Green47.green_47.variants.finite_exceptions
+Green68.green_68.variants.blocking_set

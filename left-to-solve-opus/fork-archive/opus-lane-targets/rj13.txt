@@ -1,0 +1,10 @@
+# RJ list 13: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a217620 | rejected rivals: 15423:cjchaffin@2026-11-28T00:12
+opg-pentagon-problem | rejected rivals: 14908:joshuadc11@2026-11-27T23:58
+oeis-a243755 | rejected rivals: 8681:darealpandaboi@2026-11-27T16:31
+arxiv-2107.09726 | rejected rivals: 91191:max-otc@2026-11-29T12:53
+oeis-a032450 | rejected rivals: 15509:Dugongue@2026-11-28T00:14
+opg-partitioning-edge-connectivity | rejected rivals: 4608:ali-hamdan-007@2026-11-27T09:16
+opg-ramsey-properties-of-cayley-graphs | rejected rivals: 16117:joshuadc11@2026-11-28T00:34
+oeis-a035064 | rejected rivals: 2905:Nealanio@2026-11-27T04:22
+opg-cores-of-cayley-graphs | rejected rivals: 15661:joshuadc11@2026-11-28T00:18

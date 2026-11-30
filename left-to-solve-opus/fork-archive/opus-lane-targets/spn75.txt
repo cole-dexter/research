@@ -1,0 +1,5 @@
+mo-408357 | statementPR #81894 by Aryan-Poonacha | Join of two projections as a sum of orthogonal projections | : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (P Q : H →L[ℂ] H), IsStarProjection P → IsStarProjection Q →
+oeis-a238267 | statementPR #81620 by SudharsanAnimations | OEIS A238267: numbers with exactly n representations as 2^k1 p1^k2 + 2^k3 p2^k4 | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, ways m = n
+oeis-a335654 | statementPR #81995 by SudharsanAnimations | OEIS A335654: divisor sets whose Pythagorean quadruples use exactly the first k divisors | : (∀ m : ℕ, InSeq m → 72 ∣ m) ∧ ∀ m k : ℕ, 0 < m → Good m k → k = m.divisors.card - 4 ∨ k = m.divisors.card - 5
+mo-203435 | statementPR #81485 by Genbox | Infinitely many solutions of x^2 = 4 + 8 y^2 + 13 z^2 | : Set.Infinite {p : ℕ × ℕ × ℕ | 0 < p.1 ∧ 0 < p.2.1 ∧ p.2.1 = p.2.2 ∧ p.1 ^ 2 = 4 + 8 * p.2.1 ^ 2 + 13 * p.2.2 ^ 2}
+oeis-a322944 | statementPR #81552 by romechenko | OEIS A322944: Negative simple roots of a recursively defined polynomial family | : ∀ (n : ℕ) (z : ℂ), (poly n).eval z = 0 → z.im = 0 ∧ z.re < 0 ∧ (poly n).derivative.eval z ≠ 0

@@ -1,0 +1,10 @@
+# RJ list 5: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a248125 | rejected rivals: 28265:azmiozgen@2026-11-28T11:37
+arxiv-2010.01511 | rejected rivals: 66919:marcusbuffett@2026-11-29T06:06 66896:marcusbuffett@2026-11-29T06:05
+erdos-1181 | rejected rivals: 14899:joshuadc11@2026-11-27T23:58
+oeis-a245852 | rejected rivals: 32128:darealpandaboi@2026-11-28T14:17
+wp-do-any-odd-weird-numbers-exist | rejected rivals: 18842:mwhuss@2026-11-28T03:21
+oeis-a334353 | rejected rivals: 45095:Mingjaam@2026-11-28T22:24
+oeis-a230227 | rejected rivals: 29832:azmiozgen@2026-11-28T12:47
+wp-dittert-conjecture | rejected rivals: 16024:joshuadc11@2026-11-28T00:29
+oeis-a103673 | rejected rivals: 16082:EmircanEsen@2026-11-28T00:32

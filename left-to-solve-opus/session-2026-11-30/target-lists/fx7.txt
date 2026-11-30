@@ -1,0 +1,41 @@
+# FX list 7: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos1167.erdos_1167.variants.r_eq_two | Erdős Problems | r = 2 case.
+Erdos457.erdos_457.variants.one_sub | Erdős Problems | Erdős Problem 457 — one sub
+Erdos897.erdos_897.variants.parts.ii | Erdős Problems | Erdős Problem 897 — ii
+PudlakFiniteDomain.up_no_complete_language | Papers | UP has no complete language
+SmithNumber.infinite_smith_brothers | Wikipedia | McDaniel's Theorem on Smith Numbers and the Smith Brothers Problem
+WallSunSun.infinite_isWallSunSunPrime_of_disc_eq | Wikipedia | Infinitude of Wall–Sun–Sun primes — infinite isWallSunSunPrime of disc eq
+OeisA92243.conjecture2 | OEIS | Tug of war score between prime gap increases and decreases — conjecture2
+OeisA38771.conjecture2 | OEIS | Smallest composite c such that primorial(n) + c is prime — conjecture2
+OeisA242174.conjecture_1 | OEIS | Least primitive prime divisor of the Franel numbers of order 4 — conjecture 1
+OeisA229969.conjecture_1 | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 1
+OeisA17666.conjecture | OEIS | Denominator of sum of reciprocals of divisors
+OeisA102847.conjecture | OEIS | a(0) = 1, a(n) = a(n-1)a(n-1) + 2
+OeisA253187.conjecture_2 | OEIS | Representations of n as the sum of two pentagonal and a generalized decagonal number — con
+OeisA2326.conjecture1 | OEIS | Multiplicative order of 2 mod 2n+1 — conjecture1
+OeisA217785.conjecture_1 | OEIS | Smallest integer s > n such that 1 + 2s + 3s² + … + n sⁿ⁻¹ is prime — conjecture 1
+OeisA38098.conjecture2 | OEIS | Number of primes < n³ — conjecture2
+RegularPrimes.regularprime_conjecture | Wikipedia | Infinite Regular Primes — regularprime conjecture
+JugglerConjecture.juggler_conjecture | Wikipedia | Juggler conjecture
+Green14.W_3_21_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 21 eq
+Erdos1073.erdos_1073 | Erdős Problems | Erdős Problem 1073
+AgohGiuga.agoh_giuga | Wikipedia | Agoh-Giuga conjecture — agoh giuga
+Schanuel.schanuel_conjecture | Wikipedia | Schanuel's Conjecture
+Mathoverflow21003.mathoverflow_21003 | MathOverflow | Mathoverflow 21003
+Homogeneous.countablyMonolithicSpace_card_lt | Papers | Conjectures around homogeneous topological spaces — countablyMonolithicSpace card lt
+Green28.green_28 | Green's 100 Open Problems | Green's Open Problem 28
+Erdos943.erdos_943 | Erdős Problems | Erdős Problem 943
+Erdos830.erdos_830.parts.ii | Erdős Problems | Erdos Problem 830, Part 2
+Erdos667.erdos_667 | Erdős Problems | Erdős Problem 667
+Erdos456.erdos_456.parts.iii | Erdős Problems | Erdős Problem 456 — iii
+Erdos322.erdos_322 | Erdős Problems | Erdős Problem 322
+Erdos1178.erdos_1178 | Erdős Problems | Erdős Problem 1178
+Erdos1053.erdos_1053 | Erdős Problems | Erdős Problem 1053
+Bugeaud01.problem_10_3 | Books | Bugeaud Collection of Conjectures and Open Questions: Fractional Parts of Powers — problem
+SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture | Wikipedia | Tournament Anti-Sidorenko (TAS) Trees Conjecture.
+Erdos739.erdos_739 | Erdős Problems | Erdős Problem 739
+Erdos417.erdos_417.parts.ii | Erdős Problems | Erdős Problem 417 — ii
+Erdos1174.erdos_1174.parts.ii | Erdős Problems | Erdős Problem 1174, part (ii)
+Erdos931.erdos_931 | Erdős Problems | Erdős Problem 931
+Erdos545.erdos_545 | Erdős Problems | Erdős Problem 545
+Erdos712.erdos_712 | Erdős Problems | Erdős Problem 712

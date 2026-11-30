@@ -1,0 +1,5 @@
+oeis-a296344 | statementPR #82003 by SudharsanAnimations | OEIS A296344: spoke of the hexagonal spiral A274820 with slope 60 degrees | : ∀ m : ℕ, ∃! i : ℕ, (pos i).1 = 0 ∧ a i = m
+oeis-a238856 | statementPR #81622 by SudharsanAnimations | OEIS A238856: digits of the largest right-truncatable reversible prime in base n | : ∃ B : ℕ, ∀ b : ℕ, 2 ≤ b → ∀ n : ℕ, IsRTR b n → (Nat.digits b n).length ≤ B
+oeis-a337015 | statementPR #82009 by SudharsanAnimations | OEIS A337015: transitive subgroups of S_n, counting conjugates as distinct | : (∀ n : ℕ, n.Prime → ((n : ℝ) - 1) / 2 < Real.log ((A005432 n : ℝ) / (a n : ℝ))) ∧ (∀ n : ℕ, 1 < n → ¬ n.Prime → Real.log ((A005432 n : ℝ) 
+oeis-a234519 | statementPR #81490 by faddat | A234519: natural numbers n sorted by decreasing k(n) = sigma(n)^(1/n) | : ∀ m n : ℕ, 0 < m → 0 < n → k m = k n → m = n
+mo-232317 | statementPR #81921 by jarrettbranch | An elementary inequality for a recursive double sequence | : ∀ (k n : ℕ) (m : Fin k → ℕ), 1 ≤ k → 1 ≤ n → (∀ i, 1 ≤ m i) → σ n (∑ i, m i) ≤ ∑ i, σ (n - 1) (m i) + Finset.univ.sup m

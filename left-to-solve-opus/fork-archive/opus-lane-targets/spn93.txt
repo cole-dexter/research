@@ -1,0 +1,5 @@
+mo-95362 | statementPR #81539 by marcusbuffett | Joined cubic Bézier curves are not one Bézier curve of degree 3n | : ¬ ∀ n : ℕ, 1 ≤ n → ∀ p : ℕ → ℕ → ℝ × ℝ, (∀ i, i + 1 < n → p i 3 = p (i + 1) 0) → ∃ q : ℕ → ℝ × ℝ, (fun t : ℝ => ∑ k ∈ Finset.range (3 * n 
+arxiv-2008.13232 | statementPR #81919 by AkiRA-COM-FP |  | : ∀ α : List ℕ, α ≠ [] → (∀ a ∈ α, 0 < a) → HasCenteredChains α
+mo-302661 | statementPR #81845 by Genbox | Factoring n = pq with p = a^2 + b^2 and q = 2ab + 1 | : ∀ p q a b : ℕ, p.Prime → q.Prime → p = a ^ 2 + b ^ 2 → q = 2 * a * b + 1 → p + q = (a + b) ^ 2 + 1 ∧ (p : ℤ) - q + 1 = ((a : ℤ) - b) ^ 2 ∧
+oeis-a325142 | statementPR #82084 by gaudinfrederic | A325142: the centered Goldbach partition of `2n` | : ∀ n : ℕ, 2 ≤ n → ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime
+oeis-a282529 | statementPR #82082 by romechenko | OEIS A282529: Irrationality, transcendence, and decimal normality of a factorial product | : Irrational value ∧ Transcendental ℚ value ∧ DecimalNormal value

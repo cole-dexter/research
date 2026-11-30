@@ -1,0 +1,10 @@
+# RJ list 20: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+wp-catalan-dickson-conjecture-on-aliquot-sequences | rejected rivals: 2292:ihateSAS@2026-11-27T03:26
+erdos-84 | rejected rivals: 15229:joshuadc11@2026-11-28T00:07
+oeis-a240945 | rejected rivals: 30970:darealpandaboi@2026-11-28T13:36
+wp-vizing-s-conjecture-on-the-domination-number-of-cartesian-products-of-graphs | rejected rivals: 15807:joshuadc11@2026-11-28T00:22
+oeis-a248568 | rejected rivals: 28430:azmiozgen@2026-11-28T11:44
+mo-415868 | rejected rivals: 92123:Genbox@2026-11-29T13:08
+oeis-a002620 | rejected rivals: 15609:jagraj28@2026-11-28T00:17
+erdos-169 | rejected rivals: 14878:joshuadc11@2026-11-27T23:56
+oeis-a236128 | rejected rivals: 30382:darealpandaboi@2026-11-28T13:10

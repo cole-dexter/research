@@ -1,0 +1,5 @@
+Erdos912.erdos_912.variants.tao
+Erdos917.erdos_917.variants.three_dvd
+Erdos977.erdos_977.variants.factorial
+Bugeaud06.problem_10_6_variant_1
+MathOverflow434111.restricted_prime_number_theorem.variants.even_subsequence

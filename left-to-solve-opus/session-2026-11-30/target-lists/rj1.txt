@@ -1,0 +1,10 @@
+# RJ list 1: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+wp-new-mersenne-conjecture | rejected rivals: 15562:joshuadc11@2026-11-28T00:16
+oeis-a046061 | rejected rivals: 28549:darealpandaboi@2026-11-28T11:50
+oeis-a074766 | rejected rivals: 14025:unserus@2026-11-27T23:11
+oeis-a229835 | rejected rivals: 27553:azmiozgen@2026-11-28T11:13
+oeis-a019434 | rejected rivals: 15617:jagraj28@2026-11-28T00:17
+arxiv-2304.06050 | rejected rivals: 88898:marcusbuffett@2026-11-29T12:14 88875:marcusbuffett@2026-11-29T12:13
+erdos-1117 | rejected rivals: 14947:joshuadc11@2026-11-27T23:59
+oeis-a046052 | rejected rivals: 34228:tczyzycki@2026-11-28T15:33
+oeis-a014689 | rejected rivals: 16277:jagraj28@2026-11-28T00:42

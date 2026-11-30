@@ -1,0 +1,15 @@
+oeis-a082607
+oeis-a208059
+oeis-a015134
+oeis-a333111
+oeis-a127789
+oeis-a055179
+oeis-a067992
+oeis-a349459
+oeis-a007063
+oeis-a358093
+oeis-a360921
+oeis-a081319
+oeis-a362460
+oeis-a291775
+arxiv-1805.05736

@@ -1,0 +1,6 @@
+oeis-a351261 | statementPR #78190 by SudharsanAnimations | OEIS A351261: largest term on the arithmetic-derivative path to 0 | : ∀ C : ℝ, ∃ x : ℕ, 1 ≤ x ∧ ReachesZero x ∧ C * (x : ℝ) < (pathMax x : ℝ)
+oeis-a246055 | statementPR #76323 by SudharsanAnimations | OEIS A246055: Mean-median map (Shultz-Shiflett strong terminating conjecture) | : ∀ x : ℝ, ∃ N : ℕ, ∀ k : ℕ, N ≤ k → median (terms x k) = median (terms x N)
+oeis-a078720 | statementPR #78295 by gaudinfrederic | A078720: ratio of even to odd terms in the Collatz trajectory to 1 | : ∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, Nat.iterate f t n = 1
+oeis-a268483 | statementPR #76080 by SudharsanAnimations | OEIS A268483: infinitely many primes where balanced evil and odious prime counts tie | : Set.Infinite {p : ℕ | p.Prime ∧ evilCount p = odiousCount p}
+mo-508896 | statementPR #77842 by jarrettbranch | Fermat pseudoprimes of the form pq | : ∀ a : ℕ, 1 < a → ∃ P : ℕ, ∀ p : ℕ, p.Prime → P < p → ∃ q : ℕ, q.Prime ∧ q ≠ p ∧ a ^ (p * q - 1) ≡ 1 [MOD p * q]
+oeis-a346979 | statementPR #77899 by SudharsanAnimations | OEIS A346979: count of the prime decimal descendants of n | : (∀ n : ℕ, a n ≤ 83) ∧ Filter.Tendsto (fun N : ℕ => (Set.ncard {k : ℕ | k ≤ N ∧ a k = 0} : ℝ) / (N : ℝ)) Filter.atTop (nhds 1)

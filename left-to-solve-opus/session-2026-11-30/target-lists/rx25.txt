@@ -1,0 +1,21 @@
+# RX list 25: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2107.02037 | blocking-only-steps: 110328:deepqntm
+arxiv-2310.05248 | blocking-only-steps: 124039:Corcholog
+arxiv-2512.10676 | blocking-only-steps: 119704:pmaster
+arxiv-2610.22875 | blocking-only-steps: 112871:Corcholog
+mo-121687 | blocking-only-steps: 110491:UlteriorAI
+mo-151173 | blocking-only-steps: 112141:masmt555 112141:masmt555
+mo-198423 | blocking-only-steps: 124834:UlteriorAI
+mo-250504 | blocking-only-steps: 89772:julianibarz 89767:julianibarz
+mo-316208 | blocking-only-steps: 123135:marbin2050
+mo-347914 | blocking-only-steps: 105992:ptc-prover-bot 105944:ptc-prover-bot
+mo-385398 | blocking-only-steps: 114886:KoaOkano
+mo-472583 | blocking-only-steps: 113145:UlteriorAI
+mo-508919 | blocking-only-steps: 111022:dotneet
+mo-55737 | blocking-only-steps: 113360:perturbedmuffin
+mse-23945 | blocking-only-steps: 120736:LordMike 120692:LordMike
+opg-almost-all-non-hamiltonian-3-regular-graphs-are-1-connected | blocking-only-steps: 115970:dogaozden 117949:IgorReszczynski
+opg-hoand-reed-conjecture | blocking-only-steps: 116013:DevinWatson
+opg-small-universal-point-sets-for-planar-graphs | blocking-only-steps: 116465:dogaozden
+wp-connellys-blooming-conjecture | blocking-only-steps: 120596:perturbedmuffin
+wpc-graph-isomorphism-in-p | blocking-only-steps: 120422:lukmon15 124608:lukmon15 124586:lukmon15 124585:lukmon15

@@ -1,0 +1,21 @@
+# RX list 4: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-1806.07720 | blocking-only-steps: 124147:pmaster
+arxiv-2203.16658 | blocking-only-steps: 116446:ehsanmok 116115:shunendo181-boop
+arxiv-2403.17783 | blocking-only-steps: 118531:dogaozden
+arxiv-2603.08510 | blocking-only-steps: 113903:DevinWatson
+arxiv-2611.31067 | blocking-only-steps: 113189:DevinWatson
+mo-138069 | blocking-only-steps: 113627:UlteriorAI
+mo-17058 | blocking-only-steps: 101889:dogaozden 101870:dogaozden
+mo-206188 | blocking-only-steps: 114917:LordMike 114799:LordMike
+mo-266531 | blocking-only-steps: 111811:UlteriorAI
+mo-324865 | blocking-only-steps: 120034:AndrewG179
+mo-363834 | blocking-only-steps: 113172:DevinWatson 124539:marbin2050
+mo-415812 | blocking-only-steps: 110557:csjune 110765:ehsanmok
+mo-480766 | blocking-only-steps: 123329:advancedsuperintelligence
+mo-513120 | blocking-only-steps: 112752:masmt555
+mo-87393 | blocking-only-steps: 116524:dogaozden 117874:IgorReszczynski
+mse-4571438 | blocking-only-steps: 120959:LordMike 120758:LordMike
+opg-do-any-three-longest-paths-in-a-connected-graph-have-a-vertex-in-common | blocking-only-steps: 116681:DevinWatson 120222:Katsurado
+opg-mapping-planar-graphs-to-odd-cycles | blocking-only-steps: 115722:DevinWatson
+opg-the-borodin-kostochka-conjecture | blocking-only-steps: 113764:DevinWatson
+wp-find-the-value-of-the-de-bruijn-newman-constant | blocking-only-steps: 93890:mucoucah

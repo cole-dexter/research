@@ -1,0 +1,9 @@
+arxiv-2005.03619 | statementPR #82982 by jarrettbranch | Nonnegativity of a `q`-series related to distinct and odd partitions | : ∀ k : ℕ, 1 ≤ k → ∀ m : ℕ, 0 ≤ coeff m (E m * S k m)
+mse-5129856 | statementPR #83074 by Genbox | Exact collision count for a one-column random Toeplitz matrix | : ∀ h : ℕ, count h = 2^h * 2 + 2
+mo-260690 | statementPR #82666 by marcusbuffett | Cancellation of primitive sets in the restricted power monoid of `ℕ` | : (∀ A : Finset ℕ, IsPrimitive A → ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ B ≠ C ∧ A + B = A + C) ∧ ¬ (∀ A : Finset ℕ, IsPrimitive
+oeis-a271865 | statementPR #83034 by romechenko | OEIS A271865: Permutation defined by successive reversals | : Function.Injective term ∧ Set.range term = {k : ℕ | 0 < k}
+mo-189219 | statementPR #83544 by Aryan-Poonacha | Non-representable irreducible matroid of rank at least 5? | : ∃ (n : ℕ) (M : Matroid (Fin n)), M.E = Set.univ ∧ (∃ B : Finset (Fin n), 5 ≤ B.card ∧ M.Indep (B : Set (Fin n))) ∧ (¬ ∃ S : Finset (Fin n)
+oeis-a354087 | statementPR #83724 by SudharsanAnimations | OEIS A354087: EKG-like sequence with a single common 1-bit | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+mo-450305 | statementPR #82636 by Genbox | Supremum of |cos(2 p pi x) - cos(2 q pi x)| on [0,1] | : ∀ p q : ℕ, Odd (p + q) → sSup ((fun x : ℝ => |Real.cos (2 * p * Real.pi * x) - Real.cos (2 * q * Real.pi * x)|) '' Set.Icc (0 : ℝ) 1) = 2
+mo-95652 | statementPR #83662 by mushfique-dgist |  | : IsDedekindDomain curve.CoordinateRing ∧ Infinite (ClassGroup curve.CoordinateRing)
+mo-141051 | statementPR #82907 by max-otc |  | : ∀ (p : ℕ), 0 < p → ∀ (α β : ℝ) (S : Mat p), ((p : ℝ) - 1) / 2 < α → 0 < β → S.PosDef → ∀ (μ : Measure (PD p)), IsProbabilityMeasure μ → Ma

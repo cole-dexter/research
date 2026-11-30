@@ -1,0 +1,5 @@
+LamLitt.lam_litt.variants.integrality_implies_algebraicity
+PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow
+SerreUniformity.serre_uniformity.variants.bound_37
+SymbolLengthMilnorKTheory.symbol_length_problem.variants.bounded
+SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast

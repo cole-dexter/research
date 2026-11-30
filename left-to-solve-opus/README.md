@@ -26,3 +26,6 @@ here in proofs/<id>.lean with a note in notes/<id>.md, and listed in STATUS.md.
 - tools/lean.sh: run a Lean command holding one of 3 CPU slots.
 - tools/open_prs_scan.py: list every open upstream PR via date-sliced search.
 - tools/feat.py, tools/show.py: candidate triage helpers.
+
+## Archive
+Everything produced by the lane on 29-30 Nov 2026, the fork branches, lane reports, workflow results, ledgers and tools, is collected in [ARCHIVE.md](ARCHIVE.md).

@@ -1,0 +1,6 @@
+oeis-a342701 | statementPR #78178 by SudharsanAnimations | OEIS A342701: second smallest k with phi(n+k) = phi(k) | : Dickson → ∀ n : ℕ, 0 < n → Even n → ∃ k₁ k₂ : ℕ, 0 < k₁ ∧ k₁ < k₂ ∧ Nat.totient (n + k₁) = Nat.totient k₁ ∧ Nat.totient (n + k₂) = Nat.tot
+arxiv-2610.34772 | statementPR #76286 by AkiRA-COM-FP |  | : ∀ (μ : YoungDiagram) (k : ℕ), 0 < k → let n
+oeis-a058047 | statementPR #78290 by gaudinfrederic | A058047: primes whose generalized Collatz sequences cycle through 1 | : ∀ p ∈ ({3, 5, 7, 29, 41, 79} : Finset ℕ), ∀ N : ℕ, 2 ≤ N → ∃ k : ℕ, Nat.iterate (gc p) k N = 1
+oeis-a297574 | statementPR #77358 by SudharsanAnimations | OEIS A297574: Sun's congruence conjecture for Lucas sequences u(m) ≡ u(n) (mod m n) | : ∀ A B : ℤ, A ^ 2 ≠ 4 * B → ∀ n : ℕ, 0 < n → Set.Infinite {m : ℕ | 0 < m ∧ u A B m ≡ u A B n [ZMOD ((m : ℤ) * n)]} ∧ Set.Infinite {m : ℕ | 
+mo-511070 | statementPR #77829 by jarrettbranch | A prime in every interval (x - 2e^{-γ}(ln x)^2, x] | : ∀ x : ℝ, 2 ≤ x → ∃ p : ℕ, p.Prime ∧ x - 2 * Real.exp (-Real.eulerMascheroniConstant) * Real.log x ^ 2 < p ∧ (p : ℝ) ≤ x
+oeis-a354950 | statementPR #78171 by SudharsanAnimations | OEIS A354950: squarefree twin-prime averages with largest prime divisor prime(n) | : ∃ c : ℝ, Filter.Tendsto (fun n : ℕ => Real.log (a n) / (n * Real.log n)) Filter.atTop (nhds c) ∧ (0.13 : ℝ) ≤ c ∧ c < 0.14

@@ -1,0 +1,5 @@
+Erdos597.erdos_597.variants.finite
+Erdos626.erdos_626.variants.h_even_conjecture
+Erdos626.erdos_626.variants.h_odd_conjecture
+Erdos654.erdos_654.variants.general_position
+Erdos733.erdos_733.variants.limit_exists

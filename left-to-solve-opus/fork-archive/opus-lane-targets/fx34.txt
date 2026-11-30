@@ -1,0 +1,40 @@
+# FX list 34: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos918.erdos_918.variants.all_subgraphs.parts.ii | Erdős Problems | Erdős Problem 918 — ii
+Erdos218.erdos_218.variants.le | Erdős Problems | Erdős Problem 218
+WolstenholmePrime.wolstenholme_prime_infinite | Wikipedia | Wolstenholme Prime — wolstenholme prime infinite
+DeGiorgi.DeGiorgi_four | Papers | De Giorgi's conjecture — DeGiorgi four
+EquationalTheories_677_255.Finite.Equation677_implies_Equation255 | Other | Equational Theories, Problem 8.1.
+Erdos398.erdos_398 | Erdős Problems | Brocard's Problem
+OeisA67599.conjecture | OEIS | Decimal encoding of the prime factorization of n
+OeisA255916.conjecture_1 | OEIS | Representations of n as a sum of generalized heptagonal, octagonal, and nonagonal numbers 
+OeisA233549.conjecture_1 | OEIS | Number of ways to write n = p + q (q > 0) with p and (φ(p)φ(q))⁴ + 1 prime — conjecture 1
+OeisA2.density_one | OEIS | Density of ones in the Kolakoski sequence
+OeisA109909.conjecture | OEIS | Conjectures associated with A109909
+OeisA262880.conjecture_2 | OEIS | Sums of a triangular number and three weighted cubes — conjecture 2
+OeisA234246.conjecture_3 | OEIS | Number of integers 0 < k < n such that k φ(n - k) + 1 is a square — conjecture 3
+OeisA219791.conjecture_1 | OEIS | Partitions of n into x + y with (xy)² + 1 prime — conjecture 1
+OeisA1146.conjecture | OEIS | a(n) = 2^(2ⁿ)
+SteinerSystems.large_steiner_systems | Wikipedia | Steiner Systems
+Mahler32.mahler_conjecture | Wikipedia | Mahler's 3/2 Problem
+Green40.green_40 | Green's 100 Open Problems | Ben Green's Open Problem 40
+Erdos538.erdos_538 | Erdős Problems | Erdős Problem 538
+Buchi.buchi_problem | Wikipedia | Büchi's problem
+SquarePacking.least_eleven_square_packing_in_square | Wikipedia | Packing — least eleven square packing in square
+NowhereDenseSpectralSet.exists_nowhereDense_spectralSet | arXiv papers | Spectral sets and weak tiling — exists nowhereDense spectralSet
+Kourovka.1.40.kourovka_1_40 | Kourovka Notebook | Conjecture 1.40
+Green58.green_58 | Green's 100 Open Problems | Ben Green's Open Problem 58
+Erdos976.erdos_976.parts.i | Erdős Problems | Erdős Problem 976 — i
+Erdos855.erdos_855 | Erdős Problems | Erdős Problem 855
+Erdos714.erdos_714 | Erdős Problems | Erdős Problem 714
+Erdos513.erdos_513 | Erdős Problems | Erdős Problem 513
+Erdos376.erdos_376 | Erdős Problems | Erdős Problem 376
+Erdos153.erdos_153 | Erdős Problems | Erdős Problem 153
+Erdos1074.erdos_1074.parts.iv | Erdős Problems | Erdős Problem 1074 — iv
+ChebyshevBias.rubinstein_sarnak_unconditional_chebyshev_bias | Wikipedia | Chebyshev's bias — rubinstein sarnak unconditional chebyshev bias
+ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i | Wikipedia | Artin's Conjecture on Primitive Roots
+Erdos890.erdos_890.parts.a | Erdős Problems | Erdős Problem 890 — a
+Erdos568.erdos_568 | Erdős Problems | Erdős Problem 568
+Erdos217.erdos_217 | Erdős Problems | Erdős Problem 217
+Arxiv.math.0110202.banach_mazur_rotation_problem | arXiv papers | Banach-Mazur Rotation Problem
+Erdos12.erdos_12.parts.iii | Erdős Problems | Erdős Problem 12 — iii
+Erdos104.erdos_104 | Erdős Problems | Erdős Problem 104

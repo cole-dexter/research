@@ -1,0 +1,4 @@
+oeis-a053168 | statementPR #84187 by max-otc | OEIS A053168 | : a 4 = 1 ∧ a 5 = 6 ∧ a 6 = 6 ∧ a 7 = 22 ∧ a 8 = 40 ∧ a 9 = 100 ∧ a 10 = 200 ∧ a 11 = 452 ∧ a 12 = 936 ∧ a 13 = 2016
+oeis-a003440 | statementPR #84257 by max-otc | OEIS A003440 | : True
+oeis-a202150 | statementPR #84237 by max-otc | OEIS A202150 | : ∀ n : ℕ, a n = (if n = 7 then 3 else if n = 3 ∨ n = 5 then -1 else 1)
+mo-468076 | statementPR #84748 by marcusbuffett |  | : (∀ c, IsLimitValue c → c ∈ Set.Icc (0 : ℝ) 1) ∧ IsLimitValue (3 / 10)

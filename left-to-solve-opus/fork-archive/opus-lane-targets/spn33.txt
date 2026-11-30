@@ -1,0 +1,6 @@
+oeis-a365259 | statementPR #79721 by romechenko | OEIS A365259: Permutation conjecture for the greedy forward-gcd sequence | : ∃ a : ℕ → ℕ, a 1 = 1 ∧ a 2 = 2 ∧ (∀ n, 3 ≤ n → IsLeast {m | Eligible a n m} (a n)) ∧ ∀ m : ℕ, 0 < m → ∃! n, 0 < n ∧ a n = m
+mo-83262 | statementPR #78908 by romechenko | A Banach space whose square and cube are isomorphic | : HasSquareCubeExample ℝ ∨ HasSquareCubeExample ℂ
+oeis-a374385 | statementPR #79387 by NOELOO6 | The reduced denominator of the periodic divisor-weight series | : ∀ n : ℕ,0<n → (∀ k : ℕ,((sourcePoly n).roots.map (·^k)).sum=(parity n:ℂ)*(weight (n.gcd k):ℂ)) ∧ (sourcePoly n).eval 1=(cyclotomic n ℂ).ev
+oeis-a228098 | statementPR #79159 by SudharsanAnimations | OEIS A228098: primes p > prime(n) with prime(n) * p < prime(n+1)^2 | : (∀ n : ℕ, 1 ≤ n → n ≠ 4 → a n = a' n) ∧ (∀ n : ℕ, 1 ≤ n → prime n ≠ 7 → gap n ^ 2 < 2 * prime n)
+arxiv-2401.00270 | statementPR #78637 by jarrettbranch | Primes p with all prime factors of p + 2 congruent to -1 mod 4 | : {p : ℕ | p.Prime ∧ ∀ q ∈ (p + 2).primeFactors, q % 4 = 3}.Infinite
+oeis-a228557 | statementPR #79166 by SudharsanAnimations | OEIS A228557: determinant of the twin-prime indicator matrix | : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → a (2 * n) ≠ 0

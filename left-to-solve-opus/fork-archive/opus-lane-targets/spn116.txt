@@ -1,0 +1,5 @@
+mo-456507 | statementPR #84246 by Genbox | Eichler-Shimura special case (Silverman-Tate exercise 4.6): `M_p + N_p = p` for small prim | : ∀ p : ℕ, p.Prime → p ≠ 2 → p ≤ 31 → (M p : ℤ) + N p = p
+mo-80072 | statementPR #84197 by mushfique-dgist |  | : ∀ (k : Type*) [Field k] (n : ℕ) (_ : 0 < n) (H : Subgroup (Equiv.Perm (Fin n))) (m : ℕ), (∃ s : Finset (invariants k H), s.card ≤ m ∧ Alge
+mo-101234 | statementPR #84711 by MMexicann |  | : (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℝ) (ρ : ℝ), (∀ i j, 0 < A i j) → (∀ i, 0 < v i) → 0 < ρ → A *ᵥ v = ρ • v → ∀ i j, ∃
+mo-180293 | statementPR #84689 by Genbox | The scalar case of a determinant inequality for positive definite matrices | : ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c → a + b + c = 1 → 5 * (a ^ 2 + b ^ 2 + c ^ 2) ≤ 6 * (a ^ 3 + b ^ 3 + c ^ 3) + 1
+mo-381585 | statementPR #84669 by joaonevess |  | : ∀ {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω'] (μ : Measure Ω) (ν : Measure Ω') [IsProbabilityMeasure μ] [IsProbabilityMeasure ν

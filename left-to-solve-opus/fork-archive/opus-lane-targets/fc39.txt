@@ -1,0 +1,5 @@
+Erdos409.erdos_409.variants.sigma_isLittleO
+Erdos409.erdos_409.variants.sigma_isTheta
+Erdos409.erdos_409.variants.sigma_prime_termination
+Erdos409.erdos_409.variants.sigma_termination
+Erdos418.erdos_418.variants.density

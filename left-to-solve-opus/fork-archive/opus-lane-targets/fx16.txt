@@ -1,0 +1,41 @@
+# FX list 16: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos11.erdos_11.variants.two_pow_two | Erdős Problems | Erdős Problem 11 — two pow two
+Erdos288.erdos_288.variants.exists_k_gt_2 | Erdős Problems | Erdős Problem 288 — exists k gt 2
+Erdos165.erdos_165.variants.conjecture | Erdős Problems | Erdős Problem 165 — conjecture
+PellNumbers.infinite_pellNumber_primes | Wikipedia | Infinitude of Pell number primes
+IrvingLeather.irving_leather_pow_two | Papers | The Irving–Leather conjecture on stable matchings — irving leather pow two
+Erdos375.erdos_375 | Erdős Problems | Erdős Problem 375
+OeisA78729.conjecture | OEIS | Least k > 0 such that (k+1)(k+2)…(k+n) + 1 is prime
+OeisA280864.conjecture | OEIS | The cup-of-coffee sequence
+OeisA238281.conjecture_1 | OEIS | Equal prime counts in adjacent intervals (kn, (k+1)n) and ((k+1)n, (k+2)n) — conjecture 1
+OeisA228425.conjecture_1 | OEIS | Partitions of n into x + y with x(x+1)/2 + y² prime — conjecture 1
+OeisA135508.conjecture | OEIS | Recurrence involving LCM: a(n) = x(n+1)/x(n) - 2
+OeisA7918.conjecture2 | OEIS | Least prime ≥ n — conjecture2
+OeisA238568.conjecture_5 | OEIS | Number of positive integers k < n such that n² - π(k n) is prime — conjecture 5
+OeisA229969.conjecture_4 | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 4
+OeisA187759.conjecture | OEIS | Number of ways to write n = x + y (0 < x < y < n) with 6x ± 1 and 6y ± 1 prime
+WallSunSun.exists_isWallSunSunPrime | Wikipedia | Infinitude of Wall–Sun–Sun primes — exists isWallSunSunPrime
+PerfectNumbers.odd_perfect_number_conjecture | Wikipedia | Odd Perfect Number Conjecture.
+Irrational.algebraicIndependent_e_pi | Wikipedia | Open questions on irrationality of numbers — algebraicIndependent e pi
+EulerBrick.cuboidTwo | Wikipedia | Open questions regarding the existence of Euler bricks — cuboidTwo
+EllipticCurveRank.RatEllipticCurve.exists_rank_ge_thirtytwo | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — exists rank ge thirtytwo
+WeaklyFirstCountable.existsWeaklyFirstCountableCompactBig | Papers | Conjectures about Weakly First Countable spaces — existsWeaklyFirstCountableCompactBig
+RationalDistanceProblem.rational_distance_problem | Wikipedia | Rational distance problem
+MagicSquares.exists_semi_magic_square_cubes | Wikipedia | Magic Squares — exists semi magic square cubes
+Green9.green_9_iii | Green's 100 Open Problems | Green's Open Problem 9 — green 9 iii
+Green16.green_16 | Green's 100 Open Problems | Ben Green's Open Problem 16 — green 16
+Erdos912.erdos_912 | Erdős Problems | Erdős Problem 912
+Erdos812.erdos_812.parts.ii | Erdős Problems | Erdős Problem 812 — ii
+Erdos629.erdos_629 | Erdős Problems | Erdős Problem 629
+Erdos422.erdos_422 | Erdős Problems | Erdős Problem 422
+Erdos263.erdos_263.parts.i | Erdős Problems | Erdős Problem 263 — i
+Erdos1154.erdos_1154.parts.ii | Erdős Problems | Erdős Problem 1154 — ii
+EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture | Wikipedia | Goldfeld's conjecture — goldfeld conjecture
+BergeFulkersonConjecture.berge_fulkerson_conjecture | Wikipedia | The Berge–Fulkerson conjecture (Fulkerson 1971).
+Green53.green_53 | Green's 100 Open Problems | Green's Open Problem 53
+Erdos700.erdos_700.parts.iii | Erdős Problems | Erdős Problem 700 — iii
+Erdos367.erdos_367.parts.i | Erdős Problems | Erdős Problem 367 — i
+Erdos1060.erdos_1060.parts.ii | Erdős Problems | Erdős Problem 1060 — ii
+Erdos561.erdos_561 | Erdős Problems | Erdős Problem 561
+Erdos1038.erdos_1038.parts.i | Erdős Problems | Erdős Problem 1038 — i
+Erdos28.erdos_28 | Erdős Problems | Erdős Problem 28

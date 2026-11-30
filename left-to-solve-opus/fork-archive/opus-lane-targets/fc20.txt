@@ -1,0 +1,5 @@
+Erdos936.erdos_936.variants.two_pow_sub_one
+Erdos945.erdos_945.variants.constant
+Erdos950.erdos_950.variants.sum_primes
+Erdos950.erdos_950.variants.weaker_pi
+Erdos954.erdos_954.variants.upper

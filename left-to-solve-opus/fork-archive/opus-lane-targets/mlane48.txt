@@ -1,0 +1,15 @@
+oeis-a339599
+oeis-a363295
+oeis-a240713
+oeis-a011541
+oeis-a016742
+oeis-a234322
+aist-rank-4x4-matrix-multiplication-char0
+oeis-a282350
+oeis-a004137
+oeis-a225921
+oeis-a117150
+arxiv-2610.08027
+oeis-a300360
+oeis-a360633
+oeis-a355239

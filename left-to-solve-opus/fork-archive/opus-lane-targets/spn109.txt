@@ -1,0 +1,9 @@
+arxiv-1807.02955 | statementPR #82633 by faddat | The irrationality measure of pi is 2 | : irrationalityMeasure Real.pi = 2
+mo-242388 | statementPR #82486 by max-otc |  | : ∀ (n i b k : ℕ), 0 < n → ((∑ s : Fin i → Assignment n, eventCount b k (destination i s) : ℕ) : ℚ) / (Fintype.card (Fin i → Assignment n) :
+oeis-a259783 | statementPR #82944 by minho1511 | OEIS A259783: minimal recurrence order for bounded derangements of bandwidth 10 | : HasRecurrence 92890 0 ∧ ∀ order N : ℕ, HasRecurrence order N → 92890 ≤ order
+oeis-a398141 | statementPR #83125 by SudharsanAnimations | OEIS A398141: record lows of sin(k)^k | : ∀ k : ℕ, 1 ≤ k → IsRecordLow k → (∃ m j : ℕ, 1 ≤ j ∧ j ≤ c m ∧ k = P m + j * P (m + 1)) ∨ ∃ m : ℕ, 1 ≤ m ∧ k = P (m + 2) + 2 * P (m + 1)
+oeis-a341883 | statementPR #83656 by romechenko | OEIS A341883: Three-term representations after repeated pseudo-lucky sieving | : ∀ n : ℕ, 0 < n → ∃ x y z : ℕ, Survives x ∧ Survives y ∧ Survives z ∧ x + y + z = 2 * n + 1
+oeis-a377727 | statementPR #82662 by max-otc | OEIS A377727 | : a 14 = 362 ∧ a 15 = 363 ∧ a 16 = 1448
+oeis-a250204 | statementPR #83090 by jarrettbranch | The Sierpiński problem in base 6 | : ∀ n : ℕ, 1 ≤ n → n < 174308 → n % 5 ≠ 4 → ∃ k : ℕ, 0 < k ∧ (n * 6 ^ k + 1).Prime
+arxiv-1911.05456 | statementPR #82863 by jarrettbranch | A series for `1/π` with generalized central trinomial coefficients | : HasSum (fun k : ℕ => (39480 * (k : ℝ) + 7321) * (T k 14 1 : ℝ) * (T k 11 (-11) : ℝ) ^ 2 / (-29700 : ℝ) ^ k) (6795 * Real.sqrt 5 / Real.pi)
+mo-308679 | statementPR #83018 by joaonevess |  | : ∀ (A B a b : ℝ) (f g : ℝ → ℝ), A < a → a ≤ b → b < B → ContinuousOn f (Ioo A B) → ContinuousOn g (Ioo A B) → BoundedVariationOn g (Icc a b

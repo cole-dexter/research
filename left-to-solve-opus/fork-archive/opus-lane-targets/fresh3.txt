@@ -1,0 +1,73 @@
+oeis-a035064 | A035064: exponents `k` such that `2 ^ k` contains no digit `9` | : Set.Finite {k : ℕ | noDigitNine k}
+oeis-a084481 | A084481 and A183304 | : Target
+oeis-a133501 | A133501: number of steps for the powertrain operation to converge when started at `n` | : ∀ n : ℕ, ∃ k : ℕ, powertrain (powertrain^[k] n) = powertrain^[k] n
+oeis-a147802 | A147802: Least m coprime to 3 minimizing A007947(m*(3^n-m)) | : ∀ n m : ℕ, Nat.Coprime m 3 → m < 3 ^ n → radical (m * (3 ^ n - m) * 3 ^ n) = 3 * radical (m * (3 ^ n - m))
+oeis-a160678 | A160678: Numbers n whose abundancy is equal to 13/2; sigma(n)/n = 13/2. | : {n : ℕ | 0 < n ∧ ((∑ d ∈ n.divisors, d : ℕ) : ℚ) / n = 13 / 2}.Finite
+oeis-a182049 | A182049: Numbers m such that m! is not pandigital in decimal representation. | : IsGreatest {m : ℕ | ¬ ∀ d < 10, d ∈ Nat.digits 10 (Nat.factorial m)} 41
+oeis-a190724 | A190724: Row sums of Riordan matrix A118384. | : ∀ n : ℕ, 3 ≤ n → (2 * (n : ℚ) ^ 2 + 3 * (n : ℚ)) * a n + (-24 * (n : ℚ) ^ 2 - 30 * (n : ℚ) + 44) * a (n - 1) + (74 * (n : ℚ) ^ 2 + 73 * (n : ℚ) - 274) * a (n - 2) + (-12 * (n : ℚ) ^ 2 - 6 * (n : ℚ) 
+oeis-a198632 | A198632: Triangle version of the array of the number of closed paths of even length on the | : ∀ q k : ℕ, 1 ≤ q → ((w (2 * q) (2 * k) : ℤ) : ℚ) / 2 = A185095 q k
+oeis-a215658 | A215658 is not the same sequence as A192579 | : A215658 ≠ A192579
+oeis-a220021 | A220021: number of cyclotomic cosets of 11 modulo powers of 10 | : (∀ n : ℕ, 1 < n → a n = 8*(n:ℤ)^2-2*n-1) ∧ (∀ n : ℕ, 4 < n → a n = 3*a (n-1)-3*a (n-2)+a (n-3)) ∧ ((X-1)^3 : PowerSeries ℤ) * series = X * (5*X^3-14*X^2+3*X-10)
+oeis-a222603 | A222603: the graph H on practical numbers is connected | : ∀ p q : ℕ, IsPractical p → IsPractical q → H.Reachable p q
+oeis-a229795 | A229795: Number of 2 X 2 0..n arrays with rows and columns in lexicographically nondecreas | : (∀ n : ℕ, 5 < n → (a n : ℤ) = 5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)) ∧ (1 - PowerSeries.X) ^ 5 * PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) = Powe
+oeis-a242147 | A242147: Number of length 3+5 0..n arrays with no consecutive six elements summing to more | : (PowerSeries.mk (fun n => if n < 1 then 0 else (a n : ℚ)) * ((1 - X) ^ 9 : PowerSeries ℚ) = X * (132 + 1714 * X + 5658 * X ^ 2 + 4815 * X ^ 3 + 1309 * X ^ 4 - 30 * X ^ 5 + 36 * X ^ 6 - 9 * X ^ 7 + X
+oeis-a250307 | A250307: Number of 2-colored Schroeder paths of semilength n in which there are no (2,0)-s | : ∀ n : ℕ, 4 ≤ n → (2 * (n : ℚ)) * a n + (-27 * (n : ℚ) + 24) * a (n - 1) + (112 * (n : ℚ) - 156) * a (n - 2) + (-172 * (n : ℚ) + 324) * a (n - 3) + (64 * (n : ℚ) - 192) * a (n - 4) = 0
+oeis-a257314 | OEIS A257314: EKG-like sequence on numbers of the form prime + 16 | : (∀ n ≥ 1, Nat.Prime (a n - 16)) ∧ Set.InjOn (fun n => a n - 16) (Set.Ici 1) ∧ (∀ p, Nat.Prime p → ∃ n ≥ 1, a n = p + 16)
+oeis-a262395 | A262395: trees with an even versus an odd number of leaves | : ∀ n : ℕ, 2 ≤ n → count n false ≤ count n true
+oeis-a268757 | Unhappycab numbers versus taxicab numbers (A268757 vs A011541) | : ∀ n : ℕ, 1 ≤ n → T n < a n
+oeis-a274295 | A274295: a(n) = n+binomial(2*n-6,n-3)+binomial(2*n-5,n-3)+binomial(n-1,n-3)+Sum_{i=1..n-3} | : ∀ n : ℕ, 8 ≤ n → (-(n : ℚ) + 2) * a n + (7 * (n : ℚ) - 18) * a (n - 1) + (-14 * (n : ℚ) + 42) * a (n - 2) + (6 * (n : ℚ) - 4) * a (n - 3) + (11 * (n : ℚ) - 90) * a (n - 4) + (-13 * (n : ℚ) + 102) * 
+oeis-a277878 | Rassias's conjecture (OEIS A277878) | : ∀ p : ℕ, p.Prime → 3 ≤ p → ∃ q r : ℕ, q.Prime ∧ r.Prime ∧ r < q ∧ p * r = q + r + 1
+oeis-a283404 | A283404: Binary representation of the x-axis, from the left edge to the origin, of the n-t | : (∀ n : ℕ, 34 ≤ n → (a n : ℚ) = a (n - 1) + 100 * a (n - 2) - 100 * a (n - 3)) ∧ (PowerSeries.mk (fun n => (a n : ℚ)) * ((X - 1) * (10 * X - 1) * (10 * X + 1) : PowerSeries ℚ) = -1100 * X ^ 33 + 1000
+oeis-a284815 | A284815: Least number k such that k mod (2, 3, 4, ..., n+1) = (d_n, d_n-1, ..., d_1), wher | : ∀ n : ℕ, 15 ≤ n → ∀ k : ℕ, ¬ Matches n k
+oeis-a297441 | OEIS A297441: eventual recurrence for columns of ternary down-variation | : ∀ k : ℕ, ∃ c : ℕ → ℕ, (∀ r : ℕ, IsEntry r k (c r)) ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c (n + 3) + 9 * c n = c (n + 2) + 9 * c (n + 1)
+oeis-a309358 | A309358: numbers `k` such that `10^k + 1` is a semiprime | : ∀ k : ℕ, 2 < k → ¬ (10 ^ k + 1).Prime
+oeis-a325688 | A325688: Number of length-3 compositions of n such that every distinct consecutive subsequ | : (PowerSeries.mk (fun n => (a n : ℤ)) * ((1 - PowerSeries.X) ^ 3 * (1 + PowerSeries.X) ^ 2 * (1 + PowerSeries.X + PowerSeries.X ^ 2)) = (PowerSeries.X : PowerSeries ℤ) ^ 3 * (1 + 2 * PowerSeries.X ^ 
+oeis-a327701 | A327701: base-n variant of A326344, conjecture on when the maximum equals n-1 | : ∀ n : ℕ, 2 ≤ n → (IsGreatest (Set.range (b n)) (n - 1) ↔ (n - 1 = 1 ∨ (Nat.Prime (n - 1) ∧ Odd (n - 1))))
+oeis-a339579 | A339579: least nonnegative integer `k` such that `n*2^k - 1` is composite | : ∀ B : ℕ, ∃ n : ℕ, 0 < n ∧ B < a n
+oeis-a349637 | OEIS A349637: permutation of the nonsquares | : Set.BijOn a (Set.Ici 1) {m : ℕ | 0 < m ∧ ¬ IsSquare m}
+oeis-a354575 | OEIS A354575: coprime neighbours with distinct signed differences | : {n : ℕ | 1 ≤ n ∧ a n = n} = {1, 2, 8, 35} ∧ Set.BijOn a {n : ℕ | 1 ≤ n} {n : ℕ | 1 ≤ n}
+oeis-a358074 | A358074: a(n) is the number of distinct ways n can be written as the sum of a perfect squa | : ∀ n : ℕ, 1 ≤ n → a n ≤ 3
+oeis-a367950 | A367950: greedy sequence with sopf(a(n)+a(n+1)) a perfect cube | : Set.BijOn a (Set.Ici 1) (Set.Ici 1)
+oeis-a377157 | OEIS A377157: a prime/composite coprimality permutation | : Set.BijOn a (Set.Ici 1) (Set.Ici 1)
+oeis-a385681 | A385681: least k > 1 with n^2 ≡ k (mod sopfr k) and k^2 ≡ n (mod sopfr n) | : ∀ n : ℕ, 2 ≤ n → (InA385679 n → ¬ ∃ k, Good n k) ∧ (¬ InA385679 n → ∃ k, Good n k)
+oeis-a394689 | OEIS A394689: consecutive terms share a factor, with changing sets of shared primes | : ∀ m : ℕ, 0 < m → ¬ IsPrimePow m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+arxiv-1812.04117 | Discrete Brunn-Minkowski inequality for triangulations in the plane | : ∀ A B : Set (ℝ × ℝ), A.Finite → B.Finite → ¬ Collinear ℝ A → ¬ Collinear ℝ B → Real.sqrt (tr A) + Real.sqrt (tr B) ≤ Real.sqrt (tr (Set.image2 (· + ·) A B))
+arxiv-2107.12741 | Partitioning all k-subsets into r-wise intersecting families | : ∀ r n k m : ℕ, 2 ≤ r → r * k ≤ (r - 1) * n → (∃ c : Finset (Fin n) → Fin m, IsGoodColoring r n k m c) → (n : ℚ) - (r : ℚ) / ((r : ℚ) - 1) * ((k : ℚ) - 1) ≤ (m : ℚ)
+arxiv-2506.00360 |  | : ∀ n : ℕ, 4 ≤ n → ¬ Tiles (insert 1 (transpositions n)) ∧ ¬ Tiles (transpositions n)
+arxiv-2608.27718 |  | : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 < n → (zeroFreeCount n : ℝ) ≤ C * Real.rpow (n : ℝ) ε
+mo-111422 | Is `2` always a `p`-th power nonresidue modulo `2^p - 1`? | : ∀ p : ℕ, p.Prime → ∀ x : ZMod (2 ^ p - 1), x ^ p ≠ 2
+mo-132394 |  | : ∃ (n : ℕ) (A : Matrix (Fin (n+1)) (Fin (n+1)) ℝ) (rho : ℝ), A.IsPrimitive ∧ (∀ i, ∑ j, A i j = 1) ∧ 0 ≤ rho ∧ rho < 1 ∧ eigen A rho ∧ eigen (A.submatrix Fin.succ Fin.succ) rho ∧ ∀ z, eigen (A.submat
+mo-172649 | Adic completions of Bézout domains | : (IsPrincipalIdealRing ℤ ∧ ¬ IsDomain (AdicCompletion (Ideal.span {(6 : ℤ)}) ℤ)) ∧ (∀ (K : Type) [Field K], IsDomain (AdicCompletion (MvPolynomial.idealOfVars Unit K) (MvPolynomial Unit K)) ∧ IsPrinc
+mo-194041 | A symmetric rational basis of the field of rational functions in two variables | : ∃ (I : Type) (b : Module.Basis I ℚ RatXY) (π : Equiv.Perm I), ∀ i, swapXY (b i) = b (π i)
+mo-202896 |  | : ∀ (a l k r : ℕ) (μ : (Fin l → Fin a) → ℝ), 0 < a → (∀ s, 0 ≤ μ s) → (∑ s, μ s) = 1 → let N := (a : ℝ)^k let W := ((l+1-k : ℕ) : ℝ) (∑ w : Fin k → Fin a, (1 - (1-occurrence μ w)^r)) ≤ N * (1 - (max 0
+mo-247738 | Doubly edge-contraction critical graphs | : ∃ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected ∧ G ≠ ⊤ ∧ 2 ≤ G.edgeSet.ncard ∧ ∀ S : Finset (Sym2 (Fin n)), (↑S : Set (Sym2 (Fin n))) ⊆ G.edgeSet → 1 ≤ S.card → S.card ≤ 2 → (contract G (↑S : Set 
+mo-269278 | Sums of areas of unit Pythagorean triangles | : ∃ x y z : ℚ, 1 < x ∧ 1 < y ∧ 1 < z ∧ area x + area y = area z
+mo-288605 |  | : (∀ (m n : ℕ) (A : Matrix (Fin (m+1)) (Fin (n+1)) ℝ), (∀ i j, A i j = 1 ∨ A i j = -1) → ∀ k : ℕ, ∃ B : Matrix (Fin (m+1) × Fin (2*k+1)) (Fin (n+1) × Fin (2*k+1)) ℝ, (∀ i j, B i j = 1 ∨ B i j = -1) ∧ 
+mo-298182 | An explicit separation from the Gaussian integer lattice | : ∀ (p : ℤ[X]) (a : ℂ) (d : ℕ) (H : ℝ), Irreducible (p.map (Int.castRingHom ℚ)) → (p.map (Int.castRingHom ℂ)).eval a = 0 → p.natDegree ≤ d → 1 ≤ H → (p.map (Int.castRingHom ℂ)).mahlerMeasure ≤ H ^ d →
+mo-310532 | Descending chains of bivariate polynomial subalgebras | : ∀ (k : Type) [Field k] [CharZero k] (R : ℕ → Subalgebra k (MvPolynomial (Fin 2) k)), Antitone R → R 0 = ⊤ → (∀ i, ringKrullDim (R i) = 2) → ((⨅ i, R i) = ⊥ ↔ ∀ d : ℕ, ∃ n : ℕ, ∀ f ∈ R n, f.totalDegr
+mo-333837 |  | : ∀ n k : ℕ, ((Finset.univ.filter fun A : Mat n ↦ A.det ≠ 0 ∧ ones A = k).card : ℤ) = (∑ S ∈ (Finset.univ.erase (0 : Row n)).powerset, (-1 : Polynomial ℤ)^S.card * (rowPoly S)^n).coeff k
+mo-348019 | Finding the linear symmetry group of a finite point set | : ∀ (d m : ℕ) (v : Fin m → Space d), Function.Injective v → (∀ T : Space d ≃ₗᵢ[ℝ] Space d, T '' range v = range v ↔ ∃ σ : Equiv.Perm (Fin m), ∀ i, T (v i) = v (σ i)) ∧ (∀ σ : Equiv.Perm (Fin m), (∀ i 
+mo-371233 | The sharp centered Littlewood–Offord bound for odd length | : ∀ k : ℕ, (∀ a : Fin (2 * k + 1) → ℝ, (∀ i, 1 ≤ |a i|) → (centered a).card ≤ 2 * (2 * k).choose (k + 1)) ∧ (centered (fun i : Fin (2 * k + 1) => if i = 0 then 2 else 1)).card = 2 * (2 * k).choose (k 
+mo-422945 | Determinant of the identity plus a trace-zero rational matrix | : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℚ), A.trace = 0 → (shifted A).charpoly.Splits → (∀ x ∈ (shifted A).charpoly.roots, 0 ≤ x) → (A + 1).det ≤ 1 ∧ ((A + 1).det = 1 ↔ IsNilpotent A)
+mo-440072 | Matrices whose Kruskal rank equals their rank | : ∀ (n m : ℕ) (A : Matrix (Fin n) (Fin m) ℝ), (∀ s : Finset (Fin m), s.card = A.rank → LinearIndepOn ℝ A.col (s : Set (Fin m))) ↔ ∀ x : Fin m → ℝ, A *ᵥ x = 0 → x ≠ 0 → A.rank < (columnSupport x).card
+mo-456224 |  | : ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (v : Fin n → ℚ), A.rank = m → A.mulVec (corrected A b v) = b ∧ ∀ y, A.mulVec y = b → sqdist (corrected A b v) v ≤ sqdist y v
+mo-483076 | Helly number of closed unit balls in Euclidean space | : ∀ d k : ℕ, 0 < k → (unitBallHelly d k ↔ d + 1 ≤ k)
+mo-503713 | Odd integer solutions of a system of elementary symmetric equations | : ∀ n : ℕ, 2 < n → ∃ x : Fin (2 * n + 1) → ℤ, (∀ i, Odd (x i)) ∧ (∀ i, x i ≠ 1) ∧ ∀ k : ℕ, 1 ≤ k → k ≤ n → esymm x (2 * k) = (-1) ^ k * (n.choose k : ℤ)
+mo-89129 | Connected weighted minimum regions on the closed unit disk | : ∀ (n : ℕ) (f : Fin n → ℂ → ℝ), (∀ i, ContinuousOn (f i) disk) → (∀ i x, x ∈ disk → 0 ≤ f i x) → ((∀ i j, QuasiconvexOn ℝ disk (fun x => f i x - f j x)) ↔ (∀ a i, Convex ℝ (region f a i))) ∧ ((∀ i j,
+mse-2751545 | A conjecture about `8n+6` | : ∀ n : ℕ, ∃ a p : ℕ, p.Prime ∧ 8 * n + 6 = a ^ 2 + 2 * p
+wp-superpermutation | Superpermutations shorter than Egan's bound for `n > 7` | : ∀ n : ℕ, 7 < n → ∃ s : List (Fin n), IsSuperpermutation s ∧ s.length < eganBound n
+oeis-a086212 | OEIS A086212: primes in A071998 | : {p : ℕ | p.Prime ∧ ∃ n, a n = p}.Infinite
+oeis-a175527 | A175527: Digit sum of 13^n | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (9 / 2 : ℝ) * (Real.log 13 / Real.log 10) * (n : ℝ))
+oeis-a228993 | OEIS A228993: conjecture L(x) = L(Pi) for irrational x in (3,4) | : ∀ x : ℝ, Irrational x → 3 < x → x < 4 → ∃ l : ℝ, Filter.Tendsto (fun n : ℕ => f^[n] x) Filter.atTop (nhds l) ∧ Filter.Tendsto (fun n : ℕ => f^[n] Real.pi) Filter.atTop (nhds l)
+oeis-a245595 | A245595: large Schröder numbers and Bell numbers modulo primes | : ∀ n : ℕ, 2 < n → ¬ Nat.nth Nat.Prime (n - 1) ∣ bell (2 * n)
+oeis-a274397 | OEIS A274397: Positive integers `m` such that `5 ∣ σ(m)` | : Filter.Tendsto (fun k : ℕ => (a k : ℝ) / (k : ℝ)) Filter.atTop (nhds (2 : ℝ))
+oeis-a330354 | OEIS A330354: Kotesovec's asymptotic conjecture | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (Nat.factorial n : ℝ) * (-1) ^ n * Real.pi ^ 2 * Real.exp n / (24 * (Real.exp 1 - 1) ^ (n + 1)))
+oeis-a338869 | A338869: shortest most frequent distance among the first n primes | : ∀ n : ℕ, 1 < n → ∃ k : ℕ, champion n = ∏ i ∈ Finset.range k, Nat.nth Nat.Prime i
+oeis-a357614 | OEIS A357614: least unused k ≠ j sharing a factor with j = a(n) + prime(n) | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a364197 | A364197: `a(n+1) = a(|n-a(n)^2|) + 1`, `a(0) = 0` | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (3 * (n : ℝ)) ^ ((1 : ℝ) / 3))
+oeis-a379151 | A379151: binary weights of the Catalan numbers | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => ((∑ k ∈ Finset.Icc 1 n, a k : ℕ) : ℝ)) (fun n : ℕ => (n : ℝ) ^ 2 / 2)
+arxiv-2405.18079 |  | : ∀ (a b : ℝ), 0 < a → 0 < b → ∀ k : ℕ, 0 < k → ∃ t : ℝ, countModes a b 1 (· < ·) t < k ∧ k ≤ countModes a b 1 (· ≤ ·) t ∧ k + Nat.floor (4 * Real.sqrt ((k : ℝ) / Real.pi)) + 1 ≤ countModes a b 0 (· ≤
+arxiv-2511.09012 | A polynomially accelerated fixed-point iteration for vector problems | : (∀ (d : ℕ) (m : ℝ) (e : ℕ → EuclideanSpace ℝ (Fin d)), |m| < 1 → (∀ᶠ n in atTop, ‖e (n + 1)‖ < ‖e n‖) → (fun n => e (n + 1) - m • e n) =o[atTop] e → (∀ a b : ℝ, (1 - a - b + a * m + b * m ^ 2 = 0 ∧ 
+erdos-1188 | Erdős Problem 1188 | : Tendsto (fun x : ℕ => (F x : ℝ)) atTop atTop ∧ (∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℕ in atTop, Real.exp (Real.log x ^ (3 - ε)) ≤ (F x : ℝ)) ∧ (∃ C : ℝ, ∀ᶠ x : ℕ in atTop, (F x : ℝ) ≤ Real.exp (C * x * Real.log
+mo-242947 | The covariance operator of a Hilbert-space embedding | : (∀ (U V : Type) [NormedAddCommGroup U] [InnerProductSpace ℝ U] [CompleteSpace U] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V] (ι : U →L[ℝ] V), Function.Injective ι → (OrthogonalP
+mo-354693 |  | : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H) (ℓ : H →L[ℂ] ℂ) (μ : ℂ), (∀ y, ℓ (T y) = μ * ℓ y) → ‖μ‖ = ‖T‖ → ∀ x, ℓ x ≠ 0 → localRadius T x = ‖T‖ ∧ ∀

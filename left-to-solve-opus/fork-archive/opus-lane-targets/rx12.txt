@@ -1,0 +1,21 @@
+# RX list 12: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-1906.05798 | blocking-only-steps: 101715:dogaozden 101675:dogaozden
+arxiv-2212.04444 | blocking-only-steps: 115425:Ciphore
+arxiv-2408.08178 | blocking-only-steps: 115501:Ciphore
+arxiv-2605.20131 | blocking-only-steps: 116824:perturbedmuffin
+erdos-558 | blocking-only-steps: 119449:dogaozden 120611:dogaozden 121490:dogaozden
+mo-143656 | blocking-only-steps: 113004:UlteriorAI
+mo-185469 | blocking-only-steps: 121565:UlteriorAI
+mo-209953 | blocking-only-steps: 122927:UlteriorAI
+mo-292721 | blocking-only-steps: 114668:LordMike 114579:LordMike
+mo-332255 | blocking-only-steps: 121345:LordMike 121440:LordMike
+mo-370280 | blocking-only-steps: 115110:KoaOkano
+mo-44865 | blocking-only-steps: 104745:ptc-prover-bot 104705:ptc-prover-bot
+mo-491716 | blocking-only-steps: 118490:masmt555
+mo-514686 | blocking-only-steps: 112721:manolosake
+mse-1065941 | blocking-only-steps: 114940:KoaOkano
+mse-511808 | blocking-only-steps: 102304:wispiANt 103065:wispiANt
+opg-exact-colorings-of-graphs | blocking-only-steps: 110842:shunendo181-boop 111869:shakayami 111807:shakayami
+opg-partition-of-a-cubic-3-connected-graphs-into-paths-of-length-2 | blocking-only-steps: 120549:LordMike 120597:LordMike
+opg-unions-of-triangle-free-graphs | blocking-only-steps: 117038:DevinWatson
+wp-negami-s-conjecture-on-projective-plane-embeddings-of-graphs-with-planar-covers | blocking-only-steps: 121260:dogaozden

@@ -1,0 +1,4 @@
+arxiv-2103.10004 | statementPR #84166 by faddat | Hadwiger's covering conjecture (smaller homothetic copies) | : ∀ (n : ℕ), 0 < n → ∀ K : Set (EuclideanSpace ℝ (Fin n)), Convex ℝ K → IsCompact K → (interior K).Nonempty → ∃ T : Finset (EuclideanSpace ℝ
+oeis-a072216 | statementPR #84651 by max-otc | OEIS A072216 | : ∀ n : ℕ, n ≤ 11 → a n = if n = 0 then 0 else [5, 89, 187, 1297, 10911, 150296, 9008299, 15002893, 140669390, 1005499526, 10087799570].getD
+mo-351287 | statementPR #84646 by Genbox | Fibonacci entry point: Salle's bound z(n) <= 2n and its extremal cases | : (∀ n : ℕ, 1 ≤ n → n ≤ 150 → ∃ k : ℕ, 0 < k ∧ k ≤ 2 * n ∧ n ∣ Nat.fib k) ∧ (∀ j : ℕ, j ≤ 3 → (6 * 5 ^ j) ∣ Nat.fib (2 * (6 * 5 ^ j)) ∧ ∀ k 
+arxiv-2108.01888 | statementPR #84244 by faddat | Haemers' conjecture: almost all graphs are determined by their spectra | : Filter.Tendsto (fun n : ℕ => (Set.ncard {G : SimpleGraph (Fin n) | IsDS G} : ℝ) / (2 : ℝ) ^ (Nat.choose n 2)) Filter.atTop (nhds 1)

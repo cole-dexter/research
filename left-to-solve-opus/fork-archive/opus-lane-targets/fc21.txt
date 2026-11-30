@@ -1,0 +1,5 @@
+Erdos10.erdos_10.variants.granville_soundararajan_odd
+Erdos100.erdos_100.variants.strong
+Erdos1042.erdos_1042.variants.universal
+Erdos1050.erdos_1050.variants.transcendental
+Erdos1055.erdos_1055.variants.erdos_limit

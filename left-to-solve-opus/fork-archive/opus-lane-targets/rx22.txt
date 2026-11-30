@@ -1,0 +1,21 @@
+# RX list 22: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2106.14953 | blocking-only-steps: 113542:DevinWatson
+arxiv-2309.16624 | blocking-only-steps: 113919:DevinWatson 114998:Corcholog
+arxiv-2511.05603 | blocking-only-steps: 122500:richardhazinski-create
+arxiv-2610.01216 | blocking-only-steps: 112617:pmaster 112617:pmaster 114767:pmaster
+mo-108404 | blocking-only-steps: 116519:LordMike 116462:LordMike
+mo-151131 | blocking-only-steps: 113041:UlteriorAI
+mo-196609 | blocking-only-steps: 73587:LDJAI
+mo-242299 | blocking-only-steps: 114309:LordMike 114403:LordMike
+mo-315828 | blocking-only-steps: 123336:advancedsuperintelligence
+mo-347464 | blocking-only-steps: 113478:DevinWatson
+mo-383413 | blocking-only-steps: 107939:Ciphore
+mo-468771 | blocking-only-steps: 125464:gitprivclaude
+mo-508497 | blocking-only-steps: 112496:Ciphore 112496:Ciphore
+mo-52552 | blocking-only-steps: 118848:LordMike 118891:LordMike
+mse-217774 | blocking-only-steps: 121864:LordMike 121799:LordMike
+opg-a-discrete-iteration-related-to-pierce-expansions | blocking-only-steps: 114155:dogaozden 114134:dogaozden
+opg-high-girth-low-degree-4-chromatic-graphs | blocking-only-steps: 115105:ehsanmok 114711:DevinWatson
+opg-seymours-self-minor-conjecture | blocking-only-steps: 111293:theopavlove 112862:rautej1 113939:csjune
+wp-brouwer-s-conjecture | blocking-only-steps: 95291:Jakeybakeypants 101034:IgorReszczynski
+wpc-generalized-ramanujan | blocking-only-steps: 115430:perturbedmuffin

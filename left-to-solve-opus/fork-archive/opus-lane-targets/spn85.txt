@@ -1,0 +1,5 @@
+oeis-a361133 | statementPR #81445 by Alienchisel | A361133: A greedy permutation from differences between prime divisor sets | : ∃ a : ℕ → ℕ, a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 3 ∧ (∀ n : ℕ, IsLeast {v : ℕ | 0 < v ∧ (∀ k < n + 3, a k ≠ v) ∧ AllowedByDivisibility (a n) (a (n +
+arxiv-2010.03890 | statementPR #81849 by mushfique-dgist |  | : ∀ (d e : ℕ), 0 < d → 0 < e → ∀ (A : Finset (Matrix (Fin d) (Fin e) ℝ)) (B : Finset (Matrix (Fin e) (Fin d) ℝ)), (∀ a : ℕ → Matrix (Fin d) 
+oeis-a091849 | statementPR #82083 by max-otc | OEIS A091849 | : ∀ n : ℕ, 7 ≤ n → n ≤ 23 → a n ≤ n
+mo-320145 | statementPR #81902 by Genbox | Least d such that a degree-2 integer polynomial takes n+1 = 3 integer values in [0, d] | : IsLeast {d : ℕ | ∃ P : Polynomial ℤ, P.natDegree = 2 ∧ ∃ S : Finset ℤ, S.card = 3 ∧ ∀ x ∈ S, 0 ≤ P.eval x ∧ P.eval x ≤ (d : ℤ)} 1
+oeis-a262597 | statementPR #81634 by SudharsanAnimations | OEIS A262597: Lüroth expansion of the fractional part of e | : ∀ w : List ℕ, (∀ d ∈ w, 2 ≤ d) → Filter.Tendsto (fun N : ℕ => (((Finset.range N).filter (fun n => ∀ i : Fin w.length, a (n + i) = w.get i)

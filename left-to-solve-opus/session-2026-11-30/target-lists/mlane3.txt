@@ -1,0 +1,15 @@
+oeis-a282985
+oeis-a277150
+oeis-a137295
+oeis-a275301
+oeis-a086469
+oeis-a064591
+oeis-a352849
+oeis-a366952
+oeis-a288139
+oeis-a284917
+oeis-a259782
+oeis-a282290
+oeis-a057746
+aist-latin-square-imbalance-1-mod-3
+oeis-a257911

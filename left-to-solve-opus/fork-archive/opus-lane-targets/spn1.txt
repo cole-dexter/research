@@ -1,0 +1,6 @@
+oeis-a323832 | statementPR #77472 by gaudinfrederic | A323832: doubling then deleting runs of identical digits | : ∀ n : ℕ, ∃ t : ℕ, Nat.iterate step t n = 0 ∨ Nat.iterate step t n = 1 ∨ Nat.iterate step t n = 5
+mo-457167 | statementPR #78444 by marcusbuffett | Continuous version of the union-closed sets conjecture | : ¬ StartingPoint
+oeis-a249861 | statementPR #76946 by sobrien032 | A249861: a(n) are values of k that yield "record-breaking" integer sequence lengths for th | : ∀ j m : ℤ, 0 ≤ j → 2 < m → Odd m → (∀ (k : ℤ) (n : ℕ), 0 < k → Integral (B j m k (n + 1)) → Integral (B j m (k + 2 ^ n) (n + 1))) ∧ (∀ r₁ 
+oeis-a326405 | statementPR #77632 by SudharsanAnimations | OEIS A326405: Minesweeper sequence on the antidiagonal grid | : (∀ n : ℕ, 1 ≤ n → a n < 5) ∧ Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = 4}
+mo-326890 | statementPR #78115 by jarrettbranch | Determinants det[(i ± j)((i ± j)/p)] | : ∀ p : ℕ, (hp : p.Prime) → 5 < p → haveI
+mse-8921 | statementPR #77758 by jarrettbranch | Large parallelograms in centrally symmetric convex regions | : ∀ Q : Set (ℝ × ℝ), Convex ℝ Q → IsCompact Q → (interior Q).Nonempty → (∀ x ∈ Q, -x ∈ Q) → ∃ p u v : ℝ × ℝ, p ∈ Q ∧ p + u ∈ Q ∧ p + u + v ∈

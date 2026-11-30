@@ -1,0 +1,10 @@
+# RJ list 12: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a240301 | rejected rivals: 65268:bear20252026@2026-11-29T05:36
+erdos-866 | rejected rivals: 72869:Robertboy18@2026-11-29T07:49
+mo-146478 | rejected rivals: 92122:xor2k@2026-11-29T13:08
+oeis-a092969 | rejected rivals: 30579:darealpandaboi@2026-11-28T13:17
+oeis-a002072 | rejected rivals: 33531:tczyzycki@2026-11-28T15:05
+oeis-a233296 | rejected rivals: 25061:keiichisince1986-bot@2026-11-28T09:38
+opg-dense-rational-distance-sets-in-the-plane | rejected rivals: 15047:joshuadc11@2026-11-28T00:02
+opg-generalised-empty-hexagon-conjecture | rejected rivals: 24665:sun-jiao@2026-11-28T09:18
+oeis-a238940 | rejected rivals: 30966:darealpandaboi@2026-11-28T13:35

@@ -1,0 +1,40 @@
+# FX list 29: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+ABC.abc.variants.quality | Wikipedia | abc conjecture — quality
+Erdos388.erdos_388.variants.general | Erdős Problems | Erdős Problem 388 — general
+Erdos142.erdos_142.variants.three | Erdős Problems | Erdős Problem 142 — three
+EllipticCurveRank.RatEllipticCurve.finite_twentyone_lt_finrank | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — finite twentyone lt finrank
+Erdos507.erdos_507.upper | Erdős Problems | Erdős Problem 507 — upper
+Erdos677.erdos_677 | Erdős Problems | Erdős Problem 677
+OeisA69922.conjecture | OEIS | Number of primes p such that nⁿ ≤ p ≤ nⁿ + n²
+OeisA261627.conjecture_2 | OEIS | Primes p such that n - (p n' - 1) and n + (p n' - 1) are both prime — conjecture 2
+OeisA234694.conjecture_1 | OEIS | Integers 0 < k < n with p = k + prime(n - k) and prime(p) - p + 1 prime — conjecture 1
+OeisA214560.conjecture | OEIS | Number of 0's in the binary expansion of n²
+OeisA113257.conjecture1 | OEIS | Ascending descending base exponent transform of squares — conjecture1
+OeisA38552.isA038552_eq_largestNegFundDisc | OEIS | Conjectures associated with A038552 — isA038552 eq largestNegFundDisc
+OeisA234694.conjecture_3 | OEIS | Integers 0 < k < n with p = k + prime(n - k) and prime(p) - p + 1 prime — conjecture 3
+OeisA227923.conjecture_2 | OEIS | Representations using Sophie Germain primes and twin prime pairs — conjecture 2
+OeisA120424.conjecture1 | OEIS | Half-Fibonacci sequence — conjecture1
+Transcendental.exp_exp_transcendental | Wikipedia | Open questions on transcendence of numbers — exp exp transcendental
+Mersenne.squarefree_mersenne_of_prime | Wikipedia | Conjectures about Mersenne primes — squarefree mersenne of prime
+Green65.green_65 | Green's 100 Open Problems | Ben Green's Open Problem 65
+Erdos567.erdos_567.parts.iii | Erdős Problems | Erdős Problem 567 (H5)
+Constant1a.c1a_eq | Optimization Constants | Tao's Optimization constant 1a / An autocorrelation constant related to Sidon sets — c1a e
+SymbolLengthMilnorKTheory.symbol_length_problem | Other | The symbol length problem
+OpenQuantumProblem13.mutuallyUnbiasedBases_dim15 | Open Quantum Problems | Open Quantum Problem 13: Mutually unbiased bases — mutuallyUnbiasedBases dim15
+LanderParkinSelfridge.lander_parkin_selfridge | Wikipedia | Lander, Parkin, and Selfridge Conjecture
+Green66.green_66 | Green's 100 Open Problems | Ben Green's Open Problem 66
+EswarathasanLevineConjecture.eswarathasan_levine_harmonic_conjecture | Wikipedia | Eswarathasan–Levine conjectures on harmonic numerators — eswarathasan levine harmonic conj
+Erdos87.erdos_87.parts.ii | Erdős Problems | Erdős Problem 87 — ii
+Erdos766.erdos_766.parts.i | Erdős Problems | Erdős Problem 766 — i
+Erdos563.erdos_563 | Erdős Problems | Erdős Problem 563
+Erdos385.erdos_385.parts.i | Erdős Problems | Erdős Problem 385 — i
+Erdos188.erdos_188 | Erdős Problems | Erdős Problem 188
+Erdos1094.erdos_1094 | Erdős Problems | Erdős Problem 1094
+CongruentNumber.Tunnell_odd_converse | Wikipedia | Congruent Number — Tunnell odd converse
+Arxiv.2501.03234.conjecture_4_2 | arXiv papers | Conjecture 4.2
+Erdos918.erdos_918.parts.ii | Erdős Problems | Erdős Problem 918 — ii
+Erdos616.erdos_616 | Erdős Problems | Erdős Problem 616
+Erdos272.erdos_272 | Erdős Problems | Erdős Problem 272
+BeaverMathOlympiad.beaver_math_olympiad_problem_8 | Other | Beaver Math Olympiad (BMO) — beaver math olympiad problem 8
+Erdos238.erdos_238 | Erdős Problems | Erdős Problem 238
+Erdos588.erdos_588 | Erdős Problems | Erdős Problem 588

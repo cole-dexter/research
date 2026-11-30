@@ -1,0 +1,5 @@
+OeisA69004.conjecture2.variants.without_upper_bound
+FibonacciPrimes.fib_primes_infinite.variant
+AgohGiuga.agoh_giuga.variants.giuga
+Fuglede.FugledeConjecture.variants.dim_1
+Green100.green_100.variants.higman_isHyperlinear

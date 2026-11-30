@@ -1,0 +1,6 @@
+arxiv-2608.21507 | statementPR #75917 by AkiRA-COM-FP |  | : Module.finrank ℝ (affineSpan ℝ productPolytope).direction = 58 ∧ (Set.extremePoints ℝ productPolytope).ncard = 3600 ∧ (∃ N : ℕ, 0 < N ∧ ∀ 
+arxiv-2109.11006 | statementPR #77828 by AkiRA-COM-FP |  | : IsLeast {C : ℝ | ∀ f : Polynomial ℂ, 0 < f.natDegree → f.coeff 0 ≠ 0 → angularDiscrepancy f ≤ C * Real.sqrt (height f)} (Real.sqrt 2)
+oeis-a265652 | statementPR #76097 by SudharsanAnimations | OEIS A265652: sum of the union of the divisors of n and k | : ∀ m : ℕ, 0 < m → m ≠ 2 → m ≠ 5 → ∃ n k : ℕ, 1 ≤ k ∧ k ≤ n ∧ T n k = m
+oeis-a338270 | statementPR #77892 by SudharsanAnimations | OEIS A338270: primes p with p + (prevprime(p) + nextprime(p))/2 prime | : Dickson → Set.Infinite {p : ℕ | Special p} ∧ {p : ℕ | Special p} ⊆ {p : ℕ | InSeq p}
+arxiv-2405.04703 | statementPR #77701 by AkiRA-COM-FP |  | : ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → G.diam = 2 → (BonnetMyersSharpDiameterTwo G ↔ ∀ x y z, x ≠ y → x ≠ z → ¬ G.Adj x y → ¬ 
+oeis-a319316 | statementPR #75981 by NOELOO6 | Comparison of the powers of four and three dividing factorials (A319316 and A319317) | : (Filter.Tendsto (proportion (fun n => threes n < fours n)) Filter.atTop (nhds 1)) ∧ Filter.Tendsto (proportion (fun n => fours n < threes 

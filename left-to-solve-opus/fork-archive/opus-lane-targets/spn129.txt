@@ -1,0 +1,4 @@
+arxiv-2611.03096 | statementPR #84163 by romechenko | The triangle bound for even affine pseudoline arrangements | : ∀ (n : ℕ) (word : List Crossing), Even n → Complete n word → triangleCount n word ≤ n * (n - 2) / 3 - n / 6
+arxiv-1805.05506 | statementPR #84618 by faddat | Judicious bipartitions of directed graphs (Lee, Loh, Sudakov) | : ∀ d : ℕ, 2 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (n : ℕ) (D : Fin n → Fin n → Prop), (∀ v, ¬ D v v) → (∀ v, d ≤ Set.ncard {w : Fin n | D v w})
+mo-358282 | statementPR #84627 by antonumias24-tech | MO 358282: intersection of principal ideals | : ∀ (R : Type) [CommRing R] (x y : R), x ≠ 0 → y ≠ 0 → (Ideal.span {x} ⊓ Ideal.span {y} : Ideal R).FG
+arxiv-2611.25447 | statementPR #84193 by romechenko | Sharp propagation threshold for the generalized random triadic process | : ∀ (r : ℕ), 4 ≤ r → ∀ (ε : ℝ), 0 < ε → ∀ (p : ℕ → ℝ), (∀ n, p n ∈ Set.Icc (0 : ℝ) 1) → ((∀ᶠ n in atTop, (1 + ε) * proposedThreshold r n ≤ p

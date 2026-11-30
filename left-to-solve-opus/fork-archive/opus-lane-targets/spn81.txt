@@ -1,0 +1,5 @@
+oeis-a355240 | statementPR #82067 by gaudinfrederic | A355240: step counts until the Collatz orbit of `k > 4` returns to `k ± 1` | : {L : ℕ | ∃ k : ℕ, Counted k L} = ({3, 8, 13, 44, 75, 88, 101, 119} : Set ℕ)
+oeis-a257339 | statementPR #81641 by SudharsanAnimations | OEIS A257339: clockwise spiral with each number coprime to its eight neighbors | : ∀ m : ℕ, 0 < m → ∃ n : ℕ, m ∈ tab n
+oeis-a335214 | statementPR #82023 by SudharsanAnimations | OEIS A335214: remainders of adjacent pairs rebuild the digits of the sequence | : ∀ a : ℕ → ℕ, IsLexEarliest a → Function.Injective a ∧ (∀ n, 0 < a n) ∧ ∀ m : ℕ, 0 < m → ∃ n, a n = m
+oeis-a225053 | statementPR #81610 by SudharsanAnimations | OEIS A225053: second terms of continued fractions of the power towers e, e^e, e^e^e, ... | : ∀ n : ℕ, 1 ≤ n → ∀ z : ℤ, tower n ≠ z
+mo-378234 | statementPR #81422 by Aryan-Poonacha | Approximating compactly supported L² functions by Schwartz functions supported in the supp | : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℂ), MemLp f 2 → HasCompactSupport f → ∃ g : ℕ → SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ, Tendst

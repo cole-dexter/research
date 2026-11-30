@@ -1,0 +1,41 @@
+# FX list 1: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+CramerConjecture.cramer_conjecture.variants.strict_bound | Wikipedia | Strong Numerical Cramér Inequality
+Erdos683.erdos_683.variant.exp_sqrt | Erdős Problems | Erdős Problem 683 — exp sqrt
+Erdos358.erdos_358.variants.prime_set | Erdős Problems | Erdős Problem 358 — prime set
+Transcendental.pi_pow_sqrt_two_transcendental | Wikipedia | Open questions on transcendence of numbers — pi pow sqrt two transcendental
+Constant14.c14_lower_bound_improved | Optimization Constants | Tao's Optimization Constant 14 / Smallest n for which the value of BB(n) is undecidable — 
+ConjugacyClassSizes.conjClassSizes_iff_sym_three | Papers | Markel's S₃-conjecture
+OeisA96535.conjecture | OEIS | Recurrence a(n) = (a(n-1) + a(n-2)) pmod n
+OeisA5258.conjecture | OEIS | Apéry numbers
+OeisA245212.conjecture | OEIS | Difference between n τ(n) and ∑_(d / n, d < n) d τ(d)
+OeisA231830.conjecture | OEIS | Sequence designed to show there are infinitely many primes congruent to 1 modulo 4
+OeisA196697.conjecture_1 | OEIS | Number of primes of the form 2ⁿ ± 2ᵏ ± 1 with 0 ≤ k < n — conjecture 1
+OeisA109227.conjecture | OEIS | Conjectures associated with A109227
+OeisA262824.conjecture_1 | OEIS | Sums of a square and three weighted cubes — conjecture 1
+OeisA233549.conjecture_2 | OEIS | Number of ways to write n = p + q (q > 0) with p and (φ(p)φ(q))⁴ + 1 prime — conjecture 2
+OeisA218656.conjecture_4 | OEIS | Partitions 2n + 1 = x + y with x⁴ + y⁴ prime — conjecture 4
+OeisA108866.conjecture | OEIS | Numerator of ∑_(k=1)ⁿ 2ᵏ/k.
+SierpinskiNumber.prime_sierpinski_problem | Wikipedia | The prime Sierpiński problem.
+LatinTableau.SimpleGraph.LatinTableauConjecture | Papers | Latin Tableau Conjecture
+Green14.W_3_27_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 27 eq
+Erdos195.erdos_195 | Erdős Problems | Erdős Problem 195
+Arxiv.2501.03234.conjecture_4_1 | arXiv papers | Conjecture 4.1
+SierpinskiNumber.extended_sierpinski_problem | Wikipedia | The extended Sierpiński problem.
+MeynielConjecture.meyniel_conjecture | Wikipedia | Meyniel's conjecture (c. 1985).
+InscribedSquare.inscribed_rectangle_problem | Wikipedia | Inscribed rectangle problem
+Green4.green_4 | Green's 100 Open Problems | Ben Green's Open Problem 4 — green 4
+Erdos955.erdos_955 | Erdős Problems | Erdős Problem 955
+Erdos839.erdos_839.parts.ii | Erdős Problems | Erdős Problem 839 — ii
+Erdos693.erdos_693 | Erdős Problems | Erdős Problem 693
+Erdos483.erdos_483 | Erdős Problems | Erdős Problem 483
+Erdos340.erdos_340 | Erdős Problems | Erdős Problem 340
+Erdos1206.erdos_1206.parts.ii | Erdős Problems | Erdős Problem 1206 — ii
+Erdos1072.erdos_1072.parts.i | Erdős Problems | Erdős Problem 1072 — i
+BurningNumberConjecture.burning_number_conjecture | Papers | The burning number conjecture
+AlgebraicGeometry.resolution_of_singularities | Wikipedia | Resolution of singularities in positive characteristic.
+Erdos873.erdos_873 | Erdős Problems | Erdős Problem 873
+Erdos478.erdos_478 | Erdős Problems | Erdős Problem 478
+Erdos1209.erdos_1209.parts.iii.b | Erdős Problems | Erdős Problem 1209
+Erdos983.erdos_983.parts.ii | Erdős Problems | Erdős Problem 983 — ii
+EisenbudGreenHarris.eisenbud_green_harris | Papers | The Eisenbud-Green-Harris conjecture.
+Erdos78.erdos_78 | Erdős Problems | Erdős Problem 78

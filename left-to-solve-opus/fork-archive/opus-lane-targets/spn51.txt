@@ -1,0 +1,6 @@
+oeis-a113910 | statementPR #80254 by SudharsanAnimations | OEIS A113910: integer values of a Lucas / necklace ratio | : ∀ n : ℕ, 1 ≤ n → a (n + 4) = (Nat.nth (fun p => p.Prime ∧ (p + 2).Prime) (n + 1) : ℚ)
+oeis-a381762 | statementPR #80528 by romechenko | OEIS A381762: Finitely many records of odd-term reciprocal sums along Collatz trajectories | : {n : ℕ | 0 < n ∧ ∀ k : ℕ, 0 < k → k < n → reciprocalSum k < reciprocalSum n}.Finite
+mo-128835 | statementPR #80202 by jarrettbranch | The convolution inverse of an Eulerian-polynomial coefficient sequence alternates | : ∀ (n : ℕ) (B : ℕ → ℚ), (∀ m, ∑ k ∈ Finset.range (m + 1), (A n k : ℚ) * B (m - k) = if m = 0 then 1 else 0) → ∀ k ≤ n, 0 < B k * (-1) ^ k
+oeis-a387889 | statementPR #80449 by romechenko | OEIS A387889: Odd perfect-power gaps | : (∃! start, GapAt start 2) ∧ IsLeast {gap | DescentTo gap} 10
+mo-10764 | statementPR #80098 by dzako | Is there an analogue of the Lefschetz fixed point theorem for discrete dynamical systems? | : ∃ (P : DiscreteDynSys → Prop) (H : RationalHomologyTheory P), (∀ G : FinDigraph, ∃ hG : P (graphSystem G), SatisfiesLefschetz H (graphSyst
+mo-309815 | statementPR #80200 by Genbox | The linear Diophantine quasivariety with a unique solution | : ∀ x y z : ℕ, (6 * x + 3 * y + 2 * z = 13 ∧ (x = 0 → y = 0) ∧ (x = 0 → z = 0)) ↔ (x = 1 ∧ y = 1 ∧ z = 2)

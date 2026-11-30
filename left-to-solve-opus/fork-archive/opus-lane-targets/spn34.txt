@@ -1,0 +1,6 @@
+mo-456377 | statementPR #79729 by jarrettbranch | A sum of reciprocals of squarefree integers with `2k` prime factors | : ∀ k n : ℕ, 1 ≤ k → 1 ≤ n → ∃ P : ℕ → ℕ, (∀ N ∈ A k n, P N ∣ N ∧ (P N).primeFactors.card = k ∧ P N < N / P N) ∧ ∑ N ∈ A k n, (1 : ℝ) / N ≤ 
+arxiv-2601.00727 | statementPR #78912 by AkiRA-COM-FP |  | : ∀ (α : ℝ) (n : ℕ), (98195 : ℝ) / 1000 * Real.pi / 180 ≤ α → α ≤ 108 * Real.pi / 180 → AvoidsIntersections (vertices α n)
+oeis-a289194 | statementPR #79430 by SudharsanAnimations | OEIS A289194: earliest sequence whose consecutive products have no isolated binary 1 | : ∀ a : ℕ → ℕ, IsSeq a → ∀ m : ℕ, 0 < m → ∃ n : ℕ, a n = m
+oeis-a271227 | statementPR #79164 by SudharsanAnimations | OEIS A271227: number of solutions to y^2 = x^3 + 17 (mod p) | : ∀ p : ℕ, p.Prime → p % 3 = 1 → ∀ A B : ℕ, 0 < A → 0 < B → p = A ^ 2 + 3 * B ^ 2 → (4 * (p : ℤ) - ((p : ℤ) - numSol p) ^ 2 = 3 * (2 * (B : 
+mo-154739 | statementPR #79837 by jarrettbranch | Consecutive primes mod 3 do not eventually alternate | : ¬ ∃ N : ℕ, ∀ n, N ≤ n → Nat.nth Nat.Prime (n + 1) % 3 ≠ Nat.nth Nat.Prime n % 3
+oeis-a230001 | statementPR #79175 by SudharsanAnimations | OEIS A230001: coefficients of the denominator polynomials of the convergents of [1, 1/x, 1 | : ∀ m : ℕ, Set.Infinite {p : ℕ × ℕ | p.2 ≤ (v p.1).natDegree ∧ (v p.1).coeff p.2 = m}

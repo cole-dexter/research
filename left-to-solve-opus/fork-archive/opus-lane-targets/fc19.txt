@@ -1,0 +1,5 @@
+Erdos891.erdos_891.variants.case_k_2
+Erdos913.erdos_913.variants.infinite_many_8p_sq_add_one_primes
+Erdos936.erdos_936.variants.factorial_add_one
+Erdos936.erdos_936.variants.factorial_sub_one
+Erdos936.erdos_936.variants.two_pow_add_one

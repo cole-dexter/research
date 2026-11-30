@@ -1,0 +1,281 @@
+oeis-a168545 | OEIS A168545: infinitely many primes p with p followed by 29 a perfect square | : {p : ℕ | p.Prime ∧ IsSquare (100 * p + 29)}.Infinite
+oeis-a176881 | A176881: Differences p - q for products of two distinct primes p > q | : ∀ k : ℕ, 1 ≤ k → {q : ℕ | q.Prime ∧ (q + 2 * k).Prime}.Infinite
+oeis-a124589 | A124589: Primes p such that q - p <= 4, where q is the next prime after p | : {k : ℕ | Nat.nth Nat.Prime (k + 1) - Nat.nth Nat.Prime k ≤ 4}.Infinite
+oeis-a353004 | A353004: Numbers k such that 2*k^2 + 29 is semiprime | : {k : ℕ | ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 * k ^ 2 + 29 = p * q}.Infinite
+oeis-a085917 | OEIS A085917: semiprimes `509203 · 2ⁿ - 1` | : {n : ℕ | cardFactors (509203 * 2 ^ n - 1) = 2}.Infinite
+oeis-a262462 | A262462: Positive integers k with pi(k^3) a square, where pi(x) denotes the number of prim | : Set.Infinite {x : ℕ | 0 < x ∧ ∃ y : ℕ, 0 < y ∧ Nat.primeCounting (x ^ 2) = y ^ 2}
+oeis-a033451 | A033451: Initial prime in set of 4 consecutive primes with common difference 6. | : ∀ k : ℕ, ∃ n d : ℕ, ∀ i < k, Nat.nth Nat.Prime (n + i) = Nat.nth Nat.Prime n + i * d
+oeis-a144131 | A144131: Primes of the form T_4(n) = 8n^4 - 8n^2 + 1 | : {p : ℕ | p.Prime ∧ ∃ n : ℕ, (p : ℤ) = 8 * (n : ℤ) ^ 4 - 8 * (n : ℤ) ^ 2 + 1}.Infinite
+oeis-a212211 | A212211: Triangle read by rows: T(n,k) = pi(n) + pi(k) - pi(n+k), n >= 2, 2 <= k <= n, whe | : ∀ x y : ℕ, 1 < y → y ≤ x → Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y
+oeis-a212213 | A212213: Array read by antidiagonals: pi(n) + pi(k) - pi(n+k), where pi() = A000720. | : ∀ x y : ℕ, 1 < y → y ≤ x → Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y
+oeis-a308816 | A308816: Primes r of the form p^2 - 2*q^2 with p and q prime | : ∀ q : ℕ, q.Prime → {p : ℕ | p.Prime ∧ 2 * q ^ 2 < p ^ 2 ∧ (p ^ 2 - 2 * q ^ 2).Prime}.Infinite
+oeis-a185510 | OEIS A185510: the primes in the natural number array A000027 | : ∀ n : ℕ, 1 ≤ n → {k : ℕ | 1 ≤ k ∧ (T n k).Prime}.Infinite
+oeis-a085331 | OEIS A085331: Numbers k such that phi(rev(k)) = k. | : {k : ℕ | 0 < k ∧ Nat.totient (rev10 k) = k}.Infinite
+oeis-a144127 | A144127: Primes of the form P_6(n) | : {p : ℕ | p.Prime ∧ ∃ n : ℕ, 16 * (p : ℤ) = 231 * (n : ℤ) ^ 6 - 315 * (n : ℤ) ^ 4 + 105 * (n : ℤ) ^ 2 - 5}.Infinite
+oeis-a139092 | A139092 / A139089: all prime divisors of prime(n)!/9 + 1 are distinct | : ∀ n : ℕ, 4 ≤ n → Squarefree (A139089 n)
+oeis-a097945 | OEIS A097945: `a(n) = μ(n) φ(n)` | : Tendsto (fun N : ℕ => ∑ n ∈ Finset.Icc 1 N, (moebius n : ℝ) / n.totient) atTop (𝓝 0)
+oeis-a085450 | A085450: a(n) is the smallest m > 1 such that m divides Sum_{k=1..m} prime(k)^n. | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 < m ∧ m ∣ ∑ k ∈ Finset.Icc 1 m, pr k ^ n
+oeis-a181715 | A181715: Length of the complete Cunningham chain of the second kind starting with prime(n) | : ∀ r : ℕ, 1 ≤ r → {p : ℕ | (∀ i < r, (cunn2^[i] p).Prime) ∧ ¬ (cunn2^[r] p).Prime}.Infinite
+oeis-a338570 | A338570: Primes p such that q * r mod p is prime | : {p : ℕ | ∃ k : ℕ, 1 ≤ k ∧ p = Nat.nth Nat.Prime k ∧ ((Nat.nth Nat.Prime (k - 1) * Nat.nth Nat.Prime (k + 1)) % p).Prime}.Infinite
+oeis-a197877 | OEIS A197877: smallest m such that A096535(m) = n | : ∀ k : ℕ, Set.Infinite {i : ℕ | A096535 i = k}
+oeis-a237515 | Transcendence of the sum of reciprocals of the strict partition function (OEIS A237515) | : Transcendental ℚ (∑' n : ℕ, (1 : ℝ) / (q (n + 1) : ℝ))
+oeis-a103784 | A103784: Minimal n that makes primorial P(k)*n-1 prime, k>=2, n>0. | : ∀ k : ℕ, 2 ≤ k → ∃ n : ℕ, 1 ≤ n ∧ n ≤ pr k ^ 2 ∧ (primorial (pr k) * n - 1).Prime
+oeis-a287945 | A287945: a(n) = largest prime q such that q | 2^p - 2 and p - 1 | q - 1, where p = prime(n | : ∀ n : ℕ, 6 < n → ∃ q : ℕ, q.Prime ∧ q ∣ 2 ^ pr n - 2 ∧ pr n - 1 ∣ q - 1 ∧ pr n < q
+oeis-a309498 | A309498: Least k > 0 such that 4 * p^2 * k^2 + 1 is prime, for p = prime(n) | : ∀ k : ℕ, 1 ≤ k → {p : ℕ | p.Prime ∧ (4 * p ^ 2 * k ^ 2 + 1).Prime ∧ ∀ j : ℕ, 1 ≤ j → j < k → ¬ (4 * p ^ 2 * j ^ 2 + 1).Prime}.Infinite
+oeis-a246782 | A246782: Numbers k such that A182134(k)=2, i.e., there exist only two primes p with prime( | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, p.Prime ∧ pr n < p ∧ (p : ℝ) < (pr n : ℝ) ^ (1 + 1 / (n : ℝ))
+oeis-a390550 | OEIS A390550: irreducibility of the polynomials Sum_{k=1..n} b^(prime(k)-2) | : Set.Finite {n : ℕ | ¬ Irreducible (P n)}
+oeis-a210505 | Prime progressions starting with an odd prime | : ∀ p : ℕ, p.Prime → p % 2 = 1 → Set.Infinite {k : ℕ | ∀ i : ℕ, 0 < i → i < p → (2 * i * k + p).Prime}
+oeis-a240087 | A240087: Smallest difference to start a prime arithmetic progression of three or more term | : ∀ n : ℕ, 2 ≤ n → ∃ d : ℕ, 0 < d ∧ (pr n + d).Prime ∧ (pr n + 2 * d).Prime ∧ ¬ (pr n - d).Prime
+oeis-a372700 | OEIS A372700: `a(n) = Σ_{j ≤ n} Σ_{k ≤ n} μ(j k)` | : {n : ℕ | 0 < a n}.Infinite ∧ {n : ℕ | a n < 0}.Infinite
+oeis-a124690 | A124690: Position of the first n in the decimal expansion of Pi^n, or -1 if the digits of  | : ∀ n : ℕ, 1 ≤ n → DigitsAppear n (Real.pi ^ n)
+oeis-a195588 | A195588: a(n) = Sum_{k=0..2*n} (-1)^k * moebius(2*n-k+1) * moebius(k+1) | : ∀ m : ℤ, {n : ℕ | a n = m}.Infinite
+oeis-a329946 | A329946: Infinitely many primes outside a triangular-difference set | : Set.Infinite {p : ℕ | p.Prime ∧ ¬ Reachable p}
+oeis-a287217 | A287217: Primes p where A196202 reaches a new local minimum, i.e., the value of A196202 is | : ∀ k : ℕ, 1 ≤ k → ¬ (Wief (pr k) ∧ Wief (pr (k + 1)))
+oeis-a092035 | A092035: Decimal expansion of (Pi/e)^2. | : (Real.pi / Real.exp 1) ^ 2 = 12 * ∑' k : ℕ, ((-1 : ℝ) ^ k / ((k + 1 : ℕ) : ℝ) ^ 2) * Real.cos (Real.sqrt (2 * ((k + 1 : ℕ) : ℝ) ^ 2 * Real.pi ^ 2 / 3 - 4))
+oeis-a318351 | OEIS A318351: boundedness conjecture | : ∃ B : ℕ, ∀ n : ℕ, a n ≤ B
+oeis-a220752 | A220752: terms of A220698 that appear in A224218 | : Set.Infinite {n : ℕ | XorPos n ∧ ∃ k, tri n ^^^ tri (n + 1) = tri k ∧ XorPos k}
+oeis-a356491 | OEIS A356491: the permanent of the symmetric Toeplitz matrix of the first `n` primes | : ∀ n : ℕ, (M n).permanent.natAbs.Prime ↔ n = 1 ∨ n = 2
+oeis-a262439 | A262439: Number of primes not exceeding 1+n*(n+1)/2. | : (∀ n : ℕ, 1 ≤ n → a n < a (n + 1)) ∧ ∀ n : ℕ, 3 ≤ n → ((a (n + 1) : ℝ) ^ ((1 : ℝ) / (n + 1))) < (a n : ℝ) ^ ((1 : ℝ) / n)
+oeis-a330423 | A330423: least nonsquare `k` that is a quadratic residue modulo `n` and is coprime to `n` | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ)) Filter.atTop (nhds 0)
+oeis-a240568 | A240568: Difference between n times the n-th prime and twice the sum of the first n primes | : ∀ n : ℕ, 8 < n → 0 < a n
+oeis-a358268 | A358268: least k > 0 with binary weight of k^n equal to n times binary weight of k | : Filter.Tendsto a Filter.atTop Filter.atTop
+oeis-a276462 | A276462: Infinitely many ordered digit-pattern primes | : Set.Infinite {p : ℕ | IsTerm p}
+oeis-a317625 | OEIS A317625: a(n) = Sum_{k=1..n} phi(floor(n/k)) | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (n : ℝ) * Real.log n / (riemannZeta 2).re)
+oeis-a300399 | OEIS A300399: primes ending in 7 among the first 10^n primes | : Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop (nhds 10)
+oeis-a243901 | A243901: Positive integers n such that p_{n+i} is a quadratic residue modulo p_{n+j} for a | : ∀ m : ℕ, 0 < m → Set.Infinite {n : ℕ | 0 < n ∧ ∀ i j : ℕ, i ≤ m → j ≤ m → i ≠ j → IsSquare ((pr (n + i) : ℕ) : ZMod (pr (n + j)))}
+oeis-a120934 | A120934: Least prime p such that the interval [p, p + log(p)] contains n primes | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, Nat.Prime p ∧ primesInLogInterval p = n
+oeis-a161847 | A161847: Denominator of the ratio (prime((n+1)^2) - prime(n^2))/prime(n) | : Filter.Tendsto (fun n : ℕ => ((prime ((n + 1) ^ 2) : ℝ) - (prime (n ^ 2) : ℝ)) / (prime n : ℝ)) Filter.atTop (nhds 4)
+oeis-a155973 | A155973: smallest x making a prime-coefficient polynomial an odd prime | : {n : ℕ | 1 ≤ n ∧ a n = 1}.Infinite
+oeis-a345877 | A345877: a(1) = 1, a(n) = a(n-1)/2 if a(n-1) is even, otherwise a(n) = n - a(n-1). | : ∀ i : ℕ, 1 ≤ i → ∀ m : ℕ, 1 ≤ m → Set.Infinite {n : ℕ | 1 ≤ n ∧ a i n = m}
+oeis-a210245 | A210245: Signs of the polylogarithm li(-n,-1/2) | : ∀ n : ℕ, SignType.sign (s n) = SignType.sign (Real.cos (((n : ℝ) + 1) * Real.arctan (Real.pi / Real.log 2)))
+oeis-a323417 | OEIS A323417: when a prime-based mapping reaches 0 | : ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ traj n k = 0
+oeis-a248897 | OEIS A248897: a family of series for `2√3π/9` | : ∀ k : ℕ, 1 ≤ k → 2 * Real.sqrt 3 * Real.pi / 9 = (3 / 2 : ℝ) ^ k * k.factorial * S k
+oeis-a352040 | OEIS A352040: powers of 2 containing every digit at least n times | : IsEquivalent atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => 10 * Real.logb 2 10 * n)
+oeis-a103785 | OEIS A103785: primes of the form `A019565(2^n - 1 - k) + A019565(k)` | : ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, k < 2 ^ n ∧ (a019565 (2 ^ n - 1 - k) + a019565 k).Prime
+oeis-a365021 | OEIS A365021: largest prime of the form P+1 with P dividing prime(n)# | : ∀ n : ℕ, 2 ≤ n → primorial (Nat.nth Nat.Prime (n - 2)) < 2 * a n
+oeis-a384927 | OEIS A384927: maximum size of a subset of {1..n} with t + u ∤ t*u for distinct t, u | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ)) Filter.atTop (nhds (1 / 2 : ℝ))
+oeis-a350877 | A350877: the Sisyphus sequence | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, sisyphus n = m
+oeis-a394508 | A394508: Antidiagonal sums of the iterated-prime table | : ∀ n : ℕ, 1 < n → 2 ≤ a n ∧ ¬ (a n).Prime
+oeis-a178815 | OEIS A178815: first base of a nonzero Fermat quotient mod the n-th prime | : ∀ n : ℕ, 1 ≤ n → (p n) ^ 2 ∣ 2 ^ (p n - 1) - 1 → a n = 3
+oeis-a203526 | OEIS A203526: v(n)/A000178(n) with v = A203524 (odd primes) | : ∀ n : ℕ, 1 ≤ n → d n ∣ v n
+oeis-a088251 | A088251: A088250(n) + 1 | : (∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, 2 ≤ p ∧ ∀ r : ℕ, 1 ≤ r → r ≤ n → (r * (p - 1) + 1).Prime) ∧ (∀ n : ℕ, 1 ≤ n → Set.Infinite {i : ℕ | ∃ d : ℕ, 0 < d ∧ ∀ j : ℕ, j < n → Nat.nth Nat.Prime (i + j) = Nat.nth Nat.Prime i + j * d})
+oeis-a228549 | OEIS A228549: determinants of the squarefree indicator of i + j | : (∀ n : ℕ, 1 ≤ n → a n ≠ 0) ∧ Filter.Tendsto (fun n : ℕ => |(a n : ℝ)| ^ (1 / (n : ℝ))) Filter.atTop Filter.atTop
+oeis-a375553 | OEIS A375553: smallest prime q with the concatenation (p + q)q prime | : ∀ q : ℕ, q.Prime → q ≠ 2 → q ≠ 5 → ∃ n : ℕ, 1 ≤ n ∧ a n = q
+oeis-a203523 | OEIS A203523: v(n)/A000178(n) with v = A203521 (primes) | : ∀ n : ℕ, 1 ≤ n → d n ∣ v n
+oeis-a282251 | A282251: Even integers not of the form p + prime(prime(q)) with distinct summands, where p | : Set.Finite {n : ℕ | T n} ∧ ∀ n : ℕ, T n → (n : ℝ) < 2 * Real.exp 8
+oeis-a349229 | OEIS A349229: a(n) = Sum_{k=1..n} (-1)^Omega(k) * (-1)^Omega(k+1) | : Asymptotics.IsLittleO Filter.atTop (fun n : ℕ => ((a n : ℤ) : ℝ)) (fun n : ℕ => (n : ℝ))
+oeis-a069929 | A069929: Number of k, 1 <= k <= n, such that k^3+1 divides n^3+1. | : ∃ C : ℝ, 1 < C ∧ C < 3 / 2 ∧ Filter.Tendsto (fun n : ℕ => ((∑ k ∈ Finset.Icc 1 n, (a k : ℝ)) / n) / Real.log (Real.log n)) Filter.atTop (nhds C)
+oeis-a400649 | Infinitely many decreases in the integer Newton iteration count | : {q : ℕ | 0 < q ∧ ∃ k : ℕ, FirstHit q (k + 1) ∧ FirstHit (q + 1) k}.Infinite
+oeis-a321857 | A321857: a(n) = Pi(5,2)(n) + Pi(5,3)(n) - Pi(5,1)(n) - Pi(5,4)(n) where Pi(a,b)(x) denotes | : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n < 0}
+oeis-a387045 | OEIS A387045: no largest circle enclosing exactly k grid points | : {k : ℕ | ¬ ∃ r ∈ radii k, ∀ s ∈ radii k, s ≤ r}.Infinite
+oeis-a229019 | OEIS A229019: the conjecture that all terms are positive | : ∀ n : ℕ, 2 ≤ n → 0 < a n
+oeis-a321859 | A321859: Number of primes congruent to 3, 5, 6 modulo 7 and <= n minus number of primes co | : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n < 0}
+oeis-a337993 | OEIS A337993: numbers k with L(k) < sigma(k) + k/Pi^2 | : {k : ℕ | 1 ≤ k ∧ (L k : ℝ) < (ArithmeticFunction.sigma 1 k : ℝ) + (k : ℝ) / Real.pi ^ 2}.Finite
+oeis-a375472 | OEIS A375472: least k such that 2^k has exactly 2n ternary 1's | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => 6 * Real.logb 2 3 * (n : ℝ))
+oeis-a086667 | OEIS A086667: greatest k-digit window in the first n digits of Pi | : ∀ k : ℕ, 1 ≤ k → Filter.Tendsto (fun n => T n k) Filter.atTop (nhds (10 ^ k - 1))
+oeis-a224480 | OEIS A224480: bound on the least prime q making x^n + p_1 x^(n-1) + ... + p_n irreducible  | : ∀ n : ℕ, 1 ≤ n → ∃ q : ℕ, q.Prime ∧ q ≤ (n + 4) * (n + 5) + 1 ∧ Irreducible ((P n).map (Int.castRingHom (ZMod q)))
+oeis-a364837 | OEIS A364837: initial digit of 2^(2^n) | : ∀ d : ℕ, 1 ≤ d → d ≤ 9 → Filter.Tendsto (fun N : ℕ => (((Finset.range N).filter (fun n => a n = d)).card : ℝ) / (N : ℝ)) Filter.atTop (nhds (Real.logb 10 (1 + 1 / (d : ℝ))))
+oeis-a350127 | OEIS A350127: `a(n) = a(a(n-1)) mod 3 + a(n-2)` | : ∀ a : ℕ → ℕ, IsA350127 a → Tendsto (fun N : ℕ => (((Finset.range N).filter fun n => Even (a n)).card : ℝ) / N) atTop (𝓝 (1 / 2))
+oeis-a362105 | OEIS A362105: record-slow numbers in the Sisyphus sequence A350877 | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a335716 | OEIS A335716: pi(pi(n)) minus pi of the running sum takes every value | : ∀ m : ℕ, ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a168253 | OEIS A168253: smallest prime q whose gap ratio has denominator n | : ∀ n : ℕ, 1 ≤ n → 0 < a n
+oeis-a236569 | OEIS A236569: least term p of A236568 with 2n - p prime | : ∀ n : ℕ, 2 < n → 0 < a n
+oeis-a383578 | A383578: Let p = prime(n), then a(n) is the p-smooth part of (p-1)! + 1. | : ∀ n : ℕ, 1 ≤ n → smooth (pr n) ((pr n - 1).factorial + 1) = if n = 3 ∨ n = 6 ∨ n = 103 then pr n ^ 2 else pr n
+oeis-a212990 | OEIS A212990: Gilbreath-type iterated absolute differences of 2 followed by the primes fro | : ∀ n : ℕ, 2 ≤ n → (∃ i, row n i 0 = 1) ∧ ∀ i, row n i 0 = 1 → ∀ i', i ≤ i' → row n i' 0 = 1
+oeis-a167161 | OEIS A167161: The Catapult Sequence | : Function.Bijective a
+oeis-a084700 | OEIS A084700: smallest k such that k*prime(i)+1 is prime for i = 1..n | : ∃ C : ℝ, 0 < C ∧ Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => Real.log (a n : ℝ)) (fun n : ℕ => C * (n : ℝ) * Real.log (n : ℝ))
+oeis-a380312 | OEIS A380312: primes not reaching 3 under p -> gpf(2p-1) | : ∃ k : ℝ, Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => k * n * Real.log n)
+oeis-a111497 | A111497: Difference between successive terms of floor(10^n/Li(10^n) - 1). | : Set.image a (Set.Ici 1) = ({2, 3} : Set ℤ)
+oeis-a016578 | A016578: Decimal expansion of log(3/2). | : Filter.Tendsto (fun x : ℕ => (((Finset.range (x + 1)).filter fun p => fouvry p).card : ℝ) / ((Finset.range (x + 1)).filter Nat.Prime).card) Filter.atTop (nhds (Real.log (3 / 2)))
+oeis-a360379 | OEIS A360379: antidiagonal of the Wythoff array containing prime(n) | : Set.Finite {m : ℕ | 0 < m ∧ ∀ n : ℕ, 1 ≤ n → a n ≠ m}
+oeis-a295344 | A295344: Infinitely many lattice-point maxima divisible by four | : Set.Infinite {n : ℕ | 4 ∣ maximumCount n}
+oeis-a197082 | A197082: smallest number with n prime factors not divisible by an earlier term | : ∀ n d : ℕ, d ∣ a n → d ≠ a n → {k : ℕ | d ∣ a k}.Infinite
+oeis-a123078 | A123078: Integers that are the arithmetic mean of 1000 consecutive primes | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => 1000 * (n : ℝ) * Real.log (n : ℝ))
+oeis-a277691 | A277691: Smallest k such that (k+i)*prime(n)# - 1 is prime for i = 0, 1, 2, 3, 4 with | : ∀ n : ℕ, 1 < n → ∃ k : ℤ, ∀ i : Fin 5, 0 < k * (primorial n : ℤ) - 1 + (i : ℤ) * (primorial n : ℤ) ∧ Nat.Prime (Int.natAbs (k * (primorial n : ℤ) - 1 + (i : ℤ) * (primorial n : ℤ)))
+oeis-a179328 | OEIS A179328: smallest prime q with prime denominator of (q-p)/(r-q) | : ∀ n : ℕ, 1 ≤ n → 0 < a n
+oeis-a379857 | OEIS A379857: number of k such that n is a sum of k distinct positive squares | : (∀ n : ℕ, 0 < n → (a n : ℝ) < ((3 * (n : ℝ)) ^ ((1 : ℝ) / 3))) ∧ Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (3 * (n : ℝ)) ^ ((1 : ℝ) / 3))
+oeis-a352824 | OEIS A352824: fixed points of the partition with Heinz number n | : Filter.Tendsto (fun N : ℕ => (∑ n ∈ Finset.Icc 1 N, (a n : ℝ)) / (N : ℝ)) Filter.atTop (nhds (1 / 4 : ℝ))
+oeis-a101215 | A101215: Numbers n such that concatenation of n with 54321 is a prime. | : (∀ N : ℕ, (N % 10 = 1 ∨ N % 10 = 3 ∨ N % 10 = 7 ∨ N % 10 = 9) → {n : ℕ | 1 ≤ n ∧ Nat.Prime (concat10 n N)}.Infinite) ∧ (∀ N : ℕ, 1 ≤ N → {n : ℕ | 1 ≤ n ∧ Nat.Prime (concat10 N n)}.Infinite)
+oeis-a141781 | OEIS A141781: composite terms of A120292 are semiprime | : ∀ n : ℕ, 1 ≤ n → 1 < A120292 n → ¬ (A120292 n).Prime → ArithmeticFunction.cardFactors (A120292 n) = 2
+oeis-a347719 | OEIS A347719: least prime(n)-rough local maximum of the divisor function | : ∀ n : ℕ, 1 ≤ n → ArithmeticFunction.cardFactors (a n) ≤ 4
+oeis-a066861 | A066861: For x > 0 let f(x) = x/2 if x is even, f(x) = (3*x+1)/2 if x is odd (3x+1 or Coll | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (n : ℝ) * Real.log n)
+oeis-a081885 | A081885: Steps to reach an integer iterating x -> x*ceiling(x) from n + 1/16 | : ∀ m : ℕ, 1 ≤ m → Filter.Tendsto (fun n : ℕ => (∑ k ∈ Finset.Icc 1 n, (b k m : ℝ)) / (((m + 1 : ℕ) : ℝ) * (n : ℝ))) Filter.atTop (nhds 1)
+oeis-a063535 | A063535: Primes prime(k) such that prime(k+1)^2 < prime(k)*prime(k+2). | : {q : ℕ | ∃ k : ℕ, q = Nat.nth Nat.Prime k ∧ Nat.nth Nat.Prime (k + 1) ^ 2 < Nat.nth Nat.Prime k * Nat.nth Nat.Prime (k + 2)} = {q : ℕ | ∃ k : ℕ, q = Nat.nth Nat.Prime k ∧ (0 : ℤ) < (Nat.nth Nat.Prime (k + 2) : ℤ) - 2 *
+oeis-a087792 | OEIS A087792: indices n such that S^n(1) is an integer, S(x) = 4/3 * ceiling(x) | : Asymptotics.IsBigO Filter.atTop (fun n : ℕ => (a n : ℝ) - 3 * (n : ℝ)) (fun n : ℕ => Real.sqrt (n : ℝ))
+oeis-a117069 | A117069: Leading terms in rows obtained by repeatedly computing consecutive absolute diffe | : ∀ n : ℕ, 0 < n → ((Finset.Icc 1 n).filter (fun j => 1 < a j ∧ ¬ (a j).Prime)).card < ((Finset.Icc 1 n).filter (fun j => (a j).Prime)).card
+oeis-a132991 | OEIS A132991: retrograde trajectory of 11 under n -> A132988(n) | : ¬ ∃ p : ℕ, 0 < p ∧ ∀ n : ℕ, a (n + p) = a n
+oeis-a054465 | A054465: Numbers k such that Sum_{j=1..k} d(j) is an integer where d(j) is the decimal fra | : ∃ C : ℝ, 0 < C ∧ Filter.Tendsto (fun n : ℕ => (count n : ℝ) / (C * Real.log n)) Filter.atTop (nhds 1)
+oeis-a222114 | A222114: Least integer m>1 such that 6*p_k*(p_k-1) (k=1,...,n) are pairwise incongruent mo | : ∀ n m : ℕ, 3 ≤ n → IsLeast (S n) m → IsLeast {p : ℕ | p.Prime ∧ pr n ≤ p ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n → ¬ p ∣ pr i + pr j - 1} m
+oeis-a251360 | A251360 conjecture: concatenating prime factors with or without multiplicity | : ∀ k : ℕ, 1 ≤ k → (k = withMult (Nat.primeCounting k) ↔ k = distinctCat (Nat.primeCounting k))
+oeis-a224492 | OEIS A224492: existence of a(n) | : ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, 0 < k ∧ (step k (Nat.nth Nat.Prime (n - 1))).Prime ∧ (step k (step k (Nat.nth Nat.Prime (n - 1)))).Prime ∧ (step k (step k (step k (Nat.nth Nat.Prime (n - 1))))).Prime ∧ (step k (step k (step 
+oeis-a349791 | OEIS A349791: median of the primes between n^2 and (n+1)^2 | : Filter.Tendsto (fun n : ℕ => ((a n : ℝ) / (n : ℝ) - (n : ℝ))) Filter.atTop (nhds 1)
+oeis-a030204 | OEIS A030204: asymptotic mean square of coefficients | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => ∑ k ∈ Finset.Icc 1 n, ((a k : ℝ)) ^ 2) (fun n : ℕ => (2 * Real.log (1 + Real.sqrt 2)) * (n : ℝ))
+oeis-a224400 | OEIS A224400: composite numbers that become prime when their digits are sorted into nondec | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (7.75 : ℝ) * n)
+oeis-a128318 | OEIS A128318: g.f. 1+x*(1+2x*(1+3x*(...)^2)^2)^2 | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (n.factorial : ℝ) * (8 / 3 : ℝ) ^ n / Real.sqrt n)
+oeis-a378568 | OEIS A378568: lowest weight of a rational fraction with denominator n | : (fun n : ℕ => (a n : ℝ)) =O[Filter.atTop] (fun n : ℕ => Real.log (n : ℝ))
+oeis-a141779 | OEIS A141779: numbers k such that A120292(k) is composite | : ∀ n : ℕ, 1 ≤ n → 1 < A120292 n → ¬ (A120292 n).Prime → (Nat.primeFactorsList (A120292 n)).length = 2
+oeis-a069482 | A069482: a(n) = prime(n+1)^2 - prime(n)^2 | : ∀ m : ℕ, (∃ k : ℕ, 2 ≤ k ∧ m = sopfr k) → m ∉ excluded → ∃ n : ℕ, 1 ≤ n ∧ sopfr (a n) = m
+oeis-a225889 | A225889: Least prime p_m such that n = p_m-p_{m-1}+...+(-1)^(m-k)*p_k for some 0<k<m, wher | : ∀ n : ℕ, 1 ≤ n → (∃ k m : ℕ, 0 < k ∧ k < m ∧ alt k m = n ∧ (pr m : ℝ) ≤ 2 * n + 2.2 * Real.sqrt n) ∧ (Odd n → ∃ k m : ℕ, 0 < k ∧ k < m ∧ alt k m = n ∧ (pr m : ℝ) ≤ n + 4.6 * Real.sqrt n)
+oeis-a396758 | OEIS A396758: consecutive happy sexy primes producing primes | : {p : ℕ | IsPairStart p}.Infinite
+oeis-a116492 |  | : Tendsto (fun n : ℕ => (count n : ℝ) * Real.rpow (n : ℝ) (3/4) / Real.exp (Real.pi * Real.sqrt ((n : ℝ)/6))) atTop (𝓝 (1 / (2 * Real.rpow 12 (1/4))))
+oeis-a380483 | OEIS A380483: conjecture that n = 30 is the largest n with a(n) = -1 | : a 30 = -1 ∧ ∀ n : ℕ, 30 < n → a n ≠ -1
+oeis-a362434 | OEIS A362434: numbers that are Fibonacci(i) + j^2 in exactly 4 ways | : (∀ n : ℕ, 1 ≤ n → a n = 1 + Nat.fib (6 * n) ^ 2 / 4) ∧ HasSum (fun n : ℕ => 1 / (a (n + 1) : ℝ)) (Real.sqrt 5 / 4 - 1 / 2)
+oeis-a339640 | OEIS A339640: Average of the primes around prime(n)^2 minus prime(n)^2 | : ∀ N : ℕ, 0 ≤ ∑ n ∈ Finset.Icc 1 N, a n
+oeis-a061871 | A061871: |First digit - second digit + third digit - fourth digit ...| = 2. | : ∃ k : ℝ, 0 < k ∧ Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (k * (n : ℝ) * Real.sqrt (Real.log (n : ℝ)))) Filter.atTop (nhds 1)
+oeis-a055496 | A055496: The least prime strictly above twice the preceding term | : ∃ c : ℝ, 5.1648264 ≤ c ∧ c < 5.1648265 ∧ Filter.Tendsto (fun n : ℕ => (upper n : ℝ) / lower n) Filter.atTop (nhds c)
+oeis-a347793 | A347793: Intersection of Beatty sequences for 2^(1/3) and 2^(2/3) | : (∀ B : ℤ, ∃ n : ℕ, d n < B) ∧ (∀ B : ℤ, ∃ n : ℕ, B < d n) ∧ {n : ℕ | d n = 0}.Infinite
+oeis-a275083 | OEIS A275083: n ≡ 0, 1 (mod 4) not of the form x^3 + y^2 + z^2 | : (∀ n : ℕ, 0 < n → (n % 4 = 0 ∨ n % 4 = 1) → (¬ Rep n ↔ n ∈ known)) ∧ (∀ r : ℕ, (r = 2 ∨ r = 3) → Set.Infinite {n : ℕ | 0 < n ∧ n % 4 = r ∧ ¬ Rep n})
+oeis-a236021 | OEIS A236021: records in A236020, conjecturally a subsequence of A094348 | : ∀ n : ℕ, IsRecord n → InA094348 n
+oeis-a348176 | A348176: Record-setters for symmetrically distributed consecutive primes centered at m | : {m : ℕ | IsA348176 m}.Infinite
+oeis-a092816 | A092816: Number of Sophie Germain primes less than 10^n. | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (sgCount n : ℝ)) (fun n : ℕ => 2 * twinPrimeConst * (n : ℝ) / (Real.log (n : ℝ)) ^ 2)
+oeis-a277848 | OEIS A277848: Index at which n occurs in A217727 (every n ≥ 2 occurs) | : ∀ m : ℕ, 2 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a359795 | OEIS A359795: Dirichlet inverse of 1 + A048675 | : ∀ i j : ℕ, 1 ≤ i → 1 ≤ j → i ≠ j → a i = a j → Odd (a i) → a i = 1
+oeis-a067590 |  | : ∃ c : ℝ, 221864833 / 1000000000 ≤ c ∧ c < 221864834 / 1000000000 ∧ Tendsto (fun n : ℕ => (count n : ℝ) * Real.rpow (n : ℝ) (5/8) / Real.exp (Real.pi * Real.sqrt ((n : ℝ)/3))) atTop (𝓝 c)
+oeis-a400690 | OEIS A400690: exceeding the initial span with prime gaps at most eight | : ∃ i j : ℕ, IsLaterCluster i j ∧ 111 < primeAt j - primeAt i
+oeis-a390642 | OEIS A390642: a(n) ~ Pi/8 * n^2 | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => Real.pi / 8 * (n : ℝ) ^ 2)
+oeis-a081884 | A081884: Steps to reach an integer iterating x -> x*ceiling(x) from n + 1/8 | : ∀ m : ℕ, 1 ≤ m → (∀ n : ℕ, 1 ≤ n → ∃ t : ℕ, (step^[t] ((n : ℚ) + 1 / (2 : ℚ) ^ m)).den = 1) ∧ Filter.Tendsto (fun n : ℕ => (∑ k ∈ Finset.Icc 1 n, (b k m : ℝ)) / (((m + 1 : ℕ) : ℝ) * (n : ℝ))) Filter.atTop (nhds 1)
+oeis-a346308 | A346308: Intersection of Beatty sequences for sqrt(2) and sqrt(3) | : (∀ B : ℤ, ∃ n : ℕ, 0 < n ∧ d n < B) ∧ (∀ B : ℤ, ∃ n : ℕ, 0 < n ∧ B < d n) ∧ {n : ℕ | 0 < n ∧ d n = 0}.Infinite
+oeis-a281820 | OEIS A281820: Bala's tail sums for Gosper's zeta(3) series | : ∀ k : ℕ, 1 ≤ k → HasSum (fun i : ℕ => 1 / (((i + k + 1 : ℕ) : ℝ) * (((i + k + 1).choose k : ℕ) : ℝ) ^ 2 * (((i + 2 * k + 1).choose k : ℕ) : ℝ) ^ 2 * ((i + 1 : ℕ) : ℝ) ^ 2)) ((riemannZeta 3).re - (S k : ℝ))
+oeis-a217016 | OEIS A217016: least r > 1 without a Goldbach partition of 2r with prime(n)-smooth differen | : ∀ n : ℕ, 1 ≤ n → (S n).Nonempty → ∀ q : ℕ, q.Prime → q ∣ a n → q ≤ prime n
+oeis-a325434 | OEIS A325434: row sums of A325433, and the limit conjecture a(n)/p(n) → 1/3 | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (Fintype.card (Nat.Partition n) : ℝ)) Filter.atTop (nhds (1 / 3 : ℝ))
+oeis-a329564 | OEIS A329564: exactly 5 prime sums among 5 consecutive terms, lexicographically earliest | : ∀ a : ℕ → ℕ, IsEarliest a → Function.Surjective a
+oeis-a366134 | A366134: primes between prime(n) and prime(n)+2*log(prime(n)) | : Filter.Tendsto (fun N : ℕ => (((Finset.Icc 1 N).filter (fun n => a n = 0)).card : ℝ) / (N : ℝ)) Filter.atTop (nhds (1 / Real.exp 2))
+oeis-a329051 | OEIS A329051: Positions of records in A329040 | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m ∧ ∀ k : ℕ, 1 ≤ k → k < n → a k < m
+oeis-a370209 | A370209: smallest 2^k * p * (2^(k+1) * p + 1) with p the n-th prime | : Set.Infinite {n : ℕ | 2 ≤ n ∧ a n ≠ -1}
+oeis-a380049 | OEIS A380049: partial sums of A072203, asymptotic average | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => 2 * (n : ℝ) ^ ((3 : ℝ) / 2) / (-3 * (riemannZeta (1 / 2)).re))
+oeis-a026004 | A026004: a(n) = T(3n+1,n), where T = Catalan triangle (A008315). | : ∀ x : ℝ, 0 < x → x < 4 / 27 → HasSum (fun n : ℕ => (a n : ℝ) * x ^ n) (G x)
+oeis-a364892 | OEIS A364892: row sums of A364891, limit ratio to the partition numbers | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (Fintype.card (Nat.Partition n) : ℝ)) Filter.atTop (nhds (1 / 4 : ℝ))
+oeis-a097356 |  | : ∃ v : ℝ, 0 < v ∧ v^2 = (∫ t in (0:ℝ)..v, t/(Real.exp t-1)) ∧ let b := 1 - Real.exp (-v) let d := Real.exp (2*v)/b Filter.liminf (fun n : ℕ => (n : ℝ) * count n / Real.rpow d (Real.sqrt n)) atTop = v*b/(2*Real.pi*Real.s
+oeis-a132946 | OEIS A132946: trajectory of 13 under A132948 is not periodic | : ¬ ∃ p : ℕ, 0 < p ∧ ∀ n : ℕ, traj (n + p) = traj n
+oeis-a100380 | A100380: primes as a signed prime plus or minus a primorial | : ∀ q : ℕ, q.Prime → ∃ k n : ℕ, (q : ℤ) = (primePrimorial k : ℤ) + (primeAt n : ℤ) ∨ (q : ℤ) = (primePrimorial k : ℤ) - (primeAt n : ℤ) ∨ (q : ℤ) = -(primePrimorial k : ℤ) + (primeAt n : ℤ) ∨ (q : ℤ) = -(primePrimorial k
+oeis-a291698 | A291698: a(n) = [x^n] Product_{k>=1} (1 + n*x^k) | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => Real.exp (Real.sqrt (2 * (Real.log (n : ℝ) ^ 2 + Real.pi ^ 2 / 3) * (n : ℝ))) * (Real.log (n : ℝ) ^ 2 + Real.pi ^ 2 / 3) ^ ((1 : ℝ) / 4) / (R
+oeis-a125607 | A125607: irrationality of a quadratic-residue digit constant | : Irrational residueConstant
+oeis-a384618 | OEIS A384618: primes preceded and followed by gaps whose quotient exceeds 2 | : Filter.Tendsto (fun n : ℕ => (n : ℝ) / (Nat.primeCounting (a n) : ℝ)) Filter.atTop (nhds (2 / 3 : ℝ))
+oeis-a335638 | OEIS A335638: e.g.f. Product_{k>0} (1 + tan(x)^k / k) | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => ((a n : ℚ) : ℝ)) (fun n : ℕ => Real.exp (-Real.eulerMascheroniConstant) * 2 ^ (2 * n + 1) * (n.factorial : ℝ) / Real.pi ^ (n + 1))
+oeis-a100759 | OEIS A100759: every prime occurs | : ∀ p : ℕ, p.Prime → ∃ n : ℕ, 1 ≤ n ∧ a n = p
+oeis-a101695 | A101695: a(n) = n-th n-almost prime. | : Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop (nhds 2) ∧ ∃ b c : ℝ, b < c ∧ ∀ᶠ n : ℕ in Filter.atTop, (Real.log (n : ℝ)) ^ b < (a n : ℝ) / ((n : ℝ) * 2 ^ n) ∧ (a n : ℝ) / ((n : ℝ) * 2 ^ n) < (R
+oeis-a263319 | A263319: a(n) = pi(n^2)*phi(n)/2, where pi(x) denotes the number of primes not exceeding x | : (∀ m n : ℕ, 0 < m → 0 < n → a m = a n → m = n) ∧ (∀ m n : ℕ, 0 < m → 0 < n → Nat.totient m * Nat.primeCounting (m * (m - 1)) = Nat.totient n * Nat.primeCounting (n * (n - 1)) → m = n) ∧ (∀ m n : ℕ, 0 < m → 0 < n → Nat.
+oeis-a377090 | OEIS A377090: Least unused integer (in absolute value) at a prime distance from the previo | : (∀ z : ℤ, ∃ n : ℕ, a n = z) ∧ ∀ n : ℕ, |(|(a n : ℝ)| - (n : ℝ) / 2)| < 2 * Real.log (n + 2)
+oeis-a084162 | OEIS A084162: Record gaps between primes that are sums of two squares | : (∀ n : ℕ, (a n : ℝ) < 2 * Real.log (endPrime n) ^ 2) ∧ ∀ n : ℕ, 2 < n → a n < 2 * n ^ 2
+oeis-a093343 | OEIS A093343: a(n) ~ A224888(n) (Ordowski conjecture) | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (b n : ℝ))
+oeis-a274122 | A274122: Infinitely many ties in counts of prime gaps of 2 and 4 | : Set.Infinite {p : ℕ | 3 ≤ p ∧ p.Prime ∧ (nextPrimeGap p = 2 ∨ nextPrimeGap p = 4) ∧ gapCount 2 p = gapCount 4 p}
+oeis-a178942 | OEIS A178942: smallest prime q > a(n-1) whose (q-p)/(r-q) has denominator A001223(n)/2 | : ∀ n : ℕ, 1 ≤ n → 0 < a n
+oeis-a369833 | OEIS A369833: distinct permanents of symmetric Toeplitz matrices on the first n primes | : 2 * (PowerSeries.mk fun n => (a n : ℚ) / (n.factorial : ℚ)) * (1 - X) = 2 - (1 - X) * X ^ 2
+oeis-a360659 | OEIS A360659: minimum sum of a completely multiplicative sign sequence of length n | : (∀ n : ℕ, 22 ≤ n → ∃ j : ℕ, S (initSigns j) n = a n) ∧ (∀ n : ℕ, 20 < n → a n < S (fun _ => -1) n)
+oeis-a222580 | OEIS A222580: alternating sums of consecutive primes with practical neighbours | : ∀ n : ℕ, 1 ≤ n → 0 < a n
+oeis-a322155 | A322155: Repeated consecutive terms of A014237 | : ∀ n : ℕ, 1 ≤ n → (a322155 n).isSome
+oeis-a210721 | OEIS A210721: smallest trial division companion of the n-th prime | : ∀ n : ℕ, 1 ≤ n → (a n : ℝ) < ((Nat.nth Nat.Prime (n - 1) : ℕ) : ℝ) ^ 2 * (Real.pi ^ (-(2 * Real.pi)) + Real.log ((((Nat.nth Nat.Prime (n - 1) : ℕ) : ℝ) + 1) / ((Nat.nth Nat.Prime (n - 1) : ℕ) : ℝ)))
+oeis-a259084 | Largest zero-free powers of the primes (OEIS A259084) | : ∀ i : Fin terms.length, IsGreatest (zeroFreeExponents (i.val + 1)) (terms.get i)
+oeis-a364193 |  | : Tendsto (fun n : ℕ => (leastUnique n : ℝ) / oneMode n) atTop (𝓝 1)
+oeis-a192820 | OEIS A192820: 2-Ramanujan primes | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, IsLeast (Thresholds n) m ∧ Nat.primeCounting m ≤ 7 * n
+oeis-a365400 | A365400: a(n) = 64 + A000720(n) - A365339(n). | : ∀ n : ℕ, 31957 ≤ n → phiLNDS n = Nat.primeCounting n + 64
+oeis-a274882 | A274882: largest coefficient of the q-Catalan polynomial | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => Real.sqrt 3 * (2 : ℝ) ^ (2 * n) / (Real.pi * (n : ℝ) ^ 3))
+oeis-a279732 | OEIS A279732: partial sums equal to k! - 1 infinitely often | : Set.Infinite {n : ℕ | 1 ≤ n ∧ ∃ k : ℕ, partialSum n + 1 = k.factorial}
+oeis-a370488 | OEIS A370488: smallest k making the average deviation an integer | : ∃ c : ℝ, (8 : ℝ) / 100 < c ∧ c < (1 : ℝ) / 10 ∧ Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ) ^ 3) Filter.atTop (nhds c)
+oeis-a083677 | A083677: Define f(n, k) to be the concatenation of the first n primes, with n-1 k's insert | : ∀ n : ℕ, 1 ≤ n → n ≠ 3 → ¬ (n % 3 = 1 ∧ sumFirstPrimes n % 3 = 0) → ∃ k : ℕ, k < n * Nat.nth Nat.Prime (n - 1) ∧ Nat.Prime (f n k)
+oeis-a199812 | OEIS A199812: values of parenthesized ordinal towers `ω^ω^⋯^ω` | : ∃ c d : ℝ, 0.664861 ≤ c ∧ c < 0.664862 ∧ 2.955765 ≤ d ∧ d < 2.955766 ∧ IsEquivalent atTop (fun n : ℕ => (a n : ℝ)) (fun n => c * d ^ n * (n : ℝ) ^ (-(3 : ℝ) / 2))
+oeis-a399325 | OEIS A399325: growth of the odd preimages of 1 under the 7x+1 map | : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ 1 + (7 : ℝ) ^ (c - 1) = (2 : ℝ) ^ c ∧ Filter.Tendsto (fun X : ℕ => Real.log (count X : ℝ) / Real.log (X : ℝ)) Filter.atTop (nhds c)
+oeis-a341686 | OEIS A341686: Expansion of the 5-adic integer Sum_{k>=0} k! | : Transcendental ℤ c ∧ ∀ s : List ℕ, (∀ d ∈ s, d < 5) → Tendsto (fun n : ℕ => (occ s n : ℝ) / n) atTop (𝓝 (1 / (5 : ℝ) ^ s.length))
+oeis-a393131 | Even Solovay–Strassen subgroup indices | : ∀ k : ℕ, 0 < k → k % 2 = 0 → Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = k}
+oeis-a122863 | A122863: Smallest integer not the sum of nonzero powers of previous terms | : Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) Filter.atTop (nhds (Real.exp 1)) ∧ Filter.Tendsto (fun n : ℕ => (a n : ℝ) / Real.exp ((n : ℝ) - 1)) Filter.atTop (nhds 1)
+oeis-a354569 | OEIS A354569: even legs of primitive Pythagorean triangles, with multiplicity | : Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ)) Filter.atTop (nhds (2 * Real.pi))
+oeis-a025142 | A025142: Fixed point of the square runlength transform, with a(1) = 1 (the runlength trans | : Filter.Tendsto (fun n : ℕ => (((Finset.Icc 1 n).filter (fun k => a k = 1)).card : ℝ) / (n : ℝ)) Filter.atTop (nhds (1 / 2)) ∧ Filter.Tendsto (fun n : ℕ => (((Finset.Icc 1 n).filter (fun k => a k = 2)).card : ℝ) / (n : 
+oeis-a351723 | A351723: Numbers of the form x^2 + y^2 + z^2 + x*y*z with x, y, z nonnegative integers. | : (∀ n : ℕ, 0 < n → a n < 2 * n) ∧ (∃ L : ℝ, Tendsto (fun n : ℕ => (a n : ℝ) / n) atTop (𝓝 L)) ∧ (∀ n : ℕ, 4 < n → a n ≤ a (n - 1) + a (n - 2)) ∧ (∀ m : ℕ, (¬ ∃ w s : ℕ, s ∈ S ∧ m = w ^ 2 + s) ↔ (m = 7 ∨ m = 487)) ∧ (∀ m
+oeis-a060746 | OEIS A060746: the rational part of the constant Laurent coefficient of `Γ` at `-n` | : ∀ n : ℕ, ∃ A : ℚ, IsNonEulerTerm n A ∧ A.num.natAbs = Nat.lcm (a001008 n) n.factorial / n.factorial ∧ (1 ≤ n → (A.num.natAbs : ℤ) = (harmonic n / ((n - 1).factorial : ℚ)).num) ∧ (2 ≤ n → (A.num.natAbs : ℤ) = (harmonic 
+oeis-a254311 | OEIS A254311: A254312 is a permutation of A254311 | : (∀ p q : ℕ × ℕ, 1 ≤ p.1 → 1 ≤ p.2 → 1 ≤ q.1 → 1 ≤ q.2 → A p.1 p.2 = A q.1 q.2 → p = q) ∧ {x : ℤ | ∃ n k : ℕ, 1 ≤ n ∧ 1 ≤ k ∧ A n k = x} = {x : ℤ | ∃ m : ℕ, P m ∧ x = (m : ℤ)}
+oeis-a060649 | A060649: Smallest squarefree number k == 3 (mod 4) such that Q(sqrt(-k)) has class number  | : (∀ n : ℕ, 1 ≤ n → 0 < a n) ∧ Asymptotics.IsLittleO Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (n : ℝ) ^ 2) ∧ (∀ n : ℕ, 1 ≤ n → Even n → 0 < a n → 0 < b (n / 2) → a n < b (n / 2)) ∧ (∀ n : ℕ, 2 ≤ n → a n % 8 = 
+oeis-a085108 |  | : IsNormalInBase 2 artinConstant
+oeis-a387731 | OEIS A387731: a Yellowstone-like permutation variant | : (∀ n, 0 < n → 0 < a n) ∧ (∀ n m, 0 < n → 0 < m → a n = a m → n = m) ∧ (∀ m, 0 < m → ∃ n, 0 < n ∧ a n = m)
+oeis-a397740 | A397740: Partial sums of the city-building sequence | : Filter.limsup (fun n : ℕ => (((a n : ℝ) / (n : ℝ)) : EReal)) Filter.atTop ≤ (3 : EReal)
+oeis-a243366 |  | : ∃ d : ℝ, 3.88 < d ∧ d < 3.89 ∧ d^8 - 2*d^7 - 10*d^6 + 12*d^5 - 5*d^4 - 2*d^3 - 5*d^2 - 8*d - 3 = 0 ∧ ∀ k : ℕ, ∃ c : ℝ, 0 < c ∧ Tendsto (fun n : ℕ => (T n k : ℝ) / (c * d^n * (n : ℝ)^((k : ℝ) - 3/2))) atTop (𝓝 1)
+oeis-a342678 | A342678: number of base-2 lunar primes ≤ n; density tends to 1/2 | : Tendsto (fun n : ℕ => (a n : ℝ) / n) atTop (𝓝 (1 / 2))
+oeis-a292692 | A292692: the diagonal A258220(2n,n) | : ∃ c : ℝ, 0 < c ∧ Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (c * ((51 * Real.sqrt 17 - 107) / 4) ^ n * (Nat.factorial n : ℝ) / Real.sqrt (n : ℝ))) Filter.atTop (nhds 1)
+oeis-a342676 | A342676: number of base-10 lunar primes ≤ n; density tends to 9/10 | : Tendsto (fun n : ℕ => (a n : ℝ) / n) atTop (𝓝 (9 / 10))
+oeis-a365469 | OEIS A365469: n X n arrays with corner 0, opposite corner n - 6, within 5 of king-move dis | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => (2 ^ 4 / (3 ^ 23 * Real.pi ^ 2)) * (1024 : ℝ) ^ n / (n : ℝ) ^ 10)
+oeis-a237582 | A237582: a(n) = |{0 < k < n: pi(n + k^2) is prime}|, where pi(.) is given by A000720. | : (∀ a : ℕ, 1 < a → ∃ N : ℕ, 0 < N ∧ ∀ n : ℕ, N < n → ∃ k : ℕ, 0 < k ∧ k < n ∧ Nat.Prime (Nat.primeCounting (n + k ^ a))) ∧ (∀ n : ℕ, 1 < n → ∃ k : ℕ, 0 < k ∧ k < n ∧ Nat.Prime (Nat.primeCounting (n + k ^ 2))) ∧ (∀ n : ℕ
+oeis-a392732 | OEIS A392732: Least m such that 2^(k(k-1)/2), k = 1..n, are pairwise incongruent mod m | : (∀ c : ℤ, 1 < |c| → Filter.Tendsto (fun n : ℕ => (D c n : ℝ) / n) Filter.atTop (nhds 4)) ∧ (∀ c : ℤ, 1 < |c| → ¬ c % 8 = 3 → ¬ (-c) % 8 = 3 → ∀ n : ℕ, (c.natAbs + 1 < n) → (D c n).Prime) ∧ (∀ c : ℤ, (c % 8 = 3 ∨ (-c) %
+oeis-a303762 | OEIS A303762: a(n) = A019565(A303769(n)) (conjectured) | : ∀ n : ℕ, a n = A019565 (b n)
+oeis-a254670 | A254670: Yellowstone counts equal to the corresponding prime | : terms.Infinite
+oeis-a339987 |  | : (∀ n : ℕ, 1 ≤ n → recurrence n) ∧ Tendsto (fun n : ℕ => (a n : ℝ)/estimate n) atTop (𝓝 1)
+mo-429877 | Are there rational a,b with a+be=1/ln 2? | : ¬ ∃ a b : ℚ, (a : ℝ) + (b : ℝ) * Real.exp 1 = 1 / Real.log 2
+mo-409244 | Can exp(W(sqrt(ln(sqrt n)))) be an integer? | : ¬ ∃ n k : ℕ, 1 < n ∧ 0 < k ∧ Real.log n = 2 * (k : ℝ) ^ 2 * Real.log k ^ 2
+mo-334687 | Number f(x) whose base 3 representation is the binary representation of x | : Set.Infinite {x : ℕ | 0 < x ∧ x ∣ f x}
+mo-379789 | Does the diophantine equation prod_{k=1}^n (p_k^{x_k}-1)=y^2 have always at least a soluti | : ∀ n : ℕ, 2 < n → ∃ (x : Fin n → ℕ) (y : ℕ), (∀ k, 0 < x k) ∧ ∏ k : Fin n, (Nat.nth Nat.Prime k ^ x k - 1) = y ^ 2
+mo-508114 | Sum of two prime powers equals a third | : {t : ℕ × ℕ × ℕ | IsPrimePow t.1 ∧ IsPrimePow t.2.1 ∧ IsPrimePow t.2.2 ∧ t.1 + t.2.1 = t.2.2 ∧ Nat.gcd t.1 t.2.1 = 1}.Infinite
+mo-196563 | Is the absolute Galois group of the rationals Hopfian? | : ∀ f : G →* G, Continuous f → Function.Surjective f → Function.Injective f
+mo-501409 | On the set {sum_{k=1}^n p_k : n = 1, 2, 3, ...} | : ∀ n : ℕ, 5340 ≤ n → ∃ i j k : ℕ, 1 ≤ i ∧ 1 ≤ j ∧ 1 ≤ k ∧ n = S i + S j + 2 * S k
+wp-erdos-conjecture-on-arithmetic-progressions |  | : ∀ A : Set ℕ, 0 ∉ A → ¬ Summable (fun a : A => (a.val : ℝ)⁻¹) → ∀ k : ℕ, ∃ a d : ℕ, 0 < d ∧ ∀ i : Fin k, a + i.val * d ∈ A
+mo-378543 | Waring's problem with pairwise coprime summands | : {n : ℕ | 0 < n ∧ {N : ℕ | 0 < N ∧ ¬ representable n N}.Infinite}.Infinite
+mo-447007 | Irrational points in the intersection of the middle third and middle half Cantor sets | : ∃ x : ℝ, Irrational x ∧ x ∈ C3 ∧ x ∈ C4
+mo-507666 | A series related to log 192 - sqrt(3) pi | : HasSum (fun k : ℕ => (((2 * k).choose k : ℝ) ^ 2 * ((3 * k).choose k : ℝ)) / (-192 : ℝ) ^ k * (3 * (harmonic (3 * k) : ℝ) + 2 * (harmonic (2 * k) : ℝ) - 5 * (harmonic k : ℝ))) (Real.Gamma (1 / 3) ^ 6 / (4 * Real.pi ^ 4
+arxiv-2106.14953 | Powerfree sums of proper divisors | : ∀ k : ℕ, 2 ≤ k → Filter.Tendsto (fun N : ℕ => (({n : ℕ | n < N ∧ (Powerfree k n ↔ Powerfree k (s n))}).ncard : ℝ) / N) Filter.atTop (nhds 1)
+mo-434111 | Primes among sums of the first n primes: π_σ(n) ~ n / (2 ln n) | : Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (piSigma n : ℝ)) (fun n : ℕ => (n : ℝ) / (2 * Real.log (n : ℝ)))
+arxiv-2604.15042 |  | : ∃ C X₀ : ℝ, 0 < C ∧ 16 ≤ X₀ ∧ ∀ x ≥ X₀, ∃ n : ℕ, 16 ≤ n ∧ logLog (n : ℝ) ≤ (n.primeFactors.card : ℝ) ∧ x - C * Real.log x * Real.sqrt (logLog x) < (n : ℝ) ∧ (n : ℝ) ≤ x
+mo-48712 | Minimal embeddings of bipartite graphs on a sphere (spherical Jung-type question) | : ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected → G.Colorable 2 → ∀ n : ℕ, G.egirth = (2 * n : ℕ) → G.ediam = (n : ℕ∞) → ∀ (m : ℕ) (f : V → EuclideanSpace ℝ (Fin (m + 1))), (∀ v, ‖f v‖ = 1) → ∀ k : ℝ, (∀ v w,
+arxiv-2208.14359 |  | : ∀ a : ℝ, IsAlgebraic ℚ a → 2 < (minpoly ℚ a).natDegree → ∀ (A : ℕ → ℤ) (B : ℕ → ℕ), (∀ n, 0 < B n) → Tendsto (approximation A B) atTop (nhds a) → Tendsto (fun n : ℕ => |a - approximation A B n| * (B n : ℝ) ^ 2 * Real.l
+erdos-222 | Erdős Problem 222 | : (∃ c : ℝ, 0 < c ∧ ∃ᶠ k : ℕ in atTop, c * Real.log (a k) / Real.sqrt (Real.log (Real.log (a k))) ≤ (gap k : ℝ)) ∧ (∀ ε : ℝ, 0 < ε → ∃ᶠ k : ℕ in atTop, (0.868 - ε) * Real.log (a k) ≤ (gap k : ℝ)) ∧ ((fun k : ℕ => (gap k 
+erdos-585 | Erdős Problem 585 | : (∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, c * n * Real.log (Real.log n) ≤ (maxEdges n : ℝ)) ∧ (∃ C : ℝ, (fun n : ℕ => (maxEdges n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ) * Real.log n ^ C))
+arxiv-2506.01739 |  | : Tendsto (fun n : ℕ => (extremalCount n : ℝ) / (n : ℝ) ^ 2) atTop (𝓝 (3 / 16 : ℝ))
+arxiv-2503.23286 |  | : ∀ f : ℕ → ℝ, (∀ r : ℕ, 0 < r → 1 ≤ f r) → ¬ Summable (fun r : ℕ => 1 / Real.rpow 2 (f (r + 1))) → volume (Set.Ioi (1 : ℝ) \ approximable f) = 0
+mo-281624 | Is the p.m.f. of the first return time of a random walk monotone? | : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (X : ℕ → Ω → ℤ) (k : ℕ), (∀ i, Measurable (X i)) → iIndepFun X μ → (∀ i, μ.map (X i) = μ.map (X 0)) → 1 ≤ k → (∀ᵐ ω ∂μ, ∃ᶠ n in atTop, ∑ i ∈ Fin
+erdos-589 | Erdős Problem 589 | : (∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, c * Real.sqrt n * Real.log n ≤ (g n : ℝ)) ∧ ((fun n : ℕ => (g n : ℝ)) =o[atTop] (fun n : ℕ => (n : ℝ))) ∧ (∀ ε : ℝ, 0 < ε → (fun n : ℕ => (g n : ℝ)) =O[atTop] (fun n : ℕ => (n : ℝ) 
+arxiv-2609.13764 |  | : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c * (n : ℝ) * Real.log (n : ℝ) ≤ Real.log (avoidanceCount n : ℝ) ∧ Real.log (avoidanceCount n : ℝ) ≤ C * (n : ℝ) * Real.log (n : ℝ)
+arxiv-2108.03664 |  | : ∀ (b c : ℕ) (x : ℝ), b ≠ c → IsTrott b x → IsTrott c x → False
+wp-finding-a-function-to-model-n-step-self-avoiding-walks |  | : ∃ μ : ℝ, 1 < μ ∧ Tendsto (fun n : ℕ => Real.log (walkCount n : ℝ) / (n : ℝ)) atTop (nhds (Real.log μ)) ∧ Tendsto (fun n : ℕ => (Real.log (walkCount n : ℝ) - (n : ℝ) * Real.log μ) / Real.log (n : ℝ)) atTop (nhds (11 / 3
+arxiv-2605.12793 |  | : ∀ (G : Type u) [Group G] (a : ℕ) (presentation : FreeGroup (Fin a) →* G), Function.Surjective presentation → (IsAlgebraic (Polynomial ℚ) (cogrowthSeries presentation) ↔ VirtuallyFree G)
+arxiv-2607.02500 |  | : ∀ (P : Type) [PartialOrder P] [Countable P], (∀ A : Set P, IsAntichain (· ≤ ·) A → A.Finite) → Vacillating P → ∀ k : ℕ, 2 ≤ k → ∃ C : Fin k → Set P, (∀ i, IsChain (· ≤ ·) (C i)) ∧ (∀ i j, i ≠ j → Disjoint (C i) (C j)) 
+arxiv-2411.11864 |  | : ∀ (n d : ℕ) (C : Set (Point n d)), IsCompact C → Convex ℝ C → (interior C).Nonempty → 0 < mixedVolume C → 1 / ((2 : ℝ) ^ n * Real.exp 1) ≤ depthFraction n d ∧ ∃ (z : Fin n → ℤ) (y : Fin d → ℝ), mixedPoint z y ∈ C ∧ ∀ w
+arxiv-2604.04505 |  | : ∀ (K A : Type) [Field K] [Ring A] [Algebra K A] [Module.Finite K A], (∃ M : ℕ → RightModule K A, (∀ i, IsBrick (M i)) ∧ ∀ i j, i ≠ j → ¬ Isomorphic (M i) (M j)) → ∃ N : ℕ → RightModule K A, (∀ i, IsBrick (N i)) ∧ ∀ i j
+arxiv-2610.37334 |  | : ∀ (G : Type u) [Group G], HasFinitePresentation G → ∀ S : Finset G, (∀ a ∈ S, a⁻¹ ∈ S) → Subgroup.closure (S : Set G) = ⊤ → (RationalSeries (conjugacyGrowth S) ↔ VirtuallyAbelian G)
+arxiv-2406.01778 |  | : (∀ Ω : Set Plane, IsConvexDomain Ω → Real.pi ^ 2 / 24 < polyaFunctional Ω ∧ polyaFunctional Ω < Real.pi ^ 2 / 12) ∧ (∀ ε : ℝ, 0 < ε → ∃ A B : Set Plane, IsConvexDomain A ∧ IsConvexDomain B ∧ polyaFunctional A < Real.pi
+arxiv-2607.19283 |  | : (∀ k : ℕ, 2 ≤ k → ((∃ C : ℝ, 0 < C ∧ ∀ u : ℤ →₀ ℝ, jumpPowerSum k u ≤ C * scaledDissipation k u) ↔ k = 2 ∨ Odd k)) ∧ (∀ k : ℕ, 4 ≤ k → Even k → ∃ data : ℕ → (ℤ →₀ ℝ), Tendsto (fun L : ℕ => jumpPowerSum k (data L) / sca
+aist-depolarizing-qubit-quantum-capacity-threshold | Quantum-capacity threshold of the qubit depolarizing channel | : ∃ pStar : ℝ, IsLUB positiveCapacityNoise pStar
+arxiv-2611.27863 |  | : ∀ p : ℝ, 0 < p → p ≤ 1 / 2 → ∃ r : ℝ, 0 < r ∧ r < 1 ∧ onePointIntegral p r = onePointTarget p ∧ ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected → (∀ i j : Fin n, ∃ e : G ≃g G, e i = j) → ∀ (E disorder ε : ℝ), 0 < diso
+opg-approximation-ratio-for-maximum-edge-disjoint-paths-problem |  | : ∃ c : ℝ, 0 < c ∧ (HasApproximation c → HasQuasipolynomialSAT)
+wp-hilbert-s-third-problem-for-non-euclidean-geometries |  | : ∀ (g : Geometry) (P Q : Polyhedron g), geometricVolume g (region P) = geometricVolume g (region Q) → dehnInvariant P = dehnInvariant Q → ScissorsCongruent P Q
+oeis-a036236 | A036236: Graham's conjecture on `2^k mod k` | : ∀ n : ℕ, 1 < n → {k : ℕ | 0 < k ∧ 2 ^ k % k = n}.Infinite
+oeis-a247602 | A247602: Least positive integer m with pi(m*n) = phi(m+n), where pi(.) is the prime-counti | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 0 < m ∧ Nat.primeCounting (m * n) = Nat.totient (m + n)
+oeis-a327943 | A327943: Numbers m that divide 6^m + 5. | : ∀ k : ℕ, 1 < k → {m : ℕ | 0 < m ∧ (k : ℤ) ^ m ≡ 1 - (k : ℤ) [ZMOD (m : ℤ)]}.Infinite
+oeis-a007618 | Powers of ten in the digit-sum sequence A007618 | : {e : ℕ | ∃ k : ℕ, orbit k = 10 ^ e}.Infinite
+oeis-a140601 | A140601: Values of m such that binomial(m, a) + binomial(m, b) divides binomial(m, a + b)  | : {m : ℕ | IsTerm m}.Infinite
+oeis-a006521 | OEIS A006521: two conjectures on n ∣ 2^n + 1 | : (∀ n : ℕ, 1 ≤ n → n ∣ 2 ^ n + 1 → Squarefree ((2 ^ n + 1) / n)) ∧ (∀ k : ℕ, 1 < k → {m : ℕ | 0 < m ∧ (m : ℤ) ∣ (k : ℤ) ^ m - (1 - k)}.Infinite)
+oeis-a003325 | Infinitely many common terms of A003325 and A052276 | : {n : ℕ | IsCommonTerm n}.Infinite
+oeis-a335976 | A335976: Numbers k such that Fibonacci(6*k) is not a totient. | : Set.Infinite {k : ℕ | IsTerm k ∧ k.Prime}
+oeis-a005432 | A005432: number of subgroups of `S_n` (Pyber's lower bound) | : Filter.Tendsto (fun n : ℕ => Real.log (a n) / (n : ℝ) ^ 2) Filter.atTop (nhds (Real.log 2 / 16))
+oeis-a077038 | OEIS A077038 | : ∀ d : ℕ, Even d → 2 < d → {n : ℕ | 2 ≤ n ∧ IsLeast (gapsAtCube n) d}.Infinite
+oeis-a076614 | OEIS A076614: power sums of initial primes, 160 is the only repeat | : ∀ k n k' n' : ℕ, 1 ≤ k → 1 ≤ n → 1 ≤ k' → 1 ≤ n' → (k, n) ≠ (k', n') → S k n = S k' n' → S k n = 160
+oeis-a387991 | A387991: Number of ways to write n as i*prime(i) + j*prime(j) + k*prime(k) + m*prime(m) wi | : ∀ n : ℕ, 3070 ≤ n → ∃ i j k m : ℕ, 1 ≤ i ∧ i ≤ j ∧ j ≤ k ∧ k ≤ m ∧ n = i * prime i + j * prime j + k * prime k + m * prime m
+oeis-a088256 | A088256: Primorial numbers k such that both k - 1 and k + 1 are prime | : Set.Finite S
+oeis-a245615 | Nonnegativity of a rarefied binary digit sum | : ∀ n : ℕ, 5 ≤ n → 0 ≤ a n
+oeis-a233360 | A233360: Primes of the form L(k) + q(m) with k > 0 and m > 0, where L(k) is the k-th Lucas | : S.Infinite
+oeis-a127329 | OEIS A127329: semiprimes that are the sum of three primes in arithmetic progression | : ∀ n : ℕ, Nat.nth IsTerm n = 3 * Nat.nth Nat.Prime (n + 2)
+oeis-a074208 | OEIS A074208: least k with n ∣ σ(k) - k, summatory bound | : ∀ ε : ℝ, 0 < ε → (fun n : ℕ => ∑ k ∈ Finset.Icc 1 n, (a k : ℝ)) =O[atTop] fun n : ℕ => (n : ℝ) ^ (2 + ε)
+oeis-a387959 | A387959: Least positive integer m such that the n numbers (prime(1)-1)^2,...,(prime(n)-1)^ | : ∀ n : ℕ, 1 ≤ n → n ∉ ({1, 2, 4, 9} : Finset ℕ) → a n = prime (n + 1)
+oeis-a024675 | A024675: Average of two consecutive odd primes | : ∀ n : ℕ, 1 ≤ n → (∏ k ∈ Finset.Icc 1 n, d k) ∣ ∏ k ∈ Finset.Icc 1 n, a k
+oeis-a239330 | Prime counts in intervals centered at half a prime multiple | : (∀ n : ℕ, 3 < n → 0 < a n) ∧ (∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ([4, 5, 17] : List ℕ)))
+oeis-a014201 | OEIS A014201: lattice points in `x² + xy + y² ≤ n` | : ∀ ε : ℝ, 0 < ε → (fun n : ℕ => (a n : ℝ) - 2 * (Real.pi / Real.sqrt 3) * n) =O[atTop] fun n : ℕ => (n : ℝ) ^ ((1 : ℝ) / 4 + ε)
+oeis-a262700 | A262700: Primes p such that pi(p^2)*pi(q^2) is a square for some prime q < p, where pi(x)  | : S.Infinite ∧ ∀ n x y z : ℕ, 2 < n → 0 < x → 0 < y → 0 < z → Nat.primeCounting (x ^ n) * Nat.primeCounting (y ^ n) ≠ z ^ n
+oeis-a114783 | A114783: Smallest prime of the form: all ones followed by prime(n), or 0 if no such prime  | : ∀ n : ℕ, 1 ≤ n → (HasPrime n ↔ (n ≠ 1 ∧ n ≠ 3))
+oeis-a038711 | OEIS A038711: Fortune's Conjecture (Primorial + m Prime) | : ∀ n m : ℕ, 1 ≤ n → IsLeastPrimeOffset n m → m = 1 ∨ Nat.Prime m
+oeis-a129912 | OEIS A129912: products of distinct primorials and odd primes | : ∀ p : ℕ, p.Prime → p ≠ 2 → ∃ t : ℕ, InA129912 t ∧ (Int.natAbs ((p : ℤ) - t) = 1 ∨ ∃ q : ℕ, q.Prime ∧ q < p ∧ Int.natAbs ((p : ℤ) - t) = q)
+oeis-a352346 | OEIS A352346: Common terms between A061078 and A061077. | : a352346Set.Infinite
+oeis-a002110 | A002110: primorials and successive primes with common prime divisors | : ∀ n : ℕ, ∃ p q : ℕ, GoodPair n p q ∧ (∀ p' q', GoodPair n p' q' → p ≤ p') ∧ q - p = primorialFirst n
+oeis-a033810 | A033810: Birthday problem | : ∀ n : ℕ, 1 ≤ n → (a n : ℤ) = ⌈Real.sqrt (2 * n * Real.log 2) + (3 - 2 * Real.log 2) / 6 + (9 - 4 * Real.log 2 ^ 2) / (72 * Real.sqrt (2 * n * Real.log 2)) - 2 * Real.log 2 ^ 2 / (135 * n)⌉
+oeis-a400795 | A400795: infinitude and natural density of strongly nontriangular numbers | : stronglyNontriangular.Infinite ∧ Filter.Tendsto (fun N : ℕ => (initialCount N : ℝ) / (N : ℝ)) Filter.atTop (nhds 0)
+oeis-a258580 | A258580: Least positive integer k such that (prime(j*n)+prime(k*n))/2 = prime(i*n)^2 for s | : (∀ n : ℕ, 1 ≤ n → ∃ i j k : ℕ, 0 < i ∧ 0 < j ∧ j < k ∧ prime (j * n) + prime (k * n) = 2 * prime (i * n) ^ 2) ∧ ∀ a m n : ℕ, 0 < a → 0 < m → 0 < n → (∃ i j k : ℕ, 0 < j ∧ j < i ∧ 0 < k ∧ prime (i * n) + prime (j * n) =
+oeis-a001438 | A001438: Maximal number of mutually orthogonal Latin squares (or MOLS) of order n. | : maxMOLS 10 = 2
+oeis-a006093 | Distinct reciprocal sums over intervals of shifted primes | : ∀ (d : ℤ) (m i j s t : ℕ), -1 ≤ d → 0 < m → 0 < i → i ≤ j → 0 < s → s ≤ t → intervalSum d m i j = intervalSum d m s t → (i, j) = (s, t) ∨ (d = 1 ∧ m = 1 ∧ ExceptionalIntervals (i, j) (s, t))
+oeis-a093811 | The conjectures on the divisor digit-product sum A093811 | : (∀ n : ℕ, 798 < n → digitProductSum n < n) ∧ (∀ k : ℕ, 1 ≤ k → recordAt (10 ^ k - 4)) ∧ (∀ k : ℕ, 4 < k → recordAt (10 ^ k - 2)) ∧ Filter.Tendsto (fun k : ℕ => (digitProductSum (10 ^ k - 4) : ℝ) / (9 : ℝ) ^ k) Filter.a
+oeis-a394432 | Least modulus meeting the AKS order threshold | : OddPrimePowers ∧ FurtherPower ∧ StrictAtPowersOfTwo
+mo-211283 | Must the digit sum of n^k decrease infinitely often? | : ∀ n : ℕ, 0 < n → (∀ j : ℕ, n ≠ 10 ^ j) → Set.Infinite {k : ℕ | (Nat.digits 10 (n ^ (k + 1))).sum < (Nat.digits 10 (n ^ k)).sum}
+mo-368734 | Integer polynomial inducing a permutation of order $p$ on $\mathbb{Z}/p\mathbb{Z}$ for inf | : ∃ Q : Polynomial ℤ, 2 ≤ Q.natDegree ∧ Set.Infinite {p : ℕ | p.Prime ∧ ∃ σ : Equiv.Perm (ZMod p), orderOf σ = p ∧ ∀ x : ZMod p, σ x = Q.eval₂ (Int.castRingHom (ZMod p)) x}
+erdos-371 | Erdős Problem 371 | : Tendsto (fun N : ℕ => (((Finset.Icc 1 N).filter (fun n => largestPrimeFactor n < largestPrimeFactor (n + 1))).card : ℝ) / N) atTop (𝓝 (1 / 2))
+wp-are-there-infinitely-many-palindromic-primes-to-every-base | Are there infinitely many palindromic primes to every base? | : ∀ b : ℕ, 2 ≤ b → {p : ℕ | IsPalindromicPrimeInBase b p}.Infinite
+mo-515645 | The Sperner question for ordered set partitions | : ∀ n : ℕ, 1 ≤ n → ∀ A : Finset (OrderedPartition n), (∀ x ∈ A, ∀ y ∈ A, x ≠ y → ¬ Refines x y) → ∃ k : ℕ, 1 ≤ k ∧ k ≤ n ∧ A.card ≤ k.factorial * Nat.stirlingSecond n k
+erdos-576 | Erdős Problem 576 | : ∃ c > (0 : ℝ), ∃ C > (0 : ℝ), ∀ᶠ n : ℕ in atTop, c * (n : ℝ) ^ ((8 : ℝ) / 5) ≤ (ex n : ℝ) ∧ (ex n : ℝ) ≤ C * (n : ℝ) ^ ((8 : ℝ) / 5)
+arxiv-2411.07234 | Multiple mixing, 75 years of Rokhlin's problem | : ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (T : X ≃ᵐ X), MeasurePreserving T μ μ → (∀ A B : Set X, MeasurableSet A → MeasurableSet B → Tendsto (fun n : ℕ => μ (A ∩ (⇑T)^[n] '' B)) atTop (
+opg-saturation-in-the-hypercube | Saturation in the Hypercube | : ∀ m : ℕ, 2 ≤ m → ∃ L : ℝ, Tendsto (fun d : ℕ => (sat (hypercube d) (hypercube m) : ℝ) / 2 ^ d) atTop (𝓝 L)
+mo-178849 | Kaplansky idempotents in an extension of torsion-free groups | : (∀ (N G Q : Type) [Group N] [Group G] [Group Q] (i : N →* G) (p : G →* Q), Function.Injective i → Function.Surjective p → i.range = p.ker → TorsionFree N → TorsionFree Q → HasOnlyTrivialIdempotents N → HasOnlyTrivialId
+arxiv-2604.14639 | Unimodality and log-concavity of generalized Glasby-Paseman sequences | : (∀ m l : ℕ, 0 < m → 0 < l → ∀ a : ℝ, 0 < a → Unimodal (x m l a) m) ∧ (∀ l : ℕ, 0 < l → ∀ a : ℝ, 0 < a → ∀ᶠ m in atTop, LogConcave (x m l a) m) ∧ (∀ l a m : ℕ, 0 < l → 0 < a → 2 ≤ m → ∃ r ≤ m, (∀ s ≤ m, s ≠ r → x m l a 
+opg-rank-vs-genus |  | : ∀ gap : ℕ, ∃ (M : Type) (t : TopologicalSpace M), letI : TopologicalSpace M := t T2Space M ∧ CompactSpace M ∧ IsHyperbolicQuotient M ∧ (∃ g : ℕ, HasHeegaardSplitting M g) ∧ ∃ (base : M) (generators : Finset (Fundamenta
+itp-gaussian-interference-channel | Capacity region of the two-user Gaussian interference channel | : ∀ (a b P₁ P₂ : ℝ), 0 ≤ a → 0 ≤ b → 0 < P₁ → 0 < P₂ → closure { p : ℝ × ℝ | InGaussianICAchievable a b P₁ P₂ p.1 p.2 } = closure { p : ℝ × ℝ | InGaussianHKRegion a b P₁ P₂ p.1 p.2 }

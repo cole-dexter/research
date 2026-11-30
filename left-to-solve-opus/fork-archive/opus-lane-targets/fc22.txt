@@ -1,0 +1,5 @@
+Erdos1057.erdos_1057.variants.pomerance
+Erdos1072.erdos_1072.variants.littleo
+Erdos1085.erdos_1085.variants.upper_d3
+Erdos1113.erdos_1113.variants.filaseta_finch_kozek
+Erdos1169.erdos_1169.variants.finite_blue_target

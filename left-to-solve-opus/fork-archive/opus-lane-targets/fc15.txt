@@ -1,0 +1,5 @@
+Erdos1109.erdos_1109.variants.polylog
+Erdos1182.erdos_1182.variants.brandt_expects
+Erdos141.erdos_141.variants.eleven
+Erdos141.erdos_141.variants.infinite_general_case
+Erdos141.erdos_141.variants.infinite_three

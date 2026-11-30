@@ -1,0 +1,21 @@
+# RX list 17: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2007.00967 | blocking-only-steps: 120891:LordMike 120846:LordMike
+arxiv-2303.10615 | blocking-only-steps: 114444:DevinWatson
+arxiv-2503.08406 | blocking-only-steps: 117090:DevinWatson
+arxiv-2608.30354 | blocking-only-steps: 125674:Corcholog
+mo-104415 | blocking-only-steps: 119952:strickvl
+mo-146589 | blocking-only-steps: 118557:RobVanProd 125086:RobVanProd
+mo-194216 | blocking-only-steps: 90290:loopstudioapp
+mo-218298 | blocking-only-steps: 114096:perturbedmuffin
+mo-304251 | blocking-only-steps: 116416:ygurski-hash 123912:shunendo181-boop 124074:ehsanmok
+mo-337981 | blocking-only-steps: 109375:rickyrobinett 122686:neurofoo
+mo-378298 | blocking-only-steps: 117878:LordMike 117836:LordMike
+mo-453558 | blocking-only-steps: 114163:LordMike 113924:LordMike
+mo-501888 | blocking-only-steps: 121607:richardhazinski-create
+mo-515744 | blocking-only-steps: 120727:LordMike 120630:LordMike
+mse-1854187 | blocking-only-steps: 117050:LordMike 117080:LordMike
+opg-3-flow-conjecture | blocking-only-steps: 116496:DevinWatson 121638:mht77 121821:mht77 121690:mht77
+opg-friendly-partitions | blocking-only-steps: 115601:DevinWatson
+opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form | blocking-only-steps: 116714:DevinWatson
+opg-weak-saturation-of-the-cube-in-the-clique | blocking-only-steps: 111491:LordMike 112693:LordMike 112693:LordMike
+wp-values-of-g-k-and-g-k-in-waring-s-problem | blocking-only-steps: 42341:sntntHb 42186:sntntHb

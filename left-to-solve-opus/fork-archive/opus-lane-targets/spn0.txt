@@ -1,0 +1,6 @@
+oeis-a299898 | statementPR #78391 by ddanila | OEIS A299898: coordination sequence of the ftu net | : denominator * generatingFunction = numerator ∧ (∀ n, (a n : ℚ) = closedForm n) ∧ (∀ n, recurrenceSum n = 0)
+mo-507754 | statementPR #78437 by max-otc |  | : ∀ (F : Type*) [Field F] (G : Subgroup Fˣ) [Fintype G], ∃ t : G, orderOf t = Fintype.card G ∧ ∀ i : ℕ, (∑ g : G, (g.val.val : F) ^ i) = if 
+oeis-a130287 | statementPR #76569 by mradon1337 | OEIS A130287: difference of two descending dungeons | : ∀ n : ℕ, 10 ≤ n → a121263 n ≤ a121296 n
+mo-279824 | statementPR #78439 by jarrettbranch | Finite 2-generated metabelian groups as quotients of center-free ones | : ∀ (G : Type) [Group G] [Finite G], TwoGen G → Metabelian G → ∃ (P : Type) (_ : Group P), Finite P ∧ TwoGen P ∧ Metabelian P ∧ Subgroup.cen
+mo-300694 | statementPR #77934 by jarrettbranch | Small common primitive roots modulo two primes | : (∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∃ g : ℕ, 0 < g ∧ g ^ 2 ≤ 4 * p * q + 1 ∧ IsPrimRoot g p ∧ IsPrimRoot g q) ∧ (∀ p q : ℕ, p.Prime → 
+arxiv-2507.05243 | statementPR #78341 by AkiRA-COM-FP |  | : ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G

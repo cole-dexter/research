@@ -1,0 +1,10 @@
+# RJ list 3: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+mo-167980 | rejected rivals: 85949:ChaloupeMusic@2026-11-29T11:31
+oeis-a229899 | rejected rivals: 24947:azmiozgen@2026-11-28T09:33
+oeis-a094189 | rejected rivals: 17831:gblacher2@2026-11-28T02:21
+opg-covering-systems-with-big-moduli | rejected rivals: 15792:joshuadc11@2026-11-28T00:22
+wp-birch-tate-conjecture | rejected rivals: 18402:iancbaer@2026-11-28T02:56
+oeis-a049048 | rejected rivals: 31228:ghaffaria@2026-11-28T13:44
+oeis-a069051 | rejected rivals: 21142:divmxnd0x@2026-11-28T05:49
+oeis-a005097 | rejected rivals: 31918:tczyzycki@2026-11-28T14:10
+opg-acyclic-edge-coloring | rejected rivals: 15722:joshuadc11@2026-11-28T00:20

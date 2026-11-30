@@ -1,0 +1,6 @@
+oeis-a361629 | statementPR #79445 by SudharsanAnimations | OEIS A361629: Least novel multiple of the greatest least-shared prime of the last two term | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m} ∧ ∀ i j : ℕ, 1 ≤ i → 1 ≤ j → (a i).Prime → (a j).Prime → a i < a j → i < j
+oeis-a002122 | statementPR #79146 by SudharsanAnimations | OEIS A002122: self-convolution of A002121 | : a 485 < 0 ∧ ∀ n : ℕ, 485 < n → 0 ≤ a n
+oeis-a395160 | statementPR #78718 by NOELOO6 | Odd divisors in symmetric two-dense blocks | : ∀ n : ℕ, 0<n → blocks n=regionCount n ∧ ∀ k : ℕ, 1≤k → k≤blocks n → (∃ z : ℕ,row n k=(z:ℚ)) ∧ row n k=((oddWeight n k:ℚ)+oddWeight n (regi
+oeis-a258076 | statementPR #79514 by mradon1337 | OEIS A258076: a Thue-Morse analogue of the EKG sequence | : ∀ a : ℕ → ℕ, IsA258076 a → (Function.Injective a ∧ ∀ m : ℕ, 0 < m → ∃ n, a n = m) ∧ ∀ i j : ℕ, i < j → (a i).Prime → (a j).Prime → a i < a
+mo-184209 | statementPR #79413 by petepp2 | Schoenberg's rational polygon problem | : ∀ n : ℕ, ∀ P : Fin n → EuclideanSpace ℝ (Fin 2), ∀ ε : ℝ, 0 < ε → ∃ Q : Fin n → EuclideanSpace ℝ (Fin 2), (∀ i, dist (P i) (Q i) < ε) ∧ ∀ 
+mo-288094 | statementPR #79611 by jarrettbranch | Common ones of cyclic shifts of the concatenated binary integers | : ∀ n : ℕ, 3 ≤ n → ((∀ d < n, Even (common n d)) ↔ ∃ s : ℕ, n = 2 ^ s - 1)

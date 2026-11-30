@@ -1,0 +1,3 @@
+range 20000 60000 primes 1905 q-candidates 50707542 time 48.3
+solutions/flags: []
+fake (non-prime q or failing exact): [] 0

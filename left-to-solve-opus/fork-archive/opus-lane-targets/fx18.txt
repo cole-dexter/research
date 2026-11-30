@@ -1,0 +1,41 @@
+# FX list 18: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos686.erdos_686.variants.twenty_five | Erdős Problems | Erdős Problem 686 — twenty five
+Erdos267.erdos_267.variants.generalisation_ratio_limit_to_infinity | Erdős Problems | Erdős Problem 267 — generalisation ratio limit to infinity
+Erdos604.erdos_604.variants.average | Erdős Problems | Erdős Problem 604 — average
+Mathoverflow75792.complexity_two_pow | MathOverflow | Mathoverflow 75792 — complexity two pow
+HopfAlgebraCohomology.cohomology_finite | arXiv papers | Finite generation conjecture — cohomology finite
+Erdos364.erdos_364 | Erdős Problems | Erdős Problem 364
+OeisA77408.conjecture | OEIS | Trajectory of 103 under the Reverse and Add! operation in base 3
+OeisA262824.conjecture_2 | OEIS | Sums of a square and three weighted cubes — conjecture 2
+OeisA237720.conjecture_2 | OEIS | Number of primes p ≤ (n+1)/2 with ⌊√(n-p)⌋ prime — conjecture 2
+OeisA223086.conjecture | OEIS | Trajectory of 64 under the map n → A006368(n)
+OeisA120424.conjecture2 | OEIS | Half-Fibonacci sequence — conjecture2
+OeisA71532.conjecture3_value | OEIS | Alternating sum of signs of powers of 3/2 — conjecture3 value
+OeisA238568.conjecture_3 | OEIS | Number of positive integers k < n such that n² - π(k n) is prime — conjecture 3
+OeisA229969.conjecture_3a | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 3a
+OeisA182126.conjecture3 | OEIS | Product of two consecutive primes modulo the next prime — conjecture3
+Transcendental.transcendental_catalanConstant | Wikipedia | Open questions on transcendence of numbers — transcendental catalanConstant
+OpenQuantumProblem35.ame_8_4_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 8 4
+HyperperfectNumber.minoli_bear_hyperperfect_conjecture | Wikipedia | Hyperperfect numbers — minoli bear hyperperfect conjecture
+EuclidNumbers.euclid_numbers_are_square_free | Wikipedia | Euclid Numbers conjecture — euclid numbers are square free
+DisjointNPPairs.no_complete_disjoint_NP_pair | Papers | There is no complete disjoint NP pair
+VizingConjecture.vizing_conjecture | Wikipedia | Vizing's conjecture (1968).
+PrimeTriplets.prime_triplets | Wikipedia | Prime Triplet Conjecture
+LocalUniformization.local_uniformization | Wikipedia | Local uniformization in positive characteristic.
+Green88.green_88 | Green's 100 Open Problems | Ben Green's Open Problem 88
+GoodmanConjecture.goodman_conjecture | Wikipedia | Goodman's conjecture.
+Erdos901.erdos_901 | Erdős Problems | Erdős Problem 901
+Erdos805.erdos_805.parts.i | Erdős Problems | Erdős Problem 805 — i
+Erdos626.erdos_626.parts.ii | Erdős Problems | Erdős Problem 626 — ii
+Erdos420.erdos_420.parts.ii | Erdős Problems | Erdős Problem 420 — ii
+Erdos261.erdos_261.parts.ii | Erdős Problems | Erdős Problem 261 — ii
+Erdos1146.erdos_1146 | Erdős Problems | Erdős Problem 1146
+DubnerConjecture.dubner_conjecture | Papers | Dubner's conjecture
+BalancedPrimes.balanced_primes_order | Wikipedia | Balanced prime conjecture — balanced primes order
+Green29.green_29 | Green's 100 Open Problems | Ben Green's Open Problem 29 / [Br13, Problem 6.6].
+Erdos685.erdos_685.parts.ii | Erdős Problems | Erdős Problem 685 — ii
+Erdos36.erdos_36 | Erdős Problems | Erdős Problem 36
+Erdos1056.erdos_1056 | Erdős Problems | Erdős Problem 1056
+Erdos503.erdos_503 | Erdős Problems | Erdős Problem 503
+Erdos470.erdos_470.parts.ii | Erdős Problems | Erdős Problem 470 — ii
+Erdos1135.erdos_1135 | Erdős Problems | Erdős Problem 1135

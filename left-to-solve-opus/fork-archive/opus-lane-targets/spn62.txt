@@ -1,0 +1,7 @@
+mo-185742 | statementPR #81291 by Genbox | Counting Boolean normal matrices of size 2n x 2n | : normalCount 2 = 8 ∧ normalCount 3 = 68
+oeis-a354075 | statementPR #80991 by romechenko | Coverage of the greedy sequence defined by prime-factor sums | : ∃ a : ℕ → ℕ, a 0 = 2 ∧ a 1 = 3 ∧ (∀ i, IsLeast (nextChoices a i) (a (i + 2))) ∧ ∀ m : ℕ, 2 ≤ m → ∃ i, a i = m
+oeis-a074981 | statementPR #80941 by gaudinfrederic | A074981: conjectured list of numbers that are not a difference of | : {n : ℕ | ∀ r s i j : ℕ, 0 < r → 0 < s → 1 < i → 1 < j → r ^ i ≠ s ^ j + n} = {6, 14, 34, 42, 50, 58, 62, 66, 70, 78, 82, 86, 90, 102, 110,
+oeis-a357506 | statementPR #81042 by Ciphore | A357506: a(n) = A005258(n)^3 * A005258(n-1). | : (∀ p : ℕ, p.Prime → 3 ≤ p → a p ≡ 27 [MOD p ^ 5]) ∧ (∀ p r : ℕ, p.Prime → 5 ≤ p → 2 ≤ r → a (p ^ r) ≡ a (p ^ (r - 1)) [MOD p ^ (3 * r + 3)
+oeis-a109853 | statementPR #81063 by SudharsanAnimations | OEIS A109853: a(n) = A109852(2^n) | : ∀ a : ℕ → ℕ, IsA109852 a → (∀ n : ℕ, n ≠ 0 → n ≠ 2 → (a (2 ^ n)).Prime) ∧ (∀ n : ℕ, 2 < n → a (2 ^ n) = Nat.nth Nat.Prime (2 * n - 3)) ∧ (
+mo-136716 | statementPR #81193 by jarrettbranch | A distance-sum inequality for balanced points on the unit circle | : ∀ (n : ℕ) (z : Fin (n + 1) → ℂ), (∀ i, ‖z i‖ = 1) → ∑ i, z i = 0 → (∑ j, ‖z 0 - z j‖) / (n + 1) + (∑ i, ∑ j, if i < j then ‖z i - z j‖ els
+mo-357489 | statementPR #81184 by jarrettbranch | Are most semigroups nilpotent of degree 3? | : Tendsto (fun n : ℕ => (classes n Nil3 : ℝ) / classes n Assoc) atTop (𝓝 1)

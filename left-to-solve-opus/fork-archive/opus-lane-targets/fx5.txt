@@ -1,0 +1,41 @@
+# FX list 5: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos554.erdos_554.variants.n_eq_two | Erdős Problems | Erdős Problem 554 — n eq two
+Erdos654.erdos_654.variants.erdos_pach | Erdős Problems | Erdős Problem 654 — erdos pach
+Erdos686.erdos_686.variants.four | Erdős Problems | Erdős Problem 686 — four
+RepunitPrime.infinitely_many_repunit_primes | Wikipedia | Decimal Repunit Primes
+WieferichPrime.infinite_isWieferichPrimeBase | Wikipedia | Wieferich primes — infinite isWieferichPrimeBase
+Arxiv.0805.3777.isGenericRank_of_le_critical | arXiv papers | Friedland's conjecture.
+OeisA92243.conjecture4 | OEIS | Tug of war score between prime gap increases and decreases — conjecture4
+OeisA41.noPowerPartitionNumber | OEIS | No powers as partition numbers
+OeisA242775.conjecture | OEIS | Smallest k ≥ 1 such that the concatenation of k threes and prime(n) is prime
+OeisA230507.conjecture_1 | OEIS | Triples summing to n with 2m+1 and 2m³+1 prime — conjecture 1
+OeisA182510.conjecture1 | OEIS | Recurrence with bitwise XOR — conjecture1
+OeisA104320.conjecture | OEIS | Number of zeros in ternary representation of 2ⁿ
+OeisA255916.conjecture_3 | OEIS | Representations of n as a sum of generalized heptagonal, octagonal, and nonagonal numbers 
+OeisA232616.conjecture_2 | OEIS | Least m > 0 such that {2ᵏ - k: k = 1, …, m} covers all residues modulo n — conjecture 2
+OeisA217785.conjecture_4 | OEIS | Smallest integer s > n such that 1 + 2s + 3s² + … + n sⁿ⁻¹ is prime — conjecture 4
+Erdos287.erdos_287 | Erdős Problems | Erdős Problem 287
+Rule30.centerColumn_frequency_half | Other | Rule 30 Prize, Problem 2 (equal frequency).
+Kurepa.kurepa_conjecture | Papers | Kurepa's conjecture
+Green14.W_3_23_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 23 eq
+Erdos1162.erdos_1162 | Erdős Problems | Erdős Problem 1162
+AmicableNumbers.relatively_prime_amicable | Wikipedia | Relatively prime amicable numbers conjecture.
+SerreMultiplicityConjectures.intersectionMultiplicity_pos | Wikipedia | Positivity conjecture.
+Mathoverflow34145.rectangles_cover_unit_square | MathOverflow | Mathoverflow 34145 — rectangles cover unit square
+Homogeneous.homogeneousSpace_exists_inj_tendsto | Papers | Conjectures around homogeneous topological spaces — homogeneousSpace exists inj tendsto
+Green37.green_37 | Green's 100 Open Problems | Ben Green's Open Problem 37 — green 37
+Erdos950.erdos_950.parts.i | Erdős Problems | Erdős Problem 950 — i
+Erdos837.erdos_837 | Erdős Problems | Erdős Problem 837
+Erdos669.erdos_669.parts.ii | Erdős Problems | Erdős Problem 669 — ii
+Erdos463.erdos_463 | Erdős Problems | Erdős Problem 463
+Erdos323.erdos_323.parts.ii | Erdős Problems | Erdős Problem 323 — ii
+Erdos1192.erdos_1192 | Erdős Problems | Erdős Problem 1192
+Erdos1061.erdos_1061 | Erdős Problems | Erdős Problem 1061
+Bugeaud07.problem_10_7 | Books | Bugeaud Collection of Conjectures and Open Questions: Confined Powers of Non-Pisot Numbers
+SumnerUniversalTournamentConjecture.sumner_conjecture | Wikipedia | Sumner's universal tournament conjecture (1971).
+Erdos770.erdos_770.parts.iii | Erdős Problems | Erdős Problem 770 — iii
+Erdos425.erdos_425.parts.ii | Erdős Problems | Erdős Problem 425 — ii
+Erdos1183.erdos_1183.parts.i | Erdős Problems | Erdős Problem 1183 — i
+Erdos935.erdos_935.parts.i | Erdős Problems | Erdős Problem 935 — i
+Erdos872.erdos_872.parts.i | Erdős Problems | Erdős Problem 872 — i
+Erdos165.erdos_165 | Erdős Problems | Erdős Problem 165

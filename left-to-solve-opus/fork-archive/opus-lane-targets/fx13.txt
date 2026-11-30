@@ -1,0 +1,41 @@
+# FX list 13: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos357.erdos_357.variants.infinite_set_density | Erdős Problems | Erdős Problem 357 — infinite set density
+Erdos288.erdos_288.variants.k_intervals | Erdős Problems | Erdős Problem 288 — k intervals
+Erdos78.erdos_78.variants.strongly_explicit | Erdős Problems | Erdős Problem 78 — strongly explicit
+PerfectNumbers.infinitely_many_perfect | Wikipedia | Infinitely many perfect numbers conjecture.
+LeinsterGroup.infinitely_many_leinster_groups | Wikipedia | Conjecture
+Erdos556.erdos_556 | Erdős Problems | Erdős Problem 556
+OeisA80326.conjecture | OEIS | Denominator of ∑_(k=1)ⁿ k^(μ(k))
+OeisA303656.conjecture | OEIS | Zhi-Wei Sun's Conjecture (A303656)
+OeisA238568.conjecture_2 | OEIS | Number of positive integers k < n such that n² - π(k n) is prime — conjecture 2
+OeisA228591.conjecture | OEIS | Determinant of odd composite sum indicator matrix
+OeisA1599.eq_one_of_odd_of_a | OEIS | Ore's harmonic numbers
+OeisA86766.conjecture1 | OEIS | Smallest r such that (concatenation of n, r times) · 10 + 1 is prime — conjecture1
+OeisA238585.conjecture_3 | OEIS | Number of primes p < n with prime(p)² + (prime(n) - 1)² prime — conjecture 3
+OeisA229969.conjecture_5b | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 5b
+OeisA191004.conjecture_3 | OEIS | Representations of n = p + q + (n mod 2)q with Jacobi symbol constraints — conjecture 3
+WieferichPrime.exists_isWieferichPrimeBase_47 | Wikipedia | Wieferich primes — exists isWieferichPrimeBase 47
+PollocksConjecture.pollock_tetrahedral.salzer_levine | Wikipedia | Pollock's (tetrahedral numbers) conjecture — salzer levine
+Irrational.irrational_e_times_pi | Wikipedia | Open questions on irrationality of numbers — irrational e times pi
+Fermat.exists_fermat_not_squarefree | Wikipedia | Open questions about Fermat numbers — exists fermat not squarefree
+EllipticCurveRank.WeierstrassCurve.rank_elkies28 | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — rank elkies28
+WeighingMatrix.weighing_matrix_conjecture | Wikipedia | Weighing matrix conjecture
+ReconstructionConjecture.reconstruction_conjecture | Wikipedia | The reconstruction conjecture
+Mandelbrot.density_of_hyperbolicity_general_exponent | Wikipedia | Conjectures about the Mandelbrot and Multibrot sets — density of hyperbolicity general exp
+Grimm.grimm_conjecture_weak | Wikipedia | Grimm's Conjecture, weaker version
+Green17.green_17.parts.i | Green's 100 Open Problems | Ben Green's Open Problem 17 — i
+Erdos917.erdos_917.parts.ii | Erdős Problems | Erdős Problem 917 — ii
+Erdos819.erdos_819 | Erdős Problems | Erdős Problem 819
+Erdos642.erdos_642 | Erdős Problems | Erdős Problem 642
+Erdos436.erdos_436.parts.ii | Erdős Problems | Erdős Problem 436 — ii
+Erdos276.erdos_276 | Erdős Problems | Erdős Problem 276
+Erdos1158.erdos_1158 | Erdős Problems | Erdős Problem 1158
+EllipticCurveRank.RatEllipticCurve.rank_height_count_asymptotic | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — rank height count asymptotic
+Bloch.blochConstant_exact_value | Wikipedia | Bloch and Landau constants — blochConstant exact value
+LonelyRunnerConjecture.lonely_runner_conjecture | Wikipedia | Lonely runner conjecture
+Erdos711.erdos_711.parts.i | Erdős Problems | Erdős Problem 711 — i
+Erdos393.erdos_393 | Erdős Problems | Erdős Problem 393
+Erdos11.erdos_11 | Erdős Problems | Erdős Problem 11
+Erdos7.erdos_7 | Erdős Problems | Erdős Problem 7
+Erdos686.erdos_686 | Erdős Problems | Erdős Problem 686
+Erdos713.erdos_713.parts.ii | Erdős Problems | Erdős Problem 713 — ii

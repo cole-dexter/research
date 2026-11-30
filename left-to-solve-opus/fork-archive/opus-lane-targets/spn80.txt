@@ -1,0 +1,5 @@
+oeis-a331012 | statementPR #82032 by SudharsanAnimations | OEIS A331012: record numbers of integer triangles with the same area | : (a 20 = 226195200 ∧ f 226195200 = 42) ∧ (a 21 = 230630400 ∧ f 230630400 = 52) ∧ (a 22 = 372556800 ∧ f 372556800 = 55)
+oeis-a257918 | statementPR #81640 by SudharsanAnimations | OEIS A257918: differences d(n) of Rule 1 with a(1) = 2 and d(1) = 2 | : Set.BijOn d {n | 1 ≤ n} {z : ℤ | z ≠ 0}
+oeis-a290615 | statementPR #82021 by SudharsanAnimations | OEIS A290615: maximal independent vertex sets in the triangular honeycomb bishop graph | : ∀ b : ℕ → ℕ, b 0 = 1 → b 1 = 1 → (∀ n : ℕ, 0 < n → b (2 * n + 1) = b (n - 2 ^ padicValNat 2 n)) → (∀ n : ℕ, 0 < n → b (2 * n) = b n + b (2
+oeis-a214790 | statementPR #81596 by romechenko | OEIS A214790: The sole nonprime with a specified Fibonacci divisibility minimum | : ∀ n : ℕ, 0 < n → ((IsTerm n ∧ ¬ n.Prime) ↔ n = 10)
+mo-495886 | statementPR #81409 by marcusbuffett |  | : ∀ (a h : ℕ → ℕ), (∀ i, h i ≤ a i) → (∀ k : ℕ, ∀ᶠ i in Filter.atTop, i ^ k ≤ h i) → ¬ IsBasisFiniteOrder (insert 1 (Set.range a))

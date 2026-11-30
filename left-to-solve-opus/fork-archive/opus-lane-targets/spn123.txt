@@ -1,0 +1,4 @@
+mo-447280 | statementPR #84601 by Genbox | Possible numbers of open sets of a topology on a small finite set | : {m : ℕ | ∃ τ : Finset (Finset (Fin 2)), IsOpenFam τ ∧ τ.card = m} = {2, 3, 4} ∧ {m : ℕ | ∃ τ : Finset (Finset (Fin 3)), IsOpenFam τ ∧ τ.ca
+arxiv-2405.09134 | statementPR #84558 by romechenko | Contractibility of the integer-lattice Rips complex at scale at least n | : ∀ (n : ℕ) (r : ℝ), 0 < n → (n : ℝ) ≤ r → @ContractibleSpace (Realization n r) (weakTopology n r)
+mo-366373 | statementPR #84696 by Genbox | Solving a sum of inverses for B: the case of a single term | : ∀ (m : ℕ) (A B K : Matrix (Fin m) (Fin m) ℝ), IsUnit (A + B).det → IsUnit K.det → ((A + B)⁻¹ = K ↔ B = K⁻¹ - A)
+mse-3142145 | statementPR #84774 by Genbox | A nonpolynomial solution of a polynomial differential equation | : deriv Real.exp = Real.exp ∧ ¬ ∃ p : Polynomial ℝ, ∀ x : ℝ, p.eval x = Real.exp x

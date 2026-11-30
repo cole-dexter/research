@@ -1,0 +1,10 @@
+# RJ list 17: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+wp-cycle-double-cover-conjecture | rejected rivals: 15698:joshuadc11@2026-11-28T00:19
+mse-4806891 | rejected rivals: 14983:Dugongue@2026-11-28T00:00
+opg-grahams-conjecture-on-tree-reconstruction | rejected rivals: 14946:Hyvok@2026-11-27T23:59
+oeis-a058362 | rejected rivals: 60156:trnorga@2026-11-29T04:06
+mo-39198 | rejected rivals: 92119:Genbox@2026-11-29T13:08
+wp-overfull-conjecture | rejected rivals: 15963:joshuadc11@2026-11-28T00:25
+oeis-a266214 | rejected rivals: 67965:trnorga@2026-11-29T06:24
+wp-woodall-s-conjecture | rejected rivals: 15885:joshuadc11@2026-11-28T00:24
+oeis-a088072 | rejected rivals: 30746:darealpandaboi@2026-11-28T13:25

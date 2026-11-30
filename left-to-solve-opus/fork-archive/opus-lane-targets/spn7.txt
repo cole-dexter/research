@@ -1,0 +1,6 @@
+oeis-a366704 | statementPR #76503 by darylmartis | Sphinx tilings of a triangular frame | : (∀ k : ℕ, a (3 * k + 2) = 144) ∧ (∀ k : ℕ, a (3 * k + 1) = 180 * k + 216)
+oeis-a257340 | statementPR #77779 by Alienchisel | A257340: Every positive integer occurs in the four-neighbor coprime square spiral | : ∃ a : ℕ → ℕ, a 0 = 1 ∧ (∀ n : ℕ, 0 < n → IsLeast {v : ℕ | Eligible a n v} (a n)) ∧ ∀ v : ℕ, 0 < v → ∃ n : ℕ, a n = v
+oeis-a248108 | statementPR #76070 by SudharsanAnimations | OEIS A248108: areas of primitive Heronian triangles which are perfect squares | : Set.Infinite {K : ℕ | IsPrimHeronArea K ∧ IsSquare K}
+mo-306841 | statementPR #77668 by jarrettbranch | No palindrome at the start of the Möbius sequence | : ∀ L : ℕ, 2 ≤ L → ¬ ∀ i < L, ArithmeticFunction.moebius (1 + i) = ArithmeticFunction.moebius (L - i)
+arxiv-2112.02445 | statementPR #77405 by AkiRA-COM-FP |  | : ∀ (background : ℤ → ℝ) (ν : Measure ℝ) [IsProbabilityMeasure ν], (∃ C : ℝ, ∀ n : ℤ, |background n| ≤ C) → IsCompact ν.support → (∃ x ∈ ν.s
+mo-395069 | statementPR #77348 by jarrettbranch | Equidistribution of π·(2n+1)! modulo 1 | : ∀ a b : ℝ, 0 ≤ a → a ≤ b → b ≤ 1 → Tendsto (fun n : ℕ => (count a b n : ℝ) / n) atTop (𝓝 (b - a))

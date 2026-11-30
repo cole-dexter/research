@@ -1,0 +1,41 @@
+# FX list 11: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos535.erdos_535.variants.sunflower_strong | Erdős Problems | Erdős Problem 535 — sunflower strong
+Erdos291.erdos_291.variants.shiu_heuristic_density_zero | Erdős Problems | Erdős Problem 291 — shiu heuristic density zero
+Erdos241.erdos_241.variants.generalization | Erdős Problems | Erdős Problem 241 — generalization
+PrimesAndPerfectSquares.infinite_prime_sq_add_one | Wikipedia | Primes and perfect squares
+PudlakFiniteDomain.np_inter_conp_no_complete_language | Papers | NP ∩ coNP has no complete language
+Erdos723.erdos_723 | Erdős Problems | Erdős Problem 723: The prime power conjecture.
+OeisA87207.conjecture | OEIS | Binary representation of primes that divide a number, in decimal
+OeisA34693.exists_k | OEIS | Smallest number k such that kn + 1 is prime — exists k
+OeisA238902.conjecture_1 | OEIS | Number of integers 0 < k ≤ n such that π(π(k n)) is a square — conjecture 1
+OeisA228624.conjecture_1 | OEIS | Determinant of square/cube sum matrix — conjecture 1
+OeisA160324.conjecture3 | OEIS | Number of ways to express n as sum of square, pentagonal, and hexagonal numbers — conjectu
+Erdos1082.erdos_1082.parts.i | Erdős Problems | Erdős Problem 1082 — i
+OeisA238585.conjecture_5 | OEIS | Number of primes p < n with prime(p)² + (prime(n) - 1)² prime — conjecture 5
+OeisA232194.conjecture_3 | OEIS | Ways to write n = x + y with nx + y and ny - x both prime — conjecture 3
+OeisA212496.conjecture_3 | OEIS | Partial sums of (-1)^(k - Ω(k)) — conjecture 3
+OeisA153330.conjecture4 | OEIS | Collatz step differences — conjecture4
+PolyTime.isPolyTime_squareRootSum | Wikipedia | Is the square-root sum problem polynomial time (single sum version)?
+Irrational.irrational_eulerMascheroniConstant | Wikipedia | Open questions on irrationality of numbers — irrational eulerMascheroniConstant
+FermatCatalanConjecture.fermat_catalan | Wikipedia | Fermat-Catalan conjecture
+Emirp.infinitude_question | Wikipedia | Emirps
+WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture | Wikipedia | Wilf's Conjecture
+ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture | Papers | Reed's omega, delta, and chi conjecture — reed omega delta chi conjecture
+ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture | Papers | The Manickam–Miklós–Singhi conjecture (1988).
+HardyLittlewood.first_hardy_littlewood_conjecture | Wikipedia | First Hardy–Littlewood conjecture — first hardy littlewood conjecture
+Green18.green_18 | Green's 100 Open Problems | Ben Green's Open Problem 18
+Erdos929.erdos_929.parts.ii | Erdős Problems | Erdős Problem 929 — ii
+Erdos826.erdos_826 | Erdős Problems | Erdős Problem 826
+Erdos644.erdos_644.parts.i | Erdős Problems | Erdős Problem 644 — i
+Erdos452.erdos_452 | Erdős Problems | Erdős Problem 452
+Erdos291.erdos_291.parts.i | Erdős Problems | Erdős Problem 291 — i
+Erdos1169.erdos_1169 | Erdős Problems | Erdős Problem 1169
+Erdos100.erdos_100 | Erdős Problems | Erdős Problem 100
+BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture | Papers | The Bollobás–Eldridge–Catlin conjecture (1978).
+MagicSquares.exists_magic_square_squares | Wikipedia | Magic Squares — exists magic square squares
+Erdos726.erdos_726 | Erdős Problems | Erdős Problem 726
+Erdos409.erdos_409.parts.i.isTheta | Erdős Problems | Erdős Problem 409 — isTheta
+Erdos1137.erdos_1137 | Erdős Problems | Erdős Problem 1137
+Erdos75.erdos_75 | Erdős Problems | Erdős Problem 75
+Erdos342.erdos_342.parts.ii | Erdős Problems | Erdős Problem 342 — ii
+Erdos41.erdos_41 | Erdős Problems | Erdős Problem 41

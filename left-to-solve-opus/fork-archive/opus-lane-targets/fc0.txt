@@ -1,0 +1,5 @@
+Erdos1160.erdos_1160.variants.sum
+Erdos723.erdos_723.variants.eq_12
+Erdos835.erdos_835.variants.johnson
+Erdos137.erdos_137.variants.multiple_powerful_factors
+Erdos364.erdos_364.variants.strong

@@ -1,0 +1,41 @@
+# FX list 14: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos218.erdos_218.variants.infinite_equal_prime_gap | Erdős Problems | Erdős Problem 218 — infinite equal prime gap
+Erdos288.erdos_288.variants.i2_card_eq_1 | Erdős Problems | Erdős Problem 288 — i2 card eq 1
+Erdos126.erdos_126.variants.isLittleO | Erdős Problems | Erdős Problem 126 — isLittleO
+PerfectNumbers.infinitely_many_even_perfect | Wikipedia | Infinitely many even perfect numbers conjecture.
+JacobianConjecture.jacobian_conjecture_two_variables | Wikipedia | Jacobian conjecture
+Erdos458.erdos_458 | Erdős Problems | Erdős Problem 458
+OeisA80101.conjecture | OEIS | Number of prime powers strictly between n-th prime and (n+1)-th prime
+OeisA281976.conjecture | OEIS | Zhi-Wei Sun's Conjecture (A281976)
+OeisA238568.conjecture_1 | OEIS | Number of positive integers k < n such that n² - π(k n) is prime — conjecture 1
+OeisA228552.conjecture | OEIS | Square root of the absolute value of the determinant of the prime sum indicator matrix
+OeisA145355.conjecture | OEIS | Factorial distance to nearest square
+OeisA83753.conjecture | OEIS | Smallest palindrome with exactly n divisors
+OeisA238585.conjecture_2 | OEIS | Number of primes p < n with prime(p)² + (prime(n) - 1)² prime — conjecture 2
+OeisA229969.conjecture_5a | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 5a
+OeisA191004.conjecture_2 | OEIS | Representations of n = p + q + (n mod 2)q with Jacobi symbol constraints — conjecture 2
+WieferichMirimanoffPrime.isMirimanoffPrime_iff | Wikipedia | Can a prime p satisfy 2^(p-1) ≡ 1 (mod p²) and 3^(p-1) ≡ 1 (mod p²)? — isMirimanoffPrime i
+PollocksConjecture.pollock_tetrahedral | Wikipedia | Pollock's (tetrahedral numbers) conjecture
+Irrational.irrational_e_plus_pi | Wikipedia | Open questions on irrationality of numbers — irrational e plus pi
+EulerBrick.perfect_euler_brick_existence | Wikipedia | Open questions regarding the existence of Euler bricks — perfect euler brick existence
+EllipticCurveRank.WeierstrassCurve.rank_claudeAlpogeHowell31 | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — rank claudeAlpogeHowell31
+WeaklyFirstCountable.existsWeaklyFirstCountableCompactNotFirstCountable | Papers | Conjectures about Weakly First Countable spaces — existsWeaklyFirstCountableCompactNotFirs
+ReconstructionConjecture.edge_reconstruction_conjecture | Wikipedia | The edge reconstruction conjecture
+Mandelbrot.density_of_hyperbolicity | Wikipedia | Conjectures about the Mandelbrot and Multibrot sets — density of hyperbolicity
+Grimm.grimm_conjecture | Wikipedia | Grimm's Conjecture
+Green16.zhao_question | Green's 100 Open Problems | Ben Green's Open Problem 16 — zhao question
+Erdos913.erdos_913 | Erdős Problems | Erdős Problem 913
+Erdos813.erdos_813 | Erdős Problems | Erdős Problem 813
+Erdos640.erdos_640 | Erdős Problems | Erdős Problem 640
+Erdos428.erdos_428 | Erdős Problems | Erdős Problem 428
+Erdos273.erdos_273 | Erdős Problems | Erdős Problem 273
+Erdos1157.erdos_1157 | Erdős Problems | Erdős Problem 1157
+EllipticCurveRank.RatEllipticCurve.half_rank_zero_and_half_rank_one | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — half rank zero and half rank one
+BingBorsuk.bing_borsuk_conjecture | Wikipedia | The Bing-Borsuk Conjecture
+KotzigConjecture.kotzig_conjecture | Papers | Kotzig's Conjecture
+Erdos704.erdos_704.parts.ii | Erdős Problems | Erdős Problem 704 — ii
+Erdos389.erdos_389 | Erdős Problems | Erdős Problem 389
+Erdos1070.erdos_1070.parts.i | Erdős Problems | Erdős Problem 1070 — i
+Erdos65.erdos_65.parts.ii | Erdős Problems | Erdős Problem 65 — ii
+Erdos423.erdos_423 | Erdős Problems | Erdős Problem 423
+Erdos713.erdos_713.parts.i | Erdős Problems | Erdős Problem 713 — i

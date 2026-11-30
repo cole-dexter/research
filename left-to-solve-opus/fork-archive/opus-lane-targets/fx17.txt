@@ -1,0 +1,41 @@
+# FX list 17: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos125.erdos_125.variants.positive_upper_density | Erdős Problems | Erdős Problem 125 — positive upper density
+Erdos282.erdos_282.variants.sq | Erdős Problems | Erdős Problem 282 — sq
+Erdos604.erdos_604.variants.sqrt_log | Erdős Problems | Erdős Problem 604 — sqrt log
+Mersenne.infinitely_many_mersenne_primes | Wikipedia | Conjectures about Mersenne primes — infinitely many mersenne primes
+HyperperfectNumber.infinitely_many_hyperperfect_numbers | Wikipedia | Hyperperfect numbers — infinitely many hyperperfect numbers
+Erdos366.erdos_366 | Erdős Problems | Erdős Problem 366
+OeisA78680.conjecture | OEIS | Smallest m > 0 such that n · 2^m + 1 is prime
+OeisA280831.conjecture | OEIS | Zhi-Wei Sun's 1680-Conjecture (A280831)
+OeisA238224.conjecture | OEIS | Pairs {j, k} with 0 < j < k ≤ n, k ≡ 1 pmod j, and π(jn) / π(kn)
+OeisA227923.conjecture_1 | OEIS | Representations using Sophie Germain primes and twin prime pairs — conjecture 1
+OeisA130911.conjecture | OEIS | Odious primes minus evil primes among first n primes
+OeisA7918.conjecture1 | OEIS | Least prime ≥ n — conjecture1
+OeisA238568.conjecture_4 | OEIS | Number of positive integers k < n such that n² - π(k n) is prime — conjecture 4
+OeisA229969.conjecture_3b | OEIS | Ways to write n = x + y + z with six linear and quadratic forms prime — conjecture 3b
+OeisA182510.conjecture2 | OEIS | Recurrence with bitwise XOR — conjecture2
+Transcendental.transcendental_gompertzConstant | Wikipedia | Open questions on transcendence of numbers — transcendental gompertzConstant
+OpenQuantumProblem35.ame_8_6_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 8 6
+InverseGalois.inverse_galois_problem | Wikipedia | Inverse Galois problem
+EulerBrick.cuboidThree | Wikipedia | Open questions regarding the existence of Euler bricks — cuboidThree
+DisjointNPPairs.no_complete_disjoint_coNP_pair | Papers | There is no complete disjoint coNP pair
+WeakTiling.problem_4_2 | Papers | Problem 4.2.
+PrimeTuplesConjecture.prime_tuples_conjecture | Papers | Prime Tuples Conjecture
+LovaszConjecture.lovasz_conjecture | Wikipedia | Lovász's conjecture (1970).
+Green9.green_9_ii | Green's 100 Open Problems | Green's Open Problem 9 — green 9 ii
+Goormaghtigh.goormaghtigh_conjecture | Wikipedia | The Goormaghtigh conjecture
+Erdos902.erdos_902 | Erdős Problems | Erdős Problem 902
+Erdos812.erdos_812.parts.i | Erdős Problems | Erdős Problem 812 — i
+Erdos627.erdos_627 | Erdős Problems | Erdős Problem 627
+Erdos420.erdos_420.parts.iii | Erdős Problems | Erdős Problem 420 — iii
+Erdos261.erdos_261.parts.iii | Erdős Problems | Erdős Problem 261 — iii
+Erdos1154.erdos_1154.parts.i | Erdős Problems | Erdős Problem 1154 — i
+ElliottHalberstamConjecture.elliott_halberstam | Wikipedia | Elliott–Halberstam conjecture
+BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra | Other | Beaver Math Olympiad (BMO) — beaver math olympiad problem 2 antihydra
+Green36.green_36 | Green's 100 Open Problems | Green's Open Problem 36
+Erdos700.erdos_700.parts.i | Erdős Problems | Erdős Problem 700 — i
+Erdos365.erdos_365.parts.ii | Erdős Problems | Erdős Problem 365 — ii
+Erdos1060.erdos_1060.parts.i | Erdős Problems | Erdős Problem 1060 — i
+Erdos536.erdos_536 | Erdős Problems | Erdős Problem 536
+Green55.green_55 | Green's 100 Open Problems | Ben Green's Open Problem 55
+Erdos161.erdos_161.parts.i | Erdős Problems | Erdős Problem 161 — i

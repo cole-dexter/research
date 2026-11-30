@@ -1,0 +1,15 @@
+oeis-a284027
+arxiv-2404.04085
+opg-the-crossing-number-of-the-complete-bipartite-graph
+oeis-a263992
+oeis-a291545
+oeis-a014120
+oeis-a383877
+oeis-a277154
+oeis-a384275
+oeis-a397260
+wp-kissing-number-problem-for-dimensions-other-than-1-2-3-4-8-and-24
+arxiv-2603.08510
+oeis-a337121
+oeis-a057748
+arxiv-2409.19103

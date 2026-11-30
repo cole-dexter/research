@@ -1,0 +1,40 @@
+# FX list 32: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos940.erdos_940.variants.three_cubes | Erdős Problems | Erdős Problem 940 — three cubes
+Erdos386.erdos_386.variants.forall | Erdős Problems | Erdős Problem 386 — forall
+OeisA34693.a_unbounded | OEIS | Smallest number k such that kn + 1 is prime — a unbounded
+Dickson.infinite_cousin_primes | Wikipedia | The infinitude of cousin primes
+Equidistribution.isEquidistributedModuloOne_three_halves_pow | Books | Equidistributed Sequences — isEquidistributedModuloOne three halves pow
+Erdos583.erdos_583 | Erdős Problems | Erdős Problem 583
+OeisA67836.conjecture | OEIS | Euclid–Fortunate prime coverage
+OeisA259667.conjecture_2 | OEIS | Catalan numbers modulo 6 — conjecture 2
+OeisA233864.conjecture_1 | OEIS | Values m = σ(k) (0 < m < 2n) with 2n - 1 - m and 2n - 1 + m prime — conjecture 1
+OeisA210186.conjecture_2 | OEIS | Least integer m > 1 dividing no sum of two distinct primorials up to Pₙ — conjecture 2
+OeisA110854.conjecture | OEIS | Conjectures associated with A110854
+OeisA34693.exists_k_stronger | OEIS | Smallest number k such that kn + 1 is prime — exists k stronger
+OeisA234246.conjecture_5 | OEIS | Number of integers 0 < k < n such that k φ(n - k) + 1 is a square — conjecture 5
+OeisA219838.conjecture_2 | OEIS | Partitions of n into x + y with (xy)² + xy + 1 prime — conjecture 2
+OeisA11545.conjecture2 | OEIS | a(n) is the integer whose decimal digits are the first n+1 decimal digits of π — conjectur
+Taxicab.taxicab_for_5_2_2 | Wikipedia | Taxicab numbers — taxicab for 5 2 2
+Mandelbrot.MLC_general_exponent | Wikipedia | Conjectures about the Mandelbrot and Multibrot sets — MLC general exponent
+Green41.green_41 | Green's 100 Open Problems | Ben Green's Open Problem 41 — green 41
+Erdos560.erdos_560 | Erdős Problems | Erdős Problem 560
+Bugeaud09.problem_10_9 | Books | Bugeaud Collection of Conjectures and Open Questions: Mahler's Z-numbers
+SquarePacking.least_seventeen_square_packing_in_square | Wikipedia | Packing — least seventeen square packing in square
+OpenQuantumProblem13.mutuallyUnbiasedBases_dim10 | Open Quantum Problems | Open Quantum Problem 13: Mutually unbiased bases — mutuallyUnbiasedBases dim10
+Kourovka.20.51.kourovka_20_51 | Kourovka Notebook | Conjecture 20.51
+Green60.green_60 | Green's 100 Open Problems | Ben Green's Open Problem 60
+Erdos98.erdos_98 | Erdős Problems | Erdős Problem 98
+Erdos860.erdos_860 | Erdős Problems | Erdős Problem 860
+Erdos725.erdos_725 | Erdős Problems | Erdős Problem 725
+Erdos544.erdos_544.parts.i | Erdős Problems | Erdős Problem 544 — i
+Erdos382.erdos_382.parts.i | Erdős Problems | Erdős Problem 382 — i
+Erdos158.erdos_158 | Erdős Problems | Erdős Problem 158
+Erdos1087.erdos_1087 | Erdős Problems | Erdős Problem 1087
+ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture | Wikipedia | Alaoglu–Erdős Prime-Ratio Conjecture
+Arxiv.0805.3777.isMaxRank_cube | arXiv papers | Open problem.
+Erdos91.erdos_91 | Erdős Problems | Erdős Problem 91
+Erdos598.erdos_598 | Erdős Problems | Erdős Problem 598
+Erdos25.erdos_25 | Erdős Problems | Erdős Problem 25: Logarithmic density of size-dependent congruences
+BatemanHornConjecture.bateman_horn_conjecture | Wikipedia | The Bateman-Horn Conjecture
+Erdos124.erdos124.ne_zero | Erdős Problems | Erdős Problem 124 — ne zero
+Erdos159.erdos_159 | Erdős Problems | Erdős Problem 159

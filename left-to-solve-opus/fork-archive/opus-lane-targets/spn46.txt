@@ -1,0 +1,6 @@
+oeis-a309782 | statementPR #79469 by SudharsanAnimations | OEIS A309782: extend with the smallest unused integer beginning with the digit sum at the  | : ∀ m : ℕ, 0 < m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a284047 | statementPR #79316 by mradon1337 | OEIS A284047: neighbours with prime sum and prime sum of squares | : ∀ a : ℕ → ℕ, IsA284047 a → Set.InjOn a {n | 1 ≤ n} ∧ ∀ m : ℕ, 0 < m → ∃ n, 1 ≤ n ∧ a n = m
+oeis-a384728 | statementPR #78797 by SudharsanAnimations | OEIS A384728: shuffle square roots of the prefixes of 001100110011... | : Set.Infinite {n : ℕ | 1 ≤ n ∧ ∀ w : Fin (2 * n) → Fin 2, numRoots w ≤ a n}
+oeis-a349998 | statementPR #79567 by gaudinfrederic | A349998: strict tail minima of the count of primes between | : ∀ k ∈ ({5, 9, 14, 17, 23, 26, 30, 42, 49, 55, 56, 80, 85, 89, 119, 137, 143, 149, 156, 174, 178, 188, 194, 200, 207, 219, 228, 247, 261, 2
+oeis-a396785 | statementPR #78816 by SudharsanAnimations | OEIS A396785: primes that do not appear at division steps of A381466 | : Set.Infinite {p : ℕ | InSeq p}
+oeis-a394090 | statementPR #78802 by SudharsanAnimations | OEIS A394090: least-squares fit of sin((Pi/2)x)^(1/c) to the quarter-circle | : ∀ c : ℝ, 0 < c → (∀ d : ℝ, 0 < d → I c ≤ I d) → Transcendental ℚ c

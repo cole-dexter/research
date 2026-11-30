@@ -1,0 +1,21 @@
+# RX list 13: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-1907.01249 | blocking-only-steps: 113463:DevinWatson
+arxiv-2302.05784 | blocking-only-steps: 117490:LordMike
+arxiv-2408.12441 | blocking-only-steps: 113709:perturbedmuffin
+arxiv-2606.25094 | blocking-only-steps: 115268:Ciphore
+erdos-585 | blocking-only-steps: 121958:dogaozden
+mo-144081 | blocking-only-steps: 113435:UlteriorAI
+mo-188161 | blocking-only-steps: 118970:UlteriorAI
+mo-210576 | blocking-only-steps: 110859:LordMike 110727:LordMike
+mo-294527 | blocking-only-steps: 112570:Venkat-RJ 112570:Venkat-RJ 122408:i-kacba
+mo-33411 | blocking-only-steps: 114260:DevinWatson
+mo-371297 | blocking-only-steps: 115148:DevinWatson
+mo-450483 | blocking-only-steps: 115771:Ciphore
+mo-495190 | blocking-only-steps: 119884:AndrewG179
+mo-514729 | blocking-only-steps: 121689:manolosake
+mse-1348354 | blocking-only-steps: 101910:dogaozden 101882:dogaozden
+mse-5133875 | blocking-only-steps: 119264:AndrewG179
+opg-faithful-cycle-covers | blocking-only-steps: 117169:DevinWatson
+opg-pebbling-a-cartesian-product | blocking-only-steps: 115009:DevinWatson
+opg-universal-steiner-triple-systems | blocking-only-steps: 99693:Ciphore
+wp-quantum-unique-ergodicity-conjecture | blocking-only-steps: 110596:anga 110982:anga

@@ -1,0 +1,41 @@
+# FX list 8: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos1167.erdos_1167.variants.infinite_targets | Erdős Problems | Infinite-target case.
+Erdos418.erdos_418.variants.odd_noncototient | Erdős Problems | Erdős Problem 418 — odd noncototient
+Erdos897.erdos_897.variants.parts.i | Erdős Problems | Erdős Problem 897 — i
+PudlakFiniteDomain.tfnp_no_complete_problem | Papers | TFNP has no complete problem
+SmallCohenMacaulayModules.exists_isSmallCohenMacaulay | Wikipedia | The small Cohen-Macaulay modules conjecture.
+Green25.green_25.lower | Green's 100 Open Problems | Green's Open Problem 25 — lower
+OeisA91591.conjecture | OEIS | Number of pairs of twin primes between n² and (n+1)²
+OeisA38552.mod_24_of_isA038552 | OEIS | Conjectures associated with A038552 — mod 24 of isA038552
+OeisA2407.conjecture | OEIS | Cuban Primes
+OeisA229232.conjecture_1 | OEIS | Undirected circular permutations with adjacent products minus one all prime — conjecture 1
+OeisA167918.conjecture2 | OEIS | Smallest index k > n such that (pₖ+pₖ₊₁)/(pₙ+pₙ₊₁) is an integer ≥ 2 — conjecture2
+OeisA101779.conjecture | OEIS | Conjectures associated with A101779
+OeisA247824.conjecture_1 | OEIS | Least m such that m + n divides prime(m) + prime(n) — conjecture 1
+OeisA232194.conjecture_6 | OEIS | Ways to write n = x + y with nx + y and ny - x both prime — conjecture 6
+OeisA217703.conjecture_1 | OEIS | Recurrence a(n+1) = 2n(n+1)a(n) - n⁴ a(n-1) and associated polynomials — conjecture 1
+OeisA262403.conjecture_4 | OEIS | Additive decompositions of π(T(n)) — conjecture 4
+RamseyNumbers.ramsey_number_six_six | Wikipedia | Ramsey numbers — ramsey number six six
+Irrational.irrational_pi_to_pi | Wikipedia | Open questions on irrationality of numbers — irrational pi to pi
+Gilbreath.gilbreath_conjecture | Wikipedia | Gilbreath's conjecture
+Erdos1059.erdos_1059 | Erdős Problems | Erdős Problem 1059
+ZagierMZV.zagier_conjecture | Papers | Zagier's conjecture
+Rule30.centerColumn_not_eventually_periodic | Other | Rule 30 Prize, Problem 1 (non-periodicity).
+Mathoverflow17560.mathoverflow_17560 | MathOverflow | Mathoverflow17560
+HasseWeil.exists_hasMeromorphicContinuation | Wikipedia | The Hasse--Weil conjecture for elliptic curves — exists hasMeromorphicContinuation
+Green22.green_22 | Green's 100 Open Problems | Green's Open Problem 22
+Erdos938.erdos_938 | Erdős Problems | Erdős Problem 938
+Erdos829.erdos_829 | Erdős Problems | Erdős Problem 829 (open).
+Erdos665.erdos_665 | Erdős Problems | Erdős Problem 665
+Erdos456.erdos_456.parts.i | Erdős Problems | Erdős Problem 456 — i
+Erdos319.erdos_319 | Erdős Problems | Erdős Problem 319
+Erdos1175.erdos_1175 | Erdős Problems | Erdős Problem 1175
+Erdos1049.erdos_1049 | Erdős Problems | Erdős Problem 1049
+Bugeaud01.problem_10_2 | Books | Bugeaud Collection of Conjectures and Open Questions: Fractional Parts of Powers — problem
+RingelConjecture.ringel_conjecture | Papers | Ringel's Conjecture
+Erdos734.erdos_734 | Erdős Problems | Erdős Problem 734
+Erdos417.erdos_417.parts.i | Erdős Problems | Erdős Problem 417 — i
+Erdos1174.erdos_1174.parts.i | Erdős Problems | Erdős Problem 1174, part (i)
+Erdos856.erdos_856 | Erdős Problems | Erdős Problem 856
+Erdos396.erdos_396 | Erdős Problems | Erdős Problem 396
+Erdos66.erdos_66 | Erdős Problems | Erdős Problem 66

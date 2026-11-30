@@ -1,0 +1,5 @@
+oeis-a296345 | statementPR #82004 by SudharsanAnimations | OEIS A296345: spoke of the hexagonal spiral A274820 with slope 120 degrees | : ∀ m : ℕ, ∃! i : ℕ, (pos i).1 + (pos i).2 = 0 ∧ a i = m
+oeis-a252984 | statementPR #81625 by SudharsanAnimations | OEIS A252984: sum divides product permutation starting with 4 | : Function.Injective a ∧ ∀ m : ℕ, 1 ≤ m → ∃ k : ℕ, a k = m
+oeis-a301743 | statementPR #82011 by SudharsanAnimations | OEIS A301743: lexicographically first sequence whose digits equal the digits of its adjace | : ∀ a : ℕ → ℕ, IsLexEarliest a → Function.Injective a ∧ (∀ n, 0 < a n) ∧ ∀ m : ℕ, 0 < m → ∃ n, a n = m
+oeis-a306657 | statementPR #81491 by romechenko | OEIS A306657: Primary Carmichael numbers with unbounded prime-factor counts | : Set.Infinite {k : ℕ | 3 ≤ k ∧ ∃ m : ℕ, IsPrimary m ∧ m.primeFactors.card = k}
+mo-250339 | statementPR #81261 by Genbox | Closed form of a series with doubly exponential decay | : ∀ a b : ℝ, 1 < a → 1 < b → Summable (fun i : ℕ => a ^ i * (1 / b) ^ (2 ^ i))

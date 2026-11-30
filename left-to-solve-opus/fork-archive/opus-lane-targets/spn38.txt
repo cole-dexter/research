@@ -1,0 +1,6 @@
+oeis-a397218 | statementPR #79787 by Alienchisel | A397218: The greedy triangle beginning at one is a permutation | : ∃ a : ℕ → ℕ → ℕ, a 0 0 = 1 ∧ (∀ r c : ℕ, 0 < r → c ≤ r → IsLeast {v : ℕ | Eligible a r c v} (a r c)) ∧ Set.BijOn (fun cell : ℕ × ℕ => a ce
+oeis-a401194 | statementPR #79129 by romechenko | OEIS A401194: Missing largest incircle tangent lengths of Heronian triangles | : ∀ n : ℕ, (¬ Attained n) ↔ n ≤ 2 ∨ (n.Prime ∧ (n % 8 = 5 ∨ n % 8 = 7)) ∨ ∃ p : ℕ, p.Prime ∧ p % 24 = 13 ∧ n = 2 * p ∧ ¬ InQuadraticRange p
+oeis-a389926 | statementPR #78678 by romechenko | Termination of the least-unused-prime digit walk | : ∀ b : ℕ, 2 ≤ b → ∃ (a : ℕ → ℕ) (last : ℕ), a 0 = 2 ∧ (∀ i < last, IsLeast (available b a i) (a (i + 1))) ∧ available b a last = ∅
+oeis-a396603 | statementPR #79225 by Alienchisel | A396603: Every nonnegative integer occurs in the binary knight-move spiral | : ∃ a : ℕ → ℕ, a 0 = 0 ∧ (∀ n : ℕ, 0 < n → IsLeast {v : ℕ | Eligible a n v} (a n)) ∧ ∀ v : ℕ, ∃ n : ℕ, a n = v
+oeis-a081978 | statementPR #79142 by SudharsanAnimations | OEIS A081978: smallest triangular number with exactly n divisors | : ∀ j : ℕ, 1 < j → ∃ m : ℕ, 0 < m ∧ (Nat.divisors (tri m)).card = 2 * j
+oeis-a227698 | statementPR #79539 by romechenko | OEIS A227698: Unbounded representation counts by two prime squares | : ∀ bound : ℕ, ∃ n : ℕ, bound ≤ representations n

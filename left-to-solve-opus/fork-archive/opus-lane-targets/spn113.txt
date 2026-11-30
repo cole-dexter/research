@@ -1,0 +1,9 @@
+mse-1804411 | statementPR #82925 by Genbox | Exact strong-liar counts for odd composites below 256 | : block 0 = 7 ∧ block 1 = 13 ∧ block 2 = 34 ∧ block 3 = 19 ∧ block 4 = 30 ∧ block 5 = 28 ∧ block 6 = 35 ∧ block 7 = 34
+mo-440972 | statementPR #82576 by Genbox | Which numbers are the sum of two palindromes? | : ∀ n : ℕ, n < 300 → ((¬ ∃ a b : ℕ, IsPal a ∧ IsPal b ∧ a + b = n) ↔ n ∈ ({21, 32, 43, 54, 65, 76, 87, 98, 201} : Finset ℕ))
+mo-408581 | statementPR #82973 by zarnab222-dev | A determinant formula for the plane-partition product r_k(x) | : ∀ k x : ℕ, 1 ≤ k → k ≤ 7 → x ≤ 8 → r k x = D k x
+oeis-a383284 | statementPR #83140 by SudharsanAnimations | OEIS A383284: restricted growth transform of the LCM-transform of the EKG sequence | : ∀ n : ℕ, 1 ≤ n → a n = 1 + Nat.primeCounting (f n)
+oeis-a368539 | statementPR #83694 by SudharsanAnimations | OEIS A368539: structure of matrices maximizing the element sum of A^2 | : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ) (σ : Equiv.Perm (Fin n)), Optimal n A → StrictMono (fun i => A (σ i) (σ i)) → (∀ i j k : Fin n, j
+mo-266531 | statementPR #82473 by romechenko | A rank lower bound for matrices without directed two- or three-cycles | : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), (∀ i, A i i ≠ 0) → (∀ i j k, A i j * A j k * A k i ≠ 0 → i = j ∧ j = k) → n ^ 2 ≤ A.rank ^ 3
+oeis-a379748 | statementPR #83147 by SudharsanAnimations | OEIS A379748: rectangles containing exactly n square subarrays | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+mo-236297 | statementPR #82461 by marcusbuffett | Density of `n {n ξ}` in the positive reals | : ¬ ∀ ξ : ℝ, Irrational ξ → ∀ x : ℝ, 0 < x → ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, |(n : ℝ) * Int.fract ((n : ℝ) * ξ) - x| < ε
+oeis-a331761 | statementPR #82870 by Interne52105110 | A331761: `a(n) = Sum_{i=1..n, j=1..n, gcd(i,j)=2} (n+1-i)*(n+1-j)` | : ∃ C : ℝ, 0.37 < C ∧ C < 0.38 ∧ Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => C * (n : ℝ) ^ 4 / Real.pi ^ 2)

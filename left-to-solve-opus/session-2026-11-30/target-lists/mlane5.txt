@@ -1,0 +1,15 @@
+oeis-a164736
+oeis-a401805
+oeis-a110772
+oeis-a083125
+oeis-a291047
+oeis-a262954
+oeis-a159700
+oeis-a254748
+oeis-a304945
+oeis-a361825
+oeis-a329452
+oeis-a262747
+oeis-a387231
+opg-behzads-conjecture
+oeis-a261878

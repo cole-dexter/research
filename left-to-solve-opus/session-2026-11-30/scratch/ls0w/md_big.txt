@@ -1,0 +1,2 @@
+n=15 trees=7741 finite=3703 equality=6
+n=16 trees=19320 finite=8938 equality=7

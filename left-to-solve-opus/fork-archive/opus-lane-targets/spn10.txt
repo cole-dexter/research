@@ -1,0 +1,6 @@
+oeis-a246052 | statementPR #76060 by SudharsanAnimations | OEIS A246052: Denominators of h(n-k) h(k) / h(n), h(x) = zeta(2x) (4^x - 2) | : ∀ n k : ℕ, 2 ≤ n → 1 ≤ k → k ≤ n - 1 → A240978 n ∣ T n k
+arxiv-2610.22875 | statementPR #77987 by AkiRA-COM-FP |  | : ∀ m n : ℕ, 2 ≤ m → 2 ≤ n → augmented m n ≤ secondOrder m n + limitedHoleCount m n / 3
+oeis-a326408 | statementPR #77384 by SudharsanAnimations | OEIS A326408: Minesweeper sequence along a square maze | : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = 4}
+oeis-a032451 | statementPR #78109 by gaudinfrederic | A032451: trajectories of the aliquot map that reach 1 | : ∀ n : ℕ, ∃ i j : ℕ, i < j ∧ Nat.iterate s i n = Nat.iterate s j n
+arxiv-2609.12983 | statementPR #76635 by AkiRA-COM-FP |  | : ∀ (w : List Step) (δ₁ δ₂ : ℕ → ℕ), IsIncrement w δ₁ → IsIncrement w δ₂ → ∀ (L₁ L₂ : Type) [Fintype L₁] [Fintype L₂] [Lattice L₁] [Lattice 
+oeis-a302994 | statementPR #77378 by SudharsanAnimations | OEIS A302994: number of bi-unitary abundant numbers < 10^n | : ∃ d : ℝ, 15 / 100 ≤ d ∧ d < 16 / 100 ∧ Filter.Tendsto (fun n : ℕ => (a n : ℝ) / 10 ^ n) Filter.atTop (nhds d)

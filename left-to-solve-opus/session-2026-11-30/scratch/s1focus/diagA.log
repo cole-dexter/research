@@ -1,0 +1,10 @@
+tasks 4135
+143 LIMIT 200001 1.9 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 2, True), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (71, 2, False)] 1
+203 LIMIT 200001 1.7 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 2, True), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (83, 2, False)] 1
+243 LIMIT 200001 1.7 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 2, True), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (89, 2, False)] 1
+244 LIMIT 200001 1.7 [(2, 10, False), (5, 3, True), (11, 3, False), (17, 3, False), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (89, 2, False)] 1
+245 LIMIT 200001 1.9 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 3, False), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (89, 2, False)] 1
+368 LIMIT 200001 1.7 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 3, False), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (101, 2, False)] 1
+432 LIMIT 200001 1.7 [(2, 10, False), (5, 3, True), (11, 3, False), (17, 3, False), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (107, 2, False)] 1
+433 LIMIT 200001 1.7 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 3, False), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (107, 2, False)] 1
+480 LIMIT 200001 1.7 [(2, 10, False), (5, 5, False), (11, 3, False), (17, 3, False), (23, 2, False), (29, 2, False), (41, 2, False), (47, 2, False), (53, 2, False), (59, 2, False), (113, 2, False)] 1

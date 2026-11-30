@@ -1,0 +1,41 @@
+# FX list 23: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+HajosConjecture.hajos_conjecture.variants.five_six | Wikipedia | The cases k = 5 and k = 6 remain open.
+Erdos1044.erdos_1044.variants.fixed_degree | Erdős Problems | Erdős Problem 1044 — fixed degree
+Erdos40.erdos_40.variants.weaker | Erdős Problems | Erdős Problem 40 — weaker
+Fermat.infinite_fermat_primes | Wikipedia | Open questions about Fermat numbers — infinite fermat primes
+Green37.green_37_lower_bound | Green's 100 Open Problems | Ben Green's Open Problem 37 — green 37 lower bound
+Erdos850.erdos_850 | Erdős Problems | Erdős Problem 850
+OeisA72200.conjecture | OEIS | Smallest factorial containing exactly n 6's
+OeisA262781.conjecture_1 | OEIS | Representations of n as x² + φ(y²) + φ(z²) — conjecture 1
+OeisA237413.conjecture | OEIS | Ways to write n = k + m with pₖ² - 2, pₘ² - 2, and p_(pₘ)² - 2 all prime
+OeisA218656.conjecture_1 | OEIS | Partitions 2n + 1 = x + y with x⁴ + y⁴ prime — conjecture 1
+OeisA116150.conjecture | OEIS | a(n) = ∑_(j=1)ⁿ (3^j + (-2)^j)
+OeisA64313.conjecture | OEIS | Integer part of area of a regular polygon with n sides each of length 1
+OeisA236998.conjecture_3 | OEIS | Number of 0 < k < n/2 such that φ(k)φ(n-k) is a square — conjecture 3
+OeisA228425.conjecture_5 | OEIS | Partitions of n into x + y with x(x+1)/2 + y² prime — conjecture 5
+OeisA160324.conjecture4 | OEIS | Number of ways to express n as sum of square, pentagonal, and hexagonal numbers — conjectu
+Transcendental.pi_pow_pi_pow_pi_transcendental | Wikipedia | Open questions on transcendence of numbers — pi pow pi pow pi transcendental
+OpenQuantumProblem35.ame_11_6_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 11 
+Green97.green_97 | Green's 100 Open Problems | Ben Green's Open Problem 97
+Erdos830.erdos_830.parts.i | Erdős Problems | Erdos Problem 830, Part 1
+DedekindNumber.M_eq | Wikipedia | Dedekind Numbers — M eq
+TuzaConjecture.tuza_conjecture | Wikipedia | Tuza's conjecture
+PartitionParity.parkin_shanks | Papers | Parities of partition numbers — parkin shanks
+Lemoine.lemoine_conjecture_extension | Wikipedia | Lemoine's conjectures — lemoine conjecture extension
+Green85.green_85 | Green's 100 Open Problems | Green's Open Problem 85 — green 85
+FlintCooksonHills.cookson_hills_series_converges | Wikipedia | Convergence of the Flint Hills and Cookson Hills series — cookson hills series converges
+Erdos887.erdos_887.parts.ii | Erdős Problems | Erdős Problem 887 — ii
+Erdos787.erdos_787 | Erdős Problems | Erdős Problem 787
+Erdos611.erdos_611.parts.i | Erdős Problems | Erdős Problem 611 — i
+Erdos413.erdos_413.parts.i | Erdős Problems | Erdős Problem 413 — i
+Erdos234.erdos_234 | Erdős Problems | Erdős Problem 234
+Erdos1109.erdos_1109 | Erdős Problems | Erdős Problem 1109
+DirichletCharacter.distinct_prop_one_hundred | Papers | Simple zeros of the Riemann zeta function on the critical line — distinct prop one hundred
+Arxiv.math.0703548.bass_conjecture_integral_domain | arXiv papers | Bass conjecture for commutative integral domains, in idempotent-matrix form.
+Erdos971.erdos_971 | Erdős Problems | Erdős Problem 971
+Erdos675.erdos_675.parts.i | Erdős Problems | Erdős Problem 675 — i
+Erdos33.erdos_33 | Erdős Problems | Erdős Problem 33
+Erdos1002.erdos_1002 | Erdős Problems | Erdős Problem 1002
+Erdos388.erdos_388 | Erdős Problems | Erdős Problem 388
+Erdos107.erdos_107 | Erdős Problems | Erdős Problem 107
+Erdos52.erdos_52 | Erdős Problems | Erdős Problem 52

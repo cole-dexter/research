@@ -1,0 +1,5 @@
+mo-394762 | statementPR #81421 by mushfique-dgist |  | : (∀ (R U : Type*) [Ring R] [AddCommGroup U] [Module R U] [IsSimpleModule R U] (φ : Module.End (Module.End R U) U) (X : Finset U), ∃ r : R, 
+mo-273037 | statementPR #81605 by yhay81 | Critical relations and the minimum rank of a relation | : ∀ (n : ℕ) (R S : Fin n → Fin n → Prop), Critical R → ProperSub S R → Critical S
+mo-129067 | statementPR #81955 by mushfique-dgist |  | : ∀ (K : Type u) [Field K], (∀ (n k : ℕ+) (A B : Mat K n), rankDist (amplify k A) (amplify k B) = rankDist A B) ∧ (∀ (n : ℕ+) (A : Mat K n),
+oeis-a317745 | statementPR #81432 by Aryan-Poonacha | A317745: Square array T(n,k) (n >= 1, k >= 1) read by antidiagonals: first row and column  | : ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → T n 1 ≠ 0 → T 1 k ≠ 0 → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ T n k = p + q
+mo-495403 | statementPR #81387 by jarrettbranch | A curious irrational series for `π` | : HasSum (fun k : ℕ => ((6 * k * (7 * Real.sqrt 5 + 5) + 5 * Real.sqrt 5 - 1) * (35 * H2 k - 136 * H2 (2 * k)) + 60 * (7 - 3 * Real.sqrt 5) 

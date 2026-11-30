@@ -1,0 +1,6 @@
+oeis-a291712 | statementPR #79443 by SudharsanAnimations | OEIS A291712: earliest sequence with distinct consecutive pairs and parity-alternating rep | : ∀ x y : ℕ, 1 ≤ x → 1 ≤ y → ∃! n : ℕ, 1 ≤ n ∧ a n = x ∧ a (n + 1) = y
+oeis-a002121 | statementPR #79143 by SudharsanAnimations | OEIS A002121: a(n) = -a(n-2) + sum of a(n-p) over primes 3 <= p <= n | : a 303 < 0 ∧ ∀ n : ℕ, 303 < n → 0 ≤ a n
+arxiv-2004.02750 | statementPR #78717 by jarrettbranch | Highly symmetric Hamilton decompositions of even hypercubes | : ∀ n : ℕ, 1 ≤ n → ∃ (u : Fin (2 * n) → Bool) (p : (Q (2 * n)).Walk u u), p.IsHamiltonianCycle ∧ ∃ τ : Fin n → Equiv.Perm (Fin (2 * n)), (∀ 
+oeis-a302659 | statementPR #79512 by romechenko | OEIS A302659: Permutations from alternating digit sums of successive products | : ∀ base : ℕ, 2 ≤ base → ∃ a : ℕ → ℕ, a 0 = 1 ∧ (∀ n, IsLeast {m | Eligible base a n m} (a (n + 1))) ∧ ∀ m : ℕ, 0 < m → ∃! n, a n = m
+mo-58128 | statementPR #79350 by jarrettbranch | Edges minus 4-cliques when every edge lies in a 4-clique | : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ G : SimpleGraph (Fin n), ∀ [DecidableRel G.Adj], (∀ u v, G.Adj u v → ∃ s ∈ G.cliqueFinset 4, 
+mo-376929 | statementPR #79606 by jarrettbranch | The factor-counting sequence | : ∀ m : ℕ, 1 ≤ m → ∃ n, F n = m

@@ -1,0 +1,21 @@
+# RX list 1: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+aist-optimal-komlos-constant | blocking-only-steps: 113472:perturbedmuffin
+arxiv-2112.02854 | blocking-only-steps: 105031:Ciphore
+arxiv-2402.02199 | blocking-only-steps: 122332:Kiyan1929
+arxiv-2602.07331 | blocking-only-steps: 121952:pmaster
+arxiv-2611.13676 | blocking-only-steps: 113439:DevinWatson 123392:Corcholog
+mo-13444 | blocking-only-steps: 115229:KoaOkano
+mo-165093 | blocking-only-steps: 118950:UlteriorAI
+mo-203696 | blocking-only-steps: 121467:UlteriorAI
+mo-262380 | blocking-only-steps: 120088:masmt555
+mo-322491 | blocking-only-steps: 119922:AndrewG179
+mo-360496 | blocking-only-steps: 105218:ptc-prover-bot 105175:ptc-prover-bot
+mo-390388 | blocking-only-steps: 119770:AndrewG179 120236:ehsanmok
+mo-479710 | blocking-only-steps: 118240:dogaozden
+mo-512119 | blocking-only-steps: 113062:UlteriorAI
+mo-75585 | blocking-only-steps: 116297:LordMike 116253:LordMike
+mse-3271457 | blocking-only-steps: 116145:Ciphore
+opg-covering-designs | blocking-only-steps: 115734:Ciphore
+opg-long-rainbow-arithemtic-progressions | blocking-only-steps: 118722:dogaozden
+opg-subgraph-of-large-average-degree-and-large-average-degree | blocking-only-steps: 118761:dogaozden
+wp-ehrhart-s-volume-conjecture | blocking-only-steps: 92738:Jakeybakeypants

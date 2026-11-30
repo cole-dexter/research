@@ -1,0 +1,9 @@
+mo-341856 | statementPR #82629 by mushfique-dgist |  | : (∀ (A : Type*) [NonUnitalCStarAlgebra A] (a b x : A), star a * a = a * star a → star b * b = b * star b → x * a = b * x → x * star a = sta
+mo-374016 | statementPR #82467 by petepp2 | Exponential bound for very weak sunflowers | : ∀ r : ℕ, 3 ≤ r → ∃ C : ℕ, ∀ k : ℕ, ∀ F : Finset (Finset ℕ), (∀ A ∈ F, A.card = k) → (∀ G ⊆ F, G.card = r → Diverse r G) → F.card ≤ C ^ k
+arxiv-2002.10930 | statementPR #82943 by caa1982 | Bi-holes in bipartite graphs whose left degrees are at most two | : ∀ n : ℕ, 1 ≤ n → f n 2 = (n + 1) / 2 - 1
+oeis-a375281 | statementPR #83124 by SudharsanAnimations | OEIS A375281: distinct omega, primorial kernel of adjacent products | : ∀ a : ℕ → ℕ, IsLexEarliest a → (∀ m : ℕ, 1 ≤ m → ∃ i, a i = m) ∧ ∀ i j : ℕ, (a i).Prime → (a j).Prime → a i < a j → i < j
+mo-405962 | statementPR #83654 by marcusbuffett | Generating Hamilton cycles by deleting cycle-cover edges from a complete graph | : ∀ (n : ℕ), 3 ≤ n → ∀ (k : ℕ) (G : ℕ → SimpleGraph (Fin n)) (δ : ℕ → Perm (Fin n)) (e : ℕ → Sym2 (Fin n)), IsMaximalRun k G δ e → ∃ i ≤ k, 
+oeis-a191998 | statementPR #82515 by max-otc | OEIS A191998 | : ∀ n : ℕ, a n = a n
+mo-442730 | statementPR #83068 by t1c1 | The positive semidefinite solutions of X A Xᵀ = B | : ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ), A.PosSemidef → A.det ≠ 0 → B.PosSemidef → B.det ≠ 0 → ∃! X : Matrix (Fin n) (Fin n) ℝ, X.PosSe
+arxiv-2007.02301 | statementPR #82517 by AkiRA-COM-FP |  | : ∀ (F : Type u) [Field F] [Fintype F], 5 ≤ Fintype.card F → (∀ k : ℕ, 0 < k → Summable (fun f : Layer F k => weight F f.val)) ∧ ∀ k : ℕ, 0 
+oeis-a202454 | statementPR #82919 by romechenko | OEIS A202454: Asymptotics for binary arrays with ordered three-bit windows | : ∃ c : ℝ, 0 < c ∧ Filter.Tendsto (fun n : ℕ => (count n : ℝ) / (c * 4 ^ n / Real.sqrt n)) Filter.atTop (nhds 1)

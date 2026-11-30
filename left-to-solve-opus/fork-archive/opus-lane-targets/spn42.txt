@@ -1,0 +1,6 @@
+oeis-a355072 | statementPR #79447 by SudharsanAnimations | OEIS A355072: distinct consecutive sums, products and differences | : ∀ a : ℕ → ℕ, IsSeq a → ∀ m : ℕ, 0 < m → ∃ n : ℕ, a n = m
+oeis-a237671 | statementPR #79147 by SudharsanAnimations | OEIS A237671: Periods of the sorted-digit Fibonacci recurrence in base n | : ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, 0 < p ∧ ∃ N : ℕ, ∀ k : ℕ, N ≤ k → b n (k + p) = b n k
+oeis-a372846 | statementPR #78721 by romechenko | State bound for Zeckendorf multiplication automata | : ∀ n : ℕ, 0 < n → ∃ (s : ℕ) (start : Fin s) (step : Fin s → Bool × Bool → Option (Fin s)) (accepts : Set (Fin s)), (s : ℝ) ≤ 2 * (n : ℝ) ^ 
+oeis-a113918 | statementPR #79547 by gaudinfrederic | A113918: cardinality of the base-n zero-split squaring image | : ∀ b : ℕ, 2 ≤ b → (Reach b).Finite
+oeis-a229289 | statementPR #79432 by SudharsanAnimations | OEIS A229289: primes 2^k m + 1 with k ≤ 2, m odd squarefree, all prime factors of m in the | : ∀ S : Set ℕ, IsTermSet S → S.Infinite
+oeis-a002091 | statementPR #79614 by gaudinfrederic | A002091: records from a strengthened Goldbach conjecture | : ∀ k : ℕ, Odd k → 5 < k → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ k = 2 * p + q

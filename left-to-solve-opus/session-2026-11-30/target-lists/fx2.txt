@@ -1,0 +1,41 @@
+# FX list 2: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos967.erdos_967.variants.two_three_five | Erdős Problems | Erdős Problem 967 — two three five
+Erdos657.erdos_657.variants.higher_dim | Erdős Problems | Erdős Problem 657 — higher dim
+Erdos205.erdos_205.variants.odd_counterexamples | Erdős Problems | Erdős Problem 205 — odd counterexamples
+ThabitNumber.infinitely_many_thabit_primes | Wikipedia | Thabit numbers and Thabit primes — infinitely many thabit primes
+Constant14.c14_le_20 | Optimization Constants | Tao's Optimization Constant 14 / Smallest n for which the value of BB(n) is undecidable — 
+CatchUp.value_of_even_mul_succ_self_div_two | Papers | The Catch-Up game and conjecture
+OeisA945.every_prime_occurs | OEIS | Euclid-Mullin sequence
+OeisA51903.conjecture1 | OEIS | Maximum exponent in the prime factorization of n
+OeisA245211.conjecture | OEIS | Sum of d · τ(d) over proper divisors d of n
+OeisA231577.conjecture | OEIS | Ways to write n = x + y with 2^x + y(y+1)/2 prime
+OeisA191004.conjecture_1 | OEIS | Representations of n = p + q + (n mod 2)q with Jacobi symbol constraints — conjecture 1
+OeisA108301.conjecture | OEIS | Digital sum of the Fermat number 2^(2ⁿ) + 1
+OeisA262781.conjecture_3 | OEIS | Representations of n as x² + φ(y²) + φ(z²) — conjecture 3
+OeisA233544.conjecture_3 | OEIS | Representations n = k² + m (0 < k² ≤ m) with σ(k²) + φ(m) prime — conjecture 3
+OeisA218656.conjecture_3 | OEIS | Partitions 2n + 1 = x + y with x⁴ + y⁴ prime — conjecture 3
+OeisA105210.conjecture_disjoint_starting_values | OEIS | Conjectures associated with A105210 — conjecture disjoint starting values
+Selfridge.selfridge_seq_conjecture | Wikipedia | Selfridge's conjectures
+LatinSquare.molsOrder12 | Papers | Conjectures about Latin Squares — molsOrder12
+Green14.W_3_26_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 26 eq
+Erdos17.erdos_17 | Erdős Problems | Erdős Problem 17.
+Arxiv.2501.03234.conjecture_1_1 | arXiv papers | Conjecture 1.1
+SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture | Wikipedia | Sierpiński's 5 / n Conjecture
+Mersenne.new_mersenne_conjecture | Wikipedia | Conjectures about Mersenne primes — new mersenne conjecture
+HyperperfectNumber.mccranie_odd_hyperperfect_conjecture | Wikipedia | Hyperperfect numbers — mccranie odd hyperperfect conjecture
+Green39.green_39 | Green's 100 Open Problems | Green's Open Problem 39
+Erdos954.erdos_954 | Erdős Problems | Erdős Problem 954
+Erdos839.erdos_839.parts.i | Erdős Problems | Erdős Problem 839 — i
+Erdos681.erdos_681 | Erdős Problems | Erdős problem 681.
+Erdos479.erdos_479 | Erdős Problems | Erdős Problem 479
+Erdos329.erdos_329 | Erdős Problems | Erdős Problem 329.
+Erdos1206.erdos_1206.parts.i | Erdős Problems | Erdős Problem 1206 — i
+Erdos1066.erdos_1066 | Erdős Problems | Erdős Problem 1066
+Bunyakovsky.bunyakovsky_conjecture | Wikipedia | Bunyakovsky conjecture
+AlgebraicGeometry.Scheme.harthshorne_conjecture | Papers | AlgebraicGeometry
+Erdos854.erdos_854.parts.ii | Erdős Problems | Erdős Problem 854 — ii
+Erdos461.erdos_461 | Erdős Problems | Erdős Problem 461
+Erdos1194.erdos_1194 | Erdős Problems | Erdős Problem 1194
+Erdos979.erdos_979 | Erdős Problems | Erdős Problem 979
+Arxiv.2406.10319.pittel_hyperbola_threshold | arXiv papers | Pittel's stable-matching hyperbola threshold conjecture
+Erdos595.erdos_595 | Erdős Problems | Erdős Problem 595 ($250)

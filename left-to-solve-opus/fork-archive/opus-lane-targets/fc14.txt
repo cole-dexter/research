@@ -1,0 +1,5 @@
+Green97.green_97.variants.toroidal
+Erdos1003.erdos_1003.variants.Icc
+Erdos1032.erdos_1032.variants.five
+Erdos1066.erdos_1066.variants.higher_dim
+Erdos1074.erdos_1074.variants.EHSNumbers_one

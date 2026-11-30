@@ -1,0 +1,5 @@
+KaplanskyUInvariant.u_invariant_values.variants.fifteen
+KaplanskyUInvariant.u_invariant_values.variants.odd
+KaplanskyUInvariant.u_invariant_values.variants.thirteen
+Kurepa.kurepa_conjecture.variants.gcd
+Green39.green_39.variant_theta

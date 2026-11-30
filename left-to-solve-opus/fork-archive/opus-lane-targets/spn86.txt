@@ -1,0 +1,5 @@
+mo-199402 | statementPR #81454 by Genbox | Sum of perfect powers divided by n(n+1)(2n+1) | : ∀ n : ℕ, 1 ≤ n → A 1 n = 1 / 6 ∧ A 2 n = (3 * (n : ℚ) ^ 2 + 3 * n - 1) / 30 ∧ A 3 n = (3 * (n : ℚ) ^ 4 + 6 * n ^ 3 - 3 * n + 1) / 42 ∧ A 4
+mo-55024 | statementPR #81860 by joaonevess |  | : ∀ (G : Type) [Group G] [Finite G] (p n : ℕ), p.Prime → 1 < n → Nat.card G = p ^ n → ∀ P : Subgroup (MulAut G), IsPGroup p P → ∃ H : ℕ → Su
+oeis-a342401 | statementPR #82096 by gaudinfrederic | A342401: record-setters for the number of distinct sums of distinct | : {k : ℕ | 1 ≤ k ∧ rec_ k} = {k : ℕ | han k ∧ k ≠ 3 ∧ k ≠ 10}
+mo-320517 | statementPR #81952 by Genbox | Leyland numbers that are squares | : (6 ^ 2 + 2 ^ 6 = 10 ^ 2) ∧ ∀ x y : ℕ, 2 ≤ y → y < x → x ≤ 40 → IsSquare (x ^ y + y ^ x) → x = 6 ∧ y = 2
+mse-1054560 | statementPR #81842 by Aryan-Poonacha | Dickson's (and Bunyakovsky's) conjecture with compositeness constraints | : (ordinary dicksonFamily ↔ withComposites dicksonFamily linearForm) ∧ (ordinary bunyakovskyFamily ↔ withComposites bunyakovskyFamily growin

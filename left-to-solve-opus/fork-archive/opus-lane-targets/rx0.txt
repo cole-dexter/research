@@ -1,0 +1,22 @@
+# RX list 0: 21 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+aist-border-rank-3x3-matrix-multiplication | blocking-only-steps: 115511:Ciphore
+arxiv-2110.02175 | blocking-only-steps: 114330:LordMike 115051:LordMike 114449:LordMike
+arxiv-2402.01471 | blocking-only-steps: 113715:DevinWatson
+arxiv-2601.07750 | blocking-only-steps: 113531:DevinWatson
+arxiv-2611.07082 | blocking-only-steps: 114315:DevinWatson
+mo-134257 | blocking-only-steps: 117276:UlteriorAI
+mo-152689 | blocking-only-steps: 122897:UlteriorAI
+mo-199861 | blocking-only-steps: 110525:UlteriorAI
+mo-258197 | blocking-only-steps: 122705:richardhazinski-create
+mo-319036 | blocking-only-steps: 112032:UlteriorAI
+mo-352195 | blocking-only-steps: 116748:dogaozden 118297:IgorReszczynski
+mo-388795 | blocking-only-steps: 123646:AGent707042
+mo-479419 | blocking-only-steps: 117257:DevinWatson
+mo-511761 | blocking-only-steps: 113369:perturbedmuffin 118903:IgorReszczynski
+mo-74932 | blocking-only-steps: 120164:AndrewG179
+mse-3198101 | blocking-only-steps: 117875:kelanok
+opg-concavity-of-van-der-waerden-numbers | blocking-only-steps: 110584:ehsanmok 110154:shunendo181-boop
+opg-kriesells-conjecture | blocking-only-steps: 115748:DevinWatson
+opg-strong-colorability | blocking-only-steps: 115427:DevinWatson
+wp-earth-moon-problem | blocking-only-steps: 98205:Ciphore 100397:Jakeybakeypants
+wpc-sha-finite | blocking-only-steps: 117282:samuelkahessay

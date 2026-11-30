@@ -1,0 +1,5 @@
+mo-203728 | statementPR #81131 by Genbox | Expected number of left-to-right minima of a random permutation is the harmonic number | : ∀ n : ℕ, 1 ≤ n → n ≤ 5 → (∑ σ : Equiv.Perm (Fin n), (lrm σ : ℚ)) = (n.factorial : ℚ) * ∑ k ∈ Finset.range n, (1 : ℚ) / (k + 1)
+oeis-a272904 | statementPR #81646 by SudharsanAnimations | OEIS A272904: positions of n in the Fibonacci-products fractal sequence (column 1) | : ∀ n : ℕ, 1 ≤ n → (col1 n : ℤ) = b n
+oeis-a341037 | statementPR #82027 by SudharsanAnimations | OEIS A341037: remainders of concat(a(n), a(n+1)) mod (a(n) + a(n+1)) rebuild the sequence | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a234516 | statementPR #81628 by SudharsanAnimations | OEIS A234516: composite numbers sorted by decreasing alpha-deviation from primality | : ∀ m n : ℕ, 2 ≤ m → ¬ m.Prime → 2 ≤ n → ¬ n.Prime → m ≠ n → alpha m ≠ alpha n
+mo-154167 | statementPR #81586 by joaonevess | Quantile convergence | : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → ℕ → Ω → ℝ), (∀ n i, Measurable (X n i)) → ∀ (μ : Measur

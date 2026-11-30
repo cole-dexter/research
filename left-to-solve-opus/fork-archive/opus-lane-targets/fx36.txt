@@ -1,0 +1,40 @@
+# FX list 36: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos820.erdos_820.variants.log_log_exponent | Erdős Problems | Erdős Problem 820 — log log exponent
+Erdos1056.erdos_1056.variants.noll_simmons | Erdős Problems | Erdős Problem 1056 — noll simmons
+WieferichPrime.infinite_isWieferichPrime | Wikipedia | Wieferich primes — infinite isWieferichPrime
+Constant7b.c7b_upper_bound_improved | Optimization Constants | Tao's Optimization Constant 7b / The Irrationality Measure of Γ(1/4) — c7b upper bound imp
+EllipticCurveRank.RatEllipticCurve.twentyone_le_rank_height_count_asymptotic | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — twentyone le rank height count as
+Erdos23.erdos_23 | Erdős Problems | Erdős Problem 23 — erdos 23
+OeisA63880.mod_216_of_a | OEIS | Conjectures associated with A063880 — mod 216 of a
+OeisA250131.conjecture_2 | OEIS | Odd part of the digital sum of 3ⁿ divided by the maximal power of 3 — conjecture 2
+OeisA232194.conjecture_2 | OEIS | Ways to write n = x + y with nx + y and ny - x both prime — conjecture 2
+OeisA196698.conjecture_2 | OEIS | Primes of the form 3ⁿ ± 3ᵏ ± 1 — conjecture 2
+OeisA109905.conjecture | OEIS | Conjectures associated with A109905
+OeisA262824.conjecture_5 | OEIS | Sums of a square and three weighted cubes — conjecture 5
+OeisA233864.conjecture_2 | OEIS | Values m = σ(k) (0 < m < 2n) with 2n - 1 - m and 2n - 1 + m prime — conjecture 2
+OeisA219023.conjecture_4 | OEIS | Primes p < n with n² - n + p and n² + n - p prime — conjecture 4
+OeisA113609.conjecture | OEIS | Number of prime powers q<=n such that also q+2 is a prime power
+SnakeInBox.snake_dim_nine | Wikipedia | Snake in the box — snake dim nine
+LychrelNumbers.isLychrel10_196 | Wikipedia | Lychrel numbers in base 10
+Green25.green_25 | Green's 100 Open Problems | Green's Open Problem 25
+Erdos430.erdos_430 | Erdős Problems | Erdős Problem 430
+BetrothedNumbers.same_parity_betrothed | Wikipedia | Same parity betrothed numbers conjecture.
+SparseRuler.wichmann_conjecture | Wikipedia | Wichmann's conjecture on optimal rulers.
+MoserWorm.mosers_worm_problem | Wikipedia | Moser's Worm Problem
+Jacobson.jacobson_conjecture | Wikipedia | Jacobson Conjecture
+Green50.green_50 | Green's 100 Open Problems | Ben Green's Open Problem 50
+Erdos972.erdos_972 | Erdős Problems | Erdős problem 972.
+Erdos853.erdos_853.parts.i | Erdős Problems | Erdős Problem 853 — i
+Erdos706.erdos_706 | Erdős Problems | Erdős Problem 706
+Erdos508.HadwigerNelsonProblem | Erdős Problems | Erdős Problem 508 — HadwigerNelsonProblem
+Erdos361.erdos_361 | Erdős Problems | Erdős Problem 361
+Erdos148.erdos_148 | Erdős Problems | Erdős Problem 148
+Erdos1074.erdos_1074.parts.ii | Erdős Problems | Erdős Problem 1074 — ii
+Catalan.pillais_conjecture | Wikipedia | Catalan's conjecture and related Diophantine equations
+AndrewsCurtis.andrews_curtis_conjecture | Wikipedia | The Andrews-Curtis conjecture.
+Erdos881.erdos_881 | Erdős Problems | Erdős Problem 881
+Erdos539.erdos_539 | Erdős Problems | Erdős Problem 539
+Erdos1210.erdos_1210 | Erdős Problems | Erdős Problem 1210
+Arxiv.2606.03696.bondy_conjecture | arXiv papers | Conjecture 1 (Bondy, 1980).
+Erdos1062.erdos_1062.parts.ii | Erdős Problems | Erdős Problem 1062 — ii
+Erdos101.erdos_101 | Erdős Problems | Erdős Problem 101

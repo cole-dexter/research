@@ -1,0 +1,6 @@
+mo-335577 | statementPR #78445 by jarrettbranch | An "amicable" pair of finite groups of opposite parity | : ∃ (H K : Type) (_ : Group H) (_ : Group K), Finite H ∧ Finite K ∧ Even (Nat.card H) ∧ Odd (Nat.card K) ∧ σ H = Nat.card H + Nat.card K ∧ σ
+oeis-a166549 | statementPR #77705 by mradon1337 | OEIS A166549: halving steps of Collatz trajectories of odd numbers | : ∀ n K : ℕ, 1 ≤ n → collatz^[K] (2 * n - 1) = 1 → (∀ j < K, collatz^[j] (2 * n - 1) ≠ 1) → halvings (2 * n - 1) K = Nat.clog 2 ((2 * n - 1)
+oeis-a304174 | statementPR #77369 by SudharsanAnimations | OEIS A304174: the conjectured maximal residue 2^61/(3^32*993) in the Collatz 3x+1 problem | : ∀ n k : ℕ, 1 ≤ n → T^[k] n = 1 → (∀ j < k, T^[j] n ≠ 1) → (2 : ℚ) ^ halvings n k / ((3 : ℚ) ^ (k - halvings n k) * n) ≤ (2 : ℚ) ^ 61 / ((3
+oeis-a336089 | statementPR #77646 by SudharsanAnimations | OEIS A336089: k with L(H(k,1)^2) = 2 L(H(k,1)) for continued-fraction lengths of harmonic  | : Set.Infinite {k : ℕ | 1 ≤ k ∧ L (H k 1 ^ 2) = 2 * L (H k 1)}
+mo-195995 | statementPR #76552 by petepp2 | Word complexity of primes mod 4 | : ∀ n : ℕ, ∀ b : Fin n → Bool, ∃ k : ℕ, ∀ i : Fin n, (oddPrime (k + i) % 4 = 3 ↔ b i = true)
+mo-429783 | statementPR #77833 by jarrettbranch | How often is the sum of primes up to √n equal to π(n)? | : Tendsto (fun n : ℕ => (tau n : ℝ) / n) atTop (𝓝 0)

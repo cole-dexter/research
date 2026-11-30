@@ -1,0 +1,5 @@
+Green68.green_68.variants.bounded_intersection
+Erdos1095.erdos_1095.variants.log_equivalent
+Erdos1095.erdos_1095.variants.lower_conjecture
+Erdos11.erdos_11.variants.all_odd
+Erdos11.erdos_11.variants.not_four_dvd

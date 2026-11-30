@@ -1,0 +1,5 @@
+Green100.green_100.variants.higman_isSofic
+Green24.variants.conjecture
+Green40.green_40.variants.all_n
+Green40.green_40.variants.arbitrary_subsets
+Green64.green_64.variants.p_sub_one

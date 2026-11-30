@@ -1,0 +1,40 @@
+# FX list 37: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos739.erdos_739.variants.gch | Erdős Problems | Erdős Problem 739 — gch
+Erdos963.erdos_963.variants.positive | Erdős Problems | Erdős Problem 963 — positive
+WallSunSun.infinite_isWallSunSunPrime | Wikipedia | Infinitude of Wall–Sun–Sun primes — infinite isWallSunSunPrime
+Constant7b.c7b_lower_bound_improved | Optimization Constants | Tao's Optimization Constant 7b / The Irrationality Measure of Γ(1/4) — c7b lower bound imp
+CunninghamChain.infinitely_many_secondKind_chains | arXiv papers | Cunningham chains — Jones's conjecture — infinitely many secondKind chains
+Erdos1020.erdos_1020 | Erdős Problems | Erdős Problem 1020
+OeisA56777.comesFromPrimeQuadruple_of_a | OEIS | Divisibility of 2ⁿ + 1 by n
+OeisA250131.conjecture_1 | OEIS | Odd part of the digital sum of 3ⁿ divided by the maximal power of 3 — conjecture 1
+OeisA232194.conjecture_1 | OEIS | Ways to write n = x + y with nx + y and ny - x both prime — conjecture 1
+OeisA196698.conjecture_1 | OEIS | Primes of the form 3ⁿ ± 3ᵏ ± 1 — conjecture 1
+OeisA109845.conjecture | OEIS | Conjectures associated with A109845
+OeisA262824.conjecture_4 | OEIS | Sums of a square and three weighted cubes — conjecture 4
+OeisA233566.conjecture_2 | OEIS | Number of primes p < n such that p φ(n - p) - 1 is also prime — conjecture 2
+OeisA219023.conjecture_3 | OEIS | Primes p < n with n² - n + p and n² + n - p prime — conjecture 3
+OeisA113213.conjecture | OEIS | Smallest number m such that 2ⁿ - m and 2ⁿ + m are primes
+SmarandacheWellinPrime.conjecture | Other | Smarandache–Wellin primes
+LehmerTotient.lehmer_totient | Wikipedia | Lehmer's totient problem
+Green24.green_24 | Green's 100 Open Problems | Green's Open Problem 24
+Erdos295.erdos_295 | Erdős Problems | Erdős Problem 295 — erdos 295
+BealConjecture.beal_conjecture | Wikipedia | Beal conjecture
+SkewesNumber.skewes_number | Wikipedia | Skewes's Number and Sign Changes of π(x) - li(x) — skewes number
+MoserWorm.convex_mosers_worm_problem | Wikipedia | Convex Moser's Worm Problem
+IrvingLeather.irving_leather_growth_rate | Papers | The Irving–Leather conjecture on stable matchings — irving leather growth rate
+Green5.green_5 | Green's 100 Open Problems | Ben Green's Open Problem 5
+Erdos969.erdos_969 | Erdős Problems | Erdős Problem 969
+Erdos85.erdos_85 | Erdős Problems | Erdős Problem 85
+Erdos70.erdos_70 | Erdős Problems | Erdős Problem 70
+Erdos5.erdos_5 | Erdős Problems | Erdős Problem 5
+Erdos359.erdos_359.parts.ii | Erdős Problems | Erdős Problem 359 — ii
+Erdos145.erdos_145 | Erdős Problems | Erdős Problem 145
+Erdos1074.erdos_1074.parts.i | Erdős Problems | Erdős Problem 1074 — i
+CasasAlvero.casas_alvero_conjecture | Papers | Casas-Alvero Conjecture
+AlgebraicNormality.irrational_algebraic_normal_in_some_base | Wikipedia | Normality of Irrational Algebraic Numbers — irrational algebraic normal in some base
+Erdos878.erdos_878.parts.vi | Erdős Problems | Erdős Problem 878 — vi
+Erdos535.erdos_535 | Erdős Problems | Erdős Problem 535
+Erdos1209.erdos_1209.parts.iii.d | Erdős Problems | Erdős Problem 1209
+AgrawalConjecture.agrawal_conjecture | Wikipedia | Agrawal's Primality Conjecture.
+Erdos1013.erdos_1013.parts.ii | Erdős Problems | Erdős Problem 1013 — ii
+Erdos99.erdos_99 | Erdős Problems | Erdős Problem 99

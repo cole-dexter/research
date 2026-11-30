@@ -1,0 +1,4 @@
+mo-406682 | statementPR #84165 by Genbox | Curves through the midpoints of n points: the case n = 4 | : ∀ p : Fin 4 → ℝ × ℝ, ∃ c : Fin 6 → ℝ, c ≠ 0 ∧ ∀ i j : Fin 4, i < j → conicVal c (((p i).1 + (p j).1) / 2) (((p i).2 + (p j).2) / 2) = 0
+mo-185983 | statementPR #84622 by joaonevess | Equivalence of discrete Sobolev norms | : ∀ d : ℕ, 2 ≤ d → ∀ B : ℝ, ∃ C : ℝ, 0 < C ∧ ∀ f : Lattice d → ℝ, fullEnergy f < ⊤ → sSup (Set.range fun x => |f x|) = B → fullEnergy f ≤ EN
+mse-4157573 | statementPR #84637 by Genbox | A congruence for the difference in Euler's form | (m p : ℤ) (k : ℕ) (hm : m % 2 = 1) (hp : p % 4 = 1) : (m^2 - p^k) % 4 = 0 ∧ m^2 - p^k ≠ 6
+mo-327308 | statementPR #84238 by marcusbuffett | Real analytic function of one variable with given set of values | : ¬ ∀ (x y : ℕ → ℝ), StrictMono x → StrictMono y → BddAbove (Set.range x) → BddAbove (Set.range y) → (∃ L : ℝ, 0 < L ∧ Filter.Tendsto (fun n

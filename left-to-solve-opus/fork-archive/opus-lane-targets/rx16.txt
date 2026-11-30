@@ -1,0 +1,21 @@
+# RX list 16: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2001.10246 | blocking-only-steps: 112985:DevinWatson 117758:Corcholog
+arxiv-2303.09513 | blocking-only-steps: 125449:Corcholog
+arxiv-2502.17274 | blocking-only-steps: 110792:thatoneguy006
+arxiv-2608.03281 | blocking-only-steps: 115556:Ciphore
+mo-100816 | blocking-only-steps: 118283:dogaozden
+mo-145144 | blocking-only-steps: 122708:baenregod
+mo-193603 | blocking-only-steps: 115590:UlteriorAI
+mo-212361 | blocking-only-steps: 116671:dogaozden 118261:IgorReszczynski
+mo-301662 | blocking-only-steps: 124411:xyzzyy
+mo-336352 | blocking-only-steps: 104829:ptc-prover-bot 104861:ptc-prover-bot
+mo-376777 | blocking-only-steps: 106262:Ciphore
+mo-452005 | blocking-only-steps: 112264:UlteriorAI 112264:UlteriorAI
+mo-498167 | blocking-only-steps: 92554:Ico-NLE
+mo-515472 | blocking-only-steps: 115214:KoaOkano
+mse-158293 | blocking-only-steps: 116158:perturbedmuffin
+mse-5150791 | blocking-only-steps: 117950:LordMike 117911:LordMike
+opg-fractional-hadwiger | blocking-only-steps: 119520:dogaozden
+opg-random-stable-roommates | blocking-only-steps: 113897:dogaozden 113809:dogaozden
+opg-waring-rank-of-determinant | blocking-only-steps: 99502:Ciphore
+wp-uniqueness-conjecture-for-markov-numbers | blocking-only-steps: 89518:Jakeybakeypants

@@ -1,0 +1,40 @@
+# FX list 31: 39 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+LamLitt.lam_litt.variants.omega_integrality_implies_algebraicity | Litt's Problems | Lam--Litt conjecture — omega integrality implies algebraicity
+Erdos386.erdos_386.variants.two | Erdős Problems | Erdős Problem 386 — two
+OeisA167918.conjecture_infinite | OEIS | Smallest index k > n such that (pₖ+pₖ₊₁)/(pₙ+pₙ₊₁) is an integer ≥ 2 — conjecture infinite
+Dickson.infinite_safe_primes | Wikipedia | The infinitude of Sophie Germain primes
+Erdos368.erdos_368.lower_bound | Erdős Problems | Erdős Problem 368 — lower bound
+Erdos617.erdos_617 | Erdős Problems | Erdős Problem 617
+OeisA69004.conjecture1 | OEIS | Number of times n² + s² is prime for positive integers s < n
+OeisA261307.conjecture | OEIS | Prime values in recurrence a(n+1) = /a(n) - gcd(a(n), 7n+6)/
+OeisA234246.conjecture_1 | OEIS | Number of integers 0 < k < n such that k φ(n - k) + 1 is a square — conjecture 1
+OeisA212844.conjecture | OEIS | Remainder of 2ⁿ⁺² modulo n
+OeisA111114.conjecture | OEIS | Integer part of prime(n)/π(n)
+OeisA38098.conjecture1 | OEIS | Number of primes < n³ — conjecture1
+OeisA234246.conjecture_6 | OEIS | Number of integers 0 < k < n such that k φ(n - k) + 1 is a square — conjecture 6
+OeisA219838.conjecture_3 | OEIS | Partitions of n into x + y with (xy)² + xy + 1 prime — conjecture 3
+OeisA1157.conjecture | OEIS | Sum of squares of divisors of n
+Taxicab.taxicab_for_5_2_n | Wikipedia | Taxicab numbers — taxicab for 5 2 n
+Mandelbrot.volume_frontier_mandelbrotSet_eq_zero | Wikipedia | Conjectures about the Mandelbrot and Multibrot sets — volume frontier mandelbrotSet eq zer
+Green43.green_43 | Green's 100 Open Problems | Ben Green's Open Problem 43
+Erdos567.erdos_567.parts.i | Erdős Problems | Erdős Problem 567 (Q3)
+BusyBeaver.BB_6 | Wikipedia | Busy Beaver — BB 6
+SternPrime.isSternPrime_iff | Wikipedia | Stern Primes — isSternPrime iff
+OpenQuantumProblem13.mutuallyUnbiasedBases_dim12 | Open Quantum Problems | Open Quantum Problem 13: Mutually unbiased bases — mutuallyUnbiasedBases dim12
+Kourovka.8.8.kourovka_8_8b | Kourovka Notebook | Conjecture 8.8 — kourovka 8 8b
+Green61.green_61 | Green's 100 Open Problems | Ben Green's Open Problem 61
+ErdosMoser.erdos_moser_conjecture | Wikipedia | The Erdős–Moser equation
+Erdos864.erdos_864 | Erdős Problems | Erdős Problem 864
+Erdos761.erdos_761.parts.i | Erdős Problems | Erdős Problem 761 — i
+Erdos544.erdos_544.parts.ii | Erdős Problems | Erdős Problem 544 — ii
+Erdos382.erdos_382.parts.ii | Erdős Problems | Erdős Problem 382 — ii
+Erdos162.erdos_162 | Erdős Problems | Erdős Problem 162
+Erdos1093.erdos_1093.parts.i | Erdős Problems | Erdős Problem 1093 — i
+ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture | Wikipedia | Alaoglu–Erdős Rational Prime-Powers Conjecture
+Arxiv.1601.03081.crystals_components_unique | arXiv papers | Unique Crystal Components
+Erdos911.erdos_911 | Erdős Problems | Erdős Problem 911
+Erdos60.erdos_60 | Erdős Problems | Erdős Problem 60
+Erdos251.erdos_251 | Erdős Problems | Erdős Problem 251
+BeaverMathOlympiad.beaver_math_olympiad_problem_1 | Other | Beaver Math Olympiad (BMO) — beaver math olympiad problem 1
+Erdos203.erdos_203 | Erdős Problems | Erdős Problem 203
+Erdos241.erdos_241 | Erdős Problems | Erdős Problem 241

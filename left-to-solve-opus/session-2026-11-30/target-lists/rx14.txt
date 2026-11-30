@@ -1,0 +1,21 @@
+# RX list 14: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2001.06995 | blocking-only-steps: 112817:DevinWatson
+arxiv-2303.02832 | blocking-only-steps: 117425:OriRune
+arxiv-2409.16778 | blocking-only-steps: 112082:Corcholog
+arxiv-2607.23004 | blocking-only-steps: 116389:LordMike 116506:LordMike
+erdos-589 | blocking-only-steps: 118280:dogaozden
+mo-145084 | blocking-only-steps: 126061:UlteriorAI
+mo-188826 | blocking-only-steps: 126081:UlteriorAI
+mo-21125 | blocking-only-steps: 124386:UlteriorAI
+mo-300118 | blocking-only-steps: 125815:OriRune
+mo-334687 | blocking-only-steps: 120052:ehsanmok 119997:JinhyeokYun
+mo-375295 | blocking-only-steps: 119468:e-zl
+mo-450771 | blocking-only-steps: 123323:advancedsuperintelligence
+mo-496788 | blocking-only-steps: 113628:DevinWatson
+mo-515444 | blocking-only-steps: 112415:masmt555 112415:masmt555
+mse-1464339 | blocking-only-steps: 121773:LordMike 121691:LordMike
+mse-5142361 | blocking-only-steps: 114924:KoaOkano
+opg-forcing-a-k-6-minor | blocking-only-steps: 115807:Ciphore
+opg-quartic-rationally-derived-polynomials | blocking-only-steps: 116820:DevinWatson
+opg-unsolvability-of-word-problem-for-2-knot-complements | blocking-only-steps: 123885:perturbedmuffin
+wp-selberg-s-orthogonality-conjecture | blocking-only-steps: 116083:Ciphore

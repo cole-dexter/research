@@ -1,0 +1,5 @@
+mo-223548 | statementPR #81457 by marcusbuffett | Graphs with a coloring that majorizes all other colorings | : ∀ (m : ℕ) (V : Fin m → Type) [∀ i, Fintype (V i)], ∃ κ : ((i : Fin m) × V i) → ℕ, IsProperColoring (SimpleGraph.completeMultipartiteGraph 
+mo-303514 | statementPR #81867 by Genbox | Sun's curious identity (finite check) | : ∀ m : ℕ, m < 8 → ∀ x : ℕ, x < 15 → ∀ y : ℕ, y < 15 → ((x : ℤ) + m + 1) * (∑ i ∈ Finset.range (m + 1), (-1 : ℤ) ^ i * ((x + y + i).choose (
+oeis-a326929 | statementPR #82099 by gaudinfrederic | A326929: numbers whose divisors and arithmetic mean of divisors are | : ∀ t : ℕ, 10 < t → spec t → ∃ a : ℕ, inA a ∧ (t = (4 * 10 ^ a - 7) / 3 ∨ t = (8 * 10 ^ a - 14) / 3)
+mo-321324 | statementPR #81972 by Genbox | A binomial-Stirling sum equal to n^n | : ∀ n : ℕ, 1 ≤ n → ∑ k ∈ Finset.Icc 1 n, n.choose k * (k.factorial * Nat.stirlingSecond n k) = n ^ n
+oeis-a151987 | statementPR #81956 by romechenko | OEIS A151987: Asymptotic count of legal glass-worm configurations | : Filter.Tendsto (fun n : ℕ => (count n : ℝ) / (((n : ℝ) + 1) ^ (n + 1) / Real.exp n)) Filter.atTop (nhds 1)

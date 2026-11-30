@@ -1,0 +1,41 @@
+# FX list 3: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos967.erdos_967.variants.finite | Erdős Problems | Erdős Problem 967 — finite
+Erdos655.erdos_655.variants.general_position | Erdős Problems | Erdős Problem 655 — general position
+Erdos951.erdos_951.variants.beurling | Erdős Problems | Erdős Problem 951 — beurling
+SternPrime.stern_primes_finite | Wikipedia | Stern Primes — stern primes finite
+Arxiv.1609.08688.maximalLength_le_strong | arXiv papers | The length of an s-increasing sequence of r-tuples — maximalLength le strong
+ButsonHadamardMatrix.butson_hadamard_fourth_roots_conjecture | Wikipedia | Complex Hadamard conjecture for fourth roots of unity
+OeisA93818.conjecture | OEIS | gcd(numerator(Hₙ), n!)
+OeisA5132.conjecture | OEIS | Recamán's sequence
+OeisA24356.conjecture | OEIS | Determinant of Hankel matrix of the first 2n-1 prime numbers
+OeisA231201.conjecture | OEIS | Sum of two numbers with prime conditions
+OeisA189409.conjecture_2 | OEIS | Primorial squared plus one — conjecture 2
+OeisA108129.conjecture | OEIS | Riesel Problem
+OeisA262403.conjecture_3 | OEIS | Additive decompositions of π(T(n)) — conjecture 3
+OeisA233544.conjecture_2 | OEIS | Representations n = k² + m (0 < k² ≤ m) with σ(k²) + φ(m) prime — conjecture 2
+OeisA218656.conjecture_2 | OEIS | Partitions 2n + 1 = x + y with x⁴ + y⁴ prime — conjecture 2
+OeisA105210.conjecture | OEIS | Conjectures associated with A105210
+Selfridge.selfridge_conjecture | Wikipedia | PSW conjecture
+LatinSquare.molsExistenceProblem | Papers | Conjectures about Latin Squares — molsExistenceProblem
+Green14.W_3_25_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 25 eq
+Erdos1203.erdos_1203 | Erdős Problems | Erdős Problem 1203
+Arxiv.1207.5099.conjecture | arXiv papers | Conway's subprime Fibonacci sequences
+SerreUniformity.serre_uniformity | Papers | Serre's uniformity question over ℚ
+MaximalPrimeGap.shanks_maximal_prime_gap_conjecture | Wikipedia | Shanks's asymptotic conjecture for maximal prime gaps — shanks maximal prime gap conjectur
+Homogeneous.monolithicSpace_exists_nhds_generated_countable | Papers | Conjectures around homogeneous topological spaces — monolithicSpace exists nhds generated 
+Green37.green_37_theta | Green's 100 Open Problems | Ben Green's Open Problem 37 — green 37 theta
+Erdos950.erdos_950.parts.iii | Erdős Problems | Erdős Problem 950 — iii
+Erdos838.erdos_838.parts.ii | Erdős Problems | Erdős Problem 838 — ii
+Erdos680.erdos_680.parts.ii | Erdős Problems | Erdős Problem 680 — ii
+Erdos472.erdos_472 | Erdős Problems | Erdős Problem 472
+Erdos325.erdos_325 | Erdős Problems | Erdős Problem 325
+Erdos1204.erdos_1204.parts.ii | Erdős Problems | Erdős Problem 1204 — ii
+Erdos1065.erdos_1065.parts.ii | Erdős Problems | Erdős Problem 1065 — ii
+Bugeaud61.problem_10_61 | Books | Bugeaud Collection of Conjectures and Open Questions: Pisot orbits on the Cantor set
+ABC.abc | Wikipedia | abc conjecture
+Erdos854.erdos_854.parts.i | Erdős Problems | Erdős Problem 854 — i
+Erdos456.erdos_456.parts.ii | Erdős Problems | Erdős Problem 456 — ii
+Erdos1189.erdos_1189.parts.i | Erdős Problems | Erdős Problem 1189 — i
+Erdos942.erdos_942 | Erdős Problems | Erdős Problem 942
+Erdos963.erdos_963.parts.ii | Erdős Problems | Erdős Problem 963 — ii
+Erdos50.erdos_50 | Erdős Problems | Erdős Problem 50 — erdos 50

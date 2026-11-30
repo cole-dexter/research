@@ -1,0 +1,4 @@
+oeis-a194091 | statementPR #84282 by max-otc | OEIS A194091 | : a 1 = 1 ∧ a 2 = 1 ∧ a 3 = 3
+mo-358119 | statementPR #84510 by zarnab222-dev | Admissible tuples with a given last element | : ((Finset.range 7).powerset.filter (fun S => 0 ∈ S ∧ 6 ∈ S ∧ Adm S)).card = 3 ∧ ((Finset.range 9).powerset.filter (fun S => 0 ∈ S ∧ 8 ∈ S ∧
+mo-277361 | statementPR #84573 by marcusbuffett | Torsion in a quadratic field modulo the rationals | : ∀ (E : Type) [Field E] [NumberField E], Module.finrank ℚ E = 2 → Finite (CommGroup.torsion (Eˣ ⧸ (Units.map (algebraMap ℚ E).toMonoidHom).
+mo-413150 | statementPR #84788 by marcusbuffett | Proving an optimization problem from continuous input to binary is optimal | : ¬ ∀ f : ℝ → ℝ → ℝ → ℝ, Measurable (fun p : ℝ × ℝ × ℝ => f p.1 p.2.1 p.2.2) → (∀ x y z, f x y z = 1 ∨ f x y z = -1) → (∀ x y z, f x y z = f

@@ -1,0 +1,6 @@
+oeis-a195101 | statementPR #80516 by SudharsanAnimations | OEIS A195101: solid numbers (integer complexity) | : ∀ m : ℕ, Solid m → 1 < m → ∃ n, m < n ∧ cpx n = cpx m + cpx (n - m) ∧ (∀ u v, 2 ≤ u → 2 ≤ v → u * v = n → cpx n < cpx u + cpx v) ∧ ∀ k, 1 
+mo-304087 | statementPR #80178 by Genbox | Z.-W. Sun's symmetric binomial identity, cases n <= 5 | : ∀ n : ℕ, n ≤ 5 → ∀ x y z : ℚ, x + y = -1 → ∑ k ∈ Finset.range (n + 1), (-1 : ℚ) ^ k * gbinom x k ^ 2 * gbinom (y + z) (n - k) = ∑ k ∈ Fins
+oeis-a179481 | statementPR #79917 by SudharsanAnimations | OEIS A179481: Record positions of the odd-part difference periods give primes | : ∀ n : ℕ, 2 ≤ n → (∀ j : ℕ, 2 ≤ j → j < n → per j < per n) → (2 * n - 1).Prime
+mo-372134 | statementPR #80415 by Genbox | Frey curve attached to a perfect number: j-invariant and the two rational 2-torsion points | : ∀ n : ℕ, 0 < n → ArithmeticFunction.sigma 1 n = 2 * n → (E n).Δ ≠ 0 ∧ (E n).c₄ ^ 3 / (E n).Δ = 16 ^ 2 * ((n : ℚ) ^ 2 + 2 * n + 4) ^ 3 / ((
+oeis-a066510 | statementPR #80711 by trnorga | OEIS A066510: numbers that are not a difference of two powers | : ∀ n : ℕ, 1 ≤ n → (IsDifferenceOfPowers n ↔ n ∉ terms)
+oeis-a090291 | statementPR #79910 by SudharsanAnimations | OEIS A090291: first occurrences in A090290 | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, p.Prime ∧ LeastExp p n

@@ -1,0 +1,5 @@
+Erdos1175.erdos_1175.variants.aleph_one
+Erdos1180.erdos_1180.variants.optimal
+Erdos208.erdos_208.variants.log_bound
+Erdos323.erdos_323.variants.k_gt_2
+Erdos325.erdos_325.variants.weaker

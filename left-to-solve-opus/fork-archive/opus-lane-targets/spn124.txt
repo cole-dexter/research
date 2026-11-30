@@ -1,0 +1,4 @@
+mo-340179 | statementPR #84615 by Genbox | Holeyness of permutations: small cases of the count of permutations with D(pi) <= k | : (countD 1 0 = 1 ∧ countD 2 0 = 2 ∧ countD 3 0 = 2 ∧ countD 4 0 = 2 ∧ countD 5 0 = 2) ∧ (countD 1 1 = 1 ∧ countD 2 1 = 2 ∧ countD 3 1 = 6 ∧
+arxiv-1803.07450 | statementPR #84570 by faddat | Equitable choosability of total graphs | : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ), G.maxDegree + 2 ≤ k → IsChoosable (totalGraph G) k → IsEquitabl
+mse-4782732 | statementPR #84213 by Genbox | Weak Goldbach for odd integers up to 99 | (n : ℕ) (hlo : 7 ≤ n) (hhi : n ≤ 99) (hn : n % 2 = 1) : ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = 3 + p + q
+mo-371521 | statementPR #84233 by joaonevess |  | : ∀ (T : ℝ) (μ : Measure (Path T)) [IsProbabilityMeasure μ], Dense {t : Time T | μ {f : Path T | Function.leftLim f.val t = f.val t} = 1}

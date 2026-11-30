@@ -1,0 +1,41 @@
+# FX list 4: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos695.erdos_695.variants.upperBound | Erdős Problems | Erdős Problem 695 — upperBound
+Erdos654.erdos_654.variants.general_position_one_sub_eps | Erdős Problems | Erdős Problem 654 — general position one sub eps
+Erdos686.erdos_686.variants.square | Erdős Problems | Erdős Problem 686 — square
+SolitaryNumber.infinite_club_exists | Wikipedia | Existence of an infinite club.
+AmicableNumbers.infinitely_many_amicable | Wikipedia | Infinitely many amicable numbers conjecture.
+BetrothedNumbers.infinitely_many_betrothed | Wikipedia | Infinitude of betrothed numbers conjecture.
+OeisA92243.conjecture5 | OEIS | Tug of war score between prime gap increases and decreases — conjecture5
+OeisA4290.conjecture | OEIS | Least positive multiple of n in base 10 with digits 0 and 1
+OeisA243512.conjecture | OEIS | Least index i for which num(σ₁(i)/i) - den(σ₁(i)/i) = n
+OeisA230718.conjecture | OEIS | Smallest n-th power equal to a sum of consecutive immediately preceding positive n-th powe
+OeisA185150.conjecture | OEIS | Number of odd primes between n² and (n+1)² with (n/p) = 1
+OeisA107247.conjecture | OEIS | Sum of squares of nonacci numbers — conjecture
+OeisA256544.conjecture | OEIS | Ways to write n as the sum of three elements of {⌊ T(x)/3 ⌋: x ≥ 1}
+OeisA232616.conjecture_3 | OEIS | Least m > 0 such that {2ᵏ - k: k = 1, …, m} covers all residues modulo n — conjecture 3
+OeisA218585.conjecture_2 | OEIS | Partitions n = x + y with x² + xy + y² prime — conjecture 2
+OeisA105020.conjecture | OEIS | Array read by upward antidiagonals
+ScholzConjecture.scholz_conjecture | Wikipedia | Scholz conjecture on addition chains
+LatinSquare.latinSquareOrder11Transversal | Papers | Conjectures about Latin Squares — latinSquareOrder11Transversal
+Green14.W_3_24_eq | Green's 100 Open Problems | Ben Green's Open Problem 14 — W 3 24 eq
+Erdos1186.erdos_1186 | Erdős Problems | Erdős Problem 1186
+Arxiv.0912.2382.curling_number_conjecture | arXiv papers | The Curling Number Conjecture
+SerreMultiplicityConjectures.intersectionMultiplicity_pos_quotient | Wikipedia | Positivity conjecture
+Mathoverflow34145.rectangles_pack_unit_square | MathOverflow | Mathoverflow 34145 — rectangles pack unit square
+Homogeneous.homogeneousSpace_exists_surjective | Papers | Conjectures around homogeneous topological spaces — homogeneousSpace exists surjective
+Green37.green_37_asymptotic | Green's 100 Open Problems | Ben Green's Open Problem 37 — green 37 asymptotic
+Erdos950.erdos_950.parts.ii | Erdős Problems | Erdős Problem 950 — ii
+Erdos838.erdos_838.parts.i | Erdős Problems | Erdős Problem 838 — i
+Erdos68.erdos_68 | Erdős Problems | Erdős Problem 68
+Erdos467.erdos_467 | Erdős Problems | Erdős Problem 467
+Erdos324.erdos_324 | Erdős Problems | Erdős Problem 324
+Erdos1204.erdos_1204.parts.i | Erdős Problems | Erdős Problem 1204 — i
+Erdos1065.erdos_1065.parts.i | Erdős Problems | Erdős Problem 1065 — i
+Bugeaud08.problem_10_8 | Books | Bugeaud Collection of Conjectures and Open Questions: p-adic Littlewood Conjecture
+WrittenOnTheWallII.GraphConjecture133.conjecture133 | Written on the Wall II | Written on the Wall II - Conjecture 133
+Erdos852.erdos_852.parts.ii | Erdős Problems | Erdős Problem 852 — ii
+Erdos44.erdos_44 | Erdős Problems | Erdős Problem 44
+Erdos1183.erdos_1183.parts.ii | Erdős Problems | Erdős Problem 1183 — ii
+Erdos935.erdos_935.parts.iii | Erdős Problems | Erdős Problem 935 — iii
+Erdos951.erdos_951 | Erdős Problems | Erdős Problem 951
+Erdos77.erdos_77 | Erdős Problems | Erdős Problem 77

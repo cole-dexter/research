@@ -1,0 +1,92 @@
+rv0 session_01DpPJSkbps2yneyqLoP3far
+rv1 session_01DpPJShH69p3iGivj8JAfpB
+rv2 session_01DpPJShAu5nEAMJ4su9QzXU
+next=DONE
+rv3 session_01DpPJShvxxbbLSjLpAJ7vhb
+rv4 session_01DpPJSh4aphSKHGwFF9YEkr
+rv5 session_01DpPJShinEx5CNxdLid9roP
+rv6 session_01DpPJSimkc4AmrNX8e6b6zN
+rv7 session_01DpPJShH69p3iGivj8JAfpB
+rv8 session_01DpPJSfwcbiR7NtoHiAywtG
+rv9 session_01DpPJSi6cQ2wXnHFAbyxjXu
+rv10 session_01DpPJSh7WwgnF9nxcJwJUjc
+rv11 session_01DpPJSgGHVtQzKKebx7nnq7
+rv12 session_01DpPJSgMHPBBQ2mAxNBLXyK
+rv13 session_01DpPJSk53SNKS2o51wi8dg1
+rv14 session_01DpPJSitVv429G6s2vX1aKX
+rv15 session_01DpPJSgew2R8oyLS3qaVpTv
+rv16 session_01DpPJSjXkmYPsNKu6XwF5yS
+rv17 session_01DpPJSjFwG9ZyxojKyQsz6b
+rv18 session_01DpPJSiYeZLqZ8tirkf1Niw
+rv19 session_01DpPJShFRCGjUg1Hmb79t7T
+rv20 session_01DpPJShMJQRwMA4M5K84ygR
+rv21 session_01DpPJSg9JKSjchekV985s7j
+rv22 session_01DpPJSh2HRCZL7yLPNmR7jB
+DEEP oeis-a277410 session_01DpPJSjkDs6pgVZ3Ae5pPqh
+rv23 session_01DpPJSgvE2dD6LmL9nFpj8E
+rv24 session_01DpPJShH69p3iGivj8JAfpB
+rv25 session_01DpPJSgj92nWkf9GBJmqCco
+rv26 session_01DpPJShR6rzSRdesjn3pDbq
+rv27 session_01DpPJSgihzm72G27ySs1cCA
+rv28 session_01DpPJSfwcbiR7NtoHiAywtG
+HELPER a277410-iter session_01DpPJSg4GT7NayKfyGRWFRr
+HELPER a277410-transfer session_01DpPJSiaMFYziCfZXcnHTAu
+rv29 session_01DpPJSfwcbiR7NtoHiAywtG
+rv30 session_01DpPJShH69p3iGivj8JAfpB
+HELPER a277410-support session_01DpPJSfwcbiR7NtoHiAywtG
+rv31 session_01DpPJSfu15qu6GhLEE3vRyA
+rv32 session_01DpPJShvxxbbLSjLpAJ7vhb
+rv33 session_01DpPJSkaXV3rdUom5J2dHpa
+DONE a277410-support 9e0994cdd6 (session_01DpPJSfwcbiR7NtoHiAywtG); same lane now on a277410-ode
+rv34 session_01DpPJShvxxbbLSjLpAJ7vhb
+HELPER a277410-ep session_01DpPJShH69p3iGivj8JAfpB
+rv35 session_01DpPJSkaXV3rdUom5J2dHpa
+rv36 session_01DpPJSjFwG9ZyxojKyQsz6b
+rv37 session_01DpPJSgj92nWkf9GBJmqCco
+INTEGRATOR a277410 session_01DpPJSfwcbiR7NtoHiAywtG (support 9e0994c, ode 40a66b5)
+CORE a277410 session_01DpPJSjkDs6pgVZ3Ae5pPqh
+ITER-pushed f81263d (session_01DpPJSg4GT7NayKfyGRWFRr)
+DONE a277410-iter f81263d; same lane now a277410-const session_01DpPJSg4GT7NayKfyGRWFRr
+rv38 session_01DpPJSkbps2yneyqLoP3far
+rv39 session_01DpPJShvxxbbLSjLpAJ7vhb
+rv40 session_01DpPJSimkc4AmrNX8e6b6zN
+rv41 session_01DpPJSgew2R8oyLS3qaVpTv
+rv42 session_01DpPJShFRCGjUg1Hmb79t7T
+rv43 session_01DpPJShinEx5CNxdLid9roP
+DONE a277410-transfer 8fa9060 (session_01DpPJSiaMFYziCfZXcnHTAu) -> porting to groupD
+rv44 session_01DpPJSjFwG9ZyxojKyQsz6b
+FALLBACK a277410 main b99c0ab (core+transfer sorries; T_succ proved)
+rv45 session_01DpPJShFRCGjUg1Hmb79t7T
+rv46 session_01DpPJShvxxbbLSjLpAJ7vhb
+rv47 session_01DpPJSgunzh1GTCkT5q3W4L
+rv48 session_01DpPJSkbps2yneyqLoP3far
+rv49 session_01DpPJSkC48CfMCYT8qCzxc1
+DEEP oeis-a400701 session_01DpPJSh7WwgnF9nxcJwJUjc
+DONE a277410-ep bd3e317 (sequence EP, fallback)
+DONE a277410-groupC1 43e14d3 (L4b,L10a,L10b,L10c)
+DONE a277410-const 6503816
+DONE a277410-L5 77ab18e
+DONE a277410-L7 f5ce9d2
+FILE-REQUESTED mo-85150 c262f01915 03:22
+WITHDRAWN mo-85150 (rival #91938 valid and shorter)
+DONE a277410-L11 b24b4ed; architect merged cc22971 (only L10 left after L11 merge)
+A358631 skel 0154d94 (architect session_01DpPJSh4aphSKHGwFF9YEkr: L18 + F)
+A358631 groupA session_01DpPJSg4GT7NayKfyGRWFRr
+A358631 groupB session_01DpPJSi6cQ2wXnHFAbyxjXu
+A358631 groupC session_01DpPJSfwcbiR7NtoHiAywtG
+A358631 groupD session_01DpPJShH69p3iGivj8JAfpB
+A358631 groupG1 session_01DpPJSgMHPBBQ2mAxNBLXyK
+A358631 groupG2 session_01DpPJSiaMFYziCfZXcnHTAu
+DONE a277410-L10 fcf6cce (skel); final merge of L11 b24b4ed requested 03:29
+03:54 FRESH mo-291092 -> session_01DpPJSkbps2yneyqLoP3far; mo-341502 -> session_01DpPJSgvE2dD6LmL9nFpj8E; mo-512628 -> session_01DpPJSjZhawqH2i2iP9eFL9
+04:03 a386671 STOPPED (rival #131610 accepted on current main, head 956cfa1757 pushed 03:36Z). FRESH arxiv-1801.08751 -> session_01DpPJShvxxbbLSjLpAJ7vhb; arxiv-1901.09560 -> session_01DpPJSk53SNKS2o51wi8dg1; mo-363929 -> session_01DpPJShFRCGjUg1Hmb79t7T
+04:10 FRESH session_01DpPJSiUWGY3DwU1nR73AEn arxiv-2108.06377;session_01DpPJSimkc4AmrNX8e6b6zN mo-286155;session_01DpPJSg9JKSjchekV985s7j mo-331651;session_01DpPJSjQLXQN5Qmu5RTfpPU mo-333146;session_01DpPJSiaMFYziCfZXcnHTAu mo-495108;
+04:10 HEAVY a320493->fu15 a320494->grHA a320492->iDe4 a121255->jkDs a214581->jZha a005777->jFwG a331905->h7Ww a292570->iYeZ a320498->jXkm a182617->hH69 (brief 52ac7afc40)
+04:13 FRESH(backfill) arxiv-2008.00561->hvxx arxiv-2310.20522->iUWG arxiv-2406.01773->g9JK arxiv-2512.24832->g4GT; a108764 dropped (misstated)
+04:24 FRESH mo-483948 -> grHA; a261491 skipped (PRE14: MISSTATED, cell perimeter vs edges; disproof would exploit slip)
+04:31 FRESH mo-393301 -> jXkm
+04:32 FRESH mo-268954 -> hFRC
+04:54 FRESH arxiv-1912.06771 -> h4ap
+04:54 FRESH mo-223506 -> grHA
+04:54 FRESH mo-265784 -> jFwG
+04:54 FRESH oeis-a248855 skipped (PRE7: needs infinitely many prime pairs, OPEN); arxiv-1912.06771 OPEN (h4ap)

@@ -1,0 +1,46 @@
+mse-3692582 | What is the current status of the snark theorem? | Wikipedia writes "W. T. Tutte conjectured that every snark has the Petersen graph as a minor... In 1999, Neil Robertson, Daniel P. Sanders, Paul Seymour, and Robin Thomas announced a proof of this conjecture.[16] As of 2012, their proof remains largely unpublished.[17]" These authors have an arxiv paper (submitted 2014, updated November 2015, although the PDF strangely(*) claims it was updated in 
+mse-5131524 | How did Birch and Swinnerton-Dyer arrive at their conjecture? | Consider an elliptic curve $E:y^2=x^3+ax+b$ and let $N_p$ be the number of points of $E$ over the finite field with $p$ elements. The original form of the BSD conjecture (before the relation to $L$-function was noticed) was: $\displaystyle \prod_{p\leq x}\frac{N_p}{p}$ is asymptotic to $C(\log x)^r$ for some $C$, where $r$ is the rank of $E$. I am curious about how Birch and Swinnerton-Dyer arrive
+mse-1054560 | Dickson's (and Bunyakovsky's) conjecture with compositeness constraints | 
+mse-123313 | Variation of the inscribed square problem | 
+mse-1259182 | Open problems in Banach spaces? universal spaces | 
+mse-1477788 | Classifying Diophantine Equations | Take a given Diophantine equation. Chances are, we can't find any solutions. But if it's an equation of a certain form, we may get lucky and may be able not only to find a solution, but be able to classify all the solutions of such an equation. I'm preparing a talk on Diophantine Equations. I'm interested in exploring how the difficulty of Diophantine equations increase as both the number of varia
+mse-1558028 | Does a group homomorphism up to homotopy induce a map between classifying spaces? | Let $H$ and $G$ be topological groups and denote by $BH$ and $BG$ their classifying spaces. If $$f\colon H\rightarrow G$$ is a continuous group homomorphism, we get an induced map of spaces $$Bf\colon BH\rightarrow BG.$$ Now suppose $f\colon H\rightarrow G$ is only a group homomorphism up to homotopy, i.e. the diagram $$\require{AMScd} \begin{CD} H\times H @>{m_H}>> H;\\ @V{f\times f}VV @V{f}VV \\
+mse-1730882 | Open problems in Galois theory (other than the IGP) | 
+mse-191023 | Strict positivity on the diagonal of a particular integral kernel: A question from Simon's Schrödinger Semigro | 
+mse-2014146 | Is there a constructive proof that a Euclidean domain is a UFD? | The proof (at least the proof I know) that a principal ideal domain is a unique factorization domain uses the axiom of choice in multiple ways, and the usual way to show that a Euclidean domain is a UFD is to show that it's a PID (which is easy and constructive). Is there a direct proof, not using the axiom of choice, that a Euclidean domain is a UFD?
+mse-2076778 | Sequential square plane-tiling patches | 
+mse-209470 | Asymptotic FLT $\implies$FLT using ABC Conjecture | Edit: I'm beginning to suspect I either misread the sources or perhaps something wasn't stated, but it's my guess now that there is no nontrivial way of showing the ABC conjecture implies Fermat's Last Theorem in full. Original: If we assume the ABC conjecture, then one can prove with relative ease that $x^n+y^n=z^n$ possibly has solutions in positive integers only for $n< n_0$, where $n_0$ is som
+mse-2280024 | Is there a known optimal strategy for Go Fish? | In the two-player game of Go Fish, using a standard desk of 52 cards, where a set consists of all four cards of a given rank, is there a known optimal strategy? When I play, if I can ask for a rank that I know the other player has, then I'll ask for it; but if not, I'll ask for the rank that I have asked for least-recently, on the grounds that my opponent has had most time to pick up that rank. Ho
+mse-2302051 | The Classifying Topos of Local Rings and Algebraic Geometry | I have recently been made aware of the fact that the category $\mathbf{Zar} = \mathbf{Sh}(\mathbf{Ring}_\mathrm{fp}, J)$ of sheaves on the category of finitely presented rings equipped with the Zariski topology is the classifying topos of local rings. (Mac Lane & Moerdijk, Sheaves in Geometry and Logic, $\S$VIII.6.) I have also heard of similar results regarding the étale (resp. Nisnevich) topolog
+mse-2493889 | The fractal dimension of the Kolakoski sequence is $2-1/e$ | 
+mse-2577336 | Is there a closed form for $\,_4 F_3(1,1,1,3; 3/2,5/2,5/2;1)$? | A semi-algebraic generalization of the Steiner surface has appeared, $$S = \left\{(x,y,z,t) \space \vert \space t^2(1-x^2-y^2-z^2-t^2) - (x^2 y^2 + x^2 z^2 + y^2 z^2 - 2 x y z) \geq 0 \right\}$$ which has a hypervolume $$V_S = \frac{\pi^4+12\Gamma^8(3/4)}{24 \Gamma^4(3/4)}$$ where $\Gamma(x)$ is the gamma function. A potentially physically relevant subset of S has only non-negative elements, $$S^+
+mse-2668341 | Can I define the Julia and Fatou sets of a complex non rational function? If not, how can I characterize this  | Context: I have a family of discrete-time, nonlinear, dynamical system (the same one described on this preceding question) whose expression is as follows: $$S_{D,t}=\left\{(x,y): (x_{n+1},y_{n+1}) = \left( \Im\left(\frac{1}{(x_{n} + y_n i+1)^{t}}\right)\sin{D}, \Re\left(\frac{1}{(x_{n} + y_n i+1)^{t}}\right)\cos{D} \right)\right\}$$ Where $\Im$ and $\Re$ are the imaginary and real parts of the com
+mse-2886597 | Question about a result on odd perfect numbers | 
+mse-298217 | What turmite runs the longest before becoming predictable? | 
+mse-3089560 | Does the Graceful tree conjecture refer to all or only some trees? | 
+mse-3163862 | Constraint diophantine equations (open problem) | 
+mse-3385196 | A generalization of the abc-conjecture? | For a natural number $a$ define $X_a := \{a/k| 1\le k \le a \}$. Then it is not difficult to show that $|X_a \cap X_b| = \gcd(a,b)$. Using this one can define similarities over the natural numbers, using similarities which are defined over finite sets, for example from the Encyclopedia of Distances, replacing $|X_a \cap X_b|$ with $\gcd(a,b)$ and $|X_a|$ with $a$. Example of such similarities are:
+mse-3550096 | Minimal counterexample to $\frac{p - 1}{p^2}$-conjecture | 
+mse-3589121 | Pattern in Number of Conjugacy Classes of p-groups | 
+mse-3626667 | If $q^k n^2$ is an odd perfect number with special prime $q$, then $k \neq 1$ (MSE version) | 
+mse-3707101 | Searching for unsolved problems in the field of stability | 
+mse-380643 | Is "P vs NP" problem solved? | 
+mse-3867716 | Open problems that can be stated in Presburger arithmetic | It is known that Presburger arithmetic is decidable, but algorithms for solving the decision problem for it can take very long (over double exponential time in statement length). The fact that the algorithms can take so long suggests that there are "hard" problems Presburger arithmetic can encode, but of course, the fact that things are decidable suggests that things can't be too hard. Are there w
+mse-4013811 | A combinatorial sieve for a specific setup | 
+mse-4185558 | Is there any "nice" representation for algebraic numbers of degree 3 (or higher)? | Every decimal number have a finite decimal expansion ! Every rational number has its decimal expansion becomes periodic after some digits. Every rational number has a finite continued fraction representation. Now every algebraic number of degree 2 has a periodic continued fraction representation after some digits. Is there another representation of numbers such that an algebraic number of degree 3
+mse-4226512 | What's the link between de Bruijn-Newman constant and RH | 
+mse-4250823 | Is there any reason to consider the *bounded* derived category? | When derived categories were invented, people had to consider bounded variants to ensure that the "classical" resolutions worked in this new context. However, we now know that the derived category of a Grothendieck abelian category has K-injective resolutions (tag 079P on the Stacks Project). Also, in many (all?) interesting cases we also have K-flat or even K-projective resolutions allowing us to
+mse-4269988 | On odd perfect numbers $p^k m^2$ with special prime $p$ satisfying $m^2 - p^k = 2^r t$ - Part VI | 
+mse-4499061 | Is there any other known relationship between even perfect numbers and odd perfect numbers, apart from their m | 
+mse-4690736 | Does Han-Kobayashi attain the maximal rate-sum of a discrete memoryless very weak interference channel? | 
+mse-4848183 | Minimum number of edges for a tree that joins the $27$ nodes of a $3 \times 3 \times 3$ regular grid | 
+mse-4906692 | The convergence of the Flint Hills series vs the convergence of $\lim_{n\to\infty}\frac{1}{n^3\sin^2(n)}$ | 
+mse-4934709 | The $27$ dots problem | 
+mse-5011086 | Is there a formula to generate all n - step odd numbers that all reduce to 1? | 
+mse-5095518 | What makes one p-adic isometry be rational preserving, and another not? | 
+mse-5113277 | What is the physical sense of "no blowups" in Navier-Stokes? | 
+mse-5129856 | How small is $\Pr(TU=TV)$ for a random Toeplitz matrix over $\mathbb{Z}$? | 
+mse-69180 | Can the 57-cell be made in vZome without strut crossings? | 
+mse-807649 | Why the proof of Catalan's conjecture is not easily generalizable? | 
+mse-861865 | Research Topics Needed | 
+mse-89895 | Panel structure on epi F** | 

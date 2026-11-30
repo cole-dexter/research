@@ -1,0 +1,9 @@
+mo-444969 | statementPR #83044 by mushfique-dgist |  | : ∀ (K : Type u) [Field K] (A B : Type u) [AddCommGroup A] [AddCommGroup B] [Module (LaurentSeries K) A] [Module (LaurentSeries K) B] [Modul
+oeis-a050385 | statementPR #83030 by max-otc | OEIS A050385 | : ∀ n : ℕ, a n = a n
+mo-268216 | statementPR #82627 by max-otc |  | : ∀ (r s : ℕ), 0 < r → 0 < s → ∃ (G : SimpleGraph (Fin s × Fin r)) (label : Fin s × Fin r ≃ Fin (r * s)), (∀ u v, G.Adj u v ↔ (label u).val 
+mo-258917 | statementPR #82991 by Aryan-Poonacha | Cotensoring by a Hopf Algebra | : ∀ (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H], Function.Bijective (HopfAlgebra.antipode k : H →ₗ[k] H) → ∀ (V : Type*) [AddCommGrou
+mo-57680 | statementPR #83518 by joaonevess | Irreducible non-singular M-matrices and complex numbers | : ∀ (n : ℕ) (L : Matrix (Fin n) (Fin n) ℝ), L.IsSymm → L.PosSemidef → (∀ i j, 0 ≤ L i j) → Irred L → ∀ s : ℂ, 0 < s.re → (∀ μ ∈ spectrum ℂ (
+oeis-a373698 | statementPR #83711 by SudharsanAnimations | OEIS A373698: smallest unused number sharing a factor with the largest odd divisor of a(n- | : (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → (a i).Prime → (a j).Prime → a i < a j → i < j) ∧ (∀ n : ℕ, 1 ≤ n → (a n).Prime → 3 < a n → a (n - 1) = 3 * a n
+mo-360175 | statementPR #82551 by petepp2 | Size of the smallest union chain containing a family | : ∃ C : ℕ, ∀ A : Finset (Finset ℕ), ∃ F : Finset (Finset ℕ), A ⊆ F ∧ UnionChain F ∧ F.card ≤ C * (A.card + (A.biUnion id).card)
+mo-339618 | statementPR #83562 by marcusbuffett | Divisors of φ(m) that do not divide m - 1 along odd arithmetic progressions | : ∀ n : ℕ, 1 ≤ n → ∃ a b : ℕ, 1 ≤ a ∧ (∀ k : ℕ, Odd (a * k + b)) ∧ ∀ k : ℕ, 1 < a * k + b → ¬ (a * k + b).Prime → n ≤ ((Nat.totient (a * k +
+mo-324669 | statementPR #82503 by mushfique-dgist |  | : ∀ (T : H →L[ℂ] H), IsCompactOperator T → ∀ μ : ℂ, Module.End.HasEigenvalue T.toLinearMap μ → ∃ ν : ℕ → ℂ, (∀ n, Module.End.HasEigenvalue (

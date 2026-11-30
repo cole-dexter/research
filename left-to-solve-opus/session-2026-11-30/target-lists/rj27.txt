@@ -1,0 +1,9 @@
+# RJ list 27: 8 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a006450 | rejected rivals: 17076:MartinFoxy@2026-11-28T01:36 16987:divmxnd0x@2026-11-28T01:29
+oeis-a085710 | rejected rivals: 22222:divmxnd0x@2026-11-28T07:08
+mo-326838 | rejected rivals: 91218:Aryan-Poonacha@2026-11-29T12:54
+oeis-a271983 | rejected rivals: 7469:niclorusso@2026-11-27T14:37
+oeis-a019442 | rejected rivals: 30420:its-shitzu@2026-11-28T13:12
+oeis-a089339 | rejected rivals: 30753:darealpandaboi@2026-11-28T13:25
+opg-strong-5-cycle-double-cover-conjecture | rejected rivals: 16065:joshuadc11@2026-11-28T00:31
+opg-the-additive-basis-conjecture | rejected rivals: 15874:joshuadc11@2026-11-28T00:23

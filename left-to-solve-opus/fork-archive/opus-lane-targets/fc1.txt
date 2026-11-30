@@ -1,0 +1,5 @@
+Erdos506.erdos_506.variants.small_n
+Erdos242.erdos_242.variants.schinzel_generalization
+Erdos287.erdos_287.variants.prime_conjecture
+OeisA103662.conjecture.variants.a_40
+OeisA105751.conjecture.variants.moll_p_mod_4_eq_1

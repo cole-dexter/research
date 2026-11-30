@@ -1,0 +1,346 @@
+[
+ {
+  "id": "oeis-a386656",
+  "pr": 73964,
+  "title": "A386656: E.g.f.: Sum_{n>=0} (3^n*x + LambertW(x))^n / n!.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 2966
+ },
+ {
+  "id": "oeis-a339054",
+  "pr": 79844,
+  "title": "A339054: a(n) = least k such that the first n-block in A339052 occurs in A339051 beginning at the k-th term.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 1759
+ },
+ {
+  "id": "oeis-a339053",
+  "pr": 79846,
+  "title": "A339053: a(n) = least k such that the first n-block in A339051 occurs in A339052 beginning at the k-th term.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 1759
+ },
+ {
+  "id": "oeis-a351899",
+  "pr": 83659,
+  "title": "A351899: Integers k for which there exist two distinct prime nondivisors p, q < k such that, for all i, j >= 0, p^i*q^j mod k is either 1 o",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 795
+ },
+ {
+  "id": "oeis-a145053",
+  "pr": 86842,
+  "title": "A145053: One-third of the number of n X n nonnegative integer arrays with every 3 X 3 subblock summing to 2.",
+  "points": 32,
+  "polarity": "proof",
+  "stmt_bytes": 1965
+ },
+ {
+  "id": "oeis-a167509",
+  "pr": 80307,
+  "title": "A167509: Least positive integer written with n different letters when spelled out in French.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 5354
+ },
+ {
+  "id": "oeis-a372864",
+  "pr": 85196,
+  "title": "A372864: Numbers k such that A372720(k) = 0.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 2055
+ },
+ {
+  "id": "oeis-a341262",
+  "pr": 84836,
+  "title": "A341262: Numbers not in the Wythoff ceiling array (A341260).",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 1596
+ },
+ {
+  "id": "oeis-a228781",
+  "pr": 81973,
+  "title": "A228781: Irregular triangle read by rows: coefficients of minimal polynomial of a certain algebraic number S2(2*k+1) from Q(2*cos(Pi/n)) re",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 1767
+ },
+ {
+  "id": "oeis-a293756",
+  "pr": 81780,
+  "title": "A293756: a(n) = smallest number k with n prime factors such that d + k/d is prime for every d | k.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 1669
+ },
+ {
+  "id": "oeis-a291834",
+  "pr": 81103,
+  "title": "A291834: First positions of records in A252665.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 2881
+ },
+ {
+  "id": "oeis-a322286",
+  "pr": 80919,
+  "title": "A322286: Lexicographically earliest sequence of positive integers without 4 terms in a weakly increasing arithmetic progression.",
+  "points": 23,
+  "polarity": "proof",
+  "stmt_bytes": 2908
+ },
+ {
+  "id": "oeis-a124254",
+  "pr": 80911,
+  "title": "A124254: Forest-and-trees problem: number of trees visible. (See Comments.)",
+  "points": 32,
+  "polarity": "proof",
+  "stmt_bytes": 2986
+ },
+ {
+  "id": "oeis-a237590",
+  "pr": 80645,
+  "title": "A237590: a(n) is the total number of regions (or parts) after n-th stage in the diagram of the symmetries of sigma described in A236104.",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 2598
+ },
+ {
+  "id": "oeis-a161894",
+  "pr": 80740,
+  "title": "A161894: Small factors of some highly composite numbers.",
+  "points": 23,
+  "polarity": "proof",
+  "stmt_bytes": 4020
+ },
+ {
+  "id": "oeis-a363321",
+  "pr": 80503,
+  "title": "A363321: Number of fractions of the Farey sequence of order n, Fn, that coincide with those of the sequence of the #{Fn} equally distribute",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 2285
+ },
+ {
+  "id": "oeis-a268317",
+  "pr": 80317,
+  "title": "A268317: Irregular triangle read by rows: T(n,k) gives the columns sum in the table Fib(n+1) X Fib(n), where k = 1..Fib(n), and 1's are ass",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 4615
+ },
+ {
+  "id": "oeis-a072768",
+  "pr": 80314,
+  "title": "A072768: The RASTxx transformation of the sequence A072643.",
+  "points": 32,
+  "polarity": "proof",
+  "stmt_bytes": 4179
+ },
+ {
+  "id": "oeis-a082235",
+  "pr": 80320,
+  "title": "A082235: Triangular numbers obtained as a concatenation of successive terms of A081847.",
+  "points": 32,
+  "polarity": "disproof",
+  "stmt_bytes": 3624
+ },
+ {
+  "id": "oeis-a220672",
+  "pr": 79667,
+  "title": "A220672: Coefficients of powers of x^2 of polynomials, called h(2,n,x^2), appearing in a conjecture on alternating sums of fifth powers of ",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 3526
+ },
+ {
+  "id": "oeis-a358654",
+  "pr": 77192,
+  "title": "A358654: a(n) = A025480(A353654(n+1) - 1).",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 3677
+ },
+ {
+  "id": "oeis-a060305",
+  "pr": 88009,
+  "title": "A060305: Pisano periods for primes: period of Fibonacci numbers mod prime(n).",
+  "points": 32,
+  "polarity": "proof",
+  "stmt_bytes": 1455
+ },
+ {
+  "id": "oeis-a063719",
+  "pr": 87968,
+  "title": "A063719: Numbers n such that usigma(cototient(n)) is a prime.",
+  "points": 32,
+  "polarity": "proof",
+  "stmt_bytes": 1432
+ },
+ {
+  "id": "mo-456138",
+  "pr": 87965,
+  "title": "Sequence which is related to the binary expansion of $n$ and partition numbers",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1763
+ },
+ {
+  "id": "oeis-a046363",
+  "pr": 87149,
+  "title": "A046363: Composite numbers whose sum of prime factors (with multiplicity) is prime.",
+  "points": 33,
+  "polarity": "proof",
+  "stmt_bytes": 1701
+ },
+ {
+  "id": "oeis-a341261",
+  "pr": 87081,
+  "title": "A341261: Numbers that occur twice in the Wythoff ceiling array (A341260).",
+  "points": 29,
+  "polarity": "proof",
+  "stmt_bytes": 1680
+ },
+ {
+  "id": "oeis-a385591",
+  "pr": 80684,
+  "title": "A385591: Numbers k such that both k^3 - 1 and k^3 + 1 are triprimes.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1926
+ },
+ {
+  "id": "oeis-a392135",
+  "pr": 77190,
+  "title": "A392135: Third column of A391957.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 2520
+ },
+ {
+  "id": "oeis-a054394",
+  "pr": 78305,
+  "title": "A054394: Number of permutations with certain forbidden subsequences.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 2186
+ },
+ {
+  "id": "oeis-a369802",
+  "pr": 77515,
+  "title": "A369802: Inversion count of the Eytzinger array layout of n elements.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1663
+ },
+ {
+  "id": "oeis-a365093",
+  "pr": 77516,
+  "title": "A365093: Smallest k such that A365092(k) = n.",
+  "points": 62,
+  "polarity": "disproof",
+  "stmt_bytes": 1649
+ },
+ {
+  "id": "oeis-a308605",
+  "pr": 77507,
+  "title": "A308605: Number of distinct subset sums of the subsets of the set of divisors of n. Here 0 (as the sum of an empty subset) is included in t",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1567
+ },
+ {
+  "id": "oeis-a195204",
+  "pr": 77508,
+  "title": "A195204: Triangle of coefficients of a sequence of binomial type polynomials.",
+  "points": 35,
+  "polarity": "proof",
+  "stmt_bytes": 1402
+ },
+ {
+  "id": "oeis-a387331",
+  "pr": 77150,
+  "title": "A387331: Least k such that n*k + 1 is a prime > 2 with 2 as a primitive root; a(n) = 0 if no such k exists.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1266
+ },
+ {
+  "id": "oeis-a296361",
+  "pr": 75747,
+  "title": "A296361: Number of monohedral disk tilings of type C^t_{3,n}.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 2832
+ },
+ {
+  "id": "oeis-a059861",
+  "pr": 75753,
+  "title": "A059861: a(n) = Product_{i=2..n} (prime(i) - 2).",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 2856
+ },
+ {
+  "id": "oeis-a239275",
+  "pr": 75693,
+  "title": "A239275: a(n) = numerator(2^n * Bernoulli(n, 1)).",
+  "points": 35,
+  "polarity": "proof",
+  "stmt_bytes": 2406
+ },
+ {
+  "id": "oeis-a244009",
+  "pr": 75791,
+  "title": "A244009: Decimal expansion of 1 - log(2).",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1485
+ },
+ {
+  "id": "oeis-a205573",
+  "pr": 75739,
+  "title": "A205573: Array M read by antidiagonals in which successive rows evidently converge to A001405 (central binomial coefficients).",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 2783
+ },
+ {
+  "id": "oeis-a371195",
+  "pr": 75676,
+  "title": "A371195: List of values q^5-q^4 as q runs through A000961 (that is, 1, primes, and prime powers).",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 1825
+ },
+ {
+  "id": "oeis-a328196",
+  "pr": 75744,
+  "title": "A328196: First differences of A328190.",
+  "points": 45,
+  "polarity": "proof",
+  "stmt_bytes": 3307
+ },
+ {
+  "id": "oeis-a092035",
+  "pr": 74895,
+  "title": "A092035: Decimal expansion of (Pi/e)^2.",
+  "points": 35,
+  "polarity": "proof",
+  "stmt_bytes": 626
+ },
+ {
+  "id": "oeis-a225147",
+  "pr": 74535,
+  "title": "A225147: a(n) = Im((1-I)^(1-n)*A{n, 3}(I)) where A{n, k}(x) are the generalized Eulerian polynomials.",
+  "points": 35,
+  "polarity": "proof",
+  "stmt_bytes": 4789
+ }
+]

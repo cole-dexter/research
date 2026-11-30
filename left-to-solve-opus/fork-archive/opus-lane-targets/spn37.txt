@@ -1,0 +1,6 @@
+oeis-a352177 | statementPR #79775 by romechenko | OEIS A352177: Counting optimal symmetric Toeplitz anti-Hadamard matrices | : ∀ n : ℕ, 0 < n → {M : Matrix (Fin n) (Fin n) ℚ | IsOptimal M}.ncard = 1 + (if n = 2 ∨ n = 4 ∨ n = 9 then 1 else if n = 6 then 2 else 0)
+arxiv-2609.01562 | statementPR #79038 by jarrettbranch | Points of maximal traffic on a grid with an obstruction on the antidiagonal | : ∀ n b : ℕ, 496 ≤ n → 0 < b → b < n → ∀ A : ℕ × ℕ, Inner n A → (∀ A' : ℕ × ℕ, Inner n A' → N n (b, n - b) A' ≤ N n (b, n - b) A) → A = (1, 
+oeis-a357959 | statementPR #78662 by rleshner |  | : Statement
+oeis-a393685 | statementPR #79209 by romechenko | OEIS A393685: Record runtimes of the ternary Turing machine 840971 | : ∃ runtime : ℕ → ℕ, (∀ n : ℕ, 0 < n → IsLeast {ticks | HaltedAfter n ticks} (runtime n)) ∧ ∀ n : ℕ, 0 < n → (∀ m : ℕ, 0 < m → m < n → runti
+oeis-a088252 | statementPR #79141 by SudharsanAnimations | OEIS A088252: primes 1 + d, ..., 1 + n d in arithmetic progression starting at 1 | : (∀ n : ℕ, 1 ≤ n → ∃ d : ℕ, Good n d) ∧ (∀ n : ℕ, 1 ≤ n → Set.Infinite {d : ℕ | Good n d})
+oeis-a033631 | statementPR #79502 by gaudinfrederic | A033631: numbers k such that sigma(phi(k)) = sigma(k) | : {p : ℕ | Nat.Prime p ∧ Nat.Prime ((p - 1) / 2)}.Infinite

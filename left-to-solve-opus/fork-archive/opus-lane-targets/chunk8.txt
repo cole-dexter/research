@@ -1,0 +1,168 @@
+oeis-a339869 | A339869: Carmichael numbers k for which A053575(k) [the odd part of phi] divides k-1. | : ∀ n k : ℕ, 1 < n → ¬ n.Prime → k * Nat.totient n ≠ n - 1
+oeis-a177374 | A177374: Fibonacci numbers whose decimal expansion does not contain any digit 8. | : ∀ n : ℕ, 8 ∉ Nat.digits 10 (Nat.fib n) → Nat.fib n ≤ Nat.fib 142
+oeis-a104246 | A104246: Minimal number of tetrahedral numbers (A000292(k) = k(k+1)(k+2)/6) needed to sum  | : ∀ n : ℕ, 1 ≤ n → ∃ x : Fin 5 → ℕ, ∑ i, x i * (x i + 1) * (x i + 2) / 6 = n
+oeis-a090531 | OEIS A090531: multiples of n! sandwiched between twin primes | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 0 < m ∧ n.factorial ∣ m ∧ (m - 1).Prime ∧ (m + 1).Prime
+oeis-a298299 | OEIS A298299: smallest `b` with all prime divisors of `b^(2n) + 1` congruent to `1 (mod 2n | : ∀ n : ℕ, 1 ≤ n → ∃ b : ℕ, 0 < b ∧ ∀ p : ℕ, p.Prime → p ∣ b ^ (2 * n) + 1 → p % (2 * n) = 1
+oeis-a092878 | OEIS A092878: the smallest number in each class of the iterated phi function is odd | : ∀ n : ℕ, 1 ≤ n → Odd (sInf (phiClass n))
+oeis-a323381 | OEIS A323381: representations by the ternary form x^2 + 2y^2 + 5z^2 + xz | : ∀ n : ℕ, Odd n → ∃ x y z : ℤ, Q x y z = n
+oeis-a356037 | A356037: Conjecturally, a(n) is the smallest number m such that every natural number is a  | : IsLeast {m : ℕ | Enough m} 5
+oeis-a331460 | OEIS A331460: a Collatz-like map with modulus 7 | : ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, f^[k] n = 1
+oeis-a133154 | A133154: a conjecture of Granville on m^j + j ≡ 0 (mod p) | : ∀ p : ℕ, p.Prime → 7 ≤ p → ∃ m : ℕ, 1 ≤ m ∧ m ≤ p - 1 ∧ ∀ j : ℕ, 1 ≤ j → j ≤ 2 * p → j ≠ p - 1 → ¬ p ∣ m ^ j + j
+oeis-a241427 | A241427: Smallest prime of the form n^k - k^n for some k, or 0 if no such prime exists. | : ∀ n : ℕ, 2 ≤ n → (¬ ∃ k p : ℕ, 1 ≤ k ∧ p.Prime ∧ n = (k * p) ^ p) → ∃ k : ℕ, k ^ n < n ^ k ∧ (n ^ k - k ^ n).Prime
+oeis-a087811 | A087811: Oppermann's prime-interval conjecture | : ∀ n : ℕ, 1 < n → (∃ p : ℕ, p.Prime ∧ n * (n - 1) < p ∧ p < n ^ 2) ∧ (∃ p : ℕ, p.Prime ∧ n ^ 2 < p ∧ p < n * (n + 1))
+oeis-a033919 | OEIS A033919: odd k for which k + 2^m is composite for all m < k (dual Sierpinski problem) | : (∀ k : ℕ, Odd k → k < 78557 → ∃ m : ℕ, (k + 2 ^ m).Prime) ∧ IsLeast {k : ℕ | Odd k ∧ ∀ m : ℕ, ¬ (k + 2 ^ m).Prime} 78557
+oeis-a301391 | A301391: Number of ways to write n^2 as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative int | : ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, n ^ 2 = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ Even y ∧ ∃ k : ℕ, (x : ℤ) ^ 2 - (6 * (y : ℤ)) ^ 2 = 4 ^ k
+oeis-a090521 | A090521: Least k such that floor(n! / k) is prime | : ∃ k : ℕ, ∀ n : ℕ, k < n → Nat.Prime (a n)
+oeis-a368161 | A368161: a(n) = least perfect power m that is the sum of n consecutive perfect powers, or  | : ∀ n : ℕ, 1 ≤ n → ∃ i : ℕ, PPow (∑ k ∈ Finset.range n, Nat.nth PPow (i + k))
+oeis-a246915 | OEIS A246915: sigma(k + sigma(k)) = sigma((k+1) + sigma(k+1)) | : ∀ k : ℕ, 1 ≤ k → sigma (k + sigma k) = sigma ((k + 1) + sigma (k + 1)) → 12 ∣ sigma (k + sigma k)
+oeis-a279486 | OEIS A279486: indices of zero coefficients of Product_{k>=1} (1 - x^(k^3)) | : ∀ n : ℕ, 353684 < n → c n ≠ 0
+oeis-a066426 | A066426: least k with phi(n+k) = phi(n) + phi(k) | : ∀ n ∈ ({3, 15, 21} : Finset ℕ), ¬ ∃ k : ℕ, 1 ≤ k ∧ Homomorphic n k
+oeis-a279616 | OEIS A279616: numbers x^2 + y^2 + z^2 with x + 2y - 2z a power of four | : ∀ n : ℕ, 1 ≤ n → ∃ w t : ℕ, IsTerm t ∧ n = w ^ 2 + t
+oeis-a323016 | A323016: ordered partitions of `24 n + 4` into four squares of primes | : ∀ n : ℕ, 4 ≤ n → ∃ p q r s : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ s.Prime ∧ 5 ≤ p ∧ 5 ≤ q ∧ 5 ≤ r ∧ 5 ≤ s ∧ 24 * n + 4 = p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2
+oeis-a119242 | A119242: least k with exactly n powerful numbers between k^2 and (k+1)^2 | : ∀ n : ℕ, ∃ k : ℕ, 1 ≤ k ∧ {m : ℕ | k ^ 2 < m ∧ m < (k + 1) ^ 2 ∧ IsPowerful m}.ncard = n
+oeis-a167485 | OEIS A167485: smallest m such that n is a sum of an initial run of divisors of m | : ∀ n : ℕ, (∃ m : ℕ, 0 < m ∧ IsInitialDivisorSum m n) ↔ (n ≠ 2 ∧ n ≠ 5)
+oeis-a236673 | OEIS A236673: exponents of powers of 3 that contain all ten decimal digits | : ∀ n : ℕ, 44 ≤ n → a n = n + 63
+oeis-a084653 | OEIS A084653: primitive-factor base-2 pseudoprimes | : ∀ n : ℕ, Psp n → (∀ p ∈ n.primeFactors, ∀ m < n, Psp m → ¬ p ∣ m) → cardFactors n = 2
+oeis-a107655 | OEIS A107655: smallest m > 1 with phi(m) = d(m)^n | : ∀ n : ℕ, 1 ≤ n → (Nat.divisors (a n)).card ≤ 12
+oeis-a099302 | A099302: Number of integer solutions to x' = n, where x' is the arithmetic derivative of x | : ∀ k : ℕ, {n : ℕ | Even n ∧ Set.encard {x : ℕ | arithDeriv x = n} = (k : ℕ∞)}.Finite
+oeis-a286758 | OEIS A286758: sigma(k) divides sigma(k!); a conjecture on Fermat primes | : ∀ p : ℕ, p.Prime → (∃ k : ℕ, p = 2 ^ (2 ^ k) + 1) → 3 < p → ¬ sigma (p - 1) ∣ sigma (p - 1).factorial ∧ ¬ sigma (p - 1) ∣ sigma ((p - 1) * p / 2)
+oeis-a092193 | A092193: Number of generations for which prime(n) divides A001008(k) for some k. | : ∀ p : ℕ, Nat.Prime p → {m : ℕ | 1 ≤ m ∧ ∃ k : ℕ, p ^ (m - 1) ≤ k ∧ k < p ^ m ∧ (p : ℤ) ∣ (harmonic k).num}.Finite
+oeis-a086519 | OEIS A086519: a(n) is the least prime not already used such that (a(n)+a(n-1))/2 is prime. | : ∀ p : ℕ, p.Prime → p % 12 = 7 → ∃ n : ℕ, a n = p
+oeis-a111677 | OEIS A111677: Number of primes of the form k concatenated with 2n-1, with k < 2n-1 | : ∀ n : ℕ, 2 ≤ n → (a n = 0 ↔ n % 5 = 3)
+oeis-a087202 | OEIS A087202: a(n) is the smallest m such that m > A037153(n) and n! + m is prime. | : ∀ n : ℕ, 1 < n → (a n).Prime
+oeis-a092951 | OEIS A092951: largest prime in the partial sums n + (n+1) - (n-1) + (n+2) - (n-2) + ... | : ∀ n : ℕ, 1 ≤ n → a n ≠ 0
+oeis-a376562 | OEIS A376562: Second differences of consecutive non-perfect-powers | : ∀ i : ℕ, 1 ≤ i → d i = 2 → d (i + 1) = 2 → i = 19
+oeis-a304122 | OEIS A304122: squarefree numbers of the form 2^k + 5^m | : (∀ n : ℕ, Even n → 4 < n → ∃ p t : ℕ, p.Prime ∧ InSeq t ∧ n = p + t) ∧ (∀ n : ℕ, Odd n → 8 < n → ∃ p t : ℕ, p.Prime ∧ InSeq t ∧ n = p + 2 * t)
+oeis-a379654 | A379654: least `k <= n` such that `|tau(k)|*n + 1` is prime | : ∀ n : ℕ, 0 < n → ∃ k : ℕ, 1 ≤ k ∧ k ≤ n ∧ ((tau k).natAbs * n + 1).Prime
+oeis-a161460 | OEIS A161460: numbers uniquely identified by (d(k), d(k+1)) | : ∀ k : ℕ, InSeq k → k = 2 ∨ IsSquare k ∨ IsSquare (k + 1)
+oeis-a356429 | OEIS A356429: Smallest m with A356428(m) = n, or -1 (never -1) | : ∀ n : ℕ, ∃ m : ℕ, A356428 m = n
+oeis-a357943 | OEIS A357943: a(n) is the number of times the term a(n - 1 - a(n-1)) has appeared | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, a n = m
+oeis-a229130 | OEIS A229130: permutations with `i² + j` coprime to `n - 1` and `n + 1` | : ∀ n : ℕ, 1 ≤ n → n ≠ 2 → n ≠ 5 → n ≠ 11 → ∃ σ : Equiv.Perm (Fin (n + 1)), σ 0 = 0 ∧ σ (Fin.last n) = Fin.last n ∧ ∀ k : Fin (n + 1), Nat.Coprime ((σ k : ℕ) ^ 2 + (σ (k + 1) : ℕ)) (n - 1) ∧ Nat.Coprime ((σ k : ℕ) ^ 2 + 
+oeis-a086920 | A086920: a prime obtained by repeating `k` `n` times and appending a 1 | : ∀ n : ℕ, 0 < n → 0 < a n
+oeis-a320627 | OEIS A320627: a(n) = A006134(A038754(n) - 1)/3^n | : ∀ n : ℕ, 1 < n → a n % 27 = if n % 2 = 0 then 1 else 13
+oeis-a336344 | A336344: Number of k's, 1 <= k <= n where gcd(n,k) = 1, such that the continued fraction f | : ∀ n : ℕ, 71 ≤ n → ∃ k : ℕ, 1 ≤ k ∧ k ≤ n ∧ Nat.gcd n k = 1 ∧ cfLen (n ^ 2) (k ^ 2) = 2 * cfLen n k
+oeis-a363295 | OEIS A363295: all unitary weird numbers are congruent to 10 modulo 20 | : ∀ n : ℕ, IsUnitaryWeird n → n % 20 = 10
+oeis-a319178 | A319178: a(n) is the number of decompositions of 2n into an unordered sum of two odd prime | : ∀ n : ℕ, 8 ≤ n → 0 < a n
+oeis-a227083 | A227083: a(n) > 0 for all n > 4 | : ∀ n : ℕ, 4 < n → ∃ j k : ℕ, 2 ≤ j ∧ 2 ≤ k ∧ 2 * s j + s k = 2 * n
+oeis-a350768 | OEIS A350768: next term counts the terms that have appeared as often as the current one | : ∀ v : ℕ, 0 < v → Set.Finite {n : ℕ | 1 ≤ n ∧ a n = v}
+oeis-a212490 | A212490: a(n) <= 2^(n-1) * Product_{k=1..n} A000396(k) | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 < m ∧ solCount m = n ∧ m ≤ 2 ^ (n - 1) * ∏ k ∈ Finset.Icc 1 n, perfectNum k
+oeis-a258195 | OEIS A258195: permutation of the odd primes | : Set.BijOn a (Set.Ici 1) {p : ℕ | p.Prime ∧ p ≠ 2}
+oeis-a291855 | OEIS A291855: numbers k such that gpf(2^k - 1) - 1 is not divisible by k | : ∀ n : ℕ, IsA001153 n → 7 ≤ n → IsTerm (4 * n)
+oeis-a104169 | OEIS A104169: highly decomposable Smith numbers | : ∀ m : ℕ, IsHDSmith m → m ≠ 27 → Even m
+oeis-a396066 | OEIS A396066: least unused k with a(n-1)^4 + k^4 prime | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a316908 | A316908 versus A006931 | : ∀ n : ℕ, 3 ≤ n → A006931 n < a n
+oeis-a055173 | A055173: n-th distinct number to appear in A055171; also the n-th to appear in A055187. | : Set.BijOn a (Set.Ici 1) (Set.Ici 1)
+oeis-a357735 | OEIS A357735: Least unused k other than the partial sum s(n) with gcd(k, s(n)) > 1 | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a233293 | A233293: smallest number that is the largest value in exactly `n` Collatz trajectories | : ∀ n : ℕ, 10 < n → ∃ m : ℕ, {x : ℕ | 0 < x ∧ IsMaxOfTrajectory x m}.ncard = n
+oeis-a334126 | OEIS A334126: a permutation-type sequence avoiding perfect-power block sums | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a365059 | OEIS A365059: least unused multiple of the sum of distinct prime factors of the previous t | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 2 ≤ m}
+oeis-a352763 | OEIS A352763: EKG-like sequence with no common 1-bit with the previous term | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a230852 | OEIS A230852: four consecutive primes in arithmetic progression above 3*2^n | : ∀ n : ℕ, 8 < n → a n ≠ 0
+oeis-a397903 | Recursive prime sums with two or three summands | : ∀ p : ℕ, p.Prime → 23 < p → ∃ s : Finset ℕ, (s.card = 2 ∨ s.card = 3) ∧ s.sum id = p ∧ ∀ q ∈ s, RecursivePrime q
+oeis-a139807 | OEIS A139807: distinct values of the product of (part - 1) over partitions of n | : ∀ n : ℕ, 1 ≤ n → ((a n : ℚ) = PowerSeries.coeff n (X * (1 - X)⁻¹ + (1 - X ^ 12) * ((1 - X ^ 2) * (1 - X ^ 5))⁻¹ * (∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, (1 - X ^ (p + 1) : PowerSeries ℚ))⁻¹))
+oeis-a366351 | OEIS A366351: Smallest unused number whose binary string contains a binary prime factor of | : ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m
+oeis-a374242 | A374242: a(n) is the minimal absolute value of the determinant of a nonsingular n X n symm | : ∀ n : ℕ, 3 ≤ n → ∀ m : ℕ, IsLeast {d : ℕ | ∃ σ : Equiv.Perm (Fin (n - 1)), (toep σ).det ≠ 0 ∧ d = ((toep σ).det).natAbs} m → Odd m
+oeis-a357433 | OEIS A357433: binary string of a(n) plus the running sum appears in the binary concatenati | : Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m}
+oeis-a384275 | OEIS A384275: least unused number sharing a factor with the previous term and another earl | : Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m} ∧ {n | 1 ≤ n ∧ a n = n} = ({1, 2, 9} : Set ℕ)
+oeis-a202275 | OEIS A202275: A074753(n) - A202276(n) | : (∀ n ≥ 1, a n ≤ 15) ∧ {n : ℕ | 1 ≤ n ∧ a n = 15} = {195, 403, 434} ∧ ∀ n ≥ 687, a n < 0
+oeis-a380290 | OEIS A380290: [x^n] G(x)^n for G(x) = Product_{k >= 1} 1/(1 - x^k)^(k^2) | : (∀ p : ℕ, p.Prime → 7 ≤ p → ∃ z : ℤ, a p - 1 = ((p : ℚ) ^ 3) * (z : ℚ)) ∧ (∀ p n r : ℕ, p.Prime → 7 ≤ p → 1 ≤ n → 1 ≤ r → ∃ z : ℤ, a (n * p ^ r) - a (n * p ^ (r - 1)) = ((p : ℚ) ^ (3 * r)) * (z : ℚ))
+oeis-a277150 | OEIS A277150: lexicographically least sequence of nonnegative integers avoiding 7/6-powers | : ∀ n : ℕ, a (41190 * n + 41201) = a n + 3
+oeis-a277153 | OEIS A277153: lexicographically least sequence avoiding 9/7-powers | : ∀ n : ℕ, a (44 * n + 2701) = a n + 2
+oeis-a156769 | OEIS A156769: denominator(2^(2n-2)/(2n-1)!) | : ∀ n : ℕ, 1 ≤ n → (a n : ℚ) = (A036279 n : ℚ) * c n
+oeis-a375204 | OEIS A375204: Record values in A375202 | : (∀ k : ℕ, IsRecord ((2 : ℤ) ^ k)) ∧ (∀ k : ℕ, IsRecord (3 * (2 : ℤ) ^ k)) ∧ (∀ k : ℕ, IsRecord (5 * (2 : ℤ) ^ k)) ∧ (∀ v : ℕ, 1 ≤ v → IsRecord (v : ℤ) → v.primeFactors ⊆ {2, 3, 5})
+oeis-a401805 | OEIS A401805: exceptions with the smaller twin prime as anchor | : {p : ℕ | IsException p} = ({739, 907, 1579, 2851, 3607, 4153, 6073, 7789, 10663, 12637, 18451, 46807} : Set ℕ)
+oeis-a399797 | OEIS A399797: cycles in a prime and divisor-pair iteration | : (∀ n : ℕ, 2 ≤ n → ∃ t : ℕ, (step 2)^[t] n = 4 ∨ (step 2)^[t] n = 5) ∧ (∃ k n : ℕ, 0 < k ∧ 2 ≤ n ∧ ∀ B : ℕ, ∃ T : ℕ, ∀ t : ℕ, T ≤ t → B < (step k)^[t] n)
+oeis-a357432 | OEIS A357432: sum of all terms appears in the concatenation of the previous terms | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a138004 | OEIS A138004 — uniform nontrivial binary Ducci cycle lengths | : ∀ k : ℕ, Odd k → (∃ m : ℕ, nontrivialCycleLengths k = {m}) → Nat.Prime k
+oeis-a372032 | OEIS A372032: earliest distinct sequence with a(2n+1) = a(2n) XOR a(n) | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a331729 | OEIS A331729: Ulam numbers between m and 2m | : (∀ m : ℕ, 1 < m → ∃ j : ℕ, 1 ≤ j ∧ m < u j ∧ u j < 2 * m) ∧ (∀ m : ℕ, 4 < m → ∃ j : ℕ, 1 ≤ j ∧ m < u j ∧ u j < u (j + 1) ∧ u (j + 1) < 2 * m)
+oeis-a338338 | OEIS A338338: lexicographically earliest sequence with all prime-multiple runs of length e | : ∀ a : ℕ → ℕ, LexLeast a → Set.BijOn a (Set.Ici 1) (Set.Ici 1)
+oeis-a355611 | OEIS A355611: binary-string-avoiding differences sequence | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+oeis-a151323 | OEIS A151323: quadrant walks with steps (-1,-1), (-1,0), (0,-1), (0,1), (1,0), (1,1) | : (1 + 2 * X * PowerSeries.mk (fun n => (a n : ℚ))) ^ 4 * (1 - 6 * X) = 1 + 2 * X ∧ (∀ n : ℕ, 2 ≤ n → ((n : ℤ) + 1) * a n - 2 * (2 * n + 1) * a (n - 1) - 12 * ((n : ℤ) - 1) * a (n - 2) = 0)
+oeis-a398550 | OEIS A398550: maximum denominator in a weighted unit-fraction equation | : ∀ n : ℕ, 4 ≤ n → IsGreatest {m : ℕ | ∃ x : Fin n → ℕ, Admissible x ∧ ∃ i, x i = m} (greedyMaximum n)
+oeis-a323653 | OEIS A323653: multiperfect numbers m such that sigma(m) is also multiperfect | : (∀ m : ℕ, IsTerm m ↔ Multiperfect m ∧ Nat.Coprime (sig m / m) m) ∧ (∀ m : ℕ, IsTerm m ↔ m = 1 ∨ (1 < m ∧ Multiperfect m ∧ ¬ (sig m / m) ∣ m)) ∧ (∀ m : ℕ, 1 < m → IsTerm m → sig m / m = leastNonDivPrime m) ∧ Set.Finite 
+oeis-a302930 | OEIS A302930: Maximum number of 6's in an infinite Minesweeper grid with n mines | : ∀ n : ℕ, 6 ≤ n → a n = (Finset.Icc 2 (n / 2)).sup (fun i => (n - 2 * i) * (i - 1) / i) ∧ (a n : ℤ) = n + 1 - Nat.sqrt (8 * n - 1)
+oeis-a174162 | OEIS A174162: smallest new prime divisor of 2 k a(n-1) + 1 with minimal k | : Set.BijOn a {n : ℕ | 1 ≤ n} {p : ℕ | p.Prime} ∧ ∀ j : ℕ, 1 ≤ j → ∃ n : ℕ, 2 ≤ n ∧ k n = j
+oeis-a251416 | OEIS A251416: smallest number missing from the first n terms of the Yellowstone permutatio | : (∀ n : ℕ, 30 < n → (a n).Prime) ∧ (∀ p : ℕ, p.Prime → ∃ n : ℕ, 1 ≤ n ∧ a n = p) ∧ (∀ m n : ℕ, 30 < m → m ≤ n → a m ≤ a n)
+oeis-a095812 | OEIS A095812: greatest number not divisible by 4 with exactly n partitions into three posi | : ∀ i : ℕ, i < vals.length → IsGreatest {m : ℕ | ¬ 4 ∣ m ∧ r m = i + 1} (vals.getD i 0)
+oeis-a381616 | OEIS A381616: existence of every run length in A381019 | : ∀ n : ℕ, 1 ≤ n → ∃ j : ℕ, 1 ≤ j ∧ IsRunStart n j
+oeis-a035026 | A035026: Number of times that i and 2n-i are both prime, for i = 1, ..., 2n-1. | : (∀ i : Fin lastIndices.length, IsGreatest (occurrences i.val) lastIndices[i]) ∧ (∀ i : Fin counts.length, (occurrences i.val).ncard = counts[i])
+oeis-a164032 | A164032: ON cells of a 2-dimensional cellular automaton | : (∀ k : ℕ, (List.range (2 ^ (k + 1))).map (fun i => a (i + 1)) = s k) ∧ (∀ k j : ℕ, 2 < 2 ^ k + j → 1 ≤ j → j ≤ 2 ^ k → a (2 ^ k + j) = 4 * a j)
+oeis-a014525 | OEIS A014525: the order of the shuffle group for a deck of 3n cards | : (∀ m : ℕ, a (3 ^ m) = (m + 1) * 6 ^ (m + 1)) ∧ (∀ m : ℕ, 1 ≤ m → (a (4 * m) : ℚ) = 1 / 2 * ((3 * (4 * m)).factorial : ℚ)) ∧ (∀ n : ℕ, (¬ ∃ m : ℕ, n = 3 ^ m) → (¬ ∃ m : ℕ, 1 ≤ m ∧ n = 4 * m) → a n = (3 * n).factorial)
+oeis-a308617 | A308617: Repeated A088387 values between consecutive primes | : ∀ q r p : ℕ, consecutivePrimes q r → Nat.Prime p → 1 < (solutions q r p).card → (solutions q r p).card = 2
+oeis-a358026 | OEIS A358026: a three-case EKG-like sequence | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m} ∧ ∀ m n : ℕ, 1 ≤ m → m < n → (a m).Prime → (a n).Prime → a m < a n
+oeis-a395523 | The period in iteration time of the Fibonacci function | : conjectureOne ∧ conjectureTwo
+oeis-a008978 | OEIS A008978: a(n) = (5n)!/(n!)^5 and Bala's series E(x), F(x) | : ∀ E F : PowerSeries ℚ, constantCoeff E = 1 → X * derivative ℚ E = E * (PowerSeries.mk fun n => if n = 0 then 0 else a n / 120) → constantCoeff F = 1 → (∀ n : ℕ, coeff n (F ^ (120 * n)) = a n) → (∀ n : ℕ, ∃ z : ℤ, coeff
+oeis-a378233 | OEIS A378233: least novel multiple of a prime determined by the kernel of i*j | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m} ∧ (∀ m n : ℕ, 1 ≤ m → m < n → (a m).Prime → (a n).Prime → a m < a n) ∧ (∀ m n : ℕ, 1 ≤ m → m < n → rad (a m) = rad (a n) → a m < a n)
+oeis-a380974 | OEIS A380974: numbers k such that k(k-1) has exactly two distinct decimal digits | : (∀ k : ℕ, a (20 + 5 * k) = (10 ^ (3 + k) + 2) / 6 ∧ a (21 + 5 * k) = (10 ^ (3 + k) + 2) / 3 ∧ a (22 + 5 * k) = (2 * 10 ^ (3 + k) + 1) / 3 ∧ a (23 + 5 * k) = 10 ^ (3 + k) ∧ a (24 + 5 * k) = 10 ^ (3 + k) + 1) ∧ (PowerSer
+oeis-a245329 | OEIS A245329: a(n) = Sum_{k=0..n} C(n,k)^3 (-8)^k | : (∀ p : ℕ, p.Prime → 3 < p → RatCong p 3 (∑ k ∈ Finset.range p, ((-1) ^ k * a k : ℚ)) ((jacobiSym p 3 : ℚ) - (p : ℚ) ^ 2 / 12 * B (p - 2))) ∧ (∀ p : ℕ, p.Prime → 3 < p → RatCong p 1 (∑ k ∈ Finset.range p, ((-1) ^ k * a 
+oeis-a257876 | OEIS A257876: Sequence (a(n)) generated by Rule 1 with a(1) = 0 and d(1) = 2 | : Set.BijOn a {n : ℕ | 1 ≤ n} Set.univ ∧ ∀ (a1 : ℕ) (d1 : ℤ), (a1 = 0 → Set.BijOn (aSeq a1 d1) {n : ℕ | 1 ≤ n} Set.univ) ∧ (0 < a1 → Set.BijOn (aSeq a1 d1) {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}) ∧ (d1 = 0 → Set.BijOn (dSeq a1 
+oeis-a206198 | OEIS A206198: (n+1) X (n+1) 0..3 arrays with every 2 X 3 or 3 X 2 subblock having exactly  | : (PowerSeries.mk fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) * (1 - 100 * X ^ 3) = 4 * X * (64 + 265 * X + 1284 * X ^ 2 + 1830 * X ^ 3 + 3234 * X ^ 4 - 7224 * X ^ 5 - 5440 * X ^ 6) ∧ ∀ n > 7, (a n : ℤ) = 100 * a (n -
+oeis-a194433 | A194433: Toothpicks and D-toothpicks added at stage n to A194432 | : ∀ k : ℕ, 1 ≤ k → a (2 ^ k + 1) = 16
+mo-415812 | Rational points on the Picard curve `y³ = x⁴ + x + 1` | : ∀ x y : ℚ, y ^ 3 = x ^ 4 + x + 1 → (x = -1 ∧ y = 1) ∨ (x = 0 ∧ y = 1)
+mo-324865 | Irreducibility of q-factorial plus 1 | : ∀ n : ℕ, 0 < n → Irreducible ((∏ i ∈ Finset.range n, ∑ j ∈ Finset.range (i + 1), (X : ℤ[X]) ^ j) + 1)
+mo-495190 | For n=4, p^k, 2p^k, does there always exist a primitive root that is a prime number? | : ∀ n : ℕ, (n = 4 ∨ ∃ p k : ℕ, p.Prime ∧ Odd p ∧ 0 < k ∧ (n = p ^ k ∨ n = 2 * p ^ k)) → ∃ q : ℕ, q.Prime ∧ q < n ∧ orderOf (q : ZMod n) = Nat.totient n
+mo-501888 | How to solve Diophantine equations with deleted digits | : ∀ (N n : ℕ) (a : ℕ → ℕ), 0 < N → 0 < n → (∀ i ∈ Finset.Icc 1 N, a i = 0 ∨ a i = 4) → 5 ^ N - 1 = n ^ 2 * ∑ i ∈ Finset.Icc 1 N, a i * 5 ^ (N - i) → n = 1 ∧ ∀ i ∈ Finset.Icc 1 N, a i = 4
+mo-91350 | Primality criteria for specific class of Wagstaff numbers ? | : ∀ p : ℕ, p.Prime → p % 4 = 1 → (((2 ^ p + 1) / 3).Prime ↔ S ((2 ^ p + 1) / 3) ((p - 1) / 2) = 3 * (2 : ZMod ((2 ^ p + 1) / 3))⁻¹)
+mse-2049089 | Packing squares of sides 1 through 38 into a square of side 138 | : ∃ x y : Fin 38 → ℝ, (∀ i, 0 ≤ x i ∧ x i + side i ≤ 138 ∧ 0 ≤ y i ∧ y i + side i ≤ 138) ∧ (∀ i j, i ≠ j → x i + side i ≤ x j ∨ x j + side j ≤ x i ∨ y i + side i ≤ y j ∨ y j + side j ≤ y i)
+mo-515472 | Can two Pascal triangles generate SL_n(F_p)? | : ∀ (n p : ℕ), 2 ≤ n → n < p → p.Prime → ∀ A : Matrix (Fin n) (Fin n) (ZMod p), A.det = 1 ↔ A ∈ Submonoid.closure ({Matrix.of fun i j : Fin n => ((Nat.choose i j : ℕ) : ZMod p), (Matrix.of fun i j : Fin n => ((Nat.choose
+mo-70391 | Convex bodies with constant maximal section function in odd dimensions | : ∀ K : Set E, IsCompact K → Convex ℝ K → (interior K).Nonempty → (∃ c : ENNReal, ∀ u : E, ‖u‖ = 1 → maxSection K u = c) → ∃ (x : E) (r : ℝ), K = Metric.closedBall x r
+mo-363618 | Positive kernel vectors of weighted oriented graphs | : ∀ (n : ℕ), 0 < n → ∀ A B : Matrix (Fin n) (Fin n) ℝ, A.transpose = -A → B.transpose = -B → (∀ i j, Relation.ReflTransGen (fun s t => 0 < A s t) i j) → (∀ i j, 0 < A i j ↔ 0 < B i j) → A.rank = B.rank → (positiveKernel 
+mo-406658 |  | : ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsMulLeftInvariant] [μ.IsOpenPosMeasure] [μ.Regular], ∃ (ι 
+mo-452796 |  | : ∀ p : List ℤ, (optimal p).Perm p ∧ ∀ q : List ℤ, q.Perm p → score q ≤ score (optimal p)
+arxiv-2409.16778 |  | : ∀ t : ℕ, 2 ≤ t → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 2 ≤ N ∧ ∀ n : ℕ, N ≤ n → ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ Real.rpow (n : ℝ) ε ∧ ∃ color : Fin n → Fin n → Fin m, UniqueOnCliques t color
+mo-264059 |  | : ¬ ∃ μ : Measure (ℝ × ℝ), IsProbabilityMeasure μ ∧ ∀ f : ℝ × ℝ → ℝ, ContDiff ℝ ⊤ f → (Integrable (dx f) μ → signMean (fun z => z.1 * f z) = ∫ z, dx f z ∂μ) ∧ (Integrable (dy f) μ → signMean (fun z => z.2 * f z) = ∫ z, d
+mo-247220 |  | : ∀ (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν], area μ ν ≤ levy μ ν ∧ levy μ ν ≤ (area μ ν) ^ (2 : ℝ)⁻¹
+mo-246932 |  | : ∀ (n : ℕ) (d : Fin n → ℕ) (L : Matrix (Fin n) (Fin n) ℝ) (e : (i : Fin n) → Fin (d i) → ℝ), L.PosSemidef → (∀ i, ∑ j, L i j = 0) → (∀ i j, i ≠ j → L i j ≤ 0) → Polynomial.X ^ n * (blockMatrix L e).charpoly = Polynomial
+mo-297783 | Paseman's skipping prime conjecture | : True ↔ Conjecture
+arxiv-2610.21627 |  | : ∀ (p q r : ℕ), 1 ≤ p → p < q → q < r → Nat.gcd (Nat.gcd p q) r = 1 → ∀ k : ℕ → ℤ, GrowthSequence p q r k → let period := growthPeriod p q r ∀ n : ℕ, 1 ≤ n → 2 * (period : ℤ) * k (n + period) - ((n + period : ℕ) : ℤ) ^ 
+arxiv-2505.03665 | Symmetric joint distribution of max leaves at a vertex and max twin class size minus 1 | : ∀ n i j : ℕ, classCount n i j = classCount n j i
+arxiv-2609.06553 |  | : ∀ K : FaceMatrix, K.transpose = K → (∀ i, K i i = 1) → (∀ i j, i ≠ j → 1 < K i j ∧ K i j < 2) → let H := normalGram K H.PosSemidef → H.rank = 3 → (∃ S : Fin 4 → ℝ, (∀ i, 0 < S i) ∧ H.mulVec S = 0) → RegularMorley K H →
+arxiv-2402.17962 |  | : ∀ n k : ℕ, 2 ≤ k → 2*k ≤ n → ∀ q ∈ sets n (k-1), q%2 = 0 → ∀ count parent bag, decomposition n k count parent bag → ∃ j < count, load n k (paperBag n k q) ≤ load n k (bag j)
+arxiv-2406.16647 |  | : ∀ H : FiniteGraph, ∃ p : FiniteGraph → ℕ, (∀ A B, IsMinor A B → p A ≤ p B) ∧ ∀ C : Set FiniteGraph, MinorClosed C → (HasErdosPosaProperty H C ↔ ∃ b : ℕ, ∀ G ∈ C, p G ≤ b)
+mo-53609 |  | : ∃ algorithm : SystemCode → Bool, Computable algorithm ∧ ∀ input : SystemCode, ValidSystem input → (algorithm input = true ↔ SeparatedFromLattice input)
+opg-ptas-for-feedback-arc-set-in-tournaments |  | : ∃ (machine : Turing.TM2ComputableAux Computability.Γ' Computability.Γ') (answer : Tolerance → Input → List ℕ), ∀ ε : Tolerance, ∃ bound : Polynomial ℕ, ∀ input : Input, let word := encodeInput ε input let result := (an
+arxiv-2507.01332 |  | : ∀ n : ℕ, ∃ Q : FiniteMatroid n → Polynomial ℤ, IsInverseKLFamily Q ∧ ∀ M : FiniteMatroid n, let Y := inverseZ Q M (∀ i : ℕ, Y.coeff i * Y.coeff (i + 2) ≤ (Y.coeff (i + 1)) ^ 2) ∧ (∀ i j k : ℕ, i < j → j < k → Y.coeff i
+arxiv-2605.10608 |  | : ∀ n : ℕ, ∃ T : JackTable n, IsJackTable T ∧ ∀ a b : YoungDiagram, a.card + b.card ≤ n → ∃ g : ShapeCoefficients, IsProductExpansion T a b g ∧ ∀ c : YoungDiagram, c.card = a.card + b.card → SchurMultiplicityOne a b c (g
+oeis-a292082 | A292082: Primes p such that (p^2 - 1) / 2 is a square (A000290). | : {p : ℕ | p.Prime ∧ ∃ k : ℕ, p ^ 2 - 1 = 2 * k ^ 2}.Finite
+oeis-a231557 | A231557: Least positive integer k <= n such that 2^k + (n - k) is prime, or 0 if such an i | : ∀ n : ℕ, 0 < n → ∃ k : ℕ, 0 < k ∧ k ≤ n ∧ (2 ^ k + (n - k)).Prime
+oeis-a000954 | A000954: Goldbach's Conjecture | : ∀ n : ℕ, 2 < n → Even n → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = n
+oeis-a060464 | A060464: Numbers that are not congruent to 4 or 5 mod 9. | : ∀ n : ℕ, (∃ x y z : ℤ, (n : ℤ) = x ^ 3 + y ^ 3 + z ^ 3) ↔ (n % 9 ≠ 4 ∧ n % 9 ≠ 5)
+oeis-a215486 | A215486: n - 1 mod phi(n), where phi(n) is Euler's totient function. | : ∀ n : ℕ, 1 ≤ n → (a n = 0 ↔ n = 1 ∨ n.Prime)
+oeis-a330382 | A330382: k-1 | 2^k-2 at cubes of Mersenne numbers | : ∀ n : ℕ, 2 < n → ((2 ^ n - 1) ^ 3 - 1 ∣ 2 ^ ((2 ^ n - 1) ^ 3) - 2 ↔ n * (n - 1) ∣ 2 ^ n - 2)
+oeis-a301925 | A301925: a(n) is the smallest prime p such that the gap between p and the next prime is 4* | : ∀ n : ℕ, 1 ≤ n → ∃ p : ℕ, p.Prime ∧ (p + 4 * n).Prime ∧ ∀ m : ℕ, p < m → m < p + 4 * n → ¬ m.Prime
+oeis-a230351 | A230351: Number of ordered ways to write n = p + q (q > 0) with p, 2*p^2 - 1 and 2*q^2 - 1 | : ∀ n : ℕ, 3 < n → ∃ p q : ℕ, 0 < q ∧ p + q = n ∧ p.Prime ∧ (2 * p ^ 2 - 1).Prime ∧ (2 * q ^ 2 - 1).Prime
+oeis-a237819 | A237819: Number of primes p < n such that floor(sqrt(n-p)) is a Sophie Germain prime. | : ∀ n : ℕ, 5 < n → ∃ p : ℕ, p.Prime ∧ p < n ∧ (Nat.sqrt (n - p)).Prime ∧ (2 * Nat.sqrt (n - p) + 1).Prime
+oeis-a072868 | A072868: Numbers k such that sigma(sigma(k) - k) = k. | : ∀ k : ℕ, 1 ≤ k → (sigma 1 (sigma 1 k - k) = k ↔ ∃ q : ℕ, (2 ^ q - 1).Prime ∧ k = 2 ^ q)
+oeis-a220455 | A220455: Number of ways to write n=x+y (x>0, y>0) with 3x-2, 3x+2 and 2xy+1 all prime | : ∀ n : ℕ, 7 < n → ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (3 * x - 2).Prime ∧ (3 * x + 2).Prime ∧ (2 * x * y + 1).Prime
+oeis-a230252 | A230252: Number of ways to write n = x + y (x, y > 0) with 2*x + 1, x^2 + x + 1 and y^2 +  | : ∀ n : ℕ, 1 < n → ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧ (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+oeis-a227864 | A227864: Smallest base in which n's digital reversal is prime, or 0 if no such base exists | : {n : ℕ | ¬ ∃ b : ℕ, 2 ≤ b ∧ (reversal b n).Prime} = {0, 1, 4}
+oeis-a331234 | The largest triangular number with nine positive divisors | : IsGreatest {m : ℕ | (∃ k : ℕ, m = k * (k + 1) / 2) ∧ m.divisors.card = 9} ((13558774610046711780701 * 19175002942688032928599 : ℕ) ^ 2)
+oeis-a387947 | A387947: Number of prime pairs {p, q} with n >= p > q such that (p-1)^2 == (q-1)^2 (mod n) | : ∀ n : ℕ, 1 ≤ n → ((∃ p q : ℕ, p.Prime ∧ q.Prime ∧ q < p ∧ p ≤ n ∧ (p - 1) ^ 2 ≡ (q - 1) ^ 2 [MOD n]) ↔ n ∉ ({1, 2, 4, 9, 25} : Finset ℕ))
+oeis-a124868 | A124868: Natural numbers that are not the sum of 3 distinct primes. | : {n : ℕ | 0 < n ∧ ¬ ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p < q ∧ q < r ∧ p + q + r = n} = ({1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 17} : Set ℕ)
+oeis-a067129 | A067129: Numbers k such that sigma(k - 3) + sigma(k + 3) = sigma(2 * k) | : ∀ k : ℕ, IsTerm k → Odd k
+oeis-a367857 | A367857: a(n) is the smallest base b such that (b+1)^n in base b is a palindrome. | : ∀ n : ℕ, 3 < n → a n = Nat.choose n (n / 2) + 1
+oeis-a306238 | A306238: Smallest positive integer k such that floor(n! / k) is odd | : ∀ n k : ℕ, 1 < n → IsLeastOddQuotient n k → Nat.Prime k
+oeis-a058914 | OEIS A058914: fixed points of Minkowski's question-mark function | : ∀ f : ℝ → ℝ, ContinuousOn f (Icc 0 1) → (∀ x ∈ Icc (0 : ℝ) 1, f (x / (x + 1)) = f x / 2) → (∀ x ∈ Icc (0 : ℝ) 1, f (1 - x) = 1 - f x) → {x ∈ Icc (0 : ℝ) 1 | f x = x}.ncard = 5
+oeis-a139804 | A139804: Smallest m such that (3^n)! + m is prime | : ∀ n m : ℕ, IsLeastValid n m → m = 1 ∨ Nat.Prime m
+oeis-a033188 | Minimum common difference of prime progressions in OEIS A033188 | : ∀ n : ℕ, 8 ≤ n → IsLeast (primeProgressionDifferences n) (primorial n)
+oeis-a342070 | OEIS A342070 | : IsGreatest {k : ℕ | primesIn (k + 1) (2 * k) < primesIn (2 * k + 1) (3 * k)} 1323
+oeis-a238645 | A238645: Number of odd primes p < 2*n such that the number of squarefree numbers among 1,  | : (∀ n : ℕ, 1 < n → 0 < a n) ∧ ∀ n : ℕ, 1 ≤ n → (a n = 1 ↔ n ∈ ({2, 4, 7, 14, 19, 29} : Finset ℕ))
+oeis-a004044 | A004044: The classic football pool problem: size of minimal covering code in {0,1,2}^n wit | : ∀ m : ℕ, 0 < m → footballPool ((3 ^ m + 1) / 2) = 3 ^ ((3 ^ m + 1) / 2 - m)
+oeis-a263998 | A263998: Number of ordered ways to write n as x^2 + 2*y^2 + p*(p+d)/2, where x and y are n | : (∀ n : ℕ, 0 < n → 0 < a n) ∧ (∀ n : ℕ, 0 < n → (a n = 1 ↔ n = 1 ∨ n = 2 ∨ n = 8))
+oeis-a126241 | OEIS A126241: Terras's coefficient stopping time conjecture | : ∀ n : ℕ, 2 ≤ n → ∀ d : ℕ, IsDropTime n d ↔ IsCoefTime n d
+oeis-a022558 | A022558: The patterns 1342 and the pair 2143, 415263 have equal avoidance counts | : ∀ n : ℕ, Nat.card {perm : Equiv.Perm (Fin n) // AvoidsPattern perm ![1, 3, 4, 2]} = Nat.card {perm : Equiv.Perm (Fin n) // AvoidsPattern perm ![2, 1, 4, 3] ∧ AvoidsPattern perm ![4, 1, 5, 2, 6, 3]}
+oeis-a144876 | OEIS A144876: attaining the area bound for square dissections | : ∀ n : ℕ, 0 < n → ∃ tiles : Finset Shape, distinctPolyominoes tiles ∧ dissects n tiles ∧ ∀ candidates : Finset Shape, distinctPolyominoes candidates → (∑ a ∈ candidates, a.card) = n ^ 2 → candidates.card ≤ tiles.card
+mse-3219050 | `2 ^ n - n` and `2 ^ n + n` simultaneously prime | : ∀ n : ℕ, (2 ^ n - n).Prime → (2 ^ n + n).Prime → n = 3 ∨ n = 9
+mo-297601 | MathOverflow 297601: is every positive integer a difference of two powers? | : ∀ n : ℕ, 0 < n → ∃ r s i j : ℕ, 0 < r ∧ 0 < s ∧ 1 < i ∧ 1 < j ∧ (n : ℤ) = (r : ℤ) ^ i - (s : ℤ) ^ j
+mse-3925067 | Is there a group $G$ for which $\mathrm{Aut}(G) \simeq (\mathbb{R},+)$? | : ¬ ∃ (G : Type) (_ : Group G), AutIsReal G
+erdos-738 | Erdős Problem 738 | : ∀ {V : Type} (G : SimpleGraph V), G.chromaticNumber = ⊤ → G.CliqueFree 3 → ∀ {W : Type} [Fintype W] (T : SimpleGraph W), T.IsTree → T.IsIndContained G
+mse-2161989 | Records of the fundamental Pell solution occur only at primes beyond 46 | : ∀ s : ℕ, 46 < s → ¬ s.Prime → ¬ IsSquare s → ∃ p : ℕ, p.Prime ∧ p < s ∧ f s < f p
+arxiv-2511.19744 | Toda primes | : ∀ n : ℕ, 0 < n → ∃ p q : ℕ, p ≠ q ∧ IsTodaPrime n p ∧ IsTodaPrime n q
+mo-507809 | A Collatz-type problem | : (⋃ n : ℕ, (layer n : Set ℕ)) = {x : ℕ | 0 < x ∧ Odd x}
+arxiv-1810.06660 | Connected strongly regular graphs of even order are class 1 | : ∀ (n k ℓ μ : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.IsSRGWith n k ℓ μ → 0 < k → k < n - 1 → G.Connected → Even n → IsEmpty (G ≃g petersen) → G.lineGraph.chromaticNumber = k
+mo-245516 | Does every separable Banach space have a Markushevich–Auerbach basis? | : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] [TopologicalSpace.SeparableSpace X], ¬ FiniteDimensional ℝ X → ∃ (x : ℕ → X) (f : ℕ → (X →L[ℝ] ℝ)), Dense (Submodule.span ℝ (Set.range x) : Set X)
+arxiv-2604.17847 | Fibonacci totients and Sophie Germain primes: the converse conjecture | : ∀ q : ℕ, q.Prime → q ≠ 2 → (S q).Nonempty → ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD q] ∧ rankOfApparition p ∣ pisano q
+arxiv-1807.06436 | A Nordhaus–Gaddum conjecture for the minimum number of distinct eigenvalues | : ∀ (n : ℕ) (G : SimpleGraph (Fin n)), q G + q Gᶜ ≤ n + 2 ↔ ¬ (Nonempty (G ≃g pathGraph 4) ∨ Nonempty (G ≃g pathGraph 5) ∨ Nonempty (G ≃g (pathGraph 5)ᶜ) ∨ Nonempty (G ≃g T22))
+wp-bipartite-graph | Do crown graphs require the longest word-representants among bipartite graphs? | : ∀ (n : ℕ) (W : Type) [Fintype W] [DecidableEq W], Fintype.card W = 2 * n → ∀ G : SimpleGraph W, G.Colorable 2 → representationNumber G ≤ representationNumber (crownGraph n)
+arxiv-2603.15098 |  | : ∀ U : Set Sphere, IsOpen U → IsConnected U → ∃ (V : Set Sphere) (f : Sphere → Sphere), IsCircleDomain V ∧ IsConformalEquivalence f U V

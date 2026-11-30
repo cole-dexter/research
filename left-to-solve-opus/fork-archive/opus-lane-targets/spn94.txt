@@ -1,0 +1,4 @@
+mo-224107 | statementPR #81542 by Genbox | Zero-one links | : IsLink 3 (fun i => ([false, true, false, true, true, true, false, false] : List Bool).getD i false) ∧ IsLink 3 (fun i => ([false, true, tr
+mo-320282 | statementPR #81926 by Genbox | Total coloring of complete graphs of odd order | : ∀ n : ℕ, ∃ vertex : ZMod (2*n+1) → ZMod (2*n+1), ∃ edge : ZMod (2*n+1) → ZMod (2*n+1) → ZMod (2*n+1), Function.Injective vertex ∧ (∀ x y, 
+mo-357848 | statementPR #81994 by petepp2 | Representations `p = a x³ + b y³` and `3`-ranks of `y² = x³ + 9p²` | : ∀ p : ℕ, p.Prime → p % 3 = 2 → (Rep 1 6 p ↔ Rep 2 3 p) ∧ (Rep 1 6 p ↔ Rep 4 12 p) ∧ (Rep 1 6 p ↔ Rep 9 18 p)
+oeis-a300859 | statementPR #82090 by gaudinfrederic | A300859: positions of records in A045763 | : ∀ k : ℕ, (∃ p e : ℕ, p.Prime ∧ 1 ≤ e ∧ k = p ^ e) → ¬ rec_ k

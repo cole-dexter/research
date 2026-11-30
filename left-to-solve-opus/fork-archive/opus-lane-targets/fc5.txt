@@ -1,0 +1,5 @@
+Erdos49.erdos_49.variants.primes_maximal
+KaplanskyUInvariant.u_invariant_values
+Arxiv.math.0608009.dixmier_conjecture.variants.dimension_one
+Arxiv.math.0608009.dixmier_conjecture.variants.dimension_two
+Arxiv.math.0608009.poisson_conjecture.variants.dimension_one

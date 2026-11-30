@@ -1,0 +1,7 @@
+oeis-a357990 | statementPR #81382 by romechenko | OEIS A357990: The first column and the number of permutations with given excedances | : ∀ n : ℕ, table n 1 = (excedanceCount n : ℤ)
+oeis-a125197 | statementPR #80975 by gaudinfrederic | A125197: `n` such that pre- and post-concatenating `7`, `13` and | : ∀ a b c : ℕ, a.Prime → b.Prime → c.Prime → a < b → b < c → (∃ n : ℕ, 0 < n ∧ (cat a n).Prime ∧ (cat n a).Prime ∧ (cat b n).Prime ∧ (cat n 
+oeis-a165217 | statementPR #80934 by darylmartis | Regions cut out by diagonals parallel to the sides of a regular polygon | : ∀ n : ℕ, 2 ≤ n → a (2 * n) = (2 * (n : ℚ) - 1) * (4 * (n : ℚ) ^ 3 - 4 * (n : ℚ) ^ 2 + 6 * n - 3) / 3
+oeis-a261602 | statementPR #81127 by romechenko | Strict increase up to the midpoint for the ordered-pair permutation count | : ∀ n k : ℕ, 0 < n → 0 < k → 2 * k ≤ n * n → count n (k - 1) < count n k
+oeis-a047873 | statementPR #81062 by SudharsanAnimations | OEIS A047873: a lower bound for Honaker's triangle problem | : ∀ n : ℕ, 2 ≤ n → honaker n = lb n
+oeis-a368196 | statementPR #81056 by SudharsanAnimations | OEIS A368196: Trajectories of the prime-gap / x + primepi(x) map reach 2 | : ∀ n : ℕ, 4 ≤ n → ∃ k : ℕ, f^[k] n = 2
+arxiv-2609.25016 | statementPR #81067 by AkiRA-COM-FP |  | : ∀ (R : Type u) [Ring R] [IsDomain R], IsDomain (MonoidAlgebra R G1) ∧ IsDomain (MonoidAlgebra R G2) ∧ IsDomain (MonoidAlgebra R G3)

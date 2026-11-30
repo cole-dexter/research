@@ -1,0 +1,55 @@
+{
+  "summary": "Adversarial fidelity and novelty review of the prepared a005777 proof before filing",
+  "agentCount": 1,
+  "logs": [],
+  "result": {
+    "id": "oeis-a005777",
+    "source_claim": "A005777 (offset 1, 'Rook polynomials', a diagonal of A259985 = Whitehead 1979 Table 1): a(n) = sigma_{n,n-1}, the number of placements of n-1 nonattacking rooks on the n x n cyclic 4-diagonal board {(i,j): (j-i) mod n in {0,1,2,3}}. Kotesovec, Aug 27 2016, labelled as conjecture: G.f. = x + 4x^2 - 15x^3 + x^3 (33 - 69x + 16x^2 - 14x^3 + 82x^4 - 8x^5 - 20x^6 - 38x^7 + 9x^8 + 9x^9 + 8x^10)/((1-x)^2 (1-x-x^2-x^3)^3).",
+    "formal_matches_source": true,
+    "already_known": true,
+    "weak_statement": false,
+    "evidence": [
+      "https://oeis.org/A005777 : the only formula is Kotesovec's g.f., marked 'Conjecture' (Aug 27 2016). The only %H link is E. G. Whitehead Jr., 'Four-discordant permutations', J. Austral. Math. Soc. Ser. A 28 (1979) 369-377. The %Y line reads 'A diagonal of A259985'. Offset is 1,2, and the data a(1..29) match.",
+      "https://oeis.org/history?seq=A005777 : Kotesovec added the conjecture in revs #15/#16 (2016). Sean A. Irvine added and edited the Whitehead link in 2025-2026 (revs #19-#23). No proof note has been added, and the label 'Conjecture' is still there.",
+      "https://oeis.org/A259985 : this is Whitehead's Table 1, the coefficients sigma_{n,k} of the rook polynomial of the 4-discordant board. Its diagonals are A004306, A005777 and A005778. Its rows agree with the formal board for n=0..19, including the full board for n<=4.",
+      "https://doi.org/10.1017/S1446788700012337 (Whitehead 1979, p. 373, eqs. (14)-(15)) has an explicit THEOREM: sum_n sigma_n(t) u^n = P(t,u)/Delta(t,u), where Delta = 1-(1+4t)u+4t^2u^2+t^2u^3+(t^2+4t^3+2t^4)u^4-(3t^4+4t^5)u^5-t^6u^7+t^8u^8 and P is an explicit polynomial of degree 11 in u.",
+      "Local check: expanding Whitehead's printed P/Delta reproduces the brute-force rook polynomials of the formal board(n) exactly for n=0..19. Substituting t=1/s, u=s*x and taking d/ds at s=0 gives (P1*D0 - P0*D1)/D0^2, with D0 = (1-x)^2(1-x-x^2-x^3)^2. sympy cancel of (that expression minus Kotesovec's g.f.) returns 0. So Kotesovec's g.f. is a two-line coefficient extraction from Whitehead's published bivariate g.f.",
+      "https://oeis.org/A004306 : the sibling diagonal (sigma_{n,n}) from the same Whitehead g.f. carries an unqualified G.f. with no 'Conjecture' label. OEIS treats that diagonal as settled by Whitehead and Metropolis-Stein-Stein.",
+      "Formal statement check: main is (A - (X+4X^2-15X^3)) * (1-X)^2(1-X-X^2-X^3)^3 = X^3 * N(X) in PowerSeries Z. This is equivalent to the conjectured g.f. because the denominator is a unit, and a 0 = 0 matches offset 1. board uses (j+n-i) % n < 4, which is Whitehead's sigma_n board (discordance with pi_j(i)=i+j-1 mod n, j=1..4). a(n+1) counts n-subsets that are rook placements, so it counts n rooks on an (n+1)x(n+1) board. Brute force reproduces a(1..7) and a DP reproduces a(1..20). The statement contains no slip, and the accepted proof is a genuine 16-state transfer-matrix argument."
+    ],
+    "predicted_review": "known",
+    "recommend_file": false,
+    "reason": "(1) Faithful. main states exactly Kotesovec's conjectured g.f., with the unit denominator cleared. The definition is correct: the cyclic offsets {0,1,2,3}, n-1 rooks, offset 1 with a(0)=0, and the full board for n<=4 all agree with Whitehead's Table 1 / A259985. The statement is an infinite g.f. identity, not a finite restatement. (2) The OEIS entry still labels the g.f. 'Conjecture' and has no proof note. But the one paper the entry itself cites (Whitehead 1979, linked in A005777 and A259985) proves the bivariate rational g.f. sigma(t,u) = P(t,u)/Delta(t,u) as an explicit Theorem (eq. 15). Kotesovec's univariate g.f. for the subdiagonal sigma_{n,n-1} follows directly by substituting t=1/s, u=s*x and taking the s^1 coefficient. I checked this symbolically: the difference from Kotesovec's formula is exactly 0, and the denominator (1-x)^2(1-x-x^2-x^3)^3 comes from D0^2 = (1-2x+x^4)^4 after cancellation. Whitehead's printed P/Delta also matches brute force for n=0..19, so there is no misprint to hide behind. This is the 'cited paper that directly gives the claim' case, so a skeptical maintainer would classify it as known rather than confirmed. (3) Predicted verdict: known. The Lean proof (16-state automaton plus Krylov recurrence) is a valid independent formal proof but adds no mathematical novelty. Do not file it as new. If filed at all, disclose Whitehead 1979 eq. (15) as the prior proof."
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "review:a005777",
+      "phaseIndex": 1,
+      "phaseTitle": "Review",
+      "agentId": "afbf4fd6a28639f4d",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796013453066,
+      "queuedAt": 1796013453056,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "oeis-a005777",
+      "promptPreview": "Skeptical maintainer review for lefttosolve.com (classes: confirmed = faithful and new; known = settled before, including in the source itself, a cited paper, or a classical theorem that directly gives the claim; misstated = formal statement not what the source says; finite restatements are weak). Our honesty rule: never exploit a formalization slip. Do not post anything, do not touch git.\nCase oe…",
+      "promptFramed": true,
+      "lastProgressAt": 1796013810912,
+      "tokens": 138179,
+      "toolCalls": 23,
+      "durationMs": 357846,
+      "resultPreview": "{\"id\":\"oeis-a005777\",\"source_claim\":\"A005777 (offset 1, 'Rook polynomials', a diagonal of A259985 = Whitehead 1979 Table 1): a(n) = sigma_{n,n-1}, the number of placements of n-1 nonattacking rooks on the n x n cyclic 4-diagonal board {(i,j): (j-i) mod n in {0,1,2,3}}. Kotesovec, Aug 27 2016, labelled as conjecture: G.f. = x + 4x^2 - 15x^3 + x^3 (33 - 69x + 16x^2 - 14x^3 + 82x^4 - 8x^5 - 20x^6 - 3…"
+    }
+  ],
+  "totalTokens": 138179,
+  "totalToolCalls": 23
+}

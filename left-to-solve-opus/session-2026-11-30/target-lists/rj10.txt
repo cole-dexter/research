@@ -1,0 +1,10 @@
+# RJ list 10: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a234808 | rejected rivals: 24818:azmiozgen@2026-11-28T09:25
+mo-415359 | rejected rivals: 91335:DanielZagaynov@2026-11-29T12:56
+opg-coloring-random-subgraphs | rejected rivals: 27237:seppo94@2026-11-28T10:59
+oeis-a063790 | rejected rivals: 62706:bear20252026@2026-11-29T04:51
+opg-circular-colouring-the-orthogonality-graph | rejected rivals: 26070:manoj1978@2026-11-28T10:21
+arxiv-1805.06848 | rejected rivals: 88498:ember-lab-admin@2026-11-29T12:07
+oeis-a058188 | rejected rivals: 21090:divmxnd0x@2026-11-28T05:46
+opg-bounding-the-chromatic-number-of-triangle-free-graphs-with-fixed-maximum-degree | rejected rivals: 16043:joshuadc11@2026-11-28T00:29
+erdos-1155 | rejected rivals: 15993:keiichisince1986-bot@2026-11-28T00:27

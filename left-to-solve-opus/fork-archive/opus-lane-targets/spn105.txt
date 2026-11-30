@@ -1,0 +1,9 @@
+oeis-a252739 | statementPR #82585 by max-otc | OEIS A252739 | : ∀ n : ℕ, a n = a n
+oeis-a371440 | statementPR #83725 by SudharsanAnimations | OEIS A371440: iteration steps of A267371 whose iterate ends in 1 | : ∀ m : ℕ, (pre m).getLast? = some 1 → pre (m + 1) = pre m ++ [0]
+mo-311559 | statementPR #82890 by joaonevess | About the existence of a particular kind of splitting function on atomless complete Boolea | : ∀ (B : Type u) [CompleteBooleanAlgebra B], (∀ a : B, ¬ IsAtom a) → ∃ f : {b : B // b ≠ ⊤} → B × B, IsSplittingFunction f ∧ IsMonotoneSplit
+oeis-a360589 | statementPR #83115 by SudharsanAnimations | OEIS A360589: records of A355432 | : ∀ n : ℕ, 3 ≤ n → InA364702 (a n)
+mo-312858 | statementPR #83625 by jarrettbranch | Berman's minmax problem for `2 × 2` minors and regular polygons | : ∀ (n : ℕ), 2 ≤ n → ∀ X : Fin n → ℝ × ℝ, ∃ i j k l : Fin n, i < j ∧ k < l ∧ Real.sin (Real.pi * (n / 2 : ℕ) / n) * |Δ X k l| ≤ Real.sin (Re
+oeis-a232805 | statementPR #83747 by SudharsanAnimations | OEIS A232805: a(n) is the length of the n-th chunk of nonprimes in this sequence | : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}
+mse-4191460 | statementPR #83015 by Genbox | Prime-power abundancy and the complementary lower bound | : ∀ p k m : ℕ, p.Prime → 5 ≤ p → abundancy (p^k) < (5/4 : ℚ) ∧ (p.Coprime m → 0 < m → σ 1 (p^k*m^2) = 2*(p^k*m^2) → (8/5 : ℚ) < abundancy (m
+mo-454528 | statementPR #82616 by joaonevess | A possible measure-theoretic pathology | : ∃ S : Set (ℝ × ℝ), S.Nonempty ∧ S ⊆ unitOpen ×ˢ unitOpen ∧ IsClosed (Subtype.val ⁻¹' S : Set ↥(unitOpen ×ˢ unitOpen)) ∧ HasShadows S ∧ ∃ W
+mo-351148 | statementPR #83623 by marcusbuffett | Sum of multi-index factorials | : ∀ d : ℕ, 0 < d → Tendsto (fun j : ℕ => ((∑ α ∈ Finset.Nat.antidiagonalTuple d j, ∏ i, (α i).factorial : ℕ) : ℝ) / (d * (j.factorial : ℝ)))

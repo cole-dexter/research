@@ -1,0 +1,5 @@
+mo-245556 | statementPR #81258 by Genbox | Another generalized Lehmer-Euler conjecture | : ((Finset.Icc 2 300).filter (fun n => ¬ n.Prime ∧ Nat.totient n ∣ 1 * (n - 1)) = ∅) ∧ ((Finset.Icc 2 300).filter (fun n => ¬ n.Prime ∧ Nat.
+mo-384166 | statementPR #81648 by joaonevess | Closed form for the inverse of a special transition matrix | : ∀ (n : ℕ) (A : Square (n + 1)) (b : Fin (n + 1) → ℝ), Submodule.span ℝ (Set.range (fun j : Fin (n + 1) => (A ^ j.val) *ᵥ b)) = ⊤ → (transi
+oeis-a338059 | statementPR #82030 by SudharsanAnimations | OEIS A338059: the Enots Wolley sequence with the missing prime powers interpolated | : (∀ n m : ℕ, 1 ≤ n → 1 ≤ m → a n = a m → n = m) ∧ (∀ v : ℕ, 1 ≤ v → ∃ n : ℕ, 1 ≤ n ∧ a n = v)
+mo-296667 | statementPR #81824 by Genbox | Alternating sums of k-th powers equal to the parity of n(n+1)/2 | : ∀ k ∈ ({1, 2, 3} : Finset ℕ), ∀ n ∈ Finset.Icc 12 40, ∃ ε : ℕ → ℤ, (∀ i < n, ε i = 1 ∨ ε i = -1) ∧ ∑ i ∈ Finset.range n, ε i * ((i : ℤ) + 
+oeis-a221280 | statementPR #81607 by SudharsanAnimations | OEIS A221280: numbers m with lambda(m) = lambda(m+1) | : Filter.Tendsto (fun N : ℕ => (count N : ℝ) / N) Filter.atTop (nhds (1 / 2))

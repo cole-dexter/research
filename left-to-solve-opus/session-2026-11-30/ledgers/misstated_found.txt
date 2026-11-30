@@ -1,0 +1,37 @@
+oeis-a079156 tautology (a n = a n, hardcoded list)
+oeis-a007473 tautology
+oeis-a389614 tautology
+oeis-a143105 typo in data list (48 instead of 489 at index 53)
+oeis-a006848 tautology (match table)
+oeis-a179108 tautology (literal list)
+oeis-a338422 tautology (hardcoded 8 terms)
+oeis-a193138 tautology (rhs = definition)
+oeis-a396354 tautology (a defined as the conjectured polynomial)
+oeis-a202055 tautology (match table)
+oeis-a140103 tautology (hardcoded list)
+oeis-a377727 tautology (lookup table)
+oeis-a063337 vacuous (a hardcodes the conjectured formula)
+oeis-a389368 wrong dynamics (iterates on indices; formal claim almost surely false but not finitely certifiable)
+oeis-a235459 tautology (match table a 8)
+KNOWN oeis-a372385 (Yang-Yang-Zhang arXiv 2606.22548 Prop 2.2)
+oeis-a379817 tautology
+oeis-a152959 tautology
+oeis-a396354 tautology (dup)
+COUNTEREXAMPLE-uncertifiable oeis-a260577 x=38711443 (note 9ac8ed8)
+FIDELITY-CONCERN oeis-a324643 (others; statement implies no odd perfect numbers)
+FIDELITY-CONCERN oeis-a360377 (others; Bunyakovsky-type)
+oeis-a133787 tautology; oeis-a271673 tautology
+oeis-a178791 MISSTATED (OEIS misprint copied: a(p) vs weighted sum)
+oeis-a175425 tautology; oeis-a327035 tautology; oeis-a325629 tautology
+COUNTEREXAMPLE-uncertifiable oeis-a248030 n=488603 (rival #117811 harryxo older)
+oeis-a386430 MISSTATED (FS13): Lean quantifies over all primes incl. 2; the OEIS program counts only odd primes p | sigma(k). The formal set collapses to odd squares. Fix: p odd.
+oeis-a144841 KNOWN (FS20): the OEIS entry records the refutation (48/54-region configurations for n=5).
+oeis-a386671 TAKEN #131610 (accepted 04:00Z re-check)
+oeis-a108764 MISSTATED (PRE14 prepared disproof NOT filed): statement #120166 asserts count 13, but Luschny's own 2011 comment says all 16 positive codes qualify; the 13 is only the unbracketed values <= 299. A disproof would exploit the slip.
+mo-300154 TAKEN #93875 (accepted 04:18); oeis-a332018 FRESH skipped: PRE15 triaged FAMOUS/OPEN
+oeis-a261491 MISSTATED (PRE14): OEIS cell perimeter = surrounding cells; statement counts boundary edges; false at n=3 by the slip; do not file
+mo-393301 HEAVY-candidate (true; unique continuation via angular Fourier + ODE uniqueness; multi-day); not started
+mo-268954 TAKEN #131093 (accepted 04:57, older, prooflen 3028 vs ours 3068); oma/mo-268954 7068f3f5 not filed
+mo-265784 SOLVED on main with statement (#94344); oma/mo-265784 not filed
+oeis-a395605 LOST: statement #94373 merged ~04:58; rival #138442 (Laren-Hagen) 05:08 accepted, shorter (3451 vs 3739). Our oma/oeis-a395605 21226dd0 not filed. Cause: prewatch2 fetch refspec non-fast-forward bug (fixed 05:00) + check.lock queued behind orphan rival checks.
+a123365 Lemma R2 round 2 stopped 05:25 at wind-down: all angles partial (omega(Q)=2 case proved; omega>=3 open); partial results in wf_cdb1b41d-be4/journal.jsonl

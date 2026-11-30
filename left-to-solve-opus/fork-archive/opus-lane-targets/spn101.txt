@@ -1,0 +1,9 @@
+oeis-a233331 | statementPR #83503 by max-otc | OEIS A233331 | : (∀ n, (PowerSeries.mk fun j => (a j : ℚ)).coeff n = (a n : ℚ)) ∧ (∀ n, 0 ≤ (a n : ℚ))
+mo-165108 | statementPR #83502 by Genbox | The curve (x+y+z)^3 = 27 x y z | : ∀ x y z : ℂ, F (x ^ 3) (y ^ 3) (z ^ 3) = ∏ i : Fin 3, ∏ j : Fin 3, (x + Complex.exp (2 * Real.pi * Complex.I / 3) ^ (i : ℕ) * y + Complex.
+mo-46039 | statementPR #82716 by Genbox | MO 46039: the curve y^2 = x^3 - x over F_5, its j-invariant and the endomorphism i | : (1728 * (4 * (-1 : ZMod 5) ^ 3) * (4 * (-1 : ZMod 5) ^ 3 + 27 * 0 ^ 2)⁻¹ = -2) ∧ (∀ p : ZMod 5 × ZMod 5, onE p → onE (iMap p) ∧ iMap (iMap
+mo-376403 | statementPR #83065 by marcusbuffett | A countable analogue of Fodor's lemma | : ∀ α : Ordinal.{0}, Order.IsSuccLimit α → α.card ≤ ℵ₀ → ∃ f : Ordinal.{0} → Ordinal.{0}, (∀ β < α, f β < α) ∧ (∀ β, 0 < β → β < α → f β < β
+oeis-a205535 | statementPR #83611 by Ciphore | A205535: least y with Kronecker(y²-4, n) = -1 and the two quotient congruences, or -1 | : ∀ n : ℕ, 2 ≤ n → (a n = -1 ↔ ¬n.Prime)
+oeis-a372864 | statementPR #83733 by SudharsanAnimations | OEIS A372864: numbers k such that A372720(k) = 0 | : (∀ k : ℕ, 1 < k → g k = 0 → InA361098 k) ∧ (∃ k : ℕ, InA361098 k ∧ g k ≠ 0)
+mo-45096 | statementPR #82686 by Genbox | Solutions of n! + 1 = m^2 (Brocard's problem), finite range | : ∀ n : ℕ, n ≤ 20 → ((∃ m : ℕ, n.factorial + 1 = m ^ 2) ↔ n = 4 ∨ n = 5 ∨ n = 7)
+oeis-a188342 | statementPR #83693 by SudharsanAnimations | OEIS A188342: Smallest odd primitive abundant number having n distinct prime factors | : ∀ n : ℕ, 5 ≤ n → Squarefree (a n)
+mo-223219 | statementPR #83500 by marcusbuffett | The essential spectrum of a Bochner integral of self-adjoint operators | : ¬ ∀ (J : ℝ → (H →L[ℂ] H)) (a b : ℝ → ℝ), Continuous J → (∀ t ∈ Set.Icc (0 : ℝ) 1, IsSelfAdjoint (J t)) → (∀ t ∈ Set.Icc (0 : ℝ) 1, a t ≤ b

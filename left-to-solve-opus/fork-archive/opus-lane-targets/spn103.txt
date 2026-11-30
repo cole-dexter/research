@@ -1,0 +1,9 @@
+oeis-a292177 | statementPR #82516 by romechenko | Vanishing of A292177 at odd-prime indices | : ∀ p : ℕ, p.Prime → Odd p → coefficient p = 0
+oeis-a330162 | statementPR #83698 by SudharsanAnimations | OEIS A330162: imaginary fundamental discriminants with b(-d)^3 > d/4 > b(-d)^2 | : S.ncard = 810 ∧ IsGreatest S 1154008
+oeis-a292355 | statementPR #82718 by Aryan-Poonacha | A292355: Rotational symmetry of equilateral polygons with prescribed angle increments. | : ∀ j : ℕ, 3 ≤ 2^j → (polygons (2^j) (symmetric (2^j))).ncard = (polygons (2^j) (fun _ => True)).ncard
+mo-97844 | statementPR #83082 by joaonevess | Product-decomposition of distributive lattices | : (∀ (D : Type) [DistribLattice D] [BoundedOrder D] (n : ℕ), HasDecomposition D n ↔ (∃ s : Finset D, IsUnitPartition s ∧ s.card = n) ∧ ∀ s :
+mo-233187 | statementPR #83613 by joaonevess |  | : (∀ G H, HasProduct G H) ∧ (∀ G H, HasCoproduct G H)
+oeis-a239669 | statementPR #83737 by SudharsanAnimations | OEIS A239669: `Ω(p - 1) + Ω(p + 1)` for the `n`-th prime `p` | : (∀ v : ℕ, v < 6 → Set.Finite {n : ℕ | 1 ≤ n ∧ a n = v}) ∧ (∀ v : ℕ, 6 ≤ v → Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = v})
+mse-3563821 | statementPR #82955 by Genbox | Excluding 105 as a divisor in Euler's form | : ∀ p k m : ℕ, p.Prime → p%4 = 1 → 0 < m → σ 1 (p^k*m^2) = 2*(p^k*m^2) → ¬ 105 ∣ p^k*m^2
+oeis-a329181 | statementPR #83748 by SudharsanAnimations | OEIS A329181: iterated concatenation of the two middle divisors until a prime is reached | : ∀ n : ℕ, 2 ≤ n → ∃ k : ℕ, (step^[k] n).Prime
+mo-182955 | statementPR #83607 by max-otc |  | : ∀ (S : Set Plane), MeasurableSet S → volume S ≠ 0 → volume S ≠ ∞ → ∀ (k : ℕ) (r : ℝ), 0 ≤ r → let μ

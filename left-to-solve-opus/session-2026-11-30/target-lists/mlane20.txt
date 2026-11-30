@@ -1,0 +1,15 @@
+oeis-a181564
+oeis-a000952
+oeis-a194433
+oeis-a077373
+oeis-a272620
+oeis-a055176
+oeis-a349992
+oeis-a234567
+oeis-a343419
+oeis-a361321
+oeis-a356431
+opg-does-the-symmetric-chromatic-function-distinguish-trees
+oeis-a057768
+wpc-hilbert-13-algebraic
+arxiv-2602.20390

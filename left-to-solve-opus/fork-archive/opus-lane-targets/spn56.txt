@@ -1,0 +1,6 @@
+oeis-a360378 | statementPR #80294 by mradon1337 | OEIS A360378: Wythoff-array columns of the primes | : ∀ c : ℕ, 1 ≤ c → {n : ℕ | 1 ≤ n ∧ ∃ r : ℕ, 1 ≤ r ∧ wythoff r c = Nat.nth Nat.Prime (n - 1)}.Infinite
+oeis-a284597 | statementPR #80580 by romechenko | OEIS A284597: Existence of every exact length of nondecreasing divisor counts | : ∀ n : ℕ, 0 < n → ∃ m : ℕ, IsRun m n
+oeis-a093682 | statementPR #79904 by SudharsanAnimations | OEIS A093682: nonarithmetic-3-progression sequences with simple closed forms | : ∀ m : ℕ, ∃ P : ℕ, 1 ≤ P ∧ P ≤ 2 ^ ((m + 3) / 2) ∧ ∃ f : ℕ → ℤ, (∀ n, f (n + P) = f n) ∧ ∀ n : ℕ, 1 ≤ n → (T m n : ℤ) = (S n : ℤ) + f n
+oeis-a186312 | statementPR #80335 by romechenko | OEIS A186312: Ramanujan thresholds for lower twin primes | : ∀ n : ℕ, 0 < n → ∃ R : ℕ, IsLeast {r | ∀ x ≥ r, n ≤ halfIntervalCount x} R ∧ twinPrime (2 * n) < R ∧ R < twinPrime (4 * n)
+arxiv-2607.15741 | statementPR #80681 by AkiRA-COM-FP |  | : ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, ∀ N : ℕ, 0 < N → Finite (RingAt N) ∧ Real.log (Nat.card (RingAt N) : ℝ) ≤ ε * (N : ℝ) ^ 2 + c
+mo-342000 | statementPR #80274 by Genbox | Sums of two squares that are prime: finite verification of observations 1 and 2 | : (∀ n : ℕ, 3 ≤ n → n < 100 → Odd n → ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a + b = n ∧ (a ^ 2 + b ^ 2).Prime) ∧ (∀ a : ℕ, 0 < a → a ≤ 50 → ∃ b : ℕ, 0 

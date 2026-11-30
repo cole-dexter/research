@@ -1,0 +1,6 @@
+arxiv-2603.17983 | statementPR #79770 by AkiRA-COM-FP |  | : ∀ s : ℕ → ℝ, (∀ n : ℕ, 1 ≤ n → 0 < s n ∧ s n < 1) → s 2 < 1 - s 1 / (1 - s 1) → (∀ n : ℕ, 3 ≤ n → s n ≤ s (n - 2) / 2 - 2 * s (n - 1)) → ∃
+oeis-a396607 | statementPR #79021 by Alienchisel | A396607: Every nonnegative integer occurs in the binary spiral with no diagonal pair of 1- | : ∃ a : ℕ → ℕ, a 0 = 0 ∧ (∀ n : ℕ, 0 < n → IsLeast {v : ℕ | Eligible a n v} (a n)) ∧ ∀ v : ℕ, ∃ n : ℕ, a n = v
+oeis-a201828 | statementPR #79440 by SudharsanAnimations | OEIS A201828: an analog of A195871 for primes p with p - 2 not prime | : ∀ n : ℕ, 13 ≤ n → (a n).Prime ∧ (a n + 4).Prime
+mo-514243 | statementPR #79197 by petepp2 | Splitting Pascal's triangle (without the 1's) by a straight line into equal sums | : ¬ ∃ n : ℕ, 1 ≤ n ∧ ∃ a b c : ℝ, (∀ q ∈ cells n, a * q.1 + b * q.2 ≠ c) ∧ ∑ q ∈ cells n, (if a * q.1 + b * q.2 < c then q.1.choose q.2 else
+oeis-a063869 | statementPR #79483 by gaudinfrederic | A063869: least k such that sigma(k) = m^n for some m > 1 | : ¬ ∃ x n : ℕ, 1 < n ∧ ArithmeticFunction.sigma 1 x = 3 ^ n
+mo-200605 | statementPR #79266 by petepp2 | Every positive rational as `(a⁵ + b⁵)/(c⁵ + d⁵)` | : ∀ r : ℚ, 0 < r → ∃ a b c d : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ r = ((a : ℚ) ^ 5 + (b : ℚ) ^ 5) / ((c : ℚ) ^ 5 + (d : ℚ) ^ 5)

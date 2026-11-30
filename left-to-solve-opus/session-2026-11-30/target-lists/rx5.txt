@@ -1,0 +1,21 @@
+# RX list 5: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-1809.05975 | blocking-only-steps: 121332:LordMike 121447:LordMike
+arxiv-2205.12017 | blocking-only-steps: 120214:ehsanmok 120095:shunendo181-boop
+arxiv-2404.04085 | blocking-only-steps: 115055:Ciphore
+arxiv-2603.29973 | blocking-only-steps: 115612:Ciphore
+erdos-1156 | blocking-only-steps: 114956:perturbedmuffin
+mo-139958 | blocking-only-steps: 118344:UlteriorAI
+mo-171428 | blocking-only-steps: 114206:UlteriorAI
+mo-207236 | blocking-only-steps: 101344:RicoMinovo 101827:shakayami
+mo-26916 | blocking-only-steps: 114400:perturbedmuffin
+mo-330734 | blocking-only-steps: 125043:OriRune
+mo-368401 | blocking-only-steps: 110717:UlteriorAI
+mo-42187 | blocking-only-steps: 122799:tsalderton-source
+mo-489584 | blocking-only-steps: 125505:holoiii
+mo-513787 | blocking-only-steps: 116604:DevinWatson
+mo-91350 | blocking-only-steps: 114900:KoaOkano
+mse-4977548 | blocking-only-steps: 101751:dogaozden 101726:dogaozden
+opg-does-the-symmetric-chromatic-function-distinguish-trees | blocking-only-steps: 112945:DevinWatson
+opg-minimal-graphs-with-a-prescribed-number-of-spanning-trees | blocking-only-steps: 116213:perturbedmuffin 118061:dogaozden
+opg-the-permanent-conjecture | blocking-only-steps: 112714:dotneet
+wp-for-which-number-fields-does-hilbert-s-tenth-problem-hold | blocking-only-steps: 90960:rickyrobinett

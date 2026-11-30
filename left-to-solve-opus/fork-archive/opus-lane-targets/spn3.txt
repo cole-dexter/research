@@ -1,0 +1,6 @@
+oeis-a198014 | statementPR #78365 by Mapika | OEIS A198014, the generating function for near-symmetric three-pentagon nanocones | : (∀ n : ℕ, 0 < n → Finite (Classes (boundary n))) ∧ series * ((1-X)^4 * (1+X)^2 * (1+X+X^2)) = (3*X^5 + 2*X^4 + 5*X^3 + 6*X^2 + 6*X + 2)*X
+oeis-a341322 | statementPR #77643 by SudharsanAnimations | OEIS A341322: Primes p with p*r == q (mod p+r), q and r the next primes after p | : Cramer → A341322.Finite
+oeis-a363938 | statementPR #77342 by Alienchisel | A363938: Every positive integer occurs in the coprime hexagonal spiral | : ∃ a : ℕ → ℕ, a 0 = 1 ∧ (∀ n : ℕ, 0 < n → IsLeast {v : ℕ | Eligible a n v} (a n)) ∧ ∀ v : ℕ, 0 < v → ∃ n : ℕ, a n = v
+oeis-a338615 | statementPR #77640 by SudharsanAnimations | OEIS A338615: first prime p with q r mod p = q r mod s = 12 n | : Dickson → ∀ n : ℕ, 1 ≤ n → Set.Infinite {k : ℕ | P (k + 1) = P k + 2 ∧ P (k + 2) = P k + 6 * n ∧ P (k + 3) = P k + 6 * n + 2} ∧ ∃ k : ℕ, P
+arxiv-2605.00573 | statementPR #78164 by AkiRA-COM-FP |  | : ∀ a b m n : ℕ, IsMasterHit a b m n → ∃ p : ℕ, p.Prime ∧ p ∣ spaceDiagonalSquared a b m n ∧ ¬ p ^ 2 ∣ spaceDiagonalSquared a b m n ∧ ∀ z ∈ 
+oeis-a308669 | statementPR #76241 by NOELOO6 | First conjecture of A308669 | : ∃ c : ℝ, 1.0136719224974731811≤c ∧ c<1.0136719224974731811+1/10^19 ∧ Tendsto (fun n : ℕ => (term 3 n:ℝ)/2^(n+1)) atTop (𝓝 c)

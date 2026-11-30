@@ -1,0 +1,5 @@
+Green75.green_75.variants.exists_constant
+Green76.green_76.variants.exists_constant
+Green76.green_76.variants.weak_net
+Green84.green_84.variants.littlewood
+Green97.green_97.variants.alpha

@@ -1,0 +1,5 @@
+Arxiv.2607.27197.maxwell_conjecture.variants.three_charges
+AuslanderReiten.auslander_reiten.variants.commutative
+AuslanderReiten.auslander_reiten.variants.local_free
+BeaverMathOlympiad.beaver_math_olympiad_problem_2_antihydra.variants.set
+Kurepa.kurepa_conjecture.variants.prime

@@ -1,0 +1,10 @@
+# RJ list 18: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+oeis-a088113 | rejected rivals: 30367:darealpandaboi@2026-11-28T13:10
+oeis-a045575 | rejected rivals: 35339:bear20252026@2026-11-28T16:15
+wp-feit-thompson-conjecture | rejected rivals: 15462:joshuadc11@2026-11-28T00:13
+erdos-879 | rejected rivals: 15410:joshuadc11@2026-11-28T00:12
+oeis-a061712 | rejected rivals: 15636:Bondyboy2001@2026-11-28T00:17
+oeis-a065806 | rejected rivals: 33994:tczyzycki@2026-11-28T15:23
+oeis-a387043 | rejected rivals: 9163:bcrowther86-eng@2026-11-27T17:10
+opg-decomposing-a-connected-graph-into-paths | rejected rivals: 14860:joshuadc11@2026-11-27T23:55
+arxiv-1912.03680 | rejected rivals: 81549:xor2k@2026-11-29T10:25

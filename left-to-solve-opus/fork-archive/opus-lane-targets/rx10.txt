@@ -1,0 +1,21 @@
+# RX list 10: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-1905.08210 | blocking-only-steps: 117513:Corcholog
+arxiv-2210.17489 | blocking-only-steps: 116005:Corcholog
+arxiv-2407.06734 | blocking-only-steps: 110433:Ico-NLE 111035:ehsanmok
+arxiv-2604.28116 | blocking-only-steps: 124962:Corcholog
+erdos-530 | blocking-only-steps: 111542:perturbedmuffin 112209:ehsanmok 112209:ehsanmok
+mo-141953 | blocking-only-steps: 119797:UlteriorAI
+mo-183111 | blocking-only-steps: 90265:loopstudioapp
+mo-209029 | blocking-only-steps: 112134:christos-h 112009:christos-h 112134:christos-h
+mo-280123 | blocking-only-steps: 119337:dogaozden
+mo-331984 | blocking-only-steps: 115964:DevinWatson
+mo-369515 | blocking-only-steps: 115685:DevinWatson
+mo-446494 | blocking-only-steps: 108572:LordMike 109988:LordMike
+mo-491563 | blocking-only-steps: 115825:Ciphore
+mo-514243 | blocking-only-steps: 118547:wispiANt 124338:wispiANt 124610:wispiANt 124897:wispiANt
+mo-99770 | blocking-only-steps: 113861:dotneet
+mse-5099977 | blocking-only-steps: 98097:prathameshnium 99385:shakayami 111032:prathameshnium
+opg-drawing-disconnected-graphs-on-surfaces | blocking-only-steps: 120760:dogaozden
+opg-nearly-spanning-regular-subgraphs | blocking-only-steps: 115474:dogaozden
+opg-turans-problem-for-hypergraphs | blocking-only-steps: 115874:Ciphore
+wp-hodge-conjecture | blocking-only-steps: 110080:AnilAlapati 116913:matthewalbert-tech

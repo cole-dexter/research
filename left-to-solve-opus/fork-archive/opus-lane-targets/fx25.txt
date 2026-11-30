@@ -1,0 +1,41 @@
+# FX list 25: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos542.erdos_542.variants.one_add_little_o | Erdős Problems | Erdős Problem 542 — one add little o
+Erdos931.erdos_931.variants.additional_condition | Erdős Problems | Erdős Problem 931 — additional condition
+Erdos147.erdos_147.variants.janzer_conjecture | Erdős Problems | Erdős Problem 147 — janzer conjecture
+FactorialPrime.infinitely_many_factorial_primes | Wikipedia | Factorial primes
+Green27.green_27.upper | Green's 100 Open Problems | Green's Open Problem 27 — upper
+Erdos835.erdos_835 | Erdős Problems | Erdős Problem 835 — erdos 835
+OeisA71524.conjecture2 | OEIS | Determinant of matrix with entries indicating primality of i² + j² — conjecture2
+OeisA262446.conjecture_1 | OEIS | Additive decompositions of π((n(n+1))/(2) + 1) — conjecture 1
+OeisA236566.conjecture_1 | OEIS | Ordered ways to write 2n = p + q with p, q and pₚ₊₂ + 2 all prime — conjecture 1
+OeisA217785.conjecture_2 | OEIS | Smallest integer s > n such that 1 + 2s + 3s² + … + n sⁿ⁻¹ is prime — conjecture 2
+OeisA115257.conjecture | OEIS | Partial sums of C(2n, n)²
+OeisA53067.conjecture | OEIS | Concatenation of the next n numbers
+OeisA236566.conjecture_2 | OEIS | Ordered ways to write 2n = p + q with p, q and pₚ₊₂ + 2 all prime — conjecture 2
+OeisA228425.conjecture_3 | OEIS | Partitions of n into x + y with x(x+1)/2 + y² prime — conjecture 3
+OeisA159829.conjecture2 | OEIS | Smallest m such that n³ + m³ + 1 is prime
+Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer | Wikipedia | Open questions on transcendence of numbers — pi pow pi pow pi pow pi not integer
+OpenQuantumProblem35.ame_10_6_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 10 
+Green82.green_82 | Green's 100 Open Problems | Ben Green's Open Problem 82 — green 82
+Erdos789.erdos_789 | Erdős Problems | Erdős Problem 789
+DeGiorgi.DeGiorgi_six | Papers | De Giorgi's conjecture — DeGiorgi six
+TotalColoringConjecture.total_coloring_conjecture | Wikipedia | The total colouring conjecture (Behzad 1965, Vizing 1968).
+Oppermann.oppermann_conjecture.parts.i | Wikipedia | Oppermann's Conjecture — i
+LegendreConjecture.legendre_conjecture | Wikipedia | Legendre's conjecture
+Green75.green_75 | Green's 100 Open Problems | Ben Green's Open Problem 75
+Exponentials.four_exponentials_conjecture | Wikipedia | Four exponentials conjecture
+Erdos886.erdos_886 | Erdős Problems | Erdős Problem 886
+Erdos782.erdos_782.parts.i | Erdős Problems | Erdős Problem 782 — i
+Erdos600.erdos_600.parts.ii | Erdős Problems | Erdős Problem 600 — ii
+Erdos410.erdos_410 | Erdős Problems | Erdős Problem 410
+Erdos208.erdos_208.parts.ii | Erdős Problems | Erdős Problem 208 — ii
+Erdos1108.erdos_1108.parts.i | Erdős Problems | Erdős Problem 1108 — i
+Dickson.dickson_conjecture | Wikipedia | Dickson's conjecture
+Arxiv.2607.08366.min_modulus | arXiv papers | Conjecture 1 (Fonollosa, 2026).
+Erdos949.erdos_949 | Erdős Problems | Erdős Problem 949
+Erdos663.erdos_663 | Erdős Problems | Erdős Problem 663
+Erdos311.erdos_311 | Erdős Problems | Erdős Problem 311 — erdos 311
+Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3 | Wikipedia | The 1/3–2/3 conjecture
+Erdos357.erdos_357.parts.ii.bigTheta_version | Erdős Problems | Erdős Problem 357 — bigTheta version
+Erdos19.erdos_19 | Erdős Problems | Erdős Problem 19
+Erdos1191.erdos_1191.parts.i | Erdős Problems | Erdős Problem 1191 — i

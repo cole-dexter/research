@@ -1,0 +1,21 @@
+# RX list 26: 20 ids. Each is free for a DIRECT proof: the only open PRs are someone else's unmerged reduction or step PRs (titles <id>.R1...), listed after the id.
+arxiv-2107.03197 | blocking-only-steps: 113981:DevinWatson
+arxiv-2401.10853 | blocking-only-steps: 126000:Corcholog
+arxiv-2512.22413 | blocking-only-steps: 122617:richardhazinski-create
+arxiv-2610.32789 | blocking-only-steps: 113313:DevinWatson
+mo-13394 | blocking-only-steps: 117217:UlteriorAI
+mo-151396 | blocking-only-steps: 113399:MycroftZhu
+mo-199797 | blocking-only-steps: 106136:EliasCombarro
+mo-250801 | blocking-only-steps: 115088:KoaOkano
+mo-316985 | blocking-only-steps: 106277:ptc-prover-bot 106247:ptc-prover-bot
+mo-350204 | blocking-only-steps: 125873:darbybailey
+mo-385747 | blocking-only-steps: 105531:KoaOkano
+mo-476578 | blocking-only-steps: 124877:ehsanmok 124768:MarkClaf
+mo-510326 | blocking-only-steps: 118923:dogaozden
+mo-62548 | blocking-only-steps: 107237:Ciphore
+mse-2689843 | blocking-only-steps: 116744:ehsanmok 116456:JinhyeokYun
+opg-bouchets-6-flow-conjecture | blocking-only-steps: 117119:DevinWatson
+opg-jorgensens-conjecture | blocking-only-steps: 116535:DevinWatson
+opg-splitting-a-digraph-with-minimum-outdegree-constraints | blocking-only-steps: 115827:perturbedmuffin
+wp-decidable | blocking-only-steps: 115937:Ciphore
+wpc-new-digraph-reconstruction-conjecture | blocking-only-steps: 120175:AndrewG179

@@ -1,0 +1,20 @@
+oeis-a282901 | A282901: Number of permutations of 1,2,...,2n+1 obtainable via labeled chip-firing. | It is conjectured that the permutations counted by a(n) have at most n inversions.
+oeis-a346298 | A346298: a(n) is the smallest nonnegative number not in a(0..n-1) such that the sequence a(0..n) for | This sequence is conjectured to be a permutation of the nonnegative integers.
+oeis-a397219 | A397219: Pascal-like triangle read by rows: top entry is 2; thereafter fill in entries left to right | It is conjectured that every number greater than 1 appears (cf. A397218).
+oeis-a066510 | A066510: Conjectured list of positive numbers which are not of the form r^i-s^j, where r,s,i,j are i | This is a famous hard problem and the terms shown are only conjectured values.
+oeis-a077085 | A077085: Initial values such that if A077080(x)=phi(sigma(x)+phi(x)) is started at these numbers the | These terms are only conjectures.
+oeis-a091849 | A091849: Maximal size of (n,4,2) optical orthogonal code. | Conjectured to agree with A091848 except for n = 9 and 13.
+oeis-a118767 | A118767: Fixed points of permutations A118763, A118764, A118765 and A118766. | No more terms less than 10^4. Looking at the pattern mod 9, I conjecture that there will be more terms past 10^8.
+oeis-a143700 | A143700: a(n) is the least odd number m minimizing A007947(m*(2^n-m)). | Related to the abc conjecture.
+oeis-a177430 | A177430: Least monotonically increasing logarithmic derivative consisting of only squares. | Conjecture: the sequence {a(n)^(m/2), n>=1} forms a logarithmic derivative of an integer sequence only when m is a nonnegative even integer.
+oeis-a180638 | A180638: Phan Thành Nam's upper bound on the number of non-relativistic electrons bound to a nucleus | Note that the published version of the paper, as revisions v2 and v3 on the arXiv, use the stronger bound 1.22Z + 3Z^(1/3) instead, where the constant 1.22 can be improved to 1.21684.... In particular this improves the b
+oeis-a208277 | A208277: Smallest number of multiplicative persistence n in factorial base. | a(n) exists for all n, unlike (conjecturally) its decimal equivalent A003001. In particular, with k = a(n-1), a(n) <= k * k! + (k-1)! + ... + 2! + 1! < (a(n-1)+1)! for n > 1. Diamond & Reidpath ask if this upper bound ca
+oeis-a225064 | A225064: Decimal expansion of the fractional part of e^e^e^e. | It was conjectured (but remains unproved) that this sequence is infinite and aperiodic.
+oeis-a238267 | A238267: The number of integers that can be written in the form 2^k1 * p1^k2 + 2^k3 * p2^k4 in n dis | It is conjectured that a(n) > 0 for all n > 0.
+oeis-a251239 | A251239: Indices of prime numbers in A098550. | It is conjectured that every prime appears in A098550, and if so then A098550(a(n)) = A000040(n). [Comment edited by N. J. A. Sloane, Dec 15 2014] [It is now known that every prime appears in A098550, although it is not 
+oeis-a257338 | A257338: Construct spiral of numbers on square grid as in Comments; sequence gives terms along the " | Conjecture: every number > 1 appears in one of the four arms.
+oeis-a271861 | A271861: Recursive sequence based on the central polygonal numbers (A000124) and A002260. | Conjectured to be a permutation of the natural numbers.
+oeis-a279212 | A279212: Fill an array by antidiagonals upwards; in the top left cell enter a(0)=1; thereafter, in t | Conjecture: Every column has a finite number of odd entries, and every row and diagonal have an infinite number of odd entries. - Peter Kagey, Mar 28 2020. The conjecture about columns is true, see that attached pdf file
+oeis-a289194 | A289194: Lexicographically earliest sequence of distinct positive terms such that the product of two | This sequence is conjectured to be a permutation of the natural numbers.
+oeis-a299640 | A299640: a(0) = 0, and for n > 0, (a(n)) gives the indices n for which d(n) < d(k) for k < n, where  | Conjecture: d(n) -> -1.356...
+oeis-a309420 | A309420: Decimal expansion of 4/(3*Pi-8). | Conjecturally, this can be computed using a recursion formula discovered by an algorithm called "The Ramanujan Machine":

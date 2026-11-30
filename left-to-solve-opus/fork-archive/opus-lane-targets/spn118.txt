@@ -1,0 +1,4 @@
+mo-64939 | statementPR #84161 by mushfique-dgist |  | : ∀ (p : ℕ) [Fact p.Prime], Finite (MatrixClasses p) ∧ Nat.card (MatrixClasses p) = NumberField.classNumber (CyclotomicField p ℚ)
+arxiv-1809.05975 | statementPR #84204 by faddat | Hadwiger's conjecture | : ∀ (t : ℕ), 0 < t → ∀ (V : Type) [Finite V] (G : SimpleGraph V), ¬ HasCompleteMinor G t → G.Colorable (t - 1)
+mo-367997 | statementPR #84718 by Genbox | The recursion a_i(n) = a_i(pi(n)) + a_i(n - pi(n)), case i = 1 | : ∀ n : ℕ, 1 ≤ n → a 1 n = n
+arxiv-2003.11441 | statementPR #84734 by AkiRA-COM-FP |  | : ∀ Ω : Set Plane, Ω.Nonempty → IsOpen Ω → Bornology.IsBounded Ω → SimplyConnectedSpace Ω → HasSmoothBoundary Ω → ∀ (eigenvalue : ℝ) (u : Pl

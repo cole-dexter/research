@@ -1,0 +1,5 @@
+LanderParkinSelfridge.lander_parkin_selfridge.variants.five_three
+LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem.variants.best
+LinearArboricityConjecture.linear_arboricity_conjecture.variants.regular
+MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices
+Mersenne.new_mersenne_conjecture.variants.prime

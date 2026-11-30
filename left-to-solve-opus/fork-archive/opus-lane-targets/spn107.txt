@@ -1,0 +1,9 @@
+mo-408803 | statementPR #82620 by marcusbuffett |  | : ∃ a b c d : ℤ, N a b c d = -23 ∧ ∃ e f g h : ℤ, elt a b c d * elt e f g h = 5 + Real.sqrt 2
+mo-430023 | statementPR #82459 by Genbox | Multisets of Hamming distances for a tour of all subsets | : Possible 3 [1, 1, 1, 1, 1, 1, 1] ∧ ¬ Possible 3 [2, 2, 2, 2, 2, 2, 2] ∧ Possible 3 [1, 1, 1, 3, 3, 3, 3] ∧ ¬ Possible 3 [1, 1, 3, 3, 3, 3,
+mo-423525 | statementPR #82938 by mushfique-dgist |  | : ∃ f : Sentence, ∀ (R : Type u) [Ring R], f.Holds R ↔ Spatial R
+oeis-a361504 | statementPR #83123 by SudharsanAnimations | OEIS A361504: Index of n in A359804, or -1 if n never appears there | : Set.BijOn a {n : ℕ | 1 ≤ n} {z : ℤ | 1 ≤ z}
+oeis-a080201 | statementPR #83634 by romechenko | OEIS A080201: Conjectured missing differences in a greedy sequence | : ∃ a : ℕ → ℕ, IsVariant a ∧ ∀ i j : ℕ, i < j → a j - a i ∉ conjecturedMissing
+oeis-a385156 | statementPR #82468 by max-otc | OEIS A385156 | : ∀ n : ℕ, a n = a n
+arxiv-2104.12015 | statementPR #83060 by faddat | Infinitely many projective primes | : {p : ℕ | IsProjectivePrime p}.Infinite
+mo-180678 | statementPR #83527 by max-otc |  | : ∀ (X : Type*) [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X) (n : ℕ), n = 1 ∨ SigmaFinite μ → let
+oeis-a111081 | statementPR #82876 by romechenko | OEIS A111081: Lengths of alternating Kolakoski generations | : ∃ c : ℝ, 0 < c ∧ Filter.Tendsto (fun k : ℕ => (generation k).length / (c * (3 / 2 : ℝ) ^ (k + 1))) Filter.atTop (nhds 1)

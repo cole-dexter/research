@@ -1,0 +1,41 @@
+# FX list 24: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Green21.green_21.variants.fox_kleitman_sharp | Green's 100 Open Problems | Ben Green's Open Problem 21 — fox kleitman sharp
+Erdos931.erdos_931.variants.exists_prime | Erdős Problems | Erdős Problem 931 — exists prime
+Erdos500.erdos_500.variants.asymptotic | Erdős Problems | Erdős Problem 500 — asymptotic
+Fermat.infinite_fermat_composite | Wikipedia | Open questions about Fermat numbers — infinite fermat composite
+Green31.green_31.lower | Green's 100 Open Problems | Ben Green's Open Problem 31 — lower
+Erdos835.johnson_chromaticNumber | Erdős Problems | Erdős Problem 835 — johnson chromaticNumber
+OeisA71532.conjecture2 | OEIS | Alternating sum of signs of powers of 3/2 — conjecture2
+OeisA262446.conjecture_2 | OEIS | Additive decompositions of π((n(n+1))/(2) + 1) — conjecture 2
+OeisA236998.conjecture_1 | OEIS | Number of 0 < k < n/2 such that φ(k)φ(n-k) is a square — conjecture 1
+OeisA218585.conjecture_1 | OEIS | Partitions n = x + y with x² + xy + y² prime — conjecture 1
+OeisA11545.conjecture1 | OEIS | a(n) is the integer whose decimal digits are the first n+1 decimal digits of π — conjectur
+OeisA55487.conjecture | OEIS | Least m such that φ(m) = n!
+OeisA236998.conjecture_2 | OEIS | Number of 0 < k < n/2 such that φ(k)φ(n-k) is a square — conjecture 2
+OeisA228425.conjecture_4 | OEIS | Partitions of n into x + y with x(x+1)/2 + y² prime — conjecture 4
+OeisA160324.conjecture2 | OEIS | Number of ways to express n as sum of square, pentagonal, and hexagonal numbers — conjectu
+Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental | Wikipedia | Open questions on transcendence of numbers — pi pow pi pow pi pow pi transcendental
+OpenQuantumProblem35.ame_11_3_open | Open Quantum Problems | Open Quantum Problem 35: existence of absolutely maximally entangled pure states — ame 11 
+Green92.green_92 | Green's 100 Open Problems | Ben Green's Open Problem 92
+Erdos805.erdos_805.parts.ii | Erdős Problems | Erdős Problem 805 — ii
+DedekindNumber.Dedekind_10 | Wikipedia | Dedekind Numbers — Dedekind 10
+Transcendental.transcendental_gamma_one_div | Wikipedia | Open questions on transcendence of numbers — transcendental gamma one div
+Oppermann.oppermann_conjecture.parts.ii | Wikipedia | Oppermann's Conjecture — ii
+Lemoine.lemoine_conjecture | Wikipedia | Lemoine's conjectures — lemoine conjecture
+Green76.green_76 | Green's 100 Open Problems | Ben Green's Open Problem 76
+FeitThompsonPrimeConjecture.feit_thompson_primes | Wikipedia | Feit-Thompson conjecture on primes
+Erdos887.erdos_887.parts.i | Erdős Problems | Erdős Problem 887 — i
+Erdos782.erdos_782.parts.ii | Erdős Problems | Erdős Problem 782 — ii
+Erdos609.erdos_609 | Erdős Problems | Erdős Problem 609
+Erdos412.erdos_412 | Erdős Problems | Erdős Problem 412
+Erdos212.erdos_212 | Erdős Problems | Erdős Problem 212
+Erdos1108.erdos_1108.parts.ii | Erdős Problems | Erdős Problem 1108 — ii
+DirichletCharacter.distinct_prop_lt | Papers | Simple zeros of the Riemann zeta function on the critical line — distinct prop lt
+Arxiv.2610.08796.exists_isPolyTime_bayesNash | arXiv papers | Computing Bayes–Nash equilibria in Bayesian simple security games
+Erdos962.erdos_962 | Erdős Problems | Erdős Problem 962
+Erdos668.erdos_668.parts.i | Erdős Problems | Erdős Problem 668 — i
+Erdos317.erdos_317 | Erdős Problems | Erdős Problem 317
+DeterminantalConjecture.determinantal_conjecture | Wikipedia | Determinantal conjecture
+Erdos386.erdos_386 | Erdős Problems | Erdős Problem 386
+Erdos1052.erdos_1052 | Erdős Problems | Erdős Problem 1052
+Erdos1191.erdos_1191.parts.ii | Erdős Problems | Erdős Problem 1191 — ii

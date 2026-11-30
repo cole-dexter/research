@@ -1,0 +1,5 @@
+oeis-a296346 | statementPR #82006 by SudharsanAnimations | OEIS A296346: spoke of the hexagonal spiral A274820 with slope 180 degrees | : ∀ m : ℕ, ∃! i : ℕ, (pos i).2 = 0 ∧ a i = m
+oeis-a263135 | statementPR #81632 by SudharsanAnimations | OEIS A263135: maximum penny-to-penny connections on a hexagonal tiling | : ∀ n : ℕ, 0 < n → (a (2 * n) : ℤ) - A047932 n = A216256 n
+oeis-a289233 | statementPR #82015 by SudharsanAnimations | OEIS A289233: disjoint unit triangles in a triangular point grid | : ∀ n : ℕ, 1 ≤ n → a n = (n * (n + 1) - ((n + 3) % 12) / 6) / 6
+mo-212865 | statementPR #81526 by Genbox | Five over n as a sum of four unit fractions (finite range) | : ∀ n : ℕ, 2 ≤ n → n ≤ 100 → ∃ a b c d : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ (5 : ℚ) / n = 1 / a + 1 / b + 1 / c + 1 / d
+mo-290928 | statementPR #81643 by marcusbuffett | Integrability of the Caputo remainder kernel | : ∀ (x : ℝ → ℝ), Differentiable ℝ x → ∀ (t₀ t α : ℝ), t₀ < t → 0 < α → α < 1 → MeasureTheory.IntegrableOn (fun τ => (x t - x τ) ^ 2 / (t - τ

@@ -1,0 +1,47 @@
+mse-2728171 | The étale topos of a scheme is the classifying topos of...? | By a theorem of Joyal and Tierney, every Grothendieck topos is the classifying topos of a localic groupoid. It has been proved (e.g. C. Butz. and I. Moerdijk. Representing topoi by topological grupoids. Journal of Pure and Applied Algebra 130, 223-235, 1998) that topoi "with enough points" admit actually a representation as classifying topoi of topological groupoids. Now my question is the followi
+mse-380216 | The classifying space of a gauge group | Let $G$ be a Lie group and $P \to M$ a principal $G$-bundle over a closed Riemann surface. The gauge group $\mathcal{G}$ is defined by $$\mathcal{G}=\lbrace f : P \to G \mid f(p \cdot g) = g^{-1}f(p)g\ (\forall g \in G, p \in P) \rbrace.$$ I want to understand the following statement which I found in Atiyah-Bott (Roy. Soc. London Ser. A 308). PROPOSITION 2.4. Let $BG$ be the classifying space for 
+mse-100293 | Tiling with polyominos | 
+mse-107395 | Open problems with practical outcome in a visible future? | 
+mse-123994 | Triplets based equation | 
+mse-1457065 | What does the Grothendieck's period conjecture mean? | 
+mse-1494496 | Is it possible for extremely ingenious but elementary proofs for famous problems to exist? | 
+mse-1697145 | Are there infinitely many primes in any sequence determined by a $k$ that is not a Sierpinski number? | 
+mse-1737737 | Is there a way to write this recurrence relation in faster-to-program manner? | I have the following recurrence relation for some coefficients $$b_{n+2} = \frac{1}{(n+3)(n+2)P_0} \sum_{k=1}^n (n-k+2) (n-k+1) b_k b_{n-k+2}, \quad n>1$$ with $b_1$ to $b_3$ and $P_0$ being the initial conditions of the series. The problem is that I have to calculate the series to a high value of $n$ (about 10000, or sometimes even more). And since the $n$th term depends on a sum that involves al
+mse-1971626 | What is the state of Carmichael's totient function conjecture? | 
+mse-2066932 | Infinitely $more$ algebraic numbers $\gamma$ and $\delta$ for $_2F_1\left(a,b;\tfrac12;\gamma\right)=\delta$? | Given the Elliptic integral singular value $K(k_m)$, Dedekind eta $\eta(\tau)$, j-function $j(\tau)$, and hypergeometric $_2F_1\left(a,b;c;z\right)$ with $\color{brown}{a+b=c=\tfrac12}$. Conjecture: "The proposed equalities below hold for real $N>1$, though for any integer $N>1$, then the hypergeometric function $_2F_1(z)$ and its argument $z$ are algebraic numbers." I. For $a=\tfrac14$ and $\tau=
+mse-2077302 | Property of Solutions to Two Correlated Optimization Problems | 
+mse-22106 | Best place to find open questions / latest research | 
+mse-2285471 | Does Chaitin's constant have infinitely many prime prefixes? | Define $f(n) = \lfloor 2^n \cdot \Omega \rfloor$, that is, $f(n)$ is the first $n$ bits of Chaitin's constant interpreted as a number written in binary. I am trying to figure out if $f(n)$ can have infinitely many prime values. To show that it cannot, it would suffice to find a way of compressing these prime values to descriptions arbitrarily shorter than $ \log_2{p}$ bits. This seems to be a tric
+mse-2304557 | A Matrix With Eigenvalues Equal to The Golden Ratio and the Golden Conjugate | 
+mse-2494916 | Consequences of the Classification of Finite Simple Groups | 
+mse-2580732 | Is there a concept of a 'measurable manifold'? | I just began learning about manifolds reading Lee's smooth manifolds. The notion of (Borel)-measurable functions generalizes continuity and at least integration in Lebesgue-Sense could still be done even if the domain is not a topological manifold. I am thinking of a definition like: Let $(M,T)$ be a topological space. Let $\mathcal{A}=\sigma(T)$ be the $\sigma$-algebra induced by the topology $T$
+mse-283960 | Question regarding the status of Erdős' conjectures | Has Erdős' conjecture on arithmetic progressions or his conjecture on Sylvester's sequence been proven?
+mse-2903100 | A conjecture on the closeness of twin primes | 
+mse-2993076 | A conjecture about the connection between a Penrose tiling and the Fibonacci word fractal | Consider the Penrose tiling $P3$, inflated up to $6$ generations: We draw a line passing through the center of the tiling (red dot) and the outer vertex of the rightmost starting tile (black dot). Some of the tiles intercepted by this line are perfectly cut in a half by it. Among these peculiar tiles, we highlight in blue the "$\color{blue}{\text{fat rhombus}}$", and in green the "$\color{green}{\
+mse-3131506 | Which other unsolved problems, have necessary restrictions on the prime gaps? | 
+mse-3257042 | Is there an identity between the Clausen function $\rm{Cl}_8\left(\frac\pi3\right)$ and $\sum_{n=1}^\infty \fr | Given the log sine integral, $$\rm{Ls}_m\Big(\frac{\pi}3\Big) = \int_0^{\pi/3}\Big(\ln\big(2\sin\tfrac{\theta}{2}\big)\Big)^{m-1}\,d\theta$$ we have in this post, $$\begin{aligned} \frac\pi{2!}\,\rm{Ls}_2\Big(\frac{\pi}3\Big) &=-\frac34\sum_{n=1}^\infty \frac{1}{n^3\,\binom {2n}n} -\zeta(3)\\ \frac{2^3\pi}{3!}\rm{Ls}_4\Big(\frac{\pi}3\Big) &=-3\sum_{n=1}^\infty \frac{1}{n^5\,\binom {2n}n} -19\zeta
+mse-3477463 | $2$'nd Law of thermodynamics in a relativistic gas? | 
+mse-3563821 | Possible relationship between non-divisors of odd perfect numbers and coefficients of corresponding cyclotomic | 
+mse-3611711 | Open problems in Functions of One Complex Variable? | 
+mse-3630788 | Open questions in Probability | 
+mse-3713941 | Current Open Problems Similar to the Basel Problem? | 
+mse-3839696 | Van der Pol's identity for the sum of divisors and a quartic polynomial equation for odd perfect numbers | 
+mse-3880570 | Open questions in algebraic geometry that need insights from computations | 
+mse-4157573 | On odd perfect numbers $p^k m^2$ with special prime $p$, satisfying $m^2 - p^k = 2^r t$ | 
+mse-4191460 | Does this "improvement" to $I(m) < 2$, if $p^k m^2$ is an odd perfect number with special prime $p$, work? | 
+mse-4238053 | Trying to prove the Erdős–Straus conjecture | 
+mse-4263930 | On odd perfect numbers $p^k m^2$ with special prime $p$ satisfying $m^2 - p^k = 2^r t$ - Part IV | 
+mse-440720 | Throw a die three times, and get maximum number of different sums. | 
+mse-4507749 | Are there conjectured closed forms for factorial rational zeta series? | 
+mse-4740065 | Five new results on Conway's 99-graph problem | 
+mse-4857428 | Is there a rotation formula for the gamma function: $\Gamma(e^{i\theta} z) = \Gamma(z)\cdot F_z(\theta)$, $0\l | The gamma function is essentially given by its functional equation $$\Gamma(z+1)=z\Gamma(z),$$ together with $\Gamma(1)=1$. This is a translation formula. Likewise, there is a reflection formula: $$\Gamma(z)\Gamma(1-z) = \frac{\pi}{z \sin(\pi z)};$$ $$\Gamma(1-z) = \frac{\pi}{z \sin(\pi z)}\cdot \frac{1}{\Gamma(z)}$$ It occurred to me, mostly in jest, that of the four Euclidean isometries (transla
+mse-4932316 | The n-th number open problems | 
+mse-4937560 | Does the Sequence formed by Intersecting Angle Bisector in a Pentagon converges? | Now asked on MO here. Given a non-regular pentagon $A_1B_1C_1D_1E_1$ with no two adjacent angle having a sum of 360 degrees, from the pentagon $A_nB_nC_nD_nE_n$ construct the pentagon $A_{n+1}B_{n+1}C_{n+1}D_{n+1}E_{n+1}$ as follows: • $A_{n+1}$ is the intersection between the angle bisector of $\angle C_n $ and $\angle D_n$. • $B_{n+1}$ is the intersection between the angle bisectors of $\angle D
+mse-5042704 | Is there a standard algorithm to recover a representation of $U(n)$ from its character? | I am interested in computing explicitly representations of the unitary group $U(n)$, which means that given a character in $n$ variables $\chi = \sum_{\lambda \in \mathbb{Y}, l(\lambda) \leq n} a_\lambda s_\lambda$ decomposed over Schur polynomials with integer coefficients $a_\lambda$, I want to be able to define a function $\Pi \colon U(n) \rightarrow GL_m(\mathbb{C})$ corresponding to this repr
+mse-5102549 | Is there is a Jordan curve that approximates a circle, so that any “square inscribed in the curve” must be a t | 
+mse-511378 | Apery's constant | 
+mse-5133875 | Signs of polynomials in $e$ and $\pi$ | 
+mse-69325 | Social Golfer Problem - Quintets | 
+mse-821275 | Coding Forcing Notions by Ordinal Numbers: A Possible Approach to Shelah-Foreman-Magidor Conjecture | 
+mse-872918 | Mathematical conjectures believed to be false | 
+mse-903936 | Problem solving: project crashing time | 

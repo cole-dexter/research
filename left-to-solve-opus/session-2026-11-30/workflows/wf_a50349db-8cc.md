@@ -1,0 +1,22 @@
+# Workflow wf_a50349db-8cc: agent results
+
+## prove:a341261
+
+```
+{
+ "status": "proved",
+ "path": "/tmp/claude-0/wf_a341261/oeis-a341261.lean",
+ "notes": "The proof is done and the official checker accepted it. tools/check.sh, run under the lock, returned: verdict accepted, kernel accepted, axioms within propext, Classical.choice and Quot.sound. The verdict is at /tmp/claude-0/wf_a341261/verdict.json. The file is /tmp/claude-0/wf_a341261/oeis-a341261.lean (same content as /tmp/claude-0/wf_a341261/final.lean). It is 45.5 KB and compiles in about 14 s. Its first line is `import OMAStatements.S_oeis_a341261`, it ends with `theorem OMA.solution : type_of% @OMA.S_oeis_a341261.main := by exact OMA.P341261.main_proof`, and it has no sorry, admit, axiom or native_decide and no double quotes. The only # is a markdown heading inside the doc comment, which the lint strips.\n\nThe proof copies the A341262 proof into namespace OMA.P341261 (Wythoff/Beatty lemmas, the 7-letter coding u, the 71 windows X, the row lemmas W_one, W_two, W_three, W_iter, and descent), dropping the parts only used for letter 3.\n\nStructure found numerically (checked up to 3000):\n- No number occurs more than twice.\n- Every twice-occurring number pairs a column-1 entry W n' 1 = fa n' + n' (an upper Wythoff number) with an entry W n k in an even column k ≥ 4. Examples: 10 = W(1,4) = W(4,1), 23 = W(2,4) = W(9,1), 26 = W(1,6) = W(10,1).\n- So occ m = 2 exactly when the letter u m is 6 (\"Oe\"), and this matched the data exactly.\n\nNew lemmas in the proof:\n1. Every sg step lands on a letter of at least 3 (u_sg_ge_three), and sg is injective on positive numbers (sg_inj). Together these make the representation m = sg^[i] c, with c in column 1 of the Wythoff array (letter ≤ 2), unique (iter_unique).\n2. Letters along a row: column 1 has letter 5 or 6, column 2 has letter 1, column 3 has letter 2, and columns from 4 on have letter 4 or 6.\n3. Rows are injective: column-1 entries are pairwise distinct, and so are all entries in columns ≥ 2 (W_inj_ge2). So two different pairs with the same value must be one column-1 entry and one entry in a column ≥ 4, and the value then has letter 6 (pair_six).\n4. Conversely, a number with letter 6 is a column-1 entry and also W n (i+3) with i ≥ 1 (exists_two, adapted from in_W_of). This gives occ_two_iff: occ m = 2 ↔ 2 ≤ m ∧ u m = 6. The filter is shown to equal the two-element finset, and the bounds k ≤ W n k and n ≤ W n k use Nat.le_fib_add_one.\n5. Gaps: a `decide` check over X (X_gap6) shows that after each letter 6 the next 6 comes after exactly 3, 5, 10 or 13 steps. That gives infinitely many such numbers, a (i+1) - a i ∈ {3,5,10,13}, and a 0 = 10.\n6. The first ten terms 10, 23, 26, 31, 44, 57, 60, 65, 68, 78 come from the length-89 prefix mu^[9] [0] by `decide`, so every gap occurs: 13 at i=0, 3 at i=1, 5 at i=2, 10 at i=8.\n\nThe shared checkout was left clean: git status is empty and proofs/oeis-a341261.lean was removed. As a side effect, I built the module OMAStatements.S_oeis_a341261 in .oma/formal-conjectures so I could compile against it. No git commands were run, and nothing was pushed or opened as a PR."
+}
+```
+
+## verify:a341261
+
+```
+{
+ "pass": true,
+ "verdict": "\"verdict\": \"accepted\", \"reason\": \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\"",
+ "notes": "The proof passes all three checks.\n\n(1) The header is correct. Line 1 is `import OMAStatements.S_oeis_a341261`, and line 1165 is `theorem OMA.solution : type_of% @OMA.S_oeis_a341261.main := by exact OMA.P341261.main_proof`.\n\n(2) The content rules are met. The file has no sorry, admit, native_decide or axiom declarations, and no double-quote characters. It is 45562 bytes, well under 512 KiB. The only `#` is on line 4, as a Markdown heading inside the `/-! ... -/` doc comment, not a #-command. The one `set_option`, `set_option maxRecDepth 100000 in` on line 627, is allowed.\n\n(3) The official check accepted it. I ran tools/check.sh under the flock from /home/user/open-math-agents with elan on PATH, and it exited 0. The full verdict line is in /tmp/claude-0/wf_a341261/verify.json: ok=true, verdict=accepted, reason \"kernel accepted; axioms within propext, Classical.choice, Quot.sound\", errors=[], decl OMA.S_oeis_a341261.main. The log says 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound].\n\nCleanup: the temporary proofs/oeis-a341261.lean was removed and git status in the repo is clean. The only new file is the requested verify.json."
+}
+```
+

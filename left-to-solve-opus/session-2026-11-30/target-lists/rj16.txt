@@ -1,0 +1,10 @@
+# RJ list 16: 9 ids. Each has a merged statement and no proof on main; EVERY open rival PR for it has been REJECTED by the checker (listed: number:author@rejected-at).
+erdos-431 | rejected rivals: 15049:joshuadc11@2026-11-28T00:02
+mo-300604 | rejected rivals: 64681:JeremyDevs@2026-11-29T05:25
+oeis-a005259 | rejected rivals: 16270:jagraj28@2026-11-28T00:42
+oeis-a111252 | rejected rivals: 62504:bear20252026@2026-11-29T04:46
+oeis-a302920 | rejected rivals: 30366:biondadave@2026-11-28T13:10
+erdos-796 | rejected rivals: 15344:joshuadc11@2026-11-28T00:10 50304:Ciphore@2026-11-29T00:30
+oeis-a090469 | rejected rivals: 15765:Dugongue@2026-11-28T00:21
+oeis-a071823 | rejected rivals: 35834:bear20252026@2026-11-28T16:36
+mo-269814 | rejected rivals: 17595:jagraj28@2026-11-28T02:05

@@ -1,0 +1,9 @@
+mo-284326 | statementPR #82871 by ceejcake | How many symmetric strings a permutation fixes | : ∀ (N n : ℕ) (π : Equiv.Perm (Fin (2 * n))), Fintype.card {s : Fin (2 * n) → Fin N // (∀ j, s (Fin.rev j) = s j) ∧ ∀ j, s (π j) = s j} = N 
+arxiv-1808.01229 | statementPR #82493 by caa1982 | Incompatible intersection properties: Conjecture 2 implies Conjecture 1 | : (∀ (n : ℕ) (F : Finset (Finset (Fin n))), IsUpSet F → ThreeWiseInt 1 F → 2 * F.card ≤ (sigma F).card) → ∀ (n : ℕ) (F : Finset (Finset (Fin
+oeis-a203278 | statementPR #82952 by romechenko | OEIS A203278: Prime congruences for row sums of generalized binomial coefficients | : ∃ q : ℕ → Polynomial ℚ, IsFamily q ∧ ∀ p : ℕ, p.Prime → Odd p → Congruent (rowSum q ((p - 1) / 2)) p
+oeis-a382815 | statementPR #83131 by SudharsanAnimations | OEIS A382815: records of |sin(k)^k| | : ∀ k : ℕ, IsRecord k → ∃ m j : ℕ, 1 ≤ j ∧ j ≤ c m ∧ k = P m + j * P (m + 1) ∧ Odd (Q m + j * Q (m + 1))
+oeis-a236691 | statementPR #83678 by max-otc | OEIS A236691 | : True
+oeis-a342369 | statementPR #82663 by max-otc | OEIS A342369 | : ∀ n : ℕ, a n = if n % 3 = 2 then (2 * n - 1) / 3 else 2 * n
+oeis-a327035 | statementPR #83128 by max-otc | OEIS A327035 | : ∀ n : ℕ, 0 ≤ a n
+mo-434049 | statementPR #82997 by mushfique-dgist |  | : ∀ s : ℂ, (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s), ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧ Function.Inje
+oeis-a269420 | statementPR #83107 by romechenko | OEIS A269420: A bound on almost all record prime gaps for 3 modulo 8 | : {q : ℕ | RecordEnding q}.Infinite ∧ Filter.Tendsto (fun N : ℕ => (goodCount N : ℝ) / N) Filter.atTop (nhds 1)

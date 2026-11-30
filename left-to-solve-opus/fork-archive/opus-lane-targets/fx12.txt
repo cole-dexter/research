@@ -1,0 +1,41 @@
+# FX list 12: 40 free formal-conjectures targets (no proof on main, no direct open rival PR as of 23:54 UTC snapshot), most tractable-looking first
+Erdos357.erdos_357.variants.infinite_set_sum | Erdős Problems | Erdős Problem 357 — infinite set sum
+Erdos291.erdos_291.variants.shiu_heuristic_asymptotic | Erdős Problems | Erdős Problem 291 — shiu heuristic asymptotic
+Erdos13.erdos_13.variants.general | Erdős Problems | Erdős Problem 13 — general
+PierpontPrime.infinitely_many_pierpont_primes | Wikipedia | Pierpont primes
+ProthPrime.infinitely_many_proth_primes_multiplier_three | Wikipedia | Proth primes — infinitely many proth primes multiplier three
+Erdos672.erdos_672 | Erdős Problems | Erdős Problem 672
+OeisA81091.conjectureA81091 | OEIS | Conjecture (A81091)
+OeisA308734.conjecture | OEIS | Zhi-Wei Sun's Four-Square Conjecture (A308734)
+OeisA238585.conjecture_1 | OEIS | Number of primes p < n with prime(p)² + (prime(n) - 1)² prime — conjecture 1
+OeisA228623.conjecture | OEIS | Determinant of prime sum/difference matrix
+OeisA160324.conjecture1 | OEIS | Number of ways to express n as sum of square, pentagonal, and hexagonal numbers — conjectu
+OeisA86766.conjecture3 | OEIS | Smallest r such that (concatenation of n, r times) · 10 + 1 is prime — conjecture3
+OeisA238585.conjecture_4 | OEIS | Number of primes p < n with prime(p)² + (prime(n) - 1)² prime — conjecture 4
+OeisA230507.conjecture_2 | OEIS | Triples summing to n with 2m+1 and 2m³+1 prime — conjecture 2
+OeisA195441.conjecture | OEIS | Denominator of Bₙ₊₁(x) - Bₙ₊₁
+WieferichPrime.isWieferichPrime_iff | Wikipedia | Wieferich primes — isWieferichPrime iff
+PolyTime.isPolyTime_primeFactorsList | Wikipedia | The integer factorization problem
+Irrational.irrational_e_to_e | Wikipedia | Open questions on irrationality of numbers — irrational e to e
+Fermat.fermat_number_are_composite | Wikipedia | Open questions about Fermat numbers — fermat number are composite
+EllipticCurveRank.WeierstrassCurve.rank_elkiesKlagsbrun29 | Wikipedia | Some conjectures about ranks of elliptic curves over ℚ — rank elkiesKlagsbrun29
+WieferichMirimanoffPrime.exists_isWieferichPrime_and_isMirimanoffPrime | Wikipedia | Can a prime p satisfy 2^(p-1) ≡ 1 (mod p²) and 3^(p-1) ≡ 1 (mod p²)? — exists isWieferichP
+ReedOmegaDeltaChi.reed_conjecture_-_6_-_2 | Papers | Reed's omega, delta, and chi conjecture — reed conjecture Δ 6 ω 2
+Mandelbrot.volume_frontier_multibrotSet_eq_zero | Wikipedia | Conjectures about the Mandelbrot and Multibrot sets — volume frontier multibrotSet eq zero
+GyarfasSumnerConjecture.gyarfas_sumner_conjecture | Wikipedia | The Gyárfás–Sumner conjecture (Gyárfás 1975, Sumner 1981).
+Green17.green_17.parts.ii | Green's 100 Open Problems | Ben Green's Open Problem 17 — ii
+Erdos929.erdos_929.parts.i | Erdős Problems | Erdős Problem 929 — i
+Erdos820.erdos_820 | Erdős Problems | Erdős Problem 820
+Erdos643.erdos_643.parts.i | Erdős Problems | Erdős Problem 643 — i
+Erdos445.erdos_445 | Erdős Problems | Erdős Problem 445
+Erdos282.erdos_282 | Erdős Problems | Erdős Problem 282
+Erdos1168.erdos_1168 | Erdős Problems | Erdős Problem 1168.
+Erdos10.erdos_10 | Erdős Problems | Erdős Problem 10
+Bloch.landauConstant_exact_value | Wikipedia | Bloch and Landau constants — landauConstant exact value
+LovaszPlummerConjecture.sheehan_conjecture | Wikipedia | Sheehan's conjecture (1977).
+Erdos719.erdos_719 | Erdős Problems | Erdős Problem 719
+Erdos409.erdos_409.parts.i | Erdős Problems | Erdős Problem 409 — i
+Erdos1100.erdos_1100.parts.iii | Erdős Problems | Erdős Problem 1100 — iii
+Erdos749.erdos_749 | Erdős Problems | Erdős Problem 749
+Erdos342.erdos_342.parts.i | Erdős Problems | Erdős Problem 342 — i
+Erdos39.erdos_39 | Erdős Problems | Erdős Problem 39

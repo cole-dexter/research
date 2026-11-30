@@ -1,0 +1,6 @@
+oeis-a324669 | statementPR #76119 by R-Dson | A324669: a square that takes a lesser twin prime to another one | : ∀ n : ℕ, 2 ≤ n → 0 < a n
+oeis-a397519 | statementPR #77992 by Alienchisel | A397519: Every nonnegative integer occurs in the binary plot with nonattacking zeros | : ∃ a : ℕ → ℕ, (∀ n : ℕ, IsLeast {v : ℕ | Eligible a n v} (a n)) ∧ Function.Surjective a
+oeis-a337479 | statementPR #77415 by SudharsanAnimations | OEIS A337479: primitive elements of A337386 | : ∀ n : ℕ, 0 < n → (∃ t : ℕ, IsTerm t ∧ t ∣ n) ∨ Set.Infinite {t : ℕ | IsTerm t ∧ n ∣ t}
+oeis-a377027 | statementPR #78154 by mradon1337 | OEIS A377027: every positive integer occurs infinitely often | : ∀ a : ℕ → ℕ, IsA377027 a → {n : ℕ | 2 ≤ n ∧ 2 ≤ count a (n - 1) (a (n - 1)) ∧ n ≤ count a (n - 1) (a (n - 1)) * a (n - 1)}.Infinite ∧ ∀ m 
+oeis-a262961 | statementPR #76832 by SudharsanAnimations | OEIS A262961: Crandall numbers | : ∀ n : ℕ, 1 ≤ n → ∃ m : ℤ, crandall n = m
+oeis-a275976 | statementPR #77382 by SudharsanAnimations | OEIS A275976: Constant for the density of Fibonacci integers | : ∀ e : ℝ, 0 < e → ∀ᶠ x : ℝ in Filter.atTop, countF x < Real.exp (c * Real.sqrt (Real.log x) + Real.log x ^ e)
