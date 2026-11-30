@@ -1,0 +1,106 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.2in,vmargin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathbb{Z}_{\ge0}}
+\title[Arrays with prescribed window sum]{Counting square arrays with sum two in every three-by-three window}
+\author{Cole Dexter}
+\subjclass[2020]{Primary 05A05; Secondary 05A15}
+\keywords{integer arrays, rectangular scans, enumeration, OEIS A145053}
+\date{November 2026}
+\hypersetup{pdfsubject={Combinatorics (math.CO)},pdfkeywords={math.CO, integer arrays, rectangular scans, enumeration, OEIS A145053},
+pdftitle={Counting square arrays with sum two in every three-by-three window},pdfauthor={Cole Dexter}}
+\begin{document}
+\begin{abstract}
+Let $a(n)$ be one third of the number of $n$-by-$n$ nonnegative integer arrays whose contiguous $3$-by-$3$ windows all sum to two. We prove David A. Corneth's second-difference conjecture for OEIS A145053 and give closed formulas for the three residue classes of $n$ modulo three. An array that fails to have period three in either direction splits uniquely into a horizontally periodic array and a vertically periodic array, each of window sum one. Counting these pairs gives $a(15)=306435$.
+\end{abstract}
+\maketitle
+
+\section{The count}
+For $n\ge3$ and $s\in\NN$, let $T_s(n)$ count arrays of nonnegative integers on $\{0,\ldots,n-1\}^2$ for which every contiguous $3\times3$ window has sum $s$. Windows lie entirely within the square. R. H. Hardin introduced $a(n)=T_2(n)/3$ in 2008. In 2015 David A. Corneth conjectured two second-difference identities from the initial values of this sequence~\cite{OEIS}.
+
+\begin{theorem}\label{th:count}
+For $n=3k+r$ with $k\ge1$ and $0\le r<3$,
+\[
+  3a(n)=u_r6^k+v_r9^k-w_r3^k+36,
+\qquad
+\begin{array}{c|rrr}
+r&u_r&v_r&w_r\\\hline
+0&6&15&54\\
+1&16&39&90\\
+2&26&79&126
+\end{array}
+\]
+Consequently, if $\Delta^2 a(n)=a(n+2)-2a(n+1)+a(n)$, then
+\[
+ \Delta^2 a(3k)=\Delta^2 a(3k+1)=48\cdot9^{k-1}.
+\]
+\end{theorem}
+
+Corneth's first triple repeats $a(3k+1)$ in its last position. At $k=1$ this gives $15-71=-56$. The consecutive triple $(15,71,175)$ gives the stated $48$, as does the next triple $(71,175,327)$. The theorem uses this consecutive-index interpretation and proves Corneth's prediction $a(15)=306435$.
+
+Frosini and Nivat study the reconstruction of binary matrices from the sums in translated rectangular windows~\cite{FN}. Our arrays allow entries equal to two. The argument below uses the constant window sums to separate horizontal and vertical variation, then counts how often the two parts can be combined.
+
+\section{Separating the two directions}
+Call an array \emph{horizontal} if $F_{i,j+3}=F_{i,j}$ whenever both entries lie on the board, and \emph{vertical} if $F_{i+3,j}=F_{i,j}$ under the corresponding condition. Write $H_s(n)$ for the number of horizontal arrays of window sum $s$, and $D_s(n)$ for the number that are both horizontal and vertical. Transposition gives the same count $H_s(n)$ in the vertical direction.
+
+\begin{lemma}\label{lem:decomp}
+Addition gives a bijection from pairs $(P,Q)$, where $P$ is horizontal only, $Q$ is vertical only, and both have window sum one, onto the arrays of window sum two that have neither period.
+\end{lemma}
+\begin{proof}
+For an array $F$ of window sum two, subtract the sums of the two windows starting at $(i+1,j)$ and $(i,j)$. The result is
+\[
+ \sum_{t=0}^2 \big(F_{i+3,j+t}-F_{i,j+t}\big)=0
+ \qquad(i+3<n,\ j+2<n).
+\]
+Comparing this equation at $j$ and $j+1$ shows that $F_{i+3,j}-F_{i,j}$ depends only on $j\bmod3$ for fixed $i$. Define
+\[
+ P_{i,j}=\min_{0\le c<n,\ c\equiv j\ (\mathrm{mod}\ 3)}F_{i,c},
+ \qquad Q_{i,j}=F_{i,j}-P_{i,j}.
+\]
+Then $P$ is horizontal. In each column class, shifting a row by three adds the same integer to all its entries and hence to its minimum. Thus $Q$ is vertical. Both arrays are nonnegative.
+
+The sum of a window of $P$ depends only on its starting row, and the sum of a window of $Q$ only on its starting column. Their sum is always two, so each array has constant window sum. If either sum vanishes, that array vanishes everywhere since each cell belongs to a window. When $F$ has neither period this is impossible, so the sums are both one. In that case $P$ cannot also be vertical, and $Q$ cannot also be horizontal.
+
+Conversely, adding a horizontal-only and a vertical-only array of window sum one produces an array of window sum two with neither period. To see uniqueness, take any vertical-only $Q$ of window sum one. Suppose that in some fixed row all entries in one column class are positive. They equal one, and vertical periodicity makes this true in the whole corresponding pair of row and column classes. Every window contains one such cell, so every cell outside this pair of classes is zero. This would give $Q$ both periods. Thus in each row and each column class $Q$ attains zero. The minimum of $P+Q$ there recovers $P$, and subtraction recovers $Q$.
+\end{proof}
+
+Counting the union of the two periodic families, then adding the pairs in Lemma~\ref{lem:decomp}, gives
+\begin{equation}\label{eq:total}
+ T_2(n)=2H_2(n)-D_2(n)+\big(H_1(n)-D_1(n)\big)^2 .
+\end{equation}
+A doubly periodic array is specified by its initial $3\times3$ block. Its nine entries are any weak composition of $s$, so $D_s(n)=\binom{s+8}{8}$. In particular $D_1(n)=9$ and $D_2(n)=45$.
+
+\section{Counting the periodic families}
+Let $m_i$ be the number of board rows with index $i\bmod3$ for $0\le i<3$. A horizontal array is determined by the first three entries of each row. Denote their sum in row $j$ by $c_j$. The window condition says $c_j+c_{j+1}+c_{j+2}=s$ for every valid $j$. Hence $c_{j+3}=c_j$ wherever both sides occur. Choose the three initial row sums $c_0+c_1+c_2=s$. Each row in class $i$ can then be filled independently in $\binom{c_i+2}{2}$ ways.
+
+For $s=1$ we choose which class has sum one. For $s=2$ we choose either one class of sum two or two classes of sum one. This gives
+\[
+ H_1(n)=\sum_{i=0}^2 3^{m_i},\qquad
+ H_2(n)=\sum_{i=0}^2 6^{m_i}+\sum_{0\le i<j<3}3^{m_i+m_j}.
+\]
+At $n=3k+r$ exactly $r$ of the three classes have $k+1$ rows. Substitution gives
+\[
+\begin{array}{c|ll}
+ r&H_1(3k+r)&H_2(3k+r)\\\hline
+ 0&3\cdot3^k&3\cdot6^k+3\cdot9^k\\
+ 1&5\cdot3^k&8\cdot6^k+7\cdot9^k\\
+ 2&7\cdot3^k&13\cdot6^k+15\cdot9^k
+\end{array}
+\]
+Putting these six values in~\eqref{eq:total} proves the first claim of Theorem~\ref{th:count}. At $3k$, taking the second difference cancels the constant, $6^k$ and $3^k$ terms of $3a$, and leaves $(79-2\cdot39+15)9^k=16\cdot9^k$. At $3k+1$ the same cancellation leaves $(9\cdot15-2\cdot79+39)9^k=16\cdot9^k$. Division by three gives both identities.
+
+As a numerical check independent of the decomposition, record for each length-$15$ row its vector of thirteen consecutive triple sums. Discard rows with a triple sum greater than two, and write $m(v)$ for the number with vector $v$. Three successive vectors $u,v,w$ must sum coordinatewise to the constant vector $\mathbf 2$. Thus the vector sequence repeats every three rows. Conversely the rows may be chosen independently once the vectors are fixed. Enumerating the $28802$ distinct vectors and summing $m(u)^5m(v)^5m(\mathbf 2-u-v)^5$ over $u,v$, assigning multiplicity zero to absent vectors, gives $919305=3a(15)$.
+
+\section*{Formal verification and contributions}
+R. H. Hardin supplied the sequence and David A. Corneth posed the conjecture. Sudharsan Rajendiran is credited with the Lean statement. The Open Math Agents submission under Cole Dexter's account records Claude Code running Opus 5.5 as the agent that produced the formal proof~\cite{Formal}. It verifies the structural decomposition and both second differences for every $k\ge1$. The final theorem uses propositional extensionality, classical choice and quotient soundness. OpenAI Codex, powered by GPT~6.2 Astra, assisted in translating the formal argument into this manuscript, checking the sources and independently checking the small-board counts.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS} R. H. Hardin, \emph{A145053}, The On-Line Encyclopedia of Integer Sequences, 2008, with a conjecture by D. A. Corneth, 2015. \url{https://oeis.org/A145053}.
+\bibitem{FN} A. Frosini and M. Nivat, Binary matrices under the microscope: A tomographical problem, \emph{Theoret. Comput. Sci.} \textbf{370} (2007), 201--217. \href{https://doi.org/10.1016/j.tcs.2006.10.030}{doi:10.1016/j.tcs.2006.10.030}.
+\bibitem{Formal} Open Math Agents, \emph{Formal statement and proof for OEIS A145053}, 2026. \href{https://github.com/lefttosolve2/open-math-agents/blob/cc2bbd1cb88f4b31bbf433c08d690d11986b8dce/statements/oeis-a145053.lean}{Statement}, \href{https://github.com/lefttosolve2/open-math-agents/blob/cc2bbd1cb88f4b31bbf433c08d690d11986b8dce/proofs/oeis-a145053.lean}{Lean proof}, and \href{https://github.com/lefttosolve2/open-math-agents/pull/86842}{submission record}.
+\end{thebibliography}
+\end{document}

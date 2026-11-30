@@ -12,6 +12,8 @@
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!45!black, urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
+  pdfsubject={Combinatorics (math.CO) and Optimization and Control (math.OC)},
+  pdfkeywords={math.CO, math.OC, permutations, odd displacement powers, linear assignment, optimal transport},
   pdftitle={Shift-and-reverse maximizers for finite odd-convex permutation sums},
   pdfauthor={Cole Dexter and Gemini 4 Neon}
 }
@@ -37,7 +39,7 @@
 
 \author{Cole Dexter}
 \address{Open Mathematics Research Repository}
-\email{\href{https://github.com/cole-dexter}{github.com/cole-dexter}}
+\urladdr{\url{https://github.com/cole-dexter}}
 
 \author{Gemini 4 Neon}
 \address{Antigravity Research System}
@@ -53,7 +55,7 @@
 \begin{document}
 
 \begin{abstract}
-For any odd function $\varphi\colon\Z\to\Q$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\sum_{k=1}^n\varphi(k-\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\le s\le\lfloor n/3\rfloor$, and with $s>0$ when $n\ge3$. Explicit dual potentials certify optimality on the finite assignment matrix. For every odd power $\varphi(t)=t^q$, the same permutation attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D.~C.~Blest's extremum and the four-factor formula recorded by V.~Jovovic. We also obtain a factored quintic evaluation for each shift. Lean~4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.
+For any odd function $\varphi\colon\Z\to\Q$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\sum_{k=1}^n\varphi(k-\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\le s\le\lfloor n/3\rfloor$, and with $s>0$ when $n\ge3$. Explicit dual potentials certify optimality on the finite assignment matrix. For each odd positive exponent $q$, a maximizing shift for $\varphi(t)=t^q$ also attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D.~C.~Blest's extremum and the four-factor formula recorded by V.~Jovovic. We also obtain a factored quintic evaluation for each shift. Lean~4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.
 \end{abstract}
 
 \maketitle
@@ -72,7 +74,7 @@ When $q = 2r$ is even, the convexity of $t \mapsto t^{2r}$ on all of $\R$ implie
 
 When $q = 2r + 1 \ge 3$ is odd, the problem changes qualitatively: $t \mapsto t^q$ is odd, concave on $(-\infty, 0]$, and convex on $[0, \infty)$.
 In particular, $F_{q,n}(\sigma_{\mathrm{rev}}) = 0$, the pairwise exchange argument breaks down, and maximizing $F_{q,n}(\sigma)$ requires balancing a large number of small negative displacements against a smaller number of large positive displacements.
-To capture this trade-off, Pain~\cite[Section~3]{Pain2026} introduced the following family of permutations.
+To capture this trade-off, Pain~\cite[Section~3]{Pain2026} considered the following family of permutations.
 
 \begin{definition}[Shift-and-reverse permutations]\label{def:shift-rev}
 For integers $n \ge 1$ and $0 \le s \le n$, the \emph{shift-and-reverse permutation} $\sigma_{n,s} \in S_n$ is defined by
@@ -91,11 +93,11 @@ As verified in Lemma~\ref{lem:shift-rev-val}, the displacements $k - \sigma_{n,s
 \begin{equation}\label{eq:Fqn-shiftrev}
   F_{q,n}(\sigma_{n,s}) = \sum_{r=0}^{s-1} (n - 1 - 2r)^q - (n - s)\,s^q.
 \end{equation}
-Pain~\cite[Sections~3.1--3.3]{Pain2026} reports computations for $q=3,5$ through $n=12$ and analyzes the limiting scaling $s/n$. In Section~3.3 he proposes maximizing over $1\le s\le\lfloor n/2\rfloor$ as a candidate for the global maximum magnitude for general odd $q$. We prove this assertion for every finite $n$ (allowing $s=0$ in the small cases) and strengthen the shift bound to $s\le\lfloor n/3\rfloor$.
+Pain~\cite[Sections~3.1--3.3]{Pain2026} reports computations for $q=3,5$ through $n=12$ and analyzes the limiting scaling $s/n$. In Section~3.3 he proposes maximizing over $1\le s\le\lfloor n/2\rfloor$ as a candidate for the global maximum magnitude for general odd $q$. His conclusion calls for a rigorous formula for odd powers. We prove the proposed finite maximization formula for every finite $n$ (allowing $s=0$ in the small cases) and strengthen the shift bound to $s\le\lfloor n/3\rfloor$.
 
-The finite cubic extremum predates Pain's article. Blest~\cite{Blest2000} studied sums of cubes of integer differences. His OEIS entry A049031, introduced in 1999, records one third of the cubic maximum and gives the maximizing shift $\lfloor(n+2)/4\rfloor$. The same entry credits Jovovic (2004) with the four-factor formula using $\lfloor(n+1)/4\rfloor$~\cite{A049031}. These shifts differ only when $n\equiv2\pmod4$, when both are optimal. Replacing a permutation by its inverse exchanges the two conventions for the sign of a difference.
+The finite cubic extremum predates Pain's article. Blest~\cite{Blest2000} studied sums of cubes of integer differences. His OEIS entry A049031, introduced in 1999, records one third of the cubic maximum and gives the maximizing shift $\lfloor(n+2)/4\rfloor$. The same entry credits Jovovic (2004) with the four-factor formula using $\lfloor(n+1)/4\rfloor$~\cite{A049031}. These shifts differ only when $n\equiv2\pmod4$, when both are optimal. Replacing a permutation by its inverse exchanges the two conventions for the sign of a difference. A separate Lean proof by the TrureTuring project characterizes the cubic maximizers~\cite{TrureTuring}.
 
-There is also a continuous optimal-transport antecedent. For uniform interval marginals and a smooth cost of the form $\psi(x+y)$ with a change from concavity to convexity, Iacò, Tichy and Thonhauser~\cite[Theorem~3.7]{ITT2015} give an optimal map and a dual certificate, drawing on work of Uckelmann~\cite{Uckelmann1997}. Their map is $\Gamma(x)=\beta-x$ below a threshold $\beta$ and $\Gamma(x)=x$ above it. Setting $\psi(t)=\varphi(t-1)$ and reflecting the second coordinate gives the shift $x\mapsto x+1-\beta$ on the first interval and the reversal $x\mapsto1-x$ on the second. The argument below works directly on each finite grid and requires only weak inequalities between successive differences.
+There is also a continuous optimal-transport antecedent. For uniform interval marginals and a smooth cost of the form $\psi(x+y)$ with a change from concavity to convexity, Iacò, Thonhauser and Tichy~\cite[Theorem~3.7 of the preprint]{ITT2015} give an optimal map and a dual certificate, drawing on work of Uckelmann~\cite{Uckelmann1997}. Their map is $\Gamma(x)=\beta-x$ below a threshold $\beta$ and $\Gamma(x)=x$ above it. For a smooth real extension of the cost, setting $\psi(t)=\varphi(t-1)$ and reflecting the second coordinate gives the shift $x\mapsto x+1-\beta$ on the first interval and the reversal $x\mapsto1-x$ on the second. The argument below works directly on each finite grid and requires only weak inequalities between successive differences.
 
 \begin{definition}[Odd-convex functions]\label{def:odd-convex}
 A function $\varphi : \Z \to \Q$ is called \emph{odd-convex} if:
@@ -763,9 +765,9 @@ which is~\eqref{eq:fifth-exact}.
 \end{proof}
 
 \begin{remark}[Asymptotic agreement with Pain~\cite{Pain2026}]
-Setting $s = \alpha n$ and letting $n \to \infty$, Theorem~\ref{thm:cube} gives $F_{3,n}(\sigma_{n, \alpha n}) \sim \alpha(1 - \alpha)^3 n^4$, whose maximum occurs at $\alpha^* = 1/4$ with leading coefficient $27/256 \approx 0.10547$, while Theorem~\ref{thm:fifth} gives
+Fixing $0<\alpha<1$ and taking $s=\lfloor\alpha n\rfloor$ as $n\to\infty$, Theorem~\ref{thm:cube} gives $F_{3,n}(\sigma_{n,s}) \sim \alpha(1 - \alpha)^3 n^4$, whose maximum occurs at $\alpha^* = 1/4$ with leading coefficient $27/256 \approx 0.10547$, while Theorem~\ref{thm:fifth} gives
 \[
-  F_{5,n}(\sigma_{n, \alpha n})
+  F_{5,n}(\sigma_{n,s})
   \sim \frac{1}{3}\,\alpha(1 - \alpha)^3\bigl(3(1 - \alpha)^2 + 10\alpha^2\bigr)\,n^6
   = \frac{1}{3}\,\alpha(1 - \alpha)^3\bigl(3 - 6\alpha + 13\alpha^2\bigr)\,n^6,
 \]
@@ -869,10 +871,15 @@ D.~C. Blest, \emph{Sequence A049031}, The On-Line Encyclopedia of Integer Sequen
 Formula contributed by V.~Jovovic, 22 December 2004. \url{https://oeis.org/A049031}.
 
 \bibitem{ITT2015}
-M.~R. Iacò, R.~F. Tichy and S.~Thonhauser,
+M.~R. Iacò, S.~Thonhauser and R.~F. Tichy,
 \emph{Distribution functions, extremal limits and optimal transport}, Indag. Math. (N.S.)
 \textbf{26} (2015), no.~5, 823--841.
-\href{https://doi.org/10.1016/j.indag.2015.05.003}{doi:10.1016/j.indag.2015.05.003}.
+\href{https://doi.org/10.1016/j.indag.2015.05.003}{doi:10.1016/j.indag.2015.05.003}. Preprint \href{https://arxiv.org/abs/1502.06839}{arXiv:1502.06839}.
+
+\bibitem{TrureTuring}
+The Omega Institute, \emph{Pain's cubic maximum over the symmetric group},
+TrureTuring, November 2026.
+\href{https://github.com/the-omega-institute/trureturing/blob/c8a495b515cfbfb87866ab18ea47315e852b8543/Problems/pain-2026-cubic-permutation-maximum.md}{Formalization and statement}.
 
 \bibitem{Uckelmann1997}
 L.~Uckelmann, \emph{Optimal couplings between onedimensional distributions},
@@ -888,10 +895,10 @@ in Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699},
 
 \bibitem{ResearchRepo}
 C.~Dexter and Gemini 4 Neon,
-\emph{Complete Finite odd-convex permutation sums},
+\emph{Finite odd-convex permutation sums},
 Lean~4 proof (\code{proofs/PainOddPowers.lean}) and verification note (\code{notes/pain-odd-powers.md}),
-\href{https://github.com/cole-dexter/research/blob/main/proofs/PainOddPowers.lean}{Proof source}
-and \href{https://github.com/cole-dexter/research/blob/main/notes/pain-odd-powers.md}{replay instructions} (2026).
+\href{https://github.com/cole-dexter/research/blob/7b57276553bab92b00d28917c443b10737487ca7/proofs/PainOddPowers.lean}{Proof source}
+and \href{https://github.com/cole-dexter/research/blob/7b57276553bab92b00d28917c443b10737487ca7/notes/pain-odd-powers.md}{replay instructions} (2026).
 
 \bibitem{Diaconis1988}
 P.~Diaconis,
