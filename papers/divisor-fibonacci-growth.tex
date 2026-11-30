@@ -1,0 +1,148 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\footnotesize\ttfamily,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\title[Golden-ratio growth in a divisor recurrence]{Golden-ratio growth in a recurrence over divisors of consecutive integers}
+\author{Cole Dexter}
+\author{Opus 5.5}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 11B37; Secondary 11A25, 11B39}
+\keywords{Divisor sums, Fibonacci numbers, asymptotic constant, OEIS A293636}
+\hypersetup{pdfauthor={Cole Dexter and Opus 5.5},pdftitle={Golden-ratio growth in a recurrence over divisors of consecutive integers},
+ pdfsubject={Number theory (math.NT)},pdfkeywords={math.NT, divisor sums, Fibonacci numbers, OEIS A293636}}
+\begin{document}
+\begin{abstract}
+Starting from two ones, form each successive term by adding the
+earlier terms indexed by the positive divisors of the preceding two
+indices. Ilya Gutkovskiy predicted that the resulting sequence grows
+as a constant times the $n$th power of the golden ratio. We prove his
+prediction and certify the fourteen decimal places he gave for the
+constant. Proper divisors contribute an error of order $2^{n/2}$ to
+the Fibonacci recurrence. An explicit convolution gives the leading
+constant as an absolutely convergent series.
+\end{abstract}
+\maketitle
+\section{The recurrence}
+In 2017 Gutkovskiy introduced the sequence $1,1,3,6,12,21,39,66,\ldots$
+in OEIS A293636 \cite{question}. Its defining equations are
+\[
+ a_1=a_2=1,\qquad
+ a_n=\sum_{d\mid n-1}a_d+\sum_{d\mid n-2}a_d\quad(n\ge3),
+\]
+where divisors are positive. The largest divisor in each sum produces a Fibonacci step. We show that the smaller divisors affect the leading coefficient but preserve the exponential growth rate.
+Set $\ph=(1+\sqrt5)/2$ and $\psi=(1-\sqrt5)/2$, and write
+\[
+ e_n=\sum_{\substack{d\mid n-1\\d<n-1}}a_d+
+     \sum_{\substack{d\mid n-2\\d<n-2}}a_d\quad(n\ge3).
+\]
+\begin{theorem}\label{thm:main}
+As $n\to\infty$,
+\[
+ a_n=c\ph^n+O\bigl((\sqrt2)^n\bigr),\qquad
+ c=\frac{1}{\sqrt5}\left(1+\sum_{j=3}^\infty e_j\ph^{1-j}\right).
+\]
+The constant satisfies $1.83226227102725<c<1.83226227102726$.
+\end{theorem}
+
+\begin{lemma}\label{lem:error}
+For every $n\ge1$ one has $a_n\le 2^n$, and for $n\ge3$ one has
+$0\le e_n\le 4(\sqrt2)^n$.
+\end{lemma}
+\begin{proof}
+The first eight terms listed above satisfy the claimed bound. For the
+induction step, suppose $n\ge9$ and that $a_j\le 2^j$ for $j<n$.
+A proper divisor of $m$ is at most $\lfloor m/2\rfloor$, so for $m=n-1,n-2$
+the contribution of its proper divisors is bounded by
+\[
+ \sum_{0\le j\le\lfloor m/2\rfloor}2^j
+ <2^{\lfloor m/2\rfloor+1}\le 2^{n-3}.
+\]
+Together with $a_n=a_{n-1}+a_{n-2}+e_n$, this gives
+$a_n\le 2^{n-1}+2^{n-2}+2\cdot2^{n-3}=2^n$. Now using the proper-divisor estimate with the established bound on all $a_j$ gives $e_n\le 4\cdot2^{n/2}$.
+\end{proof}
+
+\begin{proof}[Proof of the asymptotic formula]
+Let $F_0=0,F_1=1$ be the Fibonacci numbers. An induction on the
+inhomogeneous recurrence gives, for $n\ge2$,
+\[
+ a_n=F_n+\sum_{j=3}^n F_{n-j+1}e_j.
+\]
+Use $F_k=(\ph^k-\psi^k)/\sqrt5$ and
+$\sqrt2/\ph<1$. The sum defining $c$ converges absolutely by
+Lemma~\ref{lem:error}, and $c\ge1/\sqrt5$. The omitted tail, multiplied
+by $\ph^n$, is bounded by a constant times
+$\ph^n\sum_{j>n}(\sqrt2/\ph)^j=O((\sqrt2)^n)$.
+The conjugate-root terms contribute at most
+\[
+ \frac{1}{\sqrt5}\left(|\psi|^n+
+ 4(\sqrt2)^n |\psi|\sum_{k=0}^{n-3}
+        (|\psi|/\sqrt2)^k\right)=O((\sqrt2)^n).
+\]
+This proves the first assertion, including the error estimate.
+\end{proof}
+
+\section{A certificate for the constant}
+Let $c_N$ denote the partial sum for $c$ ending at $j=N$, including its constant term. Subtracting $\psi$ times the Fibonacci expansion of $a_{N-1}$ from the expansion of $a_N$, or using $F_k-\psi F_{k-1}=\ph^{k-1}$ directly, gives
+\[
+ c_N=\frac{a_N+(\ph-1)a_{N-1}}{\sqrt5\,\ph^{N-1}}\quad(N\ge2).
+\]
+Since $\rho=\sqrt2/\ph<7/8$ and $\ph/\sqrt5<1$,
+\[
+ 0\le c-c_{280}\le\frac{4\ph}{\sqrt5}
+ \frac{\rho^{281}}{1-\rho}<32(7/8)^{281}<1.7\cdot10^{-15}.
+\]
+Here $\rho<7/8$ follows by squaring $8\sqrt2<7\ph$ and using
+$49\sqrt5>109$. The following exact calculation encloses $c_{280}$
+between $1.83226227102725684$ and $1.83226227102725686$.
+It uses $L\le\ph<U$ and $\sqrt5=2\ph-1$ to bound numerator
+and denominator separately. These two enclosures give the last assertion
+of Theorem~\ref{thm:main}.
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=Python]
+from fractions import Fraction as Q
+from math import isqrt
+a = [0, 1, 1]
+for n in range(3, 281):
+    a.append(sum(a[d] for m in (n-1, n-2)
+                 for d in range(1, m+1) if m % d == 0))
+q = 10**24
+L = Q(q + isqrt(5*q*q), 2*q)
+U = L + Q(1, 2*q)
+low = (a[280]+(L-1)*a[279])/((2*U-1)*U**279)
+high = (a[280]+(U-1)*a[279])/((2*L-1)*L**279)
+assert Q("1.83226227102725684") < low <= high
+assert high < Q("1.83226227102725686")
+assert 32*Q(7, 8)**281 < Q(17, 10**16)
+\end{lstlisting}
+\end{minipage}
+
+\section*{Formal verification and contributions}
+Sudharsan Rajendiran formalized Gutkovskiy's sequence and conjecture
+\cite{statement}. Cole Dexter and Opus 5.5 posted the proof in
+\cite{formal}. It verifies the limiting equivalence and the stated
+decimal prefix in Lean by bounding the two characteristic-root
+components of the perturbed recurrence. A subsequent proof by
+\texttt{Interne52105110} addresses the same formal statement
+\cite{later}. The convolution above additionally gives the explicit
+error estimate in Theorem~\ref{thm:main}. Cole Dexter led the project.
+Opus 5.5, operating through Claude Code, developed the proof and wrote its
+Lean formalization. GPT 6.2 Astra agents working through Codex prepared
+the present exposition and independently checked the numerical certificate.
+\begin{thebibliography}{9}
+\bibitem{question} I. Gutkovskiy, \emph{A293636}, The On-Line Encyclopedia of Integer Sequences, October 13, 2017. \url{https://oeis.org/A293636}.
+\bibitem{statement} S. Rajendiran, \emph{Formal statement of A293636}, Open Math Agents, November 29, 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/99d22175e97fa21edf09dbdf1937cd37a4941348/statements/oeis-a293636.lean}{Accepted statement}, \href{https://github.com/lefttosolve2/open-math-agents/pull/76831}{pull request 76831}.
+\bibitem{formal} C. Dexter and Opus 5.5, \emph{Lean proof of the asymptotic formula for A293636}, November 29, 2026.
+\href{https://github.com/cole-dexter/open-math-agents/blob/cbaed72e023f9ae1c853a6ea4ec6d7bb8b5e3840/proofs/oeis-a293636.lean}{Proof source},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/87233}{pull request 87233}.
+\bibitem{later} \texttt{Interne52105110}, \emph{Alternative proof of A293636}, November 29, 2026.
+\href{https://github.com/Interne52105110/open-math-agents/blob/6bae767c0266920d242e6525c41c9475640acae7/proofs/oeis-a293636.lean}{Proof source}, \href{https://github.com/lefttosolve2/open-math-agents/pull/97306}{pull request 97306}.
+\end{thebibliography}
+\end{document}
