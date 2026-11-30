@@ -25,6 +25,8 @@ The review began at [research main, 7b57276](https://github.com/cole-dexter/rese
 | [A143528, Conjectures 5 and 6](https://oeis.org/A143528) | In row n of the upper-approximation array the determinant of each successive pair is n, and its difference vector is a lower principal convergent to the square root of two. | [Convergents and determinants in Kimberling's array of upper approximates to the square root of two](https://www.alphaxiv.org/abs/2611.kimberling-upper-approximates-square-root-two) |
 | [A396324](https://oeis.org/A396324) | Every powerful k greater than four has the required residue class under the author’s program and examples. The paper also resolves the incompatible literal wording. | [A residue class for every powerful integer greater than four](https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers) |
 | [A186232](https://oeis.org/A186232) | Two tableau-product row sums have the same limiting growth constant. The argument proves convergence and evaluates the constant predicted from the second sequence. | [A common growth constant for two row sums of tableau products](https://www.alphaxiv.org/abs/2611.common-growth-tableau-row-sums) |
+| [A186564](https://oeis.org/A186564) | A finite transition calculation proves the recurrence and conjectured generating function for ternary arrays of width seven. It also certifies the minimal order and the first valid index. | [Ternary arrays of width seven with commuting adjacent subblocks](https://www.alphaxiv.org/abs/2611.ternary-width-seven-commuting-subblocks) |
+| [A296362](https://oeis.org/A296362) | A correction to the earlier displayed tiling quasipolynomial yields Barker’s conjectured rational generating function from Haddley and Worsley’s general enumeration. | [A corrected quasipolynomial and a generating function for monohedral disk tilings](https://www.alphaxiv.org/abs/2611.corrected-quasipolynomial-monohedral-disk-tilings) |
 
 ## Public record checks
 
@@ -51,6 +53,8 @@ Each public landing page names Cole Dexter. Each public PDF linked below matched
 | [A143528, Conjectures 5 and 6](https://www.alphaxiv.org/abs/2611.kimberling-upper-approximates-square-root-two.pdf) | `math.NT` | Mathematics, math.NT | `ed47c8dd852919114040cc37913502deb5e4204eda031ca1301e399c936f5599` |
 | [A396324](https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers.pdf) | `math.NT` | Mathematics, math.NT | `2fda9d076200d1567cc5f2cc8fcd9d6bc97e34320c0580ee4ed3ba98148f0612` |
 | [A186232](https://www.alphaxiv.org/abs/2611.common-growth-tableau-row-sums.pdf) | `math.CO` | Mathematics | `85c75557805f2a07832a4040348db3c68ea8d3a0aaff75a1df30b781213128e2` |
+| [A186564](https://www.alphaxiv.org/abs/2611.ternary-width-seven-commuting-subblocks.pdf) | `math.CO` | math.CO, Mathematics | `a437fd0aa82ffaacf36f6a94ff9d49a8de6c0bc61326a0d51e7ec7241ed743b5` |
+| [A296362](https://www.alphaxiv.org/abs/2611.corrected-quasipolynomial-monohedral-disk-tilings.pdf) | `math.CO` | math.CO, Mathematics | `5842c52fbd3e82756c346aab9c9c7d8bd72536722e10a9647e0ae2e2ea8fa347` |
 
 ## Results held back
 

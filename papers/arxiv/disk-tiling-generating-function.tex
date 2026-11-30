@@ -1,0 +1,87 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[A generating function for monohedral disk tilings]{A corrected quasipolynomial and a generating function for monohedral disk tilings}
+\author{Cole Dexter}
+
+\date{November 2026}
+\subjclass[2020]{Primary 05A15; Secondary 05B45}
+\keywords{Generating functions, quasipolynomials, binary necklaces, monohedral disk tilings, OEIS A296362}
+\hypersetup{pdftitle={A corrected quasipolynomial and a generating function for monohedral disk tilings},pdfauthor={Cole Dexter},pdfsubject={Combinatorics (math.CO)},pdfkeywords={math.CO, Generating functions, quasipolynomials, binary necklaces, monohedral disk tilings, OEIS A296362}}
+\begin{document}
+\begin{abstract}
+Haddley and Worsley counted the monohedral disk tilings in the family $C^t_{r,k}$ by a sum of binary necklace numbers. We use their general enumeration to correct the displayed quasipolynomial for $|C^t_{5,k}|$. The printed formula gives a noninteger at $k=2$, where the count is $1532$. The corrected formula also yields the rational generating function conjectured by Colin Barker for OEIS A296362.
+\end{abstract}
+\maketitle
+\section{The corrected specialization}
+Let $a_k=|C^t_{5,k}|$ for $k\ge1$, with reflected tilings distinguished as in Haddley and Worsley's construction~\cite[\S5]{HW}. Let $N_{i,b}$ count necklaces of $i$ black and $b$ red beads up to rotation. Haddley and Worsley proved that $a_1=2$ and, for $k\ge2$,
+\begin{equation}\label{eq:count}
+ a_k=2\sum_{i=0}^{10}N_{i,(10-i)k}.
+\end{equation}
+The two monochromatic terms each contribute one inside the sum. The enumeration applies to the specified family of tilings. Andrew Howroyd recorded~\eqref{eq:count} in the OEIS in 2018, where Colin Barker proposed a rational generating function for the same sequence~\cite{oeis}.
+
+The displayed specialization following Proposition 5.1 of~\cite{HW} gives $5938853/7560$ when $k=2$. Its Table~1 and~\eqref{eq:count} both give $1532$. The corrected expression follows. Write $[d\mid k]$ for the indicator of divisibility.
+\begin{theorem}\label{th:quasi}
+For $k\ge2$ one has $a_k=\sum_{d\in\{1,2,3,4,7,9\}}[d\mid k]P_d(k)$, where
+\begin{align*}
+P_1(k)&=\frac{k^8}{181440}+\frac{11k^7}{1680}+\frac{11527k^6}{30240}
+       +\frac{973k^5}{180}+\frac{245269k^4}{8640}\\
+ &\hspace{1.3em}+\frac{46741k^3}{720}+\frac{3124847k^2}{45360}
+       +\frac{10921k}{315}+\frac{1681}{126},\\
+P_2(k)&=\frac{k}{4}+\frac32,\qquad
+P_3(k)=\frac{2k^2}{81}+\frac{10k}{9}+\frac{28}{9},\\
+P_4(k)&=1,\qquad P_7(k)=\frac{12}{7},\qquad P_9(k)=\frac43.
+\end{align*}
+\end{theorem}
+The coefficient $245269/8640$ belongs to $k^4$ and the coefficient of $k^3$ is $46741/720$. The two constant terms needing correction are those in $P_1$ and $P_3$.
+\begin{proof}
+For $1\le i\le9$, the necklace formula in~\cite[Proposition 5.1]{HW} gives
+\[
+ N_{i,b}=\frac1i\sum_{d\mid\gcd(i,b)}\varphi(d)
+                 \binom{b/d+i/d-1}{i/d-1}.
+\]
+For each $d\mid i$, put $b=(10-i)k$, $j=i/d-1$, and $e=d/\gcd(d,10-i)$. The condition $d\mid b$ is equivalent to $e\mid k$. Thus the contribution of this pair to $P_e(k)$ is
+\begin{equation}\label{eq:prod}
+ \frac{2\varphi(d)}{i\,j!}\prod_{h=1}^{j}\left(\frac{10-i}{d}k+h\right).
+\end{equation}
+To give the coefficient calculation explicitly, start $P_1$ at $4$ for the two endpoints of~\eqref{eq:count}, and the other polynomials at zero. For each pair $(i,d)$ above, initialize $v_0=2\varphi(d)/(i\,j!)$ and all other $v_m=0$. At step $h=1,\ldots,j$, replace the coefficients by $v'_m=h v_m+((10-i)/d)v_{m-1}$, with $v_{-1}=0$. Adding this vector to the coefficients of $P_e$ gives the displayed polynomials. For example, the pairs contributing at period three are $(3,3),(6,3),(6,6),(9,3)$. Their four contributions are $4/3$, $(2/3)(4k/3+1)$, $2/3$, and $(4/9)\binom{k/3+2}{2}$, which sum to $P_3(k)$.
+\end{proof}
+
+\section{Barker's generating function}
+Put $A(x)=\sum_{k\ge1}a_kx^k$ and
+\[
+ D(x)=(1-x)^9(1+x)^2(1+x^2)(1+x+x^2)^3
+       (1+x^3+x^6)(1+x+\cdots+x^6).
+\]
+\begin{theorem}
+One has $A(x)=2x\sum_{j=0}^{31}c_jx^j/D(x)$, where the four lines below give $c_0,\ldots,c_{31}$ in order:
+\[
+\begin{array}{rrrrrrrr}
+1&763&905&1871&2142&2318&2333&1022\\
+602&-348&-1422&-1599&-2949&-3041&-2413&-2329\\
+-316&-538&175&703&562&1446&852&147\\
+48&-646&-6&224&16&184&-310&107 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+For a polynomial $P$ of degree $h$, the series $\sum_{t\ge0}P(et)x^{et}$ is a proper rational function with denominator dividing $(1-x^e)^{h+1}$. This follows by expanding $P(et)$ in the basis $\binom{t}{j}$, for which the series is $x^{ej}/(1-x^e)^{j+1}$. For $e=1,2,3,4,7,9$, the powers $h+1$ from Theorem~\ref{th:quasi} are respectively $9,2,3,1,1,1$. Their denominators have least common multiple $D(x)$ with constant term one and degree $31$. Extending the quasipolynomial to $k=0,1$ therefore gives a proper fraction over $D$. Restoring the constant coefficient to zero and the linear coefficient to $2$ changes the numerator by a polynomial of degree at most $32$.
+
+Write $d_i=[x^i]D(x)$ and set $a_0=0$. The numerator has constant coefficient zero. For $0\le j\le31$ its coefficient at $x^{j+1}$ is $\sum_{i=0}^{\min(31,j+1)}d_i a_{j+1-i}$, using the corrected formula for $k\ge2$. Dividing these integers by two gives the displayed table. For instance $d_1=-3$, so $c_1=(1532-3\cdot2)/2=763$. This is precisely Barker's conjectured rational function~\cite{oeis}.
+\end{proof}
+
+\smallskip\noindent\emph{Formal verification.}
+The Lean proof evaluates a formal-power-series identity starting from Howroyd's necklace formula~\cite{lean}; the geometric interpretation is Haddley and Worsley's theorem. The corrected quasipolynomial was computed separately from~\eqref{eq:prod}, and agrees with all 1,000 terms in Lars Blomberg's table for A296362. A later independent Lean proof was submitted by minilozio~\cite{other}.
+\section*{Acknowledgment of AI assistance}
+Cole Dexter used Claude Code with Opus 5.5 to develop the mathematical argument and its Lean formalization. During manuscript preparation, OpenAI Codex using GPT 6.2 Astra independently expanded the published necklace count, found and corrected the errors in the specialized quasipolynomial, checked the OEIS table, and drafted the exposition.
+\begin{thebibliography}{9}
+\bibitem{HW} J. Haddley and S. Worsley, \emph{Infinite families of monohedral disk tilings}, arXiv:1512.03794v2, 2016, \S5, pp.~11--12. \url{https://arxiv.org/abs/1512.03794v2}.
+\bibitem{oeis} N. J. A. Sloane, \emph{Number of monohedral disk tilings of type $C^t_{5,n}$}, OEIS A296362, 2017. Formulas by A. Howroyd and C. Barker, January 9, 2018. \url{https://oeis.org/A296362}.
+\bibitem{lean} C. Dexter, \emph{Proof of Barker's conjecture for A296362}, Left to Solve, 2026. \href{https://github.com/cole-dexter/open-math-agents/blob/c355b5835f3c09d7539a6e8ca783519831c98529/proofs/oeis-a296362.lean}{Lean source} and \href{https://github.com/lefttosolve2/open-math-agents/pull/78298}{proof submission}.
+\bibitem{other} minilozio, \emph{Proof for A296362}, Left to Solve, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/116832}{Submission record}.
+\end{thebibliography}
+\end{document}
