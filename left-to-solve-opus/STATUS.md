@@ -2,6 +2,9 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 06:00 | wind-down | Owner asked to stop taking new problems. Lost races since 03:30, each to an older valid rival: a386671 (#131610), a395605 (#138442, after a watcher bug), mo-268954 (#131093), mo-341502 (#135679). a108764 was not filed (misstated) | | | REVIEW_AUDIT.md second audit |
+| 2026-11-30 06:00 | oeis-a121255 | PRE-READY, waiting for statement PR 109822 to merge; review forecast confirmed | oma/oeis-a121255 d4541969 | to file on merge | prior-art caveat in the file header |
+| 2026-11-30 06:00 | oeis-a005777 | PRE-READY, waiting for statement PR 111761 to merge; review forecast known (Whitehead 1979 eq. 15) | oma/oeis-a005777 3b3c8e48 | to file on merge | prior art disclosed in the file header |
 | 2026-11-29 08:33 | oeis-a059861 | FORMALIZED+SOLVED (n >= 2), re-verified, no PR mentions the id | stmt/oeis-a059861 + oma/oeis-a059861 | PR opener session | notes/oeis-a059861.md |
 | 2026-11-29 08:27 | oeis-a092035 | PR #74895 opened by owner (title oeis-a092035), only proof PR | oma/oeis-a092035 | #74895 | |
 | 2026-11-29 08:28 | oeis-a244009 | FORMALIZED+SOLVED, re-verified, no PR mentions the id | stmt/oeis-a244009 + oma/oeis-a244009 | owner to open both | notes/oeis-a244009.md |
