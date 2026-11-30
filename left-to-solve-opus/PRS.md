@@ -200,3 +200,20 @@ Profile: "0 open problems solved · 42 open problems with a proof accepted, stat
 - The whole "OEIS conjectures (not formalized)" pool (13,126) now has statements on main (mass formalization by others).
 - Not from this session: 15 RamseyNumbers.ramsey_number_four_five reduction-step PRs (#124437-#124531) and oeis-a378980 #123462 were filed under cole-dexter at 22:44-23:08. R(4,5)=25 is known.
 - Reductions: per README, the author of a reduction that closes a problem is the solver of record. This is noted as a route if a free problem splits into tractable steps.
+## 00:55 UTC (30 Nov)
+Profile: "0 open problems solved · 43 open problems with a proof accepted". Open rejections: still the same 3. Tracked: #123462 open (desk: awaiting merger verdict, ledger empty); #79844 and #79846 merged with 29 points each, outcome pending.
+- Proof-triage wave over about 5,200 free OEIS statements (40 lanes), the RX wave (341 non-OEIS ids held only by others' unmerged reductions) and the RJ wave (143 ids whose only rival PRs were rejected): 0 fair first proofs.
+- RJ lesson: many rejected rival PRs are VALID proofs, rejected only because they were filed before their statement merged. Three of our checker-accepted results were dropped for this reason, because the author's older valid PR takes precedence and ours would be rejected:
+  - mo-326838 (rival #91218, accepted at 29 s);
+  - arxiv-2306.14550 (#58282, accepted at 60 s);
+  - mo-355521 (#92073, accepted at 26 s; also answered on MO).
+  The rule now: run any rejected rival head through tools/check.sh against main before competing.
+- oeis-a123365: not proved.
+  - Lean groundwork main_of_R2 (25 KB, sorry-free, standard axioms) is on fork branch wip/oeis-a123365 (95cbd75).
+  - It reduces the conjecture to Lemma R for squarefull Q with at least 2 distinct primes ≡ 2 mod 3.
+  - The full search finds no counterexample up to 1e18. Seven attackers judge R a genuinely open, Lehmer-type divisibility problem.
+- Dropped as open or hopeless:
+  - a347928, an open conjecture of Calkin-Chan-Corless;
+  - the Rule 541 family a282985/7, whose quadrants are chaotic;
+  - a385525;
+  - a056826, for which no factor 2kp+1 exists with k ≤ 4e9.
