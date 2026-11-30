@@ -1,0 +1,6338 @@
+[
+{
+"id": "mse-1264972",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Is it true that \u2211_(n=0)^(\u221e)(1)/(n\u00b2+2an+b)\u2208 Bbb Q \u21d4 \u2203 k\u2208 Bbb N\u207a such that a\u00b2-b=k\u00b2 ?",
+"slice": 4
+},
+{
+"id": "mse-1854187",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "For any x\u2208 \u2115 does there exist m\u2208 \u2115 such that 2x+1+2m, 2x+1+4m are both prime?",
+"slice": 5
+},
+{
+"id": "mse-3040258",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Is there any two variable function which has no representation of the form \u2211limits _(n=1)^",
+"slice": 0
+},
+{
+"id": "mse-3043380",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Is there a substitution which transforms every Fermat curve into an elliptic curve?",
+"slice": 1
+},
+{
+"id": "mse-3196785",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Are there infinitely many solutions such that the digit sum of a prime power is a smaller ",
+"slice": 2
+},
+{
+"id": "mse-3198101",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Pairs of palindromic primes without 1 and have a palindromic product",
+"slice": 3
+},
+{
+"id": "mse-3200433",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "New results on Identical Binomial Coefficient?",
+"slice": 4
+},
+{
+"id": "mse-3325995",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Is there a integer that makes e^(\u03c0\u221an) closer to an integer than 163?",
+"slice": 5
+},
+{
+"id": "mse-4781942",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Conjecture: If a\u2081\u2208\u2124 and a\u2099=sec (a\u2099\u208b\u2081) then the proportion of positive terms approaches (1)",
+"slice": 0
+},
+{
+"id": "mse-4984647",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Prove or disprove: \u2200 a \u2260 k\u00b2, \u2203 b, a\u00b3 - b\u00b2 \u2208 \u2119",
+"slice": 3
+},
+{
+"id": "mse-922134",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 50,
+"claimed": false,
+"title": "Is it true that \u03b3_(\u230alog\u0393(x)\u230b)\u223c 2\u03c0 x?",
+"slice": 5
+},
+{
+"id": "mse-1348354",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "What steps have been taken so far to solve Brocard's Problem?",
+"slice": 0
+},
+{
+"id": "mse-1855226",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Is there a finite list of identites in the language of (\u2115,0,1,+,\u00d7,gcd,lcm) that generates ",
+"slice": 1
+},
+{
+"id": "mse-23945",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Reconstruction Conjecture and Partial 2-trees",
+"slice": 2
+},
+{
+"id": "mse-263131",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Is there a Steiner system S(6,9,45)?",
+"slice": 3
+},
+{
+"id": "mse-3336724",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Are there any 3-Fermat-pseudoprimes of the form k\u2074+1?",
+"slice": 4
+},
+{
+"id": "mse-3369746",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Rare gaps between integers having the same number of co-primes",
+"slice": 5
+},
+{
+"id": "mse-3531282",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Is there a volume-preserving diffeomorphism of the disk with prescribed singular values?",
+"slice": 0
+},
+{
+"id": "mse-4173323",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Is there an ellipse with rational major and minor axes which has a \"simple\" closed form pe",
+"slice": 1
+},
+{
+"id": "mse-4445539",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Is there an open subset A of [0,1]\u00b2 with measure >1/100 that satisfies this property?",
+"slice": 2
+},
+{
+"id": "mse-4632595",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Conjecture about difference of Fibonacci numbers and primes",
+"slice": 3
+},
+{
+"id": "mse-4769164",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Is there a metric on the plane for which (unit) circles are triangles?",
+"slice": 4
+},
+{
+"id": "mse-49627",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 51,
+"claimed": false,
+"title": "Weak version of Fortune's conjecture",
+"slice": 0
+},
+{
+"id": "mse-2674160",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 52,
+"claimed": false,
+"title": "Is there an endofunctor of the category of sets that maps \u03ba to \u03ba\u207a?",
+"slice": 2
+},
+{
+"id": "mse-2621776",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 54,
+"claimed": false,
+"title": "The sequence a\u2099=\u230a e\u207f\u230b contains infinitely many odd and infinitely many even terms",
+"slice": 3
+},
+{
+"id": "mo-104415",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A generalization of the triangle counting problem for simple weighted graphs",
+"slice": 4
+},
+{
+"id": "mo-105613",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Reconstruction Conjecture holds for Directed Acyclic Graphs?",
+"slice": 5
+},
+{
+"id": "mo-107534",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is Q\u2099(x)=\u03c3\u2099\u208a\u2081(x)/\u03c3\u2099(x) logarithmically convex on R?",
+"slice": 0
+},
+{
+"id": "mo-108404",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Kaplansky's 6th conjecture: dim(Irrep) | dim(algebra) - for semi-simple Hopf algebras",
+"slice": 1
+},
+{
+"id": "mo-108507",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A Kakeya-like problem: must a union of annuli fill the plane?",
+"slice": 2
+},
+{
+"id": "mo-110985",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there exotic S\u00b2\u00d7 S\u00b2?",
+"slice": 3
+},
+{
+"id": "mo-121010",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there any o-minimal expansion of the real field with functions of growth higher than ex",
+"slice": 4
+},
+{
+"id": "mo-121687",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Multivariate polynomial with positive coefficients",
+"slice": 5
+},
+{
+"id": "mo-121961",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a n/2 version of the Erd\u0151s-Hanani conjecture?",
+"slice": 0
+},
+{
+"id": "mo-131973",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Distinctive property of the primes 17 and 19?",
+"slice": 1
+},
+{
+"id": "mo-133777",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the equidissection spectrum closed under addition?",
+"slice": 2
+},
+{
+"id": "mo-13394",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Finite Rank Commutators",
+"slice": 3
+},
+{
+"id": "mo-134257",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the primitive prime divisors of q\u207f-1",
+"slice": 4
+},
+{
+"id": "mo-13444",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Prime divisors of numbers 2\u207f + 3",
+"slice": 5
+},
+{
+"id": "mo-135608",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture by Euler about 8n+3",
+"slice": 0
+},
+{
+"id": "mo-138368",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Tarski Monster group with prime 5",
+"slice": 1
+},
+{
+"id": "mo-141953",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the prime divisors of two numbers",
+"slice": 2
+},
+{
+"id": "mo-144080",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is varliminf _(n \u2192 +\u221e) |n sin n| = 0 correct, where n is an integer?",
+"slice": 3
+},
+{
+"id": "mo-144081",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the Steiner ratio Gilbert\u2013Pollak conjecture still open?",
+"slice": 4
+},
+{
+"id": "mo-145084",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Euclidean real quadratic fields",
+"slice": 5
+},
+{
+"id": "mo-146359",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A Product Related to Unrestricted Partitions",
+"slice": 0
+},
+{
+"id": "mo-149286",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does every convex polyhedron have a combinatorially isomorphic counterpart whose angles be",
+"slice": 1
+},
+{
+"id": "mo-149326",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Second duals of Grothendieck spaces",
+"slice": 2
+},
+{
+"id": "mo-149560",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do the coefficients of these irreducible polynomials always become periodic?",
+"slice": 3
+},
+{
+"id": "mo-152204",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "The length of paths in a specific graph",
+"slice": 4
+},
+{
+"id": "mo-153842",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Lower-H\u00f6lder embeddings of the sphere",
+"slice": 5
+},
+{
+"id": "mo-156813",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Erd\u00f6s-Fuchs Theorem for multivariate linear forms",
+"slice": 0
+},
+{
+"id": "mo-169046",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Littlewood-Richardson coefficients for Jack symmetric functions",
+"slice": 1
+},
+{
+"id": "mo-170350",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the sum of consecutive primes and product of first and last",
+"slice": 2
+},
+{
+"id": "mo-171428",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there additive subgroups of reals of dimension 1 with no subgroups of dimension strict",
+"slice": 3
+},
+{
+"id": "mo-173446",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Subspaces of l\u2081 are not Lipschitz complemented in l\u2081",
+"slice": 4
+},
+{
+"id": "mo-186663",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture of Erdos on consecutive differences of primes",
+"slice": 5
+},
+{
+"id": "mo-194207",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a faithful transitive locally finite action of the modular group?",
+"slice": 0
+},
+{
+"id": "mo-195080",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a hidden symmetry in the prime numbers distribution?",
+"slice": 1
+},
+{
+"id": "mo-196609",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjectures on perfect squares",
+"slice": 2
+},
+{
+"id": "mo-199797",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Estimating the growth rate of nondeterministic finite automata",
+"slice": 4
+},
+{
+"id": "mo-206188",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Generalization of the fundamental theorem of cyclic groups 2",
+"slice": 5
+},
+{
+"id": "mo-206581",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Second differences of primes determined by increasing first differences: every positive ev",
+"slice": 0
+},
+{
+"id": "mo-207236",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are these inequalities for primes equivalent?",
+"slice": 1
+},
+{
+"id": "mo-207565",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Differences associated with differences of primes: are they all 1,2,3?",
+"slice": 2
+},
+{
+"id": "mo-208042",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many N\u00b3 (especially for prime N) that cannot be expressed as a sum of",
+"slice": 3
+},
+{
+"id": "mo-21125",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture on p-divisibility of Bernoulli numbers",
+"slice": 4
+},
+{
+"id": "mo-212985",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Intersection between the sums of the first positive integers, primes and non primes",
+"slice": 5
+},
+{
+"id": "mo-218521",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Nilpotent Groups of Generalized Prime Exponent",
+"slice": 0
+},
+{
+"id": "mo-220902",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Primes of the form (2m+1)\u00b2-2^(2s+1)",
+"slice": 1
+},
+{
+"id": "mo-221720",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can one take roots of rank-into-rank embeddings infinitely many times?",
+"slice": 2
+},
+{
+"id": "mo-223642",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is combinatorial automorphism of symmetric convex polytope always antipodal?",
+"slice": 3
+},
+{
+"id": "mo-225929",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Generating prime numbers",
+"slice": 4
+},
+{
+"id": "mo-226001",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Some Questions on the Collatz conjecture (reexpressed as \"equivalence relation\")",
+"slice": 5
+},
+{
+"id": "mo-230473",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "How big are the prime factors of 2\u1d4fp - 1?",
+"slice": 0
+},
+{
+"id": "mo-23163",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A notion of independence for beatty sequences",
+"slice": 1
+},
+{
+"id": "mo-232574",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the number of representations as the sum of two elements of a polynomial sequence alway",
+"slice": 2
+},
+{
+"id": "mo-235733",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there only finitely many near-perfect numbers with more than 4 distinct prime divisors",
+"slice": 4
+},
+{
+"id": "mo-250504",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every integer greater than 1 the sum of a palindrome and a prime?",
+"slice": 1
+},
+{
+"id": "mo-251558",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture on longest paths in a bipartite+path graph",
+"slice": 2
+},
+{
+"id": "mo-258097",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "there exist infinite many n\u2208\u2115 such that S\u2099-[S\u2099]<(1)/(n\u00b2)",
+"slice": 3
+},
+{
+"id": "mo-261273",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Graph gadget related to uniquely hamiltionian regular graphs",
+"slice": 4
+},
+{
+"id": "mo-262380",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "roots of a polynomial linked to mock theta function?",
+"slice": 5
+},
+{
+"id": "mo-26330",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Dissecting trapezoids into triangles of equal area",
+"slice": 0
+},
+{
+"id": "mo-264127",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Among regular graphs, do cliques have the highest infection rate?",
+"slice": 1
+},
+{
+"id": "mo-267017",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Generalization of Legendres conjecture",
+"slice": 2
+},
+{
+"id": "mo-26720",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a solution to the a+b^m=b+c\u207f=c+a^l for l,m,n >1 and a, b, c distinct odd primes?",
+"slice": 3
+},
+{
+"id": "mo-268929",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a composite number for which this game with composite numbers never ends?",
+"slice": 5
+},
+{
+"id": "mo-269080",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every powerful number the sum of a powerful number and a prime?",
+"slice": 0
+},
+{
+"id": "mo-275037",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Infinite 3-chromatic hypergraphs",
+"slice": 2
+},
+{
+"id": "mo-281938",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the ratio of two consecutive superior highly composite numbers a prime?",
+"slice": 3
+},
+{
+"id": "mo-281958",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there smooth and proper schemes over \u2124 whose cohomology is not of Tate type",
+"slice": 4
+},
+{
+"id": "mo-289840",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many integer solutions to a\u2074+b\u2074-c\u2074=N?",
+"slice": 5
+},
+{
+"id": "mo-291268",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Infinite extensions such that every elliptic curve has finite rank",
+"slice": 0
+},
+{
+"id": "mo-294527",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are concatenations of two consecutive Mersenne numbers which are congruent to 6 mod 7 nece",
+"slice": 1
+},
+{
+"id": "mo-295632",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Product of four consecutive primes plus 1 equals square",
+"slice": 2
+},
+{
+"id": "mo-297655",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is a stronger version of the Erd\u0151s-Turan conjecture on arithmetic progessions reasonable? ",
+"slice": 3
+},
+{
+"id": "mo-301039",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does each odd prime p have a primitive root g < p which is the sum of two central binomial",
+"slice": 4
+},
+{
+"id": "mo-301662",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are all the numbers \u03c0(n\u00b2)/n\u00b2 (n=1,2,3,\u2026) pairwise distinct?",
+"slice": 0
+},
+{
+"id": "mo-302095",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are the determinants det[\u03bc(i+j-1)]_(1\u2264 i,j\u2264 n) and det[\u03bc(i+j)\u00b2]_(1\u2264 i,j\u2264 n) always nonzero",
+"slice": 1
+},
+{
+"id": "mo-303141",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the conjecture A+B=C following correct?",
+"slice": 3
+},
+{
+"id": "mo-304251",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjectural nonvanishing of some combinatorial sums (6j symbols)",
+"slice": 4
+},
+{
+"id": "mo-306760",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are all nonunitary perfect numbers in the form 4k where k is an even perfect number",
+"slice": 5
+},
+{
+"id": "mo-311650",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Euler's totient function and Riemann hypothesis",
+"slice": 0
+},
+{
+"id": "mo-313999",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A problem of Erd\u0151s on convergence of \u2211 (-1)\u207fn/p\u2099 and equidistribution of \u03c0(n) modulo 2",
+"slice": 1
+},
+{
+"id": "mo-314643",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there an expansion of (\u2115,+,<) by a pairing function that is still NIP?",
+"slice": 2
+},
+{
+"id": "mo-315679",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Chen primes and permutations",
+"slice": 4
+},
+{
+"id": "mo-315828",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can the partition function p(n) take perfect power values?",
+"slice": 5
+},
+{
+"id": "mo-316298",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can we write each positive integer as x\u00b2+y\u00b2+\u03c6(z\u00b2)?",
+"slice": 0
+},
+{
+"id": "mo-320319",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there exotic twisted doubles of 4-manifolds?",
+"slice": 1
+},
+{
+"id": "mo-320354",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On a much weaker version of the Normal conjecture",
+"slice": 2
+},
+{
+"id": "mo-322271",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On sums of three squares",
+"slice": 3
+},
+{
+"id": "mo-325358",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On covers of groups by cosets",
+"slice": 4
+},
+{
+"id": "mo-330620",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Q-analogue of an inequality",
+"slice": 5
+},
+{
+"id": "mo-330734",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Color edges of graph w/r/t large induced subgraphs",
+"slice": 0
+},
+{
+"id": "mo-330781",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Mini-abc conjecture",
+"slice": 1
+},
+{
+"id": "mo-331192",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Bounds for the finitistic dimension",
+"slice": 2
+},
+{
+"id": "mo-331984",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "\u03c6(m+n)| n for some positive integer n",
+"slice": 3
+},
+{
+"id": "mo-332255",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a prime q smaller than a given prime p>5 such that the inverse of q modulo p is a",
+"slice": 4
+},
+{
+"id": "mo-332985",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does hereditary 2-coloring imply polychromatic 3-coloring for large edges?",
+"slice": 5
+},
+{
+"id": "mo-334123",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Strong uniqueness of Euler's totient function",
+"slice": 0
+},
+{
+"id": "mo-334162",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "The optimal asymptotic behavior of the coefficient in the Hardy-Littlewood maximal inequal",
+"slice": 1
+},
+{
+"id": "mo-334474",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Four-square Conjecture",
+"slice": 2
+},
+{
+"id": "mo-336569",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many zeroes of \u2211_(r = 1)\u207f\u207b\u00b9 \u03bc(r)gcd(n,r) ?",
+"slice": 3
+},
+{
+"id": "mo-337954",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "How many solutions of x\u00b3 +y\u00b3 = z\u00b3+3 are known?",
+"slice": 4
+},
+{
+"id": "mo-337981",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the ratio of a number to the variance of its divisors injective?",
+"slice": 5
+},
+{
+"id": "mo-338528",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the first sequence without collinear triple",
+"slice": 0
+},
+{
+"id": "mo-338963",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are these two combinatorially-defined sets of integers disjoint?",
+"slice": 1
+},
+{
+"id": "mo-343067",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there at least one of a, b, c, a+b, b+c, c+a have h(P) \u2264 3? (was checked up to 10\u00b9\u2078)",
+"slice": 4
+},
+{
+"id": "mo-343847",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Two conjectural congruences for Franel numbers",
+"slice": 5
+},
+{
+"id": "mo-344265",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On rational Ramanujan-type series for 1/\u03c0",
+"slice": 0
+},
+{
+"id": "mo-347914",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "prime dividing no term in a sequence",
+"slice": 1
+},
+{
+"id": "mo-348005",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Why am I unable to find primes of the form (9n)!+n!+1?",
+"slice": 2
+},
+{
+"id": "mo-348211",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture on the cardinality of minimal mediated sequences",
+"slice": 3
+},
+{
+"id": "mo-350730",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Primitive roots modulo primes related to Fibonacci numbers or Lucas numbers",
+"slice": 4
+},
+{
+"id": "mo-350784",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is it true that |{k\u1d4f\u207a\u00b9+(k+1)\u1d4fpmod p: k=0,\u2026,p-1}|=(1-e\u207b\u00b9)p+O(\u221ap) ?",
+"slice": 5
+},
+{
+"id": "mo-352195",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the set {n>0: n is a quadratic nonresidue modulo the nth prime}",
+"slice": 0
+},
+{
+"id": "mo-359936",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do prime pairs inbetween and equidistant from adjacent integer powers cover all the prime ",
+"slice": 2
+},
+{
+"id": "mo-360496",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture involving P\u2099=\u220f_(k=1)\u207fp\u2096",
+"slice": 3
+},
+{
+"id": "mo-361432",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Asymptotic density of sums of consecutive primes",
+"slice": 4
+},
+{
+"id": "mo-363834",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture on circular permutations of n elements in an abelian group of odd order",
+"slice": 5
+},
+{
+"id": "mo-368139",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On nontotient Fibonacci numbers",
+"slice": 0
+},
+{
+"id": "mo-368675",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "If n is a multiperfect number, then necessarily does one of its prime factors p satisfy p ",
+"slice": 1
+},
+{
+"id": "mo-369569",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Two curious series for 1/\u03c0",
+"slice": 2
+},
+{
+"id": "mo-373829",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does every finite poset have a rigid endomorphism?",
+"slice": 3
+},
+{
+"id": "mo-374173",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Numbers k with {binom nk: n\u2208\u2115} dense in \u2124\u209a for any prime p\u2264 k",
+"slice": 4
+},
+{
+"id": "mo-376040",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does there exist a prime p such that |frac ord\u209a(a)ord\u209a(b)-c|<\u03b3 for some small constant \u03b3?",
+"slice": 5
+},
+{
+"id": "mo-376777",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are the numbers \u03c6(n\u00b2)\u03c3(n\u00b2) (n=1,2,3,\u2026) pairwise distinct?",
+"slice": 0
+},
+{
+"id": "mo-37782",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "How much must deleting a spanning tree reduce edge-connectivity?",
+"slice": 1
+},
+{
+"id": "mo-380153",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Generalizing Mersenne prime search to cyclotomic primes",
+"slice": 2
+},
+{
+"id": "mo-382047",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "are there high-dimensional knots with non-trivial normal bundle?",
+"slice": 3
+},
+{
+"id": "mo-383481",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Small multiplicative order modulo infinitely many primes",
+"slice": 4
+},
+{
+"id": "mo-389960",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Natural numbers in the form \u230afrac a\u00b3+b\u00b32+frac c\u00b3+d\u00b36\u230b",
+"slice": 0
+},
+{
+"id": "mo-390459",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there an integer-valued quadratic polynomial P(x,y) such that {P(x,y)+2\u1d4f: x,y\u2208\u2124 and k\u2208\u2115",
+"slice": 1
+},
+{
+"id": "mo-393113",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "In the Oldenburger-Kolakoski sequence, is #1s = #2s infinitely many times?",
+"slice": 3
+},
+{
+"id": "mo-396438",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does a\u1d62(n) hit every positive integers infinitely many times for all i\u22651?",
+"slice": 4
+},
+{
+"id": "mo-404209",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there an even number a such that a^(2\u207f)+1 is prime for infinitely many n?",
+"slice": 5
+},
+{
+"id": "mo-406489",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does minimum mean-square error characterize distribution?",
+"slice": 0
+},
+{
+"id": "mo-409340",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Magic hourglass of squares hyperelliptic equation",
+"slice": 1
+},
+{
+"id": "mo-415268",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is it true that {x\u2074+y\u00b3+z\u00b2: x,y,z\u2208\u211a_(\u22650)}=\u211a_(\u22650)?",
+"slice": 2
+},
+{
+"id": "mo-416103",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Residues of consecutive primes modulo a fixed integer",
+"slice": 3
+},
+{
+"id": "mo-418626",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every finite group the automorphism group of a smooth projective curve?",
+"slice": 4
+},
+{
+"id": "mo-418927",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many positive integers n satisfying \u03c6(n)| \u03c3(n)?",
+"slice": 5
+},
+{
+"id": "mo-423115",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Two-player item picking game",
+"slice": 0
+},
+{
+"id": "mo-424812",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do Szego Kernel in one variable by fixing another variable in a C^(\u221e) bounded domain is Bo",
+"slice": 1
+},
+{
+"id": "mo-425917",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the Beta distribution decomposable?",
+"slice": 2
+},
+{
+"id": "mo-432432",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can z\u00b3+1 be powerful for integer z other than -1,0,2 and 23?",
+"slice": 3
+},
+{
+"id": "mo-433154",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "\"Interlacement\" of transcendental numbers",
+"slice": 4
+},
+{
+"id": "mo-433479",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is \"Escherian metamorphosis\" always possible?",
+"slice": 5
+},
+{
+"id": "mo-433862",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do primes of the form 4k+1 ever lead the greatest prime factor race?",
+"slice": 0
+},
+{
+"id": "mo-436170",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does every monoidal abelian category admit an exact, lax monoidal functor to abelian group",
+"slice": 1
+},
+{
+"id": "mo-437849",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Divisor of given order in short intervals",
+"slice": 2
+},
+{
+"id": "mo-440608",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does every infinite, connected, locally finite, vertex-transitive graph have a leafless sp",
+"slice": 3
+},
+{
+"id": "mo-441001",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture about primes and Fibonacci numbers",
+"slice": 4
+},
+{
+"id": "mo-441440",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many twin primes p and p+2 with p+1 divisible by 4?",
+"slice": 5
+},
+{
+"id": "mo-446469",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are all odd integers greater than 599 of the form x\u00b2+y\u00b2+z\u2074+t\u2074?",
+"slice": 1
+},
+{
+"id": "mo-44865",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are the largely composite numbers the same as the fully composite numbers?",
+"slice": 2
+},
+{
+"id": "mo-450079",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there free and discrete subgroups of SL\u2082(\u211d) \u00d7 SL\u2082(\u211d) that are not Schottky on any fact",
+"slice": 3
+},
+{
+"id": "mo-450483",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Equations involving sum of fourth powers",
+"slice": 4
+},
+{
+"id": "mo-450771",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A variant of Brocard's Problem",
+"slice": 5
+},
+{
+"id": "mo-452005",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Cyclic numbers of the form 2\u207f + 1",
+"slice": 0
+},
+{
+"id": "mo-454946",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can the optimal packing density in \u2124^d be irrational?",
+"slice": 1
+},
+{
+"id": "mo-45714",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there non-reflexive abelian topological groups isomorphic to their second dual?",
+"slice": 2
+},
+{
+"id": "mo-45742",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there an infinite number of prime Euclid numbers?",
+"slice": 3
+},
+{
+"id": "mo-458793",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Will a unit disk be completely covered by randomly placed disks of area \u03c0,(\u03c0)/(2),(\u03c0)/(3),",
+"slice": 4
+},
+{
+"id": "mo-460928",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On fifth powers forming a Sidon set",
+"slice": 0
+},
+{
+"id": "mo-461219",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A question about prime numbers, totient function \u03c6(n) and sum of divisors function \u03c3(n)",
+"slice": 1
+},
+{
+"id": "mo-462321",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "5n+1 sequence starting at 7",
+"slice": 2
+},
+{
+"id": "mo-462681",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Chebotarev density theorem with certain \"bounds\"",
+"slice": 3
+},
+{
+"id": "mo-463137",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "There are infinitely many prime which have arbitrary large gap in their digits in particul",
+"slice": 4
+},
+{
+"id": "mo-464253",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is the monster group maximal in SO(196883)?",
+"slice": 5
+},
+{
+"id": "mo-46444",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Natural numbers n which satisfy gnu(n)=n?",
+"slice": 0
+},
+{
+"id": "mo-467751",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do all nonnegative integers appear in A051521?",
+"slice": 1
+},
+{
+"id": "mo-468145",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Number of F\u209a-matrices ac=ca, bd = db, ad - da = cb - bc is polynomial in p ? (\"Manin matri",
+"slice": 2
+},
+{
+"id": "mo-468250",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Root separation for polynomials of bounded height",
+"slice": 3
+},
+{
+"id": "mo-468790",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Consecutive integers of the form 2^a 3^b 5^c",
+"slice": 4
+},
+{
+"id": "mo-470348",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every UFD a filtered colimit of Noetherian UFDs?",
+"slice": 5
+},
+{
+"id": "mo-470571",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture: x\u2074+1 is never Wieferich prime",
+"slice": 0
+},
+{
+"id": "mo-473441",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Maximal bijection-dodging families on \u2115",
+"slice": 1
+},
+{
+"id": "mo-473763",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Hamiltonian approach to Einstein manifold theory",
+"slice": 2
+},
+{
+"id": "mo-473849",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Topological meaning of a \"totally recurrent\" 1d foliation in 3-manifold",
+"slice": 3
+},
+{
+"id": "mo-473997",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Frankl's conjecture for infinite lattices",
+"slice": 4
+},
+{
+"id": "mo-474015",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can we rule out the possibility that \u221a[3]2 is small modulo every prime?",
+"slice": 5
+},
+{
+"id": "mo-474243",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Must the number of smooth structures be countable or continuum?",
+"slice": 0
+},
+{
+"id": "mo-478297",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Kernels of derivations and hyperreflexivity",
+"slice": 1
+},
+{
+"id": "mo-47956",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do Isometry Groups Tell Us How Difficult Norms are to Compute?",
+"slice": 2
+},
+{
+"id": "mo-479618",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Randomized Pascal's triangle: What is the average of all the numbers?",
+"slice": 3
+},
+{
+"id": "mo-480370",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A slight strengthening of the union-closed sets conjecture",
+"slice": 4
+},
+{
+"id": "mo-480766",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the equation x\u2074+y\u00b3+z\u00b2+1=0",
+"slice": 5
+},
+{
+"id": "mo-481310",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Permutation of positive integers",
+"slice": 0
+},
+{
+"id": "mo-483589",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does every finite group have a small projective representation (over some ring)?",
+"slice": 1
+},
+{
+"id": "mo-483874",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "What is the status of this conjecture on symplectic forms \"standard-at-infinity\" on \u211d\u00b2\u207f?",
+"slice": 2
+},
+{
+"id": "mo-484949",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every \u211a-metrizable space also ultrametrizable?",
+"slice": 3
+},
+{
+"id": "mo-485037",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Perfect powers as products of two Fibonacci or Lucas numbers",
+"slice": 4
+},
+{
+"id": "mo-485166",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many cubes which are Goldbach numbers?",
+"slice": 5
+},
+{
+"id": "mo-486250",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a pair of non-isomorphic torsion-free hyperbolic groups that have isomorphic von ",
+"slice": 0
+},
+{
+"id": "mo-490051",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture related to the union-closed sets conjecture",
+"slice": 1
+},
+{
+"id": "mo-490214",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture about gcd of Faulhaber's Polynomials",
+"slice": 2
+},
+{
+"id": "mo-491563",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On central trinomial coefficents",
+"slice": 3
+},
+{
+"id": "mo-495160",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can a uniformly-bounded Klein\u2013Gordon wave sweep its nodal set across a rigid obstacle?",
+"slice": 4
+},
+{
+"id": "mo-496788",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is \u03c6(2\u207f-1)/n divisible by arbitrary large primes with exponent one for squarefree n?",
+"slice": 5
+},
+{
+"id": "mo-496898",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Partitioning an infinite sumset into primes and composites",
+"slice": 0
+},
+{
+"id": "mo-497324",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are the multiplicative orders of 2 and 3 coprime for infinitely many primes?",
+"slice": 1
+},
+{
+"id": "mo-501356",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Questions motivated by Goldbach's conjecture and the four-square theorem",
+"slice": 2
+},
+{
+"id": "mo-501564",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Polynomial identification of natural numbers",
+"slice": 3
+},
+{
+"id": "mo-504184",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Congruence restrictions on prime divisors of polynomial values",
+"slice": 5
+},
+{
+"id": "mo-504280",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there bases admitting arbitrarily long runs of consecutive cute integers?",
+"slice": 0
+},
+{
+"id": "mo-506281",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there primitive weird numbers that are multiple of a cube of an odd prime?",
+"slice": 1
+},
+{
+"id": "mo-507228",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Integers of the form x\u2081+\u2026+x\u2096 with lcm[x\u2081,\u2026,x\u2096] a product of k consecutive integers",
+"slice": 2
+},
+{
+"id": "mo-507835",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture related to Erd\u0151s Problem 86",
+"slice": 3
+},
+{
+"id": "mo-508336",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "1-dimension reduction of Erd\u0151s Problem 86",
+"slice": 4
+},
+{
+"id": "mo-509519",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Whether consecutive maximal prime gaps exist for p > 3?",
+"slice": 5
+},
+{
+"id": "mo-509684",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Composite number n with most k \u2264 n such that n | binom nk",
+"slice": 0
+},
+{
+"id": "mo-509825",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do there exist a, b such that both an+b and bn+a are primes?",
+"slice": 1
+},
+{
+"id": "mo-509908",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Anti-twin primes",
+"slice": 2
+},
+{
+"id": "mo-509986",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Smooth numbers near squarefree numbers",
+"slice": 3
+},
+{
+"id": "mo-510668",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is \u2211_(n=1)^(+\u221e)(| sin(n) |\u207f)/(n) irrational?",
+"slice": 4
+},
+{
+"id": "mo-511197",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Behavior of quadratic homogeneous mapping in the image",
+"slice": 5
+},
+{
+"id": "mo-512119",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Do there exist polynomials of degree and height M taking prime values at 1, 2, \u2026, M?",
+"slice": 0
+},
+{
+"id": "mo-512244",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many primes for which there exists a quadratic orthomorphism of the f",
+"slice": 1
+},
+{
+"id": "mo-513120",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Must every even losing position in the subtract-a-prime-divisor game have at most two dist",
+"slice": 2
+},
+{
+"id": "mo-513417",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is Gardam's support-21 unit in \ud835\udd3d\u2082[P] (Promislow group) support-minimal?",
+"slice": 3
+},
+{
+"id": "mo-513787",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Arithmetic progresssions of sums of two squares",
+"slice": 4
+},
+{
+"id": "mo-513823",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture on finite, commutative, self-distributive magmas",
+"slice": 5
+},
+{
+"id": "mo-514194",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are these Ramanujan-like formulas for 1/\u03c0\u00b2 new?",
+"slice": 0
+},
+{
+"id": "mo-514729",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A recursive overlap construction of finite Bernoulli\u2010sum laws and an entropy-concavity con",
+"slice": 1
+},
+{
+"id": "mo-515053",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the Integer solutions to w\u2075+x\u2075+y\u2075+z\u2075=1",
+"slice": 2
+},
+{
+"id": "mo-515444",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does shifting Pascal\u2019s triangle give irreducible characteristic polynomials?",
+"slice": 3
+},
+{
+"id": "mo-515540",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture on the set {n\u2208\u2115 middle | \u230a(n)/(ln(n))\u230b\u00b7(n mod ln(n))<1}",
+"slice": 4
+},
+{
+"id": "mo-515744",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every prime p \u2265 3 expressible as 2p\u2081 - p\u2082 for distinct primes? (a \"difference\" analogue",
+"slice": 5
+},
+{
+"id": "mo-516513",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are odd primitive abundant numbers quasi practical?",
+"slice": 0
+},
+{
+"id": "mo-51680",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Amenability of groups in terms of a perturbation condition",
+"slice": 1
+},
+{
+"id": "mo-516909",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can a Mirimanoff prime p satisfy 3^(p-1)\u22611 (mod p\u00b3)?",
+"slice": 2
+},
+{
+"id": "mo-59485",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Roth's theorem, Lang's conjecture and beyond",
+"slice": 3
+},
+{
+"id": "mo-61309",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Fixed point theorem for convex, closed multivalued mapping",
+"slice": 4
+},
+{
+"id": "mo-62548",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Zero divisor conjecture for finite fields",
+"slice": 5
+},
+{
+"id": "mo-72189",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Once differentiable, piecewise degree three polynomials on triangulated planar domains",
+"slice": 0
+},
+{
+"id": "mo-74932",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Positive universal sum of fourth powers with coefficients",
+"slice": 1
+},
+{
+"id": "mo-78026",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Compact surfaces smoothly immerse in: \u211d\u2074 or \u211d\u2075?",
+"slice": 2
+},
+{
+"id": "mo-83550",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Has n\u00b2|sin(n)| limit?",
+"slice": 3
+},
+{
+"id": "mo-85383",
+"source": "MathOverflow (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many non-Wolstenholme primes?",
+"slice": 4
+},
+{
+"id": "mse-1022617",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A similar, but hopefully easier problem than Gilbreath's conjecture",
+"slice": 5
+},
+{
+"id": "mse-1088563",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On p^(log_q n), where p and q are distinct primes",
+"slice": 0
+},
+{
+"id": "mse-1148543",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does any sum of twin primes, where the sum is greater than 12, also represents the sum of ",
+"slice": 1
+},
+{
+"id": "mse-1159159",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Weakening Goldbach hypothesis by allowing finitely many composites and 1",
+"slice": 2
+},
+{
+"id": "mse-1402023",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A relation related with odd perfect numbers",
+"slice": 3
+},
+{
+"id": "mse-158293",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Density of odd numbers in a sequence relating base 2 and base 3 expansion",
+"slice": 4
+},
+{
+"id": "mse-1973585",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does a basis b exist such that only a finite number of palindromes in base b are primes?",
+"slice": 5
+},
+{
+"id": "mse-2021539",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there a maximal prime number not being a sum of consecutive primes?",
+"slice": 0
+},
+{
+"id": "mse-214319",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "When is \u230a (7\u207f)/(2\u207f) \u230b mod 2\u207f \u2260 0 ?",
+"slice": 1
+},
+{
+"id": "mse-217774",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Has every finite group a minimal presentation?",
+"slice": 2
+},
+{
+"id": "mse-2392150",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Yet an other conjecture about odd numbers n=a+b such that a\u00b2+b\u00b2 is prime",
+"slice": 3
+},
+{
+"id": "mse-2410720",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Even numbers has the form a+b where (a\u00b2+b\u00b2)/(2) is prime",
+"slice": 4
+},
+{
+"id": "mse-2431879",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Two new conjectures related to Lemoine's and Goldbach's",
+"slice": 5
+},
+{
+"id": "mse-2490483",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "The set of numbers of the form q\u2081+q\u2082\u00b2+q\u2083\u00b3+q\u2084\u2074+q\u2085\u2075 where all q\u2096 are primes.",
+"slice": 0
+},
+{
+"id": "mse-2689843",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Has it yet been proven that x\u2099\u208a\u2081=x\u2099-(1)/(x\u2099) with x\u2080=2 is unbounded?",
+"slice": 1
+},
+{
+"id": "mse-2700254",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinite many positive integers n such that n\u00b2 + n +1 is prime?",
+"slice": 2
+},
+{
+"id": "mse-2931716",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is there are similar conjecture like this??",
+"slice": 4
+},
+{
+"id": "mse-3099983",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "5 \u00d7 5 \"square additive set\"",
+"slice": 5
+},
+{
+"id": "mse-3261953",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Refinement of Bertrand's Postulate",
+"slice": 0
+},
+{
+"id": "mse-3271457",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjectures on the primality of \u2211limits _(i=1)\u207f p\u1d62^(p\u1d62) and \u2211limits _(i=1)\u207f (-1)\u2071p\u1d62^(p\u1d62)",
+"slice": 1
+},
+{
+"id": "mse-3720724",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture on the sum of prime factors",
+"slice": 2
+},
+{
+"id": "mse-3779447",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Does the equation \u03c3(\u03c3(x\u00b2))=2x\u03c3(x) have any odd solutions?",
+"slice": 3
+},
+{
+"id": "mse-403786",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many primes p\u2096 such that (p\u2096-1)!+p\u2096 is a also prime?",
+"slice": 5
+},
+{
+"id": "mse-419004",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many semi primes of the form x\u00b2 + 2x for integral x?",
+"slice": 0
+},
+{
+"id": "mse-4373284",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture: between any two consecutive squares, there are integers matching each of 2p, 3",
+"slice": 1
+},
+{
+"id": "mse-4520132",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Express any positive integer as \u230a (\u221a)^m (4(!\u207f))\u230b?",
+"slice": 2
+},
+{
+"id": "mse-453261",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "tan (n) > n for infinitely many positive integers",
+"slice": 3
+},
+{
+"id": "mse-4549942",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many composite Euclid numbers of the second kind (Kummer numbers)?",
+"slice": 4
+},
+{
+"id": "mse-4571438",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Coman's Last Conjecture stating that every prime q \u2265 11 can be written as 3 \u00b7 (p\u2081-1) + p\u2082,",
+"slice": 5
+},
+{
+"id": "mse-4644698",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Every twin prime average x gt 6 is the sum of two twin prime averages (Code checked up to ",
+"slice": 0
+},
+{
+"id": "mse-4649148",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there an infinity of consecutive primes that have no common digit?",
+"slice": 1
+},
+{
+"id": "mse-4745174",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Can all primes greater than 5 be decomposed into the difference of a primorial and a prime",
+"slice": 2
+},
+{
+"id": "mse-4877902",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many primes that are a highly composite number \u00b1 1?",
+"slice": 3
+},
+{
+"id": "mse-4977548",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Conjecture: Every Non-Zero Integer as the Difference of a Semiprime and a Prime",
+"slice": 4
+},
+{
+"id": "mse-5038841",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is this \"easier\" Collatz conjecture (in particular, it is the Collatz conjecture with an a",
+"slice": 5
+},
+{
+"id": "mse-5042058",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many primes of the form p + q + 1 where p and q are (not necessarily ",
+"slice": 0
+},
+{
+"id": "mse-5094186",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "On the difference between consecutive maximal prime gaps",
+"slice": 1
+},
+{
+"id": "mse-5099977",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "For every whole number n \u2265 2, there is at least one k with 1 \u2264 k \u2264 n such that n + k and n",
+"slice": 2
+},
+{
+"id": "mse-5135958",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A conjecture on twin prime indices within the interval of their squares: ((6k-1)\u00b2, (6k+1)\u00b2",
+"slice": 3
+},
+{
+"id": "mse-5150281",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "A simple sum of powers conjecture \u2211_(i=1)^p a\u1d62^p = u",
+"slice": 4
+},
+{
+"id": "mse-5150791",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Is every prime P \u2265 5 of the form ab + c \u2212 1 with a, b, c prime? (Marnell's prime + semipri",
+"slice": 5
+},
+{
+"id": "mse-5153000",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are twin prime middles m = p\u2096+1 = p\u2096\u208a\u2081-1 > 348 always midpoints of two other twin prime mi",
+"slice": 0
+},
+{
+"id": "mse-5154430",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there any known counterexamples or heuristics for a prime in (n\u00b2, n\u00b2 + \u230a(n+1)/2\u230b] for ",
+"slice": 1
+},
+{
+"id": "mse-833507",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "What do we know about Sorli's Conjecture and Odd Perfect Numbers?",
+"slice": 2
+},
+{
+"id": "mse-95119",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "Are there infinitely many primes of the form 6\u00b2\u207f+1 or only finitely many?",
+"slice": 3
+},
+{
+"id": "mse-997604",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 55,
+"claimed": false,
+"title": "likely open number theory problem: finite sum of \u03b6(2) equal to a square of rationals",
+"slice": 4
+},
+{
+"id": "mo-102935",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "A Weak Form of Borsuk's Conjecture",
+"slice": 2
+},
+{
+"id": "mo-105512",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Correspondence between eigenvalue distributions of random unitary and random orthogonal ma",
+"slice": 3
+},
+{
+"id": "mo-106464",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "A combination of two well-known complexity problems",
+"slice": 4
+},
+{
+"id": "mo-11316",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Smooth proper schemes over Z with points everywhere locally",
+"slice": 5
+},
+{
+"id": "mo-114688",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Are amenable groups topologizable?",
+"slice": 0
+},
+{
+"id": "mo-116134",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "What is the best probabilistic estimate from below for a random polynomial on an arc?",
+"slice": 1
+},
+{
+"id": "mo-121719",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Richness of the subgroup structure of p-groups",
+"slice": 2
+},
+{
+"id": "mo-130089",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Orders in number fields",
+"slice": 3
+},
+{
+"id": "mo-131233",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Permutations of (Z/pZ)^",
+"slice": 4
+},
+{
+"id": "mo-133797",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Do there exist exotic 4-tori?",
+"slice": 5
+},
+{
+"id": "mo-137602",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Can closed compacts in a topological group behave \"paradoxically\" with respect to unions, ",
+"slice": 0
+},
+{
+"id": "mo-145299",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Decidability of equality of elementary expressions",
+"slice": 1
+},
+{
+"id": "mo-153426",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Floors of rationals to powers: Infinite number of primes?",
+"slice": 2
+},
+{
+"id": "mo-156301",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Distribution of digits of pq-adic idempotents (aka \"automorphic numbers\")",
+"slice": 3
+},
+{
+"id": "mo-156344",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Blocking light with mirrored convex objects",
+"slice": 4
+},
+{
+"id": "mo-157395",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "On a homological finiteness condition",
+"slice": 0
+},
+{
+"id": "mo-168426",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Non-linear expanders?",
+"slice": 1
+},
+{
+"id": "mo-17058",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Factorials in Pascal's triangle",
+"slice": 2
+},
+{
+"id": "mo-172530",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Kaplansky's unit conjecture and unique products",
+"slice": 3
+},
+{
+"id": "mo-17313",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is it possible to dissect a disk into congruent pieces, so that a neighborhood of the orig",
+"slice": 4
+},
+{
+"id": "mo-173442",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Base change for \u221a2.",
+"slice": 5
+},
+{
+"id": "mo-183108",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Does C(2n, n) \u2261 2 pmod p ever hold?",
+"slice": 0
+},
+{
+"id": "mo-18882",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "f\u2218 f=g revisited",
+"slice": 1
+},
+{
+"id": "mo-194181",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "On certain representations of algebraic numbers in terms of trigonometric functions",
+"slice": 2
+},
+{
+"id": "mo-195900",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Unital C^ algebras whose all elements have path connected spectrum",
+"slice": 3
+},
+{
+"id": "mo-203962",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Coloring a Ferrers diagram",
+"slice": 4
+},
+{
+"id": "mo-212269",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Metrics on the 3-sphere with knotted geodesics",
+"slice": 5
+},
+{
+"id": "mo-212361",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Minimal number of intersections in a convex n-gon?",
+"slice": 0
+},
+{
+"id": "mo-221181",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Isometric embeddings of finite subsets of \u2113\u2082 into infinite-dimensional Banach spaces",
+"slice": 1
+},
+{
+"id": "mo-230288",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is the Flajolet-Martin constant irrational? Is it transcendental?",
+"slice": 2
+},
+{
+"id": "mo-242286",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is the number \u2211_p primep\u207b\u00b2 known to be irrational?",
+"slice": 3
+},
+{
+"id": "mo-24352",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Cutting convex sets",
+"slice": 4
+},
+{
+"id": "mo-258842",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "A question about sigma algebras and rectangles",
+"slice": 5
+},
+{
+"id": "mo-262745",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is every p-group the \ud835\udd3d\u209a-points of a unipotent group",
+"slice": 0
+},
+{
+"id": "mo-267669",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "If X\u00d7 Y is homotopy equivalent to a finite-dimensional CW Complex, are X and Y as well?",
+"slice": 1
+},
+{
+"id": "mo-26799",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Polynomials with roots in convex position",
+"slice": 2
+},
+{
+"id": "mo-27861",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Periodic Automorphism Towers",
+"slice": 4
+},
+{
+"id": "mo-278747",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is the set of integers of the form a/(b+c)+b/(a+c)+c/(a+b) computable?",
+"slice": 5
+},
+{
+"id": "mo-289418",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Locally presentable abelian categories with enough injective objects",
+"slice": 0
+},
+{
+"id": "mo-294882",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Isoperimetric inequality and geometric measure theory",
+"slice": 1
+},
+{
+"id": "mo-314887",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is it still an open problem whether \u211d^\u03c9 is normal in the box topology?",
+"slice": 2
+},
+{
+"id": "mo-316985",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Existence of orthogonal basis of symmetric n\u00d7 n matrices, where each matrix is unitary?",
+"slice": 3
+},
+{
+"id": "mo-322491",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Does this infinite primes snake-product converge?",
+"slice": 4
+},
+{
+"id": "mo-327031",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "On the definition of regular (non-noetherian, commutative) rings",
+"slice": 5
+},
+{
+"id": "mo-328165",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Do two integral matrices generate a free group?",
+"slice": 0
+},
+{
+"id": "mo-334853",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is every positive integer the rank of an elliptic curve over some number field?",
+"slice": 1
+},
+{
+"id": "mo-34692",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Subalgebras of von Neumann algebras",
+"slice": 2
+},
+{
+"id": "mo-363120",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Players alternate moving a {swarrow,uparrow,\u2192} piece on a chessboard",
+"slice": 3
+},
+{
+"id": "mo-379560",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Can every 3-dimensional convex body be trapped in a tetrahedral cage?",
+"slice": 4
+},
+{
+"id": "mo-38971",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "sums of digits of powers of integers",
+"slice": 5
+},
+{
+"id": "mo-405593",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Are Erd\u0151s polynomials irreducible?",
+"slice": 0
+},
+{
+"id": "mo-415442",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Are braid groups known to not be linear over \u2124?",
+"slice": 1
+},
+{
+"id": "mo-420865",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Row of the character table of symmetric group with most negative entries",
+"slice": 2
+},
+{
+"id": "mo-452140",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Does there exist a continuous open map from the closed annulus to the closed disk?",
+"slice": 3
+},
+{
+"id": "mo-456570",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Snakes on a plane",
+"slice": 4
+},
+{
+"id": "mo-476578",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is it true that {(\u03c3(n))/(\u03c6(n)): n\u2208\u2124_(\u2265 1)}={r\u2208\u211a: r\u22651}?",
+"slice": 5
+},
+{
+"id": "mo-480802",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Does every oriented 3-dimensional submanifold of \u211d\u2076 bound an oriented 4-dimensional subman",
+"slice": 0
+},
+{
+"id": "mo-481323",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "A non-self-intersecting unit side length polygon in a unit square has odd number of sides ",
+"slice": 1
+},
+{
+"id": "mo-483011",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "On C-rigidity problem for torsion-free groups",
+"slice": 2
+},
+{
+"id": "mo-486328",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is the equational theory of (\u2115,+,\u00d7,factorial(\u00b7),0,1) decidable?",
+"slice": 3
+},
+{
+"id": "mo-498167",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "When is the series \u2211_(n=1)^\u221e frac 1a n\u00b2 + b n + c rational?",
+"slice": 4
+},
+{
+"id": "mo-506537",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "How does an automorphism of a free module scale Haar measure?",
+"slice": 5
+},
+{
+"id": "mo-50661",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "unboundedness of number of integral points on elliptic curves?",
+"slice": 0
+},
+{
+"id": "mo-512896",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Topological space where any finite, but not every countable, intersection of compact subse",
+"slice": 1
+},
+{
+"id": "mo-55788",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Two-convexity \u21d2 Lefschetz?",
+"slice": 2
+},
+{
+"id": "mo-58793",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Nontrivial tangent bundle that is diffeomorphic to the trivial bundle",
+"slice": 3
+},
+{
+"id": "mo-60684",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Largest prime divisor of a sum",
+"slice": 4
+},
+{
+"id": "mo-68094",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Ricci flat metric on n-sphere?",
+"slice": 0
+},
+{
+"id": "mo-73428",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "When is a compact topological 4-manifold a CW complex?",
+"slice": 1
+},
+{
+"id": "mo-86220",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is analytic capacity inner regular?",
+"slice": 2
+},
+{
+"id": "mo-87393",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Are there lots of integer homology three-spheres?",
+"slice": 3
+},
+{
+"id": "mo-92421",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Planar minor graphs",
+"slice": 4
+},
+{
+"id": "mo-93997",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Avoidable words",
+"slice": 5
+},
+{
+"id": "mo-97598",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Smooth thickenings of non-smoothable manifolds",
+"slice": 0
+},
+{
+"id": "mo-99770",
+"source": "MathOverflow (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Largest graphs of girth at least 6",
+"slice": 1
+},
+{
+"id": "mse-1861380",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Does every power of two arise as the difference of two primes?",
+"slice": 2
+},
+{
+"id": "mse-437110",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Odd perfect squares whose decimal representation consist only of 1's and 0's",
+"slice": 3
+},
+{
+"id": "mse-5008052",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 56,
+"claimed": false,
+"title": "Is it known that all primes can be expressed as a square number minus a prime number?",
+"slice": 4
+},
+{
+"id": "mo-114646",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Intersecting family of triangulations",
+"slice": 5
+},
+{
+"id": "mo-155196",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Extending a line-arrangement so that the bounded components of its complement are triangle",
+"slice": 0
+},
+{
+"id": "mo-164129",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "improving known bounds for Pierce expansions; cash prize",
+"slice": 1
+},
+{
+"id": "mo-202861",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "3-colorings of the unit distance graph of Bbb R\u00b3",
+"slice": 2
+},
+{
+"id": "mo-219860",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "A kaleidoscopic coloring of the plane",
+"slice": 3
+},
+{
+"id": "mo-282159",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Is there any positive integer sequence c\u2099\u208a\u2081=frac c\u2099(c\u2099+n+d)n?",
+"slice": 4
+},
+{
+"id": "mo-298336",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Homology of PGL\u2082(F)",
+"slice": 5
+},
+{
+"id": "mo-300118",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Can't one walk to infinity on the prime numbers with finitely many distinct affine steps?",
+"slice": 0
+},
+{
+"id": "mo-3307",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Can a discrete set of the plane of uniform density intersect all large triangles?",
+"slice": 2
+},
+{
+"id": "mo-425311",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Does any set of dominoes tile some common figure?",
+"slice": 3
+},
+{
+"id": "mo-478499",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Is this generalized character always a character?",
+"slice": 4
+},
+{
+"id": "mo-479419",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Is 2uparrow uparrow \u221e + 3 divisible by a prime number?",
+"slice": 5
+},
+{
+"id": "mo-511761",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Product vs sum in \u2102[x,y,z]",
+"slice": 0
+},
+{
+"id": "mo-54568",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Open map D\u2074 \u2192 S\u00b2",
+"slice": 1
+},
+{
+"id": "mo-93601",
+"source": "MathOverflow (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Concerning proofs from the axiom of choice that \u211d\u00b3 admits surprising geometrical decomposi",
+"slice": 2
+},
+{
+"id": "mse-1061115",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "On the problem of polynomial bijection from \u211a\u00d7\u211a to \u211a",
+"slice": 3
+},
+{
+"id": "mse-16887",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Does the equation x\u2074+y\u2074+1 = z\u00b2 have a non-trivial solution?",
+"slice": 4
+},
+{
+"id": "mse-470527",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 57,
+"claimed": false,
+"title": "Does the sum \u2211_(n=1)^(\u221e)(tan n)/(n\u00b2) converge?",
+"slice": 5
+},
+{
+"id": "mo-269387",
+"source": "MathOverflow (not formalized)",
+"difficulty": 58,
+"claimed": false,
+"title": "Uniformization over finite fields?",
+"slice": 0
+},
+{
+"id": "mo-52552",
+"source": "MathOverflow (not formalized)",
+"difficulty": 58,
+"claimed": false,
+"title": "Nontrivial finite group with trivial group homologies?",
+"slice": 1
+},
+{
+"id": "mse-3070332",
+"source": "Mathematics Stack Exchange (not formalized)",
+"difficulty": 58,
+"claimed": false,
+"title": "Can Erd\u0151s-Tur\u00e1n 5/8 theorem be generalised that way?",
+"slice": 2
+},
+{
+"id": "mo-151396",
+"source": "MathOverflow (not formalized)",
+"difficulty": 59,
+"claimed": false,
+"title": "The exponent of \u0428 of y\u00b2 = x\u00b3 + px, where p is a Fermat prime",
+"slice": 3
+},
+{
+"id": "erdos-1016",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1016",
+"slice": 4
+},
+{
+"id": "erdos-1103",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1103",
+"slice": 5
+},
+{
+"id": "erdos-1120",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1120",
+"slice": 1
+},
+{
+"id": "erdos-1144",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1144",
+"slice": 2
+},
+{
+"id": "erdos-1156",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1156",
+"slice": 5
+},
+{
+"id": "erdos-1200",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1200",
+"slice": 1
+},
+{
+"id": "erdos-1218",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 1218",
+"slice": 3
+},
+{
+"id": "erdos-201",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 201",
+"slice": 2
+},
+{
+"id": "erdos-271",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 271",
+"slice": 4
+},
+{
+"id": "erdos-334",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 334",
+"slice": 0
+},
+{
+"id": "erdos-336",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Erd\u0151s Problem 336",
+"slice": 1
+},
+{
+"id": "erdos-374",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 374",
+"slice": 2
+},
+{
+"id": "erdos-460",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 460",
+"slice": 5
+},
+{
+"id": "erdos-520",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 520",
+"slice": 1
+},
+{
+"id": "erdos-530",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 530",
+"slice": 2
+},
+{
+"id": "erdos-620",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 620",
+"slice": 5
+},
+{
+"id": "erdos-638",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 638",
+"slice": 1
+},
+{
+"id": "erdos-778",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 778",
+"slice": 3
+},
+{
+"id": "erdos-892",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 892",
+"slice": 3
+},
+{
+"id": "erdos-919",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 919",
+"slice": 4
+},
+{
+"id": "erdos-928",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s Problem 928",
+"slice": 5
+},
+{
+"id": "erdos-970",
+"source": "Erd\u0151s Problems (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Erd\u0151s Problem 970",
+"slice": 0
+},
+{
+"id": "wp-abundance-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Abundance conjecture",
+"slice": 2
+},
+{
+"id": "wp-aec",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Shelah's eventual categoricity conjecture for abstract elementary classes",
+"slice": 3
+},
+{
+"id": "wp-albertson-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Albertson conjecture",
+"slice": 5
+},
+{
+"id": "wp-are-infinite-sequences-of-flips-possible-in-dimensions-greater-than-3",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are infinite sequences of flips possible in dimensions greater than 3?",
+"slice": 2
+},
+{
+"id": "wp-are-there-any-pairs-of-relatively-prime-amicable-numbers",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are there any pairs of relatively prime amicable numbers?",
+"slice": 4
+},
+{
+"id": "wp-are-there-any-wall-sun-sun-primes",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are there any Wall\u2013Sun\u2013Sun primes?",
+"slice": 5
+},
+{
+"id": "wp-are-there-infinitely-many-cousin-primes",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are there infinitely many cousin primes?",
+"slice": 2
+},
+{
+"id": "wp-are-there-infinitely-many-lehmer-pairs",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are there infinitely many Lehmer pairs?",
+"slice": 0
+},
+{
+"id": "wp-are-there-infinitely-many-safe-and-sophie-germain-primes",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are there infinitely many safe and Sophie Germain primes?",
+"slice": 4
+},
+{
+"id": "wp-are-there-infinitely-many-sexy-primes",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Are there infinitely many sexy primes?",
+"slice": 5
+},
+{
+"id": "wp-arnold-givental-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Arnold\u2013Givental conjecture",
+"slice": 2
+},
+{
+"id": "wp-artin-conjecture-l-functions",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Artin conjecture (L-functions)",
+"slice": 3
+},
+{
+"id": "wp-bass-conjecture-on-the-finite-generation-of-certain-algebraic-k-groups",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Bass conjecture on the finite generation of certain algebraic K-groups.",
+"slice": 4
+},
+{
+"id": "wp-berge-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Berge conjecture",
+"slice": 5
+},
+{
+"id": "wp-big-line-big-clique-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Big-line-big-clique conjecture",
+"slice": 0
+},
+{
+"id": "wp-birch-and-swinnerton-dyer-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Birch and Swinnerton-Dyer conjecture",
+"slice": 1
+},
+{
+"id": "wp-birkhoff",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Birkhoff conjecture on integrable billiards",
+"slice": 3
+},
+{
+"id": "wp-bombieri-lang-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Bombieri\u2013Lang conjecture",
+"slice": 4
+},
+{
+"id": "wp-borel-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Borel conjecture",
+"slice": 5
+},
+{
+"id": "wp-borromean-rings",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Borromean rings",
+"slice": 0
+},
+{
+"id": "wp-brouwer-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Brouwer's conjecture",
+"slice": 1
+},
+{
+"id": "wp-can-a-discrete-logarithm-be-computed-in-polynomial-time",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Can a discrete logarithm be computed in polynomial time?",
+"slice": 2
+},
+{
+"id": "wp-caratheodory-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Carath\u00e9odory conjecture",
+"slice": 4
+},
+{
+"id": "wp-cartan-hadamard-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Cartan\u2013Hadamard conjecture",
+"slice": 5
+},
+{
+"id": "wp-catalan-s-mersenne-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Catalan's Mersenne conjecture",
+"slice": 1
+},
+{
+"id": "wp-categorical",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Does categoricity of atomic models in every \u2135\u2099 imply categoricity in every cardinal?",
+"slice": 2
+},
+{
+"id": "wp-cereceda-s-conjecture-on-the-diameter-of-the-space-of-colorings-of-degenerate-gr",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Cereceda's conjecture on the diameter of the space of colorings of degenerate graphs",
+"slice": 3
+},
+{
+"id": "wp-cherlin-zilber-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Cherlin\u2013Zilber conjecture",
+"slice": 4
+},
+{
+"id": "wp-chern-s-conjecture-affine-geometry",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Chern's conjecture (affine geometry)",
+"slice": 5
+},
+{
+"id": "wp-connellys-blooming-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Connelly\u2019s blooming conjecture",
+"slice": 2
+},
+{
+"id": "wp-consistency",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Consistency strength of strongly compact versus supercompact cardinals",
+"slice": 3
+},
+{
+"id": "wp-convergence-of-the-flint-hills-series",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Convergence of the Flint Hills series",
+"slice": 4
+},
+{
+"id": "wp-conway-s-thrackle-conjecture-that-thrackles-cannot-have-more-edges-than-vertices",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Conway's thrackle conjecture that thrackles cannot have more edges than vertices",
+"slice": 5
+},
+{
+"id": "wp-crossing-number",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Rectilinear crossing number and halving lines",
+"slice": 0
+},
+{
+"id": "wp-dade-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Dade's conjecture",
+"slice": 2
+},
+{
+"id": "wp-danzer-set",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Danzer set",
+"slice": 3
+},
+{
+"id": "wp-decidable",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Decidability of the field of Laurent series over \u2124\u209a",
+"slice": 5
+},
+{
+"id": "wp-deligne-s-conjecture-on-hochschild-cohomology",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Deligne's conjecture on Hochschild cohomology",
+"slice": 0
+},
+{
+"id": "wp-density-hypothesis-for-zeroes-of-the-riemann-zeta-function",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Density hypothesis for zeroes of the Riemann zeta function.",
+"slice": 1
+},
+{
+"id": "wp-dirac-motzkin-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Dirac\u2013Motzkin conjecture",
+"slice": 2
+},
+{
+"id": "wp-dissection-into-orthoschemes-is-it-possible-for-simplices-of-every-dimension",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Dissection into orthoschemes \u2013 is it possible for simplices of every dimension?",
+"slice": 3
+},
+{
+"id": "wp-do-the-henson-graphs-have-the-finite-model-property",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Do the Henson graphs have the finite model property?",
+"slice": 3
+},
+{
+"id": "wp-do-the-ulam-numbers-have-a-positive-density",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Do the Ulam numbers have a positive density?",
+"slice": 4
+},
+{
+"id": "wp-does-the-partition-principle-pp-imply-the-axiom-of-choice-ac",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Does the partition principle (PP) imply the axiom of choice (AC)?",
+"slice": 0
+},
+{
+"id": "wp-does-there-exist-a-jonsson-algebra-on",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Does there exist a J\u00f3nsson algebra on \u2135\u03c9?",
+"slice": 1
+},
+{
+"id": "wp-earth-moon-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Earth\u2013Moon problem",
+"slice": 2
+},
+{
+"id": "wp-ehrhart-s-volume-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Ehrhart's volume conjecture",
+"slice": 3
+},
+{
+"id": "wp-erdos-faber-lovasz-conjecture-on-coloring-unions-of-cliques",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s\u2013Faber\u2013Lov\u00e1sz conjecture on coloring unions of cliques",
+"slice": 4
+},
+{
+"id": "wp-erdos-oler-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Erd\u0151s\u2013Oler conjecture",
+"slice": 0
+},
+{
+"id": "wp-every-bridgeless-graph-has-a-nowhere-zero-5-flow",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Every bridgeless graph has a nowhere-zero 5-flow",
+"slice": 1
+},
+{
+"id": "wp-fatou-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Fatou conjecture",
+"slice": 2
+},
+{
+"id": "wp-filling-area-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Filling area conjecture",
+"slice": 4
+},
+{
+"id": "wp-find-the-value-of-the-de-bruijn-newman-constant",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Find the value of the De Bruijn\u2013Newman constant.",
+"slice": 5
+},
+{
+"id": "wp-finite-lattice-representation-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Finite lattice representation problem",
+"slice": 0
+},
+{
+"id": "wp-for-which-number-fields-does-hilbert-s-tenth-problem-hold",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "For which number fields does Hilbert's tenth problem hold?",
+"slice": 1
+},
+{
+"id": "wp-froberg-conjecture-on-the-hilbert-functions-of-a-set-of-forms",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Fr\u00f6berg conjecture on the Hilbert functions of a set of forms.",
+"slice": 2
+},
+{
+"id": "wp-furstenberg",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Furstenberg's \u00d72 \u00d73 conjecture",
+"slice": 3
+},
+{
+"id": "wp-generalized-continuum-hypothesis",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Does GCH imply diamondsuit (E^(\u03bb\u207a)_cf(\u03bb)) for every singular cardinal \u03bb?",
+"slice": 4
+},
+{
+"id": "wp-generalized-riemann-hypothesis-for-selberg-class",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Generalized Riemann hypothesis for Selberg class",
+"slice": 5
+},
+{
+"id": "wp-gilbert-pollak-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Gilbert\u2013Pollak conjecture",
+"slice": 0
+},
+{
+"id": "wp-gold-partition-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Gold partition conjecture",
+"slice": 1
+},
+{
+"id": "wp-graham-s-pebbling-conjecture-on-the-pebbling-number-of-cartesian-products-of-gra",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Graham's pebbling conjecture on the pebbling number of Cartesian products of graphs",
+"slice": 2
+},
+{
+"id": "wp-green-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Green's conjecture",
+"slice": 3
+},
+{
+"id": "wp-grothendieck-katz-p-curvature-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Grothendieck\u2013Katz p-curvature conjecture",
+"slice": 4
+},
+{
+"id": "wp-grunbaum-nash-williams-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Gr\u00fcnbaum\u2013Nash-Williams conjecture",
+"slice": 5
+},
+{
+"id": "wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Halperin conjecture on rational Serre spectral sequences of certain fibrations.",
+"slice": 1
+},
+{
+"id": "wp-hartmanis-stearns-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Hartmanis\u2013Stearns conjecture",
+"slice": 2
+},
+{
+"id": "wp-hilbert-arnold-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Hilbert\u2013Arnold problem",
+"slice": 3
+},
+{
+"id": "wp-hopf-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Hopf conjecture on the sign of the Euler characteristic",
+"slice": 4
+},
+{
+"id": "wp-ibragimov-iosifescu-conjecture-for-mixing-sequences",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Ibragimov\u2013Iosifescu conjecture for \u03c6-mixing sequences",
+"slice": 5
+},
+{
+"id": "wp-in-meissner-body",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Bonnesen\u2013Fenchel conjecture on Meissner bodies",
+"slice": 0
+},
+{
+"id": "wp-in-parallelohedron",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Voronoi's conjecture on parallelohedra",
+"slice": 1
+},
+{
+"id": "wp-is-every-finitely-presented-periodic-group-finite",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Is every finitely presented periodic group finite?",
+"slice": 3
+},
+{
+"id": "wp-is-every-reversible-cellular-automaton-in-three-or-more-dimensions-locally-rever",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Is every reversible cellular automaton in three or more dimensions locally reversible?",
+"slice": 4
+},
+{
+"id": "wp-is-oca-the-open-coloring-axiom-consistent-with-2-aleph-0-aleph-2",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Is OCA (the open coloring axiom) consistent with 2^(\u2135\u2080)>\u2135\u2082?",
+"slice": 5
+},
+{
+"id": "wp-is-the-nim-sequence-of-grundy-s-game-eventually-periodic",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Is the nim-sequence of Grundy's game eventually periodic?",
+"slice": 0
+},
+{
+"id": "wp-isomorphism-problem-of-coxeter-groups",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Isomorphism problem of Coxeter groups",
+"slice": 2
+},
+{
+"id": "wp-keating-snaith-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Keating\u2013Snaith conjecture",
+"slice": 3
+},
+{
+"id": "wp-lenstra-pomerance-wagstaff-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Lenstra\u2013Pomerance\u2013Wagstaff conjecture",
+"slice": 1
+},
+{
+"id": "wp-leopoldt-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Leopoldt's conjecture",
+"slice": 2
+},
+{
+"id": "wp-lovasz-conjecture-on-hamiltonian-paths-in-symmetric-graphs",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Lov\u00e1sz conjecture on Hamiltonian paths in symmetric graphs",
+"slice": 3
+},
+{
+"id": "wp-mcmullen-problem-on-projectively-transforming-sets-of-points-into-convex-positio",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "McMullen problem on projectively transforming sets of points into convex position",
+"slice": 4
+},
+{
+"id": "wp-mlc-conjecture-is-the-mandelbrot-set-locally-connected",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "MLC conjecture \u2013 is the Mandelbrot set locally connected?",
+"slice": 5
+},
+{
+"id": "wp-more-than-seven-faces",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Polyhedra with more than seven mutually adjacent faces",
+"slice": 0
+},
+{
+"id": "wp-n-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "N conjecture",
+"slice": 1
+},
+{
+"id": "wp-nagata-biran-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Nagata\u2013Biran conjecture",
+"slice": 2
+},
+{
+"id": "wp-nakai-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Nakai conjecture",
+"slice": 3
+},
+{
+"id": "wp-nearby-lagrangian-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Nearby Lagrangian conjecture",
+"slice": 4
+},
+{
+"id": "wp-negami-s-conjecture-on-projective-plane-embeddings-of-graphs-with-planar-covers",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Negami's conjecture on projective-plane embeddings of graphs with planar covers",
+"slice": 5
+},
+{
+"id": "wp-newman-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Newman's conjecture",
+"slice": 1
+},
+{
+"id": "wp-no-three-in-line-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "No-three-in-line problem",
+"slice": 2
+},
+{
+"id": "wp-o-minimal",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "O-minimal structures with a trans-exponential function",
+"slice": 3
+},
+{
+"id": "wp-oberwolfach-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Oberwolfach problem",
+"slice": 4
+},
+{
+"id": "wp-osserman-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Osserman conjecture",
+"slice": 5
+},
+{
+"id": "wp-parshin-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Parshin's conjecture",
+"slice": 1
+},
+{
+"id": "wp-piltz-divisor-problem-on-bounding-delta-k-x-d-k-x-xp-k-log-x",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Piltz divisor problem on bounding \u0394\u2096(x) = D\u2096(x) - xP\u2096(log(x))",
+"slice": 2
+},
+{
+"id": "wp-quadrisecants-of-wild-knots",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Quadrisecants of wild knots",
+"slice": 3
+},
+{
+"id": "wp-quantum-pcp-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Quantum PCP conjecture",
+"slice": 4
+},
+{
+"id": "wp-rational-dense-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Rational dense problem",
+"slice": 5
+},
+{
+"id": "wp-reduct",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Thomas' conjecture on reducts of homogeneous structures",
+"slice": 0
+},
+{
+"id": "wp-regularity-of-solutions-of-euler-equations",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Regularity of solutions of Euler equations",
+"slice": 1
+},
+{
+"id": "wp-reinhardt-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Reinhardt's conjecture",
+"slice": 2
+},
+{
+"id": "wp-sarnak-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Sarnak conjecture",
+"slice": 5
+},
+{
+"id": "wp-section-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Section conjecture",
+"slice": 0
+},
+{
+"id": "wp-selberg-s-1-4-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Selberg's 1/4 conjecture",
+"slice": 1
+},
+{
+"id": "wp-selberg-s-orthogonality-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Selberg's orthogonality conjecture",
+"slice": 2
+},
+{
+"id": "wp-serre-s-conjecture-ii",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Serre's conjecture II",
+"slice": 3
+},
+{
+"id": "wp-shephard-s-problem-a-k-a-durer-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Shephard's problem (a.k.a. D\u00fcrer's conjecture)",
+"slice": 4
+},
+{
+"id": "wp-singular-cardinals-hypothesis",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Is 2^(\u2135_\u03c9) < \u2135_(\u03c9\u2081) when \u2135_\u03c9 is a strong limit cardinal?",
+"slice": 5
+},
+{
+"id": "wp-skolem-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Skolem problem",
+"slice": 1
+},
+{
+"id": "wp-solving-the-happy-ending-problem-for-arbitrary-n",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Solving the happy ending problem for arbitrary n",
+"slice": 2
+},
+{
+"id": "wp-spherical-bernstein-s-problem-a-generalization-of-bernstein-s-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Spherical Bernstein's problem, a generalization of Bernstein's problem",
+"slice": 4
+},
+{
+"id": "wp-stable-field-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Stable field conjecture",
+"slice": 5
+},
+{
+"id": "wp-sumner-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Sumner's conjecture",
+"slice": 1
+},
+{
+"id": "wp-supersingular-primes",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Lang\u2013Trotter conjecture on supersingular primes",
+"slice": 3
+},
+{
+"id": "wp-szpiro-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Szpiro's conjecture",
+"slice": 4
+},
+{
+"id": "wp-szymanski-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Szymanski's conjecture",
+"slice": 5
+},
+{
+"id": "wp-triangular-billiards-does-every-triangle-have-a-periodic-billiards-path",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Triangular billiards \u2013 does every triangle have a periodic billiards path?",
+"slice": 0
+},
+{
+"id": "wp-turan-s-brick-factory-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Tur\u00e1n's brick factory problem",
+"slice": 1
+},
+{
+"id": "wp-types",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Omitting countably many types: from a model of size \u2135_(\u03c9\u2081) to one of size continuum?",
+"slice": 2
+},
+{
+"id": "wp-ulam-s-packing-conjecture-about-the-identity-of-the-worst-packing-convex-solid",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Ulam's packing conjecture about the identity of the worst-packing convex solid",
+"slice": 3
+},
+{
+"id": "wp-uniform-boundedness-conjecture-for-rational-points",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Uniform boundedness conjecture for rational points",
+"slice": 4
+},
+{
+"id": "wp-uniqueness-conjecture-for-markov-numbers",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Uniqueness conjecture for Markov numbers",
+"slice": 5
+},
+{
+"id": "wp-universal-point-sets-of-subquadratic-size-for-planar-graphs",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Universal point sets of subquadratic size for planar graphs",
+"slice": 0
+},
+{
+"id": "wp-unknotting-problem",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Unknotting problem",
+"slice": 1
+},
+{
+"id": "wp-varieties",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Zariski multiplicity conjecture",
+"slice": 3
+},
+{
+"id": "wp-vertex-coloring-game",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Vertex coloring game",
+"slice": 4
+},
+{
+"id": "wp-vitushkin-s-conjecture-on-compact-subsets-of-mathbb-c-with-analytic-capacity-0",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Vitushkin's conjecture on compact subsets of \u2102 with analytic capacity 0",
+"slice": 5
+},
+{
+"id": "wp-volume-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Volume conjecture",
+"slice": 1
+},
+{
+"id": "wp-voronoi-diagram",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Voronoi's conjecture on translational tilings by convex polytopes",
+"slice": 2
+},
+{
+"id": "wp-walescki-s-theorem-for-hypergraphs",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Walescki's theorem for hypergraphs",
+"slice": 3
+},
+{
+"id": "wp-weight-monodromy-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Weight monodromy conjecture",
+"slice": 4
+},
+{
+"id": "wp-weinstein-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Weinstein conjecture",
+"slice": 5
+},
+{
+"id": "wp-what-is-the-exact-value-of-landau-s-constants-including-bloch-s-constant",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "What is the exact value of Landau's constants, including Bloch's constant?",
+"slice": 0
+},
+{
+"id": "wp-yau-s-conjecture-on-the-first-eigenvalue",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Yau's conjecture on the first eigenvalue",
+"slice": 3
+},
+{
+"id": "wp-zariski-lipman-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": true,
+"title": "Zariski\u2013Lipman conjecture",
+"slice": 4
+},
+{
+"id": "wp-zauner-s-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Zauner's conjecture",
+"slice": 5
+},
+{
+"id": "wp-zeeman-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 60,
+"claimed": false,
+"title": "Zeeman conjecture",
+"slice": 0
+},
+{
+"id": "mo-3332",
+"source": "MathOverflow (not formalized)",
+"difficulty": 64,
+"claimed": false,
+"title": "Two commuting mappings in the disk",
+"slice": 1
+},
+{
+"id": "opg-are-there-an-infinite-number-of-lucky-primes",
+"source": "Open Problem Garden",
+"difficulty": 66,
+"claimed": false,
+"title": "Are there an infinite number of lucky primes?",
+"slice": 2
+},
+{
+"id": "opg-length-of-surreal-product",
+"source": "Open Problem Garden",
+"difficulty": 66,
+"claimed": false,
+"title": "Length of surreal product",
+"slice": 4
+},
+{
+"id": "opg-maceachen-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 66,
+"claimed": false,
+"title": "MacEachen Conjecture",
+"slice": 5
+},
+{
+"id": "opg-point-sets-with-no-empty-pentagon",
+"source": "Open Problem Garden",
+"difficulty": 66,
+"claimed": false,
+"title": "Point sets with no empty pentagon",
+"slice": 1
+},
+{
+"id": "opg-weak-saturation-of-the-cube-in-the-clique",
+"source": "Open Problem Garden",
+"difficulty": 66,
+"claimed": false,
+"title": "Weak saturation of the cube in the clique",
+"slice": 2
+},
+{
+"id": "wp-bochner-riesz-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 67,
+"claimed": true,
+"title": "Bochner\u2013Riesz conjecture",
+"slice": 3
+},
+{
+"id": "wp-quantum-unique-ergodicity-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 67,
+"claimed": false,
+"title": "Quantum unique ergodicity conjecture",
+"slice": 4
+},
+{
+"id": "arxiv-1803.05008",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Explicit tight bounds on the stably recoverable information for the inverse source problem",
+"slice": 0
+},
+{
+"id": "arxiv-1805.05736",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On invariants of Modular categories beyond modular data",
+"slice": 1
+},
+{
+"id": "arxiv-1809.01340",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Stack-Sorting, Set Partitions, and Lassalle's Sequence",
+"slice": 3
+},
+{
+"id": "arxiv-1809.04421",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Fertility Numbers",
+"slice": 4
+},
+{
+"id": "arxiv-1809.10088",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Non-monochromatic Triangles in a 2-Edge-Coloured Graph",
+"slice": 5
+},
+{
+"id": "arxiv-1810.01210",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On non-repetitive sequences of arithmetic progressions:the cases k \u2208 {4,5,6,7,8}",
+"slice": 0
+},
+{
+"id": "arxiv-1812.06288",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A De Bruijn-Erd\u0151s theorem in graphs?",
+"slice": 1
+},
+{
+"id": "arxiv-1907.01249",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Elegant vertex labelings with prime numbers",
+"slice": 3
+},
+{
+"id": "arxiv-1907.10896",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Log-Hessian and Deviation Bounds for Markov Semi-Groups, and Regularization Effect in L\u00b9",
+"slice": 4
+},
+{
+"id": "arxiv-2003.02663",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Constant payoff in absorbing games",
+"slice": 5
+},
+{
+"id": "arxiv-2003.09162",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On 3-flow-critical graphs",
+"slice": 0
+},
+{
+"id": "arxiv-2007.06066",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "The linear arboricity conjecture for graphs of low degeneracy",
+"slice": 1
+},
+{
+"id": "arxiv-2010.01390",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Broadcasting on Two-Dimensional Regular Grids",
+"slice": 2
+},
+{
+"id": "arxiv-2010.05775",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Sums of four rational squares with certain restrictions",
+"slice": 3
+},
+{
+"id": "arxiv-2010.08023",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Primes in geometric series and finite permutation groups",
+"slice": 4
+},
+{
+"id": "arxiv-2107.09838",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On the extension of the FKG inequality to n functions",
+"slice": 5
+},
+{
+"id": "arxiv-2209.09843",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Progress on the unfair 0-1-polynomials conjecture using linear recurrences and numerical a",
+"slice": 0
+},
+{
+"id": "arxiv-2210.17489",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Clique factors in powers of graphs",
+"slice": 1
+},
+{
+"id": "arxiv-2302.00757",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Ap\u00e9ry-like sequences defined by four-term recurrence relations",
+"slice": 2
+},
+{
+"id": "arxiv-2303.02832",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Iterated harmonic numbers",
+"slice": 3
+},
+{
+"id": "arxiv-2303.09513",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A Triangle-free, 4-chromatic \u211a\u00b3 Euclidean Distance Graph Scavenger Hunt!",
+"slice": 4
+},
+{
+"id": "arxiv-2304.14167",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On sum-intersecting families of positive integers",
+"slice": 5
+},
+{
+"id": "arxiv-2307.03086",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "New series involving binomial coefficients (II)",
+"slice": 0
+},
+{
+"id": "arxiv-2309.16624",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On generalised majority edge-colourings of graphs",
+"slice": 1
+},
+{
+"id": "arxiv-2403.10926",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "The distance problem on measured metric spaces",
+"slice": 3
+},
+{
+"id": "arxiv-2404.02329",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "The Least Prime in Arithmetic an Progression",
+"slice": 4
+},
+{
+"id": "arxiv-2410.10147",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Local Optimality of Dictator Functions with Applications to Courtade--Kumar and Li--M\u00e9dard",
+"slice": 0
+},
+{
+"id": "arxiv-2410.16660",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Difficulties Constructing Lattices with Exponential Kissing Number from Codes",
+"slice": 1
+},
+{
+"id": "arxiv-2412.15179",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Optimizing over iid distributions and the Beat the Average game",
+"slice": 2
+},
+{
+"id": "arxiv-2505.21222",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Sylow subgroups for distinct primes and intersection of nilpotent subgroups",
+"slice": 3
+},
+{
+"id": "arxiv-2506.01830",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A Divisor-Sum Analogue of the Collatz Map",
+"slice": 4
+},
+{
+"id": "arxiv-2506.03620",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Primes of the form ax+by",
+"slice": 5
+},
+{
+"id": "arxiv-2509.18788",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "The bunkbed problem and the random cluster model",
+"slice": 0
+},
+{
+"id": "arxiv-2601.00291",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "The probability of connection between two vertices cannot be monotone with the distance fo",
+"slice": 1
+},
+{
+"id": "arxiv-2601.04431",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On the Quasitrace Problem and a Characterization of W-algebras",
+"slice": 2
+},
+{
+"id": "arxiv-2603.08510",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "New Ramanujan-type congruences for overpartitions modulo 11 and 13",
+"slice": 3
+},
+{
+"id": "arxiv-2603.18802",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Simplest cubic fields with small class number",
+"slice": 4
+},
+{
+"id": "arxiv-2604.28116",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "The proportion of permutations fixing a k-set",
+"slice": 5
+},
+{
+"id": "arxiv-2607.04903",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Pythagorean triples in level sets of completely multiplicative functions",
+"slice": 0
+},
+{
+"id": "arxiv-2607.23004",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Exact values and exact upper bounds for families of integers with arithmetic progression i",
+"slice": 1
+},
+{
+"id": "arxiv-2608.04760",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A proof of the Freiman-Lev conjecture",
+"slice": 2
+},
+{
+"id": "arxiv-2609.04980",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On the Divisibility Relation \u03c3(n)|\u03c3(n+h) and a Generalized Erd\u0151s--Sierpi\u0144ski Conjecture",
+"slice": 3
+},
+{
+"id": "arxiv-2609.15591",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A 3-regular counterexample to the Bilu--Linial signing conjecture",
+"slice": 4
+},
+{
+"id": "arxiv-2609.28509",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Rank-two Nahm sums, modularity obstructions, and the McKay--Thompson series T_(31A)",
+"slice": 5
+},
+{
+"id": "arxiv-2610.12740",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Minimax Rates for Estimating Powered Sliced Wasserstein Functionals",
+"slice": 0
+},
+{
+"id": "arxiv-2610.32789",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Triangle-Free Sets in Exact-Distance Hamming Graphs",
+"slice": 1
+},
+{
+"id": "arxiv-2610.41843",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A conjecture on Galois groups and large fields",
+"slice": 2
+},
+{
+"id": "arxiv-2611.01439",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Parameters and lim CM sequences: the Q-sequence conjecture and Lech's formula",
+"slice": 3
+},
+{
+"id": "arxiv-2611.03427",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Proving the Koml\u00f3s conjecture slowly",
+"slice": 4
+},
+{
+"id": "arxiv-2611.04690",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "A Relative Telescope-Type Conjecture: Support and Generation in Half-Bounded Derived Categ",
+"slice": 5
+},
+{
+"id": "arxiv-2611.05154",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Stein's generalized spherical maximal operator",
+"slice": 0
+},
+{
+"id": "arxiv-2611.07082",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Seeking the dense half in K\u2084-free graphs",
+"slice": 1
+},
+{
+"id": "arxiv-2611.08406",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Exotic smooth structures on complex projective spaces",
+"slice": 2
+},
+{
+"id": "arxiv-2611.12862",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Quantitative global regularity for Navier--Stokes equations with odd viscosity on the cubi",
+"slice": 3
+},
+{
+"id": "arxiv-2611.16004",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Blow-up rate for 1-d semilinear wave equations without scaling invariance at characteristi",
+"slice": 4
+},
+{
+"id": "arxiv-2611.16672",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Strict C^\u221e-triangulation of subanalytic sets in low dimensions",
+"slice": 5
+},
+{
+"id": "arxiv-2611.16960",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Non-existence of closed embedded magnetic geodesics",
+"slice": 0
+},
+{
+"id": "arxiv-2611.20267",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Borel combinatorics of \u2115^(\u2113)-shift actions and hypersmooth equivalence relations",
+"slice": 2
+},
+{
+"id": "arxiv-2611.20784",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On homogeneous hypertournaments",
+"slice": 3
+},
+{
+"id": "arxiv-2611.22003",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Finite-Time Blow-up for the Radial Mass-Critical Fractional Nonlinear Schr\u00f6dinger Equation",
+"slice": 4
+},
+{
+"id": "arxiv-2611.26544",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Pathwise uniqueness for the stochastic heat equation with a 3/4-H\u00f6lder diffusion coefficie",
+"slice": 5
+},
+{
+"id": "arxiv-2611.29726",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Counting Eulerian Orientations in Regular Graphs",
+"slice": 0
+},
+{
+"id": "arxiv-2611.30144",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Maximal sections of the cube",
+"slice": 1
+},
+{
+"id": "arxiv-2611.31067",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "k-ary Legendre pairs",
+"slice": 2
+},
+{
+"id": "arxiv-2611.33646",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On the sharp vanishing order of the Weyl tensor at a blow-up point for the Yamabe equation",
+"slice": 4
+},
+{
+"id": "arxiv-2611.34528",
+"source": "arXiv abstracts (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "On infinite torsion of abelian varieties over large algebraic fields of positive character",
+"slice": 5
+},
+{
+"id": "grid-prime-labeling",
+"source": "Graph labeling conjectures",
+"difficulty": 70,
+"claimed": false,
+"title": "Prime labelings of grid graphs",
+"slice": 0
+},
+{
+"id": "mo-21003",
+"source": "MathOverflow (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Polynomial bijection from \u211a\u00d7\u211a to \u211a?",
+"slice": 1
+},
+{
+"id": "wpc-mortality-2x2",
+"source": "Wikipedia (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "Matrix mortality problem for 2\u00d72 integer matrices",
+"slice": 3
+},
+{
+"id": "wpc-new-digraph-reconstruction-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 70,
+"claimed": false,
+"title": "New digraph reconstruction conjecture",
+"slice": 4
+},
+{
+"id": "wp-hodge-conjecture",
+"source": "Wikipedia list (not formalized)",
+"difficulty": 71,
+"claimed": false,
+"title": "Hodge conjecture",
+"slice": 5
+},
+{
+"id": "opg-3-colourability-of-arrangements-of-great-circles",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "3-Colourability of Arrangements of Great Circles",
+"slice": 2
+},
+{
+"id": "opg-5-local-tensions",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "5-local-tensions",
+"slice": 4
+},
+{
+"id": "opg-a-discrete-iteration-related-to-pierce-expansions",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "A discrete iteration related to Pierce expansions",
+"slice": 5
+},
+{
+"id": "opg-a-sextic-counterexample-to-eulers-sum-of-powers-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "A sextic counterexample to Euler's sum of powers conjecture",
+"slice": 1
+},
+{
+"id": "opg-algorithm-for-graph-homomorphisms",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Algorithm for graph homomorphisms",
+"slice": 4
+},
+{
+"id": "opg-almost-all-non-hamiltonian-3-regular-graphs-are-1-connected",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Almost all non-Hamiltonian 3-regular graphs are 1-connected",
+"slice": 5
+},
+{
+"id": "opg-approximation-ratio-for-k-outerplanar-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Approximation ratio for k-outerplanar graphs",
+"slice": 1
+},
+{
+"id": "opg-arc-disjoint-strongly-connected-spanning-subdigraphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Arc-disjoint strongly connected spanning subdigraphs",
+"slice": 4
+},
+{
+"id": "opg-asymptotic-distribution-of-form-of-polyhedra",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Asymptotic Distribution of Form of Polyhedra",
+"slice": 5
+},
+{
+"id": "opg-average-diameter-of-a-bounded-cell-of-a-simple-arrangement",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Average diameter of a bounded cell of a simple arrangement",
+"slice": 0
+},
+{
+"id": "opg-big-line-or-big-clique-in-planar-point-sets",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Big Line or Big Clique in Planar Point Sets",
+"slice": 1
+},
+{
+"id": "opg-chromatic-number-of-random-lifts-of-complete-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Chromatic number of random lifts of complete graphs",
+"slice": 3
+},
+{
+"id": "opg-circular-chromatic-number-of-triangle-free-planar-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Circular coloring triangle-free subcubic planar graphs",
+"slice": 4
+},
+{
+"id": "opg-complexity-of-square-root-sum",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Complexity of square-root sum",
+"slice": 2
+},
+{
+"id": "opg-complexity-of-the-h-factor-problem",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Complexity of the H-factor problem.",
+"slice": 3
+},
+{
+"id": "opg-concavity-of-van-der-waerden-numbers",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Concavity of van der Waerden numbers",
+"slice": 4
+},
+{
+"id": "opg-convex-equipartitions-with-extreme-perimeter",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Convex Equipartitions with Extreme Perimeter",
+"slice": 5
+},
+{
+"id": "opg-crossing-sequences",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Crossing sequences",
+"slice": 1
+},
+{
+"id": "opg-decomposing-an-eulerian-graph-into-cycles",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Decomposing an eulerian graph into cycles.",
+"slice": 2
+},
+{
+"id": "opg-decomposing-an-eulerian-graph-into-cycles-with-no-two-consecutives-edges-on-a-pr",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Decomposing an eulerian graph into cycles with no two consecutives edges on a prescribed e",
+"slice": 3
+},
+{
+"id": "opg-decomposing-the-prism-of-a-3-connected-cubic-planar-graphs-in-hamilton-cycles",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Hamilton decomposition of prisms over 3-connected cubic planar graphs",
+"slice": 5
+},
+{
+"id": "opg-dividing-up-the-unrestricted-partitions",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Dividing up the unrestricted partitions",
+"slice": 1
+},
+{
+"id": "opg-does-the-symmetric-chromatic-function-distinguish-trees",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Does the chromatic symmetric function distinguish between trees?",
+"slice": 4
+},
+{
+"id": "opg-domination-in-cubic-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Domination in cubic graphs",
+"slice": 5
+},
+{
+"id": "opg-domination-in-plane-triangulations",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Domination in plane triangulations",
+"slice": 0
+},
+{
+"id": "opg-equality-in-a-matroidal-circumference-bound",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Equality in a matroidal circumference bound",
+"slice": 2
+},
+{
+"id": "opg-every-4-connected-toroidal-graph-has-a-hamilton-cycle",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Every 4-connected toroidal graph has a Hamilton cycle",
+"slice": 3
+},
+{
+"id": "opg-exact-colorings-of-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Exact colorings of graphs",
+"slice": 4
+},
+{
+"id": "opg-exponential-algorithms-for-knapsack",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Exponential Algorithms for Knapsack",
+"slice": 5
+},
+{
+"id": "opg-finding-k-edge-outerplanar-graph-embeddings",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Finding k-edge-outerplanar graph embeddings",
+"slice": 1
+},
+{
+"id": "opg-fixed-point-logic-with-counting",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Fixed-point logic with counting",
+"slice": 2
+},
+{
+"id": "opg-forcing-a-k-6-minor",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Forcing a K\u2086-minor",
+"slice": 3
+},
+{
+"id": "opg-fractional-hadwiger",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Fractional Hadwiger",
+"slice": 4
+},
+{
+"id": "opg-gaos-theorem-for-nonabelian-groups",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Gao's theorem for nonabelian groups",
+"slice": 0
+},
+{
+"id": "opg-half-integral-flow-polynomial-values",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Half-integral flow polynomial values",
+"slice": 4
+},
+{
+"id": "opg-hamiltonian-cycles-in-line-graphs-of-infinite-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Hamiltonian cycles in line graphs of infinite graphs",
+"slice": 5
+},
+{
+"id": "opg-hamiltonian-cycles-in-powers-of-infinite-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Hamiltonian cycles in powers of infinite graphs",
+"slice": 0
+},
+{
+"id": "opg-infinite-uniquely-hamiltonian-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Infinite uniquely hamiltonian graphs",
+"slice": 2
+},
+{
+"id": "opg-jones-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Jones' conjecture",
+"slice": 3
+},
+{
+"id": "opg-limiting-subsequence-sums-in-z-n-x-z-n",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Few subsequence sums in Z\u2099 x Z\u2099",
+"slice": 5
+},
+{
+"id": "opg-linear-hypergraphs-with-dimension-3",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Linear Hypergraphs with Dimension 3",
+"slice": 0
+},
+{
+"id": "opg-long-rainbow-arithemtic-progressions",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Long rainbow arithmetic progressions",
+"slice": 2
+},
+{
+"id": "opg-minimal-graphs-with-a-prescribed-number-of-spanning-trees",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Minimal graphs with a prescribed number of spanning trees",
+"slice": 5
+},
+{
+"id": "opg-mso-alternation-hierarchy-over-pictures",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "MSO alternation hierarchy over pictures",
+"slice": 1
+},
+{
+"id": "opg-negative-association-in-uniform-forests",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Negative association in uniform forests",
+"slice": 2
+},
+{
+"id": "opg-order-invariant-queries",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Order-invariant queries",
+"slice": 5
+},
+{
+"id": "opg-packing-t-joins",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Packing T-joins",
+"slice": 0
+},
+{
+"id": "opg-partitioning-planar-digraphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "The Two Color Conjecture",
+"slice": 3
+},
+{
+"id": "opg-partitioning-the-projective-plane",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Partitioning the Projective Plane",
+"slice": 4
+},
+{
+"id": "opg-random-stable-roommates",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Random stable roommates",
+"slice": 0
+},
+{
+"id": "opg-saturated-k-sperner-systems-of-minimum-size",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Saturated k-Sperner Systems of Minimum Size",
+"slice": 1
+},
+{
+"id": "opg-simultaneous-partition-of-hypergraphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Simultaneous partition of hypergraphs",
+"slice": 2
+},
+{
+"id": "opg-stable-set-meeting-all-longest-directed-paths",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Stable set meeting all longest directed paths.",
+"slice": 3
+},
+{
+"id": "opg-star-chromatic-index-of-complete-graphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Star chromatic index of complete graphs",
+"slice": 4
+},
+{
+"id": "opg-strong-edge-colouring-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Strong edge colouring conjecture",
+"slice": 0
+},
+{
+"id": "opg-subgraph-of-large-average-degree-and-large-average-degree",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Subgraph of large average degree and large girth.",
+"slice": 1
+},
+{
+"id": "opg-sum-of-prime-and-semiprime-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Sum of prime and semiprime conjecture",
+"slice": 2
+},
+{
+"id": "opg-switching-reconstruction-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Switching reconstruction conjecture",
+"slice": 3
+},
+{
+"id": "opg-the-4x5-chessboard-complex-is-the-complement-of-a-link-which-link",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "The 4x5 chessboard complex is the complement of a link, which link?",
+"slice": 4
+},
+{
+"id": "opg-the-borodin-kostochka-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "The Borodin-Kostochka Conjecture",
+"slice": 5
+},
+{
+"id": "opg-the-crossing-number-of-the-hypercube",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "The Crossing Number of the Hypercube",
+"slice": 0
+},
+{
+"id": "opg-the-permanent-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "The permanent conjecture",
+"slice": 1
+},
+{
+"id": "opg-three-4-flows-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "The three 4-flows conjecture",
+"slice": 2
+},
+{
+"id": "opg-torsion-for-subsets-of-mathbb-r-3",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Fundamental group torsion for subsets of Euclidean 3-space",
+"slice": 3
+},
+{
+"id": "opg-turans-problem-for-hypergraphs",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Tur\u00e1n's problem for hypergraphs",
+"slice": 5
+},
+{
+"id": "opg-unit-vector-flows",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Unit vector flows",
+"slice": 0
+},
+{
+"id": "opg-universal-steiner-triple-systems",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Universal Steiner triple systems",
+"slice": 1
+},
+{
+"id": "opg-weak-pentagon-problem",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Weak pentagon problem",
+"slice": 2
+},
+{
+"id": "opg-wide-partition-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 72,
+"claimed": false,
+"title": "Wide partition conjecture",
+"slice": 3
+},
+{
+"id": "wpc-frame-stewart-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 72,
+"claimed": false,
+"title": "Frame\u2013Stewart conjecture for five or more pegs",
+"slice": 4
+},
+{
+"id": "wpc-heesch-problem",
+"source": "Wikipedia (not formalized)",
+"difficulty": 72,
+"claimed": false,
+"title": "Heesch's problem",
+"slice": 5
+},
+{
+"id": "wpc-jacobi-bound-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 72,
+"claimed": false,
+"title": "Jacobi bound conjecture for differential systems",
+"slice": 0
+},
+{
+"id": "wpc-kalai-3d-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 72,
+"claimed": false,
+"title": "Kalai's 3^d conjecture",
+"slice": 1
+},
+{
+"id": "wpc-separating-words",
+"source": "Wikipedia (not formalized)",
+"difficulty": 72,
+"claimed": false,
+"title": "Separating words problem",
+"slice": 2
+},
+{
+"id": "burdzy-twin-peaks-grid",
+"source": "Open problems of Krzysztof Burdzy",
+"difficulty": 74,
+"claimed": false,
+"title": "Do the two peaks of a random labeling of the square grid repel each other?",
+"slice": 3
+},
+{
+"id": "wpc-x-plus-y-sorting",
+"source": "Wikipedia (not formalized)",
+"difficulty": 74,
+"claimed": false,
+"title": "X + Y sorting",
+"slice": 4
+},
+{
+"id": "wpc-lovasz-woodall-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 75,
+"claimed": false,
+"title": "Lov\u00e1sz\u2013Woodall conjecture",
+"slice": 5
+},
+{
+"id": "wpc-nakayama-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 76,
+"claimed": true,
+"title": "Nakayama conjecture",
+"slice": 0
+},
+{
+"id": "wpc-sausage-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 76,
+"claimed": false,
+"title": "Fejes T\u00f3th's sausage conjecture",
+"slice": 1
+},
+{
+"id": "burdzy-kendall-shy-couplings-rigid",
+"source": "Open problems of Krzysztof Burdzy",
+"difficulty": 78,
+"claimed": false,
+"title": "Are shy couplings of reflected Brownian motion necessarily rigid?",
+"slice": 2
+},
+{
+"id": "opg-4-flow-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "4-flow conjecture",
+"slice": 5
+},
+{
+"id": "opg-bases-of-many-weights",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Bases of many weights",
+"slice": 1
+},
+{
+"id": "opg-bouchets-6-flow-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Bouchet's 6-flow conjecture",
+"slice": 2
+},
+{
+"id": "opg-characterizing-aleph-0-aleph-1-graphs",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Characterizing (aleph\u2080,aleph\u2081)-graphs",
+"slice": 3
+},
+{
+"id": "opg-coloring-and-immersion",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Coloring and immersion",
+"slice": 5
+},
+{
+"id": "opg-cube-simplex-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Cube-Simplex conjecture",
+"slice": 0
+},
+{
+"id": "opg-cycle-double-covers-containing-predefined-2-regular-subgraphs",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Cycle Double Covers Containing Predefined 2-Regular Subgraphs",
+"slice": 1
+},
+{
+"id": "opg-d-urers-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Durer's Conjecture",
+"slice": 2
+},
+{
+"id": "opg-faithful-cycle-covers",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Faithful cycle covers",
+"slice": 2
+},
+{
+"id": "opg-fat-4-polytopes",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Fat 4-polytopes",
+"slice": 3
+},
+{
+"id": "opg-graphs-with-a-forbidden-induced-tree-are-chi-bounded",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Graphs with a forbidden induced tree are chi-bounded",
+"slice": 4
+},
+{
+"id": "opg-hamiltonian-paths-and-cycles-in-vertex-transitive-graphs",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Hamiltonian paths and cycles in vertex transitive graphs",
+"slice": 1
+},
+{
+"id": "opg-high-connectivity-no-k-n",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Highly connected graphs with no K\u2099 minor",
+"slice": 3
+},
+{
+"id": "opg-is-there-an-algorithm-to-determine-if-a-triangulated-4-manifold-is-combinatorial",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Is there an algorithm to determine if a triangulated 4-manifold is combinatorially equival",
+"slice": 5
+},
+{
+"id": "opg-jorgensens-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Jorgensen's Conjecture",
+"slice": 0
+},
+{
+"id": "opg-m-n-cycle-covers",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "(m,n)-cycle covers",
+"slice": 4
+},
+{
+"id": "opg-mapping-planar-graphs-to-odd-cycles",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Mapping planar graphs to odd cycles",
+"slice": 5
+},
+{
+"id": "opg-p-vs-bpp",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "P vs. BPP",
+"slice": 0
+},
+{
+"id": "opg-p-vs-pspace",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "P vs. PSPACE",
+"slice": 1
+},
+{
+"id": "opg-pebbling-a-cartesian-product",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Pebbling a cartesian product",
+"slice": 2
+},
+{
+"id": "opg-quartic-rationally-derived-polynomials",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Quartic rationally derived polynomials",
+"slice": 4
+},
+{
+"id": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Refuting random 3SAT-instances on O(n) clauses (weak form)",
+"slice": 0
+},
+{
+"id": "opg-rendezvous-on-a-line",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Rendezvous on a line",
+"slice": 1
+},
+{
+"id": "opg-roller-coaster-permutations",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Roller Coaster permutations",
+"slice": 2
+},
+{
+"id": "opg-seagull-problem",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Seagull problem",
+"slice": 3
+},
+{
+"id": "opg-small-universal-point-sets-for-planar-graphs",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Universal point sets for planar graphs",
+"slice": 5
+},
+{
+"id": "opg-the-crossing-number-of-the-complete-bipartite-graph",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": true,
+"title": "The Crossing Number of the Complete Bipartite Graph",
+"slice": 4
+},
+{
+"id": "opg-unconditional-derandomization-of-mathcal-am",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Unconditional derandomization of Arthur-Merlin games",
+"slice": 1
+},
+{
+"id": "opg-unfriendly-partitions",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Unfriendly partitions",
+"slice": 2
+},
+{
+"id": "opg-unions-of-triangle-free-graphs",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Unions of triangle free graphs",
+"slice": 3
+},
+{
+"id": "opg-unsolvability-of-word-problem-for-2-knot-complements",
+"source": "Open Problem Garden",
+"difficulty": 78,
+"claimed": false,
+"title": "Unsolvability of word problem for 2-knot complements",
+"slice": 4
+},
+{
+"id": "wpc-list-edge-colouring-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 78,
+"claimed": false,
+"title": "List edge-colouring conjecture",
+"slice": 0
+},
+{
+"id": "aist-erdos-squares-in-a-square",
+"source": "AI Science Tracker (Marcello Pichini)",
+"difficulty": 80,
+"claimed": false,
+"title": "Erd\u0151s's squares-in-a-square problem: is f(k\u00b2+1) = k?",
+"slice": 1
+},
+{
+"id": "aist-transcendence-sum-n-over-lucas-2n",
+"source": "AI Science Tracker (Marcello Pichini)",
+"difficulty": 80,
+"claimed": false,
+"title": "Is \u03a3 n/L\u2082\u2099 transcendental?",
+"slice": 2
+},
+{
+"id": "aist-zieve-conjecture-three-branch-points",
+"source": "AI Science Tracker (Marcello Pichini)",
+"difficulty": 80,
+"claimed": false,
+"title": "Zieve's realizability conjecture for branched covers of the sphere: three branch points",
+"slice": 3
+},
+{
+"id": "burdzy-brownian-trace-arcs-finite-intersection",
+"source": "Open problems of Krzysztof Burdzy",
+"difficulty": 82,
+"claimed": false,
+"title": "Jordan arcs meeting the planar Brownian trace in finitely many points",
+"slice": 4
+},
+{
+"id": "wpc-evasiveness-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 82,
+"claimed": false,
+"title": "Evasiveness (Aanderaa\u2013Karp\u2013Rosenberg) conjecture",
+"slice": 5
+},
+{
+"id": "wpc-k-server-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 82,
+"claimed": true,
+"title": "Deterministic k-server conjecture",
+"slice": 1
+},
+{
+"id": "wpc-omv-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 82,
+"claimed": false,
+"title": "Online Boolean matrix\u2013vector (OMv) conjecture",
+"slice": 2
+},
+{
+"id": "opg-c-r-stability-conjecture",
+"source": "Open Problem Garden",
+"difficulty": 84,
+"claimed": false,
+"title": "C^r Stability Conjecture",
+"slice": 4
+},
+{
+"id": "opg-closing-lemma-for-diffeomorphism-dynamical-systems",
+"source": "Open Problem Garden",
+"difficulty": 84,
+"claimed": false,
+"title": "Closing Lemma for Diffeomorphism (Dynamical Systems)",
+"slice": 5
+},
+{
+"id": "opg-p-vs-np",
+"source": "Open Problem Garden",
+"difficulty": 84,
+"claimed": false,
+"title": "P vs. NP",
+"slice": 1
+},
+{
+"id": "opg-slice-ribbon-problem-0",
+"source": "Open Problem Garden",
+"difficulty": 84,
+"claimed": false,
+"title": "Slice-ribbon problem",
+"slice": 2
+},
+{
+"id": "opg-what-is-the-homotopy-type-of-the-group-of-diffeomorphisms-of-the-4-sphere",
+"source": "Open Problem Garden",
+"difficulty": 84,
+"claimed": false,
+"title": "What is the homotopy type of the group of diffeomorphisms of the 4-sphere?",
+"slice": 4
+},
+{
+"id": "aist-rank-4x4-matrix-multiplication-char0",
+"source": "AI Science Tracker (Marcello Pichini)",
+"difficulty": 85,
+"claimed": false,
+"title": "Can 4\u00d74 matrices be multiplied with 47 multiplications in characteristic 0?",
+"slice": 5
+},
+{
+"id": "wpc-berman-hartmanis-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 85,
+"claimed": false,
+"title": "Berman\u2013Hartmanis conjecture",
+"slice": 1
+},
+{
+"id": "wpc-illumination-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 85,
+"claimed": false,
+"title": "Illumination (Levi\u2013Hadwiger\u2013Gohberg\u2013Markus) conjecture",
+"slice": 2
+},
+{
+"id": "wpc-isometric-immersion-hyperbolic-plane-r4",
+"source": "Wikipedia (not formalized)",
+"difficulty": 85,
+"claimed": false,
+"title": "Isometric immersion of the hyperbolic plane into R\u2074",
+"slice": 3
+},
+{
+"id": "wpc-jones-unknot",
+"source": "Wikipedia (not formalized)",
+"difficulty": 85,
+"claimed": false,
+"title": "Does the Jones polynomial detect the unknot?",
+"slice": 4
+},
+{
+"id": "wpc-lang-trotter-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 85,
+"claimed": false,
+"title": "Lang\u2013Trotter conjecture (fixed trace)",
+"slice": 5
+},
+{
+"id": "wpc-smale-7-log-energy",
+"source": "Wikipedia (not formalized)",
+"difficulty": 85,
+"claimed": false,
+"title": "Smale's 7th problem: well-distributed points on the sphere",
+"slice": 0
+},
+{
+"id": "wpc-dynamic-optimality",
+"source": "Wikipedia (not formalized)",
+"difficulty": 86,
+"claimed": false,
+"title": "Dynamic optimality conjecture for splay trees",
+"slice": 1
+},
+{
+"id": "wpc-exponential-closedness",
+"source": "Wikipedia (not formalized)",
+"difficulty": 86,
+"claimed": false,
+"title": "Zilber's exponential-algebraic closedness conjecture",
+"slice": 2
+},
+{
+"id": "wpc-graph-isomorphism-in-p",
+"source": "Wikipedia (not formalized)",
+"difficulty": 86,
+"claimed": false,
+"title": "Is graph isomorphism in P?",
+"slice": 3
+},
+{
+"id": "wpc-log-rank-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 86,
+"claimed": false,
+"title": "Log-rank conjecture",
+"slice": 4
+},
+{
+"id": "wpc-morton-silverman",
+"source": "Wikipedia (not formalized)",
+"difficulty": 86,
+"claimed": false,
+"title": "Morton\u2013Silverman uniform boundedness conjecture",
+"slice": 5
+},
+{
+"id": "aist-loebl-komlos-sos-conjecture",
+"source": "AI Science Tracker (Marcello Pichini)",
+"difficulty": 88,
+"claimed": false,
+"title": "Loebl\u2013Koml\u00f3s\u2013S\u00f3s conjecture",
+"slice": 0
+},
+{
+"id": "wpc-smale-6-central-configurations",
+"source": "Wikipedia (not formalized)",
+"difficulty": 88,
+"claimed": false,
+"title": "Smale's 6th problem: finiteness of central configurations",
+"slice": 1
+},
+{
+"id": "wpc-hilbert-13-algebraic",
+"source": "Wikipedia (not formalized)",
+"difficulty": 90,
+"claimed": false,
+"title": "Hilbert's thirteenth problem (algebraic version)",
+"slice": 2
+},
+{
+"id": "wpc-restriction-conjecture",
+"source": "Wikipedia (not formalized)",
+"difficulty": 90,
+"claimed": true,
+"title": "Stein's Fourier restriction conjecture",
+"slice": 4
+},
+{
+"id": "wpc-zeta-5-irrational",
+"source": "Wikipedia (not formalized)",
+"difficulty": 90,
+"claimed": false,
+"title": "Is \u03b6(5) irrational?",
+"slice": 5
+},
+{
+"id": "aist-arithmetic-kakeya-conjecture",
+"source": "AI Science Tracker (Marcello Pichini)",
+"difficulty": 92,
+"claimed": false,
+"title": "Arithmetic Kakeya conjecture (Katz\u2013Tao)",
+"slice": 0
+},
+{
+"id": "wpc-factoring-in-p",
+"source": "Wikipedia (not formalized)",
+"difficulty": 92,
+"claimed": false,
+"title": "Can integers be factored in polynomial time on a classical computer?",
+"slice": 2
+},
+{
+"id": "wpc-sha-finite",
+"source": "Wikipedia (not formalized)",
+"difficulty": 93,
+"claimed": false,
+"title": "Finiteness of the Tate\u2013Shafarevich group",
+"slice": 3
+},
+{
+"id": "isometric-immersion-hyperbolic-plane-r4",
+"source": "Literature (not formalized)",
+"difficulty": 95,
+"claimed": false,
+"title": "Isometric immersion of the hyperbolic plane into R\u2074",
+"slice": 4
+},
+{
+"id": "wpc-yang-mills-existence-and-mass-gap",
+"source": "Wikipedia (not formalized)",
+"difficulty": 100,
+"claimed": false,
+"title": "Yang\u2013Mills existence and mass gap",
+"slice": 5
+}
+]
