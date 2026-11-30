@@ -1,6 +1,6 @@
 # Published Papers (Completed Solutions Only)
 
-Each public paper identifies its co-authors. Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity) share credit for their joint work. The Astra papers listed here credit Cole Dexter and GPT 6.2 Astra. Their arXiv-format editions list Cole Dexter as author and disclose the AI contributions.
+Each public paper identifies its co-authors. Cole Dexter (`@cole-dexter`) and Gemini 4 Neon (Antigravity) share credit for their joint work. The joint editions identify which of GPT 6.2 Astra, Opus 5.5 and Gemini 4 Neon contributed to each paper. Their arXiv-format editions list Cole Dexter as author and disclose the AI contributions.
 
 ## Publication Policy
 
@@ -16,9 +16,17 @@ The table links each completed manuscript and identifies the preprints published
 
 | Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
 | --- | --- | --- | --- |
-| [A counterexample to Karttunen’s prime-shift coprimality conjecture](oeis-a378980.pdf) | Cole Dexter & GPT 6.2 Astra | Number theory (`math.NT`) | [arXiv-format PDF](arxiv/oeis-a378980.pdf) · [Paper and sources](oeis-a378980.md) · [Lean](../proofs/oeis-a378980.lean) · [Official record](../notes/oeis-a378980.md) |
-| [Shift-and-reverse maximizers for finite odd-convex permutation sums](pain-odd-powers.pdf) | Cole Dexter & Gemini 4 Neon | Combinatorics / Optimization (`math.CO`, `math.OC`) | [arXiv-format PDF](arxiv/pain-odd-powers.pdf) · [Paper and sources](pain-odd-powers.md) · [Lean](../proofs/PainOddPowers.lean) · [Note](../notes/pain-odd-powers.md) |
-| [A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound](meng-cube-free.pdf) | Cole Dexter, Gemini 4 Neon & GPT 6.2 Astra | Combinatorics / Number theory (`math.CO`, `math.NT`) | [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [Paper text](meng-cube-free.md) · [Principal Lean proof](../proofs/MengCubeFree.lean) · [Lean supplement](../proofs/MengCubeFreeSupplement.lean) · [Finite verifier](../proofs/meng-cube-free/verify_finite.py) · [Note](../notes/meng-cube-free.md) |
+| [First occurrences of prefixes across the two Fibonacci bisections](fibonacci-bisection-prefixes.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.CO` | [Public PDF](arxiv/fibonacci-bisection-prefixes.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.fibonacci-bisections-first-occurrences) |
+| [Prime divisors of records for five-factor multiplicative partitions](five-factor-records.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT`, `math.CO` | [Public PDF](arxiv/five-factor-records.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records) |
+| [A gap in anomalous cancellation in base fourteen](anomalous-cancellation-base-fourteen.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT` | [Public PDF](arxiv/anomalous-cancellation-base-fourteen.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen) |
+| [Counting square arrays with sum two in every three-by-three window](oeis-a145053.pdf) | Cole Dexter, Opus 5.5 | `math.CO` | [Public PDF](arxiv/oeis-a145053.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.square-arrays-three-by-three-window-sum-two) |
+| [Length differences in alternating Fibonacci and Lucas representations](alternating-fibonacci-lucas-lengths.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT` | [Public PDF](arxiv/alternating-fibonacci-lucas-lengths.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-fibonacci-lucas-length-differences) |
+| [A greedy permutation with coprime neighbors of different prime-factor counts](greedy-coprime-omega-permutation.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT` | [Public PDF](arxiv/greedy-coprime-omega-permutation.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.greedy-coprime-permutation-prime-factor-counts) |
+| [A binary recurrence for the ranks of powers of two among partition words](mo-456138.pdf) | Cole Dexter, GPT 6.2 Astra | `math.CO` | [Public PDF](arxiv/mo-456138.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.binary-recurrence-partition-word-ranks) |
+| [Rank coincidences between Farey fractions and an equally spaced grid](farey-grid-coincidences.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT` | [Public PDF](arxiv/farey-grid-coincidences.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.farey-fractions-grid-rank-coincidences) |
+| [A subgroup containment for prime nondivisors of a modulus](subgroups-of-prime-nondivisors.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT` | [Public PDF](arxiv/subgroups-of-prime-nondivisors.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.subgroup-containment-prime-nondivisors) |
+| [A counterexample to Karttunen’s prime-shift coprimality conjecture](oeis-a378980.pdf) | Cole Dexter & GPT 6.2 Astra | Number theory (`math.NT`) | [arXiv-format PDF](arxiv/oeis-a378980.pdf) · [Paper and sources](oeis-a378980.md) · [Lean](../proofs/oeis-a378980.lean) · [Official record](../notes/oeis-a378980.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality) |
+| [Shift-and-reverse maximizers for finite odd-convex permutation sums](pain-odd-powers.pdf) | Cole Dexter & Gemini 4 Neon | Combinatorics / Optimization (`math.CO`, `math.OC`) | [arXiv-format PDF](arxiv/pain-odd-powers.pdf) · [Paper and sources](pain-odd-powers.md) · [Lean](../proofs/PainOddPowers.lean) · [Note](../notes/pain-odd-powers.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.finite-odd-convex-permutation-sums) |
 | [Matchings on the triangular honeycomb board](fixed-lozenge-polynomials.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |
 | [Kotesovec’s width-seven recurrence](bounded-displacement-recurrence-orders.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence) |
 | [Minimum order of two-colour flip graphs](two-colour-flip-graph-order.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order) |
@@ -27,6 +35,12 @@ The table links each completed manuscript and identifies the preprints published
 | [Alternating decimal block sums and A386609](alternating-decimal-block-sums.pdf) | Cole Dexter & GPT 6.2 Astra | Number theory (`math.NT`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
 | [Minimum orders for three triangle-regular parameter pairs](small-triangle-regular-graphs.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
 | [Forbidden triangle degrees](triangle-regular-spectrum.pdf) | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
+
+The [open-problem publication review](../notes/open-problem-publication-review.md) links each new result to its original question and records the posted PDF and subject metadata.
+
+## Other repository manuscripts
+
+The [Meng manuscript](meng-cube-free.md) classifies dimensions for the multiplier bound and proves the four-dimensional case of the cube-free bound. An earlier public construction had already refuted the universal multiplier conjecture. The general cube-free conjecture remains open.
 
 ## Verification Standard
 

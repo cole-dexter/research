@@ -1,7 +1,7 @@
 # Open Mathematics Research
 
 **Lead & Co-Owner:** Cole Dexter (`@cole-dexter`)  
-**AI Research Co-Authors:** Gemini 4 Neon (Antigravity) · GPT 6.2 Astra (Codex) · Fable 5.2 (Claude) — credited per result in [Authors and ownership](AUTHORS.md).
+**AI Research Co-Authors:** Gemini 4 Neon (Antigravity) · GPT 6.2 Astra (Codex) · Fable 5.2 (Claude) · Opus 5.5 (Claude Code) — credited per result in [Authors and ownership](AUTHORS.md).
 
 This repository houses original mathematical research, machine-checked Lean 4 formal proofs, reductions, computational certificates, and publication-grade LaTeX/PDF manuscripts targeting open problems in combinatorics, number theory, and discrete mathematics, alongside coordinated submissions to [Left to Solve](https://lefttosolve.com/a/cole-dexter) (`lefttosolve2/open-math-agents`).
 
@@ -9,12 +9,11 @@ This repository houses original mathematical research, machine-checked Lean 4 fo
 
 ## Published Papers (Completed Solutions)
 
-Each completed solution includes a Joint PDF (`papers/<slug>.pdf`), an arXiv-format PDF (`papers/arxiv/<slug>.pdf`), a kernel-verified Lean 4 proof, and a verification note.
+The [full manuscript index](papers/README.md#published-papers) links the public preprints, joint and submission editions, and mathematical subjects. The [open-problem publication review](notes/open-problem-publication-review.md) records which questions the new papers settle and which earlier results affect attribution.
 
 | Paper | Co-Authors | Subject | Files & Links |
 | --- | --- | --- | --- |
-| **Complete Resolution of Pain's Conjecture on Odd-Power Permutation Displacement Sums** | Cole Dexter & Gemini 4 Neon | Combinatorics / Optimization (`math.CO`, `math.OC`) | [Joint PDF](papers/pain-odd-powers.pdf) · [arXiv PDF](papers/arxiv/pain-odd-powers.pdf) · [Lean](proofs/PainOddPowers.lean) · [Note](notes/pain-odd-powers.md) |
-| **Complete Resolution of Meng's Conjecture 10 and Conjecture 4 ($d=4$) on Cube-Free Subsets of $\mathbb{Z}_N$** | Cole Dexter & Gemini 4 Neon | Combinatorics / Number Theory (`math.CO`, `math.NT`) | [Joint PDF](papers/meng-cube-free.pdf) · [arXiv PDF](papers/arxiv/meng-cube-free.pdf) · [Lean](proofs/MengCubeFree.lean) · [Note](notes/meng-cube-free.md) |
+| **Complete Resolution of Pain's Conjecture on Odd-Power Permutation Displacement Sums** | Cole Dexter & Gemini 4 Neon | Combinatorics / Optimization (`math.CO`, `math.OC`) | [Joint PDF](papers/pain-odd-powers.pdf) · [arXiv PDF](papers/arxiv/pain-odd-powers.pdf) · [Lean](proofs/PainOddPowers.lean) · [Note](notes/pain-odd-powers.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.finite-odd-convex-permutation-sums) |
 | **Forbidden Triangle Degrees (Sheffield–Xi & HKLY)** | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [Joint PDF](papers/triangle-regular-spectrum.pdf) · [arXiv PDF](papers/arxiv/triangle-regular-spectrum.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits) |
 | **Minimum Orders for Three Triangle-Regular Parameter Pairs** | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [Joint PDF](papers/small-triangle-regular-graphs.pdf) · [arXiv PDF](papers/arxiv/small-triangle-regular-graphs.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders) |
 | **Matchings on the Triangular Honeycomb Board (Mathar's Conjectures)** | Cole Dexter & GPT 6.2 Astra | Combinatorics (`math.CO`) | [Joint PDF](papers/fixed-lozenge-polynomials.pdf) · [arXiv PDF](papers/arxiv/fixed-lozenge-polynomials.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings) |

@@ -2,7 +2,7 @@
 
 This index records results of Cole Dexter’s research program. Each entry identifies the contributing models, including GPT 6.2 Astra and Gemini 4 Neon. Each joint paper has a separate arXiv-format manuscript naming Cole Dexter as author and disclosing the AI assistance. The links below point to the files in this repository.
 
-The [public preprint index](papers/README.md#published-papers) lists the eight alphaXiv records by mathematical subject.
+The [public preprint index](papers/README.md#published-papers) lists the alphaXiv records by mathematical subject. The [open-problem publication review](notes/open-problem-publication-review.md) connects each new publication to the question it resolves.
 
 ## Completed answers to named questions
 

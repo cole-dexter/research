@@ -1,0 +1,89 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.70in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A gap in anomalous cancellation in base fourteen}
+\author{Cole Dexter}
+\date{November 29, 2026}
+\subjclass[2020]{11A63, 11D79}
+\keywords{Anomalous cancellation, digit cancellation, integer sequences}
+\hypersetup{pdftitle={A gap in anomalous cancellation in base fourteen},pdfauthor={Cole Dexter},pdfsubject={Number theory (math.NT)},pdfkeywords={Anomalous cancellation, digit cancellation, integer sequences}}
+\begin{document}
+\begin{abstract}
+Saha, Gupta, Dutta and Chatterjee observed that, for equal-length anomalous cancellation in a fixed base, new solutions appeared at every length until saturation. We give a counterexample in base fourteen. Every nontrivial solution on thirteen digits extends a shorter solution, but a new solution occurs on fifteen digits. We prove exhaustiveness at thirteen digits by a divisor calculation and exhibit the fifteen-digit fraction explicitly. A Lean certificate verifies both parts.
+\end{abstract}
+\maketitle
+
+\section{A gap between new solutions}
+In base $B$, split a string of $2k+1$ digits into three consecutive blocks $a,b,c$ of lengths $k,1,k$, respectively. Interpret each block as a nonnegative integer, requiring $B^{k-1}\le a<B^k$, $0\le b<B$ and $0\le c<B^k$. Cancelling the middle digit from the numerator $Ba+b$ and the denominator $bB^k+c$ preserves the value of the fraction precisely when
+\begin{equation}\label{eq:cancel}
+ (Ba+b)c=a(bB^k+c).
+\end{equation}
+We use the convention of Saha, Gupta, Dutta and Chatterjee~\cite{sgdc}. A solution is nontrivial if no two of $a,b,c$ are zero and the digits are not all equal. In a nontrivial solution $b,c>0$, by~\eqref{eq:cancel}. Extending a solution replaces its middle digit $b$ by three copies of $b$. In blocks this sends $(a,b,c)$ to $(Ba+b,b,bB^k+c)$. Direct substitution shows that the longer string satisfies~\eqref{eq:cancel} precisely when the shorter one does.
+
+Saha and coauthors proved that every base eventually reaches a length beyond which all solutions are extensions. In their discussion they asked whether the first length having only extensions already marks this saturation point. Dutta also recorded the conjecture in OEIS A366412~\cite{oeis}.
+
+\begin{theorem}
+In base $14$ every nontrivial solution of length $13$ is an extension, whereas there is a nontrivial solution of length $15$ that is not an extension.
+\end{theorem}
+
+\section{An exhaustive divisor calculation}
+Write $T=14^k$. Equation~\eqref{eq:cancel} becomes $(13a+b)c=abT$. Define $e=bT-13c$. Then
+\[
+ (13a+b)e=b^2T,\qquad
+ c=\frac{bT-e}{13},\qquad a=\frac{b^2T/e-b}{13}.
+\]
+In particular $e$ is a positive divisor of $b^2T$. Since $a\ge T/14$, one only needs the divisors satisfying $e\le b^2T/(13T/14+b)$. Conversely these two quotients recover a solution whenever they are integral and meet the block bounds. For $k=6$, $T=7{,}529{,}536$; the upper bound for $e$ is strictly below $182$ for every $1\le b\le13$, as it is at most $169T/(13T/14+1)<182$.
+
+\begin{center}
+\begin{tabular}{@{}rlcc@{}}
+\toprule
+$b$ & surviving $e$ & $a\bmod14$ & $\lfloor c/14^5\rfloor$\\
+\midrule
+6  & 32           & 6 & 6\\
+9  & 48           & 9 & 9\\
+10 & 49           &10 &10\\
+12 & 64           &12 &12\\
+13 & 26, 52, 91, 104 &13 &13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a complete integer loop for the table, with all blocks expressed in decimal. The repunit test removes strings with all digits equal.
+\begin{verbatim}
+T = 14**6
+for b in range(1, 14):
+    for e in range(1, 182):
+        q, r = divmod(b*b*T, e)
+        a, u = divmod(q-b, 13)
+        c, v = divmod(b*T-e, 13)
+        if r or u or v or not (T//14 <= a < T and 0 < c < T):
+            continue
+        if a == c == b*((T-1)//13):
+            continue
+        print(b, e, a % 14, c // (T//14))
+\end{verbatim}
+In each row the final digit of $a$ and the first digit of $c$ equal $b$. Removing them recovers two five-digit blocks (the right block may start with zero). The extension identity verifies the shorter solution. It is nontrivial: a shorter all-equal string would extend to another all-equal string, and a zero middle digit has already been excluded. Thus the table proves the assertion for $k=6$.
+
+For $k=7$ take
+\[
+ (a,b,c)=(7{,}665{,}284,\ 11,\ 89{,}196{,}032).
+\]
+In base fourteen the blocks are $1037684$, $\mathrm{B}$ and $\mathrm{BBBBBB}2$, with $\mathrm{B}=11$. Substitution in~\eqref{eq:cancel} proves the cancellation. Since $a$ ends in $4$, the three blocks cannot have arisen by repeating the middle digit. This proves the theorem.
+
+\section*{Formal verification and attribution}
+Cole Dexter and Opus 5.5 supplied the formal statement and counterexample~\cite{formal}. The Lean proof checks all candidate pairs for $k=6$ and the witness at $k=7$. Its conclusion negates the no-gap conjecture for composite bases. The proved eventual saturation theorem of Saha and coauthors is compatible with this counterexample.
+
+\section*{Disclosure of AI assistance}
+Opus 5.5, through Claude Code, supplied the formal statement and Lean disproof in Cole Dexter's project. Codex agents using GPT 6.2 Astra checked the definitions and prior work, independently recomputed the two length counts, and prepared and typeset this exposition of the archived result.
+
+\begin{thebibliography}{9}
+\bibitem{sgdc} S. Saha, S. Gupta, S. Dutta and S. Chatterjee, Characterising solutions of anomalous cancellation, \emph{Resonance} \textbf{29} (2024), 51--68. See Proposition~1 and the discussion in \href{https://arxiv.org/abs/2302.00479}{arXiv:2302.00479}.
+\bibitem{oeis} S. Dutta, \href{https://oeis.org/A366412}{A366412}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2023.
+\bibitem{formal} C. Dexter and Opus 5.5, \href{https://github.com/lefttosolve2/open-math-agents/pull/80495}{Formal statement} and \href{https://github.com/cole-dexter/open-math-agents/blob/6b8cce6bddb7d1e27c50c92911baf32a18f212a0/proofs/oeis-a366412.lean}{Lean disproof of the A366412 conjecture}, 2026.
+\end{thebibliography}
+\end{document}

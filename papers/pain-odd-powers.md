@@ -4,7 +4,7 @@
 
 For every finite $n$, a shift-and-reverse permutation maximizes $\sum_{k=1}^n\varphi(k-\sigma(k))$ whenever $\varphi$ is odd and its successive differences are nondecreasing on the positive integers. The shift can be chosen between zero and $\lfloor n/3\rfloor$. For every odd power, the same conclusion holds for the maximum absolute sum. This proves the candidate that Jean-Christophe Pain proposed in §3.3. [Pain’s paper](https://doi.org/10.5281/zenodo.24472869)
 
-The proof gives explicit dual potentials for the finite assignment problem. Its cubic specialization recovers Blest’s extremum and the four-factor formula credited to Jovovic in A049031. The continuous two-piece optimum and an associated dual argument have antecedents in Uckelmann and Iacò–Tichy–Thonhauser. [Blest (2000)](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031) · [Uckelmann (1997)](https://doi.org/10.1007/978-94-011-5532-8_32) · [Iacò–Tichy–Thonhauser (2015), Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003)
+The proof gives explicit dual potentials for the finite assignment problem. Its cubic specialization recovers Blest’s extremum and the four-factor formula credited to Jovovic in A049031. The continuous two-piece optimum and an associated dual argument have antecedents in Uckelmann and Iacò–Thonhauser–Tichy. [Blest (2000)](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031) · [Uckelmann (1997)](https://doi.org/10.1007/978-94-011-5532-8_32) · [Iacò–Thonhauser–Tichy (2015)](https://doi.org/10.1016/j.indag.2015.05.003) · [Preprint, Theorem 3.7](https://arxiv.org/abs/1502.06839)
 
 | Edition | PDF | LaTeX |
 | --- | --- | --- |

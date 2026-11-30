@@ -1,0 +1,70 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.0in,textheight=9.0in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\hypersetup{pdftitle={Prime divisors of records for five-factor multiplicative partitions},
+ pdfauthor={Cole Dexter, Opus 5.5, and GPT 6.2 Astra},pdfsubject={Number theory (math.NT), enumerative combinatorics (math.CO)},
+ pdfkeywords={math.NT, math.CO, A291834, A252665, multiplicative partitions, factorization records}}
+\title[Records for five-factor multiplicative partitions]{Prime divisors of records for five-factor multiplicative partitions}
+\author{Cole Dexter}
+\author{Opus 5.5}
+\author{GPT 6.2 Astra}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 11A51, Secondary 05A17}
+\keywords{Multiplicative partitions, strict records, prime signature, A291834}
+\begin{document}
+\begin{abstract}
+Michael De Vlieger conjectured that every strict record position for the number of unordered factorizations into five positive factors has an initial segment of primes as its support, and that every record after the first is divisible by the square of its least prime factor. We prove both assertions. For any fixed number of factors, a strict record \(m\) satisfies \(p<q^{v_q(m)+1}\) for every prime divisor \(p\) and every other prime \(q\). The proof encodes the exponents of \(p\) and \(q\) in a single exponent while preserving the number of factors.
+\end{abstract}
+\maketitle
+
+For \(r\ge1\), let \(F_r(m)\) count the nondecreasing \(r\)-tuples of positive integers with product \(m\). Padding with ones identifies these tuples with unordered factorizations into at most \(r\) factors greater than one, including the empty factorization of \(1\). Call \(m\) a \emph{strict record} for \(F_r\) if \(F_r(j)<F_r(m)\) for all \(1\le j<m\). For example, \(4\) is a record for \(F_5\) because \(4\) and \(2\cdot2\) are its two factorizations, whereas each smaller integer has one. The next record positions are \(8,12,16,24,36,48\) \cite{records,table}.
+
+In September 2017 De Vlieger posed two conjectures about the prime divisors of the strict record positions for \(F_5\), sequence A291834 \cite{records}. He asked whether a prime at a record can be preceded by a missing prime and whether the least prime of any record greater than one can occur with exponent one. Each question has a negative answer.
+
+\begin{theorem}\label{thm:record}
+Fix \(r\ge2\). If \(m>1\) is a strict record for \(F_r\), the primes dividing \(m\) form an initial segment of the primes, their exponents in increasing prime order are nonincreasing, and \(4\mid m\).
+\end{theorem}
+
+The case \(r=5\) proves Conjectures 1 and 2 in A291834. The ordering of the exponents also gives a uniform version of the entry's fourth observation. Its third observation, about how often the largest prime has exponent one, concerns a separate distribution question.
+
+Canfield, Erd\H{o}s and Pomerance studied records for the unrestricted number of multiplicative partitions \cite{cep}. Sprittulla gives formulas for unordered factorizations with a prescribed number of parts \cite{sprittulla}. Canfield and coauthors also record the classical ordering of prime exponents for unrestricted records in their Section 7. Dependence on the multiset of exponents is also used in the computational entry for \(F_5\) \cite{count}. The proof of divisibility by four uses a second operation that combines two prime exponents.
+
+\begin{lemma}\label{lem:order}
+For distinct primes \(q<p\), every strict record \(m\) for \(F_r\) satisfies \(v_q(m)\ge v_p(m)\).
+\end{lemma}
+\begin{proof}
+Put \(a=v_q(m)\) and \(b=v_p(m)\). Interchanging the primes \(p\) and \(q\) in each factor gives a bijection on multisets of \(r\) factors, from factorizations of \(m\) to factorizations of \(m'=m(q/p)^{b-a}\). Interchanging the primes again gives the inverse. If \(b>a\), then \(m'<m\) and \(F_r(m')=F_r(m)\), contradicting the record property.
+\end{proof}
+
+\begin{lemma}\label{lem:bound}
+Suppose that \(p\mid m\) is prime and \(q\ne p\) is prime. Write \(a=v_q(m)\) and \(b=v_p(m)\). Then
+\[
+ F_r(m)\ \le\ F_r\!\left(\frac{m}{p^b}q^{(a+1)b}\right).
+\]
+In particular \(p<q^{a+1}\) at a strict record.
+\end{lemma}
+\begin{proof}
+Each divisor of \(m\) is uniquely \(d=q^i p^j u\), where \(0\le i\le a\) and \(u\) is coprime to \(pq\). Replace it by \(h(d)=q^{i+(a+1)j}u\). One recovers \(u\) by stripping off the power of \(q\), and recovers \(i,j\) as the remainder and quotient on division of its exponent by \(a+1\). Thus \(h\) is injective on the divisors of \(m\). Applied to all \(r\) factors of any factorization of \(m\), it gives a multiset with product \(m q^{(a+1)b}/p^b\). Each image multiset recovers every factor with its multiplicity, proving the inequality. If \(p>q^{a+1}\), the new argument is strictly smaller than \(m\), which excludes a record. Equality is impossible for distinct primes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:record}]
+Lemma~\ref{lem:order} proves the assertion about the exponents, including the assertion about support when \(v_q(m)=0\). As \(m>1\), the support contains \(2\). Suppose \(v_2(m)=1\). Every exponent is then one by Lemma~\ref{lem:order}, and Lemma~\ref{lem:bound} with \(q=2\) forces every odd prime divisor to be less than \(4\). Hence \(m\) is \(2\) or \(6\). For \(r\ge2\), \(F_r(2)=F_r(1)=1\) and \(F_r(6)=F_r(4)=2\). In the latter equality the two choices on each side are the single factor and the factorization \(2\cdot3\) or \(2\cdot2\), respectively. Neither \(2\) nor \(6\) sets a record.
+\end{proof}
+
+\section*{Verification and contributions}
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/81101}{formal statement} uses the literal ordered-by-size five-tuples of A252665 and strict comparison against every earlier positive integer. The \href{https://github.com/lefttosolve2/open-math-agents/blob/a6887e210657ad18974e7b0ad0fa1b62373dbfb9/proofs/oeis-a291834.lean}{Lean proof} verifies the two conjectures for five factors. Its final declaration \texttt{OMA.solution} replays with Lean 4.33.1 using propositional extensionality, classical choice and quotient soundness. Lemma~\ref{lem:bound} in its general form and the extension to all \(r\ge2\) are proved above.
+
+Cole Dexter led the project. Opus 5.5 running in Claude Code developed the formal statement and the five-factor proof. GPT 6.2 Astra running in Codex checked the sources and the formal result, generalized the exponent argument to fixed \(r\), and drafted and typeset this paper.
+
+\begin{thebibliography}{9}
+\bibitem{records} M. De Vlieger, \emph{First positions of records in A252665}, OEIS A291834, September 3, 2017. \url{https://oeis.org/A291834}.
+\bibitem{table} M. De Vlieger, \emph{Records and first position of records in A252665}, revised August 31, 2017. \url{https://oeis.org/A252665/a252665.txt}.
+\bibitem{count} The OEIS Foundation, \emph{Number of ways to write \(n\) as \(n=abcde\) with \(1\le a\le b\le c\le d\le e\le n\)}, OEIS A252665. \url{https://oeis.org/A252665}.
+\bibitem{cep} E. R. Canfield, P. Erd\H{o}s and C. Pomerance, \emph{On a problem of Oppenheim concerning factorisatio numerorum}, J. Number Theory \textbf{17} (1983), 1--28. \href{https://doi.org/10.1016/0022-314X(83)90002-1}{doi:10.1016/0022-314X(83)90002-1}.
+\bibitem{sprittulla} J. Sprittulla, \emph{Unordered factorizations with \(k\) parts}, J. Integer Seq. \textbf{23} (2020), Article 20.5.6. \url{https://cs.uwaterloo.ca/journals/JIS/VOL23/Sprittulla/sprit4.pdf}.
+\end{thebibliography}
+\end{document}

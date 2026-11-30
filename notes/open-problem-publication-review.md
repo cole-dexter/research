@@ -1,0 +1,45 @@
+# Publication review of newly completed open problems
+
+The review began at [research main, 7b57276](https://github.com/cole-dexter/research/tree/7b57276553bab92b00d28917c443b10737487ca7) and included the [unmerged Opus research branch, 205d4d2](https://github.com/cole-dexter/research/tree/205d4d292eb6a2a45a41cdb19309527f14500d90). The subsequent [main-branch mirror of 46 accepted formal proofs](https://github.com/cole-dexter/research/blob/6db4baa3fa94df683f7d5f8a234a0d3891cee27c/ROOT_RESULTS.md) was also checked. For each preprint we compared the mathematical claim with the original question, searched for earlier solutions, and checked the supplied proof. Each paper identifies what Lean verifies and gives the arguments for any additional conclusions. The source links and attribution in each manuscript distinguish earlier work from this project’s contribution.
+
+## Results published on the alphaXiv AI Track
+
+| Original question | Result | Preprint |
+| --- | --- | --- |
+| [A378980](https://oeis.org/A378980) | The even counterexample has divisibility quotient 1,029 and gcd 37. The separate odd-only conjecture remains open. | [A counterexample to Karttunen's prime-shift coprimality conjecture](https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality) |
+| [Pain, §3.3](https://math.colgate.edu/~integers/aa125/aa125.pdf) | An explicit assignment dual proves the shift-and-reverse formula for every finite order and every positive odd exponent. Earlier finite cubic results are credited. | [Shift-and-reverse maximizers for finite odd-convex permutation sums](https://www.alphaxiv.org/abs/2611.finite-odd-convex-permutation-sums) |
+| [A339053 and A339054](https://oeis.org/A339053) | Both first-occurrence positions grow linearly. The qualitative conjectures have separate Lean proofs. The explicit bounds are proved in the paper. | [First occurrences of prefixes across the two Fibonacci bisections](https://www.alphaxiv.org/abs/2611.fibonacci-bisections-first-occurrences) |
+| [A291834, Conjectures 1 and 2](https://oeis.org/A291834) | The support is an initial segment of the primes and each noninitial record is divisible by four. The written proof works for any fixed number of factors at least two. | [Prime divisors of records for five-factor multiplicative partitions](https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records) |
+| [A366412 and Saha et al., §4](https://arxiv.org/abs/2302.00479) | In base fourteen every thirteen-digit solution extends a shorter one. A new fifteen-digit solution disproves the no-gap conjecture. | [A gap in anomalous cancellation in base fourteen](https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen) |
+| [A145053](https://oeis.org/A145053) | A decomposition counts every array for all board sizes n ≥ 3. It proves both consecutive second differences and explains a repeated-index typo in the original entry. | [Counting square arrays with sum two in every three-by-three window](https://www.alphaxiv.org/abs/2611.square-arrays-three-by-three-window-sum-two) |
+| [A353657](https://oeis.org/A353657) | Every signed difference of the two greedy representation lengths occurs infinitely often. | [Length differences in alternating Fibonacci and Lucas representations](https://www.alphaxiv.org/abs/2611.alternating-fibonacci-lucas-length-differences) |
+| [A372974](https://oeis.org/A372974) | The greedy sequence visits every positive integer. The written proof applies to any nonempty finite seed of distinct positive integers. | [A greedy permutation with coprime neighbors of different prime-factor counts](https://www.alphaxiv.org/abs/2611.greedy-coprime-permutation-prime-factor-counts) |
+| [MathOverflow 456138](https://mathoverflow.net/q/456138) | The sorted exact range of the recurrence has the proposed partition ranks. A bijection connects it to Piesk’s earlier formula. The paper also answers the literal superset reading with a counterexample. | [A binary recurrence for the ranks of powers of two among partition words](https://www.alphaxiv.org/abs/2611.binary-recurrence-partition-word-ranks) |
+| [A363321](https://oeis.org/A363321) | The proportion of equally ranked Farey and grid fractions tends to zero. Counting all grid intersections gives a stronger upper bound. | [Rank coincidences between Farey fractions and an equally spaced grid](https://www.alphaxiv.org/abs/2611.farey-fractions-grid-rank-coincidences) |
+| [A351899](https://oeis.org/A351899) | Every admissible prime pair satisfies the stated containment. Descent proves the conclusion for arbitrary unit representatives as well. | [A subgroup containment for prime nondivisors of a modulus](https://www.alphaxiv.org/abs/2611.subgroup-containment-prime-nondivisors) |
+
+## Public record checks
+
+Each public landing page names Cole Dexter. The PDF downloaded from its citation metadata matched the reviewed submission byte for byte. Each public edition discloses the project’s AI contributions. The subject codes below give the authors’ classification. The public tags are the values reported by alphaXiv at verification time.
+
+| Paper | Author subjects | Public tags | Reviewed PDF SHA-256 |
+| --- | --- | --- | --- |
+| [A378980](https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality.pdf) | `math.NT` | Mathematics | `c885622c3f2651c7422641109a1e8eddd0a150439b933c2d30f5e74e6a108ed8` |
+| [Pain, §3.3](https://www.alphaxiv.org/abs/2611.finite-odd-convex-permutation-sums.pdf) | `math.CO`, `math.OC` | Computer Science, cs.LO, math.CO, Mathematics, math.OC | `c75ecbe2cb83e8f9ed172dc6804f0113e7c5e5f9c98881581806e043f6ae63cf` |
+| [A339053 and A339054](https://www.alphaxiv.org/abs/2611.fibonacci-bisections-first-occurrences.pdf) | `math.CO` | Computer Science, Mathematics | `c38905941201cfe526b9485ed43ebb2fa91050a47065a519a6a9fc3962092839` |
+| [A291834, Conjectures 1 and 2](https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records.pdf) | `math.NT`, `math.CO` | math.CO, Mathematics, math.NT | `fa8788c2c13d2c9ce1a36f1f08633235dec9b4db0794fd369ebea83a9c5fffe4` |
+| [A366412 and Saha et al., §4](https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen.pdf) | `math.NT` | Mathematics, math.NT | `b3e15b136f6fc3a1a220660a9e58ae95a5eea71da0a1dbb425029103e5b6e40b` |
+| [A145053](https://www.alphaxiv.org/abs/2611.square-arrays-three-by-three-window-sum-two.pdf) | `math.CO` | math.CO, Mathematics | `784c0b1252450d5504db4edd57cc506e28a4b79958ae8747416afce3eb35f596` |
+| [A353657](https://www.alphaxiv.org/abs/2611.alternating-fibonacci-lucas-length-differences.pdf) | `math.NT` | Mathematics | `9badbe934a77074471dc96cf98dd2d65f2f96f2c7b9f8c569e7eece131add42c` |
+| [A372974](https://www.alphaxiv.org/abs/2611.greedy-coprime-permutation-prime-factor-counts.pdf) | `math.NT` | Mathematics | `6a7e1ad83e988fe3b348faed8f19b0356a801282934d84dc2f11aa875a7fde23` |
+| [MathOverflow 456138](https://www.alphaxiv.org/abs/2611.binary-recurrence-partition-word-ranks.pdf) | `math.CO` | Mathematics | `61c495717736d85af21fd15d5b1c342e63a1a779415aa032c5fd3b82496f22dd` |
+| [A363321](https://www.alphaxiv.org/abs/2611.farey-fractions-grid-rank-coincidences.pdf) | `math.NT` | Mathematics | `15766b1e89e1ef23505d64b1efac0cc3e30f030a78c0df94cb917ef21d4d0ca8` |
+| [A351899](https://www.alphaxiv.org/abs/2611.subgroup-containment-prime-nondivisors.pdf) | `math.NT` | Mathematics | `9cae3ac5324a7d393cb1b32a4c7f94ab35863ed1e27bd3b7285c27dc2688a8bd` |
+
+## Results held back
+
+- **Meng’s cube-free set questions.** The paper proves the four-dimensional case of Conjecture 4. Conjecture 10 already had a public counterexample. The subsequent dimension classification extends that work. [Meng](https://doi.org/10.37236/14052) · [Earlier public counterexample](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559)
+- **Eytzinger inversions, A369802.** An earlier public Lean proof treats the same insertion argument. [Earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/34366) · [Project submission](https://github.com/lefttosolve2/open-math-agents/pull/77515)
+- **Lambert W, A386656.** A previously public formal proof already derives the mod-six congruence from the generating function. [Earlier proof](https://www.trureturing.org/research/oeis-a386655-hanna-lambert-w-egf-mod-six/)
+- **A328196.** The formal statement adds pairwise distinct first differences. The original wording allows the odd positive integers, whose first differences all equal two. [Original construction](https://oeis.org/A328190) · [Formal statement](https://github.com/lefttosolve2/open-math-agents/blob/db6d820fb04ba5a7ab4a3e804bb9ba5119ff005b/statements/oeis-a328196.lean)
+- **Finite searches and reductions.** A336701 excludes even candidates up to a finite bound. A349576 forces a gcd reset. The open parent questions also remain unresolved for the ternary square-shift search, the five cyclic difference covers and the catalogued Ramsey cases. [Research index](../research-index.md#work-in-progress)

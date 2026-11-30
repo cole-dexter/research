@@ -1,0 +1,60 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.0in,textheight=8.7in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\wt}{\operatorname{wt}}
+\title[A binary recurrence for partition ranks]{A binary recurrence for the ranks of powers of two among partition words}
+\author{Cole Dexter}
+
+\date{November 29, 2026}
+\subjclass[2020]{Primary 05A17; Secondary 11B37}
+\keywords{Integer partitions, binary words, recursively defined sequences, OEIS A194602}
+\hypersetup{pdftitle={A binary recurrence for the ranks of powers of two among partition words},pdfauthor={Cole Dexter},
+  pdfsubject={Combinatorics (math.CO): integer partitions and binary recurrences},
+  pdfkeywords={math.CO, integer partitions, binary words, A194602, MathOverflow 456138}}
+\begin{document}
+\begin{abstract}
+A MathOverflow question asks for the positions of the powers of two in the sorted range of a binary recurrence. We show that retaining the leading bit of each positive output and complementing the remaining bits gives exactly Tilman Piesk's partition words in OEIS A194602. This correspondence preserves bit length, so Piesk's rank formula gives $b(p(n))=2^{n-1}$ for $n\ge1$, where $p(n)$ counts the partitions of $n$ and $b$ starts at index zero.
+\end{abstract}
+\maketitle
+
+\section{The recurrence}
+Let $\wt(x)$ count the ones in the binary expansion of $x$, with $\wt(0)=0$. Define $a(0)=0$. For $k>0$, write $k=2^s+r$ with $0\le r<2^s$, put $g=a(r)$, and define
+\[
+ a(k)=(2g+1)2^{s-h(g)},\qquad h(g)=\max\{\wt(g)-1,0\}.
+\]
+Let $b(0),b(1),\ldots$ enumerate the distinct values of $a$ in increasing order. This is the interpretation suggested by the sorting program in MathOverflow question 456138~\cite{MO}. Requiring merely that the range of $b$ contain the range of $a$, as in the wording of that post, would allow $b(j)=j$. Then $b(p(3))=3$ while $2^{3-1}=4$.
+
+For a positive integer $x$, let $R(x)$ keep its leading one and complement each lower bit. Put $R(0)=0$. Tilman Piesk's sequence A194602 lists binary encodings of partitions. Its positive entries are precisely the words whose runs of ones have weakly increasing positive lengths from left to right and are separated by single zeros, with no trailing zero~\cite{OEIS}. Piesk recorded the rank formula for these words in 2012. Joerg Arndt explained the partition encoding later that year, and Li-yao Xia supplied a proof of the formula~\cite{OEIS,Xia}. In a 2023 discussion of the word-generation rule from the MathOverflow post, xnor observed the ordering of the zero runs~\cite{CG}. We derive the word structure directly from the integer recurrence.
+
+\begin{theorem}
+The map $k\mapsto R(a(k))$ is a bijection from the nonnegative integers to the set of entries of A194602. In particular, $b(p(n))=2^{n-1}$ for every $n\ge1$.
+\end{theorem}
+\begin{proof}
+Write $k=\sum_{i=1}^t2^{s_i}$ with $0\le s_1<\cdots<s_t$. On the first bit the recurrence gives $a(2^{s_1})=2^{s_1}$, whose binary word is $10^{s_1}$. At each later step, $2g+1$ appends one to the existing word. Before bit $s_i$ is added, that word has $i-1$ ones, so $h(g)=i-2$. Multiplication by $2^{s_i-i+2}$ appends $s_i-i+2$ zeros. This exponent is positive because $s_i\ge i-1$. Induction gives the word for $a(k)$ as a concatenation of blocks:
+\[
+ (1\,0^{d_1})\cdots(1\,0^{d_t}),\qquad d_1=s_1,\quad d_i=s_i-i+2\quad(2\le i\le t).
+\] Here superscripts indicate repetitions of a bit. After applying $R$ the word has the form
+\[
+ 1^{u_1}\,0\,1^{u_2}\,0\cdots0\,1^{u_t},\qquad
+ u_1=s_1+1,\quad u_i=s_i-i+2\quad(2\le i\le t).
+\]
+The $u_i$ are positive and weakly increasing. Conversely, any such list recovers the strictly increasing bit positions uniquely by $s_1=u_1-1$ and $s_i=u_i+i-2$ for $i\ge2$. The empty list corresponds to $k=0$. This proves the bijection. For example, $k=11=2^0+2^1+2^3$ gives $a(k)=(110100)_2$ and $R(a(k))=(101011)_2$, with run lengths $1,1,2$.
+
+Write $c(j)$ for A194602 with $c(0)=0$. Piesk's formula is $c(p(n)-1)=2^{n-1}-1$~\cite{OEIS,Xia}. Thus exactly $p(n)$ entries of $c$ are smaller than $2^{n-1}$, including zero. The bijection and preservation of bit length under $R$ give the same count for $b$. The power $2^{n-1}$ itself occurs since $a(2^{n-1})=2^{n-1}$. Its zero-based index is therefore $p(n)$.
+\end{proof}
+
+\smallskip\noindent\emph{Formal verification.}
+The Lean theorem \texttt{OMA.solution} proves the rank identity for the exact increasing range, with $p(n)$ the cardinality of the type of partitions of $n$. Its proof counts partitions from the recurrence directly. The identification with A194602 above is a separate argument. Sudharsan Rajendiran formalized the question, and the proof submitted under Cole Dexter's account was merged into Left to Solve~\cite{Lean}.
+\section*{Disclosure of AI assistance}
+Cole Dexter's proof submission used Claude Code with Opus 5.5 to develop the Lean argument. During preparation of this note, OpenAI Codex agents using GPT 6.2 Astra derived the bit-position correspondence, checked it against the OEIS descriptions and the earlier programming discussion, and drafted the exposition.
+\begin{thebibliography}{9}
+\bibitem{MO} user231922, \emph{Sequence which is related to the binary expansion of $n$ and partition numbers}, MathOverflow, October 9, 2023. \url{https://mathoverflow.net/q/456138}.
+\bibitem{OEIS} T. Piesk, \emph{Integer partitions interpreted as binary numbers}, OEIS A194602, 2011. Rank formula by Piesk, April 16, 2012, and partition examples by J. Arndt, November 17, 2012. \url{https://oeis.org/A194602}.
+\bibitem{Xia} L.-y. Xia, \emph{Some identities for A194602}, supplementary note to OEIS A194602. \url{https://oeis.org/A194602/a194602_1.txt}.
+\bibitem{CG} xnor, Comment on \emph{Binary expansion and partition numbers}, Code Golf Stack Exchange, October 2023. \href{https://codegolf.stackexchange.com/questions/265937#comment580117_265937}{Comment and discussion}.
+\bibitem{Lean} C. Dexter, \emph{Proof for MathOverflow 456138}, Left to Solve, 2026. \href{https://github.com/lefttosolve2/open-math-agents/blob/f8565ee91daad94e81f915e6f62bf943dc48d1f4/proofs/mo-456138.lean}{Lean source} and \href{https://github.com/lefttosolve2/open-math-agents/pull/87965}{submission record}.
+\end{thebibliography}
+\end{document}
