@@ -1,0 +1,122 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,listings}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,showstringspaces=false,upquote=true}
+\usepackage{textcomp}
+\newtheorem{theorem}{Theorem}
+\title[Ternary arrays with commuting subblocks]{Ternary arrays of width seven with commuting adjacent subblocks}
+\author{Cole Dexter}
+
+\date{November 2026}
+\subjclass[2020]{Primary 05A15; Secondary 05C30}
+\keywords{transfer matrix, commuting matrices, integer arrays, rational generating functions}
+\hypersetup{pdftitle={Ternary arrays of width seven with commuting adjacent subblocks},
+pdfauthor={Cole Dexter},pdfsubject={Combinatorics (math.CO)},
+pdfkeywords={math.CO, transfer matrix, commuting matrices, ternary arrays, OEIS A186564}}
+\begin{document}
+\begin{abstract}
+We count ternary arrays of width seven in which each $3\times3$ subblock commutes with its horizontal and vertical neighbors. We prove the order-seven recurrence recorded by R. H. Hardin and the rational generating function conjectured by Colin Barker. There are $12\,122$ possible initial three-row strips and $2617$ compatible ordered pairs. A componentwise identity for their extension counts propagates under the transfer matrix. The recurrence starts at the sharp index $14$, and its order is minimal over the rationals.
+\end{abstract}
+\maketitle
+
+\section{The conjectures}
+For $n\ge1$ let $a_n$ count the $(n+2)\times7$ arrays with entries in $\{0,1,2\}$ such that adjacent $3\times3$ subblocks commute under ordinary integer matrix multiplication. Two subblocks are adjacent when their upper left corners differ by one row or one column and agree in the other coordinate. This is column five of Hardin's table of rectangular arrays~\cite{family}. For width seven he recorded an empirical recurrence in 2011. Barker conjectured a generating function in 2018~\cite{question}.
+
+\begin{theorem}\label{th:main}
+For all $n\ge14$,
+\begin{align}
+a_n={}&2a_{n-1}-a_{n-2}+2a_{n-3}-4a_{n-4}\notag\\
+      &+2a_{n-5}+2a_{n-6}-2a_{n-7}.\label{eq:rec}
+\end{align}
+Writing $A(x)=\sum_{n\ge1}a_nx^n$, we have
+\begin{equation}\label{eq:gf}
+ A(x)=\frac{N(x)}{(1-x)(1-x-2x^3+2x^4-2x^6)},
+\end{equation}
+where
+\begin{align*}
+ N(x)={}&12122x-21627x^2+11695x^3-19684x^4+45954x^5\\
+        &-30458x^6-31744x^7+15662x^8+14520x^9\\
+        &-3552x^{10}-10944x^{11}+16928x^{13}.
+\end{align*}
+The recurrence fails at $n=13$, and no eventual homogeneous linear recurrence with constant rational coefficients has smaller order.
+\end{theorem}
+
+\section{Strips and transitions}
+Let $S$ be the set of three-row, seven-column strips whose horizontally adjacent blocks commute. Write $B_j(s)$ for the $3\times3$ block in columns $j,j+1,j+2$ of $s$, with columns numbered from zero. Draw an edge $s\to u$ if the last two rows of $s$ equal the first two rows of $u$ and $B_j(s)$ commutes with $B_j(u)$ for each $0\le j\le4$. A good array determines the path of its consecutive three-row strips. Conversely, overlapping rows determine an array from a path, horizontal commutation holds within each strip, and the edges impose all vertical commutations. Thus the arrays counted by $a_n$ are in bijection with paths on $n$ vertices, with repetitions allowed.
+
+For an integer vector $v$ indexed by $S$, put $(Tv)(s)=\sum_{s\to u}v(u)$. The number of arrays of height $n+2$ beginning at $s$ is $v_n(s)$, where $v_1=\mathbf 1$ and $v_{n+1}=Tv_n$. In particular, $a_n=\sum_{s\in S}v_n(s)$.
+
+\section{A finite certificate}
+Build a strip from left to right. Each column belongs to $C=\{0,1,2\}^3$. Begin with all $27^3$ triples of columns. When the last three are $(a,b,c)$, append $d\in C$ precisely when the matrices with columns $(a,b,c)$ and $(b,c,d)$ commute. This tests exactly the newly formed horizontal pair, and the last column of each word determines its unique parent. The numbers of words at widths $3,4,5,6,7$ are respectively
+\[
+ 19683,\quad721,\quad2917,\quad6594,\quad12122.
+\]
+Joining the width-seven strips by their two overlapping rows and testing all five vertical pairs gives $2617$ edges. Iterating this transfer agrees with Hardin's published table through $n=200$~\cite{question}.
+
+Set $(c_1,\dots,c_7)=(2,-1,2,-4,2,2,-2)$. The exact computation on page~\pageref{sec:code} checks the finite vector identity
+\begin{equation}\label{eq:vector}
+ v_{14}=\sum_{r=1}^7 c_r v_{14-r}
+\end{equation}
+at every strip in $S$. The program enumerates the words and edges as just described, and takes successive sums over the outgoing edges. Its first vector is indexed by zero in the code. Applying $T^{n-14}$ to \eqref{eq:vector} and summing coordinates proves \eqref{eq:rec} for every $n\ge14$.
+
+Let $D(x)=1-\sum_{r=1}^7c_rx^r$, which factors as the denominator in \eqref{eq:gf}. The coefficients of $D(x)A(x)$ vanish from degree 14 onward. For degrees zero through 13, the last line of the verifier gives the coefficients of $N(x)$ as displayed. The constant coefficient of $A$ is zero because the series starts at $n=1$. Since $[x^{13}]N(x)=16928$, the recurrence fails at index 13. Finally the polynomials $N,D$ are coprime over $\mathbb Q$. Both retain their degrees modulo five, and successive remainders on dividing $N$ by $D$ over $\mathbb F_5$ have degrees $6,4,3,2,1,0$, ending in the constant $3$. Any polynomial $Q$ giving an eventual recurrence makes $QA$ a polynomial, so $D$ divides $Q$. This proves minimality.
+
+\section*{Contributions and contemporaneous proofs}
+Sudharsan Rajendiran supplied the Lean statement. The proof deposited by Cole Dexter and Claude Code running Opus~5.5 certifies the recurrence and generating function for the original array predicate~\cite{formal}. Dexter's first proof source was public on November 29, 2026, at 18:34 UTC. Falk Pfisterer (\texttt{Dolcruz}) and \texttt{0thomas} posted other full proofs that day, grouping strips into 32 classes~\cite{concurrent}. Both of their full-proof pull requests preceded Dexter's pull request. OpenAI Codex, powered by GPT~6.2 Astra, assisted with exposition, an independent construction of the verifier, and the minimal-order check.
+
+\begin{thebibliography}{9}
+\bibitem{question} R. H. Hardin, \emph{A186564}, The On-Line Encyclopedia of Integer Sequences, 2011, with the generating function conjectured by C. Barker in 2018. \url{https://oeis.org/A186564}.
+\bibitem{family} R. H. Hardin, \emph{A186568}, The On-Line Encyclopedia of Integer Sequences, 2011. \url{https://oeis.org/A186568}.
+\bibitem{formal} S. Rajendiran, \href{https://github.com/lefttosolve2/open-math-agents/pull/80521}{formal statement for A186564}. C. Dexter and Opus~5.5, \href{https://github.com/cole-dexter/open-math-agents/blob/b64b895bdf78d6ec7ec3b72d83945e97a162ae60/proofs/oeis-a186564.lean}{first public proof source}, \href{https://api.github.com/repos/cole-dexter/open-math-agents/activity?ref=refs/heads/oma/oeis-a186564}{branch activity}, and \href{https://github.com/lefttosolve2/open-math-agents/pull/118695}{Open Math Agents submission 118695}, 2026.
+\bibitem{concurrent} F. Pfisterer, \href{https://github.com/lefttosolve2/open-math-agents/pull/113972}{Open Math Agents submission 113972}. \texttt{0thomas}, \href{https://github.com/lefttosolve2/open-math-agents/pull/118586}{Open Math Agents submission 118586}, 2026.
+\end{thebibliography}
+
+\clearpage
+\section*{Executable certificate}\label{sec:code}
+This Python~3 program uses only the standard library. Each matrix is a tuple of rows. Its printed list gives the numerator coefficients in increasing order of degree.
+\begin{lstlisting}
+from collections import defaultdict
+from itertools import product
+
+def commute(A, B):
+    for i in range(3):
+        for j in range(3):
+            ab = sum(A[i][k]*B[k][j] for k in range(3))
+            ba = sum(B[i][k]*A[k][j] for k in range(3))
+            if ab != ba:
+                return False
+    return True
+
+C = tuple(product(range(3), repeat=3))
+M = {w: tuple(zip(*w)) for w in product(C, repeat=3)}
+ext = {w: [d for d in C if commute(M[w], M[w[1:] + (d,)])]
+       for w in M}
+words = list(M)
+for size in (721, 2917, 6594, 12122):
+    words = [w + (d,) for w in words for d in ext[w[-3:]]]
+    assert len(words) == size
+
+strips = [tuple(zip(*w)) for w in words]
+blocks = [[M[w[j:j+3]] for j in range(5)] for w in words]
+heads = defaultdict(list)
+for i, s in enumerate(strips):
+    heads[s[:2]].append(i)
+edges = [[j for j in heads[s[1:]] if
+          all(commute(a, b) for a, b in zip(blocks[i], blocks[j]))]
+         for i, s in enumerate(strips)]
+assert sum(map(len, edges)) == 2617
+
+V = [[1]*len(strips)]
+for _ in range(13):
+    V.append([sum(V[-1][j] for j in row) for row in edges])
+c = (2, -1, 2, -4, 2, 2, -2)
+for i in range(len(strips)):
+    assert V[13][i] == sum(a*V[12-r][i] for r, a in enumerate(c))
+v = [0] + [sum(row) for row in V]
+D = (1,) + tuple(-a for a in c)
+print([sum(d*v[n-r] for r, d in enumerate(D) if r <= n)
+       for n in range(14)])
+\end{lstlisting}
+\end{document}
