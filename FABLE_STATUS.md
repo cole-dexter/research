@@ -158,3 +158,21 @@ The site records @cole-dexter as solver and Fable 5.2 as model for the five step
 - Live event (Erdős #142, #1052, #396, #101): reductions and step proofs on #1052.
 - Outside the event: unsolved steps of known theorems and auxiliary steps of open-problem reductions (target lists on fork branch `fable-fleet/targets`). Results so far: R(4,5) gluing leaves, an Erdős #1182 small-values step, and the Coven–Meyerowitz (T1) step under the one-dimensional Fuglede conjecture.
 - Triage so far: about 1,140 non-event steps read across five slices; nearly all are full research theorems, open cores, or already claimed.
+
+## Wind-down (2026-11-30 05:02 UTC)
+
+Owner instruction at 04:50 UTC: finish existing work, take on no new problems. Solving and reviews of other
+contributors' results are stopped; only monitoring of the already-pending results continues.
+
+R(4,5) cube trees, final release report from the PR helper (upstream main fetched 04:57 UTC):
+
+- Run 2 and the final run opened no PRs: no held file was eligible.
+- The 15 PRs of run 1 are all still open upstream: 124437, 124443, 124453, 124457, 124464, 124482, 124487,
+  124489, 124494, 124499, 124512, 124517, 124520, 124525, 124531.
+- 34 held files remain unfiled because their parent reduction is not on upstream main. 32 wait on one of our
+  own open PRs above (124443, 124453, 124464, 124482, 124487, 124489, 124494, 124499, 124512, 124517, 124520,
+  124525, 124531); 2 (Q.H2.R1.H1.R1.H1.R1.H1/H2) wait on another contributor's PR 121335.
+- 36 held files are superseded or contested: another author has an open PR with the same title
+  (Sebastian-J-U, rhgndf, PieLord757, i-kacba, muhuuh, diegocp01). They stay unfiled.
+- The standing release job is cancelled. The 34 blocked files stay on the fork branches; they can be filed
+  later if their parents merge.
