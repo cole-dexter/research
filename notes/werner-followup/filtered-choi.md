@@ -8,7 +8,7 @@ $$
  C=(I+X-2X^2)\otimes xy^*,\qquad x,y\in\mathbb C^{27},\quad \|x\|=\|y\|=1.
 $$
 
-**Theorem.** The minimum normalized expectation of the four-copy endpoint on this family is exactly zero. The collective factor has rank two because only its uniform eigenvector has eigenvalue zero. Thus every test above is a physical Schmidt-rank-two vector. Independent local changes of physical Weyl frame preserve the result. The unrestricted sign allows arbitrary rank-two matrices and remains open.
+**Theorem.** The minimum normalized expectation of the four-copy endpoint on this family is exactly zero. The collective factor has rank two because only its uniform eigenvector has eigenvalue zero. Thus every test above is a physical Schmidt-rank-two vector. Independent local changes of physical Weyl frame preserve the result. The [full logical-factor theorem](collective-product.md) extends the inequality to every rank-at-most-two collective matrix with a shared residual dyad. The unrestricted sign allows arbitrary rank-two matrices and remains open.
 
 This family previously gave an exact negative value in a relaxation requiring both positive partial transpose (PPT) and the computable cross-norm or realignment criterion. A local projection onto one residual qutrit in each laboratory recovers an inequality that both laboratories' product states must satisfy. [Previous relaxation and countermodels](charge-pairs.md)
 
@@ -18,7 +18,7 @@ Write $b_{u,v}=27^{-1/2}\sum_z\omega^{v\cdot z}|z+u,z\rangle$ for residual Bell 
 
 $$ W=2\Pi_0+\Pi_2-3bb^* . $$
 
-For product input $s\otimes t$, put $a_i=|s_i|^2$. Its expectation is $\sum_i(2a_i+a_{i+2})|t_i|^2-|\sum_i s_i t_i|^2$. For positive $a_i$, weighted Cauchy–Schwarz gives nonnegativity from $\sum_i a_i/(2a_i+a_{i+2})\le1$. Clearing denominators gives a cyclic permutation or reversal of $a^2b+b^2c+c^2a\ge3abc$, which follows by AM–GM. Continuity in $s,t$ covers zero entries. This qutrit witness is classical. [Choi, *Positive semidefinite biquadratic forms*, 1975](https://doi.org/10.1016/0024-3795(75)90006-0)
+For product input $s\otimes t$, put $a_i=|s_i|^2$. Its expectation is $\sum_i(2a_i+a_{i+2})|t_i|^2-|\sum_i s_i t_i|^2$. For positive $a_i$, weighted Cauchy–Schwarz gives nonnegativity from $\sum_i a_i/(2a_i+a_{i+2})\le1$. Clearing denominators gives a cyclic permutation or reversal of $a^2b+b^2c+c^2a\ge3abc$, which follows by AM–GM. Continuity in $s,t$ covers zero entries. This qutrit witness is classical. [Choi, *Positive semidefinite biquadratic forms*, 1975](https://doi.org/10.1016/0024-3795(75)90058-0)
 
 Embed the qutrit by $V|j\rangle=|j,+,+\rangle$, where $|+\rangle=3^{-1/2}\sum_i|i\rangle$. Each surviving residual Bell vector projects to $1/3$ times the normalized first-pair Bell vector. All others vanish. The diagonal entries of $9(V\otimes V)W(V\otimes V)^*$ in the residual Bell basis are consequently
 
