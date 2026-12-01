@@ -1,10 +1,13 @@
-// Rigorous verification of the pointwise conditions (i), (ii), (iii) on the compact domain K-bar.
-// Interval arithmetic with outward rounding (every operation widened by one ulp on each side;
-// IEEE-754 +,-,*,/,sqrt are correctly rounded, so the true result lies in the widened interval).
-// sin/cos are computed from Taylor series in interval arithmetic (no libm trust).
-// Derivatives in the 3 parameters (g1, g2, beta) by forward-mode AD -> mean-value enclosures.
-// Derivatives in the displacement (x, y) to second order by Taylor jets.
-// Build: g++ -O2 -fopenmp -frounding-math -o verify verify.cpp
+// Rigorous verification of the pointwise conditions (i), (ii), (iii) of notes/proof-outline.md
+// on the compact domain K, in two coordinate charts.
+//  * Interval arithmetic: IEEE-754 double operations +,-,*,/,sqrt in round-to-nearest are correctly
+//    rounded; every result is widened by one ulp on each side (nextafter).  No other libm function is
+//    used for values (sin/cos come from interval Taylor series).
+//  * Dependence on the three box parameters: first-order Taylor models (affine forms with a rigorous
+//    remainder), struct D.
+//  * Dependence on the displacement (x, y) of the point in the fixed triangle: second-order jets, struct J.
+// Build: g++ -O2 -fopenmp -o verify2 verify2.cpp
+// Usage: verify2 chart nb minw failfile g1lo g1hi      (see main)
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -77,12 +80,13 @@ struct D {
   D(const I&a): err(0), bad(a.bad()) { c[0]=c[1]=c[2]=0; if (bad) { c0=0; } else c0 = splitI(a, err); }
   double l1() const { return up(up(std::fabs(c[0])+std::fabs(c[1]))+std::fabs(c[2])); }
   double r() const { return up(l1()+err); }            // radius of the range about c0
-  I range() const { if (bad) return BAD(); double rr=r(); return I(dn(c0-rr), up(c0+rr)); }
+  I range() const { if (bad) return BAD(); double rr=r(); if (!std::isfinite(rr) || !std::isfinite(c0)) return BAD(); return I(dn(c0-rr), up(c0+rr)); }
+  void chk(){ if (!(std::isfinite(c0) && std::isfinite(c[0]) && std::isfinite(c[1]) && std::isfinite(c[2]) && std::isfinite(err) && err >= 0)) bad = true; }
 };
 static inline D DBAD(){ D r; r.bad=true; return r; }
 static inline D operator+(const D&a, const D&b){
   D r; r.bad=a.bad||b.bad; if (r.bad) return r; double e = up(a.err+b.err);
-  r.c0 = splitI(I(a.c0)+I(b.c0), e); for(int i=0;i<3;i++) r.c[i]=splitI(I(a.c[i])+I(b.c[i]), e); r.err=e; return r; }
+  r.c0 = splitI(I(a.c0)+I(b.c0), e); for(int i=0;i<3;i++) r.c[i]=splitI(I(a.c[i])+I(b.c[i]), e); r.err=e; r.chk(); return r; }
 static inline D operator-(const D&a){ D r=a; r.c0=-a.c0; for(int i=0;i<3;i++) r.c[i]=-a.c[i]; return r; }
 static inline D operator-(const D&a, const D&b){ return a+(-b); }
 static inline D operator*(const D&a, const D&b){
@@ -92,13 +96,13 @@ static inline D operator*(const D&a, const D&b){
   for(int i=0;i<3;i++) r.c[i]=splitI(I(a.c0)*I(b.c[i])+I(b.c0)*I(a.c[i]), e);
   // remainder: |a0| eb + |b0| ea + (|a|_1 + ea)(|b|_1 + eb)
   I rem = I(std::fabs(a.c0))*I(b.err) + I(std::fabs(b.c0))*I(a.err) + I(a.r())*I(b.r());
-  r.err = up(e + rem.hi); return r; }
+  r.err = up(e + rem.hi); r.chk(); return r; }
 // unary function h with h(b0) in H0, h'(b0) in H1, and |h''| <= M2 on the range of b:  h(b) = h0 + h1 d + [-M2 r^2/2, M2 r^2/2]
 static inline D unary(const D&b, const I&H0, const I&H1, double M2){
   D r; double e = 0; r.c0 = splitI(H0, e);
   for(int i=0;i<3;i++) r.c[i]=splitI(H1*I(b.c[i]), e);
   I rem = I(std::max(std::fabs(H1.lo),std::fabs(H1.hi)))*I(b.err) + I(0.5)*I(M2)*I(b.r())*I(b.r());
-  r.err = up(e + rem.hi); return r; }
+  r.err = up(e + rem.hi); r.chk(); return r; }
 static inline D dinv(const D&b){
   if (b.bad) return DBAD(); I rg = b.range(); if (!(rg.lo > 0 || rg.hi < 0)) return DBAD();
   I b0(b.c0); I h0 = I(1.0)/b0; I h1 = -(h0*h0);
@@ -118,7 +122,7 @@ static inline void dsincos(const I&p, int i, D&s, D&c){
   double e1=0, e2=0; s.c0=splitI(sm,e1); c.c0=splitI(cm,e2);
   for(int j=0;j<3;j++){ s.c[j]=0; c.c[j]=0; }
   s.c[i]=splitI(cm*I(rad), e1); c.c[i]=splitI(-(sm*I(rad)), e2);
-  double q=up(0.5*up(rad*rad)); s.err=up(e1+q); c.err=up(e2+q); s.bad=c.bad=false; }
+  double q=up(0.5*up(rad*rad)); s.err=up(e1+q); c.err=up(e2+q); s.bad=c.bad=false; s.chk(); c.chk(); }
 // ---------- second-order jets in (x,y) over D ----------
 struct J {
   D c[6]; // f, fx, fy, fxx, fxy, fyy
@@ -206,7 +210,7 @@ struct Box { double lo[3], hi[3]; };
 //   ray from e12 through mu with the unit circle; lambda_3 = |mu-e12|/|e_3-e12|, lambda_1 = a (1-lambda_3),
 //   lambda_2 = (1-a)(1-lambda_3); u_3 = square root of e_3 with sin(phi_3) < 0.  Regular up to g1 = pi.
 static int CHART = 0;
-static int MUT = 0;   // mutation tests (must make the run FAIL): 1 = require chat > 0, 2 = threshold 1/9 -> 1/16 in G, 3 = require P < 0
+static int MUT = 0;   // mutation tests (must make the run FAIL): 1 = require chat > 0, 3 = require P < 0
 static void eval(const I p[3], Out &o){
   D cu[3], su[3];
   cu[0]=D(1.0); su[0]=D(0.0);
