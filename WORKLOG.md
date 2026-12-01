@@ -4,6 +4,8 @@
 
 ## Current independent research
 
+For every positive gap and every alphabet of at least two symbols, a finite binomial formula counts words of each length. For fixed gap i the count is eventually quasipolynomial of exact degree floor(i/2) + 1 on every residue class. This answers Question 6.2 of Alfuraidan, Algarni and Echi. The general proof is written, with an exact independent comparison of the run and position formulas on finite input families. [Manuscript and verification](papers/fixed-hamming-levenshtein-levels.md)
+
 For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Manuscript and verification](papers/extremal-graph-localization.md)
 
 Cole expanded the program to independently posed problems with a verifiable full solution and a concrete consequence. The string-distance investigation settled two conjectures of Alfuraidan, Algarni and Echi and answered their counting question for words whose maximum gap is four below their length. Its three-run theorem gives an exact allowance for using a mismatch count to screen an equal-length candidate by edit distance. [Results and verification](papers/three-run-hamming-levenshtein.md)

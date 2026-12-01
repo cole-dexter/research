@@ -1,0 +1,140 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.3in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting words at every fixed Hamming--Levenshtein gap},pdfauthor={Cole Dexter and GPT 6.2 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\gap}{\operatorname{hl}}
+\newcommand{\len}{\ell}
+\newcommand{\ind}{\mathbf 1}
+\title[Counting words at fixed edit gap]{Counting words at every fixed Hamming--Levenshtein gap}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\date{December 1, 2026}
+\subjclass[2020]{68R15, 05A15, 52B20}
+\keywords{Hamming distance, edit distance, run-length encoding, rational generating functions}
+\begin{document}
+\begin{abstract}
+For a word $u$, let its gap be the maximum of Hamming distance minus unit-cost Levenshtein distance from $u$ to an equal-length target. For every fixed positive gap $i$ and alphabet size $s\ge2$, we give a finite binomial formula valid at every length $n$, answering Question~6.2 of Alfuraidan, Algarni and Echi. Its coefficients can be precomputed from $i$ and are polynomial in $s$. The count is eventually a quasipolynomial in $n$ of degree exactly $\lfloor i/2\rfloor+1$ on every residue class. The proof expresses the gap as a homogeneous piecewise-linear function of the run lengths and bounds the dimension of its zero set on each linearity chamber.
+\end{abstract}
+\maketitle
+
+\section{Fixed-gap enumeration}
+Write $H$ for Hamming distance and $L$ for Levenshtein distance with unit insertion, deletion and substitution costs. Over an alphabet $\Sigma$ of size $s\ge2$, put
+\[
+ \gap(u)=\max_{v\in\Sigma^{|u|}}\bigl(H(u,v)-L(u,v)\bigr),\qquad
+ A_i(n,s)=\#\{u\in\Sigma^n:\gap(u)=i\}.
+\]
+Alfuraidan, Algarni and Echi~\cite[Question~6.2]{aae} ask for the sequence at every fixed $i\ge1$ and $s\ge2$, with the additional requirement of at least three runs. That requirement is automatic at positive gap. We distinguish their fixed gap from the fixed \emph{deficit} $n-i$ counted elsewhere in their paper.
+
+\begin{theorem}\label{th:main}
+For every integer $i\ge1$ let
+\begin{equation}\label{eq:constants}
+ R=i+2,\quad t=\lfloor(i+4)/2\rfloor,\quad D=R!4^{R-1},\quad
+ P=\mathop{\rm lcm}(1,2,\ldots,D),\quad K=(R+i)D+tP.
+\end{equation}
+There are explicit polynomials $B_0(s),\ldots,B_K(s)$ of degree at most $R$, defined in \eqref{eq:B}, such that
+\begin{equation}\label{eq:main}
+ A_i(n,s)=\sum_{\substack{0\le e\le\min(n,K)\\e\equiv n\pmod P}} B_e(s)
+  \binom{(n-e)/P+t-1}{t-1}.
+\end{equation}
+For fixed $s\ge2$ this is eventually a quasipolynomial, of degree exactly $t-1$ on every residue class. In particular $A_i(n,s)=\Theta_{i,s}(n^{\lfloor i/2\rfloor+1})$.
+\end{theorem}
+
+The uniform period and precomputation bound in \eqref{eq:constants} are large. They make \eqref{eq:main} a closed finite expression in the length and alphabet size for every supplied gap. A second expression in the proof uses the actual chamber rays and often avoids much of the uniform bound. The verifier accompanying this paper evaluates the run-level formula for specified finite inputs. Neither efficient growth in $i$ nor minimality of the stated period is needed for the enumeration.
+
+\section{Run lengths and bipartite covers}
+An increasing partial matching $M$ of $[n]$ with itself pairs two strictly increasing lists of positions, of common length $n-k$. Let $c_u(M)$ count its pairs with different letters of $u$ at their two endpoints. Then
+\begin{equation}\label{eq:match}
+ \gap(u)=\max_M(c_u(M)-k).
+\end{equation}
+Indeed fix a source--target alignment. A Hamming disagreement at a paired destination is charged either to a substitution or to an unlike pair in the source. The $k$ unpaired destinations contribute at most $k$ disagreements, while the insertions and deletions cost $2k$. Taking an optimal alignment bounds the gap from above. Conversely, given $M$, assign each paired destination its source letter and give each unpaired destination a letter different from the original there. The new word has Hamming distance $c_u(M)+k$ and edit distance at most $2k$. The usual equivalence between unit-cost edits and increasing alignments proves \eqref{eq:match}.
+
+For a word with $r$ runs, a shift by one compares successive positions. Thus $\gap(u)\ge r-2$. The zero-gap classification also follows directly~\cite{rl}: a word with at most two runs has at most one boundary $b$ (using zero-based indices). The $j$th pair of an alignment skipping $k$ positions has both indices in $[j,j+k]$. Only the at most $k$ values with $j<b\le j+k$ can contribute, so $\gap(u)=0$. The empty word has gap zero as well.
+
+Represent the run letters by a canonical pattern $\pi=(\pi_1,\ldots,\pi_r)$: read from left to right and name new letters $1,2,\ldots$ in order of first occurrence, with consecutive names unequal. Its multiplicity is the falling factorial $(s)_b$ if $b$ different names occur, including zero when $b>s$. Write $d_j$ for the run lengths and $|d|=\sum d_j$. Allowing zero coordinates deletes those runs and merges any exposed consecutive equal letters.
+
+A staircase $S$ is an up-right lattice path from $(1,1)$ to $(r,r)$, including its cells. Put $w_{ab}=1+\ind_{\pi_a\ne\pi_b}$. With $u,v\in\{0,1,2\}^r$ ranging over vectors of cover potentials, define
+\begin{equation}\label{eq:cover}
+ G_\pi(d)=\max_S\ \min_{\substack{u_a+v_b\ge w_{ab}\\ (a,b)\in S}}
+      \sum_{j=1}^r (u_j+v_j-1)d_j.
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+For every nonnegative integer $d$, the gap of the corresponding word is $G_\pi(d)$. On the real nonnegative orthant, \eqref{eq:cover} extends it to a continuous, nonnegative and positively homogeneous piecewise-linear function.
+\end{lemma}
+\begin{proof}
+The run cells used by a matching are a chain in the product order, hence lie on a staircase. For a fixed staircase, let $x_{ab}$ be the number of pairs placed in each of its cells. The row and column sums are at most the corresponding run lengths. Conversely, every nonnegative integral filling with those capacities is realizable: process cells in staircase order, taking unused positions from each current row and column in increasing order. Its weighted pairing sum is $\sum w_{ab} x_{ab}$, which minus $|d|$ is its score in \eqref{eq:match}. The optimum on a given staircase is therefore the maximum-weight bipartite capacitated matching on its row and column vertices. By linear programming duality and total unimodularity of the bipartite incidence matrix~\cite{schrijver}, the maximum equals the minimum integral cover cost $\sum_j (u_j+v_j)d_j$ subject to the constraints in \eqref{eq:cover} and nonnegative potentials. Truncating any potential at $2$ is feasible and cannot increase cost. This proves the first assertion, including zero capacities. The second follows from the finite max--min formula, using rational density and homogeneity for nonnegativity.
+\end{proof}
+
+In particular repeating each letter of a word $m$ times multiplies its gap by $m$. Bounds for compressed alignment algorithms are well developed~\cite{clz}; the purpose of \eqref{eq:cover} is a single expression valid across an entire family of run lengths. Algarni~\cite{algarni} studies a different enumeration for run strings, counting the targets at a prescribed edit radius around a fixed source in the stable regime. Generic rationality results in Presburger counting~\cite{woods} provide relevant context. Below we give bounds and determine the degree from the particular gap function.
+
+\section{A formula independent of the evaluation length}
+For $m<0$ put $C_i(m,s)=0$. For $m\ge0$ use the entirely finite expression
+\begin{equation}
+ C_i(m,s)=\sum_{r=3}^R\ \sum_{\pi\text{ on }r\text{ runs}}
+  (s)_{b(\pi)}\sum_{\substack{d\in\mathbb Z_{>0}^r\\ |d|=m}}
+                \ind_{\{G_\pi(d)=i\}},\qquad
+ B_e(s)=\sum_{j=0}^{t}(-1)^j\binom tj C_i(e-jP,s).
+ \label{eq:B}
+\end{equation}
+The maximum and minimum in $G_\pi$ range over finite sets specified in \eqref{eq:cover}. Equation~\eqref{eq:B} is applied only to $0\le e\le K$. Thus the number and ranges of these precomputations depend on $i$ alone, even if $n$ is arbitrarily large. The equality $C_i(m,s)=A_i(m,s)$ follows from Lemma~\ref{lem:cover} and the run bound, but this alone would not yield \eqref{eq:main}. We next establish the denominator and finite numerator bound needed to extend the precomputation to every length.
+
+Fix $\pi$ on $r$ runs. Intersect the nonnegative orthant with the central arrangement formed from coordinate hyperplanes and all differences of linear forms in \eqref{eq:cover}. On every cone $G_\pi$ is linear with integral coefficients. Each normal has entries of absolute value at most four. Any extreme ray of this fan has a primitive nonnegative integer generator $v$ satisfying
+\[
+ |v|\le r(r-1)!4^{r-1}\le D.
+\]
+Indeed take $r-1$ independent vanishing normals on the ray; the signed maximal minors span its kernel and each is bounded by $(r-1)!4^{r-1}$. Subdivide into simplicial cones without adding rays by slicing at $|x|=1$, triangulating all faces with a common pulling order on the vertices, and taking cones from the origin. Count relative interiors in this simplicial fan so every integer point occurs once. Keep only relative interiors in the strictly positive orthant.
+
+On any such relative interior with independent primitive rays $v_1,\ldots,v_h$, every lattice point is uniquely
+\[
+ b+\sum_{j=1}^h m_jv_j,\qquad m_j\in\mathbb Z_{\ge0},\qquad
+ b\in\mathbb Z^r\cap\left\{\sum_j\lambda_jv_j:0<\lambda_j\le1\right\}.
+\]
+Write $g_j=G_\pi(v_j)$ and $g_b=G_\pi(b)$. All are nonnegative integers. The simultaneous generating function in length and gap on this relative interior is $\bigl(\sum_b z^{|b|}y^{g_b}\bigr)/\prod_j(1-z^{|v_j|}y^{g_j})$. Summing this expression over the fan gives a bivariate rational function for every fixed run pattern, without fixing a gap. Extracting $y^i$ gives the length generating function
+\begin{equation}\label{eq:local}
+ \sum_b\ \sum_{\substack{(m_j)_{g_j>0}\ge0\\g_b+\sum_{g_j>0}m_jg_j=i}}
+ \frac{z^{|b|+\sum_{g_j>0}m_j|v_j|}}{\prod_{g_j=0}(1-z^{|v_j|})}.
+\end{equation}
+The numerator exponents are at most $(r+i)D$. Formula~\eqref{eq:local}, summed over cones and patterns with multiplicity $(s)_{b(\pi)}$, is an alternative finite formula using the actual periods.
+
+We bound the number of factors in each denominator. The sum of all zero-gap generators has gap zero by linearity on the closed cone. Its support $J$ therefore gives a subsequence of the run letters that collapses to at most two runs, by the zero-gap classification. Between consecutive retained equal letters there is an omitted coordinate, because consecutive letters of $\pi$ are distinct. At most one consecutive retained pair changes letter. Consequently $r-|J|\ge |J|-2$, including trivially $J=\varnothing$. The zero-gap generators are independent and supported on $J$, so their number is at most $\lfloor(r+2)/2\rfloor\le t$.
+
+Each positive integer $|v_j|\le D$ divides $P$. Multiplication of \eqref{eq:local} by $(1-z^P)^t$ yields a polynomial in $z$ of degree at most $(r+i)D+tP\le K$. The same is true after summation. The coefficients of that polynomial are precisely \eqref{eq:B}, and coefficient extraction against $(1-z^P)^{-t}$ gives \eqref{eq:main}. On each residue class modulo $P$, for $n\ge K$ it is a polynomial of degree at most $t-1$.
+
+\section{Sharp growth on every residue class}
+For words of a common length,
+\begin{equation}\label{eq:lip}
+  |\gap(u)-\gap(v)|\le2H(u,v).
+\end{equation}
+In a fixed matching each changed letter affects at most one source and one destination pair. Formula~\eqref{eq:match} gives the claim.
+
+Write $i=2h$ or $2h+1$, and choose two letters $A\ne B$. For even $i>0$ take
+\[
+ A^{m_0} B A^{m_1} B\cdots B A^{m_h} B^{m_{h+1}},
+ \qquad m_0,\ldots,m_{h+1}\ge1.
+\]
+The $h$ isolated occurrences of $B$ can be changed into $A$ to produce a two-run word. The original has $2h+2$ runs, so the shift lower bound and \eqref{eq:lip} give gap exactly $2h$. For odd $i$ take
+\[
+ A^{m_0} B A^{m_1} B\cdots B A^{m_{h+1}}.
+\]
+Change $h$ of its $h+1$ isolated $B$'s to $A$. The resulting three-run word with a singleton middle block has gap one: in a self-matching with $k$ skips there can be at most two unlike pairs, one per copy of that singleton. If $k=0$ the score is zero, and $k\ge1$ gives score at most one, attained by a single shift. Thus the $2h+3$ runs of the original and \eqref{eq:lip} force gap $2h+1$.
+
+The even family has $\binom{n-h-1}{h+1}$ members for all sufficiently large $n$; the odd family has $\binom{n-h-2}{h+1}$. Both give a lower bound of order $n^{h+1}$ at every large length. Since $h+1=t-1$, each residue class attains the upper degree in Theorem~\ref{th:main}.
+
+\section*{Verification and contributions}
+Cole Dexter leads and co-owns the research project with GPT 6.2 Astra. GPT 6.2 Astra developed the mathematical arguments, wrote the manuscript and computational checks, and compared the result with prior work.
+The accompanying integer-arithmetic program evaluates the staircase-cover formula and compares it with an independent position-by-position weighted matching calculation. It checks all canonical patterns through four runs with each run length in $\{1,2,3\}$, including the doubled profiles, and the gap-one and gap-two counts for all binary words through length ten and ternary words through length eight. The general enumeration and its sharp growth rate are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{aae} M. Alfuraidan, S. Algarni and O. Echi, Hamming--Levenshtein gap of a string, \emph{RAIRO Theor. Inform. Appl.} \textbf{60} (2026), article 19. \href{https://doi.org/10.1051/ita/2026020}{doi:10.1051/ita/2026020}.
+\bibitem{algarni} S. Algarni, Stable Levenshtein spheres for run strings: exact formulas, certification, and polynomial structure, \emph{Algorithms} \textbf{19} (2026), article 999. \href{https://doi.org/10.3390/a19110999}{doi:10.3390/a19110999}.
+\bibitem{clz} M. Crochemore, G. M. Landau and M. Ziv-Ukelson, A subquadratic sequence alignment algorithm for unrestricted scoring matrices, \emph{SIAM J. Comput.} \textbf{32} (2003), 1654--1673. \href{https://doi.org/10.1137/S0097539702402007}{doi:10.1137/S0097539702402007}.
+\bibitem{rl} P. E. Ruth and M. E. Lladser, Levenshtein graphs: resolvability, automorphisms \& determining sets, \emph{Discrete Math.} \textbf{346} (2023), article 113310. \href{https://doi.org/10.1016/j.disc.2022.113310}{doi:10.1016/j.disc.2022.113310}.
+\bibitem{schrijver} A. Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Springer, 2003.
+\bibitem{woods} K. Woods, Presburger arithmetic, rational generating functions, and quasi-polynomials, \emph{J. Symb. Logic} \textbf{80} (2015), 433--449. \href{https://doi.org/10.1017/jsl.2015.4}{doi:10.1017/jsl.2015.4}.
+\end{thebibliography}
+\end{document}

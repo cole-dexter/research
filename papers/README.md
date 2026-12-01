@@ -16,6 +16,7 @@ The table links each completed manuscript and identifies the preprints published
 
 | Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
 | --- | --- | --- | --- |
+| [Counting words at every fixed Hamming–Levenshtein gap](fixed-hamming-levenshtein-levels.pdf) | Cole Dexter, GPT 6.2 Astra | `cs.DM, math.CO` | [arXiv-format PDF](arxiv/fixed-hamming-levenshtein-levels.pdf) · [Companion](fixed-hamming-levenshtein-levels.md) |
 | [Extremal vertex and edge metric dimensions of leafless graphs](extremal-graph-localization.pdf) | Cole Dexter, GPT 6.2 Astra | `math.CO` | [arXiv-format PDF](arxiv/extremal-graph-localization.pdf) · [Companion](extremal-graph-localization.md) |
 | [Exact round counts for social golfer schedules with adjacent group sizes](almost-uniform-social-golfer.pdf) | Cole Dexter, GPT 6.2 Astra | `math.CO` | [arXiv-format PDF](arxiv/almost-uniform-social-golfer.pdf) · [Companion](almost-uniform-social-golfer.md) |
 | [Three-run words and the deficit-four class of the Hamming–Levenshtein gap](three-run-hamming-levenshtein.pdf) | Cole Dexter, GPT 6.2 Astra | `cs.DM`, `cs.DS` | [arXiv-format PDF](arxiv/three-run-hamming-levenshtein.pdf) · [Companion](three-run-hamming-levenshtein.md) |
