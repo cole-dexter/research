@@ -66,3 +66,5 @@ Run from the repository root with Python 3.
 - [parity_check.py](../../checks/four-copy-werner/parity_check.py) · `python3 checks/four-copy-werner/parity_check.py`
 - [parity_range.py](../../checks/four-copy-werner/parity_range.py) · `python3 checks/four-copy-werner/parity_range.py`
 - [balanced_set.py](../../checks/four-copy-werner/balanced_set.py) · `python3 checks/four-copy-werner/balanced_set.py`
+
+In the matched block every common-plane zero has local qubit support at two or more sites. Compactness gives a nonnegative neighborhood whenever the range and adjoint-range planes are sufficiently close. The same analysis gives positivity tests under local diagonal similarity. [Common-plane zeros and diagonal filters](matched-zero-planes.md)
