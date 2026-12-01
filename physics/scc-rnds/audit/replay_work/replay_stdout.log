@@ -10,3 +10,7 @@ rl_uniform_I_L110.json                   IDENTICAL
 ld_cover_check.json                      IDENTICAL
 interface check: INTERFACES ALL PASS
 ALL RECORDS REPRODUCED
+LD re-certified 45 discs (seed 19), failures: 0; code sha a7cc9545e5d5
+l=0 Rouche disc re-certified: True
+REPLAY OK
+EXIT 0 WALL 516s
