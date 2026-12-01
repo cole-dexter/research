@@ -6,6 +6,12 @@ Cole Dexter and GPT 6.2 Astra · Technical note · December 1, 2026
 
 The full four-copy endpoint allows arbitrary choices of Alice's support and remains open. The result here includes the one-logical-qutrit case because a code with three independent checks lies inside a code defined by any two of them. Local one-qutrit unitary images of the checked spaces also satisfy the theorem, by the covariance described below.
 
+## Unrestricted four-copy minimum below the endpoint
+
+For every $0\le t\le487/1000$, the exact minimum of the four-copy expectation on unit vectors of Schmidt rank at most two equals $(1-2t)(1-t)^3$. For positive $t$ in this interval the only minimizers use a two-dimensional projector on one qutrit and three matched pure spectators, up to phase and site permutation. The proof uses Tomar’s rational certificate at $t=49/100$, two nearly saturated bipartitions and an explicit neighborhood in which the endpoint is nonnegative. Positivity alone is known through $t=0.49791143285$. The unrestricted sign at $t=1/2$ remains open. [Sharp bound, proof and verification](werner-followup/sharp-curve.md) · [Earlier positivity result](four-copy-werner-margin.md)
+
+At $t=1/2$, a plane on either side containing any four-qutrit stabilizer state, or a local-unitary image, has nonnegative expectation for all vectors on the other side. An independent matrix calculation checks the Fourier decomposition underlying the seven stabilizer classes. [Stabilizer theorem and checks](werner-followup/stabilizer-anchors.md)
+
 ## Endpoint and earlier results
 
 Write $|\Omega\rangle=\sum_{j=0}^2|j,j\rangle$ and $H=I-|\Omega\rangle\langle\Omega|/2$. Up to a positive normalizing scalar, $H$ is the partial transpose of the qutrit Werner state $I-F/2$, where $F$ swaps the two qutrits. The theorem concerns $H^{\otimes4}$ across the cut from Alice's four qutrits to Bob's four qutrits. Each factor is invariant under $U\otimes\overline U$ for any unitary $U$.
@@ -87,3 +93,10 @@ A qutrit Pauli check fixes a 27-dimensional eigenspace on Alice. For every check
 For a more general class of supports we certify every complex parameter on a specified projective line of Alice support matrices, with arbitrary Bob and all complex perturbations of its direction of operator norm at most 1/200. A separate theorem gives a four-copy lower bound of 1/3 whenever all codewords have maximally mixed one-site marginals. Dense planes can also be tested directly. [Projective-line proof and checks](werner-followup/projective-line.md) · [Marginal bounds and density by product branches](werner-followup/marginals-and-planes.md) · [Exact plane certificates](werner-followup/plane-certificates.md)
 
 In 304 full-space complex rank-two optimizations, 200 final floating-point energies were negative. Direct partial traces on the exact represented factors gave positive energies in every case. A further 72 barrier-search checkpoints were also positive. The full sign remains open. Two analytic obstructions explain why fixed lower-copy decompositions and one proposed class of channel certificates cannot settle it. [Search records and reproduction](../checks/four-copy-werner/unrestricted-search/README.md) · [Exposed face of the full Schmidt cone](werner-followup/exposed-face.md) · [Limits of the covariant certificate](werner-followup/covariant-certificate.md)
+
+
+## Restrictions on a potential negative witness
+
+A first parameter at which the unrestricted minimum vanishes would impose explicit lower bounds on all eight single-site marginals and a separation between the two Schmidt support planes. On the slice with six vanishing pair traces, the endpoint is nonnegative when the smaller singular value is at most the larger divided by $\sqrt 5$. The two-plane determinant formulation and its certificate obstructions cover general pairs of planes. [First-zero conditions](werner-followup/first-zero.md) · [Pair-traceless bound](werner-followup/pair-traceless.md) · [Determinant formulation](werner-followup/determinant/README.md) · [Cubic variations at qubit wedge zeros](werner-followup/qubit-wedge-cubic.md)
+
+Several relaxed problems admit exact negative examples. The notes identify which replica, partial-transpose and local-filter conditions those examples satisfy. An actual counterexample would require a physical rank-two matrix. [Finite determinantal extensions](werner-followup/finite-hierarchy.md) · [Bose-symmetric and PPT extensions](../checks/four-copy-werner/bose-ppt/README.md) · [Two-site filtering](werner-followup/two-site-filters.md)
