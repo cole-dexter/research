@@ -6,6 +6,8 @@ Let $q_t(C)=\langle C,R_t^{\otimes4} C\rangle_{\mathrm{HS}}$ on matrices on $(\m
 
 **Theorem.** There exists $\epsilon>0$ such that for every $0<t<\epsilon$, the minimum of $q_t(C)/\|C\|_2^2$ is $g(t)$. Its minimizers are precisely nonzero scalar multiples of $P\otimes p_1\otimes p_2\otimes p_3$ up to site permutation, with $P$ a rank-two orthogonal projection on one qutrit and each $p_i$ a one-dimensional orthogonal projection. For every fixed $0<t<1/2$, these same matrices are strict local minimizers modulo this family. The compactness argument gives a qualitative global interval. The explicit radii below apply to neighborhoods of product cores.
 
+At $t=1/2$ the normal Hessian and a positive neighborhood at the aligned product zero for arbitrary copy count were already treated in the public November 26 R004 calculation. The parameter-dependent local bound and the subendpoint interval are separate questions. [R004](https://github.com/doubleMcyber/open-results/blob/17dea9b2506eb7b7e8a716549837a172c9332521/results/R004-werner-hessian-equality/RESULT.md)
+
 ## First-order equality
 
 Write $F(C)=5\|C\|_2^2-\sum_i\|\operatorname{Tr}_i C\|_2^2$. Mishra and Senthilkumar prove $\sum_i\|\operatorname{Tr}_i C\|_2^2\le3\|C\|_2^2+\|C\|_1^2$ and exhibit the displayed product cores as sharp. Equality in their bound forces a particularly simple factorization. [Theorem 1 and the proof of the block lemma, Steps 2–3](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/first-order-bound/paper/main.tex)
