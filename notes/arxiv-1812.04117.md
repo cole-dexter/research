@@ -35,7 +35,7 @@ $$
 $$
 Indeed, for each marked left side the leftmost point of $F$ lies strictly to the right of the left boundary of the hull slice of $C$. This follows by adding the two hull slices, whose interval sum is contained in that slice of $\operatorname{conv} C$. If row $C_k$ occupies the left hull endpoint, it has an additional point strictly left of $F$. Otherwise the left side itself is marked in $C_k$. Each such additional point supplies two units in (2), and a mark supplies one. The right-side argument uses points strictly right of $F$, so the same extra point cannot pay twice. At an extreme height the row width is at least $u_i+v_j$. All omitted rows have nonnegative contribution.
 
-Let $Q$ be the sum of $u_i+v_j$ along the path, with half weight at its two endpoints. Equivalently, sum the averages of consecutive vertex values over its steps. The $i$-steps sweep each consecutive pair of $u$ values once; while $i$ stays fixed, each $j$-step contributes $u_i$. Interchanging the roles gives
+Let $Q$ be the sum of $u_i+v_j$ along the path, with half weight at its two endpoints. Equivalently, sum the averages of consecutive vertex values over its steps. The $i$-steps sweep each consecutive pair of $u$ values once. While $i$ stays fixed, each $j$-step contributes $u_i$. Interchanging the roles gives
 $$
 Q=T_A+T_B+\sum_{j\text{-steps}}u_i+\sum_{i\text{-steps}}v_j .
 $$
@@ -61,6 +61,18 @@ The missing-side count can be recovered in full when each set occupies at most t
 
 The formal results include the equivalence to non-extendible pairs, the existence of an actual path attaining the required weighted average, and arithmetic components of the four-point proof. The desk recorded the slice proof as note 828267 and the full four-point argument as note 829396. The bounded searches made 8,421,186 candidate visits. Some visits repeat a configuration. Every visited pair satisfied the inequality. The smallest positive relative margin displayed occurs at triangle counts 160, 104 and 522, with integer squared margin $258^2-4\cdot160\cdot104=4$. Known lattice-saturated examples account for all equalities found in the two searches that reached equality. [Lean checks](../proofs/planar-triangulation/) · [Search scope, code and independent checks](../computations/planar-triangulation/)
 
+### A bound in higher rational rank
+
+Suppose $B-b_0$ contains $d\ge3$ vectors independent over $\mathbb Q$, for some $b_0\in B$. Write $n=|A|$, $i=|A\cap\operatorname{int}\operatorname{conv}A|$ and $t=\tau(B)$. Then
+$$
+\tau(A+B)-\tau(A)\ge n^{1-1/d}+i^{1-1/d}.
+$$
+In particular the full inequality holds for every such pair with $n\ge(18t)^{d/(d-2)}$.
+
+To see this, partition a finite set $S$ among cosets of the integer span of those $d$ vectors. In each occupied coset identify the points with $D\subset\mathbb Z^d$. In a direction with $P$ occupied coordinate lines, translating the last point on each line adds at least $P$ distinct sites to $D$. The discrete Loomis–Whitney inequality implies that some coordinate direction has at least $|D|^{1-1/d}$ occupied lines. Its use on lattice points also follows from the volume inequality applied to unit cubes. The sumset with $B-b_0$ contains all these translates and the original sites. The shifted points used in this count stay in their own coset. Summing over cosets gives $|S+B|-|S|\ge |S|^{1-1/d}$, with the empty case immediate. Apply this to $S=A$ and to its occupied interior, whose translates are interior to the sum hull. The displayed threshold implies $n^{1/2-1/d}\ge3\sqrt{2t}$ and $t\le\sqrt{2tn}$, hence $n^{1-1/d}\ge t+2\sqrt{2tn}\ge t+2\sqrt{t\tau(A)}$. [Loomis and Whitney (1949)](https://doi.org/10.1090/S0002-9904-1949-09320-5)
+
 ### Next case
 
 The four-point proof uses a sharp lower bound on growth by a triangle and one interior point. For a larger summand $B$ with exactly one interior point and $t$ occupied points on its boundary, a possible extension is $2t|X|\le g^2-tg+2t$ for $g=|X+B|-|X|$ and every finite nonempty $X$. The four-point case proves this estimate for $t=3$. At $t=4$ the estimate would imply the triangulation inequality by the same clipping argument, since $1+(y^2-4y)/8$ is positive and increasing for $y\ge3$. Larger $t$ requires a separate check when the other summand has no interior points. Replacing $t$ by $\tau(B)$ for sets with at least two interior points fails already at $|X|=1$, since then $0<g=|B|-1<\tau(B)$. Finite searches so far supply no general argument. The asymptotic vertex-boundary theorem for lattice sumsets gives a leading-order comparison. Its error term leaves the sharp finite inequality open. [Ruzsa's asymptotic as stated in Barber–Erde–Keevash–Roberts](https://doi.org/10.1090/proc/16439)
+
+For collinear $X$ the proposed one-interior bound holds for every $t$. At least three lines parallel to $X$ meet $B$, since points on either of just two such lines would all lie on the hull. The one-dimensional sumset inequality on each of the $h$ occupied lines gives $g\ge t+(h-1)(|X|-1)\ge t+2(|X|-1)$, which implies the proposed inequality. The singleton case gives equality directly. For noncollinear $X$, an exact test on a four-by-four grid checked 151,713,525 pairs up to the specified symmetries of $B$. All satisfied the estimate, with 129 equality visits for nonsingleton $X$. [Finite search and exact scope](../computations/planar-triangulation/one-interior/)

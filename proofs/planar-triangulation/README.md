@@ -16,3 +16,5 @@ For the [four-point theorem](../../notes/arxiv-1812.04117-four-point-summand.md)
 [LayerInduction.lean](LayerInduction.lean) checks the gain under a layer deletion and the numerical contradictions used to establish its existence.
 
 [LayerShadow.lean](LayerShadow.lean) proves the triangular-layer cardinality estimate for every finite subset of the integer lattice. Its injection sends an occupied site to two frontier sites found by moving right and up. The two sites recover the original column and row.
+
+[CyclicList.lean](CyclicList.lean) proves the bound for every cyclic list of length at least three, directly from the triangular and predecessor inequalities. It includes empty layers and arbitrary admissible integer costs. Dependencies are [ThreeLayer.lean](ThreeLayer.lean), [LayerWalk.lean](LayerWalk.lean), [LayerInduction.lean](LayerInduction.lean) and [LayerContradiction.lean](LayerContradiction.lean). The identification of the layers of an arbitrary planar real sumset with these lists is supplied by the written proof.
