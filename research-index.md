@@ -6,6 +6,10 @@ This index gives the original questions, mathematical results, and verification 
 
 ## Completed answers to named questions
 
+### Schmidt number three for Bell-diagonal qutrit pairs
+
+Mishra and Senthilkumar asked whether twelve line tests decide two-block positivity for operators diagonal in the qutrit Weyl–Bell basis. The answer is yes. The dual criterion determines precisely when the nine Bell probabilities certify three-dimensional entanglement. Bae and coauthors had obtained the same reflected-pair expression in a bound for concurrence. The paper supplies its exact dimensionality threshold and a constructive ensemble on the other side. [Original question](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L912-L937) · [Joint PDF](papers/qutrit-bell-schmidt-number.pdf) · [arXiv-format PDF](papers/arxiv/qutrit-bell-schmidt-number.pdf) · [Proof and verification](papers/qutrit-bell-schmidt-number.md)
+
 ### Sharp rank thresholds for Rényi entropy subadditivity
 
 The paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Source question](https://doi.org/10.1103/PhysRevA.93.012305) · [Companion and verification](papers/renyi-subadditivity-rank-thresholds.md) · [Joint PDF](papers/renyi-subadditivity-rank-thresholds.pdf) · [arXiv-format PDF](papers/arxiv/renyi-subadditivity-rank-thresholds.pdf)
@@ -109,6 +113,10 @@ Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed
 [Research PR #48](https://github.com/cole-dexter/research/pull/48) · [Joint PDF](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/meng-cube-free.pdf) · [LaTeX](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/meng-cube-free.tex) · [arXiv-format PDF](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/arxiv/meng-cube-free.pdf) · [LaTeX](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/arxiv/meng-cube-free.tex) · [Primary Lean proof](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFree.lean) · [Supplement](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFreeSupplement.lean) · [Exact finite check](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/meng-cube-free/verify_finite.py) · [Verification note](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/notes/meng-cube-free.md)
 
 ## Work in progress
+
+### Four-copy distillability of the qutrit Werner state
+
+The endpoint asks whether any Schmidt-rank-two vector has negative expectation on the fourfold tensor power of the partially transposed state. A technical note gives a finite, reproducible exclusion for a family of qutrit stabilizer codes. The general witness can use an arbitrary two-dimensional subspace in each laboratory. [Investigation and certificate](notes/four-copy-werner.md)
 
 ### Support of four maximally entangled six-level systems
 

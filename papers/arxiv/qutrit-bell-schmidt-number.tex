@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.20in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs},pdfauthor={Cole Dexter}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ve}{\operatorname{vec}}
+\newcommand{\sn}{\operatorname{SN}}
+\title[Schmidt number for Bell-diagonal qutrit pairs]{Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs}
+\author{Cole Dexter}
+\date{December 1, 2026}
+\subjclass[2020]{81P40, 81P45, 15A60}
+\keywords{Schmidt number, Bell-diagonal state, qutrit, Weyl operator, block positivity, stabilizer code}
+\begin{document}
+\begin{abstract}
+For two parties with one qutrit each, we prove that a Hermitian operator diagonal in the Weyl--Bell basis is nonnegative on all vectors of Schmidt rank at most two exactly when its eigenvalues satisfy twelve quadratic cone tests, one for each affine line in the phase plane over the field of three elements. This answers a question of Mishra and Senthilkumar. Duality gives an exact criterion for a Bell-diagonal state to have Schmidt number three. Four geometric means of the remaining populations determine the threshold for a dominant Bell population. Applied to a generalized axisymmetric family, the criterion resolves the Schmidt numbers left undetermined by Seelbach Benkner, Siewert, G\"uhne and Sent\'is. We give an explicit decomposition into twirls of singular matrices when the state has Schmidt number at most two and explain the resulting test for one-logical-qutrit stabilizer sectors of the Werner distillation problem.
+\end{abstract}
+\maketitle
+
+\section{Twelve lines for a qutrit pair}
+Let $V=\F^2$. On $\C^3$, put $X|j\rangle=|j+1\rangle$ and $Z|j\rangle=\omega^j|j\rangle$, where $\omega=e^{2\pi i/3}$ and the indices are in $\F$. Choose $D_{(a,b)}=X^a Z^b$. These unitaries are Hilbert--Schmidt orthogonal, of squared norm three. Products are Weyl operators up to phases, and $D_{-u}$ is a phase times $D_u^*$. For $C=(C_{ij})$ set $\ve C=\sum_{i,j}C_{ij}|i\rangle|j\rangle$. Its Schmidt rank is $\rank C$. The nine vectors $b_u=\ve D_u/\sqrt 3$ form the Weyl--Bell basis. Write
+\[
+ H_h=\sum_{u\in V} h_u |b_u\rangle\langle b_u|,\qquad h_u\in\mathbb R .
+\]
+An operator is \emph{two-block positive} if its quadratic form is nonnegative on every vector of Schmidt rank at most two. For $C=\sum c_uD_u$, this condition says $\sum h_u|c_u|^2\ge0$ whenever $C$ is singular. Under the Choi correspondence this is the two-positivity question for Weyl-covariant qutrit maps. Earlier two-positivity results for generalized Choi maps cover a restricted family \cite{CKL}.
+
+The four one-dimensional subspaces of $V$ are $\{0,u,-u\}$. Their translates give twelve affine lines. Choose a set $\D$ of four representatives $u$, one from each pair $\{u,-u\}$. The following line conditions were proposed and tested numerically by Mishra and Senthilkumar in their November 9, 2026, notes on the qutrit Werner endpoint \cite{MS}. They also give a counterexample to the corresponding stabilizer test when each party holds two qutrits. The local dimension in our theorem is three.
+
+\begin{theorem}\label{t:lines}
+$H_h$ is two-block positive if and only if the entries $(a,b,c)$ of $h$ on each of the twelve affine lines satisfy
+\begin{equation}\label{e:lorentz}
+ a+b+c\ \ge\ \sqrt{a^2+b^2+c^2}.
+\end{equation}
+If $h_m=-t<0$, the criterion is equivalent to positivity of all the other entries and the four inequalities
+\begin{equation}\label{e:reciprocal}
+ \frac{1}{h_{m+u}}+\frac{1}{h_{m-u}}\ \le\ \frac{1}{t}
+ \qquad(u\in\D).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Consider a line $m+\{0,u,-u\}$. Left multiplication by $D_m$ preserves rank and permutes Weyl coefficients up to phases. Every nonidentity $D_u$ has trace zero and cube $I$, and its eigenvalues are $1,\omega,\omega^2$. A linear combination of $I,D_u,D_u^2$ whose coefficients sum to zero annihilates an eigenvector for eigenvalue one. The phases relating $D_u^2$ and $D_{-u}$ do not affect the quadratic form. Two-block positivity therefore requires the diagonal form $\mathrm{diag}(a,b,c)$ to be nonnegative on the complex plane $z_0+z_1+z_2=0$. Its compression there has trace $2(a+b+c)/3$ and determinant $(ab+ac+bc)/3$. Nonnegativity of both is equivalent to \eqref{e:lorentz}.
+
+Conversely, assume the line tests. The same plane contains every vector supported at two of its three coordinates with opposite coefficients. Every two points of $V$ share a line. Thus the sum of any two weights is nonnegative, and there is at most one negative weight. If there is none, the operator is positive semidefinite. Otherwise translate it to $h_0=-t$. On a line through zero the two remaining weights $a,b$ are at least $t>0$. The determinant condition $ab-t(a+b)\ge0$ is exactly \eqref{e:reciprocal}. In the reverse direction, \eqref{e:reciprocal} gives $a,b>t$ and both compression inequalities on each line through zero. The other lines have positive weights.
+
+For any singular $C=\sum c_uD_u$ choose a unit vector $x\in\ker C$. Put $s_u=|\langle x,D_ux\rangle|^2$. Applying Parseval to $|x\rangle\langle x|$ in the orthonormal matrix basis $D_u/\sqrt 3$ gives $\sum_{u\in V}s_u=3$. Since $s_0=1$ and $s_{-u}=s_u$, we have $\sum_{u\in\D}s_u=1$. The four reciprocal inequalities now give
+\[
+ \sum_{u\ne0}\frac{s_u}{h_u}
+ =\sum_{u\in\D}s_u\left(\frac1{h_u}+\frac1{h_{-u}}\right)\le\frac1t.
+\]
+Finally $\langle x,Cx\rangle=0$. Weighted Cauchy--Schwarz yields
+\[
+ |c_0|^2=\left|\sum_{u\ne0}c_u\langle x,D_ux\rangle\right|^2
+ \le\left(\sum_{u\ne0}h_u|c_u|^2\right)\left(\sum_{u\ne0}s_u/h_u\right).
+\]
+This proves $\sum h_u|c_u|^2\ge0$ for every singular $C$.
+\end{proof}
+
+In particular the minimum expectation of $H_h$ on unit vectors of Schmidt rank at most two is explicitly
+\[
+ \min_{\text{affine lines }(a,b,c)}
+ \frac{a+b+c-\sqrt{a^2+b^2+c^2-ab-ac-bc}}{3}.
+\]
+Indeed $H_h-tI$ passes the twelve tests precisely when every line compression has least eigenvalue at least $t$.
+
+\section{A population test and a low-rank decomposition}
+The Schmidt number of a bipartite state is the least $k$ such that the state is a convex combination of projectors onto vectors of Schmidt rank at most $k$ \cite{TH,Sanpera}. For probabilities $p=(p_u)_{u\in V}$, write $\rho_p=\sum p_u|b_u\rangle\langle b_u|$. Bae and collaborators previously obtained the reflected products $p_jp_{2m-j}$ in their quasi-pure lower bound on concurrence \cite[Eqs.~(5), (8)]{Bae}. In their normalization, for $d=3$ the bound reads $C_{\rm qp}=\max\{0,p_m-\sum_{u\in\D}\sqrt{p_{m+u}p_{m-u}}\}/\sqrt3$ when $m$ maximizes $p_m$. We prove that the same statistic has an exact Schmidt-number-three threshold, and give a decomposition at and below that threshold.
+
+\begin{theorem}\label{t:schmidt}
+For any index $m$ of maximum population, $\sn(\rho_p)\le2$ if and only if
+\begin{equation}\label{e:pop}
+ p_m\ \le\ \frac12 +\sum_{u\in\D}\sqrt{p_{m+u}p_{m-u}} .
+\end{equation}
+If the inequality fails, the Schmidt number is three. These conclusions allow arbitrary zero populations.
+\end{theorem}
+\begin{proof}
+A state has Schmidt number at most two exactly when it has nonnegative pairing with every two-block positive Hermitian operator, by separation of the closed convex hull of the rank-at-most-two pure states. The finite local-unitary twirl over $D_v\otimes\overline{D_v}$ dephases in the Bell basis: the nine $b_u$ transform by the nine distinct characters of $V$. Twirling preserves two-block positivity and the pairing with $\rho_p$. It therefore suffices to test $H_h$ as in Theorem~\ref{t:lines}. This use of a symmetry to reduce a convex problem is standard \cite{VW}.
+
+Fix a negative index $m$ and normalize $h_m=-1$. In a pair of opposite positions let $a,b$ be the weights of $H_h$ and $p,q$ the populations. By \eqref{e:reciprocal}, $(a-1)(b-1)\ge1$ with both factors positive. Hence
+\[
+ \inf(ap+bq)=p+q+\inf_{x>0}(px+q/x)=(\sqrt p+\sqrt q)^2.
+\]
+This is an infimum when exactly one population vanishes. Pair choices are independent, since lines not through $m$ have positive weights. All such witnesses have nonnegative pairing precisely when
+\[
+ p_m\le\sum_{u\in\D}\bigl(\sqrt{p_{m+u}}+\sqrt{p_{m-u}}\bigr)^2.
+\]
+The right-hand side is $1-p_m+2\sum_{u\in\D}\sqrt{p_{m+u}p_{m-u}}$, giving \eqref{e:pop}. Every index of population at most $1/2$ satisfies it automatically. At most one population can exceed $1/2$.
+\end{proof}
+
+There is also a direct way to produce a decomposition when \eqref{e:pop} holds. Twirling the projector on $\ve C/\sqrt3$, for $C=\sum c_uD_u$, gives Bell populations $|c_u|^2$ (allowing an unnormalized projector). If $p_m\ge1/2$, assign a central weight $x_u$ to the line $m+\{0,u,-u\}$. For $p=p_{m+u}$, $q=p_{m-u}$, choose it in
+\[
+ (\sqrt p-\sqrt q)^2\le x_u\le(\sqrt p+\sqrt q)^2,\qquad
+ \sum_{u\in\D}x_u=p_m .
+\]
+The lower endpoints sum to at most $1-p_m\le p_m$ and the upper endpoints sum to at least $p_m$ by the theorem. Start at the lower endpoints and distribute the excess up to each upper endpoint. On each line the three lengths $\sqrt{x_u},\sqrt p,\sqrt q$ satisfy the triangle inequalities. Choose phases so that the corresponding three complex numbers sum to zero. The line construction in the first proof then gives a singular matrix with these squared coefficient magnitudes. Its twirled projector contributes exactly the required three populations. Adding the four unnormalized twirls gives $\rho_p$.
+
+If all populations are at most $1/2$, $p$ is a convex combination of distributions uniform on two distinct sites. Indeed the extreme points of $0\le p_i\le1/2$, $\sum p_i=1$, have no coordinates strictly between the bounds: any such coordinate requires a second, and the two can be varied oppositely. On the line joining either pair of sites, two coefficients of equal magnitude and a zero third coefficient give a singular matrix by the same phase choice. This produces a rank-at-most-two decomposition in this case as well.
+
+\begin{corollary}\label{c:weight}
+The minimum $w$ among all decompositions $\rho_p=(1-w)\sigma+w\tau$ with $\sn(\sigma)\le2$ and $\tau$ any state is
+\[
+ w_* = \max\!\left\{0,\ 2p_m-1-2\sum_{u\in\D}\sqrt{p_{m+u}p_{m-u}}\right\}.
+\]
+When $w_*>0$, the choice $\tau=|b_m\rangle\langle b_m|$ attains the minimum.
+\end{corollary}
+\begin{proof}
+Each of the witnesses normalized by $h_m=-1$ in the proof of Theorem~\ref{t:schmidt} has least eigenvalue $-1$. Hence $\Tr(H_h\rho_p)\ge-w$ for any such decomposition, even if the summands have coherences. Taking the infimum over those witnesses gives $w\ge w_*$. If $0<w_*<1$, remove $w_*|b_m\rangle\langle b_m|$. The remaining central mass $p_m-w_*$ equals $\sum_{u\in\D}(\sqrt{p_{m+u}}+\sqrt{p_{m-u}})^2$. It is therefore at least the total mass outside $m$. After normalization the center is still maximal and saturates the criterion. The residual state has Schmidt number at most two. The case $w_*=0$ is Theorem~\ref{t:schmidt}, and $w_*=1$ forces $p_m=1$.
+\end{proof}
+
+\subsection*{The generalized axisymmetric facet}
+Seelbach Benkner, Siewert, G\"uhne and Sent\'is studied a two-parameter facet of generalized axisymmetric qutrit states in \cite[Secs.~V--VI, Fig.~4]{Benkner}. They determined its separable region and established a curved boundary for their constructive upper bound on Schmidt number. They left open whether the states in the yellow region of their figure have Schmidt number two or three.
+
+\begin{corollary}\label{c:facet}
+Let $0\le z\le1$, $-1\le r\le1$ be the facet parameters of \cite[Eqs.~(57)--(60)]{Benkner}. Its states have Schmidt number three exactly when
+\[
+ z>\frac{1+\sqrt{1-r^2}}{2+\sqrt{1-r^2}}.
+\]
+Equality has Schmidt number two. Every state in the interior of the previously undecided yellow region has Schmidt number three.
+\end{corollary}
+\begin{proof}
+By the Bell decomposition in \cite[Eqs.~(29), (30), (35)]{Benkner}, the identity Bell site has population $z$, the sites $Z,Z^2$ have zero population, and the three sites in each of the two remaining rows have common populations $p_+=(1-z)(1+r)/6$ and $p_-=(1-z)(1-r)/6$, respectively. Exchanging the row labels leaves the criterion invariant. Every noncentral population is at most $1/3$. Therefore only the identity can violate Theorem~\ref{t:schmidt}, even when it is not a maximizing site. The sum of the four geometric means around it is $3\sqrt{p_+p_-}=(1-z)\sqrt{1-r^2}/2$. The displayed result follows on solving \eqref{e:pop} for $z$. At equality $z\ge1/2>1/3$, excluding separability by Bell fidelity.
+\end{proof}
+The equality curve itself is the authors' Eq.~(A8), $\sqrt{x_1}=\sqrt{x_2}+\sqrt{x_3}$, obtained there with circulant pure-state representatives. The new direction is necessity. Their separability polytope \cite[Sec.~V]{Benkner} is $x_1\le\min(x_2,x_3)$, or $z\le(1-|r|)/(3-|r|)$ in these coordinates. Together the two thresholds specify all three Schmidt numbers throughout this facet.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.5cm,y=3cm,font=\small]
+  \fill[blue!7] (-1,0) rectangle (1,1);
+  \fill[teal!16] (-1,1) -- (1,1) --
+    plot[domain=180:0,samples=101] ({-cos(\x)},{(1+sin(\x))/(2+sin(\x))}) -- cycle;
+  \fill[orange!13] (-1,0) --
+    plot[domain=-1:1,samples=101] (\x,{(1-abs(\x))/(3-abs(\x))}) -- cycle;
+  \draw[teal!65!black,thick] plot[domain=0:180,samples=101]
+    ({-cos(\x)},{(1+sin(\x))/(2+sin(\x))});
+  \draw[black!65] plot[domain=-1:1,samples=101] (\x,{(1-abs(\x))/(3-abs(\x))});
+  \draw (-1,1) -- (-1,0) -- (1,0);
+  \foreach \x in {-1,0,1} \draw (\x,0) -- +(0,-0.025) node[below] {$\x$};
+  \foreach \y/\lab in {0/0,0.5/{1/2},1/1}
+    \draw (-1,\y) -- +(-0.02,0) node[left] {$\lab$};
+  \node[left] at (-1.22,0.77) {$z$};
+  \node[right] at (1.03,0) {$r$};
+  \node at (0,0.84) {Schmidt number 3};
+  \node at (0,0.47) {Schmidt number 2};
+  \node at (0,0.15) {Separable};
+\end{tikzpicture}
+\caption{The qutrit facet in the coordinates of Corollary~\ref{c:facet}.
+The separable region includes its boundary. The upper curve has Schmidt number two.
+The two curves were obtained in~\cite{Benkner}; Corollary~\ref{c:facet} determines the Schmidt number throughout the region above the upper curve.}
+\label{fig:facet}
+\end{figure}
+
+\paragraph{Two states with the same spectrum.}
+Put mass $3/5$ at zero and $1/5$ at each of two other sites. For the sites $u,-u$ the right-hand side of \eqref{e:pop} is $7/10$. For linearly independent sites $u,v$ it is $1/2$. The Schmidt numbers are exactly two and three, respectively: a separable state has squared overlap at most $1/3$ with any normalized maximally entangled qutrit vector, by Cauchy--Schwarz on product vectors and convexity. Both of these states exceed that fidelity. For a distribution supported on a single affine line, the Weyl matrices are simultaneously diagonal after a common left translation; its state is locally equivalent to a maximally correlated state. On this family the coherence-number-two comparison-matrix criterion of Ringbauer and collaborators also applies \cite{Ringbauer}. For comparison, the isotropic family with population $F$ at zero and $(1-F)/8$ elsewhere recovers the known threshold $F=2/3$ for Schmidt number three on its high-fidelity branch \cite{TH}.
+
+\begin{corollary}\label{c:measurement}
+For an arbitrary two-qutrit state $\sigma$, let $p_u=\langle b_u,\sigma b_u\rangle$ be its Bell measurement probabilities. These probabilities certify Schmidt number three exactly when they violate \eqref{e:pop}.
+\end{corollary}
+\begin{proof}
+Shared randomness and local Weyl unitaries implement the twirl used above. It preserves all nine measured populations and sends $\sigma$ to $\rho_p$. Such a mixture of local unitaries cannot increase Schmidt number. Thus violation certifies Schmidt number three for $\sigma$ itself. When \eqref{e:pop} holds, $\rho_p$ is a state with precisely the same probabilities and Schmidt number at most two. No criterion using just these probabilities can then certify Schmidt number three.
+\end{proof}
+
+\paragraph{Uniform Bell populations.}
+Under uniform Lebesgue measure on the eight-dimensional probability simplex, the fraction with Schmidt number three is
+\[
+ 9\left(\frac13-\frac{\pi}{9\sqrt3}\right)^4 .
+\]
+To see this, write $p_u=E_u/\sum E_v$ with independent mean-one exponential variables. By homogeneity a fixed center violates the criterion exactly when $E_m>\sum_{u\in\D}(\sqrt{E_{m+u}}+\sqrt{E_{m-u}})^2$. Conditioning on the other eight exponentials gives probability $I^4$, where $I=\mathbb E\exp[-(\sqrt{E_1}+\sqrt{E_2})^2]$. Setting $x=\sqrt{E_1},\ y=\sqrt{E_2}$ and then $y=tx$ gives
+\[
+ I=\int_0^\infty\!\int_0^\infty 4xy e^{-2(x^2+xy+y^2)}\,dx\,dy
+  =\tfrac12\int_0^\infty\frac{t\,dt}{(1+t+t^2)^2}
+  =\tfrac13-\frac{\pi}{9\sqrt3}.
+\]
+The nine possible violation events are disjoint, since each requires its center to carry more than half the mass. This is approximately $0.272\%$ of the Bell probability simplex. The calculation uses the uniform measure on this simplex.
+
+\section{One logical qutrit in a Werner test}
+At the qutrit Werner endpoint, the operator tested on vectors of Schmidt rank at most two is
+$K_n=(I-\tfrac32|b_0\rangle\langle b_0|)^{\otimes n}$.
+Fix an $n$-qutrit stabilizer code $Q$ of dimension three on Alice's side. Its stabilizer $S$ has size $3^{n-1}$. Mishra and Senthilkumar's syndrome decomposition \cite[compression notes, Prop.~14(a)]{MScode} identifies the compression to $Q$ on Alice with a direct sum over Bob's syndrome sectors, using conjugate sectors under partial transpose. Each sector is a qutrit Bell-diagonal operator whose logical weights, indexed by nine Pauli cosets $E S$ in that syndrome, are
+\[
+ h(E S)=\frac1{|S|}\sum_{s\in S}(-1/2)^{n-\operatorname{wt}(E s)} .
+\]
+Here $\operatorname{wt}$ counts nonidentity physical sites. An affine line of the nine logical labels comes from a coset of a maximal physical commuting Pauli subgroup extending $S$.
+
+\begin{corollary}
+The one-sided compression of $K_n$ to $Q$ is two-block positive if and only if the twelve line tests hold in each syndrome. In that event every plane in $Q$ is allowed on Alice's side, with arbitrary vectors on Bob's side.
+\end{corollary}
+\begin{proof}
+Projecting a Schmidt-rank-at-most-two vector onto a syndrome on Bob's side preserves the rank bound. Its expectation in the direct sum is the sum of the sector expectations. A violating vector in a single sector is also a violating vector for the compression. Apply Theorem~\ref{t:lines} within each sector.
+\end{proof}
+The tests in this corollary are instances of the stabilizer-domination inequalities in \cite[Sec.~7]{MS}. The source tested those inequalities exhaustively for graph representatives through four copies with floating-point character sums. The corollary gives a test for one encoded qutrit at any number of copies. General four-copy distillability allows Alice's two-dimensional support to be arbitrary in her full physical space, and the every-copy endpoint remains an open question \cite{HRZ,MS}.
+
+\section*{Provenance, verification and AI contribution}
+Ansh Mishra and Aryan Senthilkumar posed the line-sufficiency question, supplied its numerical evidence and derived the stabilizer compression. Their separate counterexample concerns local dimension nine \cite{MS}. The accompanying Lean theorem \texttt{WernerBell.bell\_line\_iff} verifies the equivalence in centered Weyl coordinates with the unique negative coefficient normalized to $-1$ at the identity and positive weights on the other eight coefficients. It treats singular complex $3\times3$ matrices explicitly and proves the pure-state frame identity. The Bell reshaping, affine normalization, mixed-state theorems, decomposition and stabilizer application are written proofs. A separate exact-arithmetic script checks finite examples, including the isospectral pair.
+Cole Dexter directed the research program. GPT 6.2 Astra and its Codex agents selected the question during the Werner investigation, derived and independently checked the proofs, compared the original sources, formalized the centered equivalence in Lean, wrote the computational checks, and drafted and typeset the manuscript. The \href{https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.md}{research companion} links the Lean file, the exact arithmetic checks, and the commands to reproduce them.
+
+\begin{thebibliography}{9}
+\bibitem{MS} A. Mishra and A. Senthilkumar,
+\emph{Werner states at the NPT endpoint: multi-copy undistillability results}, public research notes (2026),
+\href{https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L909-L937}{support and projector notes, Sec.~7, Bell-diagonal operators, addition of November 9}.
+\bibitem{MScode} A. Mishra and A. Senthilkumar,
+\emph{Werner states at the NPT endpoint}, ibid.,
+\href{https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/compression-notes/NOTES.md#L822-L860}{compression notes, Proposition~14}.
+\bibitem{TH} B. M. Terhal and P. Horodecki, Schmidt number for density matrices,
+\emph{Phys. Rev. A} \textbf{61} (2000), 040301(R). \href{https://doi.org/10.1103/PhysRevA.61.040301}{doi:10.1103/PhysRevA.61.040301}.
+\bibitem{Sanpera} A. Sanpera, D. Bru\ss, and M. Lewenstein, Schmidt-number witnesses and bound entanglement,
+\emph{Phys. Rev. A} \textbf{63} (2001), 050301(R). \href{https://doi.org/10.1103/PhysRevA.63.050301}{doi:10.1103/PhysRevA.63.050301}.
+\bibitem{VW} K. G. H. Vollbrecht and R. F. Werner, Entanglement measures under symmetry, \emph{Phys. Rev. A} \textbf{64} (2001), 062307. \href{https://doi.org/10.1103/PhysRevA.64.062307}{doi:10.1103/PhysRevA.64.062307}.
+\bibitem{Benkner} M. Seelbach Benkner, J. Siewert, O. G\"uhne and G. Sent\'is, Characterizing generalized axisymmetric quantum states in $d\times d$ systems, \emph{Phys. Rev. A} \textbf{106} (2022), 022415. \href{https://doi.org/10.1103/PhysRevA.106.022415}{doi:10.1103/PhysRevA.106.022415}.
+\bibitem{Bae} J. Bae, M. Tiersch, S. Sauer, F. de Melo, F. Mintert, B. Hiesmayr and A. Buchleitner, Detection and typicality of bound entangled states, \emph{Phys. Rev. A} \textbf{80} (2009), 022317. \href{https://doi.org/10.1103/PhysRevA.80.022317}{doi:10.1103/PhysRevA.80.022317}.
+\bibitem{CKL} S. J. Cho, S.-H. Kye and S. G. Lee, Generalized Choi maps in three-dimensional matrix algebra, \emph{Linear Algebra Appl.} \textbf{171} (1992), 213--224. \href{https://doi.org/10.1016/0024-3795(92)90260-H}{doi:10.1016/0024-3795(92)90260-H}.
+\bibitem{Ringbauer} M. Ringbauer, T. R. Bromley, M. Cianciaruso, L. Lami, W. Y. S. Lau, G. Adesso, A. G. White, A. Fedrizzi and M. Piani, Certification and quantification of multilevel quantum coherence, \emph{Phys. Rev. X} \textbf{8} (2018), 041007. \href{https://doi.org/10.1103/PhysRevX.8.041007}{doi:10.1103/PhysRevX.8.041007}.
+\bibitem{HRZ} P. Horodecki, L. Rudnicki, and K. \.{Z}yczkowski, Five open problems in quantum information theory,
+\emph{PRX Quantum} \textbf{3} (2022), 010101. \href{https://doi.org/10.1103/PRXQuantum.3.010101}{doi:10.1103/PRXQuantum.3.010101}.
+\end{thebibliography}
+\end{document}

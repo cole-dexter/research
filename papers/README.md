@@ -1,6 +1,6 @@
 # Research papers
 
-The catalog lists 36 manuscripts answering published questions. Seven have repository editions only. The other 29 also have a public record on the alphaXiv AI Track. The separate Meng manuscript below gives a dimension classification for a related bound and a partial answer to the general cube-free question.
+The catalog lists 37 manuscripts answering published questions. Eight have repository editions only. The other 29 also have a public record on the alphaXiv AI Track. The separate Meng manuscript below gives a dimension classification for a related bound and a partial answer to the general cube-free question.
 
 Each joint edition credits Cole Dexter and the contributing AI coauthors. The arXiv-format edition names Cole Dexter as author and describes the AI contributions. An alphaXiv link identifies a posted preprint. The [authorship record](../AUTHORS.md) explains how the repository assigns credit.
 
@@ -14,6 +14,7 @@ The completed-paper catalog is reserved for full answers to the questions identi
 
 | Manuscript and subject | Joint authors | Joint edition | arXiv-format edition | Original question and supporting material |
 | --- | --- | --- | --- | --- |
+| Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs<br>`quant-ph` | Cole Dexter, GPT 6.2 Astra | [PDF](qutrit-bell-schmidt-number.pdf) · [TeX](qutrit-bell-schmidt-number.tex) | [PDF](arxiv/qutrit-bell-schmidt-number.pdf) · [TeX](arxiv/qutrit-bell-schmidt-number.tex) | [Mishra and Senthilkumar, §7](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L912-L937) · [Companion](qutrit-bell-schmidt-number.md) |
 | Sharp joint-rank thresholds for Rényi subadditivity and entanglement distribution<br>`quant-ph`, `math-ph` | Cole Dexter, GPT 6.2 Astra | [PDF](renyi-subadditivity-rank-thresholds.pdf) · [TeX](renyi-subadditivity-rank-thresholds.tex) | [PDF](arxiv/renyi-subadditivity-rank-thresholds.pdf) · [TeX](arxiv/renyi-subadditivity-rank-thresholds.tex) | [Zuppardo et al.](https://doi.org/10.1103/PhysRevA.93.012305) · [Companion](renyi-subadditivity-rank-thresholds.md) |
 | A tight approximation threshold for worst-case total completion time under scenarios<br>`cs.DS`, `math.OC` | Cole Dexter, GPT 6.2 Astra | [PDF](minmax-scenario-completion.pdf) · [TeX](minmax-scenario-completion.tex) | [PDF](arxiv/minmax-scenario-completion.pdf) · [TeX](arxiv/minmax-scenario-completion.tex) | [Bosman et al., §3](https://doi.org/10.1007/s00224-025-10232-z) · [Companion](minmax-scenario-completion.md) |
 | The exact period of the Miklós–Post subtraction game<br>`math.CO`, `cs.DM` | Cole Dexter, GPT 6.2 Astra | [PDF](seeded-subtraction-periods.pdf) · [TeX](seeded-subtraction-periods.tex) | [PDF](arxiv/seeded-subtraction-periods.pdf) · [TeX](arxiv/seeded-subtraction-periods.tex) | [Miklós and Post](https://doi.org/10.1007/s00182-024-00911-5) · [Companion](seeded-subtraction-periods.md) |

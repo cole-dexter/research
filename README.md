@@ -8,6 +8,7 @@ Independent research in mathematics, theoretical computer science, and quantum i
 
 | Area | Result | Read |
 | --- | --- | --- |
+| Quantum entanglement | The nine Bell probabilities give an exact test for genuine three-dimensional entanglement in a Bell-diagonal qutrit pair. Two states with the same 60%, 20%, 20% spectrum can fall on opposite sides of the boundary. | [Paper](papers/qutrit-bell-schmidt-number.pdf) · [Criterion and examples](papers/qutrit-bell-schmidt-number.md) |
 | Quantum information | We settled the qutrit conjecture of Zuppardo and coauthors. For a pure three-party state, if the sender keeps a system with at most three levels, the gain in logarithmic negativity cannot exceed the logarithmic negativity across the carrier cut. The original authors gave a four-level counterexample. Our paper also determines the sharp joint-rank thresholds for Rényi subadditivity. | [Paper](papers/renyi-subadditivity-rank-thresholds.pdf) · [Proof and verification](papers/renyi-subadditivity-rank-thresholds.md) |
 | Robust scheduling | For every fixed $m\ge3$, the best polynomial-time approximation factor on $m$ identical machines is $m$, assuming $\mathrm{P}\ne\mathrm{NP}$. This answers the question of Bosman and coauthors about worst-case total completion time with an unrestricted number of listed scenarios. | [Paper](papers/minmax-scenario-completion.pdf) · [Hardness proof and matching algorithm](papers/minmax-scenario-completion.md) |
 | Graph theory | We classified the leafless graphs that attain the extremal vertex or edge metric dimension, settling two conjectures of Knor, Sedlar and Škrekovski about the number of distance landmarks needed to distinguish vertices or edges. | [Paper](papers/extremal-graph-localization.pdf) · [Proof and graph checks](papers/extremal-graph-localization.md) |
@@ -18,6 +19,8 @@ Independent research in mathematics, theoretical computer science, and quantum i
 The catalog also covers permutation inequalities, graph constructions, tilings, scheduling designs, and integer sequences. Each entry links to the joint edition and the edition prepared for submission. [All manuscripts](papers/README.md)
 
 ## Open investigations
+
+- **Entanglement distillation.** Can four copies of the three-level Werner state at its one-copy distillation threshold yield a distillable qubit pair? The unrestricted problem remains open. [Technical note and code](notes/four-copy-werner.md)
 
 - **Quantum entanglement.** What is the smallest number of nonzero coefficients needed to describe an absolutely maximally entangled state of four six-level systems in a product basis? Our lower bound is 44. A known construction uses 60. [Technical note and certificate](notes/ame-six-support.md)
 - **Planar discrete Brunn–Minkowski conjecture.** The triangulation inequality holds when either summand has exactly one occupied interior point. We also determined the sharp asymptotic minimum for a fixed summand. The general finite conjecture remains open. [Project and current results](notes/arxiv-1812.04117.md)
