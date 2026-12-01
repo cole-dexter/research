@@ -4,6 +4,10 @@ The review began at [research main, 7b57276](https://github.com/cole-dexter/rese
 
 ## Independent repository editions
 
+### Extremal vertex and edge metric dimensions of leafless graphs
+
+For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Source question](https://doi.org/10.3390/math10142411) · [Companion and verification](../papers/extremal-graph-localization.md) · [Joint PDF](../papers/extremal-graph-localization.pdf) · [arXiv-format PDF](../papers/arxiv/extremal-graph-localization.pdf)
+
 ### Sharp bounds for breakout groups
 
 Miller, Barr, Kavanagh, Valkov and Purchase posed the adjacent-group scheduling problem in 2021. Tables 3 and 4 of the Miller–Valkov–Abel 2026 supplement document a one-round gap for each of the five profiles reported here. Their known schedules attain the lower bounds. Our paper proves matching upper bounds and a divisibility obstruction that applies to arbitrarily large orders. It identifies the classical fact about one-factorizations of the complete graph on six vertices and credits the existing affine-plane constructions. [Original problem](https://doi.org/10.3390/sym13010013) · [Published tables](https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf#page=4) · [Both editions and checks](../papers/almost-uniform-social-golfer.md)

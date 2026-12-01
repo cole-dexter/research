@@ -4,6 +4,8 @@
 
 ## Current independent research
 
+For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Manuscript and verification](papers/extremal-graph-localization.md)
+
 Cole expanded the program to independently posed problems with a verifiable full solution and a concrete consequence. The string-distance investigation settled two conjectures of Alfuraidan, Algarni and Echi and answered their counting question for words whose maximum gap is four below their length. Its three-run theorem gives an exact allowance for using a mismatch count to screen an equal-length candidate by edit distance. [Results and verification](papers/three-run-hamming-levenshtein.md)
 
 Cole selected the planar discrete Brunn–Minkowski triangulation conjecture. For every fixed summand we have determined the sharp asymptotic minimum over all companions of each size, including the lattice shape approached by near-minimizers. For finite sets of arbitrary size, the conjecture holds whenever either has exactly one occupied interior point. The proof includes companions with no interior points and companions with any positive number. The general finite conjecture remains open. The technical notes and local verification commands are maintained here. [Project and current scope](notes/arxiv-1812.04117.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md)

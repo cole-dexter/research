@@ -6,6 +6,10 @@ The [public preprint index](papers/README.md#published-papers) lists the alphaXi
 
 ## Completed answers to named questions
 
+### Extremal vertex and edge metric dimensions of leafless graphs
+
+For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Source question](https://doi.org/10.3390/math10142411) · [Companion and verification](papers/extremal-graph-localization.md) · [Joint PDF](papers/extremal-graph-localization.pdf) · [arXiv-format PDF](papers/arxiv/extremal-graph-localization.pdf)
+
 ### Optimal breakout schedules with adjacent group sizes
 
 Cole Dexter and GPT 6.2 Astra determined the exact number of no-repeat rounds for five group profiles whose bounds differed by one in the 2026 tables of Miller, Valkov and Abel. For 13 or 14 people in triples and quartets the maximum is four rounds. For 21, 22 or 23 people in quartets and quintets the maximum is five. A divisibility theorem and the published affine-plane constructions settle an infinite family. Lean verifies the general obstruction directly from the scheduling rules, and a separate kernel enumeration verifies the one-factorization fact used in the 13-person proof. The paper supplies the geometric construction and the combinatorial reduction for that case. [Published tables](https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf#page=4) · [Proof and checks](papers/almost-uniform-social-golfer.md) · [Joint PDF](papers/almost-uniform-social-golfer.pdf) · [arXiv-format PDF](papers/arxiv/almost-uniform-social-golfer.pdf)

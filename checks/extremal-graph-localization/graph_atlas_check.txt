@@ -1,0 +1,4 @@
+atlas entries 1253
+{'eligible': 583, 'rank>=3 biconnected': 523, 'vertex equality': 3, 'edge equality': 9}
+{'old graphs': 30, 'oriented ears': 3012, 'vertex rooted sets': 30792, 'edge rooted sets': 24252}
+{'prescribed triples': 1400, 'ordered petal lengths': 100}
