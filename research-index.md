@@ -116,7 +116,9 @@ Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed
 
 ### Four-copy distillability of the qutrit Werner state
 
-For $0\le t\le0.487$, the minimum over all normalized complex Schmidt-rank-at-most-two vectors is exactly $(1-2t)(1-t)^3$. The proof identifies all minimizers at positive parameters in this interval. A separate local result covers the endpoint within Frobenius distance 0.031 of a normalized product core. Positivity without an exact value is known through $t=0.49791143285$. The unrestricted sign at $t=1/2$ remains open. [Sharp minimum and verification](notes/werner-followup/sharp-curve.md) · [Endpoint neighborhood](notes/werner-followup/uniform-core-neighborhood.md) · [Other witness restrictions](notes/four-copy-werner.md)
+For $0\le t\le0.487$, the minimum over all normalized complex Schmidt-rank-at-most-two vectors is exactly $(1-2t)(1-t)^3$. The proof identifies all minimizers at positive parameters in this interval. A separate local result covers the endpoint within Frobenius distance 0.031 of a normalized product core. At the endpoint, positivity also holds on an open neighborhood of every plane supported on local qubits at any two of the four sites, with the other party unrestricted. [Plane-neighborhood theorem](notes/werner-followup/two-qubit-sites.md)
+
+Positivity without an exact value is known through $t=0.49791143285$. The unrestricted sign at $t=1/2$ remains open. [Sharp minimum and verification](notes/werner-followup/sharp-curve.md) · [Endpoint neighborhood](notes/werner-followup/uniform-core-neighborhood.md) · [Other witness restrictions](notes/four-copy-werner.md)
 
 ### Support of four maximally entangled six-level systems
 

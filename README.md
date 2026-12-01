@@ -20,7 +20,7 @@ The catalog also covers permutation inequalities, graph constructions, tilings, 
 
 ## Open investigations
 
-- **Entanglement distillation.** Can four copies of the three-level Werner state at its one-copy distillation threshold yield a distillable qubit pair? The exact optimum is known through $t=0.487$, including part of the entangled range. Distillability at the endpoint $t=1/2$ remains open. [Proof and verification](notes/werner-followup/sharp-curve.md) · [Project](notes/four-copy-werner.md)
+- **Entanglement distillation.** Can four copies of the three-level Werner state at its one-copy distillation threshold yield a distillable qubit pair? The exact optimum is known through $t=0.487$, including part of the entangled range. The endpoint $t=1/2$ remains open. A negative test would have to stay a positive distance from every plane with local qubit support at two sites. [Exact minimum](notes/werner-followup/sharp-curve.md) · [Endpoint theorem](notes/werner-followup/two-qubit-sites.md)
 
 - **Quantum entanglement.** What is the smallest number of nonzero coefficients needed to describe an absolutely maximally entangled state of four six-level systems in a product basis? Our lower bound is 44. A known construction uses 60. [Technical note and certificate](notes/ame-six-support.md)
 - **Planar discrete Brunn–Minkowski conjecture.** The triangulation inequality holds when either summand has exactly one occupied interior point. We also determined the sharp asymptotic minimum for a fixed summand. The general finite conjecture remains open. [Project and current results](notes/arxiv-1812.04117.md)
