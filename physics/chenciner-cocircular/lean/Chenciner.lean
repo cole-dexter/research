@@ -8,3 +8,6 @@ import Chenciner.Quadrature.Corollaries
 import Chenciner.Lift
 import Chenciner.Period.Check
 import Chenciner.Kernels.Statements
+import Chenciner.Geometry.Check
+import Chenciner.Equality.Check
+import Chenciner.Equality.Assembly
