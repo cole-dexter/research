@@ -1,0 +1,3 @@
+chart 1  g1 in [2.9399999999999999, 3.1415926535897936]  nb 8  minw 0.0002
+cells 2048  boxes: outside 0  proved 112535  FAILED 0
+proved volume 1.266644  smallest proved box width 6.300e-03  min lower bound gradG2 6.162e-02  min lower bound -chat 3.199e-11
