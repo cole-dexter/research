@@ -4,6 +4,10 @@ The review began at [research main, 7b57276](https://github.com/cole-dexter/rese
 
 ## Independent repository editions
 
+### Sharp bounds for breakout groups
+
+Miller, Barr, Kavanagh, Valkov and Purchase posed the adjacent-group scheduling problem in 2021. Tables 3 and 4 of the Miller–Valkov–Abel 2026 supplement document a one-round gap for each of the five profiles reported here. Their known schedules attain the lower bounds. Our paper proves matching upper bounds and a divisibility obstruction that applies to arbitrarily large orders. It identifies the classical fact about one-factorizations of the complete graph on six vertices and credits the existing affine-plane constructions. [Original problem](https://doi.org/10.3390/sym13010013) · [Published tables](https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf#page=4) · [Both editions and checks](../papers/almost-uniform-social-golfer.md)
+
 ### String distance and run structure
 
 Alfuraidan, Algarni and Echi posed Conjectures 6.1 and 6.4 and Question 6.3 in June 2026. We checked the exact quantifiers against the journal article, its references, and the later paper *Stable Levenshtein Spheres for Run Strings*, which studies sphere cardinalities. The authors' Proposition 2.10 already supplied the lower bound for Conjecture 6.1. We found no earlier proof of its upper bound or published correction of Conjecture 6.4 in those searches. The repository paper gives a full proof, an explicit counterexample and counting formulas. The authors of the source retain credit for their lower bound and earlier classifications. [Source](https://doi.org/10.1051/ita/2026020) · [Later citing paper](https://doi.org/10.3390/a19110999) · [Both repository editions and checks](../papers/three-run-hamming-levenshtein.md)

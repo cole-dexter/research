@@ -8,6 +8,8 @@ Cole expanded the program to independently posed problems with a verifiable full
 
 Cole selected the planar discrete Brunn–Minkowski triangulation conjecture. For every fixed summand we have determined the sharp asymptotic minimum over all companions of each size, including the lattice shape approached by near-minimizers. For finite sets of arbitrary size, the conjecture holds whenever either has exactly one occupied interior point. The proof includes companions with no interior points and companions with any positive number. The general finite conjecture remains open. The technical notes and local verification commands are maintained here. [Project and current scope](notes/arxiv-1812.04117.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md)
 
+The independent breakout-group scheduling project resolved five published gaps between known schedules and their upper bounds and proved an obstruction for an infinite family. The reproducible example in the paper gives all four rounds for a class of thirteen people. [Schedule, theorem and verification](papers/almost-uniform-social-golfer.md)
+
 Research assignments, local Lean verification and publication are managed here. Cole discontinued Left to Solve participation on November 30, 2026. Its queue, status tables and submission links are historical records. The repository workflow that opened external pull requests is disabled.
 
 Use the existing fleet branch prefixes and record proof scope and reproduction commands alongside each result. Publish partial results as technical notes and reserve manuscripts for completed solutions.
