@@ -80,6 +80,10 @@ For every positive order and odd positive exponent, a shift followed by a revers
 
 ## Work in progress
 
+### Planar discrete Brunn–Minkowski inequality for triangulations
+
+Cole Dexter and GPT 6.2 Astra proved the conjectured inequality in several families, including an arbitrary summand paired with a set on two parallel lines or with the four vertices of a convex quadrilateral. A separate proof covers every four-point summand, including a triangle with a strictly interior point, against an arbitrary second summand. The full conjecture remains open. Lean verifies the restriction to non-extendible pairs. The technical note distinguishes the written slice arguments, formal lemmas and finite searches. [Four-point proof](notes/arxiv-1812.04117-four-point-summand.md) · [Technical note](notes/arxiv-1812.04117.md) · [Research PR #88](https://github.com/cole-dexter/research/pull/88) · [Lean sources](proofs/planar-triangulation/) · [Search and replay](computations/planar-triangulation/) · [Official whole problem](https://lefttosolve.com/p/arxiv-1812.04117)
+
 The following four official assignments were returned with desk notes on November 29, 2026. Each parent question remains open.
 
 - **A349576, a recurrence with a gcd in the denominator.** Lean proves that at least one pair of consecutive terms from index 1,790 through 396,555,440,409 has gcd greater than one. This rules out a proposed permanently coprime tail. Eventual periodicity remains undecided. [Checked proof](proofs/oeis-a349576-forced-reset.lean) · [Technical note](notes/oeis-a349576-forced-reset.md) · [Research PR #76](https://github.com/cole-dexter/research/pull/76) · [Official problem](https://lefttosolve.com/p/oeis-a349576)
