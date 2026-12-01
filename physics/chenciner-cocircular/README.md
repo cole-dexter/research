@@ -1,6 +1,6 @@
 # Chenciner's question on centred co-circular central configurations
 
-**Status (2026-12-01): just started; exploration only. A same-day web-wide novelty check is in progress.**
+**Status (2026-12-01): stopped. Already claimed for every n:** hexagonmath.org/abs/2610.00526 (24 Oct 2026, AI-produced, "Rigidity of Newtonian Centered Co-Circular Central Configurations"), with a follow-up hexagonmath.org/abs/2611.00760 for homogeneous and logarithmic potentials; neither has been read or checked by us. A separate n = 7 interval-arithmetic effort (GTommei, 29 Nov 2026) also exists. See `notes.md` for what we did before learning this.
 
 Authors: Cole Dexter and Fable 5.2.
 
