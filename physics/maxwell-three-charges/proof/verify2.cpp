@@ -206,6 +206,7 @@ struct Box { double lo[3], hi[3]; };
 //   ray from e12 through mu with the unit circle; lambda_3 = |mu-e12|/|e_3-e12|, lambda_1 = a (1-lambda_3),
 //   lambda_2 = (1-a)(1-lambda_3); u_3 = square root of e_3 with sin(phi_3) < 0.  Regular up to g1 = pi.
 static int CHART = 0;
+static int MUT = 0;   // mutation tests (must make the run FAIL): 1 = require chat > 0, 2 = threshold 1/9 -> 1/16 in G, 3 = require P < 0
 static void eval(const I p[3], Out &o){
   D cu[3], su[3];
   cu[0]=D(1.0); su[0]=D(0.0);
@@ -252,9 +253,9 @@ static int test(const Box &b, double *margins){
   I gg = ob.gradG2.range(); if (gg.bad() || !gg.pos()) return -1;
   for (int rep=0; rep<2; rep++){
     I kn = ob.kn2[rep].range(); if (kn.bad() || !kn.pos()) continue;
-    I ch = ob.chat[rep].range(); if (ch.bad() || !ch.neg()) continue;
+    I ch = ob.chat[rep].range(); if (ch.bad() || !(MUT==1 ? ch.pos() : ch.neg())) continue;
     I q = ob.q[rep].range(), P = ob.P[rep].range();
-    bool okq = (!q.bad() && q.nz()) || (!P.bad() && P.pos());
+    bool okq = (!q.bad() && q.nz()) || (!P.bad() && (MUT==3 ? P.neg() : P.pos()));
     if (!okq) continue;
     if (margins){ margins[0]=gg.lo; margins[1]=-ch.hi; }
     return 1;
@@ -264,6 +265,8 @@ static int test(const Box &b, double *margins){
 int main(int argc, char **argv){
   // usage: verify chart nb minw failfile g1lo g1hi
   CHART = argc > 1 ? atoi(argv[1]) : 0;
+  if (getenv("MUT")) MUT = atoi(getenv("MUT"));
+  FILE *dump = getenv("DUMP") ? fopen(getenv("DUMP"), "w") : nullptr;
   int nb = argc > 2 ? atoi(argv[2]) : 8; double minw = argc > 3 ? atof(argv[3]) : 1e-4;
   const char *failfile = argc > 4 ? argv[4] : "failed_boxes.txt";
   double g1lo = argc > 5 ? atof(argv[5]) : 2.0943951023931953-1e-9, g1hi = argc > 6 ? atof(argv[6]) : 3.1415926535897936;
@@ -284,8 +287,15 @@ int main(int argc, char **argv){
     while(!st.empty()){
       Box b=st.back(); st.pop_back(); double mg[2];
       int r=test(b, mg);
-      if (r==0){ nout++; continue; }
-      if (r==1){ nok++; vol+=(b.hi[0]-b.lo[0])*(b.hi[1]-b.lo[1])*(b.hi[2]-b.lo[2]); minG=std::min(minG,mg[0]); minC=std::min(minC,mg[1]);
+      if (r==0){ nout++;
+        if (dump){
+          #pragma omp critical
+          fprintf(dump,"0 %.17g %.17g %.17g %.17g %.17g %.17g\n", b.lo[0],b.hi[0],b.lo[1],b.hi[1],b.lo[2],b.hi[2]); }
+        continue; }
+      if (r==1){ nok++;
+        if (dump){
+          #pragma omp critical
+          fprintf(dump,"1 %.17g %.17g %.17g %.17g %.17g %.17g\n", b.lo[0],b.hi[0],b.lo[1],b.hi[1],b.lo[2],b.hi[2]); } vol+=(b.hi[0]-b.lo[0])*(b.hi[1]-b.lo[1])*(b.hi[2]-b.lo[2]); minG=std::min(minG,mg[0]); minC=std::min(minC,mg[1]);
                  minwidth=std::min(minwidth, std::min(b.hi[0]-b.lo[0], std::min(b.hi[1]-b.lo[1], b.hi[2]-b.lo[2]))); continue; }
       int d=0; double w=0; for(int i=0;i<3;i++){ double wi=(b.hi[i]-b.lo[i])*(i==2?0.5:1.0); if(wi>w){w=wi;d=i;} }
       if (b.hi[d]-b.lo[d] < minw){ nfail++;
@@ -299,6 +309,7 @@ int main(int argc, char **argv){
   }
   printf("cells %zu  boxes: outside %lld  proved %lld  FAILED %lld\n", cells.size(), nout, nok, nfail);
   printf("proved volume %.6f  smallest proved box width %.3e  min lower bound gradG2 %.3e  min lower bound -chat %.3e\n", vol, minwidth, minG, minC);
+  if (dump) fclose(dump);
   FILE *f=fopen(failfile,"w"); for (auto &b: failed) fprintf(f,"%.17g %.17g %.17g %.17g %.17g %.17g\n", b.lo[0],b.hi[0],b.lo[1],b.hi[1],b.lo[2],b.hi[2]); fclose(f);
   return nfail ? 1 : 0;
 }
