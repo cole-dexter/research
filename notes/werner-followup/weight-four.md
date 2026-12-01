@@ -48,6 +48,8 @@ Only displacement zero can give an indefinite sector when s=0. Its diagonal form
 
 The matched sector is nonnegative whenever all distance-three and distance-four entries vanish, including tests with destructive interference in distance-two fibres. The same proof note gives an explicit far-mass bound for a strict violation, a weighted strengthening of the known common-plane result, and a one-sided positivity test using distance-three Plücker coordinates. [Matched-sector support and mass bounds](matched-near-support.md)
 
+A separate determinant estimate shows that a normalized negative matrix would need total absolute opposite minors greater than $10^{-6}$. The condition couples two entries that can cancel in a distance-two fibre to the two crossed entries at distance four. [Opposite-minor bound and equality cases](opposite-minors.md)
+
 ## An exact obstruction to proving the remaining case by pinching
 
 In logical Bell coordinates W=F₃⁶, encode the four physical Weyl offsets as (xⱼ,yⱼ), with x₄=s−x₁−x₂−x₃ and y₄=0. The spectrum with a further harmless positive factor is h(w)=Σ_{k=0,1,2}(−1)^z 2^(4−z), where z counts sites with xⱼ=0 and yⱼ+k=0. Define the positive Bell-diagonal test Y from the three eigenspaces h<0, h=0, h>0, by values (36,1,0) for s=0 and (9,2,0) otherwise. Exact enumeration gives Σ_wY(w)h(w)=−5184 while Σ_wY(w)h(w+u)≥2592 for every nonzero u∈W and every syndrome.
