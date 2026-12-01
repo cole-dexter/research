@@ -1,0 +1,9 @@
+name = "maxwell"
+defaultTargets = ["Maxwell"]
+
+[[require]]
+name = "mathlib"
+path = "/home/user/open-math-agents/.oma/formal-conjectures/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Maxwell"
