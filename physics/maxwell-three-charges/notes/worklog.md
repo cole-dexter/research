@@ -28,6 +28,14 @@ All results below are floating-point experiments, not proofs.
    For `b < 0.016` double precision in the simplex chart is insufficient; needs rescaled coordinates.
 7. **Tricuspid lemma** proved by hand (`notes/reformulation.md`, section 4).
 
+8. **Universal flat limit** (`numerics/flat_limit.py`): one disc of minima below the charge, caustic
+   with 3 cusps and no inflection, at most 4 equilibria in 4,000 sampled parameters.
+9. **Dual-curve test** (`numerics/dual_check.py`): tangent lines `L_i = cos(phi_i - psi)/r_i^2`;
+   `N = det(L, L', l)` has constant sign around the fold curve in 126 of 126 shapes that the tracer
+   resolved (`b > 0.002`), and the kernel angle `psi` winds by `-pi` (three cusps). `|N|` becomes
+   relatively small for flat shapes in this chart; the flat regime needs its own rescaled chart.
+   Shapes with `b < 0.002` are not resolved by the current tracer.
+
 ### Next
 
 - Flat-triangle limit: rescale `x = p_3 + b (xi, eta - 1)`; limiting region
