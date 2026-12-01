@@ -7,3 +7,9 @@ proof/failed_run1.txt
 proof/run1.log
 __pycache__/
 *.pyc
+proof/verify2
+proof/dbg2
+proof/failB_test.txt
+proof/failed_run2.txt
+proof/run2.log
+proof/run2.err

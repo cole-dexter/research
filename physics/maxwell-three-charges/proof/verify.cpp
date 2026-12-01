@@ -102,12 +102,16 @@ static inline J jsqrt(const J&a){ D r = dsqrt(a.c[0]); return compose(a, r, D(0.
 static inline J operator*(const D&a, const J&b){ J r; for(int i=0;i<6;i++) r.c[i]=a*b.c[i]; return r; }
 // ---------- the quantities ----------
 struct Out { D lam[3]; D s[3]; D N; D gradG2; D q[2], dq[2], chat[2], kn2[2], P[2]; };
-static void quantities(const D cu[3], const D su[3], const D &mux, const D &muy, Out &o){
+// barycentric coordinates of mu in the triangle e_i = u_i^2 (chart A)
+static void lambda_from_mu(const D cu[3], const D su[3], const D &mux, const D &muy, D lam[3]){
   D ex[3], ey[3];
   for (int i=0;i<3;i++){ ex[i]=cu[i]*cu[i]-su[i]*su[i]; ey[i]=D(2.0)*cu[i]*su[i]; }
   auto area=[&](const D&px,const D&py,const D&qx,const D&qy,const D&rx,const D&ry){ return (qx-px)*(ry-py)-(qy-py)*(rx-px); };
   D A = area(ex[0],ey[0],ex[1],ey[1],ex[2],ey[2]);
-  o.lam[0]=area(mux,muy,ex[1],ey[1],ex[2],ey[2])/A; o.lam[1]=area(ex[0],ey[0],mux,muy,ex[2],ey[2])/A; o.lam[2]=area(ex[0],ey[0],ex[1],ey[1],mux,muy)/A;
+  lam[0]=area(mux,muy,ex[1],ey[1],ex[2],ey[2])/A; lam[1]=area(ex[0],ey[0],mux,muy,ex[2],ey[2])/A; lam[2]=area(ex[0],ey[0],ex[1],ey[1],mux,muy)/A;
+}
+// input: unit vectors u_i = (cu_i, su_i) and o.lam (already set)
+static void quantities(const D cu[3], const D su[3], Out &o){
   auto cr=[&](int i,int j){ return cu[i]*su[j]-su[i]*cu[j]; };
   o.s[0]=cr(1,2); o.s[1]=cr(2,0); o.s[2]=cr(0,1);
   const D *lam=o.lam, *s=o.s;
@@ -153,17 +157,40 @@ static void quantities(const D cu[3], const D su[3], const D &mux, const D &muy,
 }
 static const double PI_LO = 3.141592653589793, PI_HI = 3.1415926535897936;
 struct Box { double lo[3], hi[3]; };
-// evaluate on a box: parameters p = (g1, g2, beta); AD seeds dp_i = e_i
+// evaluate on a box.
+// chart 0 (A): parameters (g1, g2, beta): u_2 = e^{i g1}, u_3 = e^{i (g1+g2)}, mu = e^{i beta}/3, lambda from mu.
+// chart 1 (B): parameters (g1, a, beta): u_2 = e^{i g1}; e12 = a e_1 + (1-a) e_2; e_3 = second intersection of the
+//   ray from e12 through mu with the unit circle; lambda_3 = |mu-e12|/|e_3-e12|, lambda_1 = a (1-lambda_3),
+//   lambda_2 = (1-a)(1-lambda_3); u_3 = square root of e_3 with sin(phi_3) < 0.  Regular up to g1 = pi.
+static int CHART = 0;
 static void eval(const I p[3], bool seed, Out &o){
-  I s1,c1,s2,c2,sb,cb; sincos_box(p[0],s1,c1); sincos_box(p[1],s2,c2); sincos_box(p[2],sb,cb);
+  I s1,c1,sb,cb; sincos_box(p[0],s1,c1); sincos_box(p[2],sb,cb);
   D cu[3], su[3];
   cu[0]=D(1.0); su[0]=D(0.0);
-  D C1(c1), S1(s1), C2(c2), S2(s2), CB(cb), SB(sb);
-  if (seed){ C1.g[0]=-s1; S1.g[0]=c1; C2.g[1]=-s2; S2.g[1]=c2; CB.g[2]=-sb; SB.g[2]=cb; }
+  D C1(c1), S1(s1), CB(cb), SB(sb);
+  if (seed){ C1.g[0]=-s1; S1.g[0]=c1; CB.g[2]=-sb; SB.g[2]=cb; }
   cu[1]=C1; su[1]=S1;
-  cu[2]=C1*C2-S1*S2; su[2]=S1*C2+C1*S2;
   D third = D(1.0)/D(3.0);
-  quantities(cu, su, CB*third, SB*third, o);
+  D mux = CB*third, muy = SB*third;
+  if (CHART == 0){
+    I s2,c2; sincos_box(p[1],s2,c2);
+    D C2(c2), S2(s2); if (seed){ C2.g[1]=-s2; S2.g[1]=c2; }
+    cu[2]=C1*C2-S1*S2; su[2]=S1*C2+C1*S2;
+    lambda_from_mu(cu, su, mux, muy, o.lam);
+  } else {
+    D a(p[1]); if (seed) a.g[1]=I(1.0);
+    D e2x = C1*C1-S1*S1, e2y = D(2.0)*C1*S1;
+    D bx = a + (D(1.0)-a)*e2x, by = (D(1.0)-a)*e2y;        // e12
+    D dx = mux-bx, dy = muy-by;
+    D qa = dx*dx+dy*dy, qb = bx*dx+by*dy, qc = bx*bx+by*by-D(1.0);
+    D t = (dsqrt(qb*qb-qa*qc)-qb)/qa;                        // |e12 + t d| = 1, t > 0
+    D e3x = bx+t*dx, e3y = by+t*dy;
+    D l3 = D(1.0)/t;
+    o.lam[2]=l3; o.lam[0]=a*(D(1.0)-l3); o.lam[1]=(D(1.0)-a)*(D(1.0)-l3);
+    D sn = -dsqrt((D(1.0)-e3x)*D(0.5));                      // sin(phi_3) < 0
+    su[2]=sn; cu[2]=e3y/(D(2.0)*sn);
+  }
+  quantities(cu, su, o);
 }
 static inline I mv(const D &box, const D &mid, const double rad[3]){
   // mean value form: f(mid) + sum grad_i(box) * [-rad_i, rad_i], intersected with the direct enclosure
@@ -177,13 +204,21 @@ static int test(const Box &b, double *margins){
   I p[3]; double rad[3];
   for (int i=0;i<3;i++){ p[i]=I(b.lo[i], b.hi[i]); rad[i]=p[i].rad(); }
   I PI(PI_LO, PI_HI);
-  I g3 = I(2.0)*PI - p[0] - p[1];
-  if ((p[0]-PI).pos() || (g3-PI).pos() || (p[1]-p[0]).pos() || (g3-p[1]).pos()) return 0;
+  if (CHART == 0){
+    I g3 = I(2.0)*PI - p[0] - p[1];
+    if ((p[0]-PI).pos() || (g3-PI).pos() || (p[1]-p[0]).pos() || (g3-p[1]).pos()) return 0;
+  } else {
+    if ((p[0]-PI).pos()) return 0;
+  }
   Out ob; eval(p, true, ob);
   for (int i=0;i<3;i++) if (!ob.lam[i].v.bad() && ob.lam[i].v.neg()) return 0;
+  if (CHART == 1){ // gaps g2, g3 must lie in (0, pi): s_1 = sin g2 > 0, s_2 = sin g3 > 0
+    for (int i=0;i<2;i++) if (!ob.s[i].v.bad() && ob.s[i].v.neg()) return 0;
+  }
   I pm[3]; for (int i=0;i<3;i++) pm[i]=I(p[i].mid());
   Out om; eval(pm, false, om);
   for (int i=0;i<3;i++){ I l = mv(ob.lam[i], om.lam[i], rad); if (!l.bad() && l.neg()) return 0; }
+  if (CHART == 1) for (int i=0;i<2;i++){ I l = mv(ob.s[i], om.s[i], rad); if (!l.bad() && l.neg()) return 0; }
   I Nn = mv(ob.N, om.N, rad); if (Nn.bad() || !Nn.pos()) return -1;
   I gg = mv(ob.gradG2, om.gradG2, rad); if (gg.bad() || !gg.pos()) return -1;
   for (int rep=0; rep<2; rep++){
@@ -198,10 +233,14 @@ static int test(const Box &b, double *margins){
   return -1;
 }
 int main(int argc, char **argv){
-  int nb = argc > 1 ? atoi(argv[1]) : 8; double minw = argc > 2 ? atof(argv[2]) : 1e-4;
-  const char *failfile = argc > 3 ? argv[3] : "failed_boxes.txt";
-  // covering of the fundamental domain: g1 in [2pi/3, pi], g2 in [pi/2, pi], beta in [0, 2pi]; ranges slightly enlarged
-  double a0[3] = {2.0943951023931953-1e-9, 1.5707963267948966-1e-9, 0.0}, a1[3] = {3.1415926535897936, 3.1415926535897936, 6.2831853071795872};
+  // usage: verify chart nb minw failfile g1lo g1hi
+  CHART = argc > 1 ? atoi(argv[1]) : 0;
+  int nb = argc > 2 ? atoi(argv[2]) : 8; double minw = argc > 3 ? atof(argv[3]) : 1e-4;
+  const char *failfile = argc > 4 ? argv[4] : "failed_boxes.txt";
+  double g1lo = argc > 5 ? atof(argv[5]) : 2.0943951023931953-1e-9, g1hi = argc > 6 ? atof(argv[6]) : 3.1415926535897936;
+  // chart 0: g1 in [g1lo, g1hi], g2 in [pi/2, pi], beta in [0, 2pi];  chart 1: g1 in [g1lo, g1hi], a in [0, 1], beta in [0, 2pi]
+  double a0[3] = {g1lo, CHART==0 ? 1.5707963267948966-1e-9 : 0.0, 0.0}, a1[3] = {g1hi, CHART==0 ? 3.1415926535897936 : 1.0, 6.2831853071795872};
+  printf("chart %d  g1 in [%.17g, %.17g]  nb %d  minw %g\n", CHART, g1lo, g1hi, nb, minw);
   std::vector<Box> cells;
   for (int i=0;i<nb;i++) for (int j=0;j<nb;j++) for (int k=0;k<4*nb;k++){
     Box b; int idx[3]={i,j,k}; int n[3]={nb,nb,4*nb};
