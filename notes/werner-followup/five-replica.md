@@ -62,3 +62,17 @@ $$
 D(L)\ \ge\ \frac{5}{123}x^2(1-2x).
 $$
 This is an explicit necessary condition for the zero at the interior parameter. Its right side tends to zero at the four-copy endpoint. [First-loss parameter and filter bounds](first-zero.md)
+
+## An explicit search region for a violation of prescribed magnitude
+
+Let $-V<0$ be the unrestricted minimum at the endpoint. Then there exists a single unit rank-two matrix $C_*$ satisfying all three conditions
+$$
+q_{1/2}(C_*)\le -V/12,\qquad
+\rho_i\succeq (V/24)I\quad (i=1,\ldots,4),\qquad
+D\ge 5V^2/212544.
+$$
+The last two conditions hold on both of its support planes, with the trace-one marginals of the normalized plane projector. This statement selects one witness from a hypothetical violation. The optimizing endpoint matrix itself need not satisfy the estimates proved here.
+
+Indeed, take $C_*$ at the first loss and let $\Delta=1/2-t$. Throughout $1/3\le s\le1/2$ the eigenvalues of $M(s)$ in its fixed Bell sectors are $(1-3s)^j$ for $0\le j\le4$. Their derivatives have absolute value at most $3$, since $j(1/2)^{j-1}\le1$ for $1\le j\le4$. An endpoint minimizer has nonnegative energy at $t$. The norm estimate $\|M(1/2)-M(t)\|\le3\Delta$ therefore gives $V\le3\Delta$. At $C_*$ the partition comparison yields $0=q_t(C_*)\ge b+h(t)q_{1/2}(C_*)$, where $0<h(t)=4t(1+2t^2)/3\le1$. Since $b=2\Delta(1-t)^3\ge\Delta/4$, the endpoint energy of $C_*$ is at most $-V/12$. The marginal bound just obtained gives $x\ge b/2\ge V/24$. Its trace-one normalization forces $x\le1/3$, hence $x^2(1-2x)\ge V^2/1728$. Multiplying by $5/123$ gives the stated bound. [Partition comparison on the same test matrix](sharp-curve.md) · [First-loss stationarity](first-zero.md)
+
+In particular, to exclude every violation of size at least a specified $v>0$, it suffices to rule out physical witnesses of energy at most $-v/12$ with the two explicit marginal and observable bounds evaluated at $v$. This gives a test for the endpoint to any prescribed additive tolerance. Passing a single tolerance still leaves smaller violations possible. A proof for all $v>0$ would resolve endpoint positivity without assuming that the known zeros exhaust the zero set. [Moment blocks for a prescribed cutoff](five-replica-face.md)
