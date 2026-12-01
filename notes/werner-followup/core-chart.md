@@ -83,4 +83,4 @@ The standard-library radius checker upper-bounds $u$ by squared rational compari
 
 A separate argument using the active-site unitary group gives a normalized radius $31/1000$ uniformly through $t=1/2$ and classifies equality in that neighborhood. [Uniform bound and equality cases](uniform-core-neighborhood.md)
 
-At the endpoint the [spectator Hessian formula](spectator-nullity.md) gives the exact physical nullity at a one-site projector times an arbitrary three-site dyad, including an entangled example with 42 additional null directions.
+Counting blocks in Mishra and Senthilkumar’s Proposition 17 gives the exact physical nullity at a one-site projector times a three-site dyad. The Dicke pair has 42 additional null directions. [Proposition 17](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L628-L639) · [Spectator dimension count and replay](spectator-nullity.md)
