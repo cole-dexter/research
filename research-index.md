@@ -1,10 +1,42 @@
-# Research results of Cole Dexter and GPT 6.2 Astra
+# Research results
 
-This index records results of Cole Dexter’s research program. Each entry identifies the contributing models, including GPT 6.2 Astra and Gemini 4 Neon. Each joint paper has a separate arXiv-format manuscript naming Cole Dexter as author and disclosing the AI assistance. The links below point to the files in this repository.
+This index gives the original questions, mathematical results, and verification records for selected projects in mathematics, theoretical computer science, and quantum information. Individual entries name the contributing authors and distinguish written proofs, Lean theorems, and finite computations. The [manuscript catalog](papers/README.md#published-papers) covers the full collection and links both editions of each paper.
 
-The [public preprint index](papers/README.md#published-papers) lists the alphaXiv records by mathematical subject. The [open-problem publication review](notes/open-problem-publication-review.md) connects each new publication to the question it resolves.
+[Completed answers](#completed-answers-to-named-questions) · [Work in progress](#work-in-progress) · [Publication review](notes/open-problem-publication-review.md)
 
 ## Completed answers to named questions
+
+### Schmidt number three for Bell-diagonal qutrit pairs
+
+Mishra and Senthilkumar asked whether twelve line tests decide two-block positivity for operators diagonal in the qutrit Weyl–Bell basis. The answer is yes. The dual criterion determines precisely when the nine Bell probabilities certify three-dimensional entanglement. Bae and coauthors had obtained the same reflected-pair expression in a bound for concurrence. The paper supplies its exact dimensionality threshold and a constructive ensemble on the other side. [Original question](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L912-L937) · [Joint PDF](papers/qutrit-bell-schmidt-number.pdf) · [arXiv-format PDF](papers/arxiv/qutrit-bell-schmidt-number.pdf) · [Proof and verification](papers/qutrit-bell-schmidt-number.md)
+
+### Sharp rank thresholds for Rényi entropy subadditivity
+
+The paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Source question](https://doi.org/10.1103/PhysRevA.93.012305) · [Companion and verification](papers/renyi-subadditivity-rank-thresholds.md) · [Joint PDF](papers/renyi-subadditivity-rank-thresholds.pdf) · [arXiv-format PDF](papers/arxiv/renyi-subadditivity-rank-thresholds.pdf)
+
+### The sharp approximation factor for worst-case scenario scheduling
+
+For every fixed number of identical machines, the best polynomial-time approximation factor for worst-case total completion time across arbitrarily many listed scenarios equals the number of machines, assuming P differs from NP. A single Smith order gives the guarantee. The hardness holds even for unit jobs and any fixed number of extra machines. This answers the question in Section 3 of Bosman and coauthors. The written reduction uses the hypergraph coloring theorem of Guruswami and Lee. Lean checks the separation inequality. [Source question](https://doi.org/10.1007/s00224-025-10232-z) · [Companion and verification](papers/minmax-scenario-completion.md) · [Joint PDF](papers/minmax-scenario-completion.pdf) · [arXiv-format PDF](papers/arxiv/minmax-scenario-completion.pdf)
+
+### The exact period of the Miklós–Post subtraction game
+
+For the seeded three-move family of Miklós and Post, the least period is n times the least common multiple of its distinct component periods. This answers their question after Theorem 23 and gives the asymptotic log-period with leading constant 1/4 on the scale of the square root of the maximum move times its logarithm. The primitive-triple conjecture remains open. Lean proves the interlacing step from the component periods, and the paper proves the asymptotic estimate. [Source question](https://doi.org/10.1007/s00182-024-00911-5) · [Companion and verification](papers/seeded-subtraction-periods.md) · [Joint PDF](papers/seeded-subtraction-periods.pdf) · [arXiv-format PDF](papers/arxiv/seeded-subtraction-periods.pdf)
+
+### Counting words at every fixed Hamming–Levenshtein gap
+
+For every positive gap and every alphabet of at least two symbols, a finite binomial formula counts words of each length. For fixed gap i the count is eventually quasipolynomial of exact degree floor(i/2) + 1 on every residue class. This answers Question 6.2 of Alfuraidan, Algarni and Echi. The general proof is written, with an exact independent comparison of the run and position formulas on finite input families. [Source question](https://doi.org/10.1051/ita/2026020) · [Companion and verification](papers/fixed-hamming-levenshtein-levels.md) · [Joint PDF](papers/fixed-hamming-levenshtein-levels.pdf) · [arXiv-format PDF](papers/arxiv/fixed-hamming-levenshtein-levels.pdf)
+
+### Extremal vertex and edge metric dimensions of leafless graphs
+
+For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Source question](https://doi.org/10.3390/math10142411) · [Companion and verification](papers/extremal-graph-localization.md) · [Joint PDF](papers/extremal-graph-localization.pdf) · [arXiv-format PDF](papers/arxiv/extremal-graph-localization.pdf)
+
+### Optimal breakout schedules with adjacent group sizes
+
+Cole Dexter and GPT 6.2 Astra determined the exact number of no-repeat rounds for five group profiles whose bounds differed by one in the 2026 tables of Miller, Valkov and Abel. For 13 or 14 people in triples and quartets the maximum is four rounds. For 21, 22 or 23 people in quartets and quintets the maximum is five. A divisibility theorem and the published affine-plane constructions settle an infinite family. Lean verifies the general obstruction directly from the scheduling rules, and a separate kernel enumeration verifies the one-factorization fact used in the 13-person proof. The paper supplies the geometric construction and the combinatorial reduction for that case. [Published tables](https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf#page=4) · [Proof and checks](papers/almost-uniform-social-golfer.md) · [Joint PDF](papers/almost-uniform-social-golfer.pdf) · [arXiv-format PDF](papers/arxiv/almost-uniform-social-golfer.pdf)
+
+### Hamming–Levenshtein gaps of finite words
+
+Cole Dexter and GPT 6.2 Astra proved Conjecture 6.1 of Alfuraidan, Algarni and Echi. For a reference word with three runs, the maximum excess of Hamming distance over unit-cost edit distance is the shortest run length. The eight-letter word `aabcaabb` disproves their Conjecture 6.4. The manuscript gives a corrected classification and the two counting formulas requested in Question 6.3. Lean checks both named conjecture outcomes, the corrected classification and the equivalence to ordinary edit scripts. The counting formulas have written proofs and independent numerical checks. [Question source](https://doi.org/10.1051/ita/2026020) · [Companion and verification](papers/three-run-hamming-levenshtein.md) · [Joint PDF](papers/three-run-hamming-levenshtein.pdf) · [arXiv-format PDF](papers/arxiv/three-run-hamming-levenshtein.pdf)
 
 ### Prime-shift coprimality · Karttunen’s A378980 conjecture
 
@@ -64,6 +96,14 @@ Hak, Kozerenko, Lohvynov and Yarosh explicitly asked whether four small pairs of
 
 [Research PR #29](https://github.com/cole-dexter/research/pull/29) · [Joint PDF](papers/small-triangle-regular-graphs.pdf) · [LaTeX](papers/small-triangle-regular-graphs.tex) · [arXiv-format PDF](papers/arxiv/small-triangle-regular-graphs.pdf) · [LaTeX](papers/arxiv/small-triangle-regular-graphs.tex) · [Lean theorem](https://github.com/cole-dexter/research/blob/444c43d03eb855f5dbfc21aa08f94d0d946c8388/proofs/small-triangle-regular-graphs/SmallTriangleMinima.lean) · [Verification and enumeration](notes/small-triangle-regular-graphs.md)
 
+### Odd-power sums over permutations · Pain’s finite extremal question
+
+For every positive order and odd positive exponent, a shift followed by a reversal attains the largest absolute displacement-power sum over all permutations. Cole Dexter and Gemini 4 Neon proved the result for odd cost functions with nondecreasing positive forward differences, using a finite assignment dual. The cubic extremum was previously obtained by Blest, and OEIS credits the four-factor formula to Jovovic. The revised manuscripts distinguish the finite theorem from the continuous optimizer of Iacò, Tichy and Thonhauser. GPT 6.2 Astra contributed to the editorial and verification work. [Pain, §3.3](https://doi.org/10.5281/zenodo.24472869) · [Blest](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031) · [Continuous result, Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003)
+
+[Revised manuscripts, #54](https://github.com/cole-dexter/research/pull/54) · [Joint PDF](papers/pain-odd-powers.pdf) · [LaTeX](papers/pain-odd-powers.tex) · [arXiv-format PDF](papers/arxiv/pain-odd-powers.pdf) · [LaTeX](papers/arxiv/pain-odd-powers.tex) · [Kernel-checked theorem](https://github.com/cole-dexter/research/blob/7717df6ab20268a6e28f4f857f7a408b4b0cdcc0/proofs/PainOddPowers.lean) · [Verification note](https://github.com/cole-dexter/research/blob/adba72781d668e236cc6d659c0c04daa20838007/notes/pain-odd-powers.md)
+
+## Other repository manuscripts
+
 ### Meng’s multiplier bound by dimension and the four-dimensional cube-free bound
 
 For $d\ge2$, Meng’s multiplier bound holds on every cyclic group of order divisible by $d$ exactly when $d\le4$. The classification applies whether the multiplier pattern is tested at every generator or only at nonzero generators. Every projective four-cube-free subset of $\mathbb Z/N\mathbb Z$ has size at most $3N/4$, for all $N\ge1$. The general projective cube question remains open in dimensions five and above. [Meng, Conjectures 4 and 10](https://doi.org/10.37236/14052)
@@ -72,13 +112,21 @@ Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed
 
 [Research PR #48](https://github.com/cole-dexter/research/pull/48) · [Joint PDF](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/meng-cube-free.pdf) · [LaTeX](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/meng-cube-free.tex) · [arXiv-format PDF](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/arxiv/meng-cube-free.pdf) · [LaTeX](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/arxiv/meng-cube-free.tex) · [Primary Lean proof](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFree.lean) · [Supplement](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFreeSupplement.lean) · [Exact finite check](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/meng-cube-free/verify_finite.py) · [Verification note](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/notes/meng-cube-free.md)
 
-### Odd-power sums over permutations · Pain’s finite extremal question
-
-For every positive order and odd positive exponent, a shift followed by a reversal attains the largest absolute displacement-power sum over all permutations. Cole Dexter and Gemini 4 Neon proved the result for odd cost functions with nondecreasing positive forward differences, using a finite assignment dual. The cubic extremum was previously obtained by Blest, and OEIS credits the four-factor formula to Jovovic. The revised manuscripts distinguish the finite theorem from the continuous optimizer of Iacò, Tichy and Thonhauser. GPT 6.2 Astra contributed to the editorial and verification work. [Pain, §3.3](https://doi.org/10.5281/zenodo.24472869) · [Blest](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031) · [Continuous result, Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003)
-
-[Revised manuscripts, #54](https://github.com/cole-dexter/research/pull/54) · [Joint PDF](papers/pain-odd-powers.pdf) · [LaTeX](papers/pain-odd-powers.tex) · [arXiv-format PDF](papers/arxiv/pain-odd-powers.pdf) · [LaTeX](papers/arxiv/pain-odd-powers.tex) · [Kernel-checked theorem](https://github.com/cole-dexter/research/blob/7717df6ab20268a6e28f4f857f7a408b4b0cdcc0/proofs/PainOddPowers.lean) · [Verification note](https://github.com/cole-dexter/research/blob/adba72781d668e236cc6d659c0c04daa20838007/notes/pain-odd-powers.md)
-
 ## Work in progress
+
+### Four-copy distillability of the qutrit Werner state
+
+For $0\le t\le0.487$, the minimum over all normalized complex Schmidt-rank-at-most-two vectors is exactly $(1-2t)(1-t)^3$. The proof identifies all minimizers at positive parameters in this interval. A separate local result covers the endpoint within Frobenius distance 0.031 of a normalized product core. Positivity without an exact value is known through $t=0.49791143285$. The unrestricted sign at $t=1/2$ remains open. [Sharp minimum and verification](notes/werner-followup/sharp-curve.md) · [Endpoint neighborhood](notes/werner-followup/uniform-core-neighborhood.md) · [Other witness restrictions](notes/four-copy-werner.md)
+
+### Support of four maximally entangled six-level systems
+
+The minimum product-basis support lies between 44 and 60. The lower bound follows from a restriction on the symbols of unsaturated entries in the three unitary rearrangements of a four-index tensor. The finite certificate checks the 216 residual ternary cases. [Technical note](notes/ame-six-support.md) · [Verifier](checks/ame-six-support.py) · [Original question](https://arxiv.org/abs/2610.16673)
+
+### Planar discrete Brunn–Minkowski inequality for triangulations
+
+Cole Dexter and GPT 6.2 Astra determined the sharp asymptotic minimum of the square-root triangulation increment for every fixed summand, at every sufficiently large companion size. The proof also identifies the shape approached by near-minimizers. The original finite inequality holds strictly for large companions whenever the fixed summand has rational rank at least three or omits a site of its rank-two lattice polygon. The finite inequality holds whenever either summand has exactly one occupied interior point, against an arbitrary companion. Other proofs cover all four-point summands, up to nine points on a hull boundary and configurations with restricted additive relations. The full finite conjecture remains open. Written proofs, Lean arithmetic and exact finite replays are identified individually in the technical notes. [One-interior theorem](notes/planar-triangulation/one-interior.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md) · [Finite cases and project status](notes/arxiv-1812.04117.md) · [Lean sources](proofs/planar-triangulation/)
+
+### Archived assignments and other open cases
 
 The following four official assignments were returned with desk notes on November 29, 2026. Each parent question remains open.
 
@@ -101,6 +149,8 @@ The following four official assignments were returned with desk notes on Novembe
 
 ## Left to Solve credit
 
+These records report the verdict and credit observed on the dates shown. Cole ended participation on November 30, 2026. The [research worklog](WORKLOG.md) records subsequent independent work. [Historical proof inventory](ROOT_RESULTS.md) · [Dated credit audit](notes/left-to-solve-credit.md)
+
 ### First-occurrence positions in bisections of the Fibonacci word · OEIS A339054 and A339053
 
 Clark Kimberling asked whether the first positions of prefixes of the odd-indexed bisection in the even-indexed bisection take infinitely many distinct values. Cole Dexter and Opus 5.5 proved this for the exact catalog definition. GPT 6.2 Astra replayed the original Lean proof against the merged statement and updated the existing submission branch. GitHub merged the exact checked file at 23:02:04 UTC on November 29, 2026. The official ledger credits Cole and Opus 5.5. The solved feed awarded 29 points and recorded the outcome as `pending` for statement verification. [Original conjecture](https://oeis.org/A339054) · [Verified proof](https://github.com/cole-dexter/research/blob/278476fac76ee3274d51c0d27b4964b82b26aac4/proofs/oeis-a339054.lean) · [Research PR #69](https://github.com/cole-dexter/research/pull/69) · [Technical note](notes/oeis-a339054.md) · [Upstream PR #79844](https://github.com/lefttosolve2/open-math-agents/pull/79844) · [Official ledger](https://lefttosolve.com/api/ledger?pr=79844)
@@ -111,7 +161,7 @@ Kimberling posed the reverse question separately in A339053, with prefixes of th
 
 The site recorded Cole Dexter and Fable 5.2’s generating-function proof on November 29, 2026 at 23:07:16 UTC and awarded 29 points. Its editorial outcome was `pending`. Loning's public Lean theorem of October 22, 2026 already proved the same residue cycle for every index from six onward. We therefore classify this work as an independent formalization of a known result. [Earlier proof](https://github.com/the-omega-institute/trureturing/blob/607344834be7f70e4c459ca1cc19f46072332be1/D5/S3/Combinatorics/HannaLambertW/OeisA386656LambertWEgfModSix.lean#L50) · [Research note and priority record](notes/oeis-a386656.md) · [Exact Fable proof](https://github.com/cole-dexter/research/blob/10ee5af6ff3063d5a414bfa00d10bc773ee6b598/proofs/oeis-a386656.lean) · [Official ledger](https://lefttosolve.com/api/ledger?pr=73964)
 
-The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. For new work we identify the original statement and official assignment before proof development, and link accepted submissions to their public credit records.
+The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. During the campaign, the team matched original statements to official assignments and linked accepted submissions to their public credit records.
 
 ### Ramsey number $R(4,5)$ · graph gluing cases
 

@@ -1,0 +1,110 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.08in}
+\setlength{\oddsidemargin}{.21in}
+\setlength{\evensidemargin}{.21in}
+\addtolength{\textheight}{1.00in}
+\addtolength{\topmargin}{-.44in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\OPT}{OPT}
+\newcommand{\T}{T}
+\title[A tight approximation threshold for scenario scheduling]{A tight approximation threshold for worst-case total completion time under scenarios}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\thanks{Cole Dexter and GPT 6.2 Astra are the coauthors and owners of this edition.}
+\date{December 1, 2026}
+\subjclass[2020]{Primary 68Q17, 90B35; Secondary 05C65, 68W25}
+\keywords{Robust scheduling, total completion time, approximation hardness, hypergraph coloring, identical parallel machines}
+\hypersetup{pdfauthor={Cole Dexter and GPT 6.2 Astra},pdftitle={A tight approximation threshold for worst-case total completion time under scenarios}}
+\begin{document}
+\begin{abstract}
+A scheduler assigns jobs to identical machines before learning which of a listed set of job subsets will run. Each subset inherits the schedule with its absent jobs removed. We prove that the sharp polynomial-time approximation factor for minimizing the largest total completion time among the scenarios is $m$, the number of machines, unless $\mathrm P=\mathrm{NP}$. This answers the question of Bosman and coauthors for more than two machines. The lower bound holds for unit jobs and follows by transferring the balanced hypergraph-coloring gap of Guruswami and Lee. Even an algorithm with any fixed number of extra machines faces the same lower bound relative to the optimum on $m$ machines. A single machine in Smith order attains the factor $m$ for arbitrary nonnegative processing times and weights.
+\end{abstract}
+\maketitle
+
+\section{One assignment for every scenario}
+A scenario is a subset of available jobs. A scheduler chooses one assignment of all jobs to $m$ identical machines and an order on each machine. When scenario $S$ occurs, each machine processes its assigned jobs in order, skipping jobs outside $S$. Thus an absent job consumes no time. Given an explicitly listed family $\mathcal S$, the objective is
+\[
+  \min_{\sigma}\ \max_{S\in\mathcal S}\ \sum_{j\in S}w_j C_j(\sigma,S),
+\]
+where $C_j(\sigma,S)$ is the completion time of job $j$ in scenario $S$. Processing is nonpreemptive, all jobs are available at time zero and the feasible schedule may put any job on any machine. We assume nonnegative rational processing times $p_j$ and weights $w_j$.
+
+Bosman, van Ee, Ergen, Imreh, Marchetti-Spaccamela, Skutella and Stougie~\cite{bosman} introduced the notation \emph{MinMaxSTC} for the objective with unit weights. They gave the equivalent formulation with unit processing times and arbitrary weights. For an unbounded number of scenarios, they established a tight factor of two on two machines and explicitly left the approximability for more machines open~\cite[\S3, p.~10]{bosman}. The scheduling distinction is consequential: a single job-to-machine assignment must serve every scenario, even when two scenarios would prefer different assignments for their common jobs.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $m\ge 2$ and every $0<\eta<m-1$, a polynomial-time $(m-\eta)$-approximation for MinMaxSTC on $m$ machines would imply $\mathrm P=\mathrm{NP}$. This holds when every job has unit weight and unit processing time and all scenarios have the same cardinality, a constant depending only on $m$ and $\eta$.
+
+For every $m$, there is a deterministic polynomial-time $m$-approximation, also when processing times and weights both vary.
+\end{theorem}
+The new range of the scheduling conclusion is $m\ge3$. The hardness proof uses the gap theorem of Guruswami and Lee~\cite{GL}. The earlier two-machine reductions of Feuerstein and coauthors~\cite{feuerstein} for makespan and Bosman and coauthors~\cite{bosman} for total completion time also use hypergraph balancing. The calculation below gives the exact dependence of the worst-case approximation threshold on the machine count when the number of scenarios is unrestricted.
+
+Sandeep's vector-scheduling reduction~\cite[\S IV.B]{sandeep} also gives related hardness when the machine count grows. Each of its coordinates represents a set of $B$ unit jobs. A proper coloring puts them on distinct machines in the yes case, while one set is monochromatic in the no case. The corresponding worst total completion times are $B$ and $T(B)=B(B+1)/2$. Theorem~\ref{thm:main} fixes $m$ in advance and obtains its sharp factor under $\mathrm{P}\ne\mathrm{NP}$.
+
+\section{From color counts to completion times}
+Write $T(a)=a(a+1)/2$. With unit jobs, if a scenario puts $a_i$ jobs on machine $i$, its cost without idle time is $\sum_i T(a_i)$. A monochromatic scenario of size $s$ costs $T(s)$.
+
+We use the following consequence of Guruswami and Lee~\cite[Theorem~1.1]{GL}. Fix integers $Q,k,b\ge2$. On $kQ$-uniform hypergraphs it is NP-hard to distinguish these alternatives:
+\begin{itemize}
+\item There is a $k$-coloring in which every hyperedge contains at least $Q-1$ vertices of each color.
+\item Every $b$-coloring has a monochromatic hyperedge.
+\end{itemize}
+In the theorem's soundness clause one may take its constant $\varepsilon=1/b$. This form of the hardness theorem is also recorded in the introduction of Guruswami and Saket~\cite{GS}. The lower bound $Q-1$ in the first alternative allows the color loads to vary. This variation contributes a fixed additive term to the scheduling cost.
+
+\begin{lemma}\label{lem:cost}
+If $a_1,\ldots,a_m\ge Q-1$ are integers with $\sum_i a_i=mQ$, then
+\[
+   \sum_i T(a_i)\ \le\ Y:=mT(Q)+\frac{m(m-1)}2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $a_i=Q-1+u_i$, where $u_i\ge0$ and $\sum_i u_i=m$. The only term depending on their distribution in $\sum_i T(Q-1+u_i)$ is $\tfrac12\sum_i u_i^2$. It is largest when one $u_i=m$ and the rest are zero. The resulting total is $T(Q+m-1)+(m-1)T(Q-1)=Y$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Take $k=b=m$. Replace each vertex by one job and each hyperedge by its set of jobs as a scenario. This transformation is linear in the explicitly listed incidences, and every scenario has $mQ$ distinct unit jobs. A coloring specifies a machine for each job.
+
+In the first alternative, the given coloring defines a schedule with worst-case cost at most $Y$ by Lemma~\ref{lem:cost}. In the second alternative, every assignment puts the entire contents of at least one scenario on one machine. Its cost is at least $N:=T(mQ)$. In fact, the optimum in this alternative equals $N$ since all scenarios have cardinality $mQ$.
+
+For fixed $m$ the ratio of the two bounds satisfies
+\[
+ \frac{N}{Y}=\frac{Q(mQ+1)}{Q(Q+1)+m-1},\qquad
+ m-\frac{N}{Y}=\frac{(m-1)(Q+m)}{Q(Q+1)+m-1}.
+\]
+For instance, choose an integer $Q\ge m$ with $Q>2(m-1)/\eta$. The rightmost fraction is strictly smaller than $\eta$. An $(m-\eta)$-approximation would return a schedule of cost strictly below $N$ in the first case, and no such schedule exists in the second case. Evaluating the output on the listed scenarios decides the NP-hard promise problem.
+\end{proof}
+
+\begin{corollary}[Fixed extra machines]\label{cor:machines}
+Fix $b\ge m\ge2$. Even if the algorithm may use $b$ machines, a polynomial-time guarantee of $(m-\eta)\OPT_m$ on every input would imply $\mathrm P=\mathrm{NP}$ for $0<\eta<m-1$. Here $\OPT_m$ is the best worst-scenario cost achievable with $m$ machines.
+\end{corollary}
+\begin{proof}
+Use $k=m$ and retain $b$ in the soundness alternative. Completeness gives the same $m$-machine schedule of cost at most $Y$. In the other alternative, every assignment on $b$ machines still has cost at least $N$.
+\end{proof}
+
+\section{A matching guarantee}
+Put all positive-weight jobs on one machine in nondecreasing order of $p_j/w_j$, with zero-weight jobs last. This is Smith's order~\cite{smith}. Its restriction to any subset of jobs minimizes that subset's weighted total completion time on one machine. Indeed, interchanging two consecutive jobs $j,\ell$ changes the pair's delay term from $p_j w_\ell$ to $p_\ell w_j$, without affecting other jobs. Ordering by ratio minimizes these pair terms. The sorting step takes $O(|J|\log |J|)$ comparisons.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Fix a scenario $S$ and any feasible $m$-machine schedule for its jobs. Order the jobs of $S$ by their completion times in that schedule, breaking ties arbitrarily. Now process them in this order on one machine. When the original schedule completes job $j$ at time $C_j$, every job ahead of $j$ in the serial order, as well as $j$ itself, has already finished on the parallel machines. Their total processing time is at most $m C_j$. Thus $j$ finishes by time $m C_j$ in the serial order.
+
+Summing after multiplication by $w_j\ge0$ bounds the serial cost by $m$ times the cost of the parallel schedule. The restriction of the algorithm's global Smith order to $S$ has cost at most that of this serial order. Apply the comparison to each restriction of an optimal common $m$-machine schedule and take a maximum over $S$.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The \href{https://github.com/cole-dexter/research/tree/main/checks/minmax-scenario-completion}{companion script} checks the finite load extrema, the ratio identity, and the serial comparison on example instances. The \href{https://github.com/cole-dexter/research/blob/main/proofs/minmax-scenario-completion/Gap.lean}{Lean certificate} proves the ratio identity after clearing denominators and the strict separation at the stated rational threshold. The NP-hardness conclusion uses the published hypergraph theorem and the reduction of Section~2.
+
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bosman} T.~Bosman, M.~van Ee, E.~Ergen, C.~Imreh, A.~Marchetti-Spaccamela, M.~Skutella and L.~Stougie, Total completion time scheduling under scenarios, \emph{Theory Comput. Syst.} \textbf{69} (2025), article~33. \href{https://doi.org/10.1007/s00224-025-10232-z}{doi:10.1007/s00224-025-10232-z}.
+\bibitem{feuerstein} E.~Feuerstein, A.~Marchetti-Spaccamela, F.~Schalekamp, R.~Sitters, S.~van der Ster, L.~Stougie and A.~van Zuylen, Minimizing worst-case and average-case makespan over scenarios, \emph{J. Sched.} \textbf{20} (2017), 545--555. \href{https://doi.org/10.1007/s10951-016-0484-y}{doi:10.1007/s10951-016-0484-y}.
+\bibitem{GL} V.~Guruswami and E.~Lee, Strong inapproximability results on balanced rainbow-colorable hypergraphs, \emph{Combinatorica} \textbf{38} (2018), 547--599. \href{https://doi.org/10.1007/s00493-016-3383-0}{doi:10.1007/s00493-016-3383-0}. \href{https://eccc.weizmann.ac.il/report/2014/043/download/\#page=3}{ECCC report, Theorem~1.1}.
+\bibitem{GS} V.~Guruswami and R.~Saket, Hardness of rainbow coloring hypergraphs, in \emph{37th IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science}, LIPIcs \textbf{93} (2018), 33:1--33:15. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2017.33}{doi:10.4230/LIPIcs.FSTTCS.2017.33}.
+\bibitem{sandeep} S.~Sandeep, Almost optimal inapproximability of multidimensional packing problems, in \emph{2021 IEEE 62nd Annual Symposium on Foundations of Computer Science}, 245--256. \href{https://doi.org/10.1109/FOCS52979.2021.00033}{doi:10.1109/FOCS52979.2021.00033}.
+\bibitem{smith} W.~E. Smith, Various optimizers for single-stage production, \emph{Naval Res. Logist. Quart.} \textbf{3} (1956), 59--66. \href{https://doi.org/10.1002/nav.3800030106}{doi:10.1002/nav.3800030106}.
+\end{thebibliography}
+\end{document}

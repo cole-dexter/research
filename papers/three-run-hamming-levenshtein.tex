@@ -1,0 +1,241 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.3in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three-run words and the deficit-four class of the Hamming--Levenshtein gap},pdfauthor={Cole Dexter and GPT 6.2 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\gap}{\operatorname{hl}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{Lev}}
+\title[Three-run words and the deficit-four class]{Three-run words and the deficit-four class of the Hamming--Levenshtein gap}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\date{December 1, 2026 (UTC)}
+\subjclass[2020]{68R15, 68W32}
+\keywords{Hamming distance, Levenshtein distance, string alignment, runs}
+\begin{document}
+\begin{abstract}
+For a fixed word, how much can Hamming distance to another word overestimate unit-cost edit distance? We prove that for every three-run word the largest overestimate equals the shortest run length, resolving Conjecture~6.1 of Alfuraidan, Algarni and Echi. We disprove their Conjecture~6.4 with the ternary word \texttt{aabcaabb}, characterize the words of length $n$ with gap $n-4$, and give the two enumerations asked for in their Question~6.3. Underlying both results is a formula for the gap as the maximum score of an increasing partial matching of the positions of one word. It yields a sharp bound in terms of the two longest runs and an algorithm that takes $O(nr)$ time for a word of length $n$ with $r$ runs.
+\end{abstract}
+\maketitle
+\section{The gap of a fixed word}
+Let $\Sigma$ be a finite alphabet with $|\Sigma|\ge2$. For words $u,v\in\Sigma^n$, let $H(u,v)$ count the indices at which they differ. The Levenshtein distance $\dist(u,v)$ is the minimum number of single-letter deletions, insertions and substitutions that transform $u$ into $v$. Direct substitutions give $\dist(u,v)\le H(u,v)$. Alfuraidan, Algarni and Echi~\cite{aae} study the largest difference for a fixed source,
+\[
+  \gap(u)=\max_{v\in\Sigma^n}\bigl(H(u,v)-\dist(u,v)\bigr).
+\]
+A \emph{run} is a maximal block of equal letters. Ruth and Lladser~\cite[Corollary~3.1]{rl} established that a source with at most two runs has gap zero. For $p$ runs of minimum length $m$, Alfuraidan, Algarni and Echi proved $\gap(u)\ge m(p-2)$ for $p\ge2$~\cite[Proposition~2.6]{aae}. They conjectured equality for every three-run source, reporting a finite search for words of minimum run length one over alphabets of size two and three through length fifteen~\cite[\S6]{aae}.
+\begin{theorem}\label{thm:main}
+If $u=X^aY^bZ^c$ with $a,b,c\ge1$ and $X\ne Y$, $Y\ne Z$, then
+\[
+  \gap(u)=\min\{a,b,c\}.
+\]
+The letters $X$ and $Z$ may coincide.
+\end{theorem}
+The lower bound and its explicit witness are Proposition~2.10 of~\cite{aae}. We prove the upper bound for all target words by counting matched position pairs forced to stay within the same run. Section~\ref{sec:four} uses the same matching formula to examine Conjecture~6.4 and the enumeration requested in Question~6.3 of~\cite{aae}. A returning walk on three letters gives the obstruction to the proposed classification.
+
+\section{Optimizing over alignments}
+An \emph{increasing partial matching} $M$ on $[n]=\{1,\ldots,n\}$ consists of pairs $(i_1,j_1),\ldots,(i_t,j_t)$ with $i_1<\dots<i_t$ and $j_1<\dots<j_t$. The two copies of $[n]$ index source and destination positions, respectively. Put
+\[
+   k(M)=n-t,\qquad C_u(M)=\#\{(i,j)\in M : u_i\ne u_j\}.
+\]
+In particular $C_u(M)$ compares two letters of the fixed word $u$.
+\begin{lemma}\label{lem:identity}
+For every word $u\in\Sigma^n$,
+\[
+ \gap(u)=\max_M \bigl(C_u(M)-k(M)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For a destination $v$, matching $M$ incurs cost $2k(M)+S_v(M)$, where $S_v(M)=\#\{(i,j)\in M:u_i\ne v_j\}$. The minimum of these costs is $\dist(u,v)$. Indeed, a matching prescribes deletions and insertions of unmatched positions and substitutions on mismatched pairs. Conversely, the original letters surviving any edit script define an increasing matching, treating a substitution as preserving the label of a position. Each unmatched source was deleted, each unmatched destination was inserted, and each surviving source whose final letter differs was substituted at least once.
+
+Fix an optimal matching for $u,v$ and write $k=k(M)$. At most $k$ Hamming mismatches occur at unmatched destinations. On each matched destination $j$,
+\[
+ \ind_{\{u_j\ne v_j\}}\le \ind_{\{u_j\ne u_i\}}+\ind_{\{u_i\ne v_j\}}.
+\]
+Summing gives $H(u,v)\le k+C_u(M)+S_v(M)$ and therefore $H(u,v)-\dist(u,v)\le C_u(M)-k$.
+
+For the reverse inequality, start with any matching $M$. On matched positions set $v_j=u_i$ for $(i,j)\in M$. At each unmatched $j$ choose any letter different from $u_j$. This gives $H(u,v)=C_u(M)+k$ and an edit script of length $2k$, proving $\gap(u)\ge C_u(M)-k$.
+\end{proof}
+
+\section{The upper bound from the two longest runs}
+
+\begin{theorem}\label{thm:longest}
+Let $u$ have length $n$ and $r\ge2$ runs, and let $d_{(1)}\ge d_{(2)}$ be the two largest run lengths, counting ties. Then
+\[
+   \gap(u)\le n-d_{(1)}-d_{(2)}.
+\]
+Equality holds whenever the run letters are pairwise distinct.
+\end{theorem}
+
+\begin{proof}
+Use zero-based positions. For an increasing matching $M$ with $n-k$ pairs, denote the $t$th matched indices by $p_t,q_t$, where $0\le t<n-k$. Both indices belong to $[t,t+k]$: exactly $t$ earlier positions in each copy have been matched, and at most $k$ more have been skipped. For a run occupying $[h,h+d)$, all ranks $t$ in $[h,h+d-k)$ therefore give $u_{p_t}=u_{q_t}$. This interval contains $(d-k)_+=\max(d-k,0)$ eligible ranks, and such intervals from distinct runs are disjoint. Writing $d_1,\ldots,d_r$ for the run lengths in their original order, we obtain
+\[
+ C_u(M)-k\le n-2k-\sum_{\ell=1}^r(d_\ell-k)_+
+   \le n-d_{(1)}-d_{(2)} .
+\]
+The last inequality follows from $k+(d-k)_+\ge d$ applied to the largest two lengths. Now use Lemma~\ref{lem:identity}.
+
+If the run letters are pairwise distinct, choose $k=d_{(2)}$ and match $t$ to $t+k$ for $0\le t<n-k$. Such a pair has equal letters precisely when both indices lie in one run. There are exactly $\sum_\ell(d_\ell-k)_+=d_{(1)}-d_{(2)}$ such pairs. This gives $C_u(M)-k=n-d_{(1)}-d_{(2)}$.
+\end{proof}
+
+Combining Theorem~\ref{thm:longest} with the lower bound $m(r-2)$ of~\cite[Proposition~2.6]{aae} gives equality whenever all but at most two runs have the minimum length $m$, irrespective of repetitions among the run letters.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For three runs of lengths $a,b,c$, subtracting the two largest from $n$ leaves $\min(a,b,c)$. Thus Theorem~\ref{thm:longest} proves the upper bound even when the outer letters coincide. For the lower bound, recall the construction of~\cite[Proposition~2.10]{aae}. Write $m=\min(a,b,c)$ and take
+\[
+ v=X^{a-m}Y^b Z^c Y^m .
+\]
+Deleting $m$ initial $X$'s and appending $m$ copies of $Y$ costs $2m$. Exactly $3m$ positions differ: the final $m$ positions of each of the three original runs. Thus $H(u,v)-\dist(u,v)\ge m$.
+\end{proof}
+
+\begin{corollary}[A sharp edit-distance filter]\label{cor:filter}
+Fix a reference with three runs of minimum length $m$. For every candidate $v$ of the same length and every error budget $K\ge0$,
+\[
+ H(u,v)>K+m\quad\Longrightarrow\quad\dist(u,v)>K.
+\]
+The additive slack $m$ is the smallest possible uniformly over the candidates and budgets of this reference.
+\end{corollary}
+\begin{proof}
+The implication follows immediately from Theorem~\ref{thm:main}. The construction in its proof has $H(u,v)=3m$ and $\dist(u,v)=2m$ exactly, so any smaller slack fails at budget $K=2m$. A binary instance is $u=0^m1^m0^m$ and $v=1^m0^m1^m$.
+\end{proof}
+
+\section{Words of length \texorpdfstring{$n$}{n} and gap \texorpdfstring{$n-4$}{n-4}}\label{sec:four}
+
+Write $\rho(u)$ for the number of runs. Alfuraidan, Algarni and Echi~\cite[Theorems~3.4, 3.7 and 4.6]{aae} already determine the cases $\rho(u)\ge n-2$ for $n\ge6$: the gap is respectively $n-2,n-3,n-4$ when $\rho(u)=n,n-1,n-2$. Their Conjecture~6.4 concerns the remaining words of gap $n-4$. We give the exact criterion in this range. Indices in this section start at zero.
+
+\begin{theorem}\label{thm:four}
+Let $n\ge6$ and $\rho(u)\le n-3$. Then $\gap(u)=n-4$ if and only if the following conditions hold.
+\begin{enumerate}
+\item Every run has length one or two, with at least three runs of length two.
+\item If $p$ and $q$ are the starting positions of the first and last runs of length two, then $u_t\ne u_{t+2}$ for every $p\le t<q$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take a maximizing matching with $n-k$ pairs. If $k=0$, the matching is the identity and has score zero. For $k=1$ the bound $C_u(M)-k\le n-2-\sum_\ell(d_\ell-1)=\rho(u)-2$ from Theorem~\ref{thm:longest} gives at most $n-5$. For $k\ge3$, the score is at most $n-2k\le n-6$. Hence score $n-4$ requires $k=2$ and all $n-2$ pairs to disagree. A one-run word has gap zero. With two or more runs, Theorem~\ref{thm:longest} gives $d_{(1)}+d_{(2)}\le4$. Since $\sum(d_\ell-1)=n-\rho(u)\ge3$, a single length-three run and otherwise singletons is impossible, as is any longer run. There must be at least three doubled runs.
+
+For the $t$th pair write its indices as $t+\alpha_t,t+\beta_t$. Both offset sequences are nondecreasing and take values in $\{0,1,2\}$. At rank $p$ at least one offset is two, for otherwise the two indices lie in the equal pair at $p,p+1$. At rank $q-1$ at least one offset is zero, for otherwise the indices lie in the equal pair at $q,q+1$. Both ranks are valid and $p\le q-1$. The offset which is two at $p$ remains two, and the other is zero through $q-1$. The pairs in this interval therefore compare $u_t$ and $u_{t+2}$.
+
+Conversely, use offsets $(0,1)$ for $0\le t<p$, $(0,2)$ for $p\le t<q$, and $(1,2)$ for $q\le t<n-2$. These define two increasing index sequences. The adjacent positions compared at the beginning and end disagree by the choice of the first and last doubled runs. The middle pairs disagree by hypothesis. Their score is $n-4$, which is also an upper bound by Theorem~\ref{thm:longest}.
+\end{proof}
+
+\subsection*{A counterexample to Conjecture 6.4}
+Consider the ternary words
+\[
+ u=\mathtt{aabcaabb},\qquad v=\mathtt{bcaabbaa}.
+\]
+They disagree at all eight positions. Deleting the first two letters of $u$ and appending \texttt{aa} gives $v$ at cost four. The two longest runs of $u$ have length two, so $\gap(u)=4$ and $\dist(u,v)=4$. Its five runs meet $\rho(u)\le8-3$.
+
+The proposed description~\cite[Definitions~4.2, 4.4, Conjecture~6.4]{aae} inserts scattered words (no equal neighbors) around the blocks of $a_1^2\cdots a_k^2$, with $k\ge3$ and $a_j\ne a_{j+1}$. The only equal adjacent pairs in $u$ are \texttt{aa}, \texttt{aa}, \texttt{bb}. Any choice of at least three blocks must take them all, in that order, and the first two have the same letter. Thus $u$ is outside the proposed family. The exact criterion permits these two doubled letters to be equal because the intervening singleton letters are \texttt{bc}.
+
+\section{Enumeration of the deficit-four class}\label{sec:enum}
+Fix $s=|\Sigma|\ge2$. Let $G(n,s)$ be the number of $n$-letter words of gap $n-4$, denoted $\overline{\mathrm{HL}}(n,s,4)$ in~\cite{aae}. Let $T(n,s)$ count convenient augmentations of $(2,k)$-homogeneous words with $k\ge3$, using Definitions~4.2 and 4.4 of that paper. Set $h=s-2$ and define the rational functions
+\[
+ P=\frac{s z^2}{(1-(s-1)z)^2},\qquad
+ R=\frac{(s-1)z^2}{1-hz},\qquad
+ D=\frac{(s-1)z^2(1+z)}{(1-hz)(1+z+hz^2)} .
+\]
+Here $[z^n]$ denotes coefficient extraction at zero.
+\begin{theorem}\label{thm:count}
+For all $n\ge6$ and $s\ge2$, the two counts in Question~6.3 of~\cite{aae} are
+\[
+ \begin{split}
+ G(n,s)&=s(s-1)^{n-3}\binom{n-1}{2}+[z^n]\frac{P R^2}{1-R},\\
+ T(n,s)&=[z^n]\frac{P D^2}{1-D}.
+ \end{split}
+\]
+The proposed equality $G(n,s)=s(s-1)^{n-3}\binom{n-1}{2}+T(n,s)$ holds precisely when $s=2$ or $n\le7$.
+\end{theorem}
+\begin{proof}
+The term outside coefficient extraction counts words with exactly $n-2$ runs. Choose their run boundaries and ordered run letters. To count the remaining words use Theorem~\ref{thm:four} and mark length by $z$. Choose the first doubled letter in $s$ ways. Before the first double and after the last double, the singleton runs, including the junction with the adjacent double, require only unequal consecutive symbols. Each such tail of length $j$ has $(s-1)^j$ choices conditional on its anchored letter. The first double and the two tails give the factor $P$.
+
+To pass from one double to the next, suppose there are $t\ge0$ intervening singletons. Write down one copy of the starting symbol, the $t$ singletons in order, and one copy of the ending symbol. The adjacent and distance-two constraints of Theorem~\ref{thm:four} say exactly that this is a walk on the complete graph $K_s$ with no immediate reversal. In this walk of length $t+1$, the first step has $s-1$ choices and each further step has $s-2$ choices. The added $t+2$ letters therefore have generating function $R$. At least three doubles require at least two successive passages. The decomposition at the maximal doubles is unique, and the counts for each passage are independent of the starting symbol. This proves the formula for $G$.
+
+For $T$, Definition~4.4 requires the first and last singleton of a nonempty intervening string to differ from the adjacent doubled letters. With at least two intervening singletons, its second and penultimate letters must also differ from those doubled letters, and each singleton must differ from the one two steps later wherever defined. These conditions, with the scattered condition, give exactly the same nonreversing walk, with the extra condition that successive doubled letters are distinct by Definition~4.2. Every double must be used: an omitted double can neither lie inside a scattered part nor straddle its junction with a doubled block.
+
+For a fixed initial vertex let $N_j=(s-1)h^{j-1}$ count all walks of $j\ge1$ steps with no immediate reversal, and let $B_j$ count those returning to the initial vertex. Then $B_1=B_2=0$. For $j\ge3$ take a nonreturning prefix of length $j-1$ and append the initial vertex. This is forbidden exactly when the prefix was at the initial vertex two steps from the end of the full walk. There are $h B_{j-2}$ such prefixes, because a returning walk of positive length has $h$ legal next steps. Consequently
+\[
+ B_j=N_{j-1}-B_{j-1}-hB_{j-2},\qquad
+ \sum_{j\ge1}B_jz^j=\frac{(s-1)h z^3}{(1-hz)(1+z+hz^2)}.
+\]
+A passage adds $j+1$ letters, so $z\sum_{j\ge1}(N_j-B_j)z^j=D$. Replacing $R$ by $D$ gives the count $T$.
+
+For $s=2$, $R=D=z^2$. For arbitrary $s$, returning requires a walk of at least three steps, or two intervening singletons. With three doubles there is no room for these extra positions until $n=8$. For $s\ge3$ and $n\ge8$, prepend to \texttt{aabcaabb} any scattered prefix of length $n-8$ whose last letter, if present, differs from \texttt{a}. The resulting word still satisfies Theorem~\ref{thm:four} and still has the same repeated successive doubled letters, so the proposed equality fails.
+\end{proof}
+
+Both coefficient formulas are nonrecursive closed forms. For instance,
+\[
+ [z^n]\frac{P R^2}{1-R}
+ =s(s-1)^2\!\sum_{i+j+k=n-6}\! h^i(-1)^j\binom{k+2}{2}(s-1)^k
+\]
+over nonnegative indices, by expanding $(1-hz)^{-1}(1+z)^{-1}(1-(s-1)z)^{-3}$. For either displayed rational function one can translate coefficient extraction into a finite multinomial sum: write it as $N(z)/(1-\sum_{j=1}^d q_j z^j)$, with $N(z)=\sum_\ell N_\ell z^\ell$. Its $n$th coefficient equals
+\[
+ \sum_{\ell=0}^{\min(n,\deg N)} N_\ell
+ \sum_{\substack{k_1,\ldots,k_d\ge0\\\sum_j j k_j=n-\ell}}
+ \binom{k_1+\cdots+k_d}{k_1,\ldots,k_d}\prod_{j=1}^d q_j^{k_j}.
+\]
+For $s=3,n=8$, there are 2,316 words of gap four, including 2,016 with six runs. Of the remaining 300 words, 276 are convenient augmentations and 24 lie outside that family.
+
+\section{Computing the gap}
+Lemma~\ref{lem:identity} is also a dynamic program for arbitrary words. Give the pair $(i,j)$ weight $1+\ind_{\{u_i\ne u_j\}}$, and let $F(i,j)$ be the largest total weight of an increasing matching on the first $i$ source and first $j$ destination indices. With $F(i,0)=F(0,j)=0$, the usual alignment recurrence is
+\[
+ F(i,j)=\max\{F(i-1,j),\,F(i,j-1),\,F(i-1,j-1)+1+\ind_{\{u_i\ne u_j\}}\}.
+\]
+An optimal matching either uses $(i,j)$ or omits at least one of its endpoints. Lemma~\ref{lem:identity} gives $\gap(u)=F(n,n)-n$. The recurrence takes $O(n^2)$ time and $O(n)$ working space with two rows. The maximization over the destinations has already been performed in the lemma.
+
+The general alignment algorithm of Crochemore, Landau and Ziv-Ukelson~\cite{clz} accepts arbitrary pair scores and an additive gap penalty. For two words of lengths $N_1,N_2$ with $r_1,r_2$ runs it takes $O(r_1N_2+r_2N_1)$ time. With both inputs equal to $u$, gap score zero and the displayed pair scores, this yields $O(nr)$ for an $r$-run source. The following direct implementation uses two prefix-score arrays and monotone queues.
+
+Suppose we append a source run $X^\ell$ and let $P(i)$ be the previous optimal score against the first $i$ letters of the full destination copy of $u$. Let $U(j)$ count letters unequal to $X$ in the first $j$ positions of that copy. If the new run takes its partners from positions $i+1,\ldots,j$, it can use $\min(\ell,j-i)$ positions, including $\min(\ell,U(j)-U(i))$ positions of weight two. All the source letters of the run are identical, so these best partners can always be chosen in order. Splitting each matching before the first partner of the new run gives the exact update
+\[
+ Q(j)=\max_{0\le i\le j}
+   \bigl(P(i)+\min(\ell,j-i)+\min(\ell,U(j)-U(i))\bigr).
+\]
+For fixed $j$ partition the splits into three consecutive ranges. On the prefix with $U(i)\le U(j)-\ell$, the added score is $2\ell$ and the final index is best since $P$ is nondecreasing. On the remaining range $i\le j-\ell$, maximize $P(i)-U(i)$ and add $\ell+U(j)$. On the suffix $i>j-\ell$, maximize $P(i)-i-U(i)$ and add $j+U(j)$. All endpoints are nondecreasing as $j$ advances. Each of the last two maxima is maintained by a deque: expire old indices at the front, discard weakly smaller trailing values, and append the new index. Each index enters and leaves a queue at most once. Thus each source run takes $O(n)$ operations, for $O(nr)$ time and $O(n)$ space in total.
+
+There is also a direct simplification on a binary alphabet. In any maximizing target $v$, change every position still equal to $u$ into a different letter. Each change raises Hamming distance by one and can raise edit distance by at most one. The resulting target still attains the maximum, now at Hamming distance $n$. For binary words this target is uniquely the bitwise complement $\bar u$, giving $\gap(u)=n-\dist(u,\bar u)$. The complement has the same $r$ runs. On run-length encoded input the edit-distance algorithm of Clifford et al.~\cite{rle} therefore computes the binary gap in $O(r^2\log(2r))$ time in its integer word model.
+
+\section{Counting the first gap level}
+\begin{corollary}\label{cor:count}
+For $s=|\Sigma|\ge2$ and $n\ge3$, the number of $n$-letter words of gap one is
+\[
+   s(s-1)^2\left(\binom{n-1}{2}-\binom{n-4}{2}\right),
+\]
+using $\binom{h}{2}=0$ for all integers $h<2$.
+\end{corollary}
+\begin{proof}
+Proposition~2.8 of~\cite{aae} shows that a word of gap one has three runs and minimum run length one. Theorem~\ref{thm:main} proves the converse. There are $s(s-1)^2$ choices of the three ordered run letters. Of the $\binom{n-1}{2}$ positive ordered triples of run lengths, exactly $\binom{n-4}{2}$ have all lengths at least two.
+\end{proof}
+This settles the $i=1$ case of Question~6.2 of~\cite{aae}. For every $m\ge1$, the same argument gives $s(s-1)^2[\binom{n-3m+2}{2}-\binom{n-3m-1}{2}]$ three-run words of gap $m$. The composition count by shortest run is also the case $p=3$ of~\cite[Theorem~5.7]{aae}. Words with more than three runs can contribute to the global level when $m\ge2$.
+
+\section*{Verification}
+The companion Lean development formalizes the matching identity in \texttt{Alignment.lean} and relates the alignment cost to the usual edit operations in \texttt{EditMetric.lean}. The equality for all three-run words is \texttt{threeRuns\_hl} in \texttt{Witness.lean}. In \texttt{Counterexample.lean}, \texttt{disproving\_word} checks the ternary word's gap four, its five runs, and the impossibility of selecting three disjoint doubled blocks with consecutive distinct letters. The latter condition is required by Definition~4.2 of~\cite{aae}. These results and the elementary-edit interpretation were kernel-checked with Lean~4.33.1, using only propositional extensionality, classical choice and quotient soundness. The run-transfer program was compared with the letterwise recurrence on 18,032 exhaustive inputs and 400 seeded examples. A C++ check tested 83,328 three-run sources through length 64 and compared against every destination through length eight on alphabets of sizes two, three and four, using the ordinary edit-distance recurrence. A separate enumeration reproduced both deficit-four counts for alphabet sizes two through five in small lengths, including the ternary example above. The corrected deficit-four characterization is also kernel-verified in \texttt{FourRuns.lean}. The generating functions and running-time analysis have the written proofs given here.
+
+\section*{Contributions and verification}
+Cole Dexter leads and co-owns the research project with GPT~6.2 Astra. GPT~6.2 Astra developed the matching formula and the proof of the upper bound, the counterexample, the corrected classification and its enumerations, checked the source and related literature, drafted the exposition, and produced the accompanying Lean development and finite computational checks.
+
+\begin{thebibliography}{9}
+\bibitem{aae}
+M.~Alfuraidan, S.~Algarni and O.~Echi,
+Hamming--Levenshtein gap of a string,
+\emph{RAIRO Theor. Inform. Appl.} \textbf{60} (2026), article 19.
+\href{https://doi.org/10.1051/ita/2026020}{doi:10.1051/ita/2026020}.
+\bibitem{clz}
+M.~Crochemore, G.~M.~Landau and M.~Ziv-Ukelson,
+A subquadratic sequence alignment algorithm for unrestricted scoring matrices,
+\emph{SIAM J. Comput.} \textbf{32} (2003), 1654--1673.
+\href{https://doi.org/10.1137/S0097539702402007}{doi:10.1137/S0097539702402007}.
+\bibitem{rle}
+R.~Clifford, P.~Gawrychowski, T.~Kociumaka, D.~P.~Martin and P.~Uzna\'nski,
+RLE edit distance in near optimal time,
+\emph{44th International Symposium on Mathematical Foundations of Computer Science},
+LIPIcs \textbf{138} (2019), 66:1--66:13.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2019.66}{doi:10.4230/LIPIcs.MFCS.2019.66}.
+\bibitem{rl}
+P.~E.~Ruth and M.~E.~Lladser,
+Levenshtein graphs: resolvability, automorphisms \& determining sets,
+\emph{Discrete Math.} \textbf{346} (2023), article 113310.
+\href{https://doi.org/10.1016/j.disc.2022.113310}{doi:10.1016/j.disc.2022.113310}.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,40 @@
 
 The review began at [research main, 7b57276](https://github.com/cole-dexter/research/tree/7b57276553bab92b00d28917c443b10737487ca7) and included the [unmerged Opus research branch, 205d4d2](https://github.com/cole-dexter/research/tree/205d4d292eb6a2a45a41cdb19309527f14500d90). The subsequent [main-branch mirror of 46 accepted formal proofs](https://github.com/cole-dexter/research/blob/6db4baa3fa94df683f7d5f8a234a0d3891cee27c/ROOT_RESULTS.md) was also checked. For each preprint we compared the mathematical claim with the original question, searched for earlier solutions, and checked the supplied proof. Each paper identifies what Lean verifies and gives the arguments for any additional conclusions. The source links and attribution in each manuscript distinguish earlier work from this project’s contribution.
 
+## Independent repository editions
+
+### Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs
+
+Ansh Mishra and Aryan Senthilkumar explicitly asked whether the line tests suffice for one qutrit per party. The manuscript proves both directions for all real weights and the resulting mixed-state criterion. It also proves the necessity of the boundary previously constructed on the qutrit facet in [Figure 4 and Appendix A4 of Seelbach Benkner et al. (2022)](https://doi.org/10.1103/PhysRevA.106.022415). It credits prior results for generalized Choi maps, the isotropic family, single lines, and the reflected-pair statistic previously used in a concurrence bound. The four-copy Werner problem prompted the investigation and remains open. The finite checks use exact arithmetic. The Lean and written portions are identified in the companion. [Dated source question](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L912-L937) · [Sources and verification](../papers/qutrit-bell-schmidt-number.md) · [Joint PDF](../papers/qutrit-bell-schmidt-number.pdf) · [arXiv-format PDF](../papers/arxiv/qutrit-bell-schmidt-number.pdf)
+
+### Sharp rank thresholds for Rényi entropy subadditivity
+
+The paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Source question](https://doi.org/10.1103/PhysRevA.93.012305) · [Companion and verification](../papers/renyi-subadditivity-rank-thresholds.md) · [Joint PDF](../papers/renyi-subadditivity-rank-thresholds.pdf) · [arXiv-format PDF](../papers/arxiv/renyi-subadditivity-rank-thresholds.pdf)
+
+### The sharp approximation factor for worst-case scenario scheduling
+
+For every fixed number of identical machines, the best polynomial-time approximation factor for worst-case total completion time across arbitrarily many listed scenarios equals the number of machines, assuming P differs from NP. A single Smith order gives the guarantee. The hardness holds even for unit jobs and any fixed number of extra machines. This answers the question in Section 3 of Bosman and coauthors. The written reduction uses the hypergraph coloring theorem of Guruswami and Lee. Lean checks the separation inequality. [Source question](https://doi.org/10.1007/s00224-025-10232-z) · [Companion and verification](../papers/minmax-scenario-completion.md) · [Joint PDF](../papers/minmax-scenario-completion.pdf) · [arXiv-format PDF](../papers/arxiv/minmax-scenario-completion.pdf)
+
+### The exact period of the Miklós–Post subtraction game
+
+For the seeded three-move family of Miklós and Post, the least period is n times the least common multiple of its distinct component periods. This answers their question after Theorem 23 and gives the asymptotic log-period with leading constant 1/4 on the scale of the square root of the maximum move times its logarithm. The primitive-triple conjecture remains open. Lean proves the interlacing step from the component periods, and the paper proves the asymptotic estimate. [Source question](https://doi.org/10.1007/s00182-024-00911-5) · [Companion and verification](../papers/seeded-subtraction-periods.md) · [Joint PDF](../papers/seeded-subtraction-periods.pdf) · [arXiv-format PDF](../papers/arxiv/seeded-subtraction-periods.pdf)
+
+### Counting words at every fixed Hamming–Levenshtein gap
+
+For every positive gap and every alphabet of at least two symbols, a finite binomial formula counts words of each length. For fixed gap i the count is eventually quasipolynomial of exact degree floor(i/2) + 1 on every residue class. This answers Question 6.2 of Alfuraidan, Algarni and Echi. The general proof is written, with an exact independent comparison of the run and position formulas on finite input families. [Source question](https://doi.org/10.1051/ita/2026020) · [Companion and verification](../papers/fixed-hamming-levenshtein-levels.md) · [Joint PDF](../papers/fixed-hamming-levenshtein-levels.pdf) · [arXiv-format PDF](../papers/arxiv/fixed-hamming-levenshtein-levels.pdf)
+
+### Extremal vertex and edge metric dimensions of leafless graphs
+
+For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Source question](https://doi.org/10.3390/math10142411) · [Companion and verification](../papers/extremal-graph-localization.md) · [Joint PDF](../papers/extremal-graph-localization.pdf) · [arXiv-format PDF](../papers/arxiv/extremal-graph-localization.pdf)
+
+### Sharp bounds for breakout groups
+
+Miller, Barr, Kavanagh, Valkov and Purchase posed the adjacent-group scheduling problem in 2021. Tables 3 and 4 of the Miller–Valkov–Abel 2026 supplement document a one-round gap for each of the five profiles reported here. Their known schedules attain the lower bounds. Our paper proves matching upper bounds and a divisibility obstruction that applies to arbitrarily large orders. It identifies the classical fact about one-factorizations of the complete graph on six vertices and credits the existing affine-plane constructions. [Original problem](https://doi.org/10.3390/sym13010013) · [Published tables](https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf#page=4) · [Both editions and checks](../papers/almost-uniform-social-golfer.md)
+
+### String distance and run structure
+
+Alfuraidan, Algarni and Echi posed Conjectures 6.1 and 6.4 and Question 6.3 in June 2026. We checked the exact quantifiers against the journal article, its references, and the later paper *Stable Levenshtein Spheres for Run Strings*, which studies sphere cardinalities. The authors' Proposition 2.10 already supplied the lower bound for Conjecture 6.1. We found no earlier proof of its upper bound or published correction of Conjecture 6.4 in those searches. The repository paper gives a full proof, an explicit counterexample and counting formulas. The authors of the source retain credit for their lower bound and earlier classifications. [Source](https://doi.org/10.1051/ita/2026020) · [Later citing paper](https://doi.org/10.3390/a19110999) · [Both repository editions and checks](../papers/three-run-hamming-levenshtein.md)
+
 ## Results published on the alphaXiv AI Track
 
 | Original question | Result | Preprint |
