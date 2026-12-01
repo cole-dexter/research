@@ -4,6 +4,8 @@ Cole Dexter and GPT 6.2 Astra · Technical note · December 1, 2026
 
 On a collective charge line through the origin, a physical rank-two matrix can have two occupied logical blocks with residual matrices $xy_0^*$ and $xy_1^*$. Their left vectors agree, and the two right vectors can differ. We exhibit a normalized state with score **$-3159/88928$** in a relaxation of this problem. It passes joint positive partial transpose (PPT), joint realignment before and after stabilizer filtering, and every flag-conditioned Choi and realignment test specified below. Thus these inequalities together cannot establish the physical sign. The sign for the common-left family remains open. The case where the right vectors are proportional follows from the collective-factor theorem. [Block coordinates](charge-pairs.md#arbitrary-residual-matrices-on-a-full-line) · [Collective-factor theorem](collective-product.md)
 
+PPT activation of a Werner endpoint already appears in Shor, Smolin and Terhal, and Vollbrecht and Wolf gave universal activators. Mishra and Senthilkumar also exhibited a Tiles-state activation. The specific question here concerns one flagged observable and a simultaneous collection of joint and conditional tests. [Shor–Smolin–Terhal](https://doi.org/10.1103/PhysRevLett.86.2681) · [Vollbrecht–Wolf](https://doi.org/10.1103/PhysRevLett.88.247901) · [Mishra–Senthilkumar](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/OBSTRUCTIONS.md#L172-L185)
+
 ## Observable and state
 
 Let $F$ be a two-dimensional flag on Bob's side. Each residual system $A,B$ has dimension 27. For $u,v\in\mathbb F_3^3$ write $w=(u,v)$ and
