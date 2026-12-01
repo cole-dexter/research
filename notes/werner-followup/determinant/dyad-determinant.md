@@ -52,6 +52,24 @@ $$
 The numerator decreases on $[0,1/2]$ since $2(7284805)t\le7284805<9958052$. Its unique root there is approximately $0.458447887$. In particular the same state gives a negative determinant relaxation throughout $23/50\le t\le1/2$.
 
 
+## Entanglement across the merged laboratories and scalar tests
+
+Let $X,Y$ be unit vectors of the merged laboratories $A_0A_1,B_0B_1$. Let $F_A,F_B$ exchange replicas inside each laboratory. For $u=X\otimes Y$, the vector $v=(I-F)u=X\otimes Y-F_AX\otimes F_BY$ has Schmidt rank at most two. Since $F$ commutes with $M_2\otimes M_2=M_4$ and $(I-F)^2=2(I-F)$, one has
+$$
+ \langle u,L_2(t)u\rangle=\tfrac12\langle v,M_4v\rangle,\qquad
+ \tfrac12\|v\|^2=1-\langle X,F_AX\rangle\langle Y,F_BY\rangle .
+$$
+Thus where the four-copy rank-two lower bound on unit vectors is $m(t)$, every state separable across the merged cut satisfies $\operatorname{Tr}\sigma L_2(t)\ge m(t)\operatorname{Tr}\sigma(I-F)$. The four-copy positivity result at $t=23/50$ and the negative value above prove that the strictly PPT state $\rho$ is entangled even across this cut. The known sharp bound on $0\le t\le487/1000$ is $m(t)=(1-2t)(1-t)^3$. [Tomar’s four-copy positivity certificate](https://doi.org/10.5281/zenodo.23992387) · [Sharp four-copy bound](../sharp-curve.md)
+
+Let $\eta$ be the computational product state with site-one dyads $|00\rangle,|11\rangle$ and site-two dyads both $|00\rangle$. Its determinant is $d(t)=(1-t)^2(1-2t)$. Write $f(t)=\operatorname{Tr}\rho L_2(t)$ for the cubic above. For every $s<1/2$ with $s\ge0$, some strictly PPT mixture $\sigma=(1-\lambda)\eta+\lambda\rho$, $\lambda>0$, satisfies **all** the scalar inequalities
+$$
+ \operatorname{Tr}\sigma L_2(t)\ge m(t)\operatorname{Tr}\sigma(I-F)
+ \quad(0\le t\le s),\qquad \operatorname{Tr}\sigma L_2(1/2)<0.
+$$
+Indeed $d(0)=1$ and $(d(t)-m(t))/t=(1-2t)(1-t)^2\ge(1-2s)(1-s)^2>0$. The function $(f(t)-f(0)m(t))/t$ extends to a polynomial at zero, so a sufficiently small $\lambda$ works uniformly. The endpoint value is $\lambda f(1/2)$. For the plain sign test one can even prescribe the transition: if $f(s)\le0$ and $s<1/2$, choose $\lambda=d(s)/(d(s)-f(s))$. The mixture's determinant then crosses zero exactly at $s$, since both $d$ and $f$ decrease strictly. For $s>487/1000$ the mixture still satisfies the displayed numerical profile; its sharpness for physical states has been established only through $487/1000$. Continuity precludes a fixed mixture with negative endpoint from satisfying all subthreshold parameters arbitrarily close to $1/2$.
+
+Every mixture with $\lambda>0$ is entangled across the merged cut. Alice can project out her computational vector in $\eta$, annihilating that component. On $\rho$ the local filter succeeds with probability $653806721/662660784$. The conditional state has expectation $-175320115841/32690336050000$ against $L_2(47/100)$, which is nonnegative on merged separable states by the identity above. The verifier obtains these two fractions by expanding the projection $I-Q_1\otimes Q_2$, where $Q_1,Q_2$ fix Alice's replica labels to $(0,1),(0,0)$ at the respective sites.
+
 ## A separate PPT obstruction for two occupied syndrome blocks
 
 On a collective Weyl line of offset $a$, let $M_{a,b}$ be the three residual observables on $\mathbb C^{27}\otimes\mathbb C^{27}$, $D=\sum_b M_{a,b}/3$ and $K=\sum_b\omega^bM_{a,b}/3$. Two occupied syndrome blocks carrying rank-one residuals $x_0y_0^*,x_1y_1^*$ give a product test with local flags $(x_0,x_1),(\bar y_0,\bar y_1)$. Its operator is $\left(\begin{smallmatrix}D&K\\K^*&D\end{smallmatrix}\right)$ on flags $00,11$ and zero on the other two flags, by Fourier inversion. [Collective coordinates and observables](../weyl-dual.md) · [Three-charge line](../charge-pairs.md)

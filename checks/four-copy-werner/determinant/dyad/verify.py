@@ -154,6 +154,37 @@ def expectations(basis, coefficients, endpoint, exchange, powers, replica_swap):
     expected = [Fraction(v, 4601811) for v in (3224793, -9958052, 7284805, -1978382, 0)]
     if polynomial != expected:
         raise ValueError("Parameter polynomial mismatch")
+    # Remove the computational Alice word of the separable anchor. In site
+    # order its replica labels are (0,1) at site 1 and (0,0) at site 2.
+    # The filter I - Q1 tensor Q2 is real and acts on Alice alone, so it
+    # commutes with the Bob partial transpose used for the stored state.
+    masks = [
+        np.array([int(w[0] == 0 and w[2] == k) for w in WORDS], dtype=np.int64)
+        for k in (1, 0)
+    ]
+
+    def filtered_form(raw):
+        local = partial_transpose(raw, BOB)
+
+        def local_trace(operator):
+            return np.einsum("aij,ji->a", basis, operator)
+
+        values = local_trace(local)
+        left = [local_trace(mask[:, None] * local) for mask in masks]
+        right = [local_trace(local * mask[None, :]) for mask in masks]
+        both = [local_trace(mask[:, None] * local * mask[None, :]) for mask in masks]
+        return (form(values, values) - form(*left) - form(*right) + form(*both))
+
+    survival = filtered_form(np.eye(81, dtype=np.int64))
+    # 100^2 times the local two-replica operator at t=47/100.
+    scaled = 100**2 * powers[0] + 47 * 100 * powers[1] + 47**2 * powers[2]
+    filtered = Fraction(filtered_form(scaled) - filtered_form(scaled @ replica_swap),
+                        100**4 * survival)
+    if Fraction(survival, trace) != Fraction(653806721, 662660784):
+        raise ValueError("Unexpected filter survival probability")
+    if filtered != Fraction(-175320115841, 32690336050000):
+        raise ValueError("Unexpected filtered expectation")
+    print(f"Alice filter: survival {Fraction(survival, trace)}, conditional energy {filtered}")
     print(f"Trace {trace}, two-site determinant {energy}, four-site determinant {energy / 16}")
 
 
