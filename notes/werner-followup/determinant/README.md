@@ -19,3 +19,5 @@ In the variables $(U,\bar V)$ the zero locus thus contains the graph $(L,T\bar L
 Fraser, Huber, Pozsgay and Vona prove two-copy block positivity. Both certificate obstructions already apply at that copy count. The unrestricted four-copy question remains open. [Two-copy theorem](https://arxiv.org/abs/2607.24309)
 
  For the ordinary squared-norm multipliers, a calculation on symmetric powers gives explicit necessary degrees near the endpoint. A separate replica calculation gives a negative trace in a Schur–Weyl block for the native degree-two test. [Degree bounds and exact checks](degree-bounds.md) · [Schur trace](schur-trace.md)
+
+For the $2\times2$ Gram determinant of two product dyads, full PPT positivity holds at one site. An explicit state that is PPT across every cut gives a negative expectation already at two sites. The unrestricted four-site physical sign remains open. [Dyad determinant and rational certificates](dyad-determinant.md)
