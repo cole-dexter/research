@@ -1,0 +1,614 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cross}{\times}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\Int}{Int}
+\newcommand{\cS}{\Sigma}
+\newcommand{\Dst}{D^{*}}
+\newcommand{\chat}{\widehat{c}}
+\newcommand{\Lh}{\widehat{L}}
+
+\title[Three point charges have at most four equilibria]{Three point charges have at most four equilibria:\\ Maxwell's conjecture for three charges}
+
+\author{Cole Dexter}
+\author{Fable 5.2}
+\thanks{Fable 5.2 is an AI system (Anthropic). See the statement on methods at the end of the paper.}
+
+\date{1 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+In 1873 Maxwell asserted that the electrostatic field of $n$ point charges has at most $(n-1)^2$
+points of equilibrium.  The assertion is now known to be false for $n=5$, and the first non-trivial
+case, $n=3$, has remained open: the best bounds were $12$ (Gabrielov, Novikov and Shapiro, 2007)
+and $6$ (Gabrielov, Novikov, Novikov and Shapiro, 2026), and the conjectured bound $4$ was known
+only for equal charges (Tsai, 2015).  We prove that the potential $\sum_i\zeta_i/|x-p_i|$ of three positive point
+charges, in any dimension at least two, has at most four critical points, degenerate ones
+included.  The proof identifies the equilibria with the fibres of an explicit map of the triangle
+spanned by the charges onto the simplex of charge ratios, reduces the conjecture to the statement
+that the caustic of this map is a simple closed curve, and proves the latter from three local
+sign conditions through an elementary lemma on fronts with three cusps.  In suitable coordinates
+the local conditions live on a compact set, on which they are verified by interval arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $p_1,\dots,p_n\in\R^3$ be distinct points carrying charges $\zeta_1,\dots,\zeta_n$, and let
+\[
+  V(x)=\sum_{i=1}^{n}\frac{\zeta_i}{|x-p_i|}
+\]
+be their electrostatic potential.  In \S113 of his \emph{Treatise} \cite{Ma}, Maxwell asserted
+that $V$ has at most $(n-1)^2$ points of equilibrium (critical points), when these are finite in
+number.  His argument is incomplete, and for a long time not even a finite bound was known.
+Gabrielov, Novikov and Shapiro \cite{GNS} proved the first general bound, and for three positive
+charges the bound $12$.  Tsai \cite{Ts} proved the conjectured bound $4$ for three equal charges; see also \cite{Ki,Pe} for partial results on three charges.
+In July 2026 Arathoon, Ball and Kvalheim \cite{ABK} showed that Maxwell's assertion is false in
+general, by exhibiting five positive charges with at least $24$ nondegenerate equilibria, and
+Gabrielov, Novikov, Novikov and Shapiro \cite{GNNS} improved the three-charge bound from $12$ to
+$6$.  Whether Maxwell's bound holds in the one case in which it is small, $n=3$, remained open.
+
+\begin{theorem}\label{thm:main}
+Let $p_1,p_2,p_3\in\R^N$, $N\ge 2$, be three distinct points and $\zeta_1,\zeta_2,\zeta_3>0$.
+Then $V(x)=\sum_i\zeta_i/|x-p_i|$ (the Coulomb potential when $N=3$) has at most four critical points.  More precisely, if the points
+are collinear, $V$ has exactly two critical points; if they are not collinear, $V$ has at most
+one critical point at which its restriction to the plane of the charges has a positive
+semidefinite Hessian, and at most three others, all of which are nondegenerate saddles of that
+restriction.
+\end{theorem}
+
+The bound is attained (three equal charges at the vertices of an equilateral triangle).  No
+genericity assumption is made.  In particular the number of local minima of the restriction of $V$
+to the plane of the charges is at most one; by \cite{GNNS} this is equivalent to the bound $4$ for
+nondegenerate equilibria.
+
+\subsection*{Outline of the proof}
+All equilibria lie in the open triangle $T$ spanned by the charges, and a point $x\in T$ is an
+equilibrium for exactly one ratio of charges, $[\zeta]=\Phi(x)$ (Section~\ref{sec:map}).  Minima
+correspond to an explicit region $\Dst\subset T$ that depends only on the shape of the triangle,
+and the theorem follows once $\Phi$ is injective on the closure of $\Dst$.  The boundary $\cS$ of
+$\Dst$ is the fold curve of $\Phi$, and its image $C=\Phi(\cS)$ is the caustic, across which the
+number of equilibria changes.  We show that injectivity follows from three pointwise conditions
+along $\cS$: (i) $\cS$ is a regular level set; (ii) the cusps of $C$ are nondegenerate and
+consistently oriented; (iii) $C$ has no inflection point.  Under these conditions $C$ is a closed
+front with exactly three cusps whose tangent line turns monotonically through the angle $\pi$,
+and an elementary lemma (Lemma~\ref{lem:tricusp}) shows that such a curve has no
+self-intersection.  The pairs (triangle shape, point of $\cS$) form a three-dimensional manifold
+which is not compact, because triangles may degenerate.  In coordinates given by the directions
+from the charges to the point it becomes the interior of a compact set $K$, and after a suitable
+normalisation the three conditions are strict inequalities between analytic functions which extend
+to all of $K$ (Section~\ref{sec:coords}).  They are then verified on $K$ by interval arithmetic
+(Section~\ref{sec:computer}).
+
+\section{The equilibrium map}\label{sec:map}
+
+Throughout Sections \ref{sec:map}--\ref{sec:coords} the points $p_1,p_2,p_3$ are not collinear;
+the collinear case is treated in Section~\ref{sec:proof}.  We write $r_i=|x-p_i|$,
+$u_i=(x-p_i)/r_i$, and for $x$ in the plane $\Pi$ of the charges we let $\lambda_i(x)$ be its
+barycentric coordinates, so that $\sum\lambda_i=1$ and $\sum_i\lambda_i(x)(x-p_i)=0$.  The open
+triangle is $T=\{\lambda_i>0\}$.  For planar vectors, $a\cross b=a_xb_y-a_yb_x$.
+
+\begin{lemma}\label{lem:inT}
+Every critical point of $V$ in $\R^N$ lies in $T$.
+\end{lemma}
+\begin{proof}
+We have $\nabla V(x)=-\sum_i\zeta_i u_i/r_i^2$.  If $x\notin\Pi$, the component of $\nabla V$
+normal to $\Pi$ is $-\sum_i\zeta_i r_i^{-3}$ times the normal component of $x$, which is not zero.
+If $x\in\Pi$ is outside the closed triangle, a line through $x$ has the three charges strictly on
+one side, so the vectors $u_i$ lie in an open half-plane and no positive combination of them
+vanishes.  If $x$ is on a side $p_jp_k$ (and is not a vertex), $u_j$ and $u_k$ are parallel to
+the side and $u_i$ is not.
+\end{proof}
+
+\begin{lemma}\label{lem:Phi}
+For $x\in T$, $\nabla V(x)=0$ if and only if $(\zeta_1,\zeta_2,\zeta_3)$ is proportional to
+$(\lambda_1r_1^3,\lambda_2r_2^3,\lambda_3r_3^3)$.
+\end{lemma}
+\begin{proof}
+The linear map $(c_1,c_2,c_3)\mapsto\sum c_iu_i$ has rank two and, since
+$\sum\lambda_ir_iu_i=\sum\lambda_i(x-p_i)=0$, its kernel is spanned by $(\lambda_ir_i)$.  Apply
+this to $c_i=\zeta_i/r_i^2$.
+\end{proof}
+
+Let $P=\{[\zeta_1:\zeta_2:\zeta_3]:\zeta_i>0\}$ be the open simplex of charge ratios and define
+\[
+  \Phi:T\to P,\qquad \Phi(x)=[\lambda_1r_1^3:\lambda_2r_2^3:\lambda_3r_3^3].
+\]
+By Lemmas \ref{lem:inT} and \ref{lem:Phi}, the set of critical points of $V=V_\zeta$ is the fibre
+$\Phi^{-1}([\zeta])$.
+
+\begin{lemma}\label{lem:hess}
+Let $x\in T$ and $\zeta_i=\kappa\lambda_ir_i^3$ with $\kappa>0$.  The Hessian at $x$ of the
+restriction of $V_\zeta$ to $\Pi$ is $\kappa(3M-I)$, where $M=\sum_i\lambda_iu_iu_i^{\mathsf T}$.
+Identify $\Pi$ with $\C$ and put
+\[
+  m(x)=\sum_i\lambda_iu_i^2\in\C,\qquad G(x)=|m(x)|^2-\tfrac19 .
+\]
+Then the eigenvalues of $M$ are $\tfrac12(1\pm|m|)$.  Consequently the Hessian is positive definite
+if $G(x)<0$, is nondegenerate of signature $(+,-)$ if $G(x)>0$, and has eigenvalues $0$ and
+$\kappa$ if $G(x)=0$; in the last case its kernel is spanned by any $k\in\C$ with $k^2$ a positive
+multiple of $-m$.
+\end{lemma}
+\begin{proof}
+In the plane, $\Hess(1/r_i)=(3u_iu_i^{\mathsf T}-I)/r_i^3$, and $\sum\lambda_i=1$.  The matrix $M$
+is symmetric with trace $1$, and $2M-I=\sum\lambda_i(2u_iu_i^{\mathsf T}-I)$ is the matrix of the
+real-linear map $z\mapsto m\bar z$, whose eigenvalues are $\pm|m|$ with eigenvectors $z$,
+$z^2\in\R_{>0}(\pm m)$.  The eigenvalues of $3M-I$ are $\tfrac12(1\pm3|m|)$.
+\end{proof}
+
+\begin{definition}
+$\Dst=\{x\in T:G(x)<0\}$ and $\cS=\{x\in T:G(x)=0\}$.
+\end{definition}
+These sets depend only on the triangle, not on the charges.  We have
+$\det M=\tfrac14(1-|m|^2)=\sum_{i<j}\lambda_i\lambda_j\sin^2\theta_{ij}$, where $\theta_{ij}$ is the
+angle between $u_i$ and $u_j$ (Cauchy--Binet).  Each term $\lambda_i\lambda_j\sin^2\theta_{ij}$
+extends continuously by $0$ to the closed triangle: at a point of the side $p_ip_j$ other than a
+vertex $\theta_{ij}=\pi$, on the other sides $\lambda_i\lambda_j=0$, and at a vertex
+$\lambda_i\lambda_j\to0$.  Hence $|m|\to1$ and $G\to\tfrac89$ as $x$ tends to the boundary of $T$,
+uniformly for triangles in a compact set of shapes.  Thus $\cS$ and
+$\overline{\Dst}:=\{x\in T:G(x)\le0\}=\Dst\cup\cS$ are compact subsets of $T$.  (Once condition (i)
+of Section~\ref{sec:proof} is known, $\overline{\Dst}$ is the closure of $\Dst$.)
+
+\begin{lemma}\label{lem:localdiffeo}
+$\Phi$ is real-analytic, and its differential at $x$ is invertible if and only if $G(x)\ne0$.
+If $G(x)=0$ the kernel of $d\Phi_x$ is the kernel of the Hessian of Lemma~\ref{lem:hess}.
+\end{lemma}
+\begin{proof}
+Let $A(x):\R^3\to\R^2$, $A(x)\zeta=\sum_i\zeta_iu_i/r_i^2=-\nabla V_\zeta(x)$.  It has rank two
+and, by Lemma~\ref{lem:Phi}, kernel $\R\,\zeta(x)$ with $\zeta(x)=(\lambda_ir_i^3)$.
+Differentiating $A(x)\zeta(x)=0$ in the direction $w$ gives
+$A(x)\,d\zeta_x(w)=\Hess V_{\zeta(x)}(x)\,w$.  Hence $d\zeta_x(w)\in\R\zeta(x)$, i.e.\
+$d\Phi_x(w)=0$, if and only if $w$ is in the kernel of the Hessian.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+Suppose that $\Phi$ is injective on $\overline{\Dst}$.  Then for all positive charges $V_\zeta$
+has at most four critical points: at most one in $\overline{\Dst}$, and at most three in
+$T\setminus\overline{\Dst}$, the latter being nondegenerate saddles of $V_\zeta|_\Pi$.
+\end{proposition}
+\begin{proof}
+The critical points in $T\setminus\overline{\Dst}$ are nondegenerate saddles by
+Lemma~\ref{lem:hess}, hence isolated.  By hypothesis there is at most one critical point $x_0$ in
+$\overline{\Dst}$, and it is isolated as well: otherwise, since the Hessian at $x_0$ has rank at
+least one, the splitting lemma (equivalently, the implicit function theorem applied to $\partial V/\partial y=0$ in coordinates with $\partial^2V/\partial y^2(x_0)\ne0$) would give an analytic arc of critical points through $x_0$, all
+degenerate and hence in $\cS$, contradicting injectivity.  Critical points cannot accumulate at
+$\partial T$ either, because $\nabla V\neq0$ on the sides (Lemma~\ref{lem:inT}) and
+$|\nabla V|\to\infty$ at the vertices.  So the critical set is finite.
+Consider the planar vector field $-\nabla(V|_\Pi)$.  It points outward on a large
+circle and has a source at each charge, so the sum of the indices of its zeros is $1-3=-2$.  A
+nondegenerate saddle has index $-1$.  At $x_0$ the Hessian has a positive eigenvalue, so by the
+splitting lemma the index is that of the gradient of a one-variable function at an isolated
+critical point, hence lies in $\{-1,0,1\}$.  If there are $s$ saddles
+outside $\overline{\Dst}$, then $-s+\ind(x_0)=-2$ (or $-s=-2$ if there is no $x_0$), so $s\le3$.
+\end{proof}
+
+\section{The caustic}\label{sec:caustic}
+
+Let $x\in\cS$ and let $k$ span the kernel of the Hessian there.  Put
+\begin{equation}\label{eq:L}
+  L(x)=\Bigl(\frac{k\cdot u_1}{r_1^2},\frac{k\cdot u_2}{r_2^2},\frac{k\cdot u_3}{r_3^2}\Bigr)\ne0 .
+\end{equation}
+It is defined up to a non-zero factor.  Let $s\mapsto x(s)$ be a regular parametrisation of an arc
+of $\cS$ (assuming for the moment that $\nabla G\ne0$ there), let $\zeta(s)=(\lambda_ir_i^3)$
+along it, and choose $k(s)$, hence $L(s)$, real-analytic.
+
+\begin{lemma}\label{lem:tangent}
+$L\cdot\zeta=0$ and $L\cdot\zeta'=0$ along $\cS$.  Consequently $L\cdot\zeta=L'\cdot\zeta=0$ and
+there is a real-analytic function $c(s)$ with
+\[
+  L\cross L'=c\,\zeta .
+\]
+Moreover $\zeta'(s)\in\R\zeta(s)$ if and only if $x'(s)$ is parallel to $k(s)$.
+\end{lemma}
+\begin{proof}
+In the notation of the proof of Lemma~\ref{lem:localdiffeo}, $L=k^{\mathsf T}A$.  Hence
+$L\cdot\zeta=k\cdot A\zeta=0$ and $L\cdot\zeta'=k\cdot(\Hess)\,x'=(\Hess\,k)\cdot x'=0$.
+Differentiating $L\cdot\zeta=0$ gives $L'\cdot\zeta=0$.  The vector $L\cross L'$ is orthogonal to
+$L$ and $L'$; if $L$ and $L'$ are independent it is therefore a multiple of $\zeta$, and if not
+it vanishes.  The last assertion is Lemma~\ref{lem:localdiffeo}.
+\end{proof}
+
+Thus the projective line $\{L(s)\cdot\zeta=0\}$ contains $\Phi(x(s))$ and is tangent there to the
+curve $C=\Phi(\cS)$: the caustic is the envelope of the lines $L(s)$.  We use the affine chart
+$\{\zeta_1+\zeta_2+\zeta_3=1\}$, which contains the closure of $P$.  The point at infinity of the
+line $L(s)$ is $L\cross\ell$, $\ell=(1,1,1)$, and
+$(L\cross\ell)\cross(L'\cross\ell)=-\det(L,\ell,L')\,\ell=c\,(\zeta\cdot\ell)\,\ell$, with $L\cross\ell\neq0$ (the line $L$ passes through the point $\Phi(x)$ of the chart) and
+$\zeta\cdot\ell>0$.  Hence:
+
+\begin{lemma}\label{lem:monotone}
+On an arc of $\cS$ on which $c\ne0$, the direction of the tangent line of $C$ in the affine chart
+is a strictly monotone function of $s$.
+\end{lemma}
+
+Let $\tau=(-G_y,G_x)$ be the tangent vector of $\cS$ and $q=k\cross\tau$.  By
+Lemma~\ref{lem:tangent} the velocity of $s\mapsto\Phi(x(s))$ vanishes exactly at the zeros of $q$;
+more precisely, decomposing $\tau=\alpha k+\beta k^{\perp}$ with $\beta=q/|k|^2$, the velocity in
+the chart is $\beta\,d\Phi(k^{\perp})$, where $d\Phi(k^\perp)\ne0$ is directed along the tangent line (indeed $L\cdot d\zeta(k^\perp)=k\cdot\Hess\,k^\perp=0$).  Since $k$ is determined only up to sign, and as a line field is not orientable along $\cS$ (Proposition~\ref{prop:base}), $q$ is defined up to sign; only its zeros and the product $\beta k^\perp$ matter.
+
+\section{Two lemmas on plane curves}\label{sec:lemmas}
+
+\begin{lemma}[Tricuspid lemma]\label{lem:tricusp}
+Let $h:\R\to\R$ be of class $C^2$ with $h(\theta+\pi)=-h(\theta)$, and let
+$n(\theta)=(\cos\theta,\sin\theta)$,
+$p(\theta)=h(\theta)n(\theta)+h'(\theta)n'(\theta)$, so that $p(\theta+\pi)=p(\theta)$.  Suppose
+that $R=h+h''$ vanishes on no interval and changes sign exactly three times (there are exactly three points across which $R$ passes from one strict sign to the other) in each period
+$[\theta_0,\theta_0+\pi)$.  Then $p$ is injective on $[0,\pi)$.
+\end{lemma}
+\begin{proof}
+Suppose $p(\theta_1)=p(\theta_2)$ with $\theta_1<\theta_2<\theta_1+\pi$.  Replacing $h$ by
+$h-p(\theta_1)\cdot n$, which changes neither $R$ nor the hypotheses, we may assume
+$p(\theta_1)=p(\theta_2)=0$, that is, $h=h'=0$ at $\theta_1$, at $\theta_2$ and (by
+antiperiodicity) at $\theta_1+\pi$.  On $[\theta_1,\theta_2]$ we have
+$h(\theta)=\int_{\theta_1}^{\theta}\sin(\theta-\sigma)R(\sigma)\,d\sigma$, so the vanishing of
+$h$ and $h'$ at $\theta_2$ means $\int_{\theta_1}^{\theta_2}\sin(\sigma+\gamma)R(\sigma)\,d\sigma=0$
+for every $\gamma$.  The interval has length less than $\pi$, so for any prescribed point of it
+there is a $\gamma$ for which $\sin(\sigma+\gamma)$ changes sign exactly at that point and nowhere
+else in the interval, and there is a $\gamma$ for which it has no zero in the interval.  If $R$
+changed sign at most once in $(\theta_1,\theta_2)$ we could therefore make $\sin(\sigma+\gamma)R$
+of constant sign and not identically zero, a contradiction.  So $R$ changes sign at least twice
+in $(\theta_1,\theta_2)$, and by the same argument at least twice in $(\theta_2,\theta_1+\pi)$:
+at least four times in a period.
+\end{proof}
+
+\begin{lemma}[Degree lemma]\label{lem:degree}
+Let $\overline D\subset\R^2$ be a closed topological disc with interior $D$, and
+$\Phi:\overline D\to\R^2$ continuous, a local homeomorphism on $D$, and injective on
+$\partial D$.  Then $\Phi$ is injective.
+\end{lemma}
+\begin{proof}
+$C=\Phi(\partial D)$ is a Jordan curve.  The set $\Phi(D)$ is open and connected, and its
+boundary is contained in $C$ because $\Phi(\overline D)$ is compact.  Hence $\Phi(D)\setminus C$
+is open and closed in $\R^2\setminus C$; being bounded and non-empty it is $\Int C$.  If
+$\Phi(D)$ met $C$, then by openness, and because every point of a Jordan curve is a limit of points of its exterior, it would meet the exterior of $C$, which is impossible.  So
+$\Phi:D\to\Int C$ is a local homeomorphism, proper because a sequence leaving every compact subset of $D$ accumulates on $\partial D$, whose image is $C$; its target is simply connected, so it is a
+homeomorphism, and $\Phi(D)\cap\Phi(\partial D)=\emptyset$.
+\end{proof}
+
+\section{From three local conditions to the theorem}\label{sec:proof}
+
+Let $B$ be the space of positively oriented labelled triangles $(p_1,p_2,p_3)$ modulo
+orientation-preserving similarities.  Normalising $p_1=0$, $p_2=1$ identifies $B$ with the upper
+half-plane, which is connected and simply connected.  Let
+\[
+  F=\{(\Delta,x):\Delta\in B,\ x\in\cS_\Delta\}.
+\]
+The functions $G$, the line fields spanned by $k$ and $L$, and the sign of $c$ are well defined on
+$F$.  Consider the following conditions at a point of $F$.
+\begin{itemize}
+\item[(i)] $\nabla_xG\ne0$.
+\item[(ii)] If $q=0$, then the angle $\vartheta$ from $k$ to $\tau=(-G_y,G_x)$, which is defined
+modulo $\pi$, satisfies $d\vartheta/ds>0$ along $\cS$ oriented by $\tau$.
+\item[(iii)] $c\ne0$.
+\end{itemize}
+
+\begin{proposition}\label{prop:local-to-global}
+Assume that \textup{(i)}, \textup{(ii)} and \textup{(iii)} hold at every point of $F$, that $F$
+is connected, and that for one triangle $\Delta_0$ the curve $\cS_{\Delta_0}$ is connected, the
+line field $k$ rotates by $-\pi$ and $\tau$ by $2\pi$ along it, and the tangent line of the
+caustic rotates by $\pm\pi$.  Then for every non-degenerate triangle $\Phi$ is injective on
+$\overline{\Dst}$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.}  By (i), $F$ is a real-analytic three-manifold and the projection $F\to B$ is a
+submersion.  It is proper, since $G\to\tfrac89$ at $\partial T$ uniformly on compact sets of
+shapes.  By Ehresmann's theorem it is a locally trivial fibration with compact one-dimensional
+fibres.  As $B$ is simply connected and $F$ is connected, the exact homotopy sequence shows that
+every fibre $\cS_\Delta$ is connected, hence a smooth simple closed curve in $T$.  It bounds a
+closed disc; $G>0$ near $\partial T$ and $G$ changes sign across $\cS$, so this disc is
+$\overline{\Dst}$.
+
+\emph{Step 2.}  The winding numbers of $\tau$ and of the line field $k$ along $\cS_\Delta$, and
+the total rotation of the tangent line of the caustic (which is a multiple of $\pi$), are locally
+constant on the connected space $B$, hence equal to their values at $\Delta_0$: the angle
+$\vartheta$ of (ii) increases by $3\pi$ in one circuit, and the tangent line of $C$ turns by
+$\pm\pi$.  By (ii), $\vartheta$ crosses each multiple of $\pi$ in the increasing direction only,
+so it does so exactly three times: $q$ has exactly three zeros on $\cS_\Delta$, all simple.
+
+\emph{Step 3.}  By (iii) and Lemma~\ref{lem:monotone} the direction $\theta\in\R/\pi\mathbb{Z}$ of
+the tangent line of $C$ is a strictly monotone analytic function of $s$ with non-vanishing
+derivative, and by Step~2 it is a bijection of $\cS_\Delta$ onto $\R/\pi\mathbb{Z}$.  Use it as
+parameter, let $p(\theta)$ be the point of $C$ in the affine chart, $n(\theta)$ the unit normal of
+the tangent line, and $h=p\cdot n$.  Then $h$ is analytic, antiperiodic, $p=hn+h'n'$, and
+$p'(\theta)=R(\theta)n'(\theta)$ with $R=h+h''$.  By the last paragraph of
+Section~\ref{sec:caustic}, $R$ is a non-vanishing analytic multiple of $q$, so it has exactly
+three zeros per period, all simple.  Lemma~\ref{lem:tricusp} shows that $\Phi|_{\cS_\Delta}$ is
+injective.
+
+\emph{Step 4.}  By Lemma~\ref{lem:localdiffeo}, $\Phi$ is a local homeomorphism on $\Dst$.
+Lemma~\ref{lem:degree}, applied in the affine chart, gives injectivity on $\overline{\Dst}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, assuming the hypotheses of
+Proposition~\ref{prop:local-to-global}]
+By Lemma~\ref{lem:inT} all critical points lie in the plane of the charges, so we may assume
+$N=2$.  For non-collinear charges combine Propositions \ref{prop:local-to-global} and
+\ref{prop:count}.  For collinear charges every critical point lies on the line (the normal
+component of the gradient is a non-zero multiple of the normal component of $x$), outside the
+charges $V$ is monotone on the line, and on each of the two bounded intervals between adjacent
+charges the restriction of $V$ is strictly convex and tends to $+\infty$ at both ends, so it has
+exactly one critical point.
+\end{proof}
+
+The hypotheses of Proposition~\ref{prop:local-to-global} are established in the next three
+sections: connectedness of $F$ in Lemma~\ref{lem:connected}, conditions (i)--(iii) in
+Theorem~\ref{thm:verified}, and the base case in Proposition~\ref{prop:base}.
+
+\section{Direction coordinates and a compact domain}\label{sec:coords}
+
+Fix a point $(\Delta,x)$ with $x\in T$ and translate $x$ to the origin.  The unit vectors
+$u_1,u_2,u_3$ are then in positive cyclic order, with consecutive angular gaps
+$g_1=\angle(u_1,u_2)$, $g_2=\angle(u_2,u_3)$, $g_3=\angle(u_3,u_1)$ in $(0,\pi)$, $g_1+g_2+g_3=2\pi$,
+and the numbers $s_i:=u_j\cross u_k$ are positive (here and below $(i,j,k)$ is a cyclic
+permutation of $(1,2,3)$; explicitly $s_1=\sin g_2$, $s_2=\sin g_3$, $s_3=\sin g_1$).
+Since $\sum_is_iu_i=0$ and $\sum_i\lambda_ir_iu_i=0$, we get $r_i=\gamma s_i/\lambda_i$ for a
+common factor $\gamma>0$.  Conversely, any positively ordered $u_i$ with gaps in $(0,\pi)$ and any
+$\lambda$ in the open simplex determine a triangle $p_i=-r_iu_i$ and the point $0\in T$ with these
+data, uniquely up to scale.  So
+\[
+  \{(\Delta,x):x\in T_\Delta\}\ \cong\ \{(u_1,u_2,u_3;\lambda)\}/\text{rotations}.
+\]
+In these coordinates $m=\sum\lambda_ie_i$ with $e_i=u_i^2$: it is the point with barycentric
+coordinates $\lambda$ in the triangle $e_1e_2e_3$ inscribed in the unit circle.  The points
+$e_1,e_2,e_3$ are distinct and in \emph{negative} cyclic order (their counter-clockwise gaps are
+$2g_i$, which sum to $4\pi$), and every negatively ordered inscribed triangle arises once.
+Therefore
+\begin{equation}\label{eq:F}
+\begin{aligned}
+  F\ \cong\ \bigl\{(e_1,e_2,e_3;\mu):\ & e_i\in S^1\text{ distinct, negatively ordered},\\
+  & |\mu|=\tfrac13,\ \mu\in\Int\,\mathrm{conv}(e_1,e_2,e_3)\bigr\}/\text{rotations}.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:connected}
+$F$ is connected.
+\end{lemma}
+\begin{proof}
+Using a rotation, fix $\mu=\tfrac13$.  There is a projective transformation of the plane that
+preserves the unit disc and maps $\mu$ to $0$ (an isometry of the Klein model).  It maps the unit
+circle to itself preserving cyclic order, and chords to chords, so it maps the inscribed
+triangles containing $\mu$ in their interior onto the inscribed triangles containing $0$ in their
+interior.  The latter are the negatively ordered triples all of whose gaps are less than $\pi$,
+a connected set.
+\end{proof}
+
+\subsection*{Regular formulas}
+Fix the unit of length by $\gamma=N/(s_1s_2s_3)$, where $N=\sum_i\lambda_is_js_k$; then
+\[
+  \kappa_i:=\frac1{r_i}=\frac{\lambda_is_js_k}{N}.
+\]
+Let $v$ denote a displacement of the point inside the fixed triangle.  Then
+\begin{equation}\label{eq:local}
+  \lambda_i(v)=\lambda_i\,(1+\omega_i\cross v),\qquad
+  \omega_i=\frac{\lambda_ks_ju_j-\lambda_js_ku_k}{N},\qquad
+  \frac{x-p_i}{r_i}=u_i+\kappa_iv=:d_i(v).
+\end{equation}
+Indeed $\lambda_i$ is affine, and its differential $\delta\lambda_i=\lambda_i\,\omega_i\cross v$
+is determined by $\sum_i\delta\lambda_i=0$ and $\sum_i\delta\lambda_i\,r_iu_i=-v$, both of which
+are checked directly from $\sum_is_iu_i=0$.  With $\rho_i=|d_i|^2$ we have
+$m(v)=\sum_i\lambda_i(v)\,d_i(v)^2/\rho_i(v)$, $G=|m|^2-\frac19$, and, with $k(v)$ either of
+\begin{equation}\label{eq:k}
+  k_a=(-\operatorname{Im}m,\ \operatorname{Re}m+|m|),\qquad k_b=(|m|-\operatorname{Re}m,\ -\operatorname{Im}m),
+\end{equation}
+(both satisfy $k^2\in\R_{\ge0}(-m)$, and they do not vanish simultaneously),
+$L_i=\kappa_i^2\Lh_i$, where
+\[
+  \Lh_i(v)=\frac{k(v)\cdot d_i(v)}{\rho_i(v)^{3/2}} .
+\]
+Write $Df=\tau\cdot\nabla_vf$ at $v=0$ for the derivative along $\cS$, and define
+\begin{align}
+  q&=k\cross\tau,\qquad P=(Dk\cross\tau+k\cross D\tau)\,(k\cdot\tau),\label{eq:qP}\\
+  \chat&=\sum_i s_i^5\lambda_j^4\lambda_k^4\,\bigl(\Lh_j\,D\Lh_k-\Lh_k\,D\Lh_j\bigr).\label{eq:chat}
+\end{align}
+
+\begin{lemma}\label{lem:regular}
+At every point of $F$:
+\begin{itemize}
+\item[(a)] $c=\det(\zeta,L,L')\,/|\zeta|^2$ and
+$\det(\zeta,L,L')=\dfrac{\chat}{N\,s_1s_2s_3\,\lambda_1^2\lambda_2^2\lambda_3^2}$ for
+$\zeta=(\lambda_i/\kappa_i^3)$; in particular $c\ne0$ if and only if $\chat\ne0$.
+\item[(b)] If $q=0$, then $P=|k|^2|\tau|^3\,d\vartheta/ds$ with $s$ the arclength and $\vartheta$ as in
+\textup{(ii)}.
+\item[(c)] The signs of $\chat$ and of $P$ at a zero of $q$ do not depend on the choice
+\eqref{eq:k} of $k$, nor on a rescaling $k\mapsto fk$ by a non-vanishing function $f$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) $L\cross L'=c\zeta$ gives $\det(\zeta,L,L')=c|\zeta|^2$.  With $\zeta_i=\lambda_i/\kappa_i^3$
+and $L_i=\kappa_i^2\Lh_i$ ($\kappa_i$ is constant along the curve),
+$\det(\zeta,L,L')=\sum_i\lambda_i\kappa_i^{-3}\kappa_j^2\kappa_k^2(\Lh_j\Lh_k'-\Lh_k\Lh_j')$, and
+$\lambda_i\kappa_i^{-3}\kappa_j^2\kappa_k^2=s_i^4\lambda_j^2\lambda_k^2/(\lambda_i^2s_js_kN)$.
+(b) $q=|k||\tau|\sin\vartheta$ and $D=|\tau|\,d/ds$, so at a zero of $q$, $Dq=|k||\tau|\cos\vartheta\,D\vartheta$ and
+$k\cdot\tau=|k||\tau|\cos\vartheta$ with $\cos\vartheta=\pm1$.  (c) Under $k\mapsto fk$, $\Lh$ is
+multiplied by $f$ and $\chat$ by $f^2$; $q$ is multiplied by $f$ and, at a zero of $q$, $P$ by
+$f^2$.
+\end{proof}
+
+\subsection*{The compact domain and its two charts}
+The quantities $s_i$, $N$, $\kappa_i$, $\omega_i$, and hence $G$, its derivatives, $q$, $P$ and
+$\chat$, are analytic functions of $(u_1,u_2,u_3;\lambda)$ wherever $N\neq0$, including where
+some $s_i$ or $\lambda_i$ vanishes.  The following two parametrised families contain every point
+of \eqref{eq:F} up to relabelling of the charges and reflection of the plane, and are compact.
+
+\emph{Chart A.}  $u_1=1$, $u_2=e^{ig_1}$, $u_3=e^{i(g_1+g_2)}$, $\mu=\tfrac13e^{i\beta}$, and
+$\lambda$ the barycentric coordinates of $\mu$ in the triangle $e_1e_2e_3$.  The domain $K_A$ is
+\[
+  \tfrac{2\pi}3\le g_1\le 2.95,\qquad g_1\ge g_2\ge g_3=2\pi-g_1-g_2,\qquad 0\le\beta\le2\pi,\qquad
+  \lambda_1,\lambda_2,\lambda_3\ge0 .
+\]
+
+\emph{Chart B.}  $u_1=1$, $u_2=e^{ig_1}$, $\mu=\tfrac13e^{i\beta}$, $a\in[0,1]$,
+$e_{12}=ae_1+(1-a)e_2$; $e_3=e_{12}+t(\mu-e_{12})$ where $t>0$ is the positive root of
+$|e_{12}+t(\mu-e_{12})|=1$; $\lambda_3=1/t$, $\lambda_1=a(1-\lambda_3)$,
+$\lambda_2=(1-a)(1-\lambda_3)$; $u_3$ is the square root of $e_3$ with negative imaginary part.
+The domain $K_B$ is $2.94\le g_1\le\pi$, $0\le a\le1$, $0\le\beta\le2\pi$.
+
+\begin{lemma}\label{lem:cover}
+Every point of $F$ is mapped, by a relabelling of the charges and possibly a reflection of the
+plane, to a point represented in $K_A$ or in $K_B$.  Conditions \textup{(i)}, \textup{(ii)},
+\textup{(iii)} are invariant under these symmetries.
+\end{lemma}
+\begin{proof}
+Relabellings and reflections act on the triple of gaps by all permutations, so we may assume
+$g_1\ge g_2\ge g_3$; then $g_1\ge2\pi/3$.  If $g_1\le2.95$ the point is in $K_A$ with
+$\beta=\arg m$.  If $g_1\ge2.94$, put $a=\lambda_1/(\lambda_1+\lambda_2)$ and $\beta=\arg m$;
+since $\mu=(1-\lambda_3)e_{12}+\lambda_3e_3$, the point $e_3$ is the second intersection with the
+unit circle of the ray from $e_{12}$ through $\mu$, and $t=1/\lambda_3$.  Moreover
+$\phi_3=g_1+g_2=2\pi-g_3$ lies in $(\pi,2\pi)$ because $0<g_3<\pi$, so $\sin\phi_3<0$.  For the
+invariance: (i) is clear; (iii) says that $L$ and $L'$ are independent, a symmetric condition;
+for (ii), a reflection $\rho$ maps $\tau=\mathrm{rot}_{90}\nabla G$ to $-\rho\tau$, so it reverses
+both the orientation of $\cS$ and the sign of angles, and $d\vartheta/ds$ is unchanged.
+\end{proof}
+
+\section{The computer-assisted step}\label{sec:computer}
+
+\begin{theorem}\label{thm:verified}
+For every parameter point of $K_A$ and of $K_B$ the following hold: $N>0$; $|\nabla_vG|^2>0$; and
+for at least one of the two choices \eqref{eq:k} of $k$, with $|k(0)|\neq0$, we have $\chat<0$ and
+either $q\ne0$ or $P>0$.  Consequently \textup{(i)}, \textup{(ii)}, \textup{(iii)} hold at every
+point of $F$.
+\end{theorem}
+
+The second sentence follows from the first by Lemmas \ref{lem:regular} and \ref{lem:cover}: the
+length normalisation only rescales $\nabla G$, $\tau$ and $D$ by positive factors.
+
+\subsection*{Method}
+The statement is a finite collection of strict inequalities between explicit analytic functions on
+two compact boxes in $\R^3$, and is proved by rigorous numerics.  Each chart domain is covered by
+boxes obtained by adaptive bisection.  On a box, all quantities are enclosed as follows.
+\begin{itemize}
+\item Real numbers are enclosed in intervals of IEEE-754 double precision numbers.  Each of
+$+,-,\times,/,\sqrt{\ }$ is computed in round-to-nearest, for which the standard guarantees an
+error of at most half a unit in the last place, and the result is widened by one unit in the last
+place on each side.  Sines and cosines are enclosed by Taylor series evaluated in interval
+arithmetic with an explicit remainder bound; no other library function is used.
+\item The dependence on the three parameters of the box is carried by first-order Taylor models
+$c_0+\sum_{i=1}^3c_it_i+[-\varepsilon,\varepsilon]$, $t_i\in[-1,1]$, with rigorous remainder
+bounds for products, reciprocals and square roots; all rounding errors of coefficients are added
+to $\varepsilon$.
+\item The dependence on the displacement $v$ is carried to second order by Taylor jets
+\[(f,\ f_x,\ f_y,\ f_{xx},\ f_{xy},\ f_{yy})\]
+whose entries are such Taylor models; this yields $G$,
+$\nabla G$, $\tau$, $D\tau$, $Dk$, $D\Lh_i$ and hence \eqref{eq:qP}, \eqref{eq:chat}.
+\end{itemize}
+A box is accepted if it is certified to be disjoint from the domain (one of the defining
+inequalities of $K_A$ fails on the whole box) or if all the inequalities of
+Theorem~\ref{thm:verified} are certified on the whole box; otherwise it is bisected.  The
+procedure terminates only if every box is accepted.
+
+\subsection*{Result}
+The program \texttt{verify2.cpp} terminates on both charts with no undecided box:
+\begin{center}
+\begin{tabular}{lrrr}
+ & boxes certified & certified outside the domain & undecided\\\hline
+Chart A & $127{,}090$ & $16{,}069$ & $0$\\
+Chart B & $112{,}535$ & $0$ & $0$
+\end{tabular}
+\end{center}
+The smallest box has width $6.1\times10^{-3}$, and each run takes under a minute on four cores.
+This proves Theorem~\ref{thm:verified}.
+
+\subsection{Checks on the computation}\label{sec:replication}
+(1) The formulas were compared, at several hundred random points including points with
+$g_1=\pi-10^{-12}$ and $\lambda_i\to0$, with a $50$-digit computation from the definitions of
+Sections \ref{sec:map}--\ref{sec:caustic} using explicit triangle vertices; this includes the
+identities of Lemma~\ref{lem:regular} and the coincidence of the sign of $\chat$ with the sign of
+the curvature of the caustic computed directly.  (2) The enclosures produced by the program were
+tested for containment against high-precision values at about $5\times10^4$ points.  (3) Mutated
+versions of the program, in which the sign required of $\chat$ or of $P$ is reversed, fail to
+certify the domain.  (4) The boxes of each chart tile the parameter box exactly, and no sampled
+point of the domain lies in a box classified as outside it.  (5) The verification was repeated by an independent program, written in a different language
+(Rust) from a written specification of the functions and inequalities alone, without access to
+\texttt{verify2.cpp}, with its own interval arithmetic, Taylor models and trigonometric
+enclosures.  It certifies both charts with no undecided box ($181{,}357$ and $110{,}689$ boxes
+certified; the counts differ because the bisection rule differs).
+
+\section{The base case}\label{sec:base}
+
+\begin{proposition}\label{prop:base}
+For the equilateral triangle, $\cS$ is connected, and along $\cS$ the vector $\tau$ rotates by
+$2\pi$, the line field $k$ by $-\pi$, and the tangent line of the caustic in the chart
+$\zeta_1+\zeta_2+\zeta_3=1$ by $-\pi$.
+\end{proposition}
+\begin{proof}
+Connectedness holds for every triangle by Step~1 of the proof of
+Proposition~\ref{prop:local-to-global}, which uses only (i) and Lemma~\ref{lem:connected}.  For
+the rotations we use ball arithmetic (the Arb library).  The circle of directions about the
+centroid is divided into $1{,}496$ sectors.  On each sector a radial interval is found on whose
+inner and outer arcs $G<0$ and $G>0$ respectively and on which $\partial G/\partial\rho>0$, so
+that the part of $\cS$ in this box is a graph over the angle; consecutive radial intervals
+overlap, so these graphs form a closed curve contained in $\cS$, which is all of $\cS$ because
+$\cS$ is connected.  On each box the vectors $\tau$, $k$ and the normal
+$(L_1-L_3,\,L_2-L_3)$ of the tangent line are enclosed in cones of half-angle less than
+$45^\circ$, which determines the change of their arguments from one box to the next without
+ambiguity.  The sums are $2\pi$, $-\pi$ and $-\pi$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Remarks}
+
+\subsection*{Degenerate triangles}
+The only non-compactness of the problem comes from triangles that degenerate to a segment.  For
+such triangles the region $\Dst$ has diameter comparable to the height $b$ of the triangle and
+lies next to the middle charge; the charge ratios with four equilibria have the two outer charges
+balanced so that their own saddle point lies under the middle charge, whose magnitude is of order
+$b^3$.  After rescaling one obtains a universal problem without parameters: a unit point charge in
+the quadratic saddle potential of the two distant charges.  In the direction coordinates of
+Section~\ref{sec:coords} this limit is simply the face $s_3=0$ of the domain, on which the
+functions of Theorem~\ref{thm:verified} remain analytic and the inequalities remain strict; this
+is why no separate asymptotic analysis is needed.
+
+\subsection*{Other exponents}
+For potentials $\sum\zeta_ir_i^{-2\alpha}$ the same reduction applies with $\Phi=[\lambda_ir_i^{2\alpha+2}]$
+and with the threshold $|m|=\tfrac13$ replaced by $|m|=\alpha/(\alpha+1)$.  We have not attempted
+to verify the three conditions for $\alpha\neq\tfrac12$; numerical experiments for
+$10^{-1.5}\le\alpha\le10$ show no configuration with more than four equilibria.
+
+\subsection*{Statement on methods}
+This work was carried out by the first author together with an AI system (the second author),
+which proposed the reformulation and the proof strategy, wrote the programs, and drafted the
+text.  The mathematical argument and the programs were examined by independent adversarial
+reviews, also AI-assisted, whose findings are incorporated; no step relies on unverified numerical
+evidence, but the computer-assisted step relies on the correctness of the program described in
+Section~\ref{sec:computer}.  The programs, the list of certified boxes and the review material are
+available at \url{https://github.com/cole-dexter/research} under
+\texttt{physics/maxwell-three-charges}.
+
+\begin{thebibliography}{9}
+\bibitem{ABK} Ph.~Arathoon, G.~Ball, M.~D.~Kvalheim, \emph{The Maxwell conjecture is false},
+arXiv:2607.27197 (2026).
+\bibitem{GNS} A.~Gabrielov, D.~Novikov, B.~Shapiro, \emph{Mystery of point charges},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{95} (2007), 443--472.
+\bibitem{GNNS} A.~Gabrielov, D.~Novikov, T.~Novikov, B.~Shapiro, \emph{From 12 to 6: sharpening
+the three-charge bound in Maxwell's problem}, arXiv:2607.28785 (2026).
+\bibitem{Ki} K.~Killian, \emph{A remark on Maxwell's conjecture for planar charges},
+Complex Var.\ Elliptic Equ.\ \textbf{54} (2009), 1073--1078.
+\bibitem{Ma} J.~C.~Maxwell, \emph{A Treatise on Electricity and Magnetism}, vol.~1, Clarendon
+Press, Oxford, 1873.
+\bibitem{Pe} R.~Peretz, \emph{Application of the argument principle to Maxwell's conjecture for
+three point charges}, Complex Var.\ Elliptic Equ.\ \textbf{58} (2013), 715--725.
+\bibitem{Ts} Y.-L.~Tsai, \emph{Maxwell's conjecture on three point charges with equal
+magnitudes}, Phys.\ D \textbf{309} (2015), 86--98.
+\end{thebibliography}
+
+\end{document}

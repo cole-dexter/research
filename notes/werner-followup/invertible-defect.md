@@ -1,0 +1,32 @@
+# Invertible three-dimensional defects force an identity factor
+
+Cole Dexter and GPT 6.2 Astra
+
+Use the scalar-slice notation of the [rank-five incidence proof](dual-low-rank.md), now for a rank-six matrix $Y\in K_4$. The kernel $K(x)$ and the image $L(y)$ are both three-planes in the same six-dimensional internal space $D$. If either has an inessential variable, the one-sided spectator argument already excludes a dual violation. Suppose both depend on all three variable sites.
+
+At a generic incident base, use $D=L(y)\oplus K(x)$ to form $U_p,V_q$ as before. Each variation is taken at a generic point of the line through its base point. For every $p\ne q$, $U_pV_q$ is scalar. If one generic $U_p$ or $V_q$ is invertible, then all six are invertible. In fact the essential-variable hypotheses ensure that all six are nonzero generically. If one factor of a scalar product is invertible and the other is nonzero then their product is a nonzero scalar identity, and the two factors are projectively inverse. The bipartite incidence graph with $p\ne q$ is connected on three sites, so this propagates to every vertex.
+
+Fix generic $x$. For $p\ne r$ choose the third site $q$. The two changes of $F$ at $p,r$, restricted to $K(x)$, give proportional maps $K(x)\to\mathbb C^3$: both are projectively inverse to $V_q$ in the same internal splitting. These restrictions intrinsically do not depend on the remaining base choices. At fixed $x$ the line directions $y_p,y_r$ range independently. As each nonzero restriction on a given line is projectively constant by linearity, it follows that for all three sites and generic directions the restrictions of the first derivatives of $F$ to $K(x)$ span a single line of maps, represented by an isomorphism. Polynomial continuation handles the exceptional directions. In the standard identification $T_K\operatorname{Gr}(3,D)=\operatorname{Hom}(K,D/K)$, differentiating $F_x K(x)=0$ gives the derivative of $K$ by composing this restriction with the fixed isomorphism $-\overline{F_x}^{-1}:\mathbb C^3\to D/K(x)$. Hence the differential of $K$ has rank one generically. Symmetrically the differential of $L$ has rank one. For the latter statement, use $dG$ modulo $L(y)$: the maps represented by $V_q$ in $K(x)$ identify with this fixed quotient regardless of the choice of $x$. Over $\mathbb C$ the generic differential rank equals the dimension of the closure of the image of a rational map. The two images therefore have irreducible curve closures.
+
+Choose a generic base and change a single $x_p$ along a fixed incident line. In homogeneous parameters the pencil is $sF_0+tF_1$ with $F_0=F_x$ and $F_1|_{\ker F_0}$ invertible. Thus the map $[F_0;F_1]:D\to\mathbb C^3\oplus\mathbb C^3$ is an isomorphism. In these internal coordinates the kernels along the pencil form exactly the curve
+$$
+\mathcal R=\{\{(a v,b v):v\in\mathbb C^3\} : [a:b]\in\mathbb P^1\}.
+$$
+This entire curve is the closure of the generic $K$-image: the pencil gives a nonconstant subcurve and the full closure is irreducible of dimension one.
+
+The same coordinates put the $L$-image on $\mathcal R$. Keep $y_p$ fixed to define the chosen $x_p$ pencil and allow each other $y_r$ to vary on the line annihilated by the fixed $x_r$. Every such $y'$ is incident to the entire pencil. Thus both $F_0G_{y'}$ and $F_1G_{y'}$ are scalar, so whenever $G_{y'}$ is injective its image belongs to $\mathcal R$. At a generic base this subfamily gives a nonconstant $L$-image because it includes a detecting line variation at a site $q\ne p$. The same irreducible-curve argument gives the claim.
+
+For generic $x,y$, a map with a kernel in $\mathcal R$ and a map whose image is in $\mathcal R$ have respective forms
+$$
+F_x=[a(x)T(x),b(x)T(x)],\qquad
+G_y=[c(y)S(y);d(y)S(y)]
+$$
+with $T(x),S(y)$ invertible. Their projective classes are rational functions; for example one can choose any nonzero block. On the generic incident pairs their product is a nonzero scalar identity, whence $[T(x)]=[S(y)^{-1}]$. Two generic $x,x'$ have a common incident $y$ for which both original scalar slices are nonzero. This follows from the irreducibility and dominance argument of the rank-five note, allowing independent $x_p,x'_p$ on the line annihilated by $y_p$ at each site. Therefore $[T(x)]$ is constant and $[S(y)]$ is the inverse constant. It follows from polynomial continuation that $F,G$ take values in two fixed two-dimensional matrix spaces. Coefficient comparison yields
+$$
+                       Y=I_i\otimes R,\qquad \operatorname{rank}R=2.
+$$
+Indeed each block of $F$ is a scalar polynomial times the same fixed $T$, and each block of $G$ is a scalar polynomial times $T^{-1}$. Each physical contraction in the free-site matrix therefore has scalar identity there. The rank follows by multiplicativity.
+
+In particular the two largest squared singular values of $Y$ account for at most two-thirds of its squared Frobenius norm. Since $B_0^+\succeq (2/3)I$ on $K_4$, this rules out a dual violation. Consequently a rank-six violation would require both Gauss maps to depend on all three coordinates and every generic cross defect $U_p,V_q$ to be singular. The argument does not classify that singular branch.
+
+There is a further restriction when all defects are singular. At most one of the three sites can have generic $\operatorname{rank}U_p=2$. If two sites $p,r$ have rank two, the nonzero image of the remaining $V_q$ lies in both kernel lines, since all off-diagonal scalar products of singular maps vanish. Independent variation of the pencil directions at $p,r$ makes the common line $k(x)$ intrinsic and independent of those directions, as in the rank-five proof. Each of $V_p,V_r$ has image this same line, since it is nonzero and is killed by the other rank-two map. Thus $U_q$ kills the line as well, for every direction by continuation. The intersections of the full kernel fibers along $p$ and along $r$ both equal $k(x)$, so it depends only on $x_q$. Fixing a generic $x_q$ now supplies a single vector $w\ne0$ in this line for generic $x_p,x_r$. The relation $U_q w=0$ extends $F_{x'}w=0$ to every replacement $x'_q$. Polynomial continuation gives $Aw=0$ globally, contrary to the full rank factorization. Transposition gives the same restriction on the $V_q$. In particular, on each side at least two of the three generic defects of a rank-six violation would have to have rank one.

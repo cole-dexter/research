@@ -43,3 +43,20 @@ All results below are floating-point experiments, not proofs.
 - Corner of shape space where two charges merge.
 - Rigorous interval-arithmetic verification of (A), (B1), (B2) over the compact part of shape space.
 - Independent check of the lemma and of the degree argument; then formalisation.
+
+## 2026-12-01 (later)
+
+10. **Internal adversarial review** of the reduction (`review/`): no fatal error. Fixes adopted in
+    `notes/proof-outline.md`: equivalence stated on the closure of `D*` with an index count that
+    covers degenerate equilibria; tricuspid lemma needs "R vanishes on no interval" (automatic for
+    analytic data) and total rotation `pi` is indispensable; `k` is only a line field (`m` winds
+    `-1` along the fold curve).
+11. **Direction coordinates** (`notes/proof-outline.md`, Section 4): the set of pairs (triangle
+    shape, fold point) is a compact domain `K` after closure, and all three conditions are sign
+    conditions for functions that stay analytic on the boundary faces of `K` (degenerate triangles).
+    Float scans (`proof/scan2.py`) show uniform margins on all of `K`.
+12. **Verifier** `proof/verify.cpp` written (outward-rounded interval arithmetic, own sin/cos,
+    AD mean-value forms). First full run started.
+13. **Base case** `proof/base_case.py` (Arb ball arithmetic, 1,496 sector boxes): for the
+    equilateral triangle `Delta arg(tau) = 2 pi`, `Delta arg(k) = -pi`, `Delta arg(n) = -pi`,
+    i.e. three cusps and total tangent-line rotation `pi`. Certified.

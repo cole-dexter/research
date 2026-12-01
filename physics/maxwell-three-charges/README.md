@@ -1,6 +1,10 @@
 # Maxwell's three-charge conjecture
 
-**Status: open; work in progress. Nothing here is a finished proof.**
+**Status (2026-12-01): a complete computer-assisted proof has been written up in
+`paper/maxwell-three-charges.pdf` (draft). The computer-assisted step is certified by two
+independent programs (`proof/verify2.cpp`, `replication/`). The hand proofs have passed two internal
+adversarial reviews; a third referee pass on the paper is pending. It has not been examined by
+outside experts.**
 
 Authors: Cole Dexter and Fable 5.2.
 
