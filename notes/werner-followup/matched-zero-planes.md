@@ -49,6 +49,8 @@ For the compactness implication, take any sequence of normalized matched negativ
 
 ## How far can the two planes be separated by a diagonal filter?
 
+Mishra and Senthilkumar studied congruences and independent filters on the two sides of an unrestricted witness in their November 1 squeeze-orbit notes. The following calculation concerns diagonal similarities on the matched parity code and gives an explicit sufficient condition on each distance-three pair. [Mishra and Senthilkumar, two-sided filters](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/orbit-notes/NOTES.md#two-sided-filters)
+
 Let $B=ULU^*$, where $U:\mathbb C^2\to\mathbb C^{H}$ is an isometry and the logical coefficient $L$ is an arbitrary complex two-by-two matrix. Let $C=DBD^{-1}$ for any invertible diagonal matrix $D$ in the word basis. For fixed rows $x,y$ write $r_{xy}=|D_x/D_y|$. Denote the zero-mismatch central form on the diagonal $g$ by $S(g)=g^*Sg$. Similarity leaves $g$ unchanged.
 
 **Filter bound.** If every distance-three pair with a nonzero entry in either direction satisfies
