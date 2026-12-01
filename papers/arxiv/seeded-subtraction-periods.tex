@@ -1,0 +1,104 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb}
+\usepackage[letterpaper,textwidth=6.35in,textheight=9.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\lcm}{lcm}
+\title[Periods in a seeded subtraction game]{The exact period of the Mikl\'os--Post subtraction game}
+\author{Cole Dexter}
+
+\date{December 1, 2026 (UTC)}
+\keywords{subtraction game, eventual period, arithmetic progression, least common multiple}
+\subjclass[2020]{91A46, 11A05, 68R15}
+\hypersetup{pdftitle={The exact period of the Miklos--Post subtraction game},pdfauthor={Cole Dexter}}
+\begin{document}
+\begin{abstract}
+Mikl\'os and Post constructed seeded three-move subtraction games whose least outcome periods grow superpolynomially in the maximum move. We determine the exact period of their family, settling the divisibility question following their Theorem~23. If the maximum move is $m=4n^2$, then the logarithm of the period is asymptotic to $\tfrac14\sqrt m\log m$. This gives a larger growth rate for the same games than the $\exp(\Omega(\sqrt m))$ lower bound in their paper. The exact formula follows because a period must preserve the distinct least periods carried by the residue classes. An elementary valuation count supplies the asymptotic.
+\end{abstract}
+\maketitle
+\section{The family and its exact period}
+For a finite set $A$ of positive moves, put $m=\max A$ and prescribe a binary seed on $-m,\ldots,-1$. For each $t\ge0$ the winning outcome $w(t)\in\{0,1\}$ is given by
+\[
+   w(t)=1-\min_{a\in A}w(t-a).
+\]
+Thus a move to a losing position wins. If the specified seed has length less than $m$, it is extended on the left by ones. The least eventual period $P$ is the least $p>0$ for which $w(t+p)=w(t)$ for every sufficiently large $t$. A repeated history of $m$ bits guarantees the existence of such a period.
+
+In Section~6 of~\cite{mp}, Mikl\'os and Post fix $n\ge1$ and take
+\[
+ b=4n-1,\quad A_n=\{n,nb,n(b+1)\},\quad m=n(b+1)=4n^2.
+\]
+Their seed $S_n$ concatenates the blocks $0^j1^{b-j}$ in order from $j=1$ to $n-1$. For $n=1$ this concatenation is empty. Their Theorem~23 proves that the period $P_n$ of this game is at least $\exp(\Omega(\sqrt m))$. In the discussion following the theorem, they ask whether $P_n$ must be a multiple of $n$ and report only a divisor of $P_5$. They also consider whether a stronger estimate of the least common multiple could improve the growth rate of their construction.
+
+\begin{theorem}\label{main}
+For the preceding seed and moves,
+\begin{equation}\label{period}
+ P_n=n\,\lcm_{1\le j\le n}\bigl(2(4n-1)j+1\bigr).
+\end{equation}
+As $n\to\infty$,
+\begin{equation}\label{asymp}
+ \log P_n = n\log n+O(n\log\log n),
+ \qquad \frac{\log P_n}{\sqrt m\log m}\longrightarrow\frac14 .
+\end{equation}
+All logarithms are natural.
+\end{theorem}
+
+For instance, when $n=5$ the five component periods are $39,77,115,153,191$. Equation~\eqref{period} gives $P_5=16\,820\,028\,225$. The period is superpolynomial and subexponential in $m$ for this family. The behavior of primitive triples, in which the three moves have greatest common divisor one, is the separate subject of Conjecture~4 in~\cite{mp}. Recent results for ordinary subtraction games with a varying move use different boundary conditions~\cite{zhao,pan}.
+
+\begin{lemma}\label{interlace}
+Let $w$ be a one-sided sequence, and let $n\ge1$. Suppose the subsequences $w_i(t)=w(nt+i)$, for $0\le i<n$, have pairwise distinct least eventual periods $d_i$. Then $w$ has least eventual period $n\lcm_i d_i$.
+\end{lemma}
+\begin{proof}
+Let $p$ be an eventual period of $w$. Write $p=nq+r$, $0\le r<n$. For all sufficiently large $t$,
+\[
+  w_0(t)=w(nt+p)=w_r(t+q).
+\]
+A finite initial segment and a fixed shift leave the least eventual period unchanged. Hence $d_0=d_r$, forcing $r=0$. Now $p=nq$ is an eventual period exactly when $q$ is an eventual period of every $w_i$. In the reverse implication take the largest of the finitely many starting indices. The eventual periods of an eventually periodic sequence are precisely the multiples of its least one: on the periodic tail the shifts fixing the word form a subgroup of the integers. Thus $n\lcm_i d_i$ is itself a period and divides every eventual period.
+\end{proof}
+
+For the moves $A_n$, a move always stays in its residue class modulo $n$. After division by $n$ each class has moves $\{1,b,b+1\}$. With the seed $S_n$, the $i$th class has the padded seed $(01^3)^i$ for $0\le i<n$. Mikl\'os and Post calculate its least period as $d_i=2(i+1)b+1$ in Lemma~22 and the proof of Theorem~23 of~\cite{mp}. This is the game-specific input. The integers $d_i$ strictly increase with $i$, so Lemma~\ref{interlace} proves~\eqref{period}.
+
+\section{Growth of the least common multiple}
+The step of our arithmetic progression grows with its number of terms. We give a uniform estimate in that step. Farhi's product-over-factorial lower bound~\cite{farhi} gives $L\ge\prod_j(Dj+1)/(n-1)!$, already enough for the lower half of the asymptotic below. For the matching upper estimate we count the repeated prime powers directly.
+
+\begin{lemma}\label{arith}
+For integers $n,D\ge2$, put $u_j=Dj+1$ for $1\le j\le n$, $U=\prod_j u_j$, and $L=\lcm_j u_j$. Write $F_D$ for the largest divisor of $(n-1)!$ coprime to $D$. Then
+\[
+   0\le \log F_D-\log(U/L)\le \psi(n),
+   \qquad\psi(n)=\sum_{p^e\le n}\log p ,
+\]
+where $p$ ranges over primes and $e\ge1$.
+\end{lemma}
+\begin{proof}
+No prime dividing $D$ divides a term $u_j$. For $p\nmid D$ and $q=p^e$, the indices with $q\mid u_j$ form one residue class modulo $q$. Let $h_q$ count those indices in $[1,n]$. Their contribution to $\log(U/L)$ is $(h_q-1)_+\log p$, where $x_+=\max(x,0)$. For $q>n$ it vanishes. For $q\le n$, there is at least one such index and $h_q$ is either $\lfloor n/q\rfloor$ or $\lceil n/q\rceil$. If $q\mid n$, then $h_q-1=\lfloor(n-1)/q\rfloor$. Otherwise $h_q-1$ equals either $\lfloor(n-1)/q\rfloor$ or one less. The contribution to $\log F_D$ is $\lfloor(n-1)/q\rfloor\log p$. Summing proves the claim.
+\end{proof}
+
+Specialize to $D=8n-2$. First,
+\[
+ \log U = n\log D+\log(n!)+O\!\left(\frac{1+\log n}{D}\right),
+\]
+by $0\le\log(1+1/(Dj))\le1/(Dj)$. On removing the prime factors of $D$ from $(n-1)!$ we lose at most
+\[
+   0\le\log((n-1)!)-\log F_D
+   \le n \sum_{p\mid D}\frac{\log p}{p-1}
+   =O(n\log\log n).
+\]
+For the last bound, put $y=\lfloor\log D\rfloor$, taking $n$ large enough that $y\ge2$. The primes $p>y$ contribute at most $(\log D)/y$, as their product divides $D$. For $p\le y$, the inequalities $1/(p-1)\le2/p$ and $\lfloor y/p\rfloor\ge y/(2p)$ bound their sum by $4\log(y!)/y\le4\log y$.
+
+For completeness, $\psi(n)=O(n)$ follows from $\psi(2t)-\psi(t)\le\log\binom{2t}{t}\le2t\log2$: each prime power in $(t,2t]$ contributes one unit in the factorial valuation formula for the binomial coefficient. Summing on dyadic intervals gives the estimate. Lemma~\ref{arith} now yields $\log L=n\log D+O(n\log\log n)$. Substituting $P_n=nL$, $D=8n-2$, and $m=4n^2$ proves~\eqref{asymp}.
+
+\section*{Verification}
+The companion Python program forms the seed directly from the published concatenation and recomputes the recurrence. With the default limit $n\le40$ it verifies all 820 component periods by checking recurrence states and ruling out every maximal proper divisor. For $n\le3$ it also verifies the combined period directly in the original game. The companion Lean theorem \texttt{interlace\_period\_iff} proves the exact period criterion for arbitrary eventual component periods, and \texttt{miklosPost\_period\_iff} specializes it to the period data of~\cite{mp}. The mathematical dependence on their component calculation is explicit. The arithmetic estimates in Section~2 have the written proof above.
+
+\section*{Disclosure of AI assistance}
+Cole Dexter directed the research. GPT~6.2 Astra (OpenAI Codex) developed the interlacing and valuation arguments, investigated the literature, wrote the recurrence checker and Lean formalization, and drafted the manuscript. The source of the component periods and the scope of verification are given above.
+
+\begin{thebibliography}{9}
+\bibitem{farhi} B. Farhi, Nontrivial lower bounds for the least common multiple of some finite sequences of integers, \emph{J. Number Theory} \textbf{125} (2007), 393--411. \href{https://doi.org/10.1016/j.jnt.2006.10.017}{doi:10.1016/j.jnt.2006.10.017}.
+\bibitem{mp} I. Mikl\'os and L. Post, Superpolynomial period lengths of the winning positions in the subtraction game, \emph{Internat. J. Game Theory} \textbf{53} (2024), 1275--1313. \href{https://doi.org/10.1007/s00182-024-00911-5}{doi:10.1007/s00182-024-00911-5}.
+\bibitem{pan} Y. Pan, Quadratic periods after adjoining one move to a fixed subtraction game, \href{https://arxiv.org/abs/2611.31336}{arXiv:2611.31336}, 2026.
+\bibitem{zhao} R. Zhao, Q. Zhang and Z. Shi, Quadratic periods and preperiods in subtraction games with one varying move, \href{https://arxiv.org/abs/2611.28065}{arXiv:2611.28065}, 2026.
+\end{thebibliography}
+\end{document}
