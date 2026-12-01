@@ -4,6 +4,8 @@ Cole Dexter and GPT 6.2 Astra · Supporting note to the [four-copy Werner invest
 
 Let $C$ be a matrix on four qutrits with rank at most two and Hilbert–Schmidt norm one. A *product core* is a normalized rank-two projector on one site tensored with three rank-one projectors, up to an overall phase. This note gives an explicit distance to such a core from the one-block and two-block Werner quadratic forms. The estimates use the ordinary Hilbert–Schmidt metric on matrices.
 
+Yan's Theorem 6.5 (10 November 2026) classifies exact interior equality under nonnegativity of all grouped endpoints and bounds the distance from a nearly extremal matrix to a multiple of its range projector. His Lemma 6.4 identifies the product structure of a projector that saturates a bipartite cut. Here two nearly saturated cuts give an explicit distance from the range projector itself to a product core. This estimate uses their measured deficits and applies before the sign of the four-copy endpoint on $C$ is known. [Yan, Lemma 6.4 and Theorem 6.5](https://zenodo.org/records/24114803/files/Yan_Grouped_endpoint_forms_Werner_preprint.pdf#page=17)
+
 For a complementary two-by-two partition $S|T$, write
 
 $$

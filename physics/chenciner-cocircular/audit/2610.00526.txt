@@ -1,0 +1,765 @@
+                                                 Rigidity of Newtonian Centered
+                                                Co-Circular Central Configurations
+                                                                    Chih-Yao Wu∗
+
+                                                                  October 23, 2026
+
+
+
+                                                                       Abstract
+                                   We prove that a Newtonian central configuration of finitely many positive masses on
+                               a circle whose center is the center of mass must be a regular polygon with equal masses.
+                               The proof selects an extremal mass–gap pair and lifts the circle to a periodic configuration
+hexagon:2610.00526v1
+
+
+
+
+                               on the line. A positive integral representation of the circular kernel converts the force
+                               equations into sharp weighted quadrature bounds. A scalar convexity estimate forces
+                               equality at the selected pair, and the equality conditions determine every mass and gap.
+                               The argument applies to every finite number of bodies and includes all analytic and rational
+                               estimates needed for the conclusion.
+
+
+                       1       Introduction
+                       A central configuration is an arrangement of point masses whose gravitational accelerations
+                       are proportional to their displacements from the center of mass. Equal masses at the vertices
+                       of a regular polygon give the simplest circular examples. The converse asks whether a circle
+                       centered at the center of mass can support any other Newtonian central configuration.
+                           This is the Newtonian case of Problem 12 in the list of Albouy, Cabral and Santos [1].
+                       Cors, Hall and Roberts [2] established uniqueness results for fixed positive masses and, in
+                       particular, regularity when the masses are equal. Hampton [3] proved local isolation of the
+                       equal-mass regular polygon among centered co-circular relative equilibria. Wang [4] obtained
+                       a criterion yielding the Newtonian classification for n ≤ 6. Tang and Zhu [5] excluded further
+                       prescribed patterns of unequal masses. These results distinguish two issues: the geometry
+                       once the masses are equal, and the exclusion of unequal masses. Here both follow from one
+                       equality argument, for every finite number of bodies.
+                       Theorem 1. Let n ≥ 3, let m1 , . . . , mn > 0, and let distinct points r1 , . . . , rn lie on a circle of
+                       radius R > 0 and center O. Suppose that O is their center of mass and that, for some G > 0
+                       and λ ∈ R,
+                                              X        rj − ri
+                                           G       mj           3
+                                                                  = −λ(ri − O),       i = 1, . . . , n.                      (1)
+                                              j̸=i
+                                                      |rj − ri |
+
+                       Then the masses are equal and the points form a regular n-gon. Conversely, every equal-mass
+                       regular n-gon satisfies these conditions.
+                           The argument takes place in the plane of the circle. It therefore applies to circles in any
+                       Euclidean ambient space. The two-body case consists of equal antipodal masses, as follows
+                       directly from centering.
+                           ∗
+                          Correspondence: andersonwu2000@gmail.com. AI agents developed the argument and assisted with
+                       manuscript preparation under the author’s coordination. This manuscript has not received an independent
+                       human expert review.
+
+
+                                                                            1
+    The proof begins by selecting a body with maximal mass relative to its nearest angular
+gap. After rescaling, that body has mass 1 and a neighbor at distance 1 with mass b ≤ 1.
+The same selection gives a separation bound for every pair in the periodic lift of the circle. A
+convex quadrature inequality then bounds the contribution of any exterior distribution by a
+weighted lattice.
+    The bridge between this one-dimensional inequality and Newtonian gravity is a positive
+integral representation of the circular kernel. It turns the radial and tangential equations at the
+selected pair into two balance identities. Those identities first imply b > 7/10; a mixed-kernel
+estimate and one exact rational comparison then give b = 1. At that point the quadrature
+bounds are equalities. Every change of mass or gap produces a strictly positive loss, so equality
+forces the entire lift to be the unit lattice. Its projection is the regular polygon.
+    Sections 2–4 establish the normalization, quadrature inequality and kernel representation.
+Sections 5–7 force equality of the selected masses, and Sections 8–9 recover the entire con-
+figuration. Appendix A evaluates the scalar integral used in the periodization. Appendix B
+gives a complementary interpretation through a conserved interaction across cuts of the lifted
+configuration. All estimates needed for the theorem are proved in the text, including the finite
+rational calculation.
+    We use angular gaps in radians. A sum over physical bodies omits the target body; a sum
+over the periodic lift omits only the particular target point. This distinction accounts for the
+self-image term in Section 4.
+
+
+2    An extremal pair and the periodic lift
+Set M = i mi , pi = mi /M , ui = (ri − O)/R = (cos θi , sin θi ), and λ∗ = λR3 /(GM ). Put
+          P
+
+ti = (− sin θi , cos θi ). For i ̸= j, define
+
+                                                                      sin(θj − θi )
+                             Kij = |uj − ui |−1 ,             Ωij =                 ,
+                                                                       |uj − ui |3
+    with zero diagonal entries. Because
+
+                 (uj − ui ) · ui = − 12 |uj − ui |2 ,          (uj − ui ) · ti = sin(θj − θi ),
+    the normalized force is exactly
+                                  X            uj − ui
+                          Fi :=          pj               = − 21 (Kp)i ui + (Ωp)i ti .            (2)
+                                  j̸=i
+                                              |uj − ui |3
+
+    Thus (1) is equivalent to
+
+                              Kp = c1,              Ωp = 0,        c = 2λ∗ > 0.                   (3)
+    Positivity of c follows from the positive off-diagonal entries of K. Conversely, (3) gives
+                                       P                    P
+(1), and pairwise cancellation gives i pi Fi = 0, hence i pi ui = 0. We will use the given
+centering directly.
+    Order the angles cyclically. Write gi > 0 for the successive angular gaps, including the
+          P
+seam, so i gi = 2π. Every gi < π. Indeed, a gap of size at least π places all points in a closed
+semicircle. A normal vector pointing toward its midpoint has nonnegative scalar product with
+all points. If the containing arc has length less than π, all products are positive. If its length
+is exactly π, at most its two endpoints have zero product; n ≥ 3 supplies an interior point.
+Positive masses then contradict centering.
+
+
+
+
+                                                          2
+   Define
+                                                                              pi
+                                    di = min(gi−1 , gi ),       ρ = max          .
+                                                                          i   di
+    The maximum exists and is positive. Choose a maximizing atom, relabel it 0, set a = p0
+and δ = d0 = a/ρ, and choose the orientation so a nearest neighbor lies in the positive angular
+direction. Rescale arcs and masses by
+
+                           xi = θi /δ     (mod L),         qi = pi /a,        L = 2π/δ.                (4)
+   After rotation, the anchor is at 0 with mass 1, its next point is at 1 with mass b ∈ (0, 1],
+and L > 2. For every atom, maximality of ρ gives
+
+                                            qi ≤ min(gi−1 /δ, gi /δ).                                  (5)
+    In particular b ≤ 1. The useful constraint is the local mass–gap bound (5); other normalized
+masses may exceed 1.
+    Let X = {xi + kL : 0 ≤ i < n, k ∈ Z}, with the same mass at every image. Consecutive
+gaps are the rescaled cyclic gaps. For any distinct lifted atoms x < y, the first gap to the right
+of x and last gap to the left of y are at most y − x. Equation (5) therefore gives
+
+                                             |x − y| ≥ max(qx , qy ).                                  (6)
+   The inequality applies throughout the periodic lift, including different images of the same
+body. The lift has a positive minimum gap, a finite maximum gap, and bounded positive
+masses, since the base configuration is finite.
+   For 0 < t < L, put
+
+                                                   π     πt        δ
+                                        hL (t) =     csc    =             .
+                                                   L     L    2 sin(δt/2)
+   The exact finite radial and derivative rows are
+
+                                                                     qj h′L (xj − xi
+            X                                                 X
+                   qj hL (xj − xi   (mod L)) = c/ρ,                                    (mod L)) = 0.   (7)
+            j̸=i                                              j̸=i
+
+    To check the constants, write h(θ) = [2 sin(θ/2)]−1 for 0 < θ < 2π. Then hL (t) = δh(δt),
+so the first sum is δc/a = c/ρ. Moreover,
+
+                                                sin θ
+                              h′ (θ) = −                 ,      h′L (t) = δ 2 h′ (δt).
+                                           [2 sin(θ/2)]3
+   Consequently the second sum is −δ 2 (Ωp)i /a = 0. Modulo differences always take their
+representative in (0, L); self-images are absent from (7).
+   We shall prove that these balance equations saturate a sharp bound for separated weighted
+points. Its equality case will make the lift a unit-mass integer lattice.
+
+
+
+
+                                                         3
+3    A sharp bound for separated weighted points
+The separation bound (6) limits the mass that can be placed near an anchor. We need to
+convert this geometric restriction into a bound for a weighted sum of kernel values. The
+comparison distribution will have equal masses at equally spaced points.
+    The two sums below describe that comparison: V (t, s) includes the point at distance t,
+whereas R(t, s) starts one step later. Inequality (8) allows one spacing to be replaced by
+the next spacing while paying for the mass at the intervening point. Iterating this one-step
+inequality will prove (9).
+
+Lemma 1 (Weighted quadrature). Let ϕ be continuous, nonnegative, decreasing and convex
+on [0, ∞), tending to zero. At the arguments in question suppose the following sums are finite,
+and define
+                              X                                        X
+               V (t, s) = s         ϕ(t + js),       R(t, s) = s             ϕ(t + js),   s > 0.
+                              j≥0                                      j≥1
+
+    Then V (t, s) is nondecreasing and R(t, s) nonincreasing in s. Moreover,
+
+                                min(s, h)ϕ(t) + V (t + h, h) ≤ V (t, s).                            (8)
+    If a countable positive source ti ≥ d > 0 satisfies qi ≤ ti and |ti − tj | ≥ max(qi , qj ), then
+                                         X                     X
+                                               qi ϕ(ti ) ≤ d         ϕ(jd).                         (9)
+                                           i                   j≥1
+
+Proof. The nonnegative distributional second derivative µ of a convex decreasing function
+tending to zero represents it as
+                                                 Z
+                                       ϕ(u) =             (z − u)+ dµ(z).                          (10)
+                                                  (0,∞)
+
+    For completeness, its right derivative is increasing and tends to zero: a strictly negative
+limiting derivative would force ϕ below zero. Thus −ϕ′+ (u) = µ((u, ∞)) away from the harmless
+endpoint convention. Integrating from u to infinity and using Tonelli gives (10); continuity
+supplies the endpoint value. All applied extensions below are continuous, so no endpoint jump
+is present.
+    For a triangular kernel (z − u)+ , set A0 = (z − t)+ and m = ⌊A0 /s⌋. Finite summation
+gives
+
+               R = smA0 − 12 s2 m(m + 1),                 V = s(m + 1)A0 − 21 s2 m(m + 1).
+    On each interval where m is fixed,
+
+               ∂s R = m[A0 − (m + 1)s] ≤ 0,                    ∂s V = (m + 1)[A0 − ms] ≥ 0.
+    The formulas agree at breakpoints, including the zero terms at integer A0 /s. Integration
+against µ, justified by positivity, proves the two monotonicities. If h ≥ s, the left side of (8) is
+sϕ(t) + R(t, h) ≤ sϕ(t) + R(t, s). If h ≤ s, it is V (t, h) ≤ V (t, s).
+    For a finite selected subset t1 < · · · < tm , put s1 = t1 ≥ d and si = ti − ti−1 for
+i ≥ 2. The assumptions give qi ≤ min(si , si+1 ) for i < m, and qm ≤ sm . The last point
+satisfies qm ϕ(tm ) ≤ V (tm , sm ). Suppose that the points after ti have already been bounded by
+
+
+
+
+                                                          4
+V (ti+1 , si+1 ). Since ti+1 = ti + si+1 , inequality (8), with t = ti , s = si and h = si+1 , gives
+                         m
+                         X
+                               qr ϕ(tr ) ≤ qi ϕ(ti ) + V (ti+1 , si+1 )
+                         r=i
+                                         ≤ min(si , si+1 )ϕ(ti ) + V (ti + si+1 , si+1 )
+                                         ≤ V (ti , si ).
+
+Backward induction therefore yields
+                               m
+                               X
+                                     qi ϕ(ti ) ≤ V (t1 , s1 ) = R(0, s1 ) ≤ R(0, d).
+                               i=1
+
+   Exhausting the countable source by finite subsets proves (9) by positivity. If a differentiable
+kernel has the required shape only on [d, ∞), extend it below d by its tangent at d. This
+extension is continuous, nonnegative, decreasing and convex; all sampled values in (9) remain
+unchanged.
+
+   For strictness we will use a more specialized elementary observation. If ϕ(t) = e−ut , u > 0,
+then for t > 0
+                                         s                           s
+                         V (t, s) = e−ut   −us
+                                               ,   R(t, s) = e−ut us     .                 (11)
+                                      1−e                         e −1
+    The first is strictly increasing and the second strictly decreasing in s > 0. Indeed, their
+derivative numerators are 1 − (1 + us)e−us > 0 and eus − 1 − useus < 0, respectively; these
+signs follow by differentiating from zero. The same strictness holds for integrals against any
+positive Laplace density nonzero on a set of positive measure. At t = 0 only R is needed and
+remains finite for the kernels used here.
+
+
+4    The periodic kernel and the two balance identities
+Fix L ≥ 2. For t > 0, define
+                                                           Z ∞
+                w(s) = tanh(Ls/2),               k(t) =          w(s)e−st ds,      U (t) = −k ′ (t),
+                                                           0
+            C(t) = k(t) − k(t + 1),             A(t) = C(t) − U (t + 1),        B(t) = U (t) − C(t).   (12)
+   Here C is the change in potential over a unit step, while A and B compare this change with
+the force at the two endpoints. All differentiations at positive t are justified by exponential
+domination. Since 0 < w(s) ≤ Ls/2,
+
+                                       k(t) ≤ L/(2t2 ),           U (t) ≤ L/t3 .                       (13)
+    For 0 < t < L, geometric summation and Tonelli give
+                                           Z ∞ −st
+                  X                           e    + e−s(L−t)               π     πt
+                        k(|t + jL|) =                                ds =     csc    = hL (t).         (14)
+                  j∈Z                       0         1 + e−Ls              L     L
+
+    Substituting v = e−Ls and inverting the variable in the second term reduces the integral to
+                                                      Z ∞ t/L−1
+                                                  1      v
+                                                                    dv.
+                                                  L   0    1+v
+Appendix A evaluates this integral and completes the proof of (14).
+
+
+                                                            5
+     The nonzero images of a body at its own target contribute
+                                                      Z ∞
+                                    X                         ds           2 log 2
+                           S := 2         k(jL) = 2                    =           .          (15)
+                                    j≥1               0     eLs + 1           L
+
+     Consequently the full lifted radial row at atom i, excluding only that particular lifted atom,
+is
+                                    X
+                                            qy k(|y − xi |) = c/ρ + Sqi .                     (16)
+                                y∈X\{xi }
+
+    The extra term Sqi records the images of the target body and must therefore be kept when
+two rows are subtracted. Opposite self-images cancel in the derivative row. Equation (13),
+finiteness per period, and bounded masses justify absolute summation and differentiation of
+the image series away from their singularities, so (7) gives exactly zero lifted derivative row as
+well.
+    Define left and right exterior sums on this one actual source by
+                                X                                X
+                         LK =         qx K(−x),           RK =         qx K(x − 1).
+                                x<0                              x>1
+
+    The left distances satisfy t ≥ 1 and q ≤ t; the right distances satisfy t ≥ b and q ≤ t, by
+(6). Both inherit pairwise exclusion. Let D = k(1) + S, distinct from the earlier density ρ.
+Subtracting (16) at 0 and 1 gives
+
+                 (b − 1)k(1) + LC − RC = S(1 − b),                 LC − RC = (1 − b)D.        (17)
+   At 0 the direct right force is bU (1), and at 1 the direct left force is U (1). The two torque
+balances therefore give
+
+                       LU − RU ( ·+1) = bU (1),            RU − LU ( ·+1) = U (1).            (18)
+    The kernels A and B were chosen to combine these radial and tangential balances. Indeed,
+their definitions give                                          
+                        LA + RB = RU − LU ( ·+1) + LC − RC ,
+                                                                                
+                           LB + RA = LU − RU ( ·+1) − LC − RC .
+The first parentheses in each line are supplied by (18), and the remaining difference by (17).
+We obtain
+
+                LA + RB = U (1) + (1 − b)D,               LB + RA = bU (1) − (1 − b)D.        (19)
+    These identities couple the two exterior distributions. The positive kernels A and B will
+allow their contributions to be bounded by weighted lattices.
+
+
+5     A strict lower bound for the neighboring mass
+Before using the sharper mixed estimate, we first keep the neighboring mass away from zero.
+The two positive balance identities already provide such a bound. Write
+
+                        pA (s) = 1 − (1 + s)e−s ,           pB (s) = s − 1 + e−s .
+    Then A and B have Laplace densities wpA and wpB . Both densities are positive for s > 0,
+since p′A (s) = se−s > 0, p′B (s) = 1 − e−s > 0, and both vanish at zero. Further,
+
+
+
+                                                      6
+                    pB − pA = s − 2 + (s + 2)e−s ,                    (pB − pA )′ = pA > 0,
+   so B > A > 0. The ratio r = pA /pB strictly decreases because
+
+                               p′A pB − pA p′B = e−s [s2 − 4 sinh2 (s/2)] < 0.                         (20)
+    The last inequality follows from 2 sinh(s/2) > s, by differentiating. Also v(s) = w(s)/s
+strictly decreases: for z > 0, tanh z − z sech2 z > 0, since its derivative is 2z sech2 z tanh z > 0
+and its limit at zero is zero.
+    If r, v are decreasing and ν is a probability measure, then
+           Z             Z          Z                ZZ
+               rv dν −       r dν       v dν = 12         (r(s) − r(t))(v(s) − v(t)) dν(s)dν(t) ≥ 0.   (21)
+
+   Apply this to the normalized finite measure with density spB (s)e−ts ds. Dividing by its
+positive integrals gives
+                                  ∞
+                                    spA (s)e−ts ds
+                                        R
+                         A(t)                           t(3t + 1)
+                              ≥ R0∞         −ts
+                                                   =                 =: c(t).                          (22)
+                         B(t)    0 spB (s)e     ds   (t + 1)(3t + 2)
+    The numerator integral is t−2 − (t + 1)−2 − 2(t + 1)−3 , and the denominator is 2t−3 − t−2 +
+(t + 1)−2 , which verify the displayed ratio directly. Moreover
+
+                                             2(6t2 + 6t + 1)
+                             c′ (t) =                          > 0,        0 < c(t) < 1.
+                                            (t + 1)2 (3t + 2)2
+   On the right, A ≥ c(b)B. On the nonempty left, B > A > c(b)A. The left is nonempty by
+periodicity, or directly by the first balance in (18). Therefore (19) gives the strict inequality
+
+                               bU (1) − (1 − b)D > c(b)[U (1) + (1 − b)D].                             (23)
+   Since w = 1 − 2/(eLs + 1),
+
+                                                   1 − e−s
+                                             Z ∞
+                             D =1+2                        ds > 1,         0 < U (1) < 1.              (24)
+                                               0   eLs + 1
+   Dividing (23) by U (1), and weakening D/U (1) > 1 to 1 with its nonnegative coefficient
+1 − b, gives
+
+                                                   2b − 1 > c(b)(2 − b).                               (25)
+    For b ≤ 1/2 this is impossible. Its numerator after multiplying by the positive denominator
+(b + 1)(3b + 2) is
+
+                                              P (b) = 9b3 + 2b2 − 3b − 2.
+   On [1/2, 7/10], P ′ (b) = 27b2 + 4b − 3 > 0, but P (7/10) = −33/1000 < 0. Hence
+
+                                                          b > 7/10.                                    (26)
+
+
+
+
+                                                             7
+6    A mixed-kernel bound
+The preliminary estimate leaves 7/10 < b ≤ 1. To exclude its open part, we subtract one
+quarter of the second balance in (19) from the first. Before making that subtraction, we
+must check that the resulting kernels satisfy Lemma 1. The coefficient 1/4 is chosen for two
+purposes: the left kernel has the required shape on t ≥ 1, and the right kernel has a positive
+Laplace density. The endpoint 7/10 and the eight-term truncation in Section 7 will then give
+a strict scalar bound. Only these properties of the constants are used.
+    The resulting kernels are
+
+                                    fL = A − 14 B,           gL = B − 14 A.                         (27)
+   The density of gL is w(pB − pA /4) > 0; consequently gL is positive, strictly decreasing,
+and strictly convex for all t > 0.
+   To handle fL , introduce only the explicit comparison kernels obtained by replacing w by 1:
+                                             1                                 1
+                           A∞ (t) =                ,         B∞ (t) =                ,
+                                         t(t + 1)2                        t2 (t + 1)
+                                        3t − 1                           3t + 4
+                           f (t) =                 ,         g(t) =                 .               (28)
+                                      4t2 (t + 1)2                     4t2 (t + 1)2
+   These follow by integrating pA e−st , pB e−st . This comparison replaces only the kernel
+density; the configuration remains fixed. Direct differentiation yields
+
+                                    9t2 − t − 2                     18t3 + 2t2 − 7t − 3
+                      f ′ (t) = −                ,     f ′′ (t) =                       ,
+                                    4t3 (t + 1)3                        2t4 (t + 1)4
+                                          3(30t4 + 10t3 − 15t2 − 15t − 4)
+                           −f ′′′ (t) =                                   .                         (29)
+                                                    2t5 (t + 1)5
+    At t = 1 + u, u ≥ 0, the three sign-controlling numerators are respectively
+
+
+        6 + 17u + 9u2 ,   10 + 51u + 56u2 + 18u3 ,              6 + 105u + 195u2 + 130u3 + 30u4 .
+
+    Thus −f ′ , f ′′ , −f ′′′ > 0 for t ≥ 1. The ratio pA /pB decreases from 1 to 0, by (20) and its
+elementary endpoint limits. Hence pf = pA − pB /4 changes sign exactly once, from positive to
+negative, at some s∗ > 0. For j = 0, 1, 2,
+                    Z ∞
+                          sj+1 pf (s)e−ts ds = (−1)j+1 f (j+1) (t) > 0             (t ≥ 1).
+                      0
+   To pass from these comparison integrals to the actual kernel, we use the following elementary
+observation.
+
+Lemma 2 (One sign change). Suppose ψ is nonnegative on (0, s∗ ) and nonpositive    on (s∗ , ∞),
+and v is positive and nonincreasing. If ψ and vψ are absolutely integrable and 0∞ ψ(s) ds > 0,
+                                                                              R
+
+then                       Z ∞                      Z ∞
+                               v(s)ψ(s) ds ≥ v(s∗ )     ψ(s) ds > 0.
+                              0                                 0
+
+Proof. On each side of s∗ , the two factors in (v(s) − v(s∗ ))ψ(s) have the same sign. Integrating
+this nonnegative product proves the inequality.
+
+
+
+
+                                                        8
+    Apply the lemma with ψ(s) = sj+1 pf (s)e−ts and v(s) = w(s)/s, whose decrease was
+proved in Section 5. The exponential factor gives absolute integrability at infinity; near zero,
+pf (s) = O(s2 ) and w(s)/s is bounded. The preceding integral calculation supplies ψ > 0.
+                                                                                       R
+
+Hence, for j = 0, 1, 2,
+                                           Z ∞
+                           (j)
+                    (−1)j fL (t) =                 sj w(s)pf (s)e−ts ds > 0               (t ≥ 1).
+                                             0
+
+These three signs say exactly that fL is positive, strictly decreasing and strictly convex on the
+domain of the left exterior distances.
+    The kernels have summable tails. For example pA (s), pB (s) = O(s2 ) at zero, while w(s) =
+O(s); splitting the integral at s = 1 shows A, B, fL , gL = O(t−4 ) at infinity. Alternatively,
+for their positive combinations A, B, the bound w ≤ 1 and (28) already gives O(t−3 ). Either
+bound suffices.
+    Apply Lemma 1, with tangent extension below 1 for fL and below b for gL , to the actual
+left and right sources. This gives
+                                        X                                  X
+                                LfL ≤            fL (j),       RgL ≤ b           gL (jb).            (30)
+                                        j≥1                                j≥1
+
+   Subtract one quarter of the second equality in (19) from the first. Together with (30), it
+implies
+                          X                  X
+              FL (b) :=         fL (j) + b         gL (jb) − (1 − b/4)U (1) − 45 (1 − b)D ≥ 0.       (31)
+                          j≥1                j≥1
+
+    Because fL + gL = 43 [U (t) − U (t + 1)], telescoping gives
+
+                                                      FL (1) = 0                                     (32)
+   for every real L > 0. The identity holds before any restriction on the period has been
+deduced.
+
+
+7    The neighboring masses are equal
+Section 6 gives FL (b) ≥ 0 for a configuration satisfying the force equations. We will prove the
+opposite strict inequality whenever 7/10 ≤ b < 1. There are two estimates to establish:
+
+                                                      1−b                          1−b
+                            FL (b) ≤ F (b) +              ,            F (b) < −       .
+                                                       18                           18
+The first controls the difference between the periodic kernel and an explicit comparison kernel.
+For the second, convexity will reduce the entire interval to a calculation at b = 7/10, because
+both functions vanish at b = 1.
+
+The convex comparison.              Define
+                                             X                 X
+                                 F (b) =           f (j) + b         g(jb) − 94 + 32 b.              (33)
+                                             j≥1               j≥1
+
+    Since A∞ + B∞ = t−2 − (t + 1)−2 , F (1) = 0. Each summand hj (b) = bg(jb) is convex,
+since
+
+                                             9b3 j 3 + 24b2 j 2 + 16bj + 4
+                                h′′j (b) =                                 > 0.                      (34)
+                                                     2b3 j 2 (bj + 1)4
+
+                                                           9
+    The series is locally uniformly convergent on b > 0, with O(j −3 ) tails on every compact
+positive b interval. Summing convexity inequalities proves convexity of F ; the corresponding
+derivative series also converge locally uniformly, directly from the rational formulas.
+
+The finite-period correction. We next compare the two functions, keeping the self-image
+term. Let
+
+                                             se−s                                           1 − e−s
+                                    Z ∞                                               Z ∞
+             δU = 1 − U (1) = 2              Ls
+                                                  ds,              δD = D − 1 = 2                   ds.       (35)
+                                        0   e +1                                      0     eLs + 1
+   Both are positive, and δU ≤ 2/(L + 1)2 . Set pg = pB − pA /4 > 0. The difference between
+the right comparison sum and the right finite-period sum is
+                                                                     Z ∞
+                                  X                                         pg (s)    b
+                       H(b) = b       [g(jb) − gL (jb)] = 2                                ds.                (36)
+                                  j≥1                                 0    eLs + 1 ebs − 1
+
+    Tonelli justifies the identity. For each s > 0, the factor b/(ebs − 1) strictly decreases in
+b: its derivative numerator is ebs − 1 − bsebs < 0. Thus H ′ (b) ≤ 0. Differentiation is locally
+dominated: pg = O(s2 ) near zero, the factor is O(s−1 ) and its b-derivative is O(1) there,
+uniformly on compact positive b intervals, and exponential decay controls infinity.
+    Define the absolutely convergent, b-independent sum
+                                                   X                      
+                                            JL =             fL (j) − f (j) .
+                                                   j≥1
+
+Subtracting (33) from (31), with (35)–(36), gives the exact identity
+
+                       FL (b) − F (b) = JL − H(b) + (1 − b/4)δU − 45 (1 − b)δD .
+
+The established differentiability of F and H therefore also gives that of FL , and
+
+                           FL′ (b) − F ′ (b) = −H ′ (b) − 14 δU + 54 δD ≥ − 41 δU .
+   Set DL (b) = FL (b) − F (b). Since DL (1) = 0, the derivative bound gives
+                                                   Z 1
+                                                              ′            1−b
+                                  DL (b) = −                 DL (u) du ≤       δU .
+                                                     b                      4
+Thus the lower bound on the derivative gives the required upper bound on the function. Using
+L ≥ 2, we obtain
+
+                                                   1−b                1−b
+  FL (b) ≤ F (b) + 14 (1 − b)δU ≤ F (b) +                 2
+                                                            ≤ F (b) +                     (0 < b ≤ 1, L ≥ 2). (37)
+                                                 2(L + 1)              18
+
+One endpoint controls the interval. It remains to prove the strict bound for F . Set
+β = 7/10. For t ≥ 1, f (t) ≤ A∞ (t) ≤ t−3 ; for every t > 0, g(t) ≤ B∞ (t) ≤ t−3 . Since
+                                                     Z ∞
+                                            j −3 ≤             x−3 dx = 1/128,
+                                    X
+
+                                    j>8                  8
+
+   we have
+
+                 8
+                 X                            1 + β −2 9 3    1794985965991645696553
+  F (β) ≤ E :=       [f (j) + βg(jβ)] +               − + β=−                         . (38)
+                 j=1
+                                                128    4 2    84600393758389463834880
+
+                                                              10
+    In particular,
+
+                            1−β          76995880670364259861
+                        E+        =−                              < 0.                   (39)
+                              18       16920078751677892766976
+    Both values follow by substituting the rational functions (28) into the eight-term sum in
+(38). Thus (39) is an exact rational inequality.
+    For β ≤ b < 1, set η = (1 − b)/(1 − β) > 0. Then b = ηβ + (1 − η)1. Convexity and
+F (1) = 0 give
+
+                                             1−β       1−b
+                               F (b) ≤ ηF (β) < −η =−       .                      (40)
+                                              18        18
+   Equations (37), (40) imply FL (b) < 0, contradicting (31). In view of (26), the only
+possibility is
+
+                                                   b = 1.                                      (41)
+
+
+8    Equality and regularity
+At b = 1, the first equality of (19) is
+
+                                            LA + RB = U (1).                                   (42)
+   Both sources now have initial distance at least 1. Lemma 1 applied to the positive Laplace
+kernels A, B, with tangent extensions if needed, gives
+                                         X                         X
+                                LA ≤           A(j),        RB ≤         B(j).
+                                         j≥1                       j≥1
+
+    Their bounds sum to U (1), since A + B = U (t) − U (t + 1). Therefore both inequalities are
+equalities.
+    To identify the equality case, we write the loss in quadrature as a sum of nonnegative
+local deficits. On either half-line, list its distances increasingly as t1 < t2 < · · ·, and let K
+be its kernel, A or B. The list exists because the base source is finite and periodic. Define
+s1 = t1 ≥ 1, si = ti − ti−1 for i ≥ 2, and let VK , RK be the sums of Lemma 1 formed from the
+original Laplace kernel K. All sampled arguments in the deficit calculation below are at least
+1, so the tangent extension used to apply the lemma changes none of these values. All si are
+bounded above and bounded below away from zero. Exclusion gives
+
+                                            qi ≤ min(si , si+1 ).
+    For each i ≥ 1, define nonnegative transition and mass deficits
+
+                     Ti = VK (ti , si ) − min(si , si+1 )K(ti ) − VK (ti+1 , si+1 ),
+                                     Mi = [min(si , si+1 ) − qi ]K(ti ).
+    Equation (8) gives Ti ≥ 0, and Mi ≥ 0. The boundary deficit is
+
+                                    B0 = RK (0, 1) − RK (0, s1 ) ≥ 0.
+    For every m ≥ 1, telescoping gives the exact identity
+                              m
+                              X                        m
+                                                       X
+                RK (0, 1) −         qi K(ti ) = B0 +         (Ti + Mi ) + VK (tm+1 , sm+1 ).   (43)
+                              i=1                      i=1
+
+
+                                                       11
+    The terminal term tends to zero. For example K(t) = O(t−3 ) and si ∈ [σ, H] imply
+
+                                                         (ti + jσ)−3 −→ 0.
+                                                     X
+                                VK (ti , si ) ≤ HC
+                                                     j≥0
+
+     Equality in quadrature makes the left side of (43) tend to zero. Every term on its right
+is nonnegative. In particular, B0 is bounded above by that left side for every m, so B0 = 0.
+For any fixed i, take m ≥ i; then Ti and Mi are each bounded above by the same quantity.
+Letting m → ∞ gives Ti = Mi = 0. This applies to each fixed index, and therefore to every
+gap and mass in the ray.
+     The positive Laplace densities wpA , wpB and (11) imply strict decrease of RK (0, s). Hence
+B0 = 0 forces s1 = 1. In the proof of (8), if si+1 > si , its deficit is RK (ti , si ) − RK (ti , si+1 ) > 0;
+if si+1 < si , it is VK (ti , si ) − VK (ti , si+1 ) > 0. Thus Ti = 0 forces si+1 = si . Inductively every
+gap is 1. Finally K(ti ) > 0, so Mi = 0 forces qi = 1.
+     Applied to both sides of (42), the exterior atoms are exactly the negative integers and
+2, 3, . . ., each of mass 1. Together with the anchors 0 and 1, the full lift is exactly the unit-mass
+integer lattice.
+
+
+9     Completion of the proof
+The anchor image at L is an occupied lattice point, so L is an integer. The half-open interval
+[0, L) contains exactly L lattice atoms, but it also contains exactly the n distinct physical
+atoms. Hence L = n. The count uses the given period L, whether or not it is primitive.
+                                       P
+    All qi = 1, so all pi = a, and i pi = 1 gives a = 1/n. Every angular gap equals
+δ = 2π/L = 2π/n. Restoring M, R, O proves the theorem’s forward implication.
+    Conversely, at the vertices of a regular n-gon with equal mass m > 0, tangential forces
+cancel in offset pairs j, n − j, and the radial row is constant by cyclic symmetry. The center
+of mass is the circle center, because the sum of the n-th roots of unity is zero. The inward
+coefficient is
+
+                                              Gm n−1
+                                                  X      πj
+                                         λ=     3
+                                                     csc    > 0.
+                                              4R j=1     n
+
+    This proves the converse directly. For n = 2, centering says m1 u1 = −m2 u2 , whose norms
+give m1 = m2 and then u2 = −u1 . The antipodal pair has λ = Gm/(4R3 ). For n = 1, its sole
+point is its center of mass and cannot lie at positive distance from it.
+    On a fixed circle, for a fixed total mass and oriented cyclic label order, the configuration is
+therefore unique modulo rotations of that circle.
+
+
+A      The periodization integral
+The only special-function evaluation in (14) is
+
+                                          xβ−1
+                                    Z ∞
+                                                       π
+                           I(β) =              dx =        ,        0 < β < 1.
+                                     0    1+x       sin πβ
+    We evaluate it by a keyhole contour. Take the branch z β−1 = exp((β − 1)(log |z| + i arg z)),
+0 < arg z < 2π, with a slit on the positive real axis. Integrate z β−1 /(1 + z) on the positively
+oriented keyhole contour of radii ε < 1 < R. The upper ray contributes the truncated real
+integral, and the lower ray, traversed backwards, contributes −e2πiβ times it. The small circle
+is O(εβ ), the large circle O(Rβ−1 ), both tending to zero. The sole pole is at −1, with residue
+eiπ(β−1) . Therefore
+
+                                                     12
+                                  (1 − e2πiβ )I(β) = 2πieiπ(β−1) .
+   Using 1 − e2πiβ = −2ieiπβ sin πβ gives the stated value. This scalar evaluation completes
+the derivation of (14).
+
+
+B     A conserved interaction across cuts
+The two balance identities in Section 4 arise from adjacent bodies. A conserved quantity also
+expresses the compatibility of the entire periodic configuration. We record it here to clarify
+the relation between local balance and the exterior distributions used in the proof.
+    Enumerate the lifted points increasingly as (xj )j∈Z , with masses qj . With U = −k ′ as in
+(12), define the interaction across the cut after xℓ by
+                                             X
+                                   Πℓ =            qj qk U (xk − xj ).
+                                           j≤ℓ<k
+
+The lift has a minimum gap σ > 0 and a maximum mass Q < ∞. For each index difference
+r ≥ 1, exactly r pairs cross the cut, and their distances are at least rσ. The bound U (t) ≤ L/t3
+therefore gives
+                                 0 < Πℓ ≤ Q2 Lσ −3      r−2 < ∞.
+                                                     X
+
+                                                           r≥1
+
+Moving the cut past xℓ+1 removes its interactions with points on the left and adds its
+interactions with points on the right. Absolute convergence justifies this subtraction, yielding
+                                              X
+                       Πℓ+1 − Πℓ = qℓ+1                qk U (xk − xℓ+1 )
+                                               k>ℓ+1
+                                                    X                         
+                                               −           qj U (xℓ+1 − xj ) = 0.
+                                                   j<ℓ+1
+
+The last equality is the lifted tangential balance. Thus Πℓ is independent of the cut.
+   For the selected anchors 0 and 1, define the exterior exponential sums
+
+                                                                       qx e−s(x−1) .
+                                  X                              X
+                         X(s) =         qx esx ,     Y (s) =
+                                  x<0                            x>1
+
+Tonelli’s theorem factors the interaction across the gap as
+                           Z ∞
+                      Π=         s tanh(Ls/2)e−s (1 + X(s))(b + Y (s)) ds.
+                            0
+
+The separated-point inequality applied to the exponential kernel gives X(s) ≤ (es − 1)−1
+and Y (s) ≤ b(ebs − 1)−1 . These bounds and the conserved interaction concern the same two
+exterior distributions. In particular, balance couples the two sides even when each is bounded
+separately. The main proof uses the linear identities (19) to obtain the stronger conclusion
+that both quadrature bounds are saturated.
+
+
+
+
+                                                    13
+References
+[1] A. Albouy, H. E. Cabral and A. A. Santos, Some problems on the classical n-body problem,
+    Celestial Mechanics and Dynamical Astronomy 113 (2012), 369–375. doi:10.1007/s10569-
+    012-9431-1.
+
+[2] J. M. Cors, G. R. Hall and G. E. Roberts, Uniqueness results for co-circular
+    central configurations for power-law potentials, Physica D 280–281 (2014), 44–47.
+    doi:10.1016/j.physd.2014.05.003.
+
+[3] M. Hampton, Splendid isolation: local uniqueness of the centered co-circular relative
+    equilibria in the N -body problem, Celestial Mechanics and Dynamical Astronomy 124
+    (2016), 145–153. doi:10.1007/s10569-015-9656-x.
+
+[4] Z. Wang, On the centered co-circular central configurations for the n-body problem, Journal
+    of Differential Equations 361 (2023), 376–390. doi:10.1016/j.jde.2023.02.066.
+
+[5] Z. Tang and S. Zhu, Perturbing masses: A study of centered co-circular cen-
+    tral configurations in power-law n-body problems, Physica D 461 (2024), 134115.
+    doi:10.1016/j.physd.2024.134115.
+
+
+
+
+                                              14
+

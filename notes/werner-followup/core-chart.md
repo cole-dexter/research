@@ -6,6 +6,8 @@ Let $q_t(C)=\langle C,R_t^{\otimes4} C\rangle_{\mathrm{HS}}$ on matrices on $(\m
 
 **Theorem.** There exists $\epsilon>0$ such that for every $0<t<\epsilon$, the minimum of $q_t(C)/\|C\|_2^2$ is $g(t)$. Its minimizers are precisely nonzero scalar multiples of $P\otimes p_1\otimes p_2\otimes p_3$ up to site permutation, with $P$ a rank-two orthogonal projection on one qutrit and each $p_i$ a one-dimensional orthogonal projection. For every fixed $0<t<1/2$, these same matrices are strict local minimizers modulo this family. The compactness argument gives a qualitative global interval. The explicit radii below apply to neighborhoods of product cores.
 
+At $t=1/2$ the normal Hessian and a positive neighborhood at the aligned product zero for arbitrary copy count were already treated in the public November 26 R004 calculation. The parameter-dependent local bound and the subendpoint interval are separate questions. [R004](https://github.com/doubleMcyber/open-results/blob/17dea9b2506eb7b7e8a716549837a172c9332521/results/R004-werner-hessian-equality/RESULT.md) Xinchen Yang also gives a rational Hessian certificate and a nonnegative neighborhood at the four-qutrit aligned product zero and its local-unitary orbit. [Yang’s four-copy certificate](https://github.com/SEKIRO-RANCE/burnside-werner-research/blob/a6473c5c624cd4b71dfc27dd0f2c6aa8b9b273ae/werner-finite-copy/paper/local_positivity.tex#L9-L25)
+
 ## First-order equality
 
 Write $F(C)=5\|C\|_2^2-\sum_i\|\operatorname{Tr}_i C\|_2^2$. Mishra and Senthilkumar prove $\sum_i\|\operatorname{Tr}_i C\|_2^2\le3\|C\|_2^2+\|C\|_1^2$ and exhibit the displayed product cores as sharp. Equality in their bound forces a particularly simple factorization. [Theorem 1 and the proof of the block lemma, Steps 2–3](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/first-order-bound/paper/main.tex)
@@ -82,3 +84,5 @@ The standard-library radius checker upper-bounds $u$ by squared rational compari
 [Radius checker](../../checks/four-copy-werner/core-chart/core_radius.py) · [Hessian checker](../../checks/four-copy-werner/core-chart/full_chart_check.py) · [Replay instructions](../../checks/four-copy-werner/core-chart/README.md)
 
 A separate argument using the active-site unitary group gives a normalized radius $31/1000$ uniformly through $t=1/2$ and classifies equality in that neighborhood. [Uniform bound and equality cases](uniform-core-neighborhood.md)
+
+Counting blocks in Mishra and Senthilkumar’s Proposition 17 gives the exact physical nullity at a one-site projector times a three-site dyad. The Dicke pair has 42 additional null directions. [Proposition 17](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L628-L639) · [Spectator dimension count and replay](spectator-nullity.md)

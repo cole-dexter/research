@@ -1,0 +1,21 @@
+regular n-gon residual: 6.202549703896904e-16
+n = 8 trials 80  converged to residual < 1e-7: 55  of which regular: 55
+  smallest residuals of non-regular local minima: [('2.12e-01', 0.0), ('2.12e-01', 0.0), ('2.12e-01', 0.0), ('2.12e-01', 0.0), ('2.13e-01', 0.0), ('2.13e-01', 0.0)]
+regular n-gon residual: 6.656724979067714e-16
+n = 9 trials 80  converged to residual < 1e-7: 59  of which regular: 59
+  smallest residuals of non-regular local minima: [('2.15e-01', 0.0), ('2.20e-01', 0.0), ('2.20e-01', 0.0), ('2.20e-01', 0.0), ('2.25e-01', 0.0), ('2.25e-01', 0.0)]
+regular n-gon residual: 3.76827708587136e-16
+n = 10 trials 80  converged to residual < 1e-7: 62  of which regular: 62
+  smallest residuals of non-regular local minima: [('2.17e-01', 0.0), ('2.25e-01', 0.0), ('2.25e-01', 0.0), ('2.29e-01', 0.0), ('2.29e-01', 0.0), ('2.29e-01', 0.0)]
+regular n-gon residual: 1.0904730682008313e-15
+n = 12 trials 80  converged to residual < 1e-7: 51  of which regular: 51
+  smallest residuals of non-regular local minima: [('2.20e-01', 0.0), ('2.26e-01', 0.0), ('2.34e-01', 0.0), ('2.34e-01', 0.0), ('2.34e-01', 0.0), ('2.35e-01', 0.0)]
+regular n-gon residual: 1.388502911126669e-15
+n = 14 trials 80  converged to residual < 1e-7: 48  of which regular: 48
+  smallest residuals of non-regular local minima: [('2.23e-01', 0.0), ('2.23e-01', 0.0), ('2.40e-01', 0.0), ('2.41e-01', 0.0), ('2.41e-01', 0.0), ('2.41e-01', 0.0)]
+regular n-gon residual: 9.988987757861365e-16
+n = 16 trials 80  converged to residual < 1e-7: 42  of which regular: 42
+  smallest residuals of non-regular local minima: [('2.42e-01', 0.0), ('2.42e-01', 0.0), ('2.42e-01', 0.0), ('2.42e-01', 0.0), ('2.42e-01', 0.0), ('2.42e-01', 0.0)]
+regular n-gon residual: 1.6906012752088175e-15
+n = 20 trials 80  converged to residual < 1e-7: 13  of which regular: 13
+  smallest residuals of non-regular local minima: [('9.16e-04', 0.313), ('1.53e-03', 0.312), ('2.87e-03', 0.312), ('3.11e-03', 0.31), ('3.26e-03', 0.312), ('4.00e-03', 0.311)]

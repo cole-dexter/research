@@ -14,6 +14,8 @@ Already $J-Q\succeq0$, $Q^{\Gamma_{12}}\succeq0$ and the kernel equation are inc
 This obstruction concerns the stated local maps and certificate conditions.
 Four-copy qutrit Werner distillability remains open.
 
+**Earlier results.** Eriksson (November 27, 2026, Theorem 2) and Pullagurla (November 28, 2026, Theorem 7) had already reported infeasibility of the full covariant Faisal certificate in dimensions three through seven. The physical conclusion for this method at dimension three therefore has prior art. The calculation below supplies a short dimension-three certificate which already gives a contradiction after omitting the condition $J+Q\succeq0$. [Eriksson’s preprint](https://airr.science/papers/ARR-2026-4XN56W0P2096RRQG/) · [Pullagurla’s theorem and archive](https://doi.org/10.5281/zenodo.24610109)
+
 **Reduction.** The output is $(3ac+ae-bc)I-beF$, so $be>0$.
 Set $h=a/b$, $k=c/e$, $r=1/t=3hk+h-k$. Positivity of the local Choi
 matrices gives $a\ge|b|$, $c\ge0$, $c+3e\ge0$. If $b,e<0$, then $h\le-1$

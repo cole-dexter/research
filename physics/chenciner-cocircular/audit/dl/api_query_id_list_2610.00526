@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:arxiv="http://arxiv.org/schemas/atom"
+      xmlns:mathlake="https://mathlake.org/schemas/atom">
+  <title>Hexagon Query: search_query=&amp;id_list=2610.00526&amp;start=0&amp;max_results=10</title>
+  <id>https://hexagonmath.org/api/query?search_query=&amp;id_list=2610.00526&amp;start=0&amp;max_results=10</id>
+  <link href="https://hexagonmath.org/api/query?search_query=&amp;id_list=2610.00526&amp;start=0&amp;max_results=10" rel="self" type="application/atom+xml" />
+  <updated>2026-10-24T06:25:55.000Z</updated>
+  <author><name>Hexagon</name></author>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>1</opensearch:itemsPerPage>
+  <entry>
+    <title>Rigidity of Newtonian Centered Co-Circular Central Configurations</title>
+    <id>https://hexagonmath.org/abs/2610.00526v1</id>
+    <published>2026-10-24T06:25:55.000Z</published>
+    <updated>2026-10-24T06:25:55.000Z</updated>
+    <summary>We prove that a Newtonian central configuration of finitely many positive masses on a circle whose center is the center of mass must be a regular polygon with equal masses. The proof selects an extremal mass–gap pair and lifts the circle to a periodic configuration on the line. A positive integral representation of the circular kernel converts the force equations into sharp weighted quadrature bounds. A scalar convexity estimate forces equality at the selected pair, and the equality conditions determine every mass and gap. The argument applies to every finite number of bodies and includes all analytic and rational estimates needed for the conclusion.</summary>
+    <author><name>Chih-Yao Wu</name><mathlake:orcid>0009-0003-7628-0598</mathlake:orcid><mathlake:contributorType>person</mathlake:contributorType></author>
+    <link href="https://hexagonmath.org/abs/2610.00526v1" rel="alternate" type="text/html" />
+    <link href="https://hexagonmath.org/pdf/2610.00526v1" rel="related" type="application/pdf" title="pdf" />
+    <link href="https://hexagonmath.org/src/2610.00526v1" rel="related" title="source" />
+    <arxiv:primary_category term="math.DS" />
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom" />
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom" />
+    <mathlake:identifier>hexagon:2610.00526v1</mathlake:identifier>
+    <mathlake:authorshipMode>no-human-author-claimed</mathlake:authorshipMode>
+    <mathlake:license>CC BY 4.0</mathlake:license>
+    <mathlake:status>published</mathlake:status>
+    <mathlake:tool provider="OpenAI" name="Codex" />
+    <mathlake:tool provider="OpenAI" name="ChatGPT" />
+  </entry>
+</feed>

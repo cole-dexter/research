@@ -70,6 +70,8 @@ Indeed $d(0)=1$ and $(d(t)-m(t))/t=(1-2t)(1-t)^2\ge(1-2s)(1-s)^2>0$. The functio
 
 Every mixture with $\lambda>0$ is entangled across the merged cut. Alice can project out her computational vector in $\eta$, annihilating that component. On $\rho$ the local filter succeeds with probability $653806721/662660784$. The conditional state has expectation $-175320115841/32690336050000$ against $L_2(47/100)$, which is nonnegative on merged separable states by the identity above. The verifier obtains these two fractions by expanding the projection $I-Q_1\otimes Q_2$, where $Q_1,Q_2$ fix Alice's replica labels to $(0,1),(0,0)$ at the respective sites.
 
+Arbitrary local filters give a larger family of tests. For subthreshold determinants with a common strictly positive physical margin, the endpoint determinant remains outside their closed cone, even after adding all positive semidefinite operators. [Filtered cone and explicit separator](filtered-cone.md)
+
 ## A separate PPT obstruction for two occupied syndrome blocks
 
 On a collective Weyl line of offset $a$, let $M_{a,b}$ be the three residual observables on $\mathbb C^{27}\otimes\mathbb C^{27}$, $D=\sum_b M_{a,b}/3$ and $K=\sum_b\omega^bM_{a,b}/3$. Two occupied syndrome blocks carrying rank-one residuals $x_0y_0^*,x_1y_1^*$ give a product test with local flags $(x_0,x_1),(\bar y_0,\bar y_1)$. Its operator is $\left(\begin{smallmatrix}D&K\\K^*&D\end{smallmatrix}\right)$ on flags $00,11$ and zero on the other two flags, by Fourier inversion. [Collective coordinates and observables](../weyl-dual.md) · [Three-charge line](../charge-pairs.md)
