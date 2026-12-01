@@ -42,6 +42,12 @@ chk('bent log all_ok', allok is True and len(cells) == 67 and all(d['ok'] for d 
 ys = [(Q_(*map(int, d['y'][0].split('/'))), Q_(*map(int, d['y'][1].split('/')))) for d in cells]
 chk('bent cells tile [89/250, 513/500] exactly (shared rational end points)',
     ys[0][0] == Q_(89, 250) and ys[-1][1] == Q_(513, 500) and all(ys[i][1] == ys[i + 1][0] for i in range(66)))
+# endpoint decay q = wR sin(th_end) - a0 cos(th_end) > 0 for bent paths (th_end = pi/4 + 0.3 or 0.4) and C-I (3pi/8)
+wRmin = A(Q_(89, 250)) * c['Om'] * arb(110).sqrt()
+qs = [wRmin * (arb.pi() / 4 + A(d)).sin() - c['a0'] * (arb.pi() / 4 + A(d)).cos() for d in (0.3, 0.4)]
+qs.append(A(Q_(513, 500)) * c['Om'] * arb(110).sqrt() * (3 * arb.pi() / 8).sin() - c['a0'] * (3 * arb.pi() / 8).cos())
+chk('endpoint decay q_+- > 0 on bent paths and C-I ray (smallest wR = %s kappa_-)' % (wRmin / c['km']).str(6),
+    all(bool(q > 0) for q in qs))
 # mode C
 ymin = {}
 for side, n in (('L', 49), ('R', 29)):

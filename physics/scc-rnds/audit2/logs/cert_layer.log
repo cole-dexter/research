@@ -1,4 +1,4 @@
-sup |V1| on [r+,rc] <= [0.00118874568943 +/- 2.84e-15]  (paper: 0.00118874)
-{'side': 'L', 'rho_max': 1/5000, 'w_min_over_km': 2, 'Zs': 2.5, 'T': 4.5, 'Zt': -6.0, 'n_rho': 4, 'n_b': 2, 'nbox': 212, 'nfail': 0, 'worst_lower': 0.01656233203095493, 'outer_worst_lower': 9.45128206926858, 'reach': 0.0024364987921406947, 'inD': True, 'q_lower_over_km': 1.8654265994242578, 'ok': True}
-{'side': 'R', 'rho_max': 1/500, 'w_min_over_km': 5, 'Zs': 3.5, 'T': 6.0, 'Zt': -6.0, 'n_rho': 8, 'n_b': 4, 'nbox': 662, 'nfail': 0, 'worst_lower': 0.0063472555126323086, 'outer_worst_lower': 30.952748373142622, 'reach': 0.06623090391738463, 'inD': True, 'q_lower_over_km': 4.819849858460882, 'ok': True}
+sup |V1| on [r+,rc] <= [0.00118874560940 +/- 2.70e-15]  (paper: 0.00118874)
+{'side': 'L', 'rho_max': 1/5000, 'w_min_over_km': 2, 'Zs': 2.5, 'T': 4.5, 'Zt': -6.0, 'n_rho': 4, 'n_b': 2, 'nbox': 212, 'nfail': 0, 'worst_lower': 0.016566560723837984, 'outer_worst_lower': 9.451184267628324, 'reach': 0.0024364987921406947, 'inD': True, 'q_lower_over_km': 1.8654265994242578, 'ok': True}
+{'side': 'R', 'rho_max': 1/500, 'w_min_over_km': 5, 'Zs': 3.5, 'T': 6.0, 'Zt': -6.0, 'n_rho': 8, 'n_b': 4, 'nbox': 662, 'nfail': 0, 'worst_lower': 0.006363634635882688, 'outer_worst_lower': 30.94984600279232, 'reach': 0.06623090391738463, 'inD': True, 'q_lower_over_km': 4.819849858460882, 'ok': True}
 ALL OK secs 0.1
