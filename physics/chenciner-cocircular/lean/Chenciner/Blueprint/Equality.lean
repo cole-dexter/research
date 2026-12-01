@@ -84,7 +84,7 @@ theorem NormCfg.core :
   c.lattice_of_expSum_eq fun _ hs => c.expSum_eq c.b_eq_one hs
 
 /-- **Main theorem**, assembled from the blueprint lemmas (which still contain `sorry`). -/
-theorem mainTheorem : MainTheorem := by
+theorem mainTheorem_skeleton : MainTheorem := by
   intro n z m lam h
   rcases Nat.lt_or_ge n 3 with hn | hn
   · exact main_small (by omega) h

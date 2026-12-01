@@ -1,5 +1,10 @@
 # Blueprint: rigidity of Newtonian centred co-circular central configurations
 
+> **Update (1 Dec 2026): the formalisation is complete.** Every item below is now proved
+> sorry-free in the root library (`Chenciner.mainTheorem`, `Chenciner/Main.lean`); the status
+> columns P/D/S in this document describe the state when the blueprint was written and are kept
+> for the record. See `README.md` and `AUDIT.md`.
+
 **Theorem being formalised** (hexagon:2610.00526, C.-Y. Wu, "Rigidity of Newtonian Centered
 Co-Circular Central Configurations", 24 Oct 2026, machine-written). In the planar Newtonian
 n-body problem, a central configuration of positive masses lying on a circle centred at the centre
