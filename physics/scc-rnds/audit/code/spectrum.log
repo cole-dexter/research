@@ -1,0 +1,103 @@
+l=0
+   cand -0.000000 +0.000000i   refined +0.000000000000 -0.000000000000i
+   cand +0.000000 -0.899651i   refined +0.000000000000 -0.899650970636i
+   cand -0.000000 -1.811923i   refined +0.000000000000 -1.811922224600i
+   cand +0.000000 -2.747215i   refined +0.000000000000 -2.747316222655i
+l=1
+   cand +0.000000 -2.451165i   refined +0.000000000000 -2.451165488462i
+   cand +12.476781 -2.565988i   refined +12.476781393573 -2.565987631145i
+l=2
+   cand +0.000000 +32.344731i   refined Newton failed
+   cand +5.182319 +32.267309i   refined Newton failed
+   cand +10.436751 +32.061444i   refined Newton failed
+   cand +15.798231 +31.782827i   refined Newton failed
+   cand +21.266551 +31.482358i   refined Newton failed
+   cand +26.824198 +31.193254i   refined Newton failed
+   cand +32.448060 +30.918821i   refined Newton failed
+   cand +38.410128 +30.463523i   refined Newton failed
+   cand +21.823418 -2.546021i   refined +21.823417556394 -2.546020534109i
+l=3
+   cand +18.416700 +33.690924i   refined Newton failed
+   cand +23.847908 +33.483333i   refined Newton failed
+   cand +30.936624 -2.541183i   refined +30.936623541021 -2.541183254774i
+l=4
+   cand +39.976822 -2.539268i   refined +39.976821661983 -2.539267534160i
+l=5
+   cand +26.858229 +36.455187i   refined Newton failed
+   cand +32.047550 +35.872138i   refined Newton failed
+   cand +37.322494 +35.242268i   refined Newton failed
+   cand +42.640941 +34.394943i   refined Newton failed
+   cand +104.164006 +9.064332i   refined Newton failed
+   cand +48.984484 -2.538277i   refined Newton failed
+l=6
+   cand +0.000000 +41.102698i   refined Newton failed
+   cand +4.785576 +40.994250i   refined Newton failed
+   cand +9.627143 +40.693265i   refined Newton failed
+   cand +14.551796 +40.252365i   refined Newton failed
+   cand +19.559689 +39.718995i   refined Newton failed
+   cand +24.641547 +39.121777i   refined Newton failed
+   cand +29.791693 +38.472883i   refined Newton failed
+   cand +35.014574 +37.776891i   refined Newton failed
+   cand +40.335455 +37.035114i   refined Newton failed
+   cand +48.248251 +36.772256i   refined Newton failed
+   cand +57.975788 -2.540378i   refined Newton failed
+l=7
+   cand +46.006379 +39.343842i   refined Newton failed
+   cand +66.990187 -2.459307i   refined Newton failed
+l=8
+   cand +0.000000 +46.237070i   refined Newton failed
+   cand +4.421156 +46.180727i   refined Newton failed
+   cand +8.834086 +45.971505i   refined Newton failed
+   cand +13.317121 +45.585753i   refined Newton failed
+   cand +17.928497 +45.089779i   refined Newton failed
+   cand +22.654946 +44.541345i   refined Newton failed
+   cand +27.482804 +43.959978i   refined Newton failed
+   cand +32.414207 +43.374350i   refined Newton failed
+   cand +37.427488 +42.841027i   refined Newton failed
+   cand +42.414140 +42.412807i   refined Newton failed
+   cand +47.163537 +41.852199i   refined Newton failed
+   cand +52.126025 +39.850214i   refined Newton failed
+   cand +74.851377 -2.026982i   refined Newton failed
+l=9
+   cand -0.000000 +48.650126i   refined Newton failed
+   cand +4.245506 +48.510862i   refined Newton failed
+   cand +8.639353 +48.189525i   refined Newton failed
+   cand +13.171979 +47.820559i   refined Newton failed
+   cand +17.762387 +47.459782i   refined Newton failed
+   cand +22.324203 +47.079907i   refined Newton failed
+   cand +26.841163 +46.580044i   refined Newton failed
+   cand +31.408144 +45.905205i   refined Newton failed
+   cand +36.101588 +45.105290i   refined Newton failed
+   cand +40.934286 +44.239821i   refined Newton failed
+   cand +45.895397 +43.350650i   refined Newton failed
+   cand +50.907254 +42.356224i   refined Newton failed
+l=10
+   cand +15.376912 +50.028880i   refined Newton failed
+   cand +19.971958 +49.603353i   refined Newton failed
+   cand +24.605022 +49.131028i   refined Newton failed
+   cand +29.264864 +48.618544i   refined Newton failed
+   cand +33.929892 +48.045530i   refined Newton failed
+   cand +38.619332 +47.370619i   refined Newton failed
+   cand +43.387801 +46.601571i   refined Newton failed
+   cand +52.241349 +45.770071i   refined Newton failed
+   cand +48.257786 +45.704814i   refined Newton failed
+   cand +94.948721 -0.720054i   refined Newton failed
+l=11
+   cand +6.473140 +54.426875i   refined Newton failed
+   cand +11.166215 +53.907974i   refined Newton failed
+   cand +15.954124 +53.425865i   refined Newton failed
+   cand +20.756165 +52.966360i   refined Newton failed
+   cand +25.525933 +52.507851i   refined Newton failed
+   cand +30.232712 +51.998848i   refined Newton failed
+   cand +34.914379 +51.364796i   refined Newton failed
+   cand +39.677767 +50.608902i   refined Newton failed
+   cand +44.596846 +49.875027i   refined Newton failed
+   cand +48.913138 +48.565861i   refined Newton failed
+l=12
+   cand +24.682082 +54.277760i   refined Newton failed
+   cand +29.586540 +53.745306i   refined Newton failed
+   cand +34.528058 +53.309387i   refined Newton failed
+   cand +39.417063 +53.053927i   refined Newton failed
+   cand +43.948953 +53.032283i   refined Newton failed
+   cand +47.504419 +51.310882i   refined Newton failed
+   cand +111.186857 +0.038776i   refined Newton failed

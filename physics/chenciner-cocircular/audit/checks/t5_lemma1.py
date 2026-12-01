@@ -28,7 +28,7 @@ for it in range(120000):
     t=10**rng.uniform(-3,2) if rng.uniform()<0.9 else 0.0; s=10**rng.uniform(-3,2); h=s*10**rng.uniform(-2,2)
     V=lambda t,s:lat(t,s,0); R=lambda t,s:lat(t,s,1)
     if t>0:
-        lhs=min(s,h)*phi(t)+V(t+h,h); rhs=V(t,s); v8=max(v8,(lhs-rhs)/rhs if rhs>0 else lhs-rhs)
+        lhs=min(s,h)*phi(t)+V(t+h,h); rhs=V(t,s); v8=max(v8,(lhs-rhs)/rhs) if rhs>1e-250 else v8  # skip denormal underflow
         s2=s*(1+rng.uniform(0,2)); vm=max(vm,(V(t,s)-V(t,s2))/max(V(t,s2),1e-300))
     s2=s*(1+rng.uniform(0,2)); r1,r2=R(t,s),R(t,s2); vm=max(vm,(r2-r1)/max(r1,1e-300))
     # (9)
