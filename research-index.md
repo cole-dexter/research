@@ -116,7 +116,7 @@ Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed
 
 ### Four-copy distillability of the qutrit Werner state
 
-The endpoint asks whether any Schmidt-rank-two vector has negative expectation on the fourfold tensor power of the partially transposed state. A technical note gives a finite, reproducible exclusion for a family of qutrit stabilizer codes. The general witness can use an arbitrary two-dimensional subspace in each laboratory. [Investigation and certificate](notes/four-copy-werner.md)
+The endpoint asks whether any Schmidt-rank-two vector has negative expectation on the fourfold tensor power of the partially transposed state. A written theorem rules out all tests using at most four product-basis words on one side, for any copy count. The technical notes also prove nonnegativity for every weight-three Pauli eigenspace on Alice with unrestricted Bob, and certify a complex projective line of support matrices with an explicit perturbation radius. Two of the three parity sectors for a weight-four check are also settled. The general witness can use an arbitrary two-dimensional subspace in each laboratory. [Investigation and certificate](notes/four-copy-werner.md)
 
 ### Support of four maximally entangled six-level systems
 
