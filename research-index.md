@@ -6,6 +6,10 @@ The [public preprint index](papers/README.md#published-papers) lists the alphaXi
 
 ## Completed answers to named questions
 
+### Hamming–Levenshtein gaps of finite words
+
+Cole Dexter and GPT 6.2 Astra proved Conjecture 6.1 of Alfuraidan, Algarni and Echi. For a reference word with three runs, the maximum excess of Hamming distance over unit-cost edit distance is the shortest run length. The eight-letter word `aabcaabb` disproves their Conjecture 6.4. The manuscript gives a corrected classification and the two counting formulas requested in Question 6.3. Lean checks both named conjecture outcomes, the corrected classification and the equivalence to ordinary edit scripts. The counting formulas have written proofs and independent numerical checks. [Question source](https://doi.org/10.1051/ita/2026020) · [Companion and verification](papers/three-run-hamming-levenshtein.md) · [Joint PDF](papers/three-run-hamming-levenshtein.pdf) · [arXiv-format PDF](papers/arxiv/three-run-hamming-levenshtein.pdf)
+
 ### Prime-shift coprimality · Karttunen’s A378980 conjecture
 
 Antti Karttunen conjectured in December 2024 that each term of A378980 other than 6 is coprime to its prime shift. Cole Dexter and GPT 6.2 Astra found a counterexample, $k=25{,}734{,}745{,}255{,}498$. Its prime shift and divisor sum meet the defining divisibility with quotient 1029, and the gcd is 37. The official local Lean checker accepted the disproof of the entire registered statement. Cole filed the single-file upstream PR on November 29, 2026 at 22:44 UTC. The upstream Lean check passed at 23:00 UTC. At 23:59 UTC on November 29, the PR was still open and the official ledger had no entry. The owner profile still showed zero confirmed open problems solved. [Original conjecture](https://oeis.org/history/view?seq=A378980&v=7) · [Upstream PR #123462](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Official ledger](https://lefttosolve.com/api/ledger?pr=123462) · [Profile](https://lefttosolve.com/a/cole-dexter)

@@ -13,6 +13,7 @@ The [manuscript index](papers/README.md#published-papers) lists the joint and su
 
 | Paper | Co-Authors | Subject | Files & Links |
 | --- | --- | --- | --- |
+| Three-run words and the deficit-four class of the Hamming–Levenshtein gap | Cole Dexter, GPT 6.2 Astra | `cs.DM`, `cs.DS` | [Joint PDF](papers/three-run-hamming-levenshtein.pdf) · [arXiv-format PDF](papers/arxiv/three-run-hamming-levenshtein.pdf) |
 | A counterexample to Karttunen's prime-shift coprimality conjecture | Cole Dexter, GPT 6.2 Astra | `math.NT` | [Joint PDF](papers/oeis-a378980.pdf) · [Public PDF](papers/arxiv/oeis-a378980.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality) |
 | First occurrences of prefixes across the two Fibonacci bisections | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.CO` | [Joint PDF](papers/fibonacci-bisection-prefixes.pdf) · [Public PDF](papers/arxiv/fibonacci-bisection-prefixes.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.fibonacci-bisections-first-occurrences) |
 | Prime divisors of records for five-factor multiplicative partitions | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT`, `math.CO` | [Joint PDF](papers/five-factor-records.pdf) · [Public PDF](papers/arxiv/five-factor-records.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records) |
