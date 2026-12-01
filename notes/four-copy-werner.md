@@ -14,6 +14,8 @@ At the endpoint, an open neighborhood of every plane with local qubit support at
 
 At $t=1/2$, a plane on either side containing any four-qutrit stabilizer state, or a local-unitary image, has nonnegative expectation for all vectors on the other side. An independent matrix calculation checks the Fourier decomposition underlying the seven stabilizer classes. [Stabilizer theorem and checks](werner-followup/stabilizer-anchors.md)
 
+Two sites can also distinguish the branches of a rank-two test, with Alice making one distinction and Bob the other. Grouping these sites proves endpoint positivity in that case. For a single common invariant subspace, a separate reduction expresses the unresolved case in terms of a rank-three three-copy matrix. Its most negative spectral states cannot yield a four-copy counterexample, and an exact certificate excludes every complex filter in a spin-equivariant family. [Mixed-party grouping](werner-followup/distinguishing-sites.md) · [Local flag problem](werner-followup/local-flag.md) · [Rank classification](werner-followup/low-rank-kernel.md)
+
 ## Endpoint and earlier results
 
 Write $|\Omega\rangle=\sum_{j=0}^2|j,j\rangle$ and $H=I-|\Omega\rangle\langle\Omega|/2$. Up to a positive normalizing scalar, $H$ is the partial transpose of the qutrit Werner state $I-F/2$, where $F$ swaps the two qutrits. The theorem concerns $H^{\otimes4}$ across the cut from Alice's four qutrits to Bob's four qutrits. Each factor is invariant under $U\otimes\overline U$ for any unitary $U$.
