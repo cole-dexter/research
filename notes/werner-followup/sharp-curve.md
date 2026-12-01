@@ -12,6 +12,8 @@ For $0<t\le487/1000$, the minimizers are precisely the local-unitary and site-pe
 
 The interval includes states with negative partial transpose, which here starts at $t>1/3$. For a normalized Werner state $\rho_t=(I-tF)/(9-3t)$ with swap $F$, the physical minimum of $(\rho_t^\Gamma)^{\otimes4}$ is $m(t)/(9-3t)^4$. Mishra and Senthilkumar give the product candidate and report numerical evidence for four copies. Tomar proves a positive lower bound farther along the parameter range. The exact value of the unrestricted minimum at $t=1/2$ is still unknown. [Mishra and Senthilkumar, support notes §8](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md#L1146-L1157) · [Tomar, four-copy certificate](https://doi.org/10.5281/zenodo.23992387) · [Previously established positivity interval](../four-copy-werner-margin.md)
 
+On 10 November 2026, Yancun Yan gave the grouped endpoint identity for every copy count. For four copies, his Corollary 4.4 shows that a fixed rank-at-most-two matrix obeys the sharp lower bound at every parameter through $1/2$ exactly when it obeys the endpoint inequality. His Theorem 6.5 identifies the product-core equality cases under nonnegativity of all grouped endpoints. Here the certificate at $t=0.49$ and the quantitative estimates near product cores prove the stated minimum and classification for every admissible four-qutrit matrix through $t=0.487$, without assuming the unrestricted four-copy endpoint. [Yan, Theorems 1.1 and 6.5 and Corollary 4.4](https://doi.org/10.5281/zenodo.24114803)
+
 ## Comparing different parameters on the same matrix
 
 For a polynomial of degree at most four, define a linear functional $L_C$ by
@@ -19,6 +21,8 @@ $$
 L_C(x^j)=\binom4j^{-1}\sum_{|J|=j}\|\operatorname{Tr}_J C\|_F^2.
 $$
 Thus $L_C(1)=1$ and $q_t(C)=L_C((1-tx)^4)$. For a partition shape $\pi$ of four write $Q_\pi(C)=L_C(\prod_{j\in\pi}(1-x^j/2))$. This averages the endpoint expectation over ways to group the sites into blocks of sizes $\pi$. Indeed, averaging any monomial of degree $k$ averages the partial traces over all subsets of size $k$ by permutation symmetry. In particular $Q_{1111}=q_{1/2}$ and $Q_4=1-|\operatorname{Tr}C|^2/2$. The last expression is nonnegative by the rank bound. The two-copy and three-copy theorems imply $Q_{22},Q_{211}\ge0$. For unequal block dimensions, embed each block in the largest local dimension by padding with zero entries. This preserves the matrix rank and the partial-trace norms. [Fraser, Huber, Pozsgay and Vona, two-copy theorem](https://arxiv.org/abs/2607.24309) · [Tomar, three-copy dimension-uniform endpoint](https://doi.org/10.5281/zenodo.23992387) · [MacCormack and Bao, three-copy sharp minimum and partition comparison](https://github.com/physical-superintelligence/oqp-batch-2026/blob/7049357c42a8fe85262da08fdc10d57b4d9e67a0/oqp02-three-copy-werner/paper/oqp02-three-copy-werner.pdf)
+
+Yan's Remark 3.3 gives the following four coefficients. It assigns one weight to each partition. Passing to our averages multiplies the weights of shapes $211$ and $22$ by six and three, respectively. His Corollary 4.4 also proves that the weights on $1111$ and $4$ simultaneously attain their largest possible values. [Yan, Remark 3.3 and Corollary 4.4](https://zenodo.org/records/24114803/files/Yan_Grouped_endpoint_forms_Werner_preprint.pdf#page=9)
 
 Expanding the polynomials gives
 $$

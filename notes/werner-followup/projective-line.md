@@ -10,6 +10,8 @@ Positivity of this 162×162 Hermitian matrix allows every complex state whose Al
 
 Tomar proves positivity in some neighborhood of every product plane U⊗χ for four copies and every local dimension, including every three-site tail χ here. Our statement certifies a specified entire complex projective line of support matrices and a uniform ball of complex directions around its direction. The membership calculation here makes no use of the three-copy endpoint theorem. The unrestricted four-copy qutrit endpoint remains open. [Tomar, Theorem 5.2](https://hexagonmath.org/2611.00466v1)
 
+Xiong's 28 November 2026 preprint certifies complex neighborhoods of planes spanned by any pair from a specified basis of 81 absolutely maximally entangled four-qutrit states. The neighborhood is measured in the operator norm of the difference of the plane projections, with radius $1/96000$. Those planes have strictly positive compression. The family here passes through $\operatorname{ran} A_0$, whose compression has a 27-dimensional kernel, and follows all complex parameter values to $\operatorname{ran}(B+E)$ for every direction perturbation in the stated ball. [Xiong, Theorems 4.3 and 4.4](https://zenodo.org/records/24627728/files/main.pdf#page=16)
+
 ## Coordinate argument
 
 Write t=σs/(1−s), σ∈{−1,1}, 0≤s≤1 and Aσ(s)=(1−s)A₀+σ s B. A positive scalar factor in A has no effect on the compression's sign. The endpoint s=1 represents ran B. The 162 logical/Bob coordinates are indexed by the logical qutrit-plane index i∈{0,1}, Bob's first qutrit j∈{0,1,2}, and his remaining triple of index w. The first 27 columns of S are (|0,0⟩+|1,1⟩)⊗|w⟩. The other 135 columns are (|0,0⟩−|1,1⟩)⊗|w⟩ and each |i,j⟩⊗|w⟩ for the four unmatched pairs. S is nonsingular and ‖S‖²=2.
