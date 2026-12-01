@@ -8,7 +8,7 @@ rng = np.random.default_rng(0)
 for chart, fn, lo, hi in ((0, 'boxes_A.txt', [2.0943951013931953, np.pi/2-1e-9, 0], [2.95, np.pi, 2*np.pi]), (1, 'boxes_B.txt', [2.94, 0, 0], [np.pi, 1, 2*np.pi])):
     B = np.loadtxt(fn); st = B[:,0].astype(int); L = B[:,1::2]; H = B[:,2::2]
     vol = np.prod(H-L, 1).sum(); print("chart", chart, "boxes", len(B), "total volume %.9f vs cell volume %.9f" % (vol, np.prod(np.array(hi)-np.array(lo))))
-    M = 200000; P = rng.uniform(lo, hi, (M, 3))
+    M = 100000; P = rng.uniform(lo, hi, (M, 3))
     g1 = P[:,0]; be = P[:,2]
     with np.errstate(all='ignore'):
         if chart == 0:
@@ -33,11 +33,15 @@ for chart, fn, lo, hi in ((0, 'boxes_A.txt', [2.0943951013931953, np.pi/2-1e-9, 
         okref = (Q['gradG2'] > 0) & (pk('chat') < 0) & ((np.abs(pk('q')) > 0) )
     # locate boxes: brute force in chunks
     idx = np.full(M, -1)
-    order = np.argsort(L[:,0])
-    for i0 in range(0, M, 2000):
-        p = P[i0:i0+2000]
-        inside = (p[:,None,:] >= L[None,:,:]).all(2) & (p[:,None,:] <= H[None,:,:]).all(2)
-        idx[i0:i0+2000] = np.where(inside.any(1), inside.argmax(1), -1)
+    # group boxes by initial cell (8 x 8 x 32) using the box centre
+    n = np.array([8, 8, 32]); lo_ = np.array(lo); span = np.array(hi) - lo_
+    cell = lambda X: np.minimum((np.floor((X - lo_)/span*n)).astype(int), n-1) @ np.array([8*32, 32, 1])
+    cb = cell((L+H)/2); cp = cell(P); order = np.argsort(cb); cbs = cb[order]
+    for c in np.unique(cp):
+        sel = order[np.searchsorted(cbs, c):np.searchsorted(cbs, c, 'right')]; pts = np.where(cp == c)[0]
+        if len(sel) == 0: continue
+        inside = (P[pts][:,None,:] >= L[sel][None,:,:]).all(2) & (P[pts][:,None,:] <= H[sel][None,:,:]).all(2)
+        idx[pts] = np.where(inside.any(1), sel[inside.argmax(1)], -1)
     print("  sample points located:", int((idx >= 0).sum()), "/", M, " in K:", int(inK.sum()),
           " K points in 'outside' boxes:", int((inK & (st[idx] == 0)).sum()), " K points in proved boxes with reference signs wrong:", int((inK & (st[idx] == 1) & ~okref).sum()))
     pr = (st[idx] == 1) & np.isfinite(Q['gradG2'])

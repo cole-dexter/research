@@ -132,10 +132,17 @@ if __name__ == '__main__':
     while n < npts:
         mode = modes[n % len(modes)]
         g1 = mpf(random.uniform(0.05, 3.1)); g2 = mpf(random.uniform(0.05, 3.1)); beta = mpf(random.uniform(0, 6.2831853))
-        if mode == 'flat': g1 = pi - mpf(10)**(-random.uniform(1, 4))
-        if mode == 'veryflat': g1 = pi - mpf(10)**(-random.uniform(4, 12))
-        if mode == 'g3pi': g2 = pi - g1 + mpf(10)**(-random.uniform(1, 8))
-        if g1+g2 <= pi or g2 <= 0 or g2 >= pi: continue
+        if mode in ('flat', 'veryflat', 'g3pi'):
+            # chart-1 style sampling (own derivation): e12 on chord e1 e2, ray through mu hits circle at e3
+            g1 = pi - mpf(10)**(-random.uniform(1, 4) if mode == 'flat' else -random.uniform(4, 12)) if mode != 'g3pi' else mpf(random.uniform(2.0, 3.1))
+            a = mpf(random.random())
+            if mode == 'g3pi': a = mpf(10)**(-random.uniform(1, 6))
+            e2 = exp(2j*g1); b = a + (1-a)*e2; mu = exp(1j*beta)/3; dd = mu - b
+            qa = abs(dd)**2; qb = dot(b, dd); qc = abs(b)**2 - 1
+            t = (sqrt(qb*qb-qa*qc)-qb)/qa; e3 = b + t*dd
+            psi = arg(e3)
+            if psi < 0: psi += 2*pi
+            g2 = psi/2 + pi - g1
         if mode == 'edge':   # push mu towards an edge of the e-triangle: some lambda tiny
             st = setup(g1, g2, beta)
             if min(st[1]) <= 0: continue
