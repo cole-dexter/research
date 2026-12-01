@@ -4,6 +4,8 @@
 
 ## Current independent research
 
+Cole Dexter and GPT 6.2 Astra proved that an absolutely maximally entangled state of four six-level systems requires at least 44 nonzero coefficients in every product basis. A 60-term construction is known. The exact minimum remains open. [Technical note and finite check](notes/ame-six-support.md)
+
 For every fixed number of identical machines, the best polynomial-time approximation factor for worst-case total completion time across arbitrarily many listed scenarios equals the number of machines, assuming P differs from NP. A single Smith order gives the guarantee. The hardness holds even for unit jobs and any fixed number of extra machines. This answers the question in Section 3 of Bosman and coauthors. The written reduction uses the hypergraph coloring theorem of Guruswami and Lee. Lean checks the separation inequality. [Manuscript and verification](papers/minmax-scenario-completion.md)
 
 For the seeded three-move family of Miklós and Post, the least period is n times the least common multiple of its distinct component periods. This answers their question after Theorem 23 and gives the asymptotic log-period with leading constant 1/4 on the scale of the square root of the maximum move times its logarithm. The primitive-triple conjecture remains open. Lean proves the interlacing step from the component periods, and the paper proves the asymptotic estimate. [Manuscript and verification](papers/seeded-subtraction-periods.md)
