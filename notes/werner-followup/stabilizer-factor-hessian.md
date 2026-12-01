@@ -61,3 +61,5 @@ python3 checks/four-copy-werner/stabilizer-hessian/check_coordinates.py
 ```
 
 The [exhaustive checker](../../checks/four-copy-werner/stabilizer-hessian/certify.py) uses bounded integer tables for Weyl labels and Fourier counts. Elimination uses arbitrary-precision Python integers. As a separate convention check, the [physical-coordinate replay](../../checks/four-copy-werner/stabilizer-hessian/check_coordinates.py) constructs a full stabilizer change of basis and applies the original four partial-trace maps for one representative of each table row. It compares every entry of the gradient and the complete quadratic coefficient on a dense complex tangent with nonzero curvature. Both programs use exact arithmetic. The matrix test alone does not give a neighborhood of nonnegativity at any zero with Hessian nullity.
+
+All 288 heavy representatives factor through a rank-two projector on a single physical site and a joint spectator dyad. The remaining light representative is locally supported on qubits. The known neighborhood theorem therefore controls all orders at these contacts. [Physical factorization and the full heavy contact families](heavy-product-zeros.md)
