@@ -4,6 +4,10 @@ The review began at [research main, 7b57276](https://github.com/cole-dexter/rese
 
 ## Independent repository editions
 
+### Counting words at every fixed Hamming–Levenshtein gap
+
+For every positive gap and every alphabet of at least two symbols, a finite binomial formula counts words of each length. For fixed gap i the count is eventually quasipolynomial of exact degree floor(i/2) + 1 on every residue class. This answers Question 6.2 of Alfuraidan, Algarni and Echi. The general proof is written, with an exact independent comparison of the run and position formulas on finite input families. [Source question](https://doi.org/10.1051/ita/2026020) · [Companion and verification](../papers/fixed-hamming-levenshtein-levels.md) · [Joint PDF](../papers/fixed-hamming-levenshtein-levels.pdf) · [arXiv-format PDF](../papers/arxiv/fixed-hamming-levenshtein-levels.pdf)
+
 ### Extremal vertex and edge metric dimensions of leafless graphs
 
 For every 2-connected graph of cycle rank at least three, both vertex and edge metric dimension are at most twice the cycle rank minus two. This establishes the full equality classifications in Conjectures 5 and 6 of Knor, Sedlar and Škrekovski. The written proof uses a prescribed landmark on an isometric ear. Lean checks the midpoint arithmetic, and an independent graph-atlas enumeration checks small instances. [Source question](https://doi.org/10.3390/math10142411) · [Companion and verification](../papers/extremal-graph-localization.md) · [Joint PDF](../papers/extremal-graph-localization.pdf) · [arXiv-format PDF](../papers/arxiv/extremal-graph-localization.pdf)
