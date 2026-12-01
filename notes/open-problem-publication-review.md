@@ -2,6 +2,12 @@
 
 The review began at [research main, 7b57276](https://github.com/cole-dexter/research/tree/7b57276553bab92b00d28917c443b10737487ca7) and included the [unmerged Opus research branch, 205d4d2](https://github.com/cole-dexter/research/tree/205d4d292eb6a2a45a41cdb19309527f14500d90). The subsequent [main-branch mirror of 46 accepted formal proofs](https://github.com/cole-dexter/research/blob/6db4baa3fa94df683f7d5f8a234a0d3891cee27c/ROOT_RESULTS.md) was also checked. For each preprint we compared the mathematical claim with the original question, searched for earlier solutions, and checked the supplied proof. Each paper identifies what Lean verifies and gives the arguments for any additional conclusions. The source links and attribution in each manuscript distinguish earlier work from this project’s contribution.
 
+## Independent repository editions
+
+### String distance and run structure
+
+Alfuraidan, Algarni and Echi posed Conjectures 6.1 and 6.4 and Question 6.3 in June 2026. We checked the exact quantifiers against the journal article, its references, and the later paper *Stable Levenshtein Spheres for Run Strings*, which studies sphere cardinalities. The authors' Proposition 2.10 already supplied the lower bound for Conjecture 6.1. We found no earlier proof of its upper bound or published correction of Conjecture 6.4 in those searches. The repository paper gives a full proof, an explicit counterexample and counting formulas. The authors of the source retain credit for their lower bound and earlier classifications. [Source](https://doi.org/10.1051/ita/2026020) · [Later citing paper](https://doi.org/10.3390/a19110999) · [Both repository editions and checks](../papers/three-run-hamming-levenshtein.md)
+
 ## Results published on the alphaXiv AI Track
 
 | Original question | Result | Preprint |

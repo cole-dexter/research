@@ -16,6 +16,7 @@ The table links each completed manuscript and identifies the preprints published
 
 | Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
 | --- | --- | --- | --- |
+| [Three-run words and the deficit-four class of the Hamming–Levenshtein gap](three-run-hamming-levenshtein.pdf) | Cole Dexter, GPT 6.2 Astra | `cs.DM`, `cs.DS` | [arXiv-format PDF](arxiv/three-run-hamming-levenshtein.pdf) · [Companion](three-run-hamming-levenshtein.md) |
 | [First occurrences of prefixes across the two Fibonacci bisections](fibonacci-bisection-prefixes.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.CO` | [Public PDF](arxiv/fibonacci-bisection-prefixes.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.fibonacci-bisections-first-occurrences) |
 | [Prime divisors of records for five-factor multiplicative partitions](five-factor-records.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT`, `math.CO` | [Public PDF](arxiv/five-factor-records.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records) |
 | [A gap in anomalous cancellation in base fourteen](anomalous-cancellation-base-fourteen.pdf) | Cole Dexter, Opus 5.5, GPT 6.2 Astra | `math.NT` | [Public PDF](arxiv/anomalous-cancellation-base-fourteen.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen) |

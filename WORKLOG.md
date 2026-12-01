@@ -4,6 +4,8 @@
 
 ## Current independent research
 
+Cole expanded the program to independently posed problems with a verifiable full solution and a concrete consequence. The string-distance investigation settled two conjectures of Alfuraidan, Algarni and Echi and answered their counting question for words whose maximum gap is four below their length. Its three-run theorem gives an exact allowance for using a mismatch count to screen an equal-length candidate by edit distance. [Results and verification](papers/three-run-hamming-levenshtein.md)
+
 Cole selected the planar discrete Brunn–Minkowski triangulation conjecture. For every fixed summand we have determined the sharp asymptotic minimum over all companions of each size, including the lattice shape approached by near-minimizers. For finite sets of arbitrary size, the conjecture holds whenever either has exactly one occupied interior point. The proof includes companions with no interior points and companions with any positive number. The general finite conjecture remains open. The technical notes and local verification commands are maintained here. [Project and current scope](notes/arxiv-1812.04117.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md)
 
 Research assignments, local Lean verification and publication are managed here. Cole discontinued Left to Solve participation on November 30, 2026. Its queue, status tables and submission links are historical records. The repository workflow that opened external pull requests is disabled.
