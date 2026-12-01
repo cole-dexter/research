@@ -1,0 +1,159 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.27in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp joint-rank thresholds for Rényi subadditivity and entanglement distribution},pdfauthor={Cole Dexter}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Hh}{H_{\alpha}}
+\newcommand{\Pa}{P_{\alpha}}
+\title[Rank thresholds for R\'enyi subadditivity]{Sharp joint-rank thresholds for R\'enyi subadditivity and entanglement distribution}
+\author{Cole Dexter}
+\date{December 1, 2026}
+\subjclass[2020]{81P45, 94A17, 15A42}
+\keywords{R\'enyi entropy, subadditivity, quantum marginal, entanglement distribution, logarithmic negativity}
+\begin{document}
+\begin{abstract}
+We determine the largest joint rank that guarantees subadditivity of the ordinary R\'enyi entropy for every bipartite density matrix. The threshold is three for orders between zero and one, unbounded at one, two for orders above one through two, and one for orders above two. Every finite threshold is sharp already for two local qubits. At order one half, the theorem resolves the logarithmic-negativity conjecture of Zuppardo and collaborators: sending a quantum carrier in a pure three-party state cannot distribute excessive entanglement when the sender retains a system of dimension at most three. Below order one, classical subadditivity also holds at arbitrary support size whenever the bipartite support graph is a forest.
+\end{abstract}
+\maketitle
+
+\section{The threshold}
+For a bipartite state $\rho$ on $B\otimes C$ let $\rho_B,\rho_C$ be its partial traces. With natural logarithms, define
+\[
+ \Pa(\rho)=\Tr\rho^\alpha,\qquad
+ \Hh(\rho)=\frac{\log\Pa(\rho)}{1-\alpha}
+ \quad(\alpha>0,\ \alpha\ne1).
+\]
+At $\alpha=1$ use the von Neumann entropy. All three terms below use the ordinary spectral entropy at the same order; the result is independent of the logarithm base.
+
+\begin{theorem}\label{th:threshold}
+For arbitrary finite local dimensions, let $j(\alpha)$ be the largest joint rank such that
+\begin{equation}\label{eq:sub}
+ \Hh(\rho)\le\Hh(\rho_B)+\Hh(\rho_C)
+\end{equation}
+holds for every $\rho$ of rank at most $j(\alpha)$. For finite positive orders,
+\[
+\begin{array}{c|cccc}
+ \alpha &(0,1)&1&(1,2]&(2,\infty)\\ \hline
+ j(\alpha)&3&\infty&2&1 .
+\end{array}
+\]
+Each finite entry has a violating state of the next rank on two qubits. For $0<\alpha<1$ and joint rank at most three, equality holds exactly when a marginal is pure.
+\end{theorem}
+
+Linden, Mosonyi and Winter~\cite{lmw} characterized universal linear inequalities between R\'enyi entropies in unrestricted dimensions. Audenaert's Schatten-norm inequality~\cite{aud} implies subadditivity for Tsallis entropies above order one. Our question fixes joint rank and retains the logarithmic R\'enyi functional. Zuppardo et al.~\cite[Sec.~III, Eq.~(15)]{zup} proved a special case for a qubit and conjectured the qutrit case. Section~\ref{sec:physics} gives the physical application and their four-level witness. The rank-three subadditivity theorem below order one resolves the qutrit question. Above one, our positive result requires only joint rank two and permits arbitrary local dimensions. In the all-qubit setting both the positive polygon relation through order two and its higher-order W-state violations are due to Liu, Ge and Cheng~\cite{lgc}.
+
+\section{Below order one}
+Write $\Pa(v)=\sum_i v_i^\alpha$ for a probability vector. This sum is at least one for $0<\alpha<1$. In the support graph of a table $p$, vertices are rows and columns and edges are positive entries.
+\begin{lemma}\label{lem:forest}
+If the support of a probability table $p$ is a forest, then for $0<\alpha<1$ its row and column marginals $r,c$ satisfy $\Pa(p)\le\Pa(r)\Pa(c)$. Equality holds exactly when $r$ or $c$ is concentrated on one point.
+\end{lemma}
+\begin{proof}
+For $x,b\ge0$ put $D(x,b)=x^\alpha+b^\alpha-(x+b)^\alpha$. This is nonnegative, and for $b>0$ it is strictly increasing in $x$, by strict concavity. In a component with at least two edges, take a leaf. If it is a column of mass $b$, its neighboring row has another positive entry $a$. Merge the leaf column into the column containing $a$, whose total is $c'\ge a$. This deletes a leaf edge and preserves the row marginal. The column power sum decreases by $D(c',b)$ and the joint power sum decreases by $D(a,b)$. Thus the difference between the original surplus $\Pa(r)\Pa(c)-\Pa(p)$ and the merged surplus equals
+\[
+ \Pa(r) D(c',b)-D(a,b)\ge0 .
+\]
+If the leaf is a row, transpose the argument. Stop when the support is a matching. Both marginal power sums then equal the joint sum $F\ge1$, giving surplus $F^2-F\ge0$.
+
+When both original marginals are mixed, an original matching has more than one edge and therefore has positive surplus. If there is a pruning step, the first such step has unchanged marginal power sum greater than one and $D(c',b)>0$, so the original surplus strictly exceeds the nonnegative merged surplus. A table with a concentrated marginal attains equality directly.
+\end{proof}
+For the normalized L-shaped support $\left(\begin{smallmatrix}a&b\\c&0\end{smallmatrix}\right)$, put $F=(a+b)^\alpha+c^\alpha$ and $g=(1-b)^\alpha+b^\alpha-1=D(1-b,b)$. The surplus is $Fg-D(a,b)\ge0$ because $F\ge1$ and $1-b\ge a$.
+
+Choose product bases diagonalizing $\rho_B$ and $\rho_C$. The diagonal of $\rho$ in the resulting basis is a probability table whose row and column marginals are those eigenvalue vectors. Write $\lambda$ for the joint spectrum padded with zeros. The squared overlaps of the two orthonormal bases give a doubly stochastic matrix taking $\lambda$ to the joint diagonal. By the Birkhoff--von Neumann theorem that diagonal is a convex combination of placements of $\lambda$.
+
+On probability vectors $\Hh$ is strictly concave for $0<\alpha<1$, by strict concavity of $\sum_i v_i^\alpha$ and monotonicity and concavity of the logarithm. The sum of the actual marginal entropies is therefore bounded below by the convex combination of the two marginal entropy sums of the placements. This reduction follows the unitary-orbit method of Jevtic, Jennings and Rudolph for von Neumann mutual information~\cite{jjr,jjr2}. More general spectral optimization of partial traces is studied in~\cite{cs}.
+
+Each placement at rank at most three has at most three edges, hence is a forest. Lemma~\ref{lem:forest} gives \eqref{eq:sub}, since each placement has joint entropy $\Hh(\lambda)$. If equality holds, every placement with positive weight attains equality and strict concavity forces all its row vectors to coincide and all its column vectors to coincide. One of those common vectors is concentrated on one point. Conversely, a state with pure marginal is a product with that marginal, by positivity and restriction to the marginal support, and has equality.
+
+To see sharpness, start with the classical product of $(a,b)=(2/3,1/3)$ with itself. Add $\delta$ to both diagonal cells and subtract it from both off-diagonal cells. The marginals stay fixed, the four masses stay positive for small $\delta>0$, and at zero the derivative of the joint power sum is
+\[
+ \alpha(a^{\alpha-1}-b^{\alpha-1})^2>0 .
+\]
+Since the product has equality, the perturbation violates \eqref{eq:sub} for each fixed $0<\alpha<1$.
+
+\section{Above order one}
+Let $h_\alpha(x)$ be the R\'enyi entropy of $(1-x,x)$. It is increasing on $[0,1/2]$ and, for $1<\alpha\le2$, concave there~\cite{bb}. To verify concavity directly, set $g=x^\alpha+(1-x)^\alpha$, $v=x/(1-x)$ and $q=\alpha-1\in(0,1]$. For $0<x<1/2$,
+\[
+ \frac{g''g-(g')^2}{\alpha[x(1-x)]^{\alpha-1}}
+ =q(v+v^{-1})+2\alpha-(v^q+v^{-q})\ge4q,
+\]
+by $u^q\le1-q+qu$. The factor $1/(1-\alpha)$ in $h_\alpha$ is negative. Continuity supplies the endpoints.
+
+Suppose $\rank\rho\le2$, and put $t=1-\|\rho\|_\infty\le1/2$, $a=1-\|\rho_B\|_\infty$, $b=1-\|\rho_C\|_\infty$. For rank-one projectors $P,Q$ onto maximal marginal eigenvectors,
+\[
+  1-a-b\ \le\ \Tr[(P\otimes Q)\rho]\ \le\ 1-t .
+\]
+The first inequality follows from $(I-P)\otimes(I-Q)\ge0$. Hence $t\le a+b$. Higuchi, Sudbery and Szulc~\cite{hss} proved the qubit polygon inequalities and discuss this bound in higher dimensions; the transfer by increasing concave functions appears in~\cite{qae}. Yang, Yang and Luo~\cite[Eq.~(42)]{yyl} give a related polygon bound using a Hartley entropy on one side. Liu, Ge and Cheng~\cite{lgc} prove the same-order qubit polygons through order two. The local spaces $B,C$ here can have arbitrary finite dimensions.
+
+If $a\ge1/2$ then $\Hh(\rho_B)\ge-\log\|\rho_B\|_\infty\ge\log2\ge\Hh(\rho)$, and likewise for $b$. Otherwise $(1-a,a,0,\ldots)$ majorizes the marginal spectrum of $B$, giving $\Hh(\rho_B)\ge h_\alpha(a)$ by Schur concavity, and similarly for $C$. Choose $a'\le a$, $b'\le b$ nonnegative with $a'+b'=t$. Concavity and $h_\alpha(0)=0$ imply $h_\alpha(a')+h_\alpha(b')\ge h_\alpha(t)$. Monotonicity proves \eqref{eq:sub} through order two.
+
+At each fixed $\alpha>1$ the rank-three classical table
+$\left(\begin{smallmatrix}1-2\varepsilon&\varepsilon\\\varepsilon&0\end{smallmatrix}\right)$
+violates \eqref{eq:sub} for sufficiently small positive $\varepsilon$. Three-point violations for all orders above one were observed by Leinster~\cite{leinster}. Here the marginal power product minus the joint sum equals
+\[
+ \big((1-\varepsilon)^\alpha+\varepsilon^\alpha\big)^2
+ -(1-2\varepsilon)^\alpha-2\varepsilon^\alpha
+ =\alpha\varepsilon^2+o(\varepsilon^2)>0.
+\]
+Terms of order $\varepsilon^{\alpha+1}$ or $\varepsilon^{2\alpha}$ are $o(\varepsilon^2)$. The factor $1/(1-\alpha)$ reverses the inequality for the entropies.
+
+For $\alpha>2$ use the reduced W-state family of Liu, Ge and Cheng~\cite[Appendix B]{lgc},
+\[
+ (1-t)|00\rangle\langle00|+t|\psi^+\rangle\langle\psi^+|,\qquad
+ |\psi^+\rangle=(|01\rangle+|10\rangle)/\sqrt2 .
+\]
+Its joint entropy is $h_\alpha(t)$ and both marginal entropies are $h_\alpha(t/2)$. As $t\downarrow0$,
+$h_\alpha(t)=\tfrac{\alpha}{\alpha-1}(t+t^2/2)+o(t^2)$, so
+\[
+ h_\alpha(t)-2h_\alpha(t/2)=\frac{\alpha}{4(\alpha-1)}t^2+o(t^2)>0.
+\]
+Pure joint states have zero entropy. At order one the standard von Neumann subadditivity theorem applies at all ranks. At the Hartley endpoint $\alpha=0$, subadditivity follows in all ranks from the joint support lying in the product of the marginal supports. At $\alpha=\infty$, the same rank-two state violates it for $0<t\le1/2$, since $(1-t/2)^2>1-t$.
+
+\section{The entanglement-distribution conjecture}\label{sec:physics}
+The logarithmic negativity is $L_{X:Y}=\log_2\|\rho^{T_X}\|_1$. For a pure state with Schmidt probabilities $p_j$, the partial transpose has eigenvalues $p_j$ and pairs $\pm\sqrt{p_jp_k}$ for $j<k$, apart from zeros. Hence $L_{X:Y}=2\log_2\sum_j\sqrt{p_j}$ is the base-two R\'enyi entropy at order one half on either side.
+
+In the pure-state protocol of Zuppardo et al.~\cite{zup}, Alice initially holds $A,C$ and Bob holds $B$. Alice transmits $C$ to Bob and retains $A$. The gain of logarithmic negativity is $L_{A:BC}-L_{AC:B}$, and the communicated logarithmic negativity is $L_{AB:C}$.
+
+\begin{corollary}
+If $\dim A\le3$, the gain is at most the communicated logarithmic negativity,
+\begin{equation}\label{eq:protocol}
+ L_{A:BC}-L_{AC:B}\le L_{AB:C}.
+\end{equation}
+The same conclusion holds whenever the Schmidt rank across $A:BC$ is at most three. In finite dimensions equality holds exactly when $B$ or $C$ has a pure marginal.
+\end{corollary}
+\begin{proof}
+The joint purity implies that the nonzero spectra of $\rho_A$ and $\rho_{BC}$ coincide. The three logarithmic negativities in \eqref{eq:protocol} respectively equal $H_{1/2}(\rho_{BC})$, $H_{1/2}(\rho_B)$ and $H_{1/2}(\rho_C)$ with base-two logarithms. Apply Theorem~\ref{th:threshold}.
+\end{proof}
+
+Zuppardo et al. proved the qubit case in Theorem~2 and conjectured Eq.~(15) for the remaining qutrit case in its following discussion. Their Eq.~(17) gives the sharp failing dimension:
+\[
+ (10|000\rangle+|110\rangle+|201\rangle+|311\rangle)/\sqrt{103}.
+\]
+The $BC$ spectrum is $(100,1,1,1)/103$ and each marginal has spectrum $(101,2)/103$. The inequality $13\sqrt{103}>103+2\sqrt{202}$ gives the strict violation.
+
+The lower-order inequality at joint rank at most three also holds for separable local Hilbert spaces. Take increasing finite-rank local projections $P,Q$ tending strongly to the identities. Compress to $X=(P\otimes Q)\rho(P\otimes Q)$ with $s=\Tr X\to1$. The normalized joint spectra converge and have uniformly bounded rank. Also $X_B\le P\rho_B P$ and $X_C\le Q\rho_C Q$. The min--max principle bounds each eigenvalue of the marginal compressions by the corresponding original eigenvalue, and their normalized power sums by $s^{-\alpha}$ times the original marginal sums. Taking limits proves the claim when these sums are finite; an infinite marginal entropy makes the upper bound automatic.
+
+\section*{Verification and contributions}
+Under the author's direction, GPT 6.2 Astra (OpenAI Codex) developed the mathematical arguments, compared them with prior work, drafted the manuscript, and prepared the numerical and formal checks.
+The general rank classification and the physical application have written proofs above. The Lean material verifies the low-order scalar inequality, its equality criterion, the marginal inequality for every table on three distinct cells, and an abstract spectral-placement step from squared unitary overlaps and a concavity hypothesis. Lean also verifies the strict scalar inequality for the original four-level example. Independent code reconstructs its reduced spectra and checks explicit witnesses by integer arithmetic. These are theoretical results; no laboratory experiment was performed.
+
+\begin{thebibliography}{15}
+\bibitem{aud} K.~M.~R. Audenaert, Subadditivity of $q$-entropies for $q>1$, \emph{J. Math. Phys.} \textbf{48} (2007), 083507. \href{https://doi.org/10.1063/1.2771542}{doi:10.1063/1.2771542}.
+\bibitem{bb} M. Ben-Bassat and J. Raviv, R\'enyi's entropy and the probability of error, \emph{IEEE Trans. Inform. Theory} \textbf{24} (1978), 324--331. \href{https://doi.org/10.1109/TIT.1978.1055890}{doi:10.1109/TIT.1978.1055890}.
+\bibitem{cs} P. Costa Rico and P. Shteyner, Sharp inequalities for Schur-convex functionals of partial traces over unitary orbits, \href{https://arxiv.org/abs/2601.14158}{arXiv:2601.14158}, 2026.
+\bibitem{hss} A. Higuchi, A. Sudbery and J. Szulc, One-qubit reduced states of a pure many-qubit state: polygon inequalities, \emph{Phys. Rev. Lett.} \textbf{90} (2003), 107902. \href{https://doi.org/10.1103/PhysRevLett.90.107902}{doi:10.1103/PhysRevLett.90.107902}.
+\bibitem{jjr} S. Jevtic, D. Jennings and T. Rudolph, Maximally and minimally correlated states attainable within a closed evolving system, \emph{Phys. Rev. Lett.} \textbf{108} (2012), 110403. \href{https://doi.org/10.1103/PhysRevLett.108.110403}{doi:10.1103/PhysRevLett.108.110403}.
+\bibitem{jjr2} S. Jevtic, D. Jennings and T. Rudolph, Quantum mutual information along unitary orbits, \emph{Phys. Rev. A} \textbf{85} (2012), 052121. \href{https://doi.org/10.1103/PhysRevA.85.052121}{doi:10.1103/PhysRevA.85.052121}.
+\bibitem{leinster} T. Leinster, Answer on subadditivity for R\'enyi entropies, MathOverflow (2012), \url{https://mathoverflow.net/a/116917}.
+\bibitem{lmw} N. Linden, M. Mosonyi and A. Winter, The structure of R\'enyi entropic inequalities, \emph{Proc. R. Soc. A} \textbf{469} (2013), 20120737. \href{https://doi.org/10.1098/rspa.2012.0737}{doi:10.1098/rspa.2012.0737}.
+\bibitem{lgc} L. Liu, X. Ge and S. Cheng, Polygon relations and subadditivity of entropic measures for discrete and continuous multipartite entanglement, \emph{Phys. Scr.} \textbf{99} (2024), 095113. \href{https://doi.org/10.1088/1402-4896/ad6bcb}{doi:10.1088/1402-4896/ad6bcb}.
+\bibitem{qae} X.-F. Qian, M. A. Alonso and J. H. Eberly, Entanglement polygon inequality in qubit systems, \emph{New J. Phys.} \textbf{20} (2018), 063012. \href{https://doi.org/10.1088/1367-2630/aac3be}{doi:10.1088/1367-2630/aac3be}.
+\bibitem{yyl} X. Yang, Y.-H. Yang and M.-X. Luo, Entanglement polygon inequality in qudit systems, \emph{Phys. Rev. A} \textbf{105} (2022), 062402. \href{https://doi.org/10.1103/PhysRevA.105.062402}{doi:10.1103/PhysRevA.105.062402}.
+\bibitem{zup} M. Zuppardo, T. Krisnanda, T. Paterek, S. Bandyopadhyay, A. Banerjee, P. Deb, S. Halder, K. Modi and M. Paternostro, Excessive distribution of quantum entanglement, \emph{Phys. Rev. A} \textbf{93} (2016), 012305. \href{https://doi.org/10.1103/PhysRevA.93.012305}{doi:10.1103/PhysRevA.93.012305}.
+\end{thebibliography}
+\end{document}

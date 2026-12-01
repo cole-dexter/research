@@ -6,6 +6,10 @@ The [public preprint index](papers/README.md#published-papers) lists the alphaXi
 
 ## Completed answers to named questions
 
+### Sharp rank thresholds for Rényi entropy subadditivity
+
+The paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Source question](https://doi.org/10.1103/PhysRevA.93.012305) · [Companion and verification](papers/renyi-subadditivity-rank-thresholds.md) · [Joint PDF](papers/renyi-subadditivity-rank-thresholds.pdf) · [arXiv-format PDF](papers/arxiv/renyi-subadditivity-rank-thresholds.pdf)
+
 ### The sharp approximation factor for worst-case scenario scheduling
 
 For every fixed number of identical machines, the best polynomial-time approximation factor for worst-case total completion time across arbitrarily many listed scenarios equals the number of machines, assuming P differs from NP. A single Smith order gives the guarantee. The hardness holds even for unit jobs and any fixed number of extra machines. This answers the question in Section 3 of Bosman and coauthors. The written reduction uses the hypergraph coloring theorem of Guruswami and Lee. Lean checks the separation inequality. [Source question](https://doi.org/10.1007/s00224-025-10232-z) · [Companion and verification](papers/minmax-scenario-completion.md) · [Joint PDF](papers/minmax-scenario-completion.pdf) · [arXiv-format PDF](papers/arxiv/minmax-scenario-completion.pdf)
