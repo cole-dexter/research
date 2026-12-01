@@ -9,7 +9,10 @@ def mk():
         z=10**rng.uniform(-2,3,rng.integers(1,6)); w=rng.uniform(0,1,len(z))
         phi=lambda u:(w*np.maximum(z-np.asarray(u,float)[...,None],0)).sum(-1)
         def lat(t,s,j0):  # s*sum_{j>=j0} phi(t+js)
-            J=int(max(z)/s)+3; j=np.arange(j0,J+1); return s*phi(t+j*s).sum()
+            J=int(max(z)/s)+3
+            if J>3000:
+                A0=np.maximum(z-t,0); mm=np.floor(A0/s); return (w*(s*mm*A0-0.5*s*s*mm*(mm+1)+(s*A0 if j0==0 else 0))).sum()
+            j=np.arange(j0,J+1); return s*phi(t+j*s).sum()
     elif kind==1:
         u0=10**rng.uniform(-3,2,rng.integers(1,4)); w=rng.uniform(0,1,len(u0))
         phi=lambda u:(w*np.exp(-u0*np.asarray(u,float)[...,None])).sum(-1)
