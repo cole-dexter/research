@@ -1,0 +1,33 @@
+{
+ "L0": 110,
+ "records": [
+  {
+   "side": "L",
+   "rho_max": 0.0002,
+   "w_min": 0.026509328179171114,
+   "Zs": 2.5,
+   "th_inf": 80.0,
+   "T": 4.5,
+   "Zt": -6.0,
+   "nfail": 0,
+   "worst": "[0.346274, 0.837846]",
+   "first_fail": null,
+   "rho_sub": 4,
+   "beta_sub": 1
+  },
+  {
+   "side": "R",
+   "rho_max": 0.002,
+   "w_min": 0.06627332044792779,
+   "Zs": 3.5,
+   "th_inf": 80.0,
+   "T": 6.0,
+   "Zt": -6.0,
+   "nfail": 0,
+   "worst": "[0.510396, 0.650654]",
+   "first_fail": null,
+   "rho_sub": 8,
+   "beta_sub": 4
+  }
+ ]
+}
