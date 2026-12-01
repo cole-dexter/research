@@ -1,0 +1,16 @@
+seed 101 configs 55000 with b<1: 51068
+  idn   max violation = 3.163e+01
+  sep   max violation = inf
+  q30   max violation = -9.687e-08
+  sec5  max violation = -7.993e-12
+  e2e   max violation = -1.235e-01
+  sec8  max violation = -1.640e-07
+  idnL  max violation = 1.502e+00
+seed 303 configs 5000 with b<1: 4600
+  idn   max violation = 4.706e-02
+  sep   max violation = 2.132e-14
+  q30   max violation = -2.186e-07
+  sec5  max violation = -1.067e-05
+  e2e   max violation = -1.451e-01
+  sec8  max violation = -3.198e-07
+  idnL  max violation = 1.355e+00
