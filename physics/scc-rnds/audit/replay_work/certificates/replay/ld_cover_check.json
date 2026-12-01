@@ -1,0 +1,135 @@
+{
+ "results": [
+  {
+   "ell": 0,
+   "R": "126/5",
+   "n_pass": 19,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 6,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 18
+   }
+  },
+  {
+   "ell": 1,
+   "R": "20",
+   "n_pass": 31,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 4,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 31
+   }
+  },
+  {
+   "ell": 2,
+   "R": "152/5",
+   "n_pass": 35,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 5,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 35
+   }
+  },
+  {
+   "ell": 3,
+   "R": "204/5",
+   "n_pass": 37,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 7,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 37
+   }
+  },
+  {
+   "ell": 4,
+   "R": "256/5",
+   "n_pass": 38,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 8,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 38
+   }
+  },
+  {
+   "ell": 5,
+   "R": "306/5",
+   "n_pass": 40,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 10,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 40
+   }
+  },
+  {
+   "ell": 6,
+   "R": "358/5",
+   "n_pass": 39,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 12,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 39
+   }
+  },
+  {
+   "ell": 7,
+   "R": "82",
+   "n_pass": 52,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 13,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 52
+   }
+  },
+  {
+   "ell": 8,
+   "R": "462/5",
+   "n_pass": 57,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 15,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 57
+   }
+  },
+  {
+   "ell": 9,
+   "R": "514/5",
+   "n_pass": 68,
+   "bad_disc": 0,
+   "holes": 0,
+   "first_hole": [],
+   "block_done": 17,
+   "block_done_fail": 0,
+   "shas": {
+    "a7cc9545e5d5": 68
+   }
+  }
+ ],
+ "ALL": true
+}

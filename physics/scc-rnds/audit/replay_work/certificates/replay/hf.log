@@ -1,0 +1,41 @@
+l= 0 R=  25.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.0361 +/- 8.34e-5]  pass=True
+l= 1 R=  20.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.0258 +/- 3.20e-5]  pass=True
+l= 2 R=  30.40 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.0497 +/- 5.93e-5]  pass=True
+l= 3 R=  40.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.080 +/- 5.59e-4]  pass=True
+l= 4 R=  51.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.118 +/- 3.18e-4]  pass=True
+l= 5 R=  61.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.157 +/- 4.32e-4]  pass=True
+l= 6 R=  71.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.207 +/- 9.70e-4]  pass=True
+l= 7 R=  82.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.26 +/- 5.47e-3]  pass=True
+l= 8 R=  92.40 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.33 +/- 2.09e-3]  pass=True
+l= 9 R= 102.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.40 +/- 1.49e-3]  pass=True
+l=10 R= 112.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.47 +/- 4.56e-3]  pass=True
+l=11 R= 123.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.55 +/- 3.07e-3]  pass=True
+l=12 R= 133.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.64 +/- 4.39e-3]  pass=True
+l=13 R= 144.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.74 +/- 2.85e-3]  pass=True
+l=14 R= 154.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.83 +/- 3.75e-3]  pass=True
+l=15 R= 164.40 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [0.94 +/- 3.74e-3]  pass=True
+l=16 R= 174.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.06 +/- 6.37e-3]  pass=True
+l=17 R= 185.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.18 +/- 6.98e-3]  pass=True
+l=18 R= 195.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.31 +/- 9.02e-3]  pass=True
+l=19 R= 205.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.43 +/- 7.62e-3]  pass=True
+l=20 R= 216.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.6 +/- 0.0303]  pass=True
+l=21 R= 226.40 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.7 +/- 0.0345]  pass=True
+l=22 R= 236.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [1.9 +/- 0.0222]  pass=True
+l=23 R= 246.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [2.0 +/- 0.0347]  pass=True
+l=24 R= 257.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [2.2 +/- 0.0119]  pass=True
+l=25 R= 267.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [2.4 +/- 0.0348]  pass=True
+l=26 R= 278.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [2.6 +/- 0.0507]  pass=True
+l=27 R= 288.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [2.7 +/- 0.0350]  pass=True
+l=28 R= 298.40 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [2.9 +/- 0.0336]  pass=True
+l=29 R= 308.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [3.1 +/- 0.0391]  pass=True
+l=30 R= 319.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [3.3 +/- 0.0516]  pass=True
+l=31 R= 329.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [3.5 +/- 0.0384]  pass=True
+l=32 R= 339.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [3.7 +/- 0.0638]  pass=True
+l=33 R= 350.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [4.0 +/- 0.0384]  pass=True
+l=34 R= 360.40 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [4.2 +/- 0.0354]  pass=True
+l=35 R= 370.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [4.5 +/- 0.0570]  pass=True
+l=36 R= 380.80 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [4.7 +/- 0.0438]  pass=True
+l=37 R= 391.20 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [4.9 +/- 0.0563]  pass=True
+l=38 R= 401.60 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [5.2 +/- 0.0231]  pass=True
+l=39 R= 412.00 k-: min B lower bound over tube+tails, gam in {0,alpha0}: [5.5 +/- 0.0524]  pass=True
+ALL PASS
