@@ -352,15 +352,17 @@ def integrate(prof, sgn, r_init, stop_fn, N=32, qinv=6, hmax=1e9, sig_max=1e6, m
         steps = []
         sig = 0.0               # exact dyadic float
         r = acb(r_init)
+        # state: exact midpoint m and disc radius rad (float, rounded up); the current point lies in D(m, rad)
+        m = r.mid()
+        rad = float(r.rad().upper()) * (1 + 1e-12) + 1e-300
         while True:
+            r = square(m, rad)
             if stop_fn(sig, r):
                 break
             if len(steps) >= maxsteps or sig > sig_max:
                 raise RuntimeError('integration did not terminate')
             pi = prof.piece_index(sig)
             nb = prof.next_break(sig)
-            m = r.mid()
-            rad = float(r.rad().upper()) * (1 + 1e-12) + 1e-300
             mf = complex(float(m.real), float(m.imag))
             dist = min(abs(mf - s_) for s_ in SING)
             best = None
@@ -432,7 +434,7 @@ def integrate(prof, sgn, r_init, stop_fn, N=32, qinv=6, hmax=1e9, sig_max=1e6, m
                 if not (muj == muj) or abs(muj) == float('inf'):
                     muj = mu
                 muj = min(muj, mu)
-                tot += muj * (hf / nsub) + 1e-18
+                tot += muj * (hf / nsub) + 1e-14
                 growth_max = max(growth_max, _m.exp(tot) * (1 + 1e-12))
             growth_end = _m.exp(tot) * (1 + 1e-12)
             st = Step()
@@ -440,14 +442,16 @@ def integrate(prof, sgn, r_init, stop_fn, N=32, qinv=6, hmax=1e9, sig_max=1e6, m
             st.h = hex_
             st.co = co
             st.pi = pi
-            st.eps = square(arb(0), arb(eps + rad * growth_max))
+            st.eps = square(arb(0), arb((eps + rad * growth_max) * (1 + 1e-12)))
             steps.append(st)
             acc = co[-1]
             for cc in reversed(co[:-1]):
                 acc = acc * acb(hex_) + cc
-            r = acc + square(arb(0), arb(eps + rad * growth_end))
+            # new state: centre = midpoint of P(h), radius = its ball radius + eps + rad*growth
+            rad = (float(acc.rad().upper()) + eps + rad * growth_end) * (1 + 1e-12) + 1e-300
+            m = acc.mid()
             sig = land
-        return steps, sig, r
+        return steps, sig, square(m, rad)
     finally:
         ctx.prec = old
 

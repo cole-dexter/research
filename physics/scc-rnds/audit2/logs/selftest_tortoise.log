@@ -1,5 +1,5 @@
-ray 3pi/8 sgn -1: sigma_end=207.578775  |x-increment - sgn e^{i th} sigma| <= 1.762e-22  contains0=True
-ray 3pi/8 sgn +1: sigma_end=79.027062  |x-increment - sgn e^{i th} sigma| <= 3.898e-12  contains0=True
-mode C L cell 48: sigma_end=885.2845  x-increment (validated chain) = (-355.88882260394115-667.133991066708j) ; quadrature of e^{i theta} = (-355.8888226039411-667.1339910667081j) ; diff 1.27e-13
-mode C R cell 28: sigma_end=97.6592  x-increment (validated chain) = (64.41480772995321+48.6853631140691j) ; quadrature of e^{i theta} = (64.4148077299532+48.685363114069105j) ; diff 1.59e-14
-mode C L cell 10: sigma_end=349.0046  x-increment (validated chain) = (-153.04308016759254-286.852432397294j) ; quadrature of e^{i theta} = (-153.04308016759254-286.852432397294j) ; diff 0.00e+00
+ray 3pi/8 sgn -1: sigma_end=207.620126  |x-increment - sgn e^{i th} sigma| <= 1.169e-18  contains0=True
+ray 3pi/8 sgn +1: sigma_end=79.028219  |x-increment - sgn e^{i th} sigma| <= 2.216e-18  contains0=True
+mode C L cell 48: sigma_end=885.5853  x-increment (validated chain) = (-355.9410509226083-667.4301925808343j) ; quadrature of e^{i theta} = (-355.94105092260827-667.4301925808343j) ; diff 5.68e-14
+mode C R cell 28: sigma_end=97.6898  x-increment (validated chain) = (64.42274172996102+48.7149732052055j) ; quadrature of e^{i theta} = (64.42274172996102+48.71497320520551j) ; diff 7.11e-15
+mode C L cell 10: sigma_end=349.6068  x-increment (validated chain) = (-153.24903205301854-287.4182805519961j) ; quadrature of e^{i theta} = (-153.24903205301854-287.4182805519961j) ; diff 0.00e+00

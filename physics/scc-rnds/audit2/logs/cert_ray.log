@@ -1,46 +1,20 @@
-paths: left 105 steps to |s|=207.5049, right 185 steps to s=80.1432
-C-VI' left : True {'prefix_in_U': 720, 'suffix_in_D_from': 525, 'npieces': 840, 'in_tail': True, 'max_dist_in_D_part': 0.04949430515989661}
-C-VI' right: True {'prefix_in_U': 837, 'suffix_in_D_from': 0, 'npieces': 1480, 'in_tail': True, 'max_dist_in_D_part': 0.9895026693120599}
-tail lemma left : Re(e^{i th} f/(r-r+)) >= 0.0013655663269088116 True
-tail lemma right: Re(e^{i th} f/(r-rc)) <= -0.04294873535594113 True
-{'l': 0, 'R_over_km': '126/5', 'ok': True, 'evals': 290, 'sup': [0.05512486355898401, 0.055124969748557635], 'minB_lower': 0.03610964429995092, 'Rcrit_over_km_upper': 18.333855609565084, 'q_minus_pos': True}
-{'l': 1, 'R_over_km': '20', 'ok': True, 'evals': 290, 'sup': [0.02950143061190292, 0.02950149658900971], 'minB_lower': 0.025804615757284273, 'Rcrit_over_km_upper': 13.586208550563294, 'q_minus_pos': True}
-{'l': 2, 'R_over_km': '152/5', 'ok': True, 'evals': 290, 'sup': [0.08561312971275971, 0.08561328558668872], 'minB_lower': 0.04969300563568293, 'Rcrit_over_km_upper': 22.69136012467088, 'q_minus_pos': True}
-{'l': 3, 'R_over_km': '204/5', 'ok': True, 'evals': 290, 'sup': [0.16999487756157605, 0.16999516135005596], 'minB_lower': 0.08046460961932034, 'Rcrit_over_km_upper': 31.717956832368923, 'q_minus_pos': True}
-{'l': 4, 'R_over_km': '256/5', 'ok': True, 'evals': 290, 'sup': [0.28257125792494503, 0.28257170756612987], 'minB_lower': 0.11817275509451783, 'Rcrit_over_km_upper': 40.71370689641248, 'q_minus_pos': True}
-{'l': 5, 'R_over_km': '306/5', 'ok': True, 'evals': 290, 'sup': [0.42332182970536336, 0.4233224747325276], 'minB_lower': 0.15678941092973558, 'Rcrit_over_km_upper': 49.694383842439, 'q_minus_pos': True}
-{'l': 6, 'R_over_km': '358/5', 'ok': True, 'evals': 290, 'sup': [0.592238653484288, 0.592239538889115], 'minB_lower': 0.20737157843138124, 'Rcrit_over_km_upper': 58.66659337498449, 'q_minus_pos': True}
-{'l': 7, 'R_over_km': '82', 'ok': True, 'evals': 290, 'sup': [0.7896393268264676, 0.7896404907767716], 'minB_lower': 0.2646857799258205, 'Rcrit_over_km_upper': 67.64721785156733, 'q_minus_pos': True}
-{'l': 8, 'R_over_km': '462/5', 'ok': True, 'evals': 290, 'sup': [1.0152526494792549, 1.0152541298924234], 'minB_lower': 0.32892378312783827, 'Rcrit_over_km_upper': 76.62312362902293, 'q_minus_pos': True}
-{'l': 9, 'R_over_km': '514/5', 'ok': True, 'evals': 290, 'sup': [1.2690717093361858, 1.269073544137941], 'minB_lower': 0.4000904756288938, 'Rcrit_over_km_upper': 85.59557421866184, 'q_minus_pos': True}
-{'l': 10, 'R_over_km': '564/5', 'ok': True, 'evals': 290, 'sup': [1.5510953616321668, 1.5510975730175929], 'minB_lower': 0.46701602010989945, 'Rcrit_over_km_upper': 94.56552424942095, 'q_minus_pos': True}
-{'l': 11, 'R_over_km': '616/5', 'ok': True, 'evals': 290, 'sup': [1.8613229783773355, 1.861325618780841], 'minB_lower': 0.5510085710650622, 'Rcrit_over_km_upper': 103.53361091529523, 'q_minus_pos': True}
-{'l': 12, 'R_over_km': '668/5', 'ok': True, 'evals': 290, 'sup': [2.1997541883785727, 2.1997572957633866], 'minB_lower': 0.6419313272929641, 'Rcrit_over_km_upper': 112.50027241856617, 'q_minus_pos': True}
-{'l': 13, 'R_over_km': '144', 'ok': True, 'evals': 290, 'sup': [2.566388759638803, 2.566392371847512], 'minB_lower': 0.7397844529256175, 'Rcrit_over_km_upper': 121.46582047926286, 'q_minus_pos': True}
-{'l': 14, 'R_over_km': '154', 'ok': True, 'evals': 290, 'sup': [2.961226540646918, 2.9612306746549018], 'minB_lower': 0.8293028291454956, 'Rcrit_over_km_upper': 130.4304819879274, 'q_minus_pos': True}
-{'l': 15, 'R_over_km': '822/5', 'ok': True, 'evals': 290, 'sup': [3.384267428850697, 3.3842721422301705], 'minB_lower': 0.9399833971702456, 'Rcrit_over_km_upper': 139.39442746010232, 'q_minus_pos': True}
-{'l': 16, 'R_over_km': '874/5', 'ok': True, 'evals': 290, 'sup': [3.8355113527327895, 3.8355166839120667], 'minB_lower': 1.0575945644058817, 'Rcrit_over_km_upper': 148.35778546785454, 'q_minus_pos': True}
-{'l': 17, 'R_over_km': '926/5', 'ok': True, 'evals': 290, 'sup': [4.314958261137171, 4.314964246976895], 'minB_lower': 1.1821363681336865, 'Rcrit_over_km_upper': 157.3206558507099, 'q_minus_pos': True}
-{'l': 18, 'R_over_km': '978/5', 'ok': True, 'evals': 290, 'sup': [4.822608116662759, 4.8226147967462865], 'minB_lower': 1.313608832874969, 'Rcrit_over_km_upper': 166.2831171493516, 'q_minus_pos': True}
-{'l': 19, 'R_over_km': '1028/5', 'ok': True, 'evals': 290, 'sup': [5.358460891437969, 5.358468273391254], 'minB_lower': 1.4316185934276684, 'Rcrit_over_km_upper': 175.24523136910182, 'q_minus_pos': True}
-{'l': 20, 'R_over_km': '216', 'ok': True, 'evals': 290, 'sup': [5.9225165643402855, 5.922524715438699], 'minB_lower': 1.5759188535580095, 'Rcrit_over_km_upper': 184.20704993135374, 'q_minus_pos': True}
-{'l': 21, 'R_over_km': '1132/5', 'ok': True, 'evals': 290, 'sup': [6.514775119120986, 6.5147840763010745], 'minB_lower': 1.7271498227070479, 'Rcrit_over_km_upper': 193.16861342579543, 'q_minus_pos': True}
-{'l': 22, 'R_over_km': '1184/5', 'ok': True, 'evals': 290, 'sup': [7.135236543112159, 7.135246343407739], 'minB_lower': 1.8853115097635704, 'Rcrit_over_km_upper': 202.1299557017066, 'q_minus_pos': True}
-{'l': 23, 'R_over_km': '1234/5', 'ok': True, 'evals': 290, 'sup': [7.783900826317918, 7.783911474754286], 'minB_lower': 2.0259159541277203, 'Rcrit_over_km_upper': 211.09110444529955, 'q_minus_pos': True}
-{'l': 24, 'R_over_km': '1286/5', 'ok': True, 'evals': 290, 'sup': [8.460767960764189, 8.460779528265606], 'minB_lower': 2.1969055114370986, 'Rcrit_over_km_upper': 220.052084115988, 'q_minus_pos': True}
-{'l': 25, 'R_over_km': '1338/5', 'ok': True, 'evals': 290, 'sup': [9.165837940026238, 9.165850464130092], 'minB_lower': 2.374825803547536, 'Rcrit_over_km_upper': 229.01291411667464, 'q_minus_pos': True}
-{'l': 26, 'R_over_km': '278', 'ok': True, 'evals': 290, 'sup': [9.89911075888046, 9.899124277703358], 'minB_lower': 2.5596768337431084, 'Rcrit_over_km_upper': 237.97361134175895, 'q_minus_pos': True}
-{'l': 27, 'R_over_km': '288', 'ok': True, 'evals': 290, 'sup': [10.660586413044197, 10.660600921554504], 'minB_lower': 2.7228760624671584, 'Rcrit_over_km_upper': 246.93418973286393, 'q_minus_pos': True}
-{'l': 28, 'R_over_km': '1492/5', 'ok': True, 'evals': 290, 'sup': [11.450264898979192, 11.450280478978037], 'minB_lower': 2.9205549930060837, 'Rcrit_over_km_upper': 255.8946627313929, 'q_minus_pos': True}
-{'l': 29, 'R_over_km': '1544/5', 'ok': True, 'evals': 290, 'sup': [12.268146213741328, 12.268162901318568], 'minB_lower': 3.1251646706753, 'Rcrit_over_km_upper': 264.8550405344251, 'q_minus_pos': True}
-{'l': 30, 'R_over_km': '1596/5', 'ok': True, 'evals': 290, 'sup': [13.11423035486467, 13.114248185860111], 'minB_lower': 3.336705097395301, 'Rcrit_over_km_upper': 273.8153324797717, 'q_minus_pos': True}
-{'l': 31, 'R_over_km': '1646/5', 'ok': True, 'evals': 290, 'sup': [13.98851732027112, 13.988536290330039], 'minB_lower': 3.5224991471680633, 'Rcrit_over_km_upper': 282.7755463201336, 'q_minus_pos': True}
-{'l': 32, 'R_over_km': '1698/5', 'ok': True, 'evals': 290, 'sup': [14.891007108199355, 14.89102729803055], 'minB_lower': 3.746867488862374, 'Rcrit_over_km_upper': 291.7356900812836, 'q_minus_pos': True}
-{'l': 33, 'R_over_km': '350', 'ok': True, 'evals': 290, 'sup': [15.821699717148567, 15.821721164826682], 'minB_lower': 3.9781665818033107, 'Rcrit_over_km_upper': 300.6957696218582, 'q_minus_pos': True}
-{'l': 34, 'R_over_km': '1802/5', 'ok': True, 'evals': 290, 'sup': [16.78059514583348, 16.780617889280123], 'minB_lower': 4.216396427007916, 'Rcrit_over_km_upper': 309.65579051422014, 'q_minus_pos': True}
-{'l': 35, 'R_over_km': '1854/5', 'ok': True, 'evals': 290, 'sup': [17.767693393148246, 17.767717470374777], 'minB_lower': 4.461557025194676, 'Rcrit_over_km_upper': 318.61575770647596, 'q_minus_pos': True}
-{'l': 36, 'R_over_km': '1904/5', 'ok': True, 'evals': 290, 'sup': [18.782994458137193, 18.783019853781727], 'minB_lower': 4.675843092090509, 'Rcrit_over_km_upper': 327.5756751403083, 'q_minus_pos': True}
-{'l': 37, 'R_over_km': '1956/5', 'ok': True, 'evals': 290, 'sup': [19.82649833997092, 19.82652514395747], 'minB_lower': 4.933831615206144, 'Rcrit_over_km_upper': 336.5355476820544, 'q_minus_pos': True}
-{'l': 38, 'R_over_km': '2008/5', 'ok': True, 'evals': 290, 'sup': [20.898205037926846, 20.898233288094296], 'minB_lower': 5.198750893199069, 'Rcrit_over_km_upper': 345.49537839464955, 'q_minus_pos': True}
-{'l': 39, 'R_over_km': '412', 'ok': True, 'evals': 290, 'sup': [21.998114551373074, 21.99814428611083], 'minB_lower': 5.4706009261268305, 'Rcrit_over_km_upper': 354.4551704548587, 'q_minus_pos': True}
-ALL OK secs 217.4
+paths: left 133 steps to |s|=207.6201, right 235 steps to s=79.0282
+C-VI' left : True {'prefix_in_U': 901, 'suffix_in_D_from': 598, 'npieces': 1064, 'in_tail': True, 'max_dist_in_D_part': 0.049879760132171214}
+C-VI' right: True {'prefix_in_U': 606, 'suffix_in_D_from': 0, 'npieces': 1880, 'in_tail': True, 'max_dist_in_D_part': 0.9897309094667435}
+tail lemma left : Re(e^{i th} f/(r-r+)) >= 0.0013905828154162016 True
+tail lemma right: Re(e^{i th} f/(r-rc)) <= -0.04306420636033315 True
+{'l': 0, 'R_over_km': '126/5', 'ok': True, 'evals': 368, 'sup': [0.05512486355898328, 0.05512496975067655], 'minB_lower': 0.03610964429845262, 'Rcrit_over_km_upper': 18.333855609905136, 'q_minus_pos': True}
+{'l': 1, 'R_over_km': '20', 'ok': True, 'evals': 368, 'sup': [0.029501430611902857, 0.02950149657916468], 'minB_lower': 0.02580461576424576, 'Rcrit_over_km_upper': 13.586208548405711, 'q_minus_pos': True}
+{'l': 2, 'R_over_km': '152/5', 'ok': True, 'evals': 368, 'sup': [0.08561312971275974, 0.0856132855587338], 'minB_lower': 0.04969300565545004, 'Rcrit_over_km_upper': 22.691360121069504, 'q_minus_pos': True}
+{'l': 3, 'R_over_km': '204/5', 'ok': True, 'evals': 368, 'sup': [0.16999487756157666, 0.16999516132907108], 'minB_lower': 0.08046460963415888, 'Rcrit_over_km_upper': 31.71795683044969, 'q_minus_pos': True}
+{'l': 4, 'R_over_km': '256/5', 'ok': True, 'evals': 368, 'sup': [0.2825712579249448, 0.28257170760176054], 'minB_lower': 0.11817275506932312, 'Rcrit_over_km_upper': 40.71370689894041, 'q_minus_pos': True}
+{'l': 5, 'R_over_km': '306/5', 'ok': True, 'evals': 368, 'sup': [0.4233218297053628, 0.423322474749273], 'minB_lower': 0.1567894109178948, 'Rcrit_over_km_upper': 49.694383843409724, 'q_minus_pos': True}
+{'l': 6, 'R_over_km': '358/5', 'ok': True, 'evals': 368, 'sup': [0.592238653484288, 0.5922395389134887], 'minB_lower': 0.20737157841414644, 'Rcrit_over_km_upper': 58.6665933761791, 'q_minus_pos': True}
+{'l': 7, 'R_over_km': '82', 'ok': True, 'evals': 368, 'sup': [0.7896393268264662, 0.7896404907413311], 'minB_lower': 0.2646857799508806, 'Rcrit_over_km_upper': 67.64721785006297, 'q_minus_pos': True}
+{'l': 8, 'R_over_km': '462/5', 'ok': True, 'evals': 368, 'sup': [1.0152526494792542, 1.0152541298601085], 'minB_lower': 0.32892378315068826, 'Rcrit_over_km_upper': 76.6231236278132, 'q_minus_pos': True}
+{'l': 9, 'R_over_km': '514/5', 'ok': True, 'evals': 368, 'sup': [1.2690717093361854, 1.2690735441451089], 'minB_lower': 0.40009047562382544, 'Rcrit_over_km_upper': 85.59557421890185, 'q_minus_pos': True}
+{'l': 10, 'R_over_km': '564/5', 'ok': True, 'evals': 368, 'sup': [1.5510953616321674, 1.5510975730528984], 'minB_lower': 0.4670160200849346, 'Rcrit_over_km_upper': 94.56552425049026, 'q_minus_pos': True}
+{'l': 11, 'R_over_km': '616/5', 'ok': True, 'evals': 368, 'sup': [1.8613229783773346, 1.8613256188196796], 'minB_lower': 0.5510085710375991, 'Rcrit_over_km_upper': 103.53361091636907, 'q_minus_pos': True}
+{'l': 12, 'R_over_km': '668/5', 'ok': True, 'evals': 368, 'sup': [2.199754188378571, 2.1997572958793747], 'minB_lower': 0.6419313272109481, 'Rcrit_over_km_upper': 112.50027242151612, 'q_minus_pos': True}
+{'l': 13, 'R_over_km': '144', 'ok': True, 'evals': 368, 'sup': [2.5663887596388006, 2.566392371913702], 'minB_lower': 0.7397844528788138, 'Rcrit_over_km_upper': 121.46582048082142, 'q_minus_pos': True}
+{'l': 14, 'R_over_km': '154', 'ok': True, 'evals': 368, 'sup': [2.9612265406469174, 2.9612306743432875], 'minB_lower': 0.8293028293658401, 'Rcrit_over_km_upper': 130.4304819810966, 'q_minus_pos': True}
