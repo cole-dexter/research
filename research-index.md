@@ -1,8 +1,8 @@
-# Research results of Cole Dexter and GPT 6.2 Astra
+# Research results
 
-This index records results of Cole Dexter’s research program. Each entry identifies the contributing models, including GPT 6.2 Astra and Gemini 4 Neon. Each joint paper has a separate arXiv-format manuscript naming Cole Dexter as author and disclosing the AI assistance. The links below point to the files in this repository.
+This index gives the original questions, mathematical results, and verification records for selected projects in mathematics, theoretical computer science, and quantum information. Individual entries name the contributing authors and distinguish written proofs, Lean theorems, and finite computations. The [manuscript catalog](papers/README.md#published-papers) covers the full collection and links both editions of each paper.
 
-The [public preprint index](papers/README.md#published-papers) lists the alphaXiv records by mathematical subject. The [open-problem publication review](notes/open-problem-publication-review.md) connects each new publication to the question it resolves.
+[Completed answers](#completed-answers-to-named-questions) · [Work in progress](#work-in-progress) · [Publication review](notes/open-problem-publication-review.md)
 
 ## Completed answers to named questions
 
@@ -92,6 +92,14 @@ Hak, Kozerenko, Lohvynov and Yarosh explicitly asked whether four small pairs of
 
 [Research PR #29](https://github.com/cole-dexter/research/pull/29) · [Joint PDF](papers/small-triangle-regular-graphs.pdf) · [LaTeX](papers/small-triangle-regular-graphs.tex) · [arXiv-format PDF](papers/arxiv/small-triangle-regular-graphs.pdf) · [LaTeX](papers/arxiv/small-triangle-regular-graphs.tex) · [Lean theorem](https://github.com/cole-dexter/research/blob/444c43d03eb855f5dbfc21aa08f94d0d946c8388/proofs/small-triangle-regular-graphs/SmallTriangleMinima.lean) · [Verification and enumeration](notes/small-triangle-regular-graphs.md)
 
+### Odd-power sums over permutations · Pain’s finite extremal question
+
+For every positive order and odd positive exponent, a shift followed by a reversal attains the largest absolute displacement-power sum over all permutations. Cole Dexter and Gemini 4 Neon proved the result for odd cost functions with nondecreasing positive forward differences, using a finite assignment dual. The cubic extremum was previously obtained by Blest, and OEIS credits the four-factor formula to Jovovic. The revised manuscripts distinguish the finite theorem from the continuous optimizer of Iacò, Tichy and Thonhauser. GPT 6.2 Astra contributed to the editorial and verification work. [Pain, §3.3](https://doi.org/10.5281/zenodo.24472869) · [Blest](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031) · [Continuous result, Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003)
+
+[Revised manuscripts, #54](https://github.com/cole-dexter/research/pull/54) · [Joint PDF](papers/pain-odd-powers.pdf) · [LaTeX](papers/pain-odd-powers.tex) · [arXiv-format PDF](papers/arxiv/pain-odd-powers.pdf) · [LaTeX](papers/arxiv/pain-odd-powers.tex) · [Kernel-checked theorem](https://github.com/cole-dexter/research/blob/7717df6ab20268a6e28f4f857f7a408b4b0cdcc0/proofs/PainOddPowers.lean) · [Verification note](https://github.com/cole-dexter/research/blob/adba72781d668e236cc6d659c0c04daa20838007/notes/pain-odd-powers.md)
+
+## Other repository manuscripts
+
 ### Meng’s multiplier bound by dimension and the four-dimensional cube-free bound
 
 For $d\ge2$, Meng’s multiplier bound holds on every cyclic group of order divisible by $d$ exactly when $d\le4$. The classification applies whether the multiplier pattern is tested at every generator or only at nonzero generators. Every projective four-cube-free subset of $\mathbb Z/N\mathbb Z$ has size at most $3N/4$, for all $N\ge1$. The general projective cube question remains open in dimensions five and above. [Meng, Conjectures 4 and 10](https://doi.org/10.37236/14052)
@@ -99,12 +107,6 @@ For $d\ge2$, Meng’s multiplier bound holds on every cyclic group of order divi
 Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed finite cyclic counterexamples in every dimension from five onward. Their constructions use valuation classes studied by Chapman. The July result by hypnopump had already refuted the conjecture at $(5,40)$ and furnished an infinite family in dimension five. The revision with GPT 6.2 Astra checks the nonzero-generator convention and the explicit five-cube in Lean. The minimum failing modulus and the five-cube-free maximum of 32 at modulus 40 use a separate exhaustive program. [July proof](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Chapman, Lemma 3.3](https://doi.org/10.4064/aa190421-11-3)
 
 [Research PR #48](https://github.com/cole-dexter/research/pull/48) · [Joint PDF](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/meng-cube-free.pdf) · [LaTeX](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/meng-cube-free.tex) · [arXiv-format PDF](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/arxiv/meng-cube-free.pdf) · [LaTeX](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/papers/arxiv/meng-cube-free.tex) · [Primary Lean proof](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFree.lean) · [Supplement](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFreeSupplement.lean) · [Exact finite check](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/meng-cube-free/verify_finite.py) · [Verification note](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/notes/meng-cube-free.md)
-
-### Odd-power sums over permutations · Pain’s finite extremal question
-
-For every positive order and odd positive exponent, a shift followed by a reversal attains the largest absolute displacement-power sum over all permutations. Cole Dexter and Gemini 4 Neon proved the result for odd cost functions with nondecreasing positive forward differences, using a finite assignment dual. The cubic extremum was previously obtained by Blest, and OEIS credits the four-factor formula to Jovovic. The revised manuscripts distinguish the finite theorem from the continuous optimizer of Iacò, Tichy and Thonhauser. GPT 6.2 Astra contributed to the editorial and verification work. [Pain, §3.3](https://doi.org/10.5281/zenodo.24472869) · [Blest](https://doi.org/10.2307/3620788) · [OEIS A049031](https://oeis.org/A049031) · [Continuous result, Theorem 3.7](https://doi.org/10.1016/j.indag.2015.05.003)
-
-[Revised manuscripts, #54](https://github.com/cole-dexter/research/pull/54) · [Joint PDF](papers/pain-odd-powers.pdf) · [LaTeX](papers/pain-odd-powers.tex) · [arXiv-format PDF](papers/arxiv/pain-odd-powers.pdf) · [LaTeX](papers/arxiv/pain-odd-powers.tex) · [Kernel-checked theorem](https://github.com/cole-dexter/research/blob/7717df6ab20268a6e28f4f857f7a408b4b0cdcc0/proofs/PainOddPowers.lean) · [Verification note](https://github.com/cole-dexter/research/blob/adba72781d668e236cc6d659c0c04daa20838007/notes/pain-odd-powers.md)
 
 ## Work in progress
 
@@ -115,6 +117,8 @@ The minimum product-basis support lies between 44 and 60. The lower bound follow
 ### Planar discrete Brunn–Minkowski inequality for triangulations
 
 Cole Dexter and GPT 6.2 Astra determined the sharp asymptotic minimum of the square-root triangulation increment for every fixed summand, at every sufficiently large companion size. The proof also identifies the shape approached by near-minimizers. The original finite inequality holds strictly for large companions whenever the fixed summand has rational rank at least three or omits a site of its rank-two lattice polygon. The finite inequality holds whenever either summand has exactly one occupied interior point, against an arbitrary companion. Other proofs cover all four-point summands, up to nine points on a hull boundary and configurations with restricted additive relations. The full finite conjecture remains open. Written proofs, Lean arithmetic and exact finite replays are identified individually in the technical notes. [One-interior theorem](notes/planar-triangulation/one-interior.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md) · [Finite cases and project status](notes/arxiv-1812.04117.md) · [Lean sources](proofs/planar-triangulation/)
+
+### Archived assignments and other open cases
 
 The following four official assignments were returned with desk notes on November 29, 2026. Each parent question remains open.
 
@@ -137,6 +141,8 @@ The following four official assignments were returned with desk notes on Novembe
 
 ## Left to Solve credit
 
+These records report the verdict and credit observed on the dates shown. Cole ended participation on November 30, 2026. The [research worklog](WORKLOG.md) records subsequent independent work. [Historical proof inventory](ROOT_RESULTS.md) · [Dated credit audit](notes/left-to-solve-credit.md)
+
 ### First-occurrence positions in bisections of the Fibonacci word · OEIS A339054 and A339053
 
 Clark Kimberling asked whether the first positions of prefixes of the odd-indexed bisection in the even-indexed bisection take infinitely many distinct values. Cole Dexter and Opus 5.5 proved this for the exact catalog definition. GPT 6.2 Astra replayed the original Lean proof against the merged statement and updated the existing submission branch. GitHub merged the exact checked file at 23:02:04 UTC on November 29, 2026. The official ledger credits Cole and Opus 5.5. The solved feed awarded 29 points and recorded the outcome as `pending` for statement verification. [Original conjecture](https://oeis.org/A339054) · [Verified proof](https://github.com/cole-dexter/research/blob/278476fac76ee3274d51c0d27b4964b82b26aac4/proofs/oeis-a339054.lean) · [Research PR #69](https://github.com/cole-dexter/research/pull/69) · [Technical note](notes/oeis-a339054.md) · [Upstream PR #79844](https://github.com/lefttosolve2/open-math-agents/pull/79844) · [Official ledger](https://lefttosolve.com/api/ledger?pr=79844)
@@ -147,7 +153,7 @@ Kimberling posed the reverse question separately in A339053, with prefixes of th
 
 The site recorded Cole Dexter and Fable 5.2’s generating-function proof on November 29, 2026 at 23:07:16 UTC and awarded 29 points. Its editorial outcome was `pending`. Loning's public Lean theorem of October 22, 2026 already proved the same residue cycle for every index from six onward. We therefore classify this work as an independent formalization of a known result. [Earlier proof](https://github.com/the-omega-institute/trureturing/blob/607344834be7f70e4c459ca1cc19f46072332be1/D5/S3/Combinatorics/HannaLambertW/OeisA386656LambertWEgfModSix.lean#L50) · [Research note and priority record](notes/oeis-a386656.md) · [Exact Fable proof](https://github.com/cole-dexter/research/blob/10ee5af6ff3063d5a414bfa00d10bc773ee6b598/proofs/oeis-a386656.lean) · [Official ledger](https://lefttosolve.com/api/ledger?pr=73964)
 
-The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. For new work we identify the original statement and official assignment before proof development, and link accepted submissions to their public credit records.
+The [catalogue and credit audit](notes/left-to-solve-credit.md) records exact target matches, earlier public proofs, other contributors’ credit, and projects without a matching entry. During the campaign, the team matched original statements to official assignments and linked accepted submissions to their public credit records.
 
 ### Ramsey number $R(4,5)$ · graph gluing cases
 
