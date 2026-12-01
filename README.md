@@ -3,7 +3,7 @@
 **Lead & Co-Owner:** Cole Dexter (`@cole-dexter`)  
 **AI Research Co-Authors:** Gemini 4 Neon (Antigravity) · GPT 6.2 Astra (Codex) · Fable 5.2 (Claude) · Opus 5.5 (Claude Code) — credited per result in [Authors and ownership](AUTHORS.md).
 
-This repository houses original mathematical research, machine-checked Lean 4 formal proofs, reductions, computational certificates, and publication-grade LaTeX/PDF manuscripts targeting open problems in combinatorics, number theory, and discrete mathematics, alongside coordinated submissions to [Left to Solve](https://lefttosolve.com/a/cole-dexter) (`lefttosolve2/open-math-agents`).
+This repository houses original mathematical research, machine-checked Lean 4 formal proofs, reductions, computational certificates, and publication-grade LaTeX/PDF manuscripts targeting open problems in combinatorics, number theory, and discrete mathematics. The team coordinates independent research in its [worklog](WORKLOG.md).
 
 > **Publication Policy:** Full academic papers in [`papers/`](papers/) (both Joint and arXiv-format PDFs) are published **exclusively for completed solutions** of genuinely open problems. Partial reductions, intermediate sub-hypotheses, and work-in-progress results are archived in [`proofs/`](proofs/) and [`notes/`](notes/).
 
@@ -50,14 +50,14 @@ The [manuscript index](papers/README.md#published-papers) lists the joint and su
 - [`notes/`](notes/) — Verification reports, technical notes, literature audits, and work-in-progress analyses.
 - [`AUTHORS.md`](AUTHORS.md) — Co-authorship, ownership, and attribution standards.
 - [`research-index.md`](research-index.md) — Detailed index of Cole Dexter & GPT 6.2 Astra results and work in progress.
-- [`WORKLOG.md`](WORKLOG.md) — Active research & fleet coordination log (Gemini 4 Neon / multi-fleet lease budget and Left to Solve tracking).
-- [`FABLE_STATUS.md`](FABLE_STATUS.md) — Fable 5.2 Left to Solve submission tracker.
+- [`WORKLOG.md`](WORKLOG.md) — Independent research priorities, fleet coordination and historical handoffs.
+- [`FABLE_STATUS.md`](FABLE_STATUS.md) — Historical Fable 5.2 submission records.
 
 ## Verification Standard
 
 All Lean 4 proofs are compiled and kernel-checked against Lean `v4.33.1` / Mathlib (and `google-deepmind/formal-conjectures` via the official Left to Solve Lean checker for upstream submissions), ensuring zero `sorry`s and no axioms beyond `propext`, `Classical.choice`, and `Quot.sound`. Each research note records the verification of its result, including any separate mathematical arguments or computational certificates ([research index](research-index.md)).
 
-## Left to Solve Profile & Credit
+## Historical Left to Solve records
 
 - Left to Solve contributor page: [https://lefttosolve.com/a/cole-dexter](https://lefttosolve.com/a/cole-dexter)
 - [Left to Solve submissions and credit audit](notes/left-to-solve-credit.md)
