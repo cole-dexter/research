@@ -47,3 +47,32 @@ Indeed, partial transposition gives the diagonal expectation on the product vect
 The $n_j$ are the singular values because the two blocks have orthogonal row and column spaces. A nonzero line offset makes each block's row and column syndromes distinct, so $p_0=p_1=0$. The inequality certifies nonnegativity when the smaller-to-larger singular-value ratio is at most $4-\sqrt{15}$ in that case and at most $8-\sqrt{63}$ in the matched case. The criterion applies with different residual dyads on the two occupied blocks.
 
 The exact Python check reconstructs both example matrices, sums all sixteen partial-trace terms for their physical energies, computes the separator on the full decoded Bell profile, and checks the eight multiplier corners. [Standard-library replay](../../checks/four-copy-werner/dual-rank/line_obstructions.py)
+
+## An obstruction using only locally invariant Werner moments
+
+Even averaging over independent physical changes of basis and site permutations leaves a distinction between all physical rank-two profiles and those with a common residual vector on one side. Suppose the range of $C$ lies in the three-dimensional space $\mathbb C^3\otimes x$ in collective coordinates, with $x$ a unit residual vector. This includes the entire [logical-factor theorem](collective-product.md). Let $P$ project onto this space. It commutes with both collective Weyls. Its single-site reduction at any physical site $i$ consequently commutes with both qutrit Weyls and has trace three, so $\operatorname{Tr}_{\ne i}P=I_3$.
+
+For the nine local Weyls $U$ acting at $i$, the operators $PU_i/\sqrt3$ are Hilbert–Schmidt orthonormal. Indeed their inner products reduce by cyclicity to traces against $\operatorname{Tr}_{\ne i}P$. Since $PC=C$, Bessel's inequality and expansion in the single-site Weyl basis give
+
+$$
+ \|\operatorname{Tr}_{\ne i}C\|_F^2
+ =\tfrac13\sum_U|\operatorname{Tr}(U_i^*C)|^2\le \|C\|_F^2.
+$$
+
+The same inequality holds for a common residual vector on the right by taking adjoints. Sum over the four sites. Both sides are invariant under conjugation of $C$ by independent physical-site unitaries and under permutations of the sites. Each partial-trace squared norm is itself a linear statistic of the physical Bell probabilities, obtained from the product of the three unnormalized Bell projectors on the traced sites. Thus the bound survives all such twirls and convex mixtures of the resulting profiles.
+
+Take the unit physical matrix $C=(|0\rangle\langle0|+|1\rangle\langle1|)\otimes(|0\rangle\langle0|)^{\otimes3}/\sqrt2$. Its four single-site reductions have squared norms $1,2,2,2$. Their sum $7$ exceeds the common-residual bound $4$. Its physical Werner energy is exactly zero, since the central rank-two projector attains the one-copy endpoint. This separates the two moment sets even for observables with the full local and permutation symmetries of the Werner problem. It leaves open the sign of the particular four-copy observable.
+
+## A numerical-radius bound cannot control independent right factors by itself
+
+On an offset-one charge line, fix a common residual left vector $x$. Compressing the diagonal and cross-block multipliers against $x$ gives operators $D,K$ on Bob's residual space, with equal diagonal blocks $D$ and opposite off-diagonal blocks $K,K^*$. For positive definite $D$ put $N=D^{-1/2}KD^{-1/2}$. Testing a common right vector bounds its numerical radius, whereas allowing two independent right vectors requires its operator norm to be at most one.
+
+With $x=|000\rangle+2|100\rangle$, the space spanned by $011,111,211$ reduces $D$, and the only nonzero part of $K$ acts on that space. In the listed order,
+
+$$48D=\operatorname{diag}(54,30,36),\qquad 48K=-12(E_{21}+E_{23}).$$
+
+The full $D$ is positive definite. The normalized $N$ is square-zero of rank one, so $w(N)=\|N\|/2$ by restricting to its orthogonal initial and final lines. Direct evaluation gives $\|N\|^2=2/9$. Thus even this physical family attains the full factor of two between the two norms. The example itself has positive sign. [Exact Fourier and positive-definiteness replay](../../checks/four-copy-werner/dual-rank/line_cross_norm.py)
+
+The positive diagonal envelopes used for [two crossing logical projectors](five-charges.md) cannot be transferred unchanged to two independent blocks on a single line. In this case the two diagonal operators are the same $D$. If diagonal arrays $s,t\ge0$ satisfy $s_z t_z\ge |K_z|^2$ pointwise, their mean dominates $|K|$. To establish both diagonal product bounds $D-\operatorname{diag}s\ge0$ and $D-\operatorname{diag}t\ge0$ on residual products would consequently require $D-|K|$ to have nonnegative product expectation.
+
+There are elementary product violations of that requirement in both types of line. Use the horizontal charges $(k,l)$ and residual Bell distribution uniform on all shifts $u$ with fixed clock $v$; this is realized by a pair of Fourier basis vectors. Write $a_k=16h_{k,l}(u,v)$. In the through-origin case $l=0,v=0$ the sum of all $a_k$ over the 27 shifts is $81$. The squared magnitudes $|a_0+\omega a_1+\omega^2a_2|^2$ are $144,468,225$ with counts $18,8,1$. For the parallel line $l=1,v=(1,0,0)$ the sum is $162$, and the squared magnitudes are $432,0,324$ with counts $18,6,3$. Dividing the resulting differences by $27\cdot48$ gives $-25/216-\sqrt{13}/27$ and $1/12-\sqrt3/6$, respectively. Both are strictly negative. This excludes the proposed pointwise envelopes for two arbitrary dyads. It preserves the possibility of a proof retaining the cross-block phases.
