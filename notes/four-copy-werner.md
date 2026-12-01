@@ -1,0 +1,79 @@
+# Four-copy Werner positivity on all two-check qutrit stabilizer codes
+
+Cole Dexter and GPT 6.2 Astra · Technical note · December 1, 2026
+
+**Theorem.** Let $Q$ be any joint eigenspace of two independent commuting four-qutrit Pauli checks. If Alice's support lies in $Q$, the four-copy qutrit Werner endpoint has nonnegative partial-transpose expectation on every vector of Schmidt rank at most two. Bob's support is arbitrary. This covers every two-dimensional subspace of each nine-dimensional $Q$, including subspaces whose vectors are not stabilizer states.
+
+The full four-copy endpoint allows arbitrary choices of Alice's support and remains open. The result here includes the one-logical-qutrit case because a code with three independent checks lies inside a code defined by any two of them. Local one-qutrit unitary images of the checked spaces also satisfy the theorem, by the covariance described below.
+
+## Endpoint and earlier results
+
+Write $|\Omega\rangle=\sum_{j=0}^2|j,j\rangle$ and $H=I-|\Omega\rangle\langle\Omega|/2$. Up to a positive normalizing scalar, $H$ is the partial transpose of the qutrit Werner state $I-F/2$, where $F$ swaps the two qutrits. The theorem concerns $H^{\otimes4}$ across the cut from Alice's four qutrits to Bob's four qutrits. Each factor is invariant under $U\otimes\overline U$ for any unitary $U$.
+
+Mishra and Senthilkumar give the general Bell spectrum of a stabilizer-code compression in Proposition 14(a) of their compression notes. They also establish separability for the specific four-qutrit distance-two code in Proposition 14(c), and for the three-qutrit code used below in Proposition 12. Their proof of Theorem 14 in their support-and-projector notes gives the separable compression for even repetition blocks. The present calculation combines these inputs with a classification of all two-check generator profiles and a Schmidt-overlap test on each remaining sector. [Compression notes, Propositions 12 and 14](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/compression-notes/NOTES.md) · [Support and projector notes, proof of Theorem 14](https://github.com/anshM123/werner-npt-research/blob/cdbaf899902c0541e652c70451ea8f355e5208be/support-and-projector-notes/NOTES.md)
+
+The one-, two- and three-copy endpoints used in the reductions hold without support restrictions. Tomar's Theorem 1.1 gives the three-copy result; his Theorem 1.2 and Lemma 2.3(b) also imply the two-copy inequality. [Tomar, *Undistillability of Werner states from three, four and five copies*](https://doi.org/10.5281/zenodo.23992387)
+
+The original physical question asks whether four copies of the normalized state $(2I-F)/15$ can yield a distillable pair of qubits. A negative Schmidt-rank-two expectation is sufficient. An unrestricted proof of nonnegativity would establish four-copy undistillability. A claim of bound entanglement for a different, eight-level Werner state does not determine this endpoint. [Foundational distillation criterion](https://doi.org/10.1103/PhysRevA.61.062312) · [Faisal’s dimension-eight preprint](https://arxiv.org/abs/2611.34921)
+
+A separate full solution from this investigation concerns a single pair of physical or encoded qutrits. Its probability test determines the exact boundary for Schmidt number three in a Weyl–Bell-diagonal state. [Paper, proofs and scope](../papers/qutrit-bell-schmidt-number.md)
+
+## The finite normal forms
+
+Use Pauli labels $(x,z)\in\mathbb F_3^2$ for $X^xZ^z$ up to phase. Choose an ordered basis $g,h$ for the two-check group $S$ of labels. Independence gives $|S|=9$, and commutation says that $\sum_i\det(g_i,h_i)=0$ in $\mathbb F_3$. Different eigenvalues of the same checks give Pauli translates of the code: the map from physical labels to the two symplectic pairings with $g,h$ is surjective by nondegeneracy and independence. Local Pauli covariance therefore allows any choice of joint character.
+
+At a single site, the local Clifford group induces $\mathrm{SL}_2(\mathbb F_3)$ on its Pauli labels. The Fourier and quadratic phase gates supply the elementary symplectic matrices. Set $e=(1,0)$ and $f=(0,1)$. The ordered pair $(g_i,h_i)$ can be taken to be one of:
+
+| Local rank | Ordered pair of local generators |
+|---|---|
+| 0 | $(0,0)$ |
+| 1 | $(e,0),(0,e),(e,e),(e,-e)$ |
+| 2 | $(e,f),(e,-f)$ |
+
+For rank one, the ratio of the coefficients of the two proportional columns is a projective point, and a local determinant-one transformation can send any nonzero vector to $e$. For rank two, the determinant of the ordered pair fixes its orbit: two invertible matrices with the same determinant have determinant-one quotient. Permuting the four sites lets us sort their types. The seven types yield $\binom{10}{4}=210$ sorted lists. Removing noncommuting or dependent generator pairs leaves **79** lists. Some lists describe equivalent codes; retaining them only repeats tests. [Bahramgiri and Beigi, *Graph States Under the Action of Local Clifford Group in Non-Binary Case*, §III](https://arxiv.org/abs/quant-ph/0610267)
+
+## Removing small stabilizers
+
+If $S$ contains a weight-one word, the code is confined to a fixed local state at that site. In a suitable local basis the corresponding one-sided compression of $H$ is $I-|0\rangle\langle0|/2$ on Bob and is positive. The remaining three-copy endpoint applies.
+
+If $S$ contains a weight-two word, local Clifford transformations and a shift of labels put its eigenspace on those two sites into the form $\operatorname{span}\{|j,j\rangle:0\le j<3\}$. Indeed a diagonalized check equates two ternary symbols up to an invertible affine relabeling. Restricting Alice to that space makes the two-site compression separable. For clarity, on Bob's unequal strings the compression has only nonnegative product-diagonal entries. On Bob's matched strings $|j,j\rangle$ it is, in the two logical indices,
+
+$$
+\frac14|\Omega\rangle\langle\Omega|+\sum_{i\ne j}|i,j\rangle\langle i,j|.
+$$
+
+To see separability, take the three coordinates of $v$ independently and uniformly among the cube roots of unity. The average of the unnormalized projector onto $v\otimes\bar v$ is $|\Omega\rangle\langle\Omega|+\sum_{i\ne j}|i,j\rangle\langle i,j|$. A quarter of that average, plus the remaining diagonal terms, gives the displayed block. This is the two-site instance of the even-repetition argument cited above. Tensoring a separable positive block with a two-block-positive operator preserves two-block positivity: contract the original vector by each product bra in a separable decomposition, which cannot increase its Schmidt rank, and sum the resulting nonnegative expectations. The unrestricted two-copy endpoint now applies.
+
+Of the 79 lists, 30 are handled by a weight-one word and 31 more by a weight-two word.
+
+## The logical Bell spectra and the overlap bound
+
+For $b$ sites with a two-check group $S$, the logical dimension is $D=3^{b-2}$. Bob splits into nine local syndrome subspaces, one for each character of $S$. In each sector the compressed operator is diagonal in a basis of $D^2$ maximally entangled states across Alice's logical space and this sector of Bob. The eigenvalues are indexed by Pauli cosets $u+S$ of fixed syndrome and equal
+
+$$
+\lambda(u+S)=\frac{1}{9}\sum_{v\in u+S}\left(-\frac12\right)^{b-\operatorname{wt}(v)}.
+$$
+
+Here $\operatorname{wt}(v)$ is the number of nonidentity sites. One way to see the coset average is to start from the physical Bell basis. The one-site identity label has eigenvalue $-1/2$, and the eight orthogonal Bell vectors have eigenvalue $1$. Projecting a physical Bell vector onto Alice's chosen character merges the nine vectors in its stabilizer coset, up to phases, with equal squared projections $1/9$. A physical Pauli maps one syndrome eigenspace onto another unitarily, so the resulting normalized logical vector has $D$ equal Schmidt coefficients. Distinct logical Pauli classes in the same sector are orthogonal by the trace orthogonality of logical Paulis. This is the spectrum of Mishra and Senthilkumar, Proposition 14(a). Projecting onto a syndrome on Bob preserves the Schmidt-rank bound, so each sector can be checked separately.
+
+A unit vector of Schmidt rank at most two has squared overlap at most $2/D$ with a normalized $D$-dimensional Bell vector. Indeed its coefficient matrix has Frobenius norm one and nuclear norm at most $\sqrt2$. Its overlap with a Bell vector is the trace pairing against a unitary divided by $\sqrt D$. For $b=4$, write the sector eigenvalues in increasing order as $\lambda_1,\ldots,\lambda_{81}$. Among probability vectors with each entry at most $2/9$, the smallest weighted sum assigns probability $2/9$ to each of the first four and $1/9$ to the fifth. Thus
+
+$$
+\langle H^{\otimes4}\rangle\ \ge\ \frac{2(\lambda_1+\lambda_2+\lambda_3+\lambda_4)+\lambda_5}{9}
+$$
+
+for each normalized Schmidt-rank-at-most-two vector in that sector.
+
+Of the 18 remaining lists, 16 have four active sites. Their 144 sectors comprise 87 with nonnegative spectrum and 57 with a negative eigenvalue that pass this overlap bound. The other two lists have one idle site. On the three active sites they are equivalent to $\langle XXX,ZZZ\rangle$ up to generator inversion. Proposition 12 cited above proves that its compression is separable. The checker also verifies this from the spectra: multiplied by $9\cdot2^3$, the nine eigenvalues in a sector are either $36$ eight times and $63$ once, or $36$ six times and $54$ three times. For a Bell-diagonal $3\times3$ block with smallest eigenvalue $m\ge0$, the condition $\sum_i(\lambda_i-m)\le3m$ implies separability. To see this, allocate $(\lambda_i-m)/3$ copies of $I+3P_i$ to each Bell projector $P_i$ and leave the unused multiple of $I$. Each $I+3P_i$ is separable by the same product-phase average above, with the missing product-diagonal terms added and a local unitary applied. Both spectra pass. The remaining idle site carries $H$, whose one-copy endpoint holds. This exhausts the 79 lists and proves the theorem.
+
+## Exact replay
+
+Run `python3 checks/four-copy-werner/stabilizer_codes.py` from the repository root. [Verification script](../checks/four-copy-werner/stabilizer_codes.py). It enumerates the local profiles, computes a coset's syndrome by its two symplectic pairings, and evaluates the scaled integer eigenvalue $9\cdot 2^b\,\lambda=\sum_{v\in u+S}(-1)^{b-\operatorname{wt}(v)}2^{\operatorname{wt}(v)}$. It checks the syndrome and logical dimensions, the four profile counts, the 87 and 57 sector counts, and the two three-site spectra. The verifier uses the Python standard library. The overlap argument, separability reductions and the unrestricted lower-copy endpoint are the mathematical inputs to this finite calculation.
+
+## Other approaches checked
+
+- A parity condition on triples of words characterizes when restricting the computational support on Alice’s side makes the entire operator separable. [Coordinate-code argument](four-copy-werner-coordinate-codes.md)
+- A sector argument rules out a witness on at most three occupied rows or columns, for any number of copies. Its four-copy specialization is also consistent with the previously known lower-copy reductions. [Sparse support and integer checks](four-copy-werner-sparse.md)
+- Tomar’s finite certificate has strictly positive slack at $t=0.4979$, where the endpoint is $t=1/2$. Spectral comparison and the published margin extend the guaranteed interval to $t=0.49791143285$. The reference margins alone leave a gap to $1/2$. [Comparison, assumptions and replay](four-copy-werner-margin.md)
+
+One remaining case has Alice’s support in an eigenspace of a single Pauli check acting on every site, with no second commuting check fixing that support. The two-check classification leaves such planes available for an exact negative-witness search. Any candidate must still have Schmidt rank at most two and a strictly negative expectation for the physical operator.
