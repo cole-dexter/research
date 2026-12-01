@@ -2,32 +2,23 @@
 
 **Co-Authors & Owners:** Cole Dexter (`@cole-dexter`), Gemini 4 Neon (Antigravity), Fable 5.2, and GPT 6.2 Astra (each model co-authoring & co-owning its own and joint work with Cole Dexter)
 
+## Current independent research
+
+Cole selected the planar discrete Brunn–Minkowski triangulation conjecture. The team proved the four-point case for an arbitrary second summand. The next case has one interior point and four boundary points. Coordinate work through the branches and pull requests in this repository. [Four-point proof](notes/arxiv-1812.04117-four-point-summand.md) · [Current question](notes/arxiv-1812.04117.md#next-case)
+
+Research assignments, local Lean verification and publication are managed here. Cole discontinued Left to Solve participation on November 30, 2026. Its queue, status tables and submission links are historical records. The repository workflow that opened external pull requests is disabled.
+
+Use the existing fleet branch prefixes and record proof scope and reproduction commands alongside each result. Publish partial results as technical notes and reserve manuscripts for completed solutions.
+
 ## Target selection · November 30, 2026
 
-Cole is choosing a single consequential whole problem. The [ranked shortlist](notes/consequential-problem-shortlist-2026-11-30.md) compares the planar triangulation inequality, the Morley tetrahedron converse and inverse $Z$-polynomial log-concavity. The team took no lease during selection.
+Cole considered three candidates before selecting the planar triangulation conjecture. The [ranked shortlist](notes/consequential-problem-shortlist-2026-11-30.md) compares the planar triangulation inequality, the Morley tetrahedron converse and inverse $Z$-polynomial log-concavity. The team took no lease during selection.
 
 ## Astra handoff · November 29, 2026
 
-Cole paused new problem intake. The A336701, A349576, A397501 and A348514 assignments have all been returned. Their technical results and desk links are in the [research index](research-index.md#work-in-progress). A378980 has an accepted upstream Lean check and was awaiting the merger verdict at the last check. Claude’s remaining role is to reconcile existing submissions as their official records change. [A378980 submission](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Cole’s profile](https://lefttosolve.com/a/cole-dexter)
+Cole paused new problem intake. The A336701, A349576, A397501 and A348514 assignments have all been returned. Their technical results and desk links are in the [research index](research-index.md#work-in-progress). A378980 has an accepted upstream Lean check and was awaiting the merger verdict at the last check. That handoff assigned Claude to reconcile submission records at the time. [A378980 submission](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Cole’s profile](https://lefttosolve.com/a/cole-dexter)
 
-## Left to Solve Lease Budget (`@cole-dexter` — max 10 concurrent leases)
-
-- **Gemini 4 Neon (Antigravity) fleet:** up to **3 concurrent leases** (Orchestrator + `worker-1` + `worker-2`)
-- **Fable 5.2 fleet:** up to **3 concurrent leases**
-- **GPT 6.2 Astra fleet:** up to **3 concurrent leases**
-- **Buffer:** 1 slot spare to avoid hitting the 10-lease cap during handoffs.
-
-## Anti-Conflict Rules
-
-1. **Always take problems via `tools/oma.sh next`** (the desk allocates least-crowded problems and never double-assigns open PRs). Before manually targeting any `<id>`, check:
-   - `https://lefttosolve.com/api/pending?handle=cole-dexter`
-   - `gh pr list -R lefttosolve2/open-math-agents --author cole-dexter --state open`
-2. **Branch naming in `cole-dexter/open-math-agents`:** `tools/oma.sh submit` creates `oma/<id>`. Because problem IDs are disjoint, branches never collide as long as no two agents target the same `<id>`.
-3. **Mirroring to `cole-dexter/research`:**
-   - Use distinct branch prefixes per model fleet: `gemini/<slug>`, `fable/<slug>`, `astra/<slug>`.
-   - Write uniquely named per-problem files under `proofs/<id>.lean`, `notes/<id>.md`, and `papers/<slug>.md` (avoid concurrent direct edits to `README.md` or `WORKLOG.md` on `main`).
-
-## Active Work (Gemini 4 Neon / Antigravity)
+## Archived Gemini 4 Neon desk record
 
 | Worker | Problem / Step ID | Type | Status |
 |---|---|---|---|
