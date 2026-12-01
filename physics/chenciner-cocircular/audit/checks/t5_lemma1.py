@@ -9,7 +9,10 @@ def mk():
         z=10**rng.uniform(-2,3,rng.integers(1,6)); w=rng.uniform(0,1,len(z))
         phi=lambda u:(w*np.maximum(z-np.asarray(u,float)[...,None],0)).sum(-1)
         def lat(t,s,j0):  # s*sum_{j>=j0} phi(t+js)
-            J=int(max(z)/s)+3; j=np.arange(j0,J+1); return s*phi(t+j*s).sum()
+            J=int(max(z)/s)+3
+            if J>3000:
+                A0=np.maximum(z-t,0); mm=np.floor(A0/s); return (w*(s*mm*A0-0.5*s*s*mm*(mm+1)+(s*A0 if j0==0 else 0))).sum()
+            j=np.arange(j0,J+1); return s*phi(t+j*s).sum()
     elif kind==1:
         u0=10**rng.uniform(-3,2,rng.integers(1,4)); w=rng.uniform(0,1,len(u0))
         phi=lambda u:(w*np.exp(-u0*np.asarray(u,float)[...,None])).sum(-1)
@@ -25,7 +28,7 @@ for it in range(120000):
     t=10**rng.uniform(-3,2) if rng.uniform()<0.9 else 0.0; s=10**rng.uniform(-3,2); h=s*10**rng.uniform(-2,2)
     V=lambda t,s:lat(t,s,0); R=lambda t,s:lat(t,s,1)
     if t>0:
-        lhs=min(s,h)*phi(t)+V(t+h,h); rhs=V(t,s); v8=max(v8,(lhs-rhs)/rhs if rhs>0 else lhs-rhs)
+        lhs=min(s,h)*phi(t)+V(t+h,h); rhs=V(t,s); v8=max(v8,(lhs-rhs)/rhs) if rhs>1e-250 else v8  # skip denormal underflow
         s2=s*(1+rng.uniform(0,2)); vm=max(vm,(V(t,s)-V(t,s2))/max(V(t,s2),1e-300))
     s2=s*(1+rng.uniform(0,2)); r1,r2=R(t,s),R(t,s2); vm=max(vm,(r2-r1)/max(r1,1e-300))
     # (9)

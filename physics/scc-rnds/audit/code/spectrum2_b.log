@@ -1,0 +1,22 @@
+l= 2 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 21.823417556-2.546020534i, 21.541738901-7.679366044i   [WKB guess 22.3793 -2.5364i]
+l= 3 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 30.936623541-2.541183255i, 30.739075473-7.643995035i   [WKB guess 31.3310 -2.5364i]
+l= 4 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 39.976821662-2.539267534i, 39.824296189-7.630024844i   [WKB guess 40.2827 -2.5364i]
+l= 5 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 48.984506424-2.538313938i, 48.860170047-7.623075655i   [WKB guess 49.2345 -2.5364i]
+l= 6 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 57.974847880-2.537770324i, 57.869860675-7.619115151i   [WKB guess 58.1862 -2.5364i]
+l= 7 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 66.954836836-2.537431049i, 66.863967183-7.616643643i   [WKB guess 67.1379 -2.5364i]
+l= 8 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 75.928148137-2.537205073i, 75.848039116-7.614997584i   [WKB guess 76.0896 -2.5364i]
+l= 9 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 84.896899936-2.537046990i, 84.825267310-7.613846107i   [WKB guess 85.0413 -2.5364i]
+l=10 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: 93.862399600-2.536932071i, 93.797617980-7.613009062i   [WKB guess 93.9931 -2.5364i]
+l=11 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: fail, fail   [WKB guess 102.9448 -2.5364i]
+l=12 imaginary-axis modes (t<=6): 
+      photon-sphere n=0,1: fail, fail   [WKB guess 111.8965 -2.5364i]

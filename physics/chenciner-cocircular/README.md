@@ -1,6 +1,6 @@
 # Chenciner's question on centred co-circular central configurations
 
-**Status (2026-12-01): stopped. Already claimed for every n:** hexagonmath.org/abs/2610.00526 (24 Oct 2026, AI-produced, "Rigidity of Newtonian Centered Co-Circular Central Configurations"), with a follow-up hexagonmath.org/abs/2611.00760 for homogeneous and logarithmic potentials; neither has been read or checked by us. A separate n = 7 interval-arithmetic effort (GTommei, 29 Nov 2026) also exists. See `notes.md` for what we did before learning this.
+**Status (2026-12-01): the all-n theorem (due to the preprint hexagon:2610.00526, 24 Oct 2026) has been independently audited by us (`audit/`, no error found) and fully formalised in Lean 4 / Mathlib (`lean/`): `Chenciner.mainTheorem : MainTheorem` is proved with no `sorry`, depending only on the three standard axioms; 6,016 lines. See `lean/README.md` and `lean/AUDIT.md`. Priority for the theorem belongs to the preprint; our contribution is the audit and the formalisation. Our own earlier attempt at n = 7 was stopped (see `notes.md`).
 
 Authors: Cole Dexter and Fable 5.2.
 

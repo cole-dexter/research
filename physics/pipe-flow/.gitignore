@@ -1,4 +1,5 @@
 *.pdf
 __pycache__/
 src/
+src_cwz/
 papers/

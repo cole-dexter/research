@@ -1,0 +1,30 @@
+== E3: scaled long-wave curve sigma(k)=Re*max Re(lambda), k=alpha*Re, at Re=1e5 (eps=1/Re^2 ~ 0)
+n=0: -14.682 -14.683 -14.778 -15.068 -15.558 -16.255 -17.175 -18.337 -21.533 -26.345 -33.089 -89.341 -282.853
+n=1: -14.682 -14.678 -14.352 -13.760 -13.261 -12.947 -12.841 -12.949 -13.854 -15.822 -30.304 -72.033 -228.033
+n=2: -26.375 -26.371 -26.086 -25.497 -24.912 -24.442 -24.116 -23.944 -24.073 -24.857 -43.099 -104.239 -330.024
+n=3: -40.706 -40.704 -40.486 -39.986 -39.432 -38.935 -38.537 -38.253 -38.042 -38.319 -48.275 -143.732 -455.008
+n=5: -76.939 -76.938 -76.812 -76.482 -76.054 -75.608 -75.190 -74.825 -74.294 -74.056 -77.377 -179.075 -724.448
+n=1 maximiser: k*=50.022, sigma*=-12.84059  (alpha=0 limit: -j_11^2=-14.68197; n=0 zero-flux: -26.3746; alpha=0 flux mode -j_01^2=-5.7832)
+   Re=100: k*=51.50 alpha*=5.150e-01 sup growth=-1.280612e-01 = -12.8061/Re
+   Re=300: k*=50.30 alpha*=1.677e-01 sup growth=-4.278047e-02 = -12.8341/Re
+   Re=1000: k*=50.04 alpha*=5.004e-02 sup growth=-1.283998e-02 = -12.8400/Re
+   Re=10000: k*=50.02 alpha*=5.002e-03 sup growth=-1.284058e-03 = -12.8406/Re
+   Re=1e+06: k*=50.01 alpha*=5.001e-05 sup growth=-1.284059e-05 = -12.8406/Re
+== Energy stability check (Joseph-Carmi Re_E=81.49, n=1, alpha~1.07)
+  n=0: Re_E=180.608 at alpha=3.739
+  n=1: Re_E=81.520 at alpha=1.082
+  n=2: Re_E=91.041 at alpha=0.051
+  n=3: Re_E=110.195 at alpha=0.050
+== E5: cancellation in the Taylor series about r=0 (model: -nu(U''+U'/r-(n^2/r^2+l^2)U)+i l(lam-r^2)U=0, U=r^n sum c_j r^2j)
+  k=alpha*Re=100 lam=0.5: terms to converge=286, log2(max term)=5, cancellation bits=4   [sqrt(k)=10]
+  k=alpha*Re=100 lam=1.0: terms to converge=286, log2(max term)=8, cancellation bits=4   [sqrt(k)=10]
+  k=alpha*Re=1000 lam=0.5: terms to converge=391, log2(max term)=28, cancellation bits=18   [sqrt(k)=32]
+  k=alpha*Re=1000 lam=1.0: terms to converge=394, log2(max term)=38, cancellation bits=20   [sqrt(k)=32]
+  k=alpha*Re=10000 lam=0.5: terms to converge=581, log2(max term)=108, cancellation bits=64   [sqrt(k)=100]
+  k=alpha*Re=10000 lam=1.0: terms to converge=589, log2(max term)=142, cancellation bits=71   [sqrt(k)=100]
+  k=alpha*Re=100000 lam=0.5: terms to converge=955, log2(max term)=370, cancellation bits=212   [sqrt(k)=316]
+  k=alpha*Re=100000 lam=1.0: terms to converge=981, log2(max term)=477, cancellation bits=235   [sqrt(k)=316]
+  k=alpha*Re=1e+06 lam=0.5: terms to converge=1779, log2(max term)=1203, cancellation bits=681   [sqrt(k)=1000]
+  k=alpha*Re=1e+06 lam=1.0: terms to converge=1859, log2(max term)=1543, cancellation bits=756   [sqrt(k)=1000]
+  k=alpha*Re=1e+07 lam=0.5: terms to converge=3781, log2(max term)=3846, cancellation bits=1265   [sqrt(k)=3162]
+  k=alpha*Re=1e+07 lam=1.0: terms to converge=4028, log2(max term)=4923, cancellation bits=1264   [sqrt(k)=3162]
