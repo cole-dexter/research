@@ -104,6 +104,10 @@ For every positive order and odd positive exponent, a shift followed by a revers
 
 ## Work in progress
 
+### Support of four maximally entangled six-level systems
+
+The minimum product-basis support lies between 44 and 60. The lower bound follows from a restriction on the symbols of unsaturated entries in the three unitary rearrangements of a four-index tensor. The finite certificate checks the 216 residual ternary cases. [Technical note](notes/ame-six-support.md) · [Verifier](checks/ame-six-support.py) · [Original question](https://arxiv.org/abs/2610.16673)
+
 ### Planar discrete Brunn–Minkowski inequality for triangulations
 
 Cole Dexter and GPT 6.2 Astra determined the sharp asymptotic minimum of the square-root triangulation increment for every fixed summand, at every sufficiently large companion size. The proof also identifies the shape approached by near-minimizers. The original finite inequality holds strictly for large companions whenever the fixed summand has rational rank at least three or omits a site of its rank-two lattice polygon. The finite inequality holds whenever either summand has exactly one occupied interior point, against an arbitrary companion. Other proofs cover all four-point summands, up to nine points on a hull boundary and configurations with restricted additive relations. The full finite conjecture remains open. Written proofs, Lean arithmetic and exact finite replays are identified individually in the technical notes. [One-interior theorem](notes/planar-triangulation/one-interior.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md) · [Finite cases and project status](notes/arxiv-1812.04117.md) · [Lean sources](proofs/planar-triangulation/)
