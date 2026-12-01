@@ -1,0 +1,21 @@
+A_inf True  B_inf True
+f,g (28) True True
+f'  True
+f'' True
+f''' True
+ shift t=1+u: True
+ shift t=1+u: True
+ shift t=1+u: True
+(20) True
+pB-pA True True
+(22) ratio True  num True  den True
+c' True
+P(b) 9*b**3 + 2*b**2 - 3*b - 2
+P(7/10) -33/1000
+(34) True
+A dens True  B dens True
+E = -1794985965991645696553/84600393758389463834880 -0.02121722945070388
+ matches paper: True
+E+(1-beta)/18 = -76995880670364259861/16920078751677892766976 -0.004550562784037214  matches: True
+F(0.7)= -0.0308101577426052  F(1)= 0.0  F'(1)~ 0.600917213440244  1/18= 0.05555555555555555
+sum j^-3, j>8: 0.00689665959788388 <= 1/128 = 0.0078125
