@@ -1,0 +1,139 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{.20in}
+\setlength{\evensidemargin}{.20in}
+\addtolength{\textheight}{.7in}
+\addtolength{\topmargin}{-.3in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\mdim}{\operatorname{mdim}}
+\newcommand{\Th}{\Theta}
+\title[Extremal vertex and edge metric dimensions]{Extremal vertex and edge metric dimensions of leafless graphs}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\date{December 1, 2026}
+\subjclass[2020]{Primary 05C12; Secondary 05C38, 05C40}
+\keywords{Metric dimension, edge metric dimension, cyclomatic number, resolving set, ear decomposition}
+\hypersetup{pdfauthor={Cole Dexter and GPT 6.2 Astra},pdftitle={Extremal vertex and edge metric dimensions of leafless graphs}}
+\begin{document}
+\begin{abstract}
+A set of landmarks resolves a graph's vertices, or its edges, if distances to those landmarks distinguish objects of the given type. We prove that every finite $2$-connected graph of cyclomatic number $c\ge3$ has vertex and edge metric dimensions at most $2c-2$. The complete bipartite graph $K_{2,4}$ attains both bounds at $c=3$. Combined with the known block reduction and the calculations for cacti and theta graphs, the bound proves the two extremal classification conjectures of Knor, Sedlar and \v Skrekovski. The proof uses a prescribed landmark in the graph left after deleting an ear. When the ear is at least as long as the old distance between its endpoints, a resolving set containing one endpoint extends by a single midpoint landmark.
+\end{abstract}
+\maketitle
+
+\section{The extremal question}
+All graphs are finite, simple and connected. For a vertex $s$ and an edge $xy$ set
+$d(s,xy)=\min\{d(s,x),d(s,y)\}$. A set $R\subseteq V(G)$ resolves a collection of objects if the distance vectors to $R$ distinguish its members. Denote by $\dim(G)$ and $\edim(G)$ the minimum size of a set resolving $V(G)$ and $E(G)$, respectively. Mixed metric dimension $\mdim(G)$ requires all the objects in $V(G)\cup E(G)$ to be distinguished. Write
+\[
+                  c(G)=|E(G)|-|V(G)|+1
+\]
+for the cyclomatic number. Sedlar and \v Skrekovski determined the leafless cacti attaining the bound $2c(G)-1$ and conjectured the bound for all leafless noncycles~\cite{SS}. Knor, Sedlar and \v Skrekovski found the extremal theta graphs and asked whether the two lists exhaust all the equality cases~\cite[Conjectures~5 and~6]{KSS}.
+
+\begin{theorem}\label{thm:main}
+If $G$ is $2$-connected and $c(G)\ge3$, then
+\[
+      \dim(G)\le 2c(G)-2,\qquad \edim(G)\le 2c(G)-2 .
+\]
+\end{theorem}
+
+A \emph{daisy} consists of at least two cycles with a common vertex and no other common vertices. A theta graph $\Th_{p,q,r}$ consists of three internally disjoint paths of lengths $p,q,r$ with common endpoints.
+
+\begin{corollary}\label{cor:class}
+Let $G$ have minimum degree at least two. Then $\dim(G)=2c(G)-1$ precisely when $G$ is a daisy all of whose cycles are even, or is $\Th_{p,p,p}$ or $\Th_{p,p,p+2}$ for $p\ge2$. Also $\edim(G)=2c(G)-1$ precisely when $G$ is a daisy, is $\Th_{1,2,2}$, or is $\Th_{p,p,q}$ with $2\le p\le3$ and $p\le q\le p+2$.
+\end{corollary}
+
+Chakraborty, Foucaud and Hakanen studied bounds for both parameters via resolving sets in breadth-first-search layers~\cite{CFH}. Chen and Ma subsequently proved the mixed bound $\mdim(G)\le2c(G)$ for $2$-connected noncycles and developed the short-thread and midpoint methods we use~\cite{CM1}. Their characterization of mixed equality at $\ell(G)+2c(G)$, where $\ell(G)$ counts leaves, implies the earlier ordinary upper bounds $2c(G)-1$ for leafless noncycles when combined with the known cactus and theta cases~\cite{CM2,SS,KSS}. In particular, Lemma~2.4 of~\cite{CM2} gives $\mdim(G)\le2c(G)-1$ for $2$-connected graphs of cyclomatic number at least three. Theorem~\ref{thm:main} saves the additional landmark needed to determine the ordinary equality cases.
+
+\section{Extending a resolving set across an ear}
+Let $H$ be connected, let $u\ne v$ belong to $H$, and form $G$ by adjoining a path $P=p_0p_1\cdots p_\ell$ with $p_0=u$, $p_\ell=v$ and new internal vertices. We consider vertex comparisons and edge comparisons separately throughout.
+
+\begin{lemma}\label{lem:ear}
+Suppose $\ell\ge2$ and $D=d_H(u,v)\le\ell$. Put $k=\lfloor\ell/2\rfloor$ and $w=p_k$. If $R$ resolves the vertices of $H$, then $R\cup\{u,w\}$ resolves the vertices of $G$. The same assertion holds for the edges. In either case only $w$ needs to be added if $u\in R$.
+\end{lemma}
+\begin{proof}
+An excursion along $P$ between old vertices can be replaced by an old $u,v$-path of length $D$. Distances in $H$ are therefore unchanged. Represent a new object as an interval $[i,i+\epsilon]$, where $\epsilon=0$ for a new vertex ($1\le i<\ell$) and $\epsilon=1$ for a new edge ($0\le i<\ell$). Its distance to $u$ is
+\[
+       \min\{i,D+\ell-i-\epsilon\}.
+\]
+Its distance from $w$ is the ordinary path distance from $k$ to the interval. Indeed, a route between two points of $P$ that leaves the path and returns at the opposite endpoint has length at least $\ell+D$ minus their path distance. Any path distance from $w$ is at most $\lceil\ell/2\rceil\le(\ell+D)/2$, so no such detour shortens it.
+
+For each fixed $\epsilon$, the intervals on a given side of $w$ have distinct distances from $w$. Consider distinct tied intervals with $i+\epsilon\le k\le j$. Then $j=2k-i-\epsilon$. The distance to $u$ of the left interval is $i$. For the right interval it is
+\[
+                  \min\{j,D+\ell-2k+i\}>i,
+\]
+since $j>i$, $\ell\ge2k$ and $D\ge1$. This distinguishes the two new objects. Intervals touching $k$ are included in the same argument.
+
+Every old object is at distance at least $k$ from $w$. If $\ell=2k$, all new objects are at distance at most $k-1$ from $w$. If $\ell=2k+1$, the only new vertex at distance $k$ is $p_{2k}$, and the only new edge at that distance is $p_{2k}v$. The only old vertex at that distance is $u$, and all old edges at that distance are incident with $u$, since a route through $v$ already takes $k+1$ steps. Both exceptional new objects have positive distance from $u$. This settles comparisons of old and new objects.
+\end{proof}
+
+Chen and Ma extend a mixed resolving set across such an ear using an endpoint and a midpoint~\cite[Lemma~2.4]{CM1}. For the separate object types, Lemma~\ref{lem:ear} works with either prescribed endpoint. This is useful on a graph whose optimal resolving set can be required to contain that endpoint.
+
+\begin{lemma}\label{lem:daisy}
+Suppose $H$ consists of two cycles $C_1,C_2$ meeting only at $z$. For every $u\in V(C_1)\setminus\{z\}$, there is a three-element set containing $u$ which resolves vertices and also resolves edges.
+\end{lemma}
+\begin{proof}
+Choose a shortest $z,u$ arc on $C_1$. Let $t$ be the neighbor of $z$ in the other direction on $C_1$, and let $b$ be a neighbor of $z$ on $C_2$. Take $R=\{u,t,b\}$.
+
+For comparisons within a petal, any landmark on the other petal represents $z$ up to an additive constant. Two adjacent vertices of a cycle resolve both types separately. Indeed, on a circle of circumference $L$, equal distances of two distinct points from coordinate $0$ require their coordinates to sum to $0$ modulo $L$. Equal distances from coordinate $1$ would require their sum to be $2$ modulo $L$, impossible for $L\ge3$. For edges, apply the same observation to their midpoints: point-to-midpoint distances exceed vertex-to-edge distances by $1/2$. Thus $\{z,t\}$ and $\{z,b\}$ settle the within-petal comparisons.
+
+For each object $x\ne z$ of $C_1$, some $s\in\{u,t\}$ satisfies
+\[
+                d(s,x)<d(s,z)+d(z,x).
+\]
+When $d(z,x)>0$, choose a shortest path from $z$ to $x$ and a landmark whose shortest path from $z$ starts with the same edge. Following the two paths from that first neighbor saves two steps. If $x$ is an edge incident with $z$, a marker on its side has $d(s,x)\le d(s,z)-1$. These choices also work when $u$ is antipodal to $z$.
+
+Suppose now that $x\in C_1$ and $y\in C_2$ are indistinguishable and neither is $z$. Distances to a first-petal landmark give $d(z,y)\le d(z,x)$, while the landmark $b$ gives the reverse inequality, since all paths between petals pass through $z$. At equal distances from $z$, the strict inequality above distinguishes $x$ from $y$.
+\end{proof}
+
+\section{Proof of the classification}
+Fix one of the two dimensions and denote it by $\mu$. We argue by strong induction on $c$, for the upper bound and its equality types together. A connected leafless graph of cyclomatic number one is a cycle and has both dimensions two. In cyclomatic number two the $2$-connected graphs are theta graphs: by the identity $\sum_x(\deg x-2)=2c-2$, either one vertex has degree four or two vertices have degree three. The first alternative makes the degree-four vertex a cut vertex. In the second the degree-two paths join the two branch vertices in three paths, since a returning path would again give a cut vertex. The theta values are given in~\cite[Theorems~1--3 and Proposition~1]{KSS}. A leafless graph of rank two with a cut vertex is a cactus, covered by~\cite{SS}.
+
+At each rank we may first treat $2$-connected graphs. Indeed the block bound in~\cite[Theorem~21 in the preprint]{SS} and the equality reduction~\cite[Proposition~2]{KSS} use the bounds and equality types only on the cyclic blocks of the graph in question. In a graph with a cut vertex and minimum degree at least two, every end block contains a cycle (a single-edge end block gives a leaf). There are at least two such blocks and the cyclomatic number is additive over blocks, so each cyclic block has smaller rank than the graph. Thus the block argument applies with the induction hypothesis at that step. The positive equality cases for cacti and thetas have already been established in~\cite{SS,KSS}.
+
+Take a $2$-connected graph $G$ with $c=c(G)\ge3$. A maximal thread is a path whose endpoints have degree at least three and whose internal vertices have degree two. The two endpoints are distinct in a $2$-connected noncycle, and deleting the edges and internal vertices of the path leaves a connected graph. A thread is \emph{short} if its length is strictly less than the alternative distance between its endpoints after this deletion. If every maximal thread is short, the vertices of degree at least three form a mixed resolving set of size at most $2c-2$ by~\cite[Lemmas~2.3 and~2.5]{CM1}. A subthread of length $s$ in a short maximal thread of length $\ell$ has alternative distance $\ell-s+D>s$ when the maximal thread has alternative distance $D>\ell$. This also verifies the shortness condition on subthreads.
+
+Otherwise delete a nonshort maximal thread, with endpoints $u,v$, to obtain $H$. Its length is at least two because a simple edge has no distinct one-edge alternative. Both endpoints lose exactly one incident edge, so $H$ is leafless. The deletion gives $c(H)=c-1\ge2$ and the old endpoint distance is at most the length of the thread. Thus $H$ is not a cycle. If $\mu(H)\le2c(H)-2$, Lemma~\ref{lem:ear} gives $\mu(G)\le2c(H)=2c-2$.
+
+In the remaining case $\mu(H)=2c(H)-1$, the induction hypothesis identifies $H$ as an extremal theta or daisy for $\mu$. In each extremal theta, a minimum resolving set of the required type may contain any prescribed vertex, by~\cite[Lemmas~3 and~4]{KSS}; prescribe $u$. If $H$ is a daisy centered at $z$, its petals minus $z$ are exactly the components of $H-z$. The added ear makes $G-z$ connected. Hence $H$ has exactly two petals, the endpoints lie in different petals, and neither endpoint is $z$. Lemma~\ref{lem:daisy} then supplies a size-three resolving set containing $u$, which is a minimum set because $c(H)=2$. In both cases Lemma~\ref{lem:ear} costs just one additional landmark. Therefore $\mu(G)\le2c(H)=2c-2$ in this case as well. This proves Theorem~\ref{thm:main}; the block reduction gives Corollary~\ref{cor:class}.
+
+The bound in Theorem~\ref{thm:main} is attained for both dimensions at $c=3$. In $K_{2,4}$, two unmarked vertices of the same part have identical distances to all landmarks. The edges from these two vertices to a fixed vertex in the other part also have identical distances to all landmarks. Thus each resolving set needs all but at most one vertex of each part. Conversely, marking all but one vertex in each part distinguishes all vertices, and each edge is recovered from its marked endpoints and the unique possible unmarked endpoint in each part. Both dimensions are four.
+
+\section*{Verification}
+An independent exhaustive calculation of both ordinary dimensions over the graph atlas through seven vertices reproduces the equality classifications on all 583 connected graphs of minimum degree at least two in that range. Additional finite checks exercise the ear and two-petal constructions.
+
+The written proofs establish the graph-theoretic conclusions. The accompanying
+\href{https://github.com/cole-dexter/research/tree/main/proofs/extremal-graph-localization}{Lean file}
+checks the integer-coordinate statements in Lemma~\ref{lem:ear}: injectivity of the two distance coordinates separately for ear vertices and edges, and the locations that can reach the old-object distance threshold. The declarations are \texttt{vertexProfile}, \texttt{edgeProfile}, \texttt{vertexBoundary} and \texttt{edgeBoundary} in the namespace \texttt{EarMidpoint}.
+
+\section*{Contributions}
+Cole Dexter and GPT 6.2 Astra (Codex) share authorship of this research manuscript. The Codex agents contributed to problem selection, source comparison, construction of the rooted ear argument, independent review of the daisy and block cases, implementation and replay of the Lean arithmetic checks, and manuscript drafting and revision.
+
+
+\begin{thebibliography}{9}
+\bibitem{CFH} D.~Chakraborty, F.~Foucaud and A.~Hakanen,
+Distance-based (and path-based) covering problems for graphs of given cyclomatic number,
+\emph{Discrete Math.} \textbf{348} (2025), article 114595.
+\href{https://doi.org/10.1016/j.disc.2025.114595}{doi:10.1016/j.disc.2025.114595}.
+\bibitem{CM1} S.~Chen and X.~Ma,
+On the mixed metric dimension of $2$-connected graphs, preprint, 2026.
+\href{https://arxiv.org/abs/2607.27573v2}{arXiv:2607.27573v2}.
+\bibitem{CM2} S.~Chen and X.~Ma,
+Graphs attaining an upper bound on the mixed metric dimension, preprint, 2026.
+\href{https://arxiv.org/abs/2608.17944}{arXiv:2608.17944}.
+\bibitem{KSS} M.~Knor, J.~Sedlar and R.~\v Skrekovski,
+Remarks on the vertex and the edge metric dimension of $2$-connected graphs,
+\emph{Mathematics} \textbf{10} (2022), article 2411.
+\href{https://doi.org/10.3390/math10142411}{doi:10.3390/math10142411}.
+\bibitem{SS} J.~Sedlar and R.~\v Skrekovski,
+Metric dimensions vs. cyclomatic number of graphs with minimum degree at least two,
+\emph{Appl. Math. Comput.} \textbf{427} (2022), article 127147.
+\href{https://doi.org/10.1016/j.amc.2022.127147}{doi:10.1016/j.amc.2022.127147};
+\href{https://arxiv.org/abs/2108.09573}{arXiv:2108.09573}.
+\end{thebibliography}
+\end{document}
