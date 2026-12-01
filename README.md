@@ -1,4 +1,4 @@
-# Cole Dexter’s research
+# Open research
 
 Independent research in mathematics, theoretical computer science, and quantum information. Cole Dexter leads the program. The joint manuscripts credit the researchers and AI models who contributed to each result. [Authors and ownership](AUTHORS.md)
 
