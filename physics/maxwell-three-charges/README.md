@@ -1,17 +1,26 @@
 # Maxwell's three-charge conjecture
 
-**Status (2026-12-01, updated): NOT A FIRST PROOF. After the work below was completed we learned of
-prior work: Shiva Kintali, *A Sharp Maxwell Bound for Three Point Charges* (dated 1 August 2026,
-https://shivakintali.github.io/papers/Maxwell3.pdf, not on arXiv), which claims the bound 4 for three
-charges of arbitrary non-zero signs (assuming a finite critical set), by essentially the same route
-(projective charge map, the region |Xi| < 1/3, Lami identity, monotone dual normal, three cusps,
-anti-periodic support-envelope lemma, degree theory) with exact polynomial certificates instead of
-interval arithmetic. Our literature search covered arXiv only and missed it. Priority for the
-theorem therefore belongs to Kintali if that proof is correct. What this folder contains is an
-independent derivation and an independent computer-assisted verification of the positive-charge
-case: `paper/maxwell-three-charges.pdf` (draft, written before we knew of the prior work; its
-introduction and novelty claims are out of date and must not be circulated as is), the verifier
-`proof/verify2.cpp`, the independent replication `replication/`, and three internal reviews.**
+**Status (2026-12-01, final for now): NOT NEW. A web-wide search (after our work was done) found
+that this problem had been resolved several times in 2026 before us:**
+
+- S. Kintali, *A Sharp Maxwell Bound for Three Point Charges* (1 Aug 2026,
+  https://shivakintali.github.io/papers/Maxwell3.pdf): bound 4, arbitrary signs, finite critical set;
+  essentially the same route as ours, with exact polynomial certificates.
+- Mishra and Senthilkumar, *Maxwell's problem for three point charges* (Zenodo, 26 Oct 2026,
+  https://zenodo.org/records/23655763): bound 4 for same-sign charges and **every exponent alpha > 0**,
+  by an elementary convexity argument; mixed signs for alpha in [1/4, 2].
+- Henriksson (Zenodo, 21 Nov 2026, https://zenodo.org/records/24415492) and Mattioni (Nov 2026,
+  repository archived as "not new"): further independent Coulomb proofs.
+- **A complete Lean proof** of the DeepMind formal-conjectures statement
+  `Arxiv.2607.27197.maxwell_conjecture.variants.three_charges` is on Left to Solve
+  (lefttosolve2/open-math-agents PR 4126 and related, confirmed 28 Nov 2026).
+
+Our literature check before starting covered arXiv only and missed all of these. What this folder
+contains is therefore one more independent derivation and computer-assisted verification of the
+positive-charge Coulomb case (`paper/` draft, `proof/verify2.cpp`, `replication/`, three internal
+reviews), plus an exploration of general exponents (`notes/alpha-extension.md`). The paper draft was
+written before we knew of the prior work; its novelty claims are wrong and it must not be circulated.
+The Lean subproject (`lean/`) was stopped when we learned that a full formalisation already exists.
 
 Authors: Cole Dexter and Fable 5.2.
 
