@@ -16,6 +16,7 @@ The table links each completed manuscript and identifies the preprints published
 
 | Paper | Co-Authors | Primary mathematical subject | Public preprint / edition |
 | --- | --- | --- | --- |
+| [The exact period of the Miklós–Post subtraction game](seeded-subtraction-periods.pdf) | Cole Dexter, GPT 6.2 Astra | `math.CO, cs.DM` | [arXiv-format PDF](arxiv/seeded-subtraction-periods.pdf) · [Companion](seeded-subtraction-periods.md) |
 | [Counting words at every fixed Hamming–Levenshtein gap](fixed-hamming-levenshtein-levels.pdf) | Cole Dexter, GPT 6.2 Astra | `cs.DM, math.CO` | [arXiv-format PDF](arxiv/fixed-hamming-levenshtein-levels.pdf) · [Companion](fixed-hamming-levenshtein-levels.md) |
 | [Extremal vertex and edge metric dimensions of leafless graphs](extremal-graph-localization.pdf) | Cole Dexter, GPT 6.2 Astra | `math.CO` | [arXiv-format PDF](arxiv/extremal-graph-localization.pdf) · [Companion](extremal-graph-localization.md) |
 | [Exact round counts for social golfer schedules with adjacent group sizes](almost-uniform-social-golfer.pdf) | Cole Dexter, GPT 6.2 Astra | `math.CO` | [arXiv-format PDF](arxiv/almost-uniform-social-golfer.pdf) · [Companion](almost-uniform-social-golfer.md) |
