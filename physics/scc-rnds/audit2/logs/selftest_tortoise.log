@@ -1,0 +1,5 @@
+ray 3pi/8 sgn -1: sigma_end=207.578775  |x-increment - sgn e^{i th} sigma| <= 1.762e-22  contains0=True
+ray 3pi/8 sgn +1: sigma_end=79.027062  |x-increment - sgn e^{i th} sigma| <= 3.898e-12  contains0=True
+mode C L cell 48: sigma_end=885.2845  x-increment (validated chain) = (-355.88882260394115-667.133991066708j) ; quadrature of e^{i theta} = (-355.8888226039411-667.1339910667081j) ; diff 1.27e-13
+mode C R cell 28: sigma_end=97.6592  x-increment (validated chain) = (64.41480772995321+48.6853631140691j) ; quadrature of e^{i theta} = (64.4148077299532+48.685363114069105j) ; diff 1.59e-14
+mode C L cell 10: sigma_end=349.0046  x-increment (validated chain) = (-153.04308016759254-286.852432397294j) ; quadrature of e^{i theta} = (-153.04308016759254-286.852432397294j) ; diff 0.00e+00

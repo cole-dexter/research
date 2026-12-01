@@ -1,0 +1,43 @@
+{
+ "supV1": "[0.00118874568943 +/- 2.84e-15]",
+ "records": [
+  {
+   "side": "L",
+   "rho_max": "1/5000",
+   "w_min_over_km": 2,
+   "Zs": 2.5,
+   "T": 4.5,
+   "Zt": -6.0,
+   "n_rho": 4,
+   "n_b": 2,
+   "nbox": 212,
+   "nfail": 0,
+   "worst_lower": 0.01656233203095493,
+   "outer_worst_lower": 9.45128206926858,
+   "reach": 0.0024364987921406947,
+   "inD": true,
+   "q_lower_over_km": 1.8654265994242578,
+   "ok": true
+  },
+  {
+   "side": "R",
+   "rho_max": "1/500",
+   "w_min_over_km": 5,
+   "Zs": 3.5,
+   "T": 6.0,
+   "Zt": -6.0,
+   "n_rho": 8,
+   "n_b": 4,
+   "nbox": 662,
+   "nfail": 0,
+   "worst_lower": 0.0063472555126323086,
+   "outer_worst_lower": 30.952748373142622,
+   "reach": 0.06623090391738463,
+   "inD": true,
+   "q_lower_over_km": 4.819849858460882,
+   "ok": true
+  }
+ ],
+ "all_ok": true,
+ "secs": 0.06215524673461914
+}

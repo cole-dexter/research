@@ -1,0 +1,12 @@
+paths: left 105 steps to |s|=207.5049, right 185 steps to s=80.1432
+C-VI' left : True {'prefix_in_U': 720, 'suffix_in_D_from': 525, 'npieces': 840, 'in_tail': True, 'max_dist_in_D_part': 0.04949430515989661}
+C-VI' right: True {'prefix_in_U': 837, 'suffix_in_D_from': 0, 'npieces': 1480, 'in_tail': True, 'max_dist_in_D_part': 0.9895026693120599}
+tail lemma left : Re(e^{i th} f/(r-r+)) in [+/- 0.0163] True
+tail lemma right: Re(e^{i th} f/(r-rc)) in [+/- 0.0683] True
+C-I pointwise ok: True evals 614
+S0 in [0.014101404911989595915, 0.014101405211989473638]
+S1 in [0.055124863558984026416, 0.055124864558967361009]
+Omega^2 = [0.01407830979586827924116564 +/- 4.45e-27]
+C-I paper form LHS lower bound: [3.216458730e-5 +/- 3.89e-15] True
+monotonicity in y: d/dy at y_I = [0.02870875122 +/- 4.54e-12] True
+ALL OK secs 77.6

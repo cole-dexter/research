@@ -1,0 +1,38 @@
+PASS ray certificate log all_ok
+PASS l=0: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 126/5
+PASS l=1: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 20
+PASS l=2: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 152/5
+PASS l=3: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 204/5
+PASS l=4: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 256/5
+PASS l=5: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 306/5
+PASS l=6: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 358/5
+PASS l=7: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 82
+PASS l=8: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 462/5
+PASS l=9: compact part [0,R_l] (audit-1, rectangle [-1/8, R_l+1/8]) meets ray region [R_l, inf) at R_l/kappa_- = 514/5
+PASS l>=10 <=> L=l(l+1)>=110
+PASS C-I log all_ok (y >= 513/500, pointwise for every L >= 110)
+PASS bent log all_ok
+PASS bent cells tile [89/250, 513/500] exactly (shared rational end points)
+PASS mode C L: 49 cells k=0..48 all ok (cell k = [9/25 (47/50)^(k+1), 9/25 (47/50)^k], exact tiling)
+PASS mode C R: 29 cells k=0..28 all ok (cell k = [9/25 (47/50)^(k+1), 9/25 (47/50)^k], exact tiling)
+PASS mode C top 9/25 >= bent bottom 89/250
+   mode C bottoms: y_L = 0.0173607038, y_R = 0.0598425726
+PASS paper thresholds: y_L <= 7/400 and y_R <= 3/50
+PASS layer log all_ok
+PASS left layer applicable below mode C: sup rho = y_L^2 Omega^2/(2 kappa_+) = [0.00018433993 +/- 7.34e-13] < rho_max = 1/5000
+   (at the paper threshold 7/400: rho <= [0.000187310 +/- 4.36e-11] ; paper: 1.874e-4)
+PASS right layer applicable below mode C: sup rho = [0.0013920111 +/- 9.21e-12] < rho_max = 1/500
+   (at the paper threshold 3/50: rho <= [0.00139934 +/- 4.66e-9] ; paper: 1.400e-3)
+PASS eps = 1/L <= 1/110 and b = 1/wR <= 1/w_min in the layer regions
+PASS mode B L: 126 boxes all ok; dyadic subdivision of the grid [0,2]x[0,3/5] (area check: 6/5 = 6/5)
+PASS mode B R: 312 boxes all ok; dyadic subdivision of the grid [0,26/5]x[0,3/5] (area check: 78/25 = 78/25)
+PASS left:  {wR >= 2 km} (layer) u {wR <= 2 km} (mode B) = everything below mode C
+PASS right: {wR >= 5 km} (layer) u {wR <= 5.2 km} (mode B) = everything below mode C
+
+Resulting dispatch for l >= 10 (E = wR^2/L, y = sqrt(E)/Omega), every gamma in [0, a0]:
+  y >= 513/500                : C-I (whole path)
+  89/250 <= y <= 513/500      : bent family (whole path)
+  y <= 9/25 (in part. < 89/250): left half :  y >= y_L -> mode C ;  y < y_L: wR >= 2km -> layer, wR <= 2km -> mode B
+                                 right half:  y >= y_R -> mode C ;  y < y_R: wR >= 5km -> layer, wR <= 5.2km -> mode B
+  (halves are joined at r_P by Prop. 3.4(2),(3): theta = 0 = g there).
+DISPATCH ALL PASS

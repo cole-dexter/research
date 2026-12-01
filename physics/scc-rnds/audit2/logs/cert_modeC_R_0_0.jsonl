@@ -1,0 +1,2 @@
+{"side": "R", "k": 0, "y": [0.3384, 0.36], "ok": true, "E_pieces": 1, "evals": 71, "where": "None", "q_ok": true, "wR_min_over_km": 31.771171569286256, "params": {"sd": 3.044, "ramp": 30.98, "th_inf": 1.3089969389957472, "rho_t": 0.004439503426501637}, "geom": {"slit": {"prefix_in_U": 161, "suffix_in_D_from": 0, "npieces": 268, "in_tail": true, "max_dist_in_D_part": 0.5660218261873253}, "tail_lemma": [-0.04009430526597911, -0.035096207836927115], "ok": true, "nsteps": 67, "sig_end": 94.06606892697741}, "secs": 0.11}
+{"all_ok": true, "secs": 0.10763001441955566}
