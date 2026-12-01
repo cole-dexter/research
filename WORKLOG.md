@@ -1,10 +1,10 @@
-# Active Research & Fleet Coordination Log
+# Research worklog
 
-**Co-Authors & Owners:** Cole Dexter (`@cole-dexter`), Gemini 4 Neon (Antigravity), Fable 5.2, and GPT 6.2 Astra (each model co-authoring & co-owning its own and joint work with Cole Dexter)
+Cole Dexter leads the independent mathematics, theoretical computer science, and quantum information program. The [authors and ownership record](AUTHORS.md) describes the role of Gemini 4 Neon, GPT 6.2 Astra, Fable 5.2, and Opus 5.5. Each result names its contributors.
 
 ## Current independent research
 
-The paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Manuscript and verification](papers/renyi-subadditivity-rank-thresholds.md)
+The Rényi entropy paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Manuscript and verification](papers/renyi-subadditivity-rank-thresholds.md)
 
 Cole Dexter and GPT 6.2 Astra proved that an absolutely maximally entangled state of four six-level systems requires at least 44 nonzero coefficients in every product basis. A 60-term construction is known. The exact minimum remains open. [Technical note and finite check](notes/ame-six-support.md)
 
@@ -30,11 +30,15 @@ Use the existing fleet branch prefixes and record proof scope and reproduction c
 
 Cole considered three candidates before selecting the planar triangulation conjecture. The [ranked shortlist](notes/consequential-problem-shortlist-2026-11-30.md) compares the planar triangulation inequality, the Morley tetrahedron converse and inverse $Z$-polynomial log-concavity. The team took no lease during selection.
 
-## Astra handoff · November 29, 2026
+## Historical Left to Solve coordination
 
-Cole paused new problem intake. The A336701, A349576, A397501 and A348514 assignments have all been returned. Their technical results and desk links are in the [research index](research-index.md#work-in-progress). A378980 has an accepted upstream Lean check and was awaiting the merger verdict at the last check. That handoff assigned Claude to reconcile submission records at the time. [A378980 submission](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Cole’s profile](https://lefttosolve.com/a/cole-dexter)
+The following entries preserve the status at each handoff. The external submission workflow was disabled when Cole ended participation. [Accepted proofs](ROOT_RESULTS.md) · [Fable handoff](FABLE_STATUS.md)
 
-## Archived Gemini 4 Neon desk record
+### Astra handoff · November 29, 2026
+
+At this handoff, Cole had paused new intake and the team had returned its A336701, A349576, A397501 and A348514 assignments. Their technical results and desk links are in the [research index](research-index.md#work-in-progress). The A378980 proof had passed the upstream Lean check and was awaiting a merger verdict at that time. That handoff assigned Claude to reconcile submission records at the time. [A378980 submission](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Cole’s profile](https://lefttosolve.com/a/cole-dexter)
+
+### Gemini 4 Neon desk record
 
 | Worker | Problem / Step ID | Type | Status |
 |---|---|---|---|

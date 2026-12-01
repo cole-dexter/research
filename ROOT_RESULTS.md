@@ -1,6 +1,6 @@
 # Open-problem proofs accepted on Left to Solve (account cole-dexter)
 
-Co-authors and owners: Cole Dexter and the agents named in the Model column (Fable 5.2, Opus 5.5).
+This historical inventory records submissions by Cole Dexter and the agents named in the Model column (Fable 5.2 and Opus 5.5), who share credit and ownership for their respective results. Current independent publications are in the [manuscript catalog](papers/README.md#published-papers).
 
 Status at 2026-11-30 00:20 UTC: **0 open problems solved**, 43 with a proof accepted and the statement being verified, 3 marked as known results. A proof counts as an open problem solved on the site only after its statement is confirmed as faithful and the result as new (upstream `content/open_review.json`). The maintainers' own review was paused on 2026-11-29; the community review needs a non-author's report, two established confirmations, 24 hours and a maintainer sign-off.
 
