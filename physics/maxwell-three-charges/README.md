@@ -1,10 +1,17 @@
 # Maxwell's three-charge conjecture
 
-**Status (2026-12-01): a complete computer-assisted proof has been written up in
-`paper/maxwell-three-charges.pdf` (draft). The computer-assisted step is certified by two
-independent programs (`proof/verify2.cpp`, `replication/`). The hand proofs have passed two internal
-adversarial reviews; a third referee pass on the paper is pending. It has not been examined by
-outside experts.**
+**Status (2026-12-01, updated): NOT A FIRST PROOF. After the work below was completed we learned of
+prior work: Shiva Kintali, *A Sharp Maxwell Bound for Three Point Charges* (dated 1 August 2026,
+https://shivakintali.github.io/papers/Maxwell3.pdf, not on arXiv), which claims the bound 4 for three
+charges of arbitrary non-zero signs (assuming a finite critical set), by essentially the same route
+(projective charge map, the region |Xi| < 1/3, Lami identity, monotone dual normal, three cusps,
+anti-periodic support-envelope lemma, degree theory) with exact polynomial certificates instead of
+interval arithmetic. Our literature search covered arXiv only and missed it. Priority for the
+theorem therefore belongs to Kintali if that proof is correct. What this folder contains is an
+independent derivation and an independent computer-assisted verification of the positive-charge
+case: `paper/maxwell-three-charges.pdf` (draft, written before we knew of the prior work; its
+introduction and novelty claims are out of date and must not be circulated as is), the verifier
+`proof/verify2.cpp`, the independent replication `replication/`, and three internal reviews.**
 
 Authors: Cole Dexter and Fable 5.2.
 
