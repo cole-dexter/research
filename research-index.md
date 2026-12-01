@@ -116,6 +116,8 @@ Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed
 
 ### Four-copy distillability of the qutrit Werner state
 
+On an Alice two-plane with constant projection diagonal in the parity code the physical energy is at least $1/1728$ for every unit input, with unrestricted Bob. Exact calculations also classify the 129 largest Fourier supports with matched positivity at every rank for all diagonal phases. [Two-plane bound and verification](notes/werner-followup/flat-parity-planes.md) · [Fourier classification](notes/werner-followup/fourier-frames.md) · [Other parity results](notes/werner-followup/weight-four.md)
+
 Classifying every collective-factor zero gives an unrestricted rank-two neighborhood of the full normalized family. The general endpoint remains open. Lu’s all-copy qutrit result covers a distinct interval of swap expectations. [Proof and prior neighborhood theorems](notes/werner-followup/collective-factor-neighborhood.md) · [Primary-source priority review](notes/werner-followup/priority-review.md) · [Common-left flag countermodel](notes/werner-followup/common-flag.md) · [Filtered determinant obstruction](notes/werner-followup/determinant/filtered-cone.md)
 
 For $0\le t\le0.487$, the minimum over all normalized complex Schmidt-rank-at-most-two vectors is exactly $(1-2t)(1-t)^3$. The proof identifies all minimizers at positive parameters in this interval. A separate local result covers the endpoint within Frobenius distance 0.031 of a normalized product core. At the endpoint, positivity also holds on an open neighborhood of every plane supported on local qubits at any two of the four sites, with the other party unrestricted. [Plane-neighborhood theorem](notes/werner-followup/two-qubit-sites.md)
