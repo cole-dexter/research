@@ -22,7 +22,7 @@ def newton(l, w0, prec, it=60):
         if float(d.abs_upper()) < 1e-20:
             z = complex(float(w.real.mid()), float(w.imag.mid())); return z
     return None
-def imag_scan(l, tmax=6.0, dt=0.01):
+def imag_scan(l, tmax=float(os.environ.get("AUD_TMAX","6.0")), dt=float(os.environ.get("AUD_DT","0.01"))):
     prec = 400
     def F(t):
         W = Wpt(l, complex(0, -t), prec)[0]
@@ -62,4 +62,4 @@ if __name__ == '__main__':
         out[l] = dict(imag=[[z.real, z.imag] for z in im], ps=[[z.real, z.imag] if z else None for z in ps])
         print('l=%2d imaginary-axis modes (t<=6): %s' % (l, ', '.join('%.9fi' % z.imag for z in im)), flush=True)
         print('      photon-sphere n=0,1: %s   [WKB guess %.4f %.4fi]' % (', '.join(('%.9f%+.9fi' % (z.real, z.imag)) if z else 'fail' for z in ps), OM * (l + .5), -LAM / 2), flush=True)
-    json.dump(out, open('spectrum2_out.json', 'w'), indent=1)
+    json.dump(out, open("spectrum2_out_%d.json" % ls[0], "w"), indent=1)

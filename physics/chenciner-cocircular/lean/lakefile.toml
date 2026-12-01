@@ -1,0 +1,14 @@
+name = "chenciner"
+defaultTargets = ["Chenciner"]
+
+[[require]]
+name = "mathlib"
+path = "/home/user/open-math-agents/.oma/formal-conjectures/.lake/packages/mathlib"
+
+# Sorry-free library: everything imported by `Chenciner.lean`.
+[[lean_lib]]
+name = "Chenciner"
+
+# Work-in-progress skeleton (statements with `sorry`); NOT imported by the root.
+[[lean_lib]]
+name = "Wip"
