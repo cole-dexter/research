@@ -134,34 +134,107 @@ def check_small_minors(words, matrix):
     print("negative order-seven minor on", [words[i] for i in example])
 
 
-def check_largest(words, matrix):
+def check_coherent_blocks(words, matrix):
+    roots = [r for r in words if distance(r, words[0]) == 2 and next(t for t in r if t) == 1]
+    blocks = []
+    for r in roots:
+        # Derive the coherent Fourier update from the two complementary coordinates.
+        weights = []
+        for z in words:
+            same = [i for i in range(4) if z[i] == 0]
+            weights.append(int(len(same) == 2 and r[same[0]] == r[same[1]]))
+        active = [z for z, weight in zip(words, weights) if weight]
+        if set(active) != {r, tuple(-x % 3 for x in r)}:
+            raise ArithmeticError("invalid active displacements")
+        block = [[4 * (x == y) - 2 * (distance(x, y) == 3) + (dot(x, r) == dot(y, r))
+                  for y in words] for x in words]
+        for i, x in enumerate(words):
+            for j, y in enumerate(words):
+                update = 2 if dot(x, r) == dot(y, r) else -1
+                if matrix[i][j] + update != 3 * block[i][j]:
+                    raise ArithmeticError("coherent update mismatch")
+        blocks.append(block)
+    if len(blocks) != 6:
+        raise ArithmeticError("incorrect number of directions")
+    return blocks
+
+
+def normalized_orbits(words, omitted_size, symmetries, translations):
+    seen = set()
+    for tail in combinations(range(1, len(words)), omitted_size - 1):
+        missing = (0,) + tail
+        mask = sum(1 << i for i in missing)
+        if mask in seen:
+            continue
+        orbit = set()
+        for anchor in missing:
+            translated = [translations[anchor][i] for i in missing]
+            for symmetry in symmetries:
+                orbit.add(sum(1 << symmetry[i] for i in translated))
+        seen.update(orbit)
+        yield missing, len(orbit)
+
+
+def check_largest(words, matrix, blocks):
     index = {word: i for i, word in enumerate(words)}
     symmetries = [[index[tuple((sign * word[j]) % 3 for j in perm)] for word in words]
                   for sign in (1, -1) for perm in permutations(range(4))]
     translations = [[index[tuple((a - b) % 3 for a, b in zip(x, y))]
                      for x in words] for y in words]
-    seen = set()
-    orbits = total = schur = 0
-    for tail in combinations(range(1, len(words)), 7):
-        missing = (0,) + tail
-        mask = sum(1 << i for i in missing)
-        total += 1
-        if mask in seen:
-            continue
-        orbits += 1
-        for anchor in missing:
-            translated = [translations[anchor][i] for i in missing]
-            for symmetry in symmetries:
-                seen.add(sum(1 << symmetry[i] for i in translated))
-        selected = [i for i in range(len(words)) if not ((mask >> i) & 1)]
-        minor = principal(matrix, selected)
-        if sum(map(sum, minor)) >= 0:
-            schur += 1
-            if is_psd(minor):
-                raise ArithmeticError("positive order-19 principal submatrix")
-    if (len(seen), total, orbits, schur) != (657800, 657800, 1984, 113):
-        raise ArithmeticError("incomplete complement orbit census")
-    print("order-19 census:", total, "anchored complements,", orbits, "orbits,", schur, "Schur tests")
+    expected_complements = {
+        tuple(i for i, w in enumerate(words) if w[0] == 0): 4,
+        tuple(i for i, w in enumerate(words) if dot(w, (1, 1, 2, 2)) == 0): 3,
+        tuple(i for i, w in enumerate(words) if w[:2] in {(0, 0), (0, 1), (1, 0)}): 36,
+    }
+    for omitted_size, num_orbits, num_anchored in [(8, 1984, 657800), (9, 4023, 1562275)]:
+        orbits = anchored = 0
+        accepted = {}
+        for missing, multiplicity in normalized_orbits(words, omitted_size, symmetries, translations):
+            orbits += 1
+            anchored += multiplicity
+            selected = [i for i in range(len(words)) if i not in missing]
+            if all(is_psd(principal(block, selected)) for block in blocks):
+                accepted[missing] = multiplicity
+                if not is_psd(principal(matrix, selected)):
+                    raise ArithmeticError("maximal support fails the phase-independent bound")
+        expected = expected_complements if omitted_size == 9 else {}
+        if (orbits, anchored, accepted) != (num_orbits, num_anchored, expected):
+            raise ArithmeticError("incorrect maximal-support classification")
+        print("size", 27-omitted_size, "anchored complements", anchored, "orbits", orbits,
+              "positive orbits", len(accepted))
+
+
+def check_physical_witness(words):
+    """Evaluate all 16 partial traces using exact coefficients in Z[omega]."""
+    frequencies = [words[i] for i in [0, 1, 2, 12, 13, 24, 25]]
+    coefficients = [2, 2, 1, 2, 2, 2, 2]
+    character = (0, 0, 1, 2)
+    # Here f is unnormalized, which leaves the final Rayleigh quotient unchanged.
+    entries = []
+    for x in words:
+        for y in words:
+            z = tuple((a - b) % 3 for a, b in zip(x, y))
+            root_coefficients = [0, 0, 0]
+            for a, u in zip(frequencies, coefficients):
+                root_coefficients[(dot(a, z) + dot(character, y)) % 3] += u
+            a, b, c = root_coefficients
+            entries.append((x, y, a-c, b-c))
+    traces = []
+    for mask in range(16):
+        keep = [i for i in range(4) if not (mask >> i) & 1]
+        trace = {}
+        for x, y, a, b in entries:
+            if any((mask >> i) & 1 and x[i] != y[i] for i in range(4)):
+                continue
+            key = (tuple(x[i] for i in keep), tuple(y[i] for i in keep))
+            re, im = trace.get(key, (0, 0))
+            trace[key] = (re+a, im+b)
+        traces.append(sum(a*a-a*b+b*b for a, b in trace.values()))
+    physical = sum((-1)**mask.bit_count() * 2**(4-mask.bit_count()) * value
+                   for mask, value in enumerate(traces))
+    if (traces[0], physical) != (18225, -2916) or 100 * physical != -16 * traces[0]:
+        raise ArithmeticError("incorrect physical rank-seven example")
+    print("physical trace replay: normalized q4 = -1/100")
 
 
 def main():
@@ -169,7 +242,9 @@ def main():
     matrix = fourier_matrix(words)
     check_large_examples(words, matrix)
     check_small_minors(words, matrix)
-    check_largest(words, matrix)
+    blocks = check_coherent_blocks(words, matrix)
+    check_largest(words, matrix, blocks)
+    check_physical_witness(words)
 
 
 if __name__ == "__main__":

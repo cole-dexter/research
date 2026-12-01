@@ -8,7 +8,7 @@ E_{\eta,S}=\operatorname{span}\{x\mapsto \eta_x\chi_a(x)/\sqrt{27}:a\in S\}.
 $$
 Each of the 27 phases can be chosen independently.
 
-**Theorem.** For either $b=(0,1,1,1)$ or $b=(1,1,-1,-1)$, let $S$ be any two cosets of $\{a\in H:a\cdot b=0\}$. Then $E_{\eta,S}$ has dimension 18. For every matrix $C$ supported on $H\times H$ with range in $E_{\eta,S}$, of **arbitrary rank**, the four-copy qutrit Werner endpoint expectation $q_4(C)$ is nonnegative. The same conclusion holds for every set $S$ of at most six frequencies. With $\operatorname{rank}C\le2$, the opposite laboratory may use its entire 81-dimensional physical space. Taking adjoints exchanges the two laboratories.
+**Theorem.** For either $b=(0,1,1,1)$ or $b=(1,1,-1,-1)$, let $S$ be any two cosets of $\{a\in H:a\cdot b=0\}$. Then $E_{\eta,S}$ has dimension 18. For every matrix $C$ supported on $H\times H$ with range in $E_{\eta,S}$, of **arbitrary rank**, the four-copy qutrit Werner endpoint expectation $q_4(C)$ is nonnegative. A third 18-dimensional family is specified below. These families and their symmetry images are exactly the 129 frequency sets of maximum cardinality for which the conclusion holds for every phase choice. The same conclusion holds for every set $S$ of at most six frequencies. With $\operatorname{rank}C\le2$, the opposite laboratory may use its entire 81-dimensional physical space. Taking adjoints exchanges the two laboratories.
 
 Here $q_4(C)$ is the expectation of $(I-|\Omega\rangle\langle\Omega|/2)^{\otimes4}$ on $\operatorname{vec}(C)$, where $\Omega=\sum_{j=0}^2|jj\rangle$. For matched inputs of Frobenius norm one, the respective lower bounds for arbitrary two-, three-, four- and five-element frequency sets are $2/9$, $1/12$, $1/18$ and $1/36$. The nine frequencies $(a,-a,b,-b)$, $a,b\in\mathbf F_3$, give a further strict bound of $1/3$.
 
@@ -61,11 +61,36 @@ Both matrices are positive semidefinite. The two examples also admit a short phy
 
 For all sets of size at most six, the verifier enumerates principal minors. Translation lets every nonempty minor include the origin. It checks every required order, since nonnegativity of all principal minors characterizes positive semidefiniteness for a real symmetric matrix. The smallest determinants at orders one through six are $13,144,972,10368,58320,0$. Exactly 32 of the 65,780 origin-containing order-six minors vanish. The same test gives $N[S,S]\succeq 2I$ for $|S|\le4$ and $N[S,S]\succeq I$ for $|S|\le5$. Gershgorin's bound gives $N[S,S]\succeq 8I$ at size two and $N[S,S]\succeq3I$ at size three.
 
-An order-seven minor has determinant $-2{,}985{,}984$. Moreover, 18 is the maximum possible size of a positive semidefinite principal submatrix of $N$. The verifier considers every 19-element set by translating its eight-word complement to include zero. The 657,800 possible complements reduce to 1,984 orbits under translations, site permutations and common negation. All representatives but 113 have a negative quadratic form on the constant vector. Exact Schur complements establish indefiniteness for the remaining 113. Any larger set contains a 19-element subset. These obstructions concern the form $L$ and permit a contribution from the omitted coherent squares in the physical expectation. The full matched endpoint for unrestricted Schmidt-rank-two inputs remains open.
+An order-seven principal minor has determinant $-2{,}985{,}984$. To decide whether the omitted squares restore positivity, we compute the full matched form at the admissible phase choice $\eta=1$.
+
+## Full coherent calculation and maximum dimension
+
+Simultaneously translating both word indices preserves the full form and the Fourier range at $\eta=1$. The translation-character sector $r\in H$ consists of matrices
+$$
+C_{xy}=\chi_r(y) f(x-y),\qquad
+f(z)=\frac1{\sqrt{27}}\sum_{a\in S}u_a\chi_a(z).
+$$
+These sectors span the range-restricted matrix space and are orthogonal for both the Frobenius norm and the physical form. The diagonal has eigenvalue $\lambda_K(r)$ in its quadratic form. At a displacement $z$ of weight two, the fibre translates $y$ by the three multiples of $e_i-e_j$ on the two coordinates where $z$ is zero. Its coherent nonnegative term therefore adds a diagonal multiplier of 12 at $z$ when $r_i=r_j$, and zero otherwise. The multiplier 12 is the original coefficient 4 times the ratio $3^2/3$ between a coherent squared sum and the sum of its three squared entries. The multipliers at weights three and four remain 8 and 16.
+
+Only $r$ of weight two give a negative $\lambda_K(r)$, namely $-4$. For such an $r$, the two weight-two displacements receiving a nonzero multiplier are exactly $r$ and $-r$. Their Fourier update to $N$ has entry $\chi_{b-a}(r)+\overline{\chi_{b-a}(r)}$, equal to 2 if $(b-a)\cdot r=0$ and $-1$ otherwise. Thus there are six matrices to test, one for each pair $\{r,-r\}$. Write
+$$
+B_r=4I-2A_3+P_r,\qquad (P_r)_{ab}=\mathbf1_{a\cdot r=b\cdot r}.
+$$
+On this sector $16q_4(C)/\|C\|_F^2=(36/27)\,u^*B_r[S,S]u/\|u\|^2$. For every other $r$ each physical multiplier is nonnegative. Consequently the matched compression at $\eta=1$ is positive semidefinite exactly when all six principal submatrices are.
+
+The verifier groups the omitted frequency sets under translations, coordinate permutations and common negation. These operations preserve $N$ and permute the six tests. At size 19 the 657,800 eight-word complements containing the origin give 1,984 orbits. Every one fails at least one test. Every larger set contains such a subset. At size 18 there are 4,023 orbits of nine-word complements, and precisely three pass. Each representative also has $N[S,S]\succeq0$, so all three work for **every** phase choice. The following table lists their complements, each up to the stated symmetries.
+
+| Omitted set of frequencies $a\in H$ | Number of distinct 18-element supports |
+|---|---:|
+| $a_1=0$ | 12 |
+| $a\cdot(1,1,-1,-1)=0$ | 9 |
+| $(a_1,a_2)\in\{(0,0),(0,1),(1,0)\}$ | 108 |
+
+The uniform six-mode theorem also reaches a physical limit. In lexicographic order on the ternary words of $H$, numbered from zero, choose $S=(0,1,2,12,13,24,25)$, $r=(0,0,1,2)$ and $u=(2,2,1,2,2,2,2)$. Then $u^*B_r[S,S]u=-3$ and $\|u\|^2=25$. The corresponding normalized physical expectation is $-1/100$. This matrix has rank seven because the convolution by $f$ has seven nonzero Fourier eigenvalues and multiplying its columns by $\chi_r$ preserves rank. The verifier also reconstructs its 16 physical partial traces directly in Eisenstein integers. The maximum-dimension calculation concerns all-rank positivity and leaves the full matched endpoint for Schmidt rank two open.
 
 ## Replay
 
-Run the following from the repository root using Python 3 and its standard library. It checks the Fourier table, both characteristic polynomials and the exact principal-minor computations. [Exact verifier](../../checks/four-copy-werner/fourier-frames/verify.py)
+Run the following from the repository root using Python 3 and its standard library. It checks the Fourier table, both characteristic polynomials, the exact orbit and principal-minor computations, and the physical rank-seven example. [Exact verifier](../../checks/four-copy-werner/fourier-frames/verify.py)
 
 ```sh
 python3 -BO checks/four-copy-werner/fourier-frames/verify.py
