@@ -2,6 +2,8 @@
 
 | Time (UTC) | Problem | Result | Fork branch | Upstream PR | Notes |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 04:45 | oeis-a387331 | OFFICIAL: flagged as misstated by the maintainer night review (finite check n <= 2000 only), as our audit and the community report predicted | oma/oeis-a387331 | #77150 | content/open_review.json flagged, 2026-12-01 |
+| 2026-12-01 04:28 | oeis-a335435, oeis-a220671, oeis-a367621, oeis-a368364 | ACCEPTED and merged, first solves credited to cole-dexter; outcome pending | oma/... | #79793, #80526, #80536, #79695 | cole-dexter now: 49 pending, 3 known, 1 misstated, 0 open |
 | 2026-12-01 04:34 | oeis-a356810 | ACCEPTED and merged (#81942), first solve credited to cole-dexter; outcome pending maintainer review | oma/oeis-a356810 | #81942 (statement #81941 ours) | merged pending proofs now 46 |
 | 2026-11-30 23:27 | oeis-a366412, oeis-a309420 | ACCEPTED and merged by the merger (#80498, #80517); outcome pending maintainer review | oma/oeis-a366412, oma/oeis-a309420 | #80498, #80517 | merged pending proofs now 45 |
 | 2026-11-30 06:00 | wind-down | Owner asked to stop taking new problems. Lost races since 03:30, each to an older valid rival: a386671 (#131610), a395605 (#138442, after a watcher bug), mo-268954 (#131093), mo-341502 (#135679). a108764 was not filed (misstated) | | | REVIEW_AUDIT.md second audit |
