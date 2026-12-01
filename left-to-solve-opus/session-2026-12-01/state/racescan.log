@@ -1,0 +1,56 @@
+16:44 RACE THEIRS_ON_MAIN oeis-a345652 pr=71910 merged=[70661:Volkopat,27638:Volkopat] prooflen=[not_shorter 7424 6843] tip=6cbe7f442f
+17:05 RACE THEIRS_ON_MAIN oeis-a293559 pr=79780 merged=[86262:caa1982,77377:SudharsanAnimations] prooflen=[not_shorter 7158 5221] tip=5de05bf585
+17:05 RACE THEIRS_ON_MAIN oeis-a335571 pr=79783 merged=[86338:ember-lab-admin,77635:SudharsanAnimations] prooflen=[not_shorter 9980 6980] tip=684a016b30
+20:36 RACE THEIRS_ON_MAIN oeis-a338615 pr=79941 merged=[86604:caa1982,77640:SudharsanAnimations] prooflen=[shorter 6926 7520] tip=cea7943d67
+20:42 RACE THEIRS_ON_MAIN oeis-a338615 pr=79941 merged=[86604:caa1982,77640:SudharsanAnimations] prooflen=[shorter 6926 7520] tip=946ad2d50d
+21:00 RACE THEIRS_ON_MAIN oeis-a391959 pr=77186 merged=[79952:caa1982,77159:cole-dexter] prooflen=[not_shorter 6294 5982] tip=540ad62bb0
+21:11 RACE THEIRS_ON_MAIN oeis-a054391 pr=84723 merged=[85191:caa1982,83708:SudharsanAnimations] prooflen=[not_shorter 1268 973] tip=eddc29f37e
+21:11 RACE THEIRS_ON_MAIN oeis-a117972 pr=80926 merged=[84075:caa1982,80922:cole-dexter] prooflen=[not_shorter 4407 4429] tip=7cd8d1169e
+21:11 RACE THEIRS_ON_MAIN oeis-a290694 pr=82240 merged=[84349:caa1982,81711:SudharsanAnimations] prooflen=[not_shorter 8373 7687] tip=7baef42ea9
+21:11 RACE THEIRS_ON_MAIN oeis-a308649 pr=82016 merged=[83817:caa1982,82010:cole-dexter] prooflen=[shorter 4211 4438] tip=80f536194f
+21:11 RACE THEIRS_ON_MAIN oeis-a356639 pr=81939 merged=[84058:caa1982,81935:cole-dexter] prooflen=[shorter 5239 14825] tip=3fbb5e373c
+21:11 RACE THEIRS_ON_MAIN oeis-a362065 pr=81288 merged=[83606:caa1982,81286:cole-dexter] prooflen=[shorter 3226 3561] tip=8d53ee8165
+21:11 RACE THEIRS_ON_MAIN oeis-a396324 pr=81284 merged=[82384:bnb9001,81280:cole-dexter] prooflen=[shorter 3503 4209] tip=47d0009f87
+21:17 RACE THEIRS_ON_MAIN oeis-a308649 pr=82016 merged=[83817:caa1982,82010:cole-dexter] prooflen=[shorter 4211 4438] tip=1c4a87d2b5
+21:17 RACE THEIRS_ON_MAIN oeis-a356639 pr=81939 merged=[84058:caa1982,81935:cole-dexter] prooflen=[shorter 5239 14825] tip=0e0b26818b
+21:17 RACE THEIRS_ON_MAIN oeis-a362065 pr=81288 merged=[83606:caa1982,81286:cole-dexter] prooflen=[shorter 3226 3561] tip=3d42106ea3
+21:17 RACE THEIRS_ON_MAIN oeis-a396324 pr=81284 merged=[82384:bnb9001,81280:cole-dexter] prooflen=[shorter 3503 4209] tip=2de4498a75
+23:09 RACE THEIRS_ON_MAIN oeis-a153010 pr=77196 merged=[{
+03:08 RACE THEIRS_ON_MAIN oeis-a300859 pr=83548 merged=[85866:SulkBash,82090:gaudinfrederic] prooflen=[shorter 2386 2556] tip=06244e6fca
+06:56 RACE RACE_FETCH_FAILED oeis-a244009 oma/oeis-a244009-pq
+08:55 RACE THEIRS_ON_MAIN oeis-a293636 pr=87233 merged=[97306:Interne52105110,76831:SudharsanAnimations] prooflen=[shorter 10570 13253] tip=cbaed72e02
+10:59 RACE THEIRS_ON_MAIN oeis-a331761 pr=85480 merged=[105677:Interne52105110,82870:Interne52105110] prooflen=[shorter 9130 10211] tip=9d7ac3eb23
+14:48 RACE THEIRS_ON_MAIN oeis-a060305 pr=88009 merged=[92960:Masquer,88009:cole-dexter,74263:SudharsanAnimations] prooflen=[not_shorter 9467 8469] tip=457799a9e7
+14:48 RACE THEIRS_ON_MAIN oeis-a293756 pr=81780 merged=[109875:Masquer,81780:cole-dexter,81069:SudharsanAnimations] prooflen=[not_shorter 6614 5306] tip=4df97b9efb
+14:54 RACE THEIRS_ON_MAIN oeis-a083480 pr=80509 merged=[80505:cole-dexter,97495:CydeWeys] prooflen=[shorter 11969 18430] tip=b35e9dd1a3
+16:17 RACE THEIRS_ON_MAIN oeis-a177431 pr=79649 merged=[116315:minilozio,79646:cole-dexter] prooflen=[shorter 3369 5101] tip=86fab39985
+16:53 RACE THEIRS_ON_MAIN oeis-a296362 pr=78298 merged=[116832:minilozio,78291:cole-dexter] prooflen=[not_shorter 46537 21023] tip=9ac42f48a7
+17:00 RACE THEIRS_ON_MAIN oeis-a396324 pr=81284 merged=[{
+18:59 RACE RACE_FETCH_FAILED mo-456138 oma/mo-456138
+22:42 RACE RACE_FETCH_FAILED oeis-a039924 oma/oeis-a039924
+23:01 RACE THEIRS_ON_MAIN oeis-a364367 pr=86637 merged=[86629:cole-dexter,110973:CydeWeys] prooflen=[shorter 20512 156829] tip=96f9e7e26b
+00:04 RACE RACE_FETCH_FAILED oeis-a046363 oma/oeis-a046363
+01:01 RACE THEIRS_ON_MAIN oeis-a347769 pr=80598 merged=[79034:mradon1337] prooflen=[not_shorter 4959 4275] tip=a39d4d2af9
+01:20 RACE RACE_FETCH_FAILED oeis-a063719 oma/oeis-a063719
+01:20 RACE RACE_FETCH_FAILED oeis-a072768 oma/oeis-a072768
+01:20 RACE RACE_FETCH_FAILED oeis-a082235 oma/oeis-a082235
+01:33 RACE RACE_FETCH_FAILED oeis-a300859 oma/oeis-a300859
+01:33 RACE RACE_FETCH_FAILED oeis-a308605 oma/oeis-a308605
+04:38 RACE RACE_FETCH_FAILED oeis-a356810 oma/oeis-a356810
+05:32 RACE THEIRS_ON_MAIN oeis-a046363 pr=87149 merged=[87149:cole-dexter,73846:SudharsanAnimations] prooflen=[not_shorter 1542 1336] tip=18ca044aa4
+06:04 RACE THEIRS_ON_MAIN oeis-a046363 pr=87149 merged=[{
+06:04 RACE THEIRS_ON_MAIN oeis-a060305 pr=88009 merged=[{
+06:04 RACE THEIRS_ON_MAIN oeis-a083480 pr=80509 merged=[{
+06:04 RACE THEIRS_ON_MAIN oeis-a177431 pr=79649 merged=[{
+06:04 RACE THEIRS_ON_MAIN oeis-a293636 pr=87233 merged=[{
+06:42 RACE RACE_FETCH_FAILED oeis-a059861 oma/oeis-a059861
+06:42 RACE RACE_FETCH_FAILED oeis-a339053 oma/oeis-a339053-sp
+08:08 RACE RACE_FETCH_FAILED oeis-a054394 oma/oeis-a054394
+09:08 RACE RACE_FETCH_FAILED oeis-a338615 oma/oeis-a338615
+09:17 RACE RACE_FETCH_FAILED oeis-a225147 oma-proof/oeis-a225147
+09:17 RACE RACE_FETCH_FAILED oeis-a328196 oma/oeis-a328196
+09:17 RACE RACE_FETCH_FAILED oeis-a331761 oma/oeis-a331761
+11:10 RACE RACE_FETCH_FAILED oeis-a341261 oma/oeis-a341261
+11:38 RACE RACE_FETCH_FAILED oeis-a268317 oma/oeis-a268317
+11:38 RACE RACE_FETCH_FAILED oeis-a272904 oma/oeis-a272904
+13:15 RACE THEIRS_ON_MAIN oeis-a398545 pr=87975 merged=[109719:Masquer,78543:SudharsanAnimations] prooflen=[not_shorter 9025 4274] tip=2b52d996e8

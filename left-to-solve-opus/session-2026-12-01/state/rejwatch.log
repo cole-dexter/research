@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    for x in d["submissions"]:
+             ~^^^^^^^^^^^^^^^
+KeyError: 'submissions'
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    for x in d["submissions"]:
+             ~^^^^^^^^^^^^^^^
+KeyError: 'submissions'
+REJWATCH_FETCH_ERROR 21:26 siteerr:submission_list_unavailable
+REJWATCH_SITE_RECOVERED 22:08
+REJWATCH_FETCH_ERROR 04:04 siteerr:submission_list_unavailable
+REJWATCH_SITE_RECOVERED 04:28
+NEW_REJECTION oeis-a331761 pr=85480 reason=already on main: another proof of this problem was merged first
+NEW_REJECTION oeis-a300859 pr=83548 reason=already on main: another proof of this problem was merged first

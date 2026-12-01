@@ -1,0 +1,8 @@
+oeis-a296362 ours=#78298 sol=minilozio:116832 stmt_on_main open_prs=[] audit=[ KNOWN 0.55 | - ]
+oeis-a189888 ours=#79687 sol=-:- stmt_on_main open_prs=[#109828:Masquer:2026-11-29T17:03:53Z #107417:CydeWeys:2026-11-29T16:32:52Z ] audit=[ FLAG 0.45 | FLAG 0.60 (defect reproduced) ]
+oeis-a386257 ours=#80591 sol=-:- stmt_on_main open_prs=[#110070:ReSparkOS:2026-11-29T17:12:32Z #109976:Masquer:2026-11-29T17:09:00Z #100834:moyaseenn:2026-11-29T15:19:16Z ] audit=[ FLAG 0.60 | FLAG 0.86 (defect reproduced) ]
+oeis-a347769 ours=#80598 sol=Oceanswave:118407 stmt_on_main open_prs=[#106553:CydeWeys:2026-11-29T16:23:45Z ] audit=[ FLAG 0.60 | FLAG 0.85 (defect reproduced) ]
+oeis-a340530 ours=#80650 sol=-:- stmt_on_main open_prs=[#104753:grivera82:2026-11-29T16:06:47Z #160634:CydeWeys:2026-11-30T16:16:30Z #98022:CydeWeys:2026-11-29T14:36:48Z ] audit=[ KNOWN 0.85 | - ]
+oeis-a143528 ours=#81093 sol=-:- stmt_on_main open_prs=[] audit=[]
+oeis-a341743 ours=#84535 sol=-:- stmt_on_main open_prs=[#125453:dvelkow:2026-11-29T23:42:01Z #102650:CydeWeys:2026-11-29T15:43:52Z ] audit=[ KNOWN 0.70 | - ]
+oeis-a364367 ours=#86637 sol=CydeWeys:110973 stmt_on_main open_prs=[#149918:julianibarz:2026-11-30T10:51:10Z ] audit=[]

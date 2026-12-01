@@ -1,0 +1,6 @@
+79708 oeis-a353657 head=664b7cf5d file=proofs/oeis-a353657.lean bytes=14730 nfiles=1
+80391 oeis-a386915 head=82aae22ce file=proofs/oeis-a386915.lean bytes=9605 nfiles=1
+80745 oeis-a095205 head=8c60e0a4c file=proofs/oeis-a095205.lean bytes=8984 nfiles=1
+81343 oeis-a342645 head=a08832047 file=proofs/oeis-a342645.lean bytes=5575 nfiles=1
+87975 oeis-a398545 head=2b52d996e file=proofs/oeis-a398545.lean bytes=13775 nfiles=1
+88050 oeis-a372974 head=f2227b51e file=proofs/oeis-a372974.lean bytes=16752 nfiles=1

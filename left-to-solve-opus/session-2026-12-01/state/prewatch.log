@@ -1,0 +1,3 @@
+04:59 PRE_MERGED oeis-a395605 sha=21226dd068294d5c64d3104b763dc6169c074248 stmtpr=94373 main=f42c87efe
+22:49:06 PRE_MERGED oeis-a121255 sha=d45419697ba8fc91580c1e0fb401138370d0b083 stmtpr=109822
+22:52:07 PRE_VERIFIED oeis-a121255 stmt=match rivals=[140331:pramakaisar,109822:NOELOO6] MEMCHECK pre_oeis-a121255 oeis-a121255 verdict=accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound wall=150s peakRssAnon=1495MB peakVmRSS=8200MB
