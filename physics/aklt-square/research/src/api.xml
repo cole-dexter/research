@@ -1,0 +1,1214 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6cBDUplUBnWVK+r4OmODRhrsflU</id>
+  <title>arXiv Query: search_query=all:"spectral gap" AND all:"frustration-free"&amp;id_list=&amp;start=0&amp;max_results=120</title>
+  <updated>2026-12-01T12:03:11Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22spectral+gap%22+AND+all:%22frustration-free%22&amp;start=0&amp;max_results=120&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>120</opensearch:itemsPerPage>
+  <opensearch:totalResults>53</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.33221v1</id>
+    <title>Ground-state spaces of generalized stabilizer codes</title>
+    <updated>2026-10-23T19:14:04Z</updated>
+    <link href="https://arxiv.org/abs/2610.33221v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.33221v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we determine the complete ground-state spaces for a broad class of generalized stabilizer quantum models defined over CW-decompositions of non-compact manifolds of arbitrary dimensions and topological type. We introduce a $C^*$-algebraic framework in which the quantum spin algebra $\A$ is realized as the twisted group $C^*$-algebra of an infinite discrete Pauli module $P$ endowed with a symplectic structure. We establish a correspondence between stabilizer models and isotropic subgroups of $P$: Every Lagrangian extension of such a subgroup determines a $C^*$-diagonal of $\A$, whose Weyl groupoid encodes the dynamics through a continuous 1-cocycle. This realization yields an explicit family of extremal ground-states for every admissible Lagrangian model, together with their decomposition into sectors. When the sector space is $T_0$, this gives a complete characterization of the ground-state spaces. We also prove that every Lagrangian stabilizer model admits a unique frustration-free ground state with a spectral gap. Our framework applies in arbitrary dimension, including higher abelian quantum doubles, homological codes, and a broad class of stabilizer models.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-23T19:14:04Z</published>
+    <arxiv:comment>51 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Cathy Cheng</name>
+    </author>
+    <author>
+      <name>Nigel Higson</name>
+    </author>
+    <author>
+      <name>Danilo Polo Ojito</name>
+    </author>
+    <author>
+      <name>Emil Prodan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.09545v1</id>
+    <title>Sub-extensive non-stabilizerness in the Dyck-Fredkin spin chain</title>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <link href="https://arxiv.org/abs/2609.09545v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.09545v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The stabilizer Rényi entropy is a quantitative measure of non-stabilizerness, or magic, and has typically been found to scale extensively with system size $N$ (i.e., $Θ(N)$) for a variety of many-body quantum states. In this note, we study the stabilizer Rényi entropy of the ground state of the spin-$\frac{1}{2}$ Dyck-Fredkin chain and its $t$-deformation, a local frustration-free model with unusual spectral-gap scaling. Exploiting the combinatorial structure, we carry out numerically exact finite-size calculations, which indicate asymptotic behavior depending on $t$: $Θ(N)$ for $t&lt;1$, $Θ(\log N)$ at $t=1$, and $Θ(1)$ for $t&gt;1$. The scaling at $t=1$ could be another manifestation of the unconventional criticality of the model, while the contrast with the behavior of the entanglement entropy suggests that non-stabilizerness might provide a new window into quantum many-body systems.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-09T00:00:00Z</published>
+    <arxiv:comment>7 pages</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Yasunori Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01446v1</id>
+    <title>Parent Hamiltonians of Ergodic Matrix Product States</title>
+    <updated>2026-07-01T20:11:18Z</updated>
+    <link href="https://arxiv.org/abs/2607.01446v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01446v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Matrix product states (MPS) are quintessential examples of frustration-free gapped ground states of local interactions called parent Hamiltonians. In this work, we investigate parent Hamiltonians for a class of ergodic matrix product states (EMPS), which are MPS defined by site-dependent random tensors $\{X_j^{[k]}\}_{j=1}^D$ which are homogeneously distributed at every site $k$ in the spin chain. Here, the EMPS are not translation-invariant but rather statistically translation-invariant. Under a mild injectivity assumption, we show the thermodynamic limit of an EMPS is the unique frustration-free ground state of a parent Hamiltonian on the whole spin chain, which, depending on the statistical properties of the EMPS, may or may not be finite-range. In contrast to the translation-invariant regime, these Hamiltonians need not be gapped. Nevertheless, applying the martingale method while keeping track of local statistics gives conditions for a gap, in addition to pointing towards why there need not be a gap in general. We include examples of EMPS both with and without spectral gaps to illustrate our results.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T20:11:18Z</published>
+    <arxiv:comment>40 pages, 1 figure, comments welcome :)</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Owen Ekblad</name>
+    </author>
+    <author>
+      <name>Eloy Moreno-Nadales</name>
+    </author>
+    <author>
+      <name>Eric B. Roon</name>
+    </author>
+    <author>
+      <name>Jeffrey H. Schenker</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.07214v2</id>
+    <title>Quantum Gibbs sampling through the detectability lemma</title>
+    <updated>2026-11-16T22:05:47Z</updated>
+    <link href="https://arxiv.org/abs/2604.07214v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.07214v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Gibbs state preparation is an important subroutine in quantum computing. In this work we use the detectability lemma to improve Gibbs state preparation. Specifically, we design new Gibbs state preparation methods that do not rely on simulating Lindbladian evolution, thus avoiding the overhead from it. For local Lindbladians consisting of $M$ terms, this approach reduces the cost by a factor of $O(M)$. We also combine the detectability lemma operator and quantum singular value transformation to implement ground state projection operators of frustration-free Hamiltonians, resulting in a quadratic speedup in the spectral gap dependence. Applying this method to Lindbladians for the Gibbs state of local commuting Hamiltonians, we achieve quadratically better dependence on the Lindbladian spectral gap.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-08T15:34:49Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>PRX Quantum 7, 043025 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Di Fang</name>
+    </author>
+    <author>
+      <name>Jianfeng Lu</name>
+    </author>
+    <author>
+      <name>Yu Tong</name>
+    </author>
+    <author>
+      <name>Chu Zhao</name>
+    </author>
+    <arxiv:doi>10.1103/gfv4-qc3s</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/gfv4-qc3s" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.05069v2</id>
+    <title>Near-frustration-free electronic structure Hamiltonian representations and lower bound certificates</title>
+    <updated>2026-09-09T23:40:40Z</updated>
+    <link href="https://arxiv.org/abs/2602.05069v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.05069v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hamiltonian representations based on the sum-of-squares (SOS) hierarchy provide rigorous lower bounds on ground-state energies and facilitate the design of efficient classical and quantum simulation algorithms. This work presents a unified framework connecting SOS decompositions with variational two-particle reduced density matrix (v2RDM) theory. We demonstrate that the ``weighted'' SOS ansatz naturally recovers the dual of the v2RDM program, enabling the strict enforcement of symmetry constraints such as particle number and spin. We provide explicit SOS constructions for the Hubbard model and electronic structure Hamiltonians, ranging from spin-free approximations to full rank-2 expansions. We also highlight theoretical connections to block-invariant symmetry shifts. Numerical benchmarks on molecular systems and Iron-Sulfur clusters validate these near frustration-free representations, demonstrating their utility in improving spectral gap amplification and reducing block encoding costs in quantum algorithms.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-04T21:42:37Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Nicholas C. Rubin</name>
+    </author>
+    <author>
+      <name>Guang Hao Low</name>
+    </author>
+    <author>
+      <name>A. Eugene DePrince</name>
+    </author>
+    <arxiv:doi>10.1021/acs.jctc.6c00318</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1021/acs.jctc.6c00318" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.08427v2</id>
+    <title>A convergent hierarchy of spectral gap certificates for qubit Hamiltonians</title>
+    <updated>2026-10-02T15:00:43Z</updated>
+    <link href="https://arxiv.org/abs/2510.08427v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.08427v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We give a convergent hierarchy of SDP certificates for lower bounds on the spectral gap of a local qubit Hamiltonian $H$. Our approach is based on the NPA hierarchy applied to a polynomially-sized system of constraints defining the universal enveloping algebra of the Lie algebra $\mathfrak{su}(2^{n})$ along with additional constraints which force the representation to be $\wedge^{2}(\mathbb{C}^{2^{n}})$, one which the induced Hamiltonian has ground energy $λ_{0}(H) + λ_{1}(H)$. Combined with an upper bound on the ground state energy, which can be obtained either using a hierarchy introduced by Fawzi, Fawzi, and Scalet or a noncommutative analog developed by Klep, Magron, Massé, and Volčič of a hierarchy introduced by Lasserre, we obtain lower bounds on the spectral gap of $H$ without assuming frustration-freeness or geometric locality.
+  We prove that the resulting certificates have polynomial size at fixed degree and converge at level $n$. As illustrations of the certificates which can be obtained, we show that for a commuting 1-local Hamiltonian the hierarchy certifies the optimal bound on its spectral gap and prove that similar hierarchies require degree growing with $n$ to certify the same bound. We then extend this to prove a lower bound on the spectral gap of the transverse-field $XY$ model, which is not frustration-free, on arbitrary regular graphs without any assumption of geometric locality.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-09T16:42:21Z</published>
+    <arxiv:comment>29 pages</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Sujit Rao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.14656v4</id>
+    <title>Exact critical exponents of the Motzkin and Fredkin Chains</title>
+    <updated>2026-07-03T14:24:59Z</updated>
+    <link href="https://arxiv.org/abs/2507.14656v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.14656v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Motzkin and Fredkin chains are frustration-free spin models with exactly solvable ground states whose $q$-deformations realize an exotic quantum phase transition from a disordered phase to an ordered one under domain-wall boundary conditions. Previous work has mainly focused on their entanglement scaling and spectral gaps, particularly in color-enriched variants. Here we systematically characterize the critical behavior of this transition with three main advances. First, we interpret bulk magnetic order as arising from correlations with boundary spins subject to an effective edge field, directly relating the ordered phase to the domain-wall boundary condition. Second, using the transfer matrix (TM) constructed from the exact matrix product state (MPS) representation, together with a continuum and RG analysis, we derive the algebraic decay of spin correlations and obtain the critical exponent $η= \frac{3}{2}$. We further generalize this TM/dual-Hamiltonian method to translationally invariant gapless states with generic power-law correlations, via a zero-dimensional Hamiltonian dual to the one-dimensional TM. Third, the TM spectrum reveals a duality between the ordered and disordered phases which, combined with scale invariance at criticality and the scaling dimension of the spin operator, yields $ν_\pm = \frac{2}{3}$ from an RG analysis of the $q$-deformed ground states. Both exponents are confirmed numerically by MPS simulations and by direct diagonalization of the TM.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-19T15:06:14Z</published>
+    <arxiv:comment>26 pages, 11 figures, submission to SciPost</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>SciPost Phys. Core 9, 055 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Olai B. Mykland</name>
+    </author>
+    <author>
+      <name>Zhao Zhang</name>
+    </author>
+    <arxiv:doi>10.21468/SciPostPhysCore.9.3.055</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.21468/SciPostPhysCore.9.3.055" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.09908v2</id>
+    <title>Rigorous lower bound of the dynamical critical exponent of the Ising model</title>
+    <updated>2025-05-21T19:26:11Z</updated>
+    <link href="https://arxiv.org/abs/2502.09908v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.09908v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the kinetic Ising model under Glauber dynamics and establish an upper bound on the spectral gap for finite systems. This bound implies the critical exponent inequality $z \geq 2$, thereby rigorously improving the previously known estimate $z \geq 2 - η$. Our proof relies on the mapping from stochastic processes to frustration-free quantum systems and leverages the Simon--Lieb and Gosset--Huang inequalities.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-14T04:40:24Z</published>
+    <arxiv:comment>5+6 pages, v2: published version</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>J. Stat. Phys. 192, 76 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Rintaro Masaoka</name>
+    </author>
+    <author>
+      <name>Tomohiro Soejima</name>
+    </author>
+    <author>
+      <name>Haruki Watanabe</name>
+    </author>
+    <arxiv:doi>10.1007/s10955-025-03456-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s10955-025-03456-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.03680v3</id>
+    <title>A Hierarchy of Spectral Gap Certificates for Frustration-Free Spin Systems</title>
+    <updated>2026-04-01T14:53:36Z</updated>
+    <link href="https://arxiv.org/abs/2411.03680v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.03680v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Estimating spectral gaps of quantum many-body Hamiltonians is a highly challenging computational task, even under assumptions of locality and translation-invariance. Yet, the quest for rigorous gap certificates is motivated by their broad applicability, ranging from many-body physics to quantum computing and classical sampling techniques. Here we present a general method for obtaining lower bounds on the spectral gap of frustration-free quantum Hamiltonians in the thermodynamic limit. We formulate the gap certification problem as a hierarchy of optimization problems (semidefinite programs) in which the certificate -- a proof of a lower bound on the gap -- is improved with increasing levels. Our approach encompasses existing finite-size methods, such as Knabe's bound and its subsequent improvements, as those appear as particular possible solutions in our optimization, which is thus guaranteed to either match or surpass them. We demonstrate the power of the method on one-dimensional spin-chain models where we observe an improvement by several orders of magnitude over existing finite size criteria in both the accuracy of the lower bound on the gap, as well as the range of parameters in which a gap is detected.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-06T06:04:03Z</published>
+    <arxiv:comment>25 pages, 4 figures, Accepted in Quantum</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 10, 2065 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Kshiti Sneh Rai</name>
+    </author>
+    <author>
+      <name>Ilya Kull</name>
+    </author>
+    <author>
+      <name>Patrick Emonts</name>
+    </author>
+    <author>
+      <name>Jordi Tura</name>
+    </author>
+    <author>
+      <name>Norbert Schuch</name>
+    </author>
+    <author>
+      <name>Flavio Baccari</name>
+    </author>
+    <arxiv:doi>10.22331/q-2026-04-13-2065</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2026-04-13-2065" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.07478v3</id>
+    <title>Incompressibility and spectral gaps of random circuits</title>
+    <updated>2024-12-02T16:47:22Z</updated>
+    <link href="https://arxiv.org/abs/2406.07478v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.07478v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Random reversible and quantum circuits form random walks on the alternating group $\mathrm{Alt}(2^n)$ and unitary group $\mathrm{SU}(2^n)$, respectively. Known bounds on the spectral gap for the $t$-th moment of these random walks have inverse-polynomial dependence in both $n$ and $t$. We prove that the gap for random reversible circuits is $Ω(n^{-3})$ for all $t\geq 1$, and the gap for random quantum circuits is $Ω(n^{-3})$ for $t \leq Θ(2^{n/2})$. These gaps are independent of $t$ in the respective regimes. We can further improve both gaps to $n^{-1}/\mathrm{polylog}(n, t)$ for $t\leq 2^{Θ(n)}$, which is tight up to polylog factors. Our spectral gap results have a number of consequences:
+  1) Random reversible circuits with $\mathcal{O}(n^4 t)$ gates form multiplicative-error $t$-wise independent (even) permutations for all $t\geq 1$; for $t \leq Θ(2^{n/6.1})$, we show that $\tilde{\mathcal{O}}(n^2 t)$ gates suffice.
+  2) Random quantum circuits with $\mathcal{O}(n^4 t)$ gates form multiplicative-error unitary $t$-designs for $t \leq Θ(2^{n/2})$; for $t\leq Θ(2^{2n/5})$, we show that $\tilde{\mathcal{O}}(n^2t)$ gates suffice.
+  3) The robust quantum circuit complexity of random circuits grows linearly for an exponentially long time, proving the robust Brown--Susskind conjecture [BS18,BCHJ+21].
+  Our spectral gap bounds are proven by reducing random quantum circuits to a more structured walk: a modification of the ``$\mathrm{PFC}$ ensemble'' from [MPSY24] together with an expander on the alternating group due to Kassabov [Kas07a], for which we give an efficient implementation using reversible circuits. In our reduction, we approximate the structured walk with local random circuits without losing the gap, which uses tools from the study of frustration-free Hamiltonians.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-11T17:23:16Z</published>
+    <arxiv:comment>79 pages, 5 figures, v2: added references and minor changes to the presentation, v3: updated acknowledgements and minor changes to the presentation</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>IEEE 66th Annual Symposium on Foundations of Computer Science (FOCS), Sydney, Australia, 1304-1312 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Chi-Fang Chen</name>
+    </author>
+    <author>
+      <name>Jeongwan Haah</name>
+    </author>
+    <author>
+      <name>Jonas Haferkamp</name>
+    </author>
+    <author>
+      <name>Yunchao Liu</name>
+    </author>
+    <author>
+      <name>Tony Metger</name>
+    </author>
+    <author>
+      <name>Xinyu Tan</name>
+    </author>
+    <arxiv:doi>10.1109/FOCS63196.2025.00069</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/FOCS63196.2025.00069" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.03644v2</id>
+    <title>Hamiltonian simulation for low-energy states with optimal time dependence</title>
+    <updated>2024-08-14T04:17:29Z</updated>
+    <link href="https://arxiv.org/abs/2404.03644v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.03644v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the task of simulating time evolution under a Hamiltonian $H$ within its low-energy subspace. Assuming access to a block-encoding of $H'=(H-E)/λ$ for some $E \in \mathbb R$, the goal is to implement an $ε$-approximation to $e^{-itH}$ when the initial state is confined to the subspace corresponding to eigenvalues $[-1, -1+Δ/λ]$ of $H'$. We present a quantum algorithm that uses $O(t\sqrt{λΓ} + \sqrt{λ/Γ}\log(1/ε))$ queries to the block-encoding for any $Γ$ such that $Δ\leq Γ\leq λ$. When $\log(1/ε) = o(tλ)$ and $Δ/λ= o(1)$, this result improves over generic methods with query complexity $Ω(tλ)$. Our quantum algorithm leverages spectral gap amplification and the quantum singular value transform. Using standard access models for $H$, we show that the ability to efficiently block-encode $H'$ is equivalent to $H$ being what we refer to as a "gap-amplifiable" Hamiltonian. This includes physically relevant examples such as frustration-free systems, and it encompasses all previously considered settings of low-energy simulation algorithms. We also provide lower bounds for low-energy simulation. In the worst case, we show that the low-energy condition cannot be used to improve the runtime of Hamiltonian simulation. For gap-amplifiable Hamiltonians, we prove that our algorithm is tight in the query model with respect to $t$, $Δ$, and $λ$. In the practically relevant regime where $\log (1/ε) = o(tΔ)$ and $Δ/λ= o(1)$, we also prove a matching lower bound in gate complexity (up to log factors). To establish the query lower bounds, we consider $\mathrm{PARITY}\circ\mathrm{OR}$ and degree bounds on trigonometric polynomials. To establish the lower bound on gate complexity, we use a circuit-to-Hamiltonian reduction acting on a low-energy state.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-04T17:58:01Z</published>
+    <arxiv:comment>58 pages. Abstract shortened to fit within the arXiv limit</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 8, 1449 (2024)</arxiv:journal_ref>
+    <author>
+      <name>Alexander Zlokapa</name>
+    </author>
+    <author>
+      <name>Rolando D. Somma</name>
+    </author>
+    <arxiv:doi>10.22331/q-2024-08-27-1449</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2024-08-27-1449" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.19355v1</id>
+    <title>Local random quantum circuits form approximate designs on arbitrary architectures</title>
+    <updated>2023-10-30T08:48:14Z</updated>
+    <link href="https://arxiv.org/abs/2310.19355v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.19355v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider random quantum circuits (RQC) on arbitrary connected graphs whose edges determine the allowed $2$-qudit interactions. Prior work has established that such $n$-qudit circuits with local dimension $q$ on 1D, complete, and $D$-dimensional graphs form approximate unitary designs, that is, they generate unitaries from distributions close to the Haar measure on the unitary group $U(q^n)$ after polynomially many gates. Here, we extend those results by proving that RQCs comprised of $O(\mathrm{poly}(n,k))$ gates on a wide class of graphs form approximate unitary $k$-designs. We prove that RQCs on graphs with spanning trees of bounded degree and height form $k$-designs after $O(|E|n\,\mathrm{poly}(k))$ gates, where $|E|$ is the number of edges in the graph. Furthermore, we identify larger classes of graphs for which RQCs generate approximate designs in polynomial circuit size. For $k \leq 4$, we show that RQCs on graphs of certain maximum degrees form designs after $O(|E|n)$ gates, providing explicit constants. We determine our circuit size bounds from the spectral gaps of local Hamiltonians. To that end, we extend the finite-size (or Knabe) method for bounding gaps of frustration-free Hamiltonians on regular graphs to arbitrary connected graphs. We further introduce a new method based on the Detectability Lemma for determining the spectral gaps of Hamiltonians on arbitrary graphs. Our methods have wider applicability as the first method provides a succinct alternative proof of [Commun. Math. Phys. 291, 257 (2009)] and the second method proves that RQCs on any connected architecture form approximate designs in quasi-polynomial circuit size.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-30T08:48:14Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Shivan Mittal</name>
+    </author>
+    <author>
+      <name>Nicholas Hunter-Jones</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.07848v1</id>
+    <title>Quantum Spin Systems</title>
+    <updated>2023-08-15T15:52:55Z</updated>
+    <link href="https://arxiv.org/abs/2308.07848v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.07848v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work provides an overview of gapped quantum spin systems, including concepts, techniques, properties, and results. The basic framework and objects of interest for quantum spin systems are introduced, and the main ideas behind methods for proving spectral gaps for frustration-free models are outlined. After reviewing recent progress on several spectral gap conjectures, we discuss quasi-locality of the Heisenberg dynamics and its utility in proving properties of gapped quantum spin systems. Lieb-Robinson bounds have played a central role in establishing exponential decay of ground state correlations, an area law for one-dimensional systems, a many-body adiabatic theorem, and spectral gap stability. They also aided in the development of the quasi-adiabatic continuation, which is a useful for investigating gapped ground state phases, both of which are also discussed.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-15T15:52:55Z</published>
+    <arxiv:comment>12 pg. 1 fig. Review paper. This is an invited contribution to the 2nd edition of the Encyclopedia of Mathematical Physics</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Amanda Young</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.01035v2</id>
+    <title>Unitary k-designs from random number-conserving quantum circuits</title>
+    <updated>2024-10-03T16:11:31Z</updated>
+    <link href="https://arxiv.org/abs/2306.01035v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.01035v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Local random circuits scramble efficiently and accordingly have a range of applications in quantum information and quantum dynamics. With a global $U(1)$ charge however, the scrambling ability is reduced; for example, such random circuits do not generate the entire group of number-conserving unitaries. We establish two results using the statistical mechanics of $k$-fold replicated circuits. First, we show that finite moments cannot distinguish the ensemble that local random circuits generate from the Haar ensemble on the entire group of number-conserving unitaries. Specifically, the circuits form a $k_c$-design with $k_c = O(L^d)$ for a system in $d$ spatial dimensions with linear dimension $L$. Second, for $k &lt; k_c$, we derive bounds on the depth $τ$ required for the circuit to converge to an approximate $k$-design. The depth is lower bounded by diffusion $k L^2 \ln(L) \lesssim τ$. In contrast, without number conservation $τ\sim \text{poly}(k) L$. The convergence of the circuit ensemble is controlled by the low-energy properties of a frustration-free quantum statistical model which spontaneously breaks $k$ $U(1)$ symmetries. We conjecture that the associated Goldstone modes set the spectral gap for arbitrary spatial and qudit dimensions, leading to an upper bound $τ\lesssim k L^{d+2}$.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.CD" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-01T18:00:00Z</published>
+    <arxiv:comment>18 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Sumner N. Hearth</name>
+    </author>
+    <author>
+      <name>Michael O. Flynn</name>
+    </author>
+    <author>
+      <name>Anushya Chandran</name>
+    </author>
+    <author>
+      <name>Chris R. Laumann</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevX.15.021022</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevX.15.021022" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.03038v3</id>
+    <title>Coupled Fredkin and Motzkin chains from quantum six- and nineteen-vertex models</title>
+    <updated>2023-03-24T16:05:30Z</updated>
+    <link href="https://arxiv.org/abs/2210.03038v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.03038v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We generalize the area-law violating models of Fredkin and Motzkin spin chains into two dimensions by building quantum six- and nineteen-vertex models with correlated interactions. The Hamiltonian is frustration free, and its projectors generate ergodic dynamics within the subspace of height configuration that are non negative. The ground state is a volume- and color-weighted superposition of classical bi-color vertex configurations with non-negative heights in the bulk and zero height on the boundary. The entanglement entropy between subsystems has a phase transition as the $q$-deformation parameter is tuned, which is shown to be robust in the presence of an external field acting on the color degree of freedom. The ground state undergoes a quantum phase transition between area- and volume-law entanglement phases with a critical point where entanglement entropy scales as a function $L\log L$ of the linear system size $L$. Intermediate power law scalings between $L\log L$ and $L^2$ can be achieved with an inhomogeneous deformation parameter that approaches 1 at different rates in the thermodynamic limit. For the $q&gt;1$ phase, we construct a variational wave function that establishes an upper bound on the spectral gap that scales as $q^{-L^3/8}$.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-lat" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-06T16:46:05Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>SciPost Phys. 15, 044 (2023)</arxiv:journal_ref>
+    <author>
+      <name>Zhao Zhang</name>
+    </author>
+    <author>
+      <name>Israel Klich</name>
+    </author>
+    <arxiv:doi>10.21468/SciPostPhys.15.2.044</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.21468/SciPostPhys.15.2.044" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.07756v1</id>
+    <title>Quantitatively improved finite-size criteria for spectral gaps</title>
+    <updated>2021-12-14T21:53:41Z</updated>
+    <link href="https://arxiv.org/abs/2112.07756v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.07756v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Finite-size criteria have emerged as an effective tool for deriving spectral gaps in higher-dimensional frustration-free quantum spin systems. We quantitatively improve the existing finite-size criteria by introducing a novel subsystem weighting scheme. The approach applies to Euclidean lattices of any dimension, the honeycomb lattice, and the triangular lattice.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-14T21:53:41Z</published>
+    <arxiv:comment>22 pages; 4 tables; 7 figures</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+    <author>
+      <name>David Xiang</name>
+    </author>
+    <arxiv:doi>10.1088/1751-8121/ac7989</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1751-8121/ac7989" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.05731v1</id>
+    <title>Quantum Algorithms for Ground-State Preparation and Green's Function Calculation</title>
+    <updated>2021-12-10T18:39:55Z</updated>
+    <link href="https://arxiv.org/abs/2112.05731v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.05731v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose quantum algorithms for projective ground-state preparation and calculations of the many-body Green's functions directly in frequency domain. The algorithms are based on the linear combination of unitary (LCU) operations and essentially only use quantum resources. To prepare the ground state, we construct the operator ${\exp}(-τ\hat{H}^2)$ using Hubbard-Stratonovich transformation by LCU and apply it on an easy-to-prepare initial state. Our projective state preparation procedure saturates the near-optimal scaling, $\mathcal{O}(\frac{1}{γΔ} \log \frac{1}{γη})$, of other currently known algorithms, in terms of the spectral-gap lower bound $Δ$, the additive error $η$ in the state vector, and the overlap lower bound $γ$ between the initial state and the exact ground state. It is straightforward to combine our algorithm with spectral-gap amplification technique to achieve quadratically improved scaling $\mathcal{O}(1/\sqrtΔ)$ for ground-state preparation of frustration-free Hamiltonians, which we demonstrate with numerical results of the $q$-deformed XXZ chain. To compute the Green's functions, including the single-particle and other response functions, we act on the prepared ground state with the retarded resolvent operator $R(ω+ iΓ; \hat{H})$ in the LCU form derived from the Fourier-Laplace integral transform (FIT). Our resolvent algorithm has $\mathcal{O}(\frac{1}{Γ^2} \log\frac{1}{Γε})$ complexity scaling for the frequency resolution $Γ$ of the response functions and the targeted error $ε$, while classical algorithms for FIT usually have polynomial scaling over the error $ε$. To illustrate the complexity scaling of our algorithms, we provide numerical results for their application to the paradigmatic Fermi-Hubbard model on a one-dimensional lattice with different numbers of sites.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-10T18:39:55Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Trevor Keen</name>
+    </author>
+    <author>
+      <name>Eugene Dumitrescu</name>
+    </author>
+    <author>
+      <name>Yan Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.09358v1</id>
+    <title>Renormalization method for proving frustration-free local spin chains are gapped</title>
+    <updated>2021-11-17T19:37:22Z</updated>
+    <link href="https://arxiv.org/abs/2111.09358v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.09358v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Key properties of a physical system depend on whether it is gapped, i.e. whether its spectral gap has a positive lower bound that is independent of system size. In quantum information theory, the question of whether a system is gapped has essential computational significance as well. Here, we introduce a rigorous renormalization method to prove that a spin chain is gapped. This approach exploits the fact that ground states of gapped systems exhibit decaying correlations. We apply the method to show that two interesting models are gapped, successfully completing proofs even where the previously established methods are inconclusive.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-17T19:37:22Z</published>
+    <arxiv:comment>40 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Ari Mizel</name>
+    </author>
+    <author>
+      <name>Van Molino</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.06433v2</id>
+    <title>Random translation-invariant Hamiltonians and their spectral gaps</title>
+    <updated>2022-08-21T11:48:32Z</updated>
+    <link href="https://arxiv.org/abs/2111.06433v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.06433v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider random translation-invariant frustration-free quantum spin Hamiltonians on $\mathbb Z^D$ in which the nearest-neighbor interaction in every direction is randomly sampled and then distributed across the lattice. Our main result is that, under a small rank constraint, the Hamiltonians are automatically frustration-free and they are gapped with a positive probability. This extends previous results on 1D spin chains to all dimensions. The argument additionally controls the local gap. As an application, we obtain a 2D area law for a cut-dependent ground state via recent AGSP methods of Anshu-Arad-Gosset.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-11T19:26:04Z</published>
+    <arxiv:comment>12 pages; 1 figure</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 6, 790 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Ian Jauslin</name>
+    </author>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+    <arxiv:doi>10.22331/q-2022-09-01-790</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2022-09-01-790" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.03249v2</id>
+    <title>Nearly-frustration-free ground state preparation</title>
+    <updated>2023-07-27T18:26:22Z</updated>
+    <link href="https://arxiv.org/abs/2108.03249v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.03249v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Solving for quantum ground states is important for understanding the properties of quantum many-body systems, and quantum computers are potentially well-suited for solving for quantum ground states. Recent work has presented a nearly optimal scheme that prepares ground states on a quantum computer for completely generic Hamiltonians, whose query complexity scales as $δ^{-1}$, i.e. inversely with their normalized gap. Here we consider instead the ground state preparation problem restricted to a special subset of Hamiltonians, which includes those which we term "nearly-frustration-free": the class of Hamiltonians for which the ground state energy of their block-encoded and hence normalized Hamiltonian $α^{-1}H$ is within $δ^y$ of -1, where $δ$ is the spectral gap of $α^{-1}H$ and $0 \leq y \leq 1$. For this subclass, we describe an algorithm whose dependence on the gap is asymptotically better, scaling as $δ^{y/2-1}$, and show that this new dependence is optimal up to factors of $\log δ$. In addition, we give examples of physically motivated Hamiltonians which live in this subclass. Finally, we describe an extension of this method which allows the preparation of excited states both for generic Hamiltonians as well as, at a similar speedup as the ground state case, for those which are nearly frustration-free.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-06T18:00:04Z</published>
+    <arxiv:comment>13 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 7, 1084 (2023)</arxiv:journal_ref>
+    <author>
+      <name>Matthew Thibodeau</name>
+    </author>
+    <author>
+      <name>Bryan K. Clark</name>
+    </author>
+    <arxiv:doi>10.22331/q-2023-08-16-1084</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2023-08-16-1084" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2012.05259v1</id>
+    <title>Improved spectral gaps for random quantum circuits: large local dimensions and all-to-all interactions</title>
+    <updated>2020-12-09T19:00:50Z</updated>
+    <link href="https://arxiv.org/abs/2012.05259v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2012.05259v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Random quantum circuits are a central concept in quantum information theory with applications ranging from demonstrations of quantum computational advantage to descriptions of scrambling in strongly-interacting systems and black holes. The utility of random quantum circuits in these settings stems from their ability to rapidly generate quantum pseudo-randomness. In a seminal paper by Brandão, Harrow, and Horodecki, it was proven that the $t$-th moment operator of local random quantum circuits on $n$ qudits with local dimension $q$ has a spectral gap of at least $Ω(n^{-1}t^{-5-3.1/\log(q)})$, which implies that they are efficient constructions of approximate unitary designs. As a first result, we use Knabe bounds for the spectral gaps of frustration-free Hamiltonians to show that $1D$ random quantum circuits have a spectral gap scaling as $Ω(n^{-1})$, provided that $t$ is small compared to the local dimension: $t^2\leq O(q)$. This implies a (nearly) linear scaling of the circuit depth in the design order $t$. Our second result is an unconditional spectral gap bounded below by $Ω(n^{-1}\log^{-1}(n) t^{-α(q)})$ for random quantum circuits with all-to-all interactions. This improves both the $n$ and $t$ scaling in design depth for the non-local model. We show this by proving a recursion relation for the spectral gaps involving an auxiliary random walk. Lastly, we solve the smallest non-trivial case exactly and combine with numerics and Knabe bounds to improve the constants involved in the spectral gap for small values of $t$.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-12-09T19:00:50Z</published>
+    <arxiv:comment>27 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. A 104, 022417 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Jonas Haferkamp</name>
+    </author>
+    <author>
+      <name>Nicholas Hunter-Jones</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.104.022417</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.104.022417" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2010.15337v3</id>
+    <title>Quasi-Locality Bounds for Quantum Lattice Systems. Part II. Perturbations of Frustration-Free Spin Models with Gapped Ground States</title>
+    <updated>2021-06-11T22:53:37Z</updated>
+    <link href="https://arxiv.org/abs/2010.15337v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2010.15337v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the stability with respect to a broad class of perturbations of gapped ground state phases of quantum spin systems defined by frustration-free Hamiltonians. The core result of this work is a proof using the Bravyi-Hastings-Michalakis (BHM) strategy that under a condition of Local Topological Quantum Order, the bulk gap is stable under perturbations that decay at long distances faster than a stretched exponential. Compared to previous work we expand the class of frustration-free quantum spin models that can be handled to include models with more general boundary conditions, and models with discrete symmetry breaking. Detailed estimates allow us to formulate sufficient conditions for the validity of positive lower bounds for the gap that are uniform in the system size and that are explicit to some degree. We provide a survey of the BHM strategy following the approach of Michalakis and Zwolak, with alterations introduced to accommodate more general than just periodic boundary conditions and more general lattices. We express the fundamental condition known as LTQO by means of the notion of indistinguishability radius, which we introduce. Using the uniform finite-volume results we then proceed to study the thermodynamic limit. We first study the case of a unique limiting ground state and then also consider models with spontaneous breaking of a discrete symmetry. In the latter case, LTQO cannot hold for all local observables. However, for perturbations that preserve the symmetry, we show stability of the gap and the structure of the broken symmetry phases. We prove that the GNS Hamiltonian associated with each pure state has a non-zero spectral gap above the ground state.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-10-29T03:24:19Z</published>
+    <arxiv:comment>Turned off `showkeys' :) and minor edits</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <arxiv:journal_ref>Annales H. Poincare, 23, 393--511 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Bruno Nachtergaele</name>
+    </author>
+    <author>
+      <name>Robert Sims</name>
+    </author>
+    <author>
+      <name>Amanda Young</name>
+    </author>
+    <arxiv:doi>10.1007/s00023-021-01086-5</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00023-021-01086-5" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2009.11863v2</id>
+    <title>Spectral statistics in constrained many-body quantum chaotic systems</title>
+    <updated>2021-01-04T23:45:25Z</updated>
+    <link href="https://arxiv.org/abs/2009.11863v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2009.11863v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the spectral statistics of spatially-extended many-body quantum systems with on-site Abelian symmetries or local constraints, focusing primarily on those with conserved dipole and higher moments. In the limit of large local Hilbert space dimension, we find that the spectral form factor $K(t)$ of Floquet random circuits can be mapped exactly to a classical Markov circuit, and, at late times, is related to the partition function of a frustration-free Rokhsar-Kivelson (RK) type Hamiltonian. Through this mapping, we show that the inverse of the spectral gap of the RK-Hamiltonian lower bounds the Thouless time $t_{\mathrm{Th}}$ of the underlying circuit. For systems with conserved higher moments, we derive a field theory for the corresponding RK-Hamiltonian by proposing a generalized height field representation for the Hilbert space of the effective spin chain. Using the field theory formulation, we obtain the dispersion of the low-lying excitations of the RK-Hamiltonian in the continuum limit, which allows us to extract $t_{\mathrm{Th}}$. In particular, we analytically argue that in a system of length $L$ that conserves the $m^{th}$ multipole moment, $t_{\mathrm{Th}}$ scales subdiffusively as $L^{2(m+1)}$. We also show that our formalism directly generalizes to higher dimensional circuits, and that in systems that conserve any component of the $m^{th}$ multipole moment, $t_{\mathrm{Th}}$ has the same scaling with the linear size of the system. Our work therefore provides a general approach for studying spectral statistics in constrained many-body chaotic systems.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-09-24T17:59:57Z</published>
+    <arxiv:comment>18+9 pages, 7 figures v2: New section and appendix extending results to higher dimensions</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Phys. Rev. Research 3, 023176 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Sanjay Moudgalya</name>
+    </author>
+    <author>
+      <name>Abhinav Prem</name>
+    </author>
+    <author>
+      <name>David A. Huse</name>
+    </author>
+    <author>
+      <name>Amos Chan</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevResearch.3.023176</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevResearch.3.023176" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2005.04548v2</id>
+    <title>Stability of the Spectral Gap for Lattice Fermions</title>
+    <updated>2020-09-29T12:21:43Z</updated>
+    <link href="https://arxiv.org/abs/2005.04548v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2005.04548v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is widely believed that the spectral gap above the Fermi sea ground state of lattice free fermions is stable against generic weak interactions. Quite recently, Hastings presented a new interesting idea to prove the stability for Majorana free fermions. He ingeniously used Majorana fermions so that the unperturbed Hamiltonian of the free fermion part is mapped into a frustration-free form. In this paper, we refine Hastings's argument, and give a complete proof of the stability of the spectral gap above the Fermi sea ground state against generic weak interactions for generic lattice free fermions.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-05-10T02:00:46Z</published>
+    <arxiv:comment>54 pages, no figure, v2: One reference added, and minor corrections</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Tohru Koma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.01516v1</id>
+    <title>Improved local spectral gap thresholds for lattices of finite dimension</title>
+    <updated>2019-09-04T01:44:31Z</updated>
+    <link href="https://arxiv.org/abs/1909.01516v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.01516v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Knabe's theorem lower bounds the spectral gap of a one dimensional frustration-free local hamiltonian in terms of the local spectral gaps of finite regions. It also provides a local spectral gap threshold for hamiltonians that are gapless in the thermodynamic limit, showing that the local spectral gap much scale inverse linearly with the length of the region for such systems. Recent works have further improved upon this threshold, tightening it in the one dimensional case and extending it to higher dimensions. Here, we show a local spectral gap threshold for frustration-free hamiltonians on a finite dimensional lattice, that is optimal up to a constant factor that depends on the dimension of the lattice. Our proof is based on the detectability lemma framework and uses the notion of coarse-grained hamiltonian (introduced in [Phys. Rev. B 93, 205142]) as a link connecting the (global) spectral gap and the local spectral gap.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-04T01:44:31Z</published>
+    <arxiv:comment>version 1, 18 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. B 101, 165104 (2020)</arxiv:journal_ref>
+    <author>
+      <name>Anurag Anshu</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.101.165104</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.101.165104" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.11337v1</id>
+    <title>Entanglement subvolume law for 2D frustration-free spin systems</title>
+    <updated>2019-05-27T16:49:28Z</updated>
+    <link href="https://arxiv.org/abs/1905.11337v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.11337v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $H$ be a frustration-free Hamiltonian describing a 2D grid of qudits with local interactions, a unique ground state, and local spectral gap lower bounded by a positive constant. For any bipartition defined by a vertical cut of length $L$ running from top to bottom of the grid, we prove that the corresponding entanglement entropy of the ground state of $H$ is upper bounded by $\tilde{O}(L^{5/3})$. For the special case of a 1D chain, our result provides a new area law which improves upon prior work, in terms of the scaling with qudit dimension and spectral gap. In addition, for any bipartition of the grid into a rectangular region $A$ and its complement, we show that the entanglement entropy is upper bounded as $\tilde{O}(|\partial A|^{5/3})$ where $\partial A$ is the boundary of $A$. This represents the first subvolume bound on entanglement in frustration-free 2D systems. In contrast with previous work, our bounds depend on the local (rather than global) spectral gap of the Hamiltonian. We prove our results using a known method which bounds the entanglement entropy of the ground state in terms of certain properties of an approximate ground state projector (AGSP). To this end, we construct a new AGSP which is based on a robust polynomial approximation of the AND function and we show that it achieves an improved trade-off between approximation error and entanglement.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-27T16:49:28Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Communications in Mathematical Physics (2022) (Extended abstract in STOC 2020)</arxiv:journal_ref>
+    <author>
+      <name>Anurag Anshu</name>
+    </author>
+    <author>
+      <name>Itai Arad</name>
+    </author>
+    <author>
+      <name>David Gosset</name>
+    </author>
+    <arxiv:doi>10.1007/s00220-022-04381-2</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00220-022-04381-2" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1903.00108v2</id>
+    <title>Gaplessness is not generic for translation-invariant spin chains</title>
+    <updated>2019-07-15T21:03:26Z</updated>
+    <link href="https://arxiv.org/abs/1903.00108v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1903.00108v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The existence of a spectral gap above the ground state has far-reaching consequences for the low-energy physics of a quantum many-body system. A recent work of Movassagh [R. Movassagh, PRL 119 (2017), 220504] shows that a spatially random local quantum Hamiltonian is generically gapless. Here we observe that a gap is more common for translation-invariant quantum spin chains, more specifically, that these are gapped with a positive probability if the interaction is of small rank. This is in line with a previous analysis of the spin-$1/2$ case by Bravyi and Gosset. The Hamiltonians are constructed by selecting a single projection of sufficiently small rank at random, and then translating it across the entire chain. By the rank assumption, the resulting Hamiltonians are automatically frustration-free and this fact plays a key role in our analysis.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-28T23:24:09Z</published>
+    <arxiv:comment>17 pages; minor changes; comments welcome</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. B 100, 035113 (2019)</arxiv:journal_ref>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.100.035113</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.100.035113" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1902.07141v1</id>
+    <title>Finite-size criteria for spectral gaps in $D$-dimensional quantum spin systems</title>
+    <updated>2019-02-19T16:55:46Z</updated>
+    <link href="https://arxiv.org/abs/1902.07141v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1902.07141v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We generalize the existing finite-size criteria for spectral gaps of frustration-free spin systems to $D&gt;2$ dimensions. We obtain a local gap threshold of $\frac{3}{n}$, independent of $D$, for nearest-neighbor interactions. The $\frac{1}{n}$ scaling persists for arbitrary finite-range interactions in $\mathbb Z^3$. The key observation is that there is more flexibility in Knabe's combinatorial approach if one employs the operator Cauchy-Schwarz inequality.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-19T16:55:46Z</published>
+    <arxiv:comment>16 pages</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1901.09297v2</id>
+    <title>A class of two-dimensional AKLT models with a gap</title>
+    <updated>2019-05-13T09:43:36Z</updated>
+    <link href="https://arxiv.org/abs/1901.09297v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1901.09297v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The AKLT spin chain is the prototypical example of a frustration-free quantum spin system with a spectral gap above its ground state. Affleck, Kennedy, Lieb, and Tasaki also conjectured that the two-dimensional version of their model on the hexagonal lattice exhibits a spectral gap. In this paper, we introduce a family of variants of the two-dimensional AKLT model depending on a positive integer $n$, which is defined by decorating the edges of the hexagonal lattice with one-dimensional AKLT spin chains of length $n$. We prove that these decorated models are gapped for all $n \geq 3$.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-01-27T01:09:56Z</published>
+    <arxiv:comment>various corrections, version accepted for publication in Contemporary Mathematics (AMS)</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <arxiv:journal_ref>in Analytic Trends in Mathematical Physics, Houssam Abdul-Rahman, Robert Sims, Amanda Young (Eds), Contemporary Mathematics vol 741, pp 1-21 (2020), American Mathematical Society</arxiv:journal_ref>
+    <author>
+      <name>Houssam Abdul-Rahman</name>
+    </author>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+    <author>
+      <name>Angelo Lucia</name>
+    </author>
+    <author>
+      <name>Bruno Nachtergaele</name>
+    </author>
+    <author>
+      <name>Amanda Young</name>
+    </author>
+    <arxiv:doi>10.1090/conm/741/14917</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1090/conm/741/14917" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1811.00277v1</id>
+    <title>Good approximate quantum LDPC codes from spacetime circuit Hamiltonians</title>
+    <updated>2018-11-01T08:08:03Z</updated>
+    <link href="https://arxiv.org/abs/1811.00277v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1811.00277v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study approximate quantum low-density parity-check (QLDPC) codes, which are approximate quantum error-correcting codes specified as the ground space of a frustration-free local Hamiltonian, whose terms do not necessarily commute. Such codes generalize stabilizer QLDPC codes, which are exact quantum error-correcting codes with sparse, low-weight stabilizer generators (i.e. each stabilizer generator acts on a few qubits, and each qubit participates in a few stabilizer generators). Our investigation is motivated by an important question in Hamiltonian complexity and quantum coding theory: do stabilizer QLDPC codes with constant rate, linear distance, and constant-weight stabilizers exist?
+  We show that obtaining such optimal scaling of parameters (modulo polylogarithmic corrections) is possible if we go beyond stabilizer codes: we prove the existence of a family of $[[N,k,d,\varepsilon]]$ approximate QLDPC codes that encode $k = \widetildeΩ(N)$ logical qubits into $N$ physical qubits with distance $d = \widetildeΩ(N)$ and approximation infidelity $\varepsilon = \mathcal{O}(1/\textrm{polylog}(N))$. The code space is stabilized by a set of 10-local noncommuting projectors, with each physical qubit only participating in $\mathcal{O}(\textrm{polylog} N)$ projectors. We prove the existence of an efficient encoding map, and we show that arbitrary Pauli errors can be locally detected by circuits of polylogarithmic depth. Finally, we show that the spectral gap of the code Hamiltonian is $\widetildeΩ(N^{-3.09})$ by analyzing a spacetime circuit-to-Hamiltonian construction for a bitonic sorting network architecture that is spatially local in $\textrm{polylog}(N)$ dimensions.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-11-01T08:08:03Z</published>
+    <arxiv:comment>51 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Thomas C. Bohdanowicz</name>
+    </author>
+    <author>
+      <name>Elizabeth Crosson</name>
+    </author>
+    <author>
+      <name>Chinmay Nirkhe</name>
+    </author>
+    <author>
+      <name>Henry Yuen</name>
+    </author>
+    <arxiv:doi>10.1145/3313276.3316384</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3313276.3316384" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1805.07168v1</id>
+    <title>The pair-flip model: a very entangled translationally invariant spin chain</title>
+    <updated>2018-05-18T12:31:23Z</updated>
+    <link href="https://arxiv.org/abs/1805.07168v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1805.07168v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Investigating translationally invariant qudit spin chains with a low local dimension, we ask what is the best possible tradeoff between the scaling of the entanglement entropy of a large block and the inverse-polynomial scaling of the spectral gap. Restricting ourselves to Hamiltonians with a "rewriting" interaction, we find the pair-flip model, a family of spin chains with nearest neighbor, translationally invariant, frustration-free interactions, with a very entangled ground state and an inverse-polynomial spectral gap. For a ground state in a particular invariant subspace, the entanglement entropy across a middle cut scales as $\log n$ for qubits (it is equivalent to the XXX model), while for qutrits and higher, it scales as $\sqrt{n}$. Moreover, we conjecture that this particular ground state can be made unique by adding a small translationally-invariant perturbation that favors neighboring letter pairs, adding a small amount of frustration, while retaining the entropy scaling.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-18T12:31:23Z</published>
+    <arxiv:comment>69 pages</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Libor Caha</name>
+    </author>
+    <author>
+      <name>Daniel Nagaj</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1804.04750v2</id>
+    <title>Stability of Gapped Ground State Phases of Spins and Fermions in One Dimension</title>
+    <updated>2018-09-15T19:28:42Z</updated>
+    <link href="https://arxiv.org/abs/1804.04750v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1804.04750v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the persistence of spectral gaps of one-dimensional frustration free quantum lattice systems under weak perturbations and with open boundary conditions. Assuming the interactions of the system satisfy a form of local topological quantum order, we prove explicit lower bounds on the ground state spectral gap and higher gaps for spin and fermion chains. By adapting previous methods using the spectral flow, we analyze the bulk and edge dependence of lower bounds on spectral gaps.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-04-13T00:15:28Z</published>
+    <arxiv:comment>Version published in J. Math. Phys</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <arxiv:journal_ref>J. Math. Phys. 59, 091415 (2018)</arxiv:journal_ref>
+    <author>
+      <name>Alvin Moon</name>
+    </author>
+    <author>
+      <name>Bruno Nachtergaele</name>
+    </author>
+    <arxiv:doi>10.1063/1.5036751</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.5036751" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1801.08915v2</id>
+    <title>Spectral gaps of frustration-free spin systems with boundary</title>
+    <updated>2019-05-03T21:42:44Z</updated>
+    <link href="https://arxiv.org/abs/1801.08915v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1801.08915v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In quantum many-body systems, the existence of a spectral gap above the ground state has far-reaching consequences. In this paper, we discuss "finite-size" criteria for having a spectral gap in frustration-free spin systems and their applications. We extend a criterion that was originally developed for periodic systems by Knabe and Gosset-Mozgunov to systems with a boundary. Our finite-size criterion says that if the spectral gaps at linear system size $n$ exceed an explicit threshold of order $n^{-3/2}$, then the whole system is gapped. The criterion takes into account both "bulk gaps" and "edge gaps" of the finite system in a precise way. The $n^{-3/2}$ scaling is robust: it holds in 1D and 2D systems, on arbitrary lattices and with arbitrary finite-range interactions. One application of our results is to give a rigorous foundation to the folklore that 2D frustration-free models cannot host chiral edge modes (whose finite-size spectral gap would scale like $n^{-1}$).</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-01-26T17:51:23Z</published>
+    <arxiv:comment>51 pages; 4 figures; revised version to appear in J. Math. Phys</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+    <author>
+      <name>Evgeny Mozgunov</name>
+    </author>
+    <arxiv:doi>10.1063/1.5089773</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.5089773" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1709.02756v2</id>
+    <title>Knabe's spectral gap method for open boundary conditions</title>
+    <updated>2018-02-11T05:54:07Z</updated>
+    <link href="https://arxiv.org/abs/1709.02756v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1709.02756v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In 1988, Knabe found a "finite-size criterion" to determine whether a frustration-free quantum spin chain with periodic boundary conditions is uniformly gapped in the thermodynamic limit. The criterion provides a threshold for the spectral gap at a finite system size such that, if the threshold is exceeded for a fixed system size, then the chain with periodic boundary conditions is uniformly gapped.
+  We extend Knabe's result to frustration-free spin chains equipped with open boundary conditions. We now obtain two finite-size criteria: The first one is identical to Knabe's criterion and we interpret it as a bulk criterion. The second one controls the spectral gaps at smaller system sizes and can be interpreted as a new edge criterion. Heuristically, it excludes the presence of thermodynamically gapless excitations living near the edge.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-09-08T16:06:03Z</published>
+    <arxiv:comment>This paper is superseded by arXiv:1801.08915</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Marius Lemm</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1705.09491v2</id>
+    <title>Divide and conquer method for proving gaps of frustration free Hamiltonians</title>
+    <updated>2018-04-29T18:36:46Z</updated>
+    <link href="https://arxiv.org/abs/1705.09491v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.09491v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Providing system-size independent lower bounds on the spectral gap of local Hamiltonian is in general a hard problem. For the case of finite-range, frustration free Hamiltonians on a spin lattice of arbitrary dimension, we show that a property of the ground state space is sufficient to obtain such a bound. We furthermore show that such a condition is necessary and equivalent to a constant spectral gap. Thanks to this equivalence, we can prove that for gapless models in any dimension, the spectral gap on regions of diameter $n$ is at most $o\left(\frac{\log(n)^{2+ε}}{n}\right)$ for any positive $ε$.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-26T09:17:25Z</published>
+    <arxiv:comment>This is an author-created, un-copyedited version of an article accepted for publication/published in Journal of Statistical Mechanics: Theory and Experiment. IOP Publishing Ltd is not responsible for any errors or omissions in this version of the manuscript or any version derived from it. The Version of Record is available online at http://dx.doi.org/10.1088/1742-5468/aaa793, Journal of Statistical Mechanics: Theory and Experiment, March 2018</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <arxiv:journal_ref>Journal of Statistical Mechanics: Theory and Experiment, Volume 2018, March 2018</arxiv:journal_ref>
+    <author>
+      <name>Michael J. Kastoryano</name>
+    </author>
+    <author>
+      <name>Angelo Lucia</name>
+    </author>
+    <arxiv:doi>10.1088/1742-5468/aaa793</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1742-5468/aaa793" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1705.08553v3</id>
+    <title>Lieb-Robinson bounds, the spectral flow, and stability of the spectral gap for lattice fermion systems</title>
+    <updated>2018-02-06T18:50:55Z</updated>
+    <link href="https://arxiv.org/abs/1705.08553v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.08553v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove Lieb-Robinson bounds for a general class of lattice fermion systems. By making use of a suitable conditional expectation onto subalgebras of the CAR algebra, we can apply the Lieb-Robinson bounds much in the same way as for quantum spin systems. We preview how to obtain the spectral flow automorphisms and to prove stability of the spectral gap for frustration-free gapped systems satisfying a Local Topological Quantum Order condition.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-23T22:34:12Z</published>
+    <arxiv:comment>Contribution for the proceedings of QMath13: Mathematical Results in Quantum Physics, Atlanta, October 8-11, 2016. Version 2 contains additional references as well as discussions of those references. Typos corrected in Version 3</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <arxiv:journal_ref>Mathematical Results in Quantum Physics (F. Bonetto, D. Borthwick, E. Harrell, and M. Loss, eds.), Contemporary Mathematics, vol. 717, Amer. Math. Soc., 2018, pp. 93-115</arxiv:journal_ref>
+    <author>
+      <name>Bruno Nachtergaele</name>
+    </author>
+    <author>
+      <name>Robert Sims</name>
+    </author>
+    <author>
+      <name>Amanda Young</name>
+    </author>
+    <arxiv:doi>10.1090/conm/717</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1090/conm/717" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1705.04755v2</id>
+    <title>Spectral gaps for the Two-Species Product Vacua and Boundary States models on the $d$-dimensional lattice</title>
+    <updated>2018-03-12T19:15:53Z</updated>
+    <link href="https://arxiv.org/abs/1705.04755v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.04755v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the two-species Product Vacua and Boundary States (PVBS) models on the integer lattice $\mathbb{Z}^d$ and prove the existence and non-existence of a spectral gap for all choices of parameters. The PVBS models are spin-1 quantum spin systems which are translation-invariant, frustration-free, and composed of nearest-neighbor non-commuting interactions with both an exclusion property and an interchange interaction between particle species. These models serve as possible representatives of families of automorphically equivalent gapped quantum spin-1 systems on $\mathbb{Z}^d$. The main result is that the two-species PVBS Hamiltonians have a positive spectral gap when gapped on both of the single-species subspaces and are gapless if gapless on either single-species subspace. The addition of a new particle species does not create any new gapless phases.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-12T21:31:27Z</published>
+    <arxiv:comment>38 pages</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Michael Bishop</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1702.03581v2</id>
+    <title>Entropy, gap and a multi-parameter deformation of the Fredkin spin chain</title>
+    <updated>2017-03-15T02:34:02Z</updated>
+    <link href="https://arxiv.org/abs/1702.03581v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1702.03581v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce a multi-parameter deformation of the Fredkin spin $1/2$ chain whose ground state is a weighted superposition of Dyck paths, depending on a set of parameters $t_i$ along the chain. The parameters are introduced in such a way to maintain the system frustration-free while allowing to explore a range of possible phases. In the case where the parameters are uniform, and a color degree of freedom is added we establish a phase diagram with a transition between an area law and a volume low. The volume entropy obtained for half a chain is $n \log s$ where $n$ is the half-chain length and $s$ is the number of colors. Next, we prove an upper bound on the spectral gap of the $t&gt;1, s&gt;1$ phase, scaling as $Δ=O((4s)^nt^{-n^2/2})$, similar to a recent a result about the deformed Motzkin model, albeit derived in a different way. Finally, using an additional variational argument we prove an exponential lower bound on the gap of the model for $t&gt;1, s=1$, which provides an example of a system with bounded entanglement entropy and a vanishing spectral gap.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-02-12T21:52:15Z</published>
+    <arxiv:comment>Added proof for gapless phase of t&gt;1,s=1</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>J. Phys. A: Math. Theor. 50 (42), 425201 (2017)</arxiv:journal_ref>
+    <author>
+      <name>Zhao Zhang</name>
+    </author>
+    <author>
+      <name>Israel Klich</name>
+    </author>
+    <arxiv:doi>10.1088/1751-8121/aa866e</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1751-8121/aa866e" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1609.08571v3</id>
+    <title>Analysis and limitations of modified circuit-to-Hamiltonian constructions</title>
+    <updated>2018-09-18T17:41:03Z</updated>
+    <link href="https://arxiv.org/abs/1609.08571v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1609.08571v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Feynman's circuit-to-Hamiltonian construction connects quantum computation and ground states of many-body quantum systems. Kitaev applied this construction to demonstrate QMA-completeness of the local Hamiltonian problem, and Aharanov et al. used it to show the equivalence of adiabatic computation and the quantum circuit model. In this work, we analyze the low energy properties of a class of modified circuit Hamiltonians, which include features like complex weights and branching transitions. For history states with linear clocks and complex weights, we develop a method for modifying the circuit propagation Hamiltonian to implement any desired distribution over the time steps of the circuit in a frustration-free ground state, and show that this can be used to obtain a constant output probability for universal adiabatic computation while retaining the $Ω(T^{-2})$ scaling of the spectral gap, and without any additional overhead in terms of numbers of qubits.
+  Furthermore, we establish limits on the increase in the ground energy due to input and output penalty terms for modified tridiagonal clocks with non-uniform distributions on the time steps by proving a tight $O(T^{-2})$ upper bound on the product of the spectral gap and ground state overlap with the endpoints of the computation. Using variational techniques which go beyond the $Ω(T^{-3})$ scaling that follows from the usual geometrical lemma, we prove that the standard Feynman-Kitaev Hamiltonian already saturates this bound. We review the formalism of unitary labeled graphs which replace the usual linear clock by graphs that allow branching and loops, and we extend the $O(T^{-2})$ bound from linear clocks to this more general setting. In order to achieve this, we apply Chebyshev polynomials to generalize an upper bound on the spectral gap in terms of the graph diameter to the context of arbitrary Hermitian matrices.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-09-27T18:41:48Z</published>
+    <arxiv:comment>36 pages, 2 figures. Significantly extends v1: sec. 4, 5 and 6 (apart from 6.1) are new content</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum 2, 94 (2018)</arxiv:journal_ref>
+    <author>
+      <name>Johannes Bausch</name>
+    </author>
+    <author>
+      <name>Elizabeth Crosson</name>
+    </author>
+    <arxiv:doi>10.22331/q-2018-09-19-94</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22331/q-2018-09-19-94" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1602.01210v3</id>
+    <title>A simple proof of the detectability lemma and spectral gap amplification</title>
+    <updated>2016-05-23T15:35:49Z</updated>
+    <link href="https://arxiv.org/abs/1602.01210v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1602.01210v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The detectability lemma is a useful tool for probing the structure of gapped ground states of frustration-free Hamiltonians of lattice spin models. The lemma provides an estimate on the error incurred by approximating the ground space projector with a product of local projectors. We provide a new, simpler proof for the detectability lemma, which applies to an arbitrary ordering of the local projectors, and show that it is tight up to a constant factor. As an application we show how the lemma can be combined with a strong converse by Gao to obtain local spectral gap amplification: we show that by coarse-graining a local frustration-free Hamiltonian with a spectral gap $γ&gt;0$ to a length scale $O(γ^{-1/2})$, one gets an Hamiltonian with an $Ω(1)$ spectral gap.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-02-03T07:04:14Z</published>
+    <arxiv:comment>9 pages, plain LaTex, 3 figures. Replaced the converse of the DL by a recent result by J. Gao, and added a new tightness result</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. B 93, 205142 (2016)</arxiv:journal_ref>
+    <author>
+      <name>Anurag Anshu</name>
+    </author>
+    <author>
+      <name>Itai Arad</name>
+    </author>
+    <author>
+      <name>Thomas Vidick</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.93.205142</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.93.205142" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1512.00088v1</id>
+    <title>Local gap threshold for frustration-free spin systems</title>
+    <updated>2015-11-30T23:18:32Z</updated>
+    <link href="https://arxiv.org/abs/1512.00088v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1512.00088v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We improve Knabe's spectral gap bound for frustration-free translation-invariant local Hamiltonians in 1D. The bound is based on a relationship between global and local gaps. The global gap is the spectral gap of a size-$m$ chain with periodic boundary conditions, while the local gap is that of a subchain of size $n&lt;m$ with open boundary conditions. Knabe proved that if the local gap is larger than the threshold value $1/(n-1)$ for some $n&gt;2$, then the global gap is lower bounded by a positive constant in the thermodynamic limit $m\rightarrow \infty$. Here we improve the threshold to $\frac{6}{n(n+1)}$, which is better (smaller) for all $n&gt;3$ and which is asymptotically optimal. As a corollary we establish a surprising fact about 1D translation-invariant frustration-free systems that are gapless in the thermodynamic limit: for any such system the spectral gap of a size-$n$ chain with open boundary conditions is upper bounded as $O(n^{-2})$. This contrasts with gapless frustrated systems where the gap can be $Θ(n^{-1})$. It also limits the extent to which the area law is violated in these frustration-free systems, since it implies that the half-chain entanglement entropy is $O(1/\sqrtε)$ as a function of spectral gap $ε$. We extend our results to frustration-free systems on a 2D square lattice.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-11-30T23:18:32Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>David Gosset</name>
+    </author>
+    <author>
+      <name>Evgeny Mozgunov</name>
+    </author>
+    <arxiv:doi>10.1063/1.4962337</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/1.4962337" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1509.06360v3</id>
+    <title>Correlation Length versus Gap in Frustration-Free Systems</title>
+    <updated>2016-03-07T19:58:34Z</updated>
+    <link href="https://arxiv.org/abs/1509.06360v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1509.06360v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hastings established exponential decay of correlations for ground states of gapped quantum many-body systems. A ground state of a (geometrically) local Hamiltonian with spectral gap $ε$ has correlation length $ξ$ upper bounded as $ξ=O(1/ε)$. In general this bound cannot be improved. Here we study the scaling of the correlation length as a function of the spectral gap in frustration-free local Hamiltonians, and we prove a tight bound $ξ=O(1/\sqrtε)$ in this setting. This highlights a fundamental difference between frustration-free and frustrated systems near criticality. The result is obtained using an improved version of the combinatorial proof of correlation decay due to Aharonov, Arad, Vazirani, and Landau.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-09-21T19:46:33Z</published>
+    <arxiv:comment>v3: published version</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 116, 097202 (2016)</arxiv:journal_ref>
+    <author>
+      <name>David Gosset</name>
+    </author>
+    <author>
+      <name>Yichen Huang</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.116.097202</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.116.097202" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1509.04719v2</id>
+    <title>Spectral properties for a family of two-dimensional quantum antiferromagnets</title>
+    <updated>2016-01-27T22:54:07Z</updated>
+    <link href="https://arxiv.org/abs/1509.04719v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1509.04719v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the spectral properties of a family of quantum antiferromagnets on two-dimensional (2D) lattices. This family of models is obtained by a deformation of the well-studied 2D quantum antiferromagnetic model of Affleck, Kennedy, Lieb and Tasaki (AKLT); they are described by two-body, frustration-free Hamiltonians on a three-colourable lattice of spins. Although the existence of a spectral gap in the 2D AKLT model remains an open question, we rigorously prove the existence of a gap for a subset of this family of quantum antiferromagnets. Along with providing new progress for the gap problem in AKLT-type antiferromagnets in 2D, this result has implications for the theory of quantum computation as it provides a family of two-body Hamiltonians for which the ground state is a resource for universal quantum computation and for which a spectral gap is proven to exist.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-09-15T20:05:25Z</published>
+    <arxiv:comment>14 pages, 6 figures, comments welcome; v2 published version</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. B 93, 045129 (2016)</arxiv:journal_ref>
+    <author>
+      <name>Andrew S. Darmawan</name>
+    </author>
+    <author>
+      <name>Stephen D. Bartlett</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.93.045129</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.93.045129" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1503.04035v3</id>
+    <title>Gapped and gapless phases of frustration-free spin-1/2 chains</title>
+    <updated>2015-09-08T23:16:16Z</updated>
+    <link href="https://arxiv.org/abs/1503.04035v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1503.04035v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a family of translation-invariant quantum spin chains with nearest-neighbor interactions and derive necessary and sufficient conditions for these systems to be gapped in the thermodynamic limit. More precisely, let $ψ$ be an arbitrary two-qubit state. We consider a chain of $n$ qubits with open boundary conditions and Hamiltonian $H_n(ψ)$ which is defined as the sum of rank-1 projectors onto $ψ$ applied to consecutive pairs of qubits. We show that the spectral gap of $H_n(ψ)$ is upper bounded by $1/(n-1)$ if the eigenvalues of a certain two-by-two matrix simply related to $ψ$ have equal non-zero absolute value. Otherwise, the spectral gap is lower bounded by a positive constant independent of $n$ (depending only on $ψ$). A key ingredient in the proof is a new operator inequality for the ground space projector which expresses a monotonicity under the partial trace. This monotonicity property appears to be very general and might be interesting in its own right. As an extension of our main result, we obtain a complete classification of gapped and gapless phases of frustration-free translation-invariant spin-1/2 chains with nearest-neighbor interactions.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-03-13T12:24:33Z</published>
+    <arxiv:comment>v3: published version</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Journal of Mathematical Physics 56, 061902, 2015</arxiv:journal_ref>
+    <author>
+      <name>Sergey Bravyi</name>
+    </author>
+    <author>
+      <name>David Gosset</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1311.7073v1</id>
+    <title>Improved Bounds for Eigenpath Traversal</title>
+    <updated>2013-11-27T19:04:00Z</updated>
+    <link href="https://arxiv.org/abs/1311.7073v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1311.7073v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a bound on the length of the path defined by the ground states of a continuous family of Hamiltonians in terms of the spectral gap G. We use this bound to obtain a significant improvement over the cost of recently proposed methods for quantum adiabatic state transformations and eigenpath traversal. In particular, we prove that a method based on evolution randomization, which is a simple extension of adiabatic quantum computation, has an average cost of order 1/G^2, and a method based on fixed-point search, has a maximum cost of order 1/G^(3/2). Additionally, if the Hamiltonians satisfy a frustration-free property, such costs can be further improved to order 1/G^(3/2) and 1/G, respectively. Our methods offer an important advantage over adiabatic quantum computation when the gap is small, where the cost is of order 1/G^3.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-11-27T19:04:00Z</published>
+    <arxiv:comment>10 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. A 89, 012314 (2014)</arxiv:journal_ref>
+    <author>
+      <name>Hao-Tien Chiang</name>
+    </author>
+    <author>
+      <name>Guanglei Xu</name>
+    </author>
+    <author>
+      <name>Rolando D. Somma</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.89.012314</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.89.012314" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1307.4993v1</id>
+    <title>On the gap of Hamiltonians for the adiabatic simulation of quantum circuits</title>
+    <updated>2013-07-18T15:59:09Z</updated>
+    <link href="https://arxiv.org/abs/1307.4993v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1307.4993v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The time or cost of simulating a quantum circuit by adiabatic evolution is determined by the spectral gap of the Hamiltonians involved in the simulation. In "standard" constructions based on Feynman's Hamiltonian, such a gap decreases polynomially with the number of gates in the circuit, L. Because a larger gap implies a smaller cost, we study the limits of spectral gap amplification in this context. We show that, under some assumptions on the ground states and the cost of evolving with the Hamiltonians (which apply to the standard constructions), an upper bound on the gap of order 1/L follows. In addition, if the Hamiltonians satisfy a frustration-free property, the upper bound is of order 1/L^2. Our proofs use recent results on adiabatic state transformations, spectral gap amplification, and the simulation of continuous-time quantum query algorithms. They also consider a reduction from the unstructured search problem, whose lower bound in the oracle cost translates into the upper bounds in the gaps. The impact of our results is that improving the gap beyond that of standard constructions (i.e., 1/L^2), if possible, is challenging.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-07-18T15:59:09Z</published>
+    <arxiv:comment>8 pages</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Anand Ganti</name>
+    </author>
+    <author>
+      <name>Rolando Somma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1208.0692v4</id>
+    <title>Local random quantum circuits are approximate polynomial-designs</title>
+    <updated>2019-07-09T21:05:36Z</updated>
+    <link href="https://arxiv.org/abs/1208.0692v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1208.0692v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that local random quantum circuits acting on n qubits composed of O(t^{10} n^2) many nearest neighbor two-qubit gates form an approximate unitary t-design. Previously it was unknown whether random quantum circuits were a t-design for any t &gt; 3.
+  The proof is based on an interplay of techniques from quantum many-body theory, representation theory, and the theory of Markov chains. In particular we employ a result of Nachtergaele for lower bounding the spectral gap of frustration-free quantum local Hamiltonians; a quasi-orthogonality property of permutation matrices; a result of Oliveira which extends to the unitary group the path-coupling method for bounding the mixing time of random walks; and a result of Bourgain and Gamburd showing that dense subgroups of the special unitary group, composed of elements with algebraic entries, are infty-copy tensor-product expanders.
+  We also consider pseudo-randomness properties of local random quantum circuits of small depth and prove that circuits of depth O(t^{10}n) constitute a quantum t-copy tensor-product expander. The proof also rests on techniques from quantum many-body theory, in particular on the detectability lemma of Aharonov, Arad, Landau, and Vazirani.
+  We give applications of the results to cryptography, equilibration of closed quantum dynamics, and the generation of topological order. In particular we show the following pseudo-randomness property of generic quantum circuits: Almost every circuit U of size O(n^k) on n qubits cannot be distinguished from a Haar uniform unitary by circuits of size O(n^{(k-9)/11}) that are given oracle access to U.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-08-03T08:59:49Z</published>
+    <arxiv:comment>39 pages, no figures. v2. exponent of t went up. v3. small changes, almost identical to published version. v4. further fixes to proofs, results mostly unchanged</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Commun. Math. Phys. (2016) vol. 346, no. 2, pp. 397-434</arxiv:journal_ref>
+    <author>
+      <name>Fernando G. S. L. Brandao</name>
+    </author>
+    <author>
+      <name>Aram W. Harrow</name>
+    </author>
+    <author>
+      <name>Michal Horodecki</name>
+    </author>
+    <arxiv:doi>10.1007/s00220-016-2706-8</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00220-016-2706-8" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1206.6900v2</id>
+    <title>Stability of the Area Law for the Entropy of Entanglement</title>
+    <updated>2012-07-11T00:07:12Z</updated>
+    <link href="https://arxiv.org/abs/1206.6900v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1206.6900v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent results on the stability of the spectral gap under general perturbations for frustration-free Hamiltonians, have motivated the following question: Does the entanglement entropy of quantum states that are connected to states satisfying an area law along gapped Hamiltonian paths, also satisfy an area law? We answer this question in the affirmative, combining recent advances in quasi-adiabatic evolution and Lieb-Robinson bounds with ideas from the proof of the 1D area law.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-06-28T20:53:23Z</published>
+    <arxiv:comment>8 pages, extended introduction and updated references</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Spyridon Michalakis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1111.2970v2</id>
+    <title>An improved 1D area law for frustration-free systems</title>
+    <updated>2012-06-09T15:15:48Z</updated>
+    <link href="https://arxiv.org/abs/1111.2970v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1111.2970v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a new proof for the 1D area law for frustration-free systems with a constant gap, which exponentially improves the entropy bound in Hastings' 1D area law, and which is tight to within a polynomial factor. For particles of dimension $d$, spectral gap $ε&gt;0$ and interaction strength of at most $J$, our entropy bound is $S_{1D}\le \orderof{1}X^3\log^8 X$ where $X\EqDef(J\log d)/ε$. Our proof is completely combinatorial, combining the detectability lemma with basic tools from approximation theory. Incorporating locality into the proof when applied to the 2D case gives an entanglement bound that is at the cusp of being non-trivial in the sense that any further improvement would yield a sub-volume law.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-11-12T22:55:19Z</published>
+    <arxiv:comment>15 pages, 6 figures. Some small style corrections and updated refs</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. B 85, 195145 (2012)</arxiv:journal_ref>
+    <author>
+      <name>Itai Arad</name>
+    </author>
+    <author>
+      <name>Zeph Landau</name>
+    </author>
+    <author>
+      <name>Umesh Vazirani</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevB.85.195145</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevB.85.195145" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1110.2494v3</id>
+    <title>Spectral Gap Amplification</title>
+    <updated>2012-03-30T21:41:03Z</updated>
+    <link href="https://arxiv.org/abs/1110.2494v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1110.2494v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A large number of problems in science can be solved by preparing a specific eigenstate of some Hamiltonian H. The generic cost of quantum algorithms for these problems is determined by the inverse spectral gap of H for that eigenstate and the cost of evolving with H for some fixed time. The goal of spectral gap amplification is to construct a Hamiltonian H' with the same eigenstate as H but a bigger spectral gap, requiring that constant-time evolutions with H' and H are implemented with nearly the same cost. We show that a quadratic spectral gap amplification is possible when H satisfies a frustration-free property and give H' for these cases. This results in quantum speedups for optimization problems. It also yields improved constructions for adiabatic simulations of quantum circuits and for the preparation of projected entangled pair states (PEPS), which play an important role in quantum many-body physics. Defining a suitable black-box model, we establish that the quadratic amplification is optimal for frustration-free Hamiltonians and that no spectral gap amplification is possible, in general, if the frustration-free property is removed. A corollary is that finding a similarity transformation between a stoquastic Hamiltonian and the corresponding stochastic matrix is hard in the black-box model, setting limits to the power of some classical methods that simulate quantum adiabatic evolutions.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-10-11T20:04:56Z</published>
+    <arxiv:comment>14 pages. New version has an improved section on adiabatic simulations of quantum circuits</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>SIAM Journal on Computing, 42 (2013) 593--610</arxiv:journal_ref>
+    <author>
+      <name>Rolando D. Somma</name>
+    </author>
+    <author>
+      <name>Sergio Boixo</name>
+    </author>
+    <arxiv:doi>10.1137/120871997</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1137/120871997" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1109.1588v3</id>
+    <title>Stability of Frustration-Free Hamiltonians</title>
+    <updated>2012-11-15T21:56:35Z</updated>
+    <link href="https://arxiv.org/abs/1109.1588v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1109.1588v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove stability of the spectral gap for gapped, frustration-free Hamiltonians under general, quasi-local perturbations. We present a necessary and sufficient condition for stability, which we call "Local Topological Quantum Order" and show that this condition implies an area law for the entanglement entropy of the groundstate subspace. This result extends previous work by Bravyi et al., on the stability of topological quantum order for Hamiltonians composed of commuting projections with a common zero-energy subspace. We conclude with a list of open problems relevant to spectral gaps and topological quantum order.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-09-07T22:10:05Z</published>
+    <arxiv:comment>21 pages, 1 figure, updated references, discussion includes note on stability of symmetry-protected and higher-energy sectors, and a path towards extending the result to frustrated, gapped Hamiltonians. Added new section on overview of the proof and updated the Introduction and Appendices</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Commun. Math. Phys., Vol. 322, Issue 2, (2013), p. 277-302</arxiv:journal_ref>
+    <author>
+      <name>Spyridon Michalakis</name>
+    </author>
+    <author>
+      <name>Justyna Pytel</name>
+    </author>
+    <arxiv:doi>10.1007/s00220-013-1762-6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00220-013-1762-6" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0802.3351v2</id>
+    <title>The computational difficulty of finding MPS ground states</title>
+    <updated>2008-08-01T15:24:46Z</updated>
+    <link href="https://arxiv.org/abs/0802.3351v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0802.3351v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We determine the computational difficulty of finding ground states of one-dimensional (1D) Hamiltonians which are known to be Matrix Product States (MPS). To this end, we construct a class of 1D frustration free Hamiltonians with unique MPS ground states and a polynomial gap above, for which finding the ground state is at least as hard as factoring. By lifting the requirement of a unique ground state, we obtain a class for which finding the ground state solves an NP-complete problem. Therefore, for these Hamiltonians it is not even possible to certify that the ground state has been found. Our results thus imply that in order to prove convergence of variational methods over MPS, as the Density Matrix Renormalization Group, one has to put more requirements than just MPS ground states and a polynomial spectral gap.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-02-22T17:24:01Z</published>
+    <arxiv:comment>5 pages. v2: accepted version, Journal-Ref added</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 100, 250501 (2008)</arxiv:journal_ref>
+    <author>
+      <name>Norbert Schuch</name>
+    </author>
+    <author>
+      <name>Ignacio Cirac</name>
+    </author>
+    <author>
+      <name>Frank Verstraete</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.100.250501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.100.250501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math-ph/0212029v1</id>
+    <title>Improved bounds on the spectral gap above frustration free ground states of quantum spin chains</title>
+    <updated>2002-12-10T07:27:04Z</updated>
+    <link href="https://arxiv.org/abs/math-ph/0212029v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math-ph/0212029v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In \cite{Nac2,Nac1} Nachtergaele obtained explicit lower bounds for the spectral gap above many frustration free quantum spin chains by using the ``martingale method''. We present simple improvements to his main bounds which allow one to obtain a sharp lower bound for the spectral gap above the spin-1/2 ferromagnetic XXZ chain. As an illustration of the method, we also calculate a lower bound for the spectral gap of the AKLT model, which is about 1/3 the size of the expected gap.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2002-12-10T07:27:04Z</published>
+    <arxiv:comment>12 pages</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <arxiv:journal_ref>Lett. Math. Phys., 63 (2003) 165--177</arxiv:journal_ref>
+    <author>
+      <name>Wolfgang L Spitzer</name>
+    </author>
+    <author>
+      <name>Shannon Starr</name>
+    </author>
+  </entry>
+</feed>
