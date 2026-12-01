@@ -413,21 +413,22 @@ def integrate(prof, sgn, r_init, stop_fn, N=32, qinv=6, hmax=1e9, sig_max=1e6, m
                 raise RuntimeError('non-finite variational bound %r %r %r %r %r' % (sig, mf, b, eth, b2))
             G0 = max(1.0, _m.exp(mu * hf)) * (1 + 1e-12)      # a-priori bound of |dPhi_t/dr0|, t in [0,h]
             # refined bound: Phi_tau(r0) lies in  P(tau) + D(eps + rad*G0)  (P = Taylor polynomial at m)
+            # (sub-interval j: |Phi_tau - c_j| <= (h/(2 nsub)) M + eps + rad*G0,  c_j = P(mid of sub-interval),
+            #  because |dPhi/dtau| = |f| <= M on D(m,b))
             nsub = 4
-            tube_r = square(arb(0), arb(eps + rad * G0))
             tot = 0.0
             growth_max = 1.0
             for j in range(nsub):
                 Tj = (hex_ * j / nsub).union(hex_ * (j + 1) / nsub)
-                Tc = acb(Tj)
-                Pj = co[-1]
+                tm = acb(hex_ * (2 * j + 1) / (2 * nsub))
+                cj = co[-1]
                 for cc in reversed(co[:-1]):
-                    Pj = Pj * Tc + cc
-                Pj = Pj + tube_r
+                    cj = cj * tm + cc
+                rhoj = (hf / (2 * nsub) * Mbest + eps + rad * G0 + float(cj.rad().upper())) * (1 + 1e-12)
                 ej = (acb(0, 1) * acb(prof.theta(pi, arb(sig) + Tj))).exp()
                 if sgn < 0:
                     ej = -ej
-                muj = float((ej * fprime_c(Pj)).real.upper())
+                muj = sup_re_e_fprime_disc(ej, cj.mid(), rhoj)
                 if not (muj == muj) or abs(muj) == float('inf'):
                     muj = mu
                 muj = min(muj, mu)
