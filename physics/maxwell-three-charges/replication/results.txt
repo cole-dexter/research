@@ -1,0 +1,69 @@
+# Results of the independent replication (2026-12-01), rustc 1.97.0 (2d8144b78 2026-07-07),  Intel(R) Xeon(R) Processor @ 2.10GHz
+
+## ./target/release/replication verify   (3 threads)
+== Chart A 
+   root box: lo = [2.0943951023931, 1.66, 0.0], hi = [2.9500000000000006, 2.9500000000000006, 6.283185307179588]
+   boxes certified (Claim holds on whole box): 181357
+   boxes certified outside the domain:          23246
+   boxes FAILED (undecided at minimum width):    0
+   smallest side of any terminal box:            6.684413e-3
+   smallest (largest side) of any terminal box:  1.227185e-2
+   max bisection depth below the initial grid:   12
+   min width parameter 1.000e-7, split weights [1.0, 1.0, 1.0], threads 3
+   runtime: 2.8 s
+== Chart B 
+   root box: lo = [2.9399999999999995, 0.0, 0.0], hi = [3.1415926535897936, 1.0, 6.283185307179588]
+   boxes certified (Claim holds on whole box): 110689
+   boxes certified outside the domain:          0
+   boxes FAILED (undecided at minimum width):    0
+   smallest side of any terminal box:            7.812500e-3
+   smallest (largest side) of any terminal box:  1.259954e-2
+   max bisection depth below the initial grid:   9
+   min width parameter 1.000e-7, split weights [1.0, 1.0, 1.0], threads 3
+   runtime: 1.4 s
+OVERALL: CLAIM CERTIFIED on every chart that was run (no FAILED boxes)
+
+## ./target/release/replication negative --minw 0.02   (negative control)
+== Chart A (NEGATIVE CONTROL: target sign of chat flipped)
+   root box: lo = [2.0943951023931, 1.66, 0.0], hi = [2.9500000000000006, 2.9500000000000006, 6.283185307179588]
+   boxes certified (Claim holds on whole box): 0
+   boxes certified outside the domain:          58428
+   boxes FAILED (undecided at minimum width):    753237
+   smallest side of any terminal box:            1.007812e-2
+   smallest (largest side) of any terminal box:  1.336883e-2
+   max bisection depth below the initial grid:   11
+   min width parameter 2.000e-2, split weights [1.0, 1.0, 1.0], threads 3
+   runtime: 10.7 s
+== Chart B (NEGATIVE CONTROL: target sign of chat flipped)
+   root box: lo = [2.9399999999999995, 0.0, 0.0], hi = [3.1415926535897936, 1.0, 6.283185307179588]
+   boxes certified (Claim holds on whole box): 0
+   boxes certified outside the domain:          0
+   boxes FAILED (undecided at minimum width):    524288
+   smallest side of any terminal box:            inf
+   smallest (largest side) of any terminal box:  inf
+   max bisection depth below the initial grid:   0
+   min width parameter 2.000e-2, split weights [1.0, 1.0, 1.0], threads 3
+   runtime: 6.0 s
+NEGATIVE CONTROL: see counts above (expected: 0 boxes certified)
+
+## ./target/release/replication sample
+== Float sanity, chart A: 200000 domain points (1096888 draws)
+   N        in [0.447939, 0.777777]
+   gradG2   in [0.118172, 0.438155]
+   chat (rep. with larger |k(0)|) in [-5.492929e-4, -7.705576e-6]   (max at p = [2.2957420233287986, 2.2053939280548005, 4.716102547122975])
+   chat/|k(0)|^2 (rep.-independent) in [-1.254779e-3, -2.627993e-5]
+   min over points of max(|q|/(|k||tau|), P) = 4.693417e-2  (at p = [2.3478151532991745, 2.3471001944690513, 4.708919688565808])
+   points where the Claim fails in float: 0
+== Float sanity, chart B: 200000 domain points (200000 draws)
+   N        in [0.333333, 0.723624]
+   gradG2   in [0.165968, 0.790123]
+   chat (rep. with larger |k(0)|) in [-9.634183e-4, -1.818041e-5]   (max at p = [2.9399999999999995, 0.5189505019933202, 1.5806388582889168])
+   chat/|k(0)|^2 (rep.-independent) in [-2.193810e-3, -8.095942e-5]
+   min over points of max(|q|/(|k||tau|), P) = 1.566140e-1  (at p = [2.9399999999999995, 0.07291022182897988, 2.782298076917274])
+   points where the Claim fails in float: 0
+
+## ./target/release/replication selftest
+selftest 1: sin/cos enclosures consistent with libm; max enclosure width 1.665e-15
+selftest 2: jets vs finite differences (gradG2, q, P, chat, G(0)=0): worst relative discrepancy 8.547e-6
+selftest 3: 1044340 Taylor-model enclosures tested against float point values, 0 violations
+selftest overall: PASS

@@ -70,6 +70,12 @@ second-order jets in `v`; adaptive bisection):
 - Chart B: 112,535 boxes certified, 0 undecided.
 
 Float ranges observed on the domains (not part of the proof): `N` in `[0.333, 0.778]`,
-`gradG2` in `[0.12, 0.79]`, `chat` in `[-3.2e-3, 0)` (tending to `0` only where some `lambda_i -> 0`
-or two of the `s_i` factors make the normalisation small; the certified lower bound of `-chat` over
-boxes is `3e-11`).
+`gradG2` in `[0.12, 0.79]`; `chat < 0` with `chat/|k(0)|^2` in about `[-2.2e-3, -1e-5]`
+(`chat` scales with `|k(0)|^2`, so for a fixed representation it tends to `0` where that
+representation's `k(0)` vanishes: `beta -> pi` for `k_a`, `beta -> 0` for `k_b`).
+
+## Independent replication (2026-12-01)
+
+`replication/` (Rust, written from this specification alone, without access to `proof/`):
+chart A 181,357 boxes certified, 23,246 outside, 0 undecided; chart B 110,689 certified, 0 undecided.
+The box counts differ from the reference because the bisection rule differs.

@@ -529,8 +529,11 @@ the curvature of the caustic computed directly.  (2) The enclosures produced by 
 tested for containment against high-precision values at about $5\times10^4$ points.  (3) Mutated
 versions of the program, in which the sign required of $\chat$ or of $P$ is reversed, fail to
 certify the domain.  (4) The boxes of each chart tile the parameter box exactly, and no sampled
-point of the domain lies in a box classified as outside it.  (5) An independent implementation of
-the verification from the written specification is in progress at the time of writing.
+point of the domain lies in a box classified as outside it.  (5) The verification was repeated by an independent program, written in a different language
+(Rust) from a written specification of the functions and inequalities alone, without access to
+\texttt{verify2.cpp}, with its own interval arithmetic, Taylor models and trigonometric
+enclosures.  It certifies both charts with no undecided box ($181{,}357$ and $110{,}689$ boxes
+certified; the counts differ because the bisection rule differs).
 
 \section{The base case}\label{sec:base}
 
