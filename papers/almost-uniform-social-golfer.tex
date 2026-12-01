@@ -1,0 +1,136 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{.20in}
+\setlength{\evensidemargin}{.20in}
+\addtolength{\textheight}{.7in}
+\addtolength{\topmargin}{-.3in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Exact round counts for social golfer schedules]{Exact round counts for social golfer schedules\newline with adjacent group sizes}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\thanks{Cole Dexter and GPT 6.2 Astra are the coauthors and owners of this edition.}
+\date{December 1, 2026 (UTC)}
+\subjclass[2020]{Primary 05B30; Secondary 05C70, 90B35}
+\keywords{Social golfer problem, breakout group scheduling, resolvable packing, one-factorization}
+\hypersetup{pdfauthor={Cole Dexter and GPT 6.2 Astra},pdftitle={Exact round counts for social golfer schedules with adjacent group sizes}}
+\begin{document}
+\begin{abstract}
+How many rounds can a fixed set of people spend in groups of two adjacent sizes without meeting anyone twice? We prove that four rounds are best possible for the published schedules on 13 or 14 people in triples and quartets, and five rounds for those on 21, 22 or 23 people in groups of four and five. The general obstruction concerns $q^2-h$ people partitioned in each round into $h$ groups of size $q-1$ and $q-h$ groups of size $q$. A schedule with $q+1$ rounds requires $q+1-h$ to divide $q$. The affine-plane construction consequently attains the maximum for an infinite family. The remaining 13-person case follows from the intersection of any two one-factorizations of the complete graph on six vertices.
+\end{abstract}
+\maketitle
+
+\section{The scheduling problem}
+Miller, Barr, Kavanagh, Valkov and Purchase introduced the social golfer problem with adjacent group sizes to schedule repeated breakout groups~\cite[Definition~2]{breakout}. Each person participates once per round, every round uses the same numbers of groups of the two prescribed sizes, and no two people meet twice. The authors ask for sharper upper bounds on the number of rounds for individual instances~\cite[\S7]{breakout}. A schedule can be shortened by discarding its last rounds, so the problem for a fixed group profile is to find its maximum length.
+
+The tables of Miller, Valkov and Abel~\cite{social,tables} give five small profiles with a gap of one between their construction and upper bound. Table~\ref{tab:instances} gives the profiles and the exact answers. The schedules attaining these numbers already appear in that work; the four-round construction on thirteen people is also Example~3 of \cite{breakout}. The contribution here is an upper bound that proves their maximality.
+\begin{table}[ht]
+\centering
+\caption{Exact maxima for five entries of \cite[Tables~3 and~4]{tables}.}
+\label{tab:instances}
+\begin{tabular}{rllcc}
+\toprule
+People & Smaller groups & Larger groups & Published bounds & Maximum\\
+\midrule
+13 & three triples & one quartet & $4$--$5$ & $4$\\
+14 & two triples & two quartets & $4$--$5$ & $4$\\
+21 & four quartets & one quintet & $5$--$6$ & $5$\\
+22 & three quartets & two quintets & $5$--$6$ & $5$\\
+23 & two quartets & three quintets & $5$--$6$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $q\ge3$ and $1\le h<q$, write $R(q,h)$ for the maximum number of rounds with $h$ groups of size $q-1$ and $q-h$ groups of size $q$. There are $q$ groups in each round and $q^2-h$ people. Call the groups of size $q$ \emph{full} and the groups of size $q-1$ \emph{short}.
+
+\section{An obstruction from full groups}
+A full group acts as a transversal of every other round. Its $q$ members must occupy distinct groups there, so it meets each of the $q$ groups exactly once. This gives a restriction beyond the usual count of pairs of people.
+\begin{theorem}\label{thm:div}
+If $R(q,h)\ge q+1$, then $q+1-h$ divides $q$.
+\end{theorem}
+\begin{proof}
+Keep $q+1$ rounds. For each person $x$, let $j_x$ be the number of full groups containing $x$, and put $c=q+1-h$. The number of distinct partners of $x$ is $(q+1)(q-2)+j_x$. Since there are only $q^2-h-1$ partners available, $0\le j_x\le c$.
+
+Counting incidences with full groups and then ordered pairs of full groups from different rounds gives
+\begin{align*}
+ \sum_x j_x &= q(q+1)(q-h),\\
+ \sum_x j_x(j_x-1)&=(q+1)q(q-h)^2=(c-1)\sum_x j_x.
+\end{align*}
+The second identity uses the unique point where the two full groups meet. It follows that $\sum_x j_x(c-j_x)=0$. Each term is nonnegative, so each person has $j_x=0$ or $j_x=c$.
+
+Take one short group $S$, which exists since $h\ge1$. Each of the $q-h$ full groups in each of the other $q$ rounds meets $S$ exactly once. Thus
+\[
+ \sum_{x\in S}j_x=q(q-h)=q(c-1).
+\]
+The left side is divisible by $c$. As $c$ and $c-1$ are coprime, $c\mid q$.
+\end{proof}
+
+\begin{corollary}\label{cor:family}
+Suppose an affine plane of order $q$ exists. For $1\le h<q$ with $q+1-h\nmid q$, we have $R(q,h)=q$. In particular, this holds for every prime power $q$ with this divisibility failure, and for every prime $q$ and $2\le h<q$.
+\end{corollary}
+\begin{proof}
+Delete $h$ points of one line $L$ in the plane, and discard the parallel class of $L$. In each of the $q$ remaining parallel classes, the $h$ deleted points occupy distinct lines. This gives precisely the required group sizes, and two people can meet only on the unique line through them. This is the deletion construction used in~\cite[Tables~2--4]{tables}. For a prime power one may use the ordinary coordinate plane over $\mathbb F_q$. Theorem~\ref{thm:div} rules out the next round. For prime $q$ and $2\le h<q$, the divisor in question lies strictly between $1$ and $q$.
+\end{proof}
+
+For $(q,h)=(4,2),(5,4),(5,3),(5,2)$ the required divisors are $3,2,3,4$, respectively, and each fails. This accounts for four of the five entries in Table~\ref{tab:instances}. For $(4,3)$ the divisibility test reads $2\mid4$. We use the equality cases from the proof before looking at individual triples.
+
+\section{Thirteen people}
+\begin{lemma}\label{lem:k6}
+Any two distinct one-factorizations of the labeled complete graph $K_6$ share exactly one perfect matching.
+\end{lemma}
+\begin{proof}
+We recall the classical count~\cite[\S7.1]{Kreher}. There are $15$ perfect matchings. Given one, exactly eight others avoid its three edges, by inclusion--exclusion ($15-3\cdot3+3-1=8$). Two edge-disjoint perfect matchings form a six-cycle. Its complement in $K_6$ is a triangular prism. The prism has a unique factorization: each perfect matching uses an odd number of edges between the two triangles, hence exactly one in a partition into three matchings. The chosen edge then forces the other two edges of that matching.
+
+Thus every pair of disjoint matchings extends uniquely to a factorization. There are $(15\cdot8/2)/\binom52=6$ factorizations, and each matching lies in $8/4=2$ of them. Two different factorizations share at most one matching by uniqueness of completion. The $15$ matchings therefore give $15$ distinct pairs of factorizations, accounting for all $\binom62$ pairs.
+\end{proof}
+
+\begin{theorem}\label{thm:13}
+A round of three triples and one quartet on thirteen people can be repeated with changing partners for at most four rounds. Four rounds are attainable.
+\end{theorem}
+\begin{proof}
+Suppose there are five rounds. The proof of Theorem~\ref{thm:div} gives $j_x\in\{0,2\}$ and $\sum_x j_x=20$. Hence ten people appear in two quartets each. Each of these ten meets all twelve other people. The three people who never appear in a quartet meet just ten partners each. Those partners are precisely the ten who attend quartets, so the three never meet one another.
+
+Label the rounds by the vertices of $K_5$. Each two quartets meet once, and the ten people who attend quartets are naturally labeled by the ten edges joining their two rounds. In round $i$ the quartet consists of the four edges incident with $i$. Each of the three triples contains one of the three people outside all quartets, and two of the six edges of the $K_4$ on the other four round labels. These two edges must be disjoint: edges sharing an endpoint already met in its quartet. The three triples in the round thus assign the three perfect matchings of that $K_4$, one to each of the three people.
+
+Fix one of these three people. Her five assigned matchings partition the ten edges of $K_5$, because she meets all ten edge-labeled people once each. Introduce a sixth vertex $\infty$ and append the edge $\{i,\infty\}$ to the matching assigned in round $i$. The five resulting perfect matchings partition $K_6$. Two of the three people would give disjoint one-factorizations: the edge incident with $\infty$ identifies the round, and the two people have distinct matchings within that round. This contradicts Lemma~\ref{lem:k6}. Four rounds exist by deleting three collinear points of the affine plane of order four, as in Corollary~\ref{cor:family}.
+\end{proof}
+
+Here is one labeling of the four-round construction. Each column after the round number is one group.
+\begin{center}
+\begin{tabular}{cllll}
+\toprule Round&Triple&Triple&Triple&Quartet\\\midrule
+1 & $2,6,10$ & $3,7,11$ & $4,8,12$ & $1,5,9,13$\\
+2 & $3,8,13$ & $2,9,12$ & $5,6,11$ & $1,4,7,10$\\
+3 & $4,9,11$ & $5,8,10$ & $2,7,13$ & $1,3,6,12$\\
+4 & $5,7,12$ & $4,6,13$ & $3,9,10$ & $1,2,8,11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A finite packing-array check.}
+Give the groups in each round distinct symbols and record each person's group labels as a row. Two rows agree in at most one column. The three people outside all quartets in the hypothetical five-round schedule yield three rows that disagree everywhere. Stevens and Mendelsohn~\cite[Table~4]{packing} give $9\le \mathrm{pa}(5;4:3)\le13$ for the maximum number of rows with these properties, allowing arbitrary column frequencies.
+
+An exhaustive check gives $\mathrm{pa}(5;4:3)=9$. Choose three pairwise disjoint rows in order. An independent permutation of the four symbols in each column converts them to the constant rows $00000$, $11111$ and $22222$. A further row may contain each of $0,1,2$ at most once. This leaves 136 words. Join two words when they agree in at most one coordinate. For $k=0,1,\dots,7$, the numbers of $k$-cliques are respectively
+\[
+  1,\quad136,\quad3780,\quad28140,\quad61680,\quad34992,\quad3180,\quad0 .
+\]
+The accompanying program lists increasing sequences of word indices, retaining the common neighbors after each choice, so each compatible subset is counted once. The largest array has $3+6$ rows. This also rules out the proposed five-round schedule. The newer balanced covering-array classifications~\cite{kampel} impose coverage in every pair of columns and begin with $16$ rows for this alphabet and strength.
+
+\section*{Verification and reproducibility}
+The \href{https://github.com/cole-dexter/research/tree/main/checks/almost-uniform-social-golfer}{companion checker} constructs schedules over $\mathbb F_4$ and $\mathbb F_5$ and verifies every player's membership and every unordered pair in Table~\ref{tab:instances}. It also enumerates the $15$ perfect matchings and six factorizations in Lemma~\ref{lem:k6}. The written argument covers the infinite family in Corollary~\ref{cor:family}. The \href{https://github.com/cole-dexter/research/tree/main/proofs/almost-uniform-social-golfer}{Lean development} proves Theorem~\ref{thm:div} directly for schedules defined by group assignments and the no-repeated-pair rule, including the two incidence sums and the count in a short group. A further Lean enumeration verifies the intersection of distinct one-factorizations of the labeled complete graph on six vertices. The passage from a five-round schedule on thirteen people to incompatible factorizations has the elementary proof above and a separate packing-array check.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kampel} L.~Kampel, I.~Hiess, I.~S. Kotsireas and D.~E. Simos, Balanced covering arrays: a classification of covering arrays and packing arrays via exact methods, \emph{J. Combin. Des.} \textbf{31} (2023), 205--261. \href{https://doi.org/10.1002/jcd.21876}{doi:10.1002/jcd.21876}.
+\bibitem{Kreher} D.~L. Kreher, \emph{Group Theory Notes}, \S7.1, Inner and outer automorphisms. \href{https://pages.mtu.edu/~kreher/ABOUTME/syllabus/GTN.pdf\#page=130}{Michigan Technological University course notes}.
+\bibitem{breakout} A.~Miller, M.~Barr, W.~Kavanagh, I.~Valkov and H.~C. Purchase, Breakout group allocation schedules and the social golfer problem with adjacent group sizes, \emph{Symmetry} \textbf{13} (2021), article 13. \href{https://doi.org/10.3390/sym13010013}{doi:10.3390/sym13010013}.
+\bibitem{social} A.~Miller, I.~Valkov and R.~J.~R. Abel, Combinatorial solutions to the social golfer problem and the social golfer problem with adjacent group sizes, \emph{Symmetry} \textbf{18} (2026), article 269. \href{https://doi.org/10.3390/sym18020269}{doi:10.3390/sym18020269}.
+\bibitem{tables} A.~Miller, I.~Valkov and R.~J.~R. Abel, \emph{Tables of optimal solutions to the social golfer problem and the social golfer problem with adjacent group sizes}, supplement to~\cite{social}, Tables~2--4. \href{https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf\#page=4}{University of Glasgow deposit}.
+\bibitem{packing} B.~Stevens and E.~Mendelsohn, Packing arrays, \emph{Theoret. Comput. Sci.} \textbf{321} (2004), 125--148. \href{https://doi.org/10.1016/S0304-3975(04)00125-2}{doi:10.1016/S0304-3975(04)00125-2}.
+\end{thebibliography}
+\end{document}

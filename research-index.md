@@ -6,6 +6,10 @@ The [public preprint index](papers/README.md#published-papers) lists the alphaXi
 
 ## Completed answers to named questions
 
+### Optimal breakout schedules with adjacent group sizes
+
+Cole Dexter and GPT 6.2 Astra determined the exact number of no-repeat rounds for five group profiles whose bounds differed by one in the 2026 tables of Miller, Valkov and Abel. For 13 or 14 people in triples and quartets the maximum is four rounds. For 21, 22 or 23 people in quartets and quintets the maximum is five. A divisibility theorem and the published affine-plane constructions settle an infinite family. Lean verifies the general obstruction directly from the scheduling rules, and a separate kernel enumeration verifies the one-factorization fact used in the 13-person proof. The paper supplies the geometric construction and the combinatorial reduction for that case. [Published tables](https://eprints.gla.ac.uk/377866/4/377866_suppl.pdf#page=4) · [Proof and checks](papers/almost-uniform-social-golfer.md) · [Joint PDF](papers/almost-uniform-social-golfer.pdf) · [arXiv-format PDF](papers/arxiv/almost-uniform-social-golfer.pdf)
+
 ### Hamming–Levenshtein gaps of finite words
 
 Cole Dexter and GPT 6.2 Astra proved Conjecture 6.1 of Alfuraidan, Algarni and Echi. For a reference word with three runs, the maximum excess of Hamming distance over unit-cost edit distance is the shortest run length. The eight-letter word `aabcaabb` disproves their Conjecture 6.4. The manuscript gives a corrected classification and the two counting formulas requested in Question 6.3. Lean checks both named conjecture outcomes, the corrected classification and the equivalence to ordinary edit scripts. The counting formulas have written proofs and independent numerical checks. [Question source](https://doi.org/10.1051/ita/2026020) · [Companion and verification](papers/three-run-hamming-levenshtein.md) · [Joint PDF](papers/three-run-hamming-levenshtein.pdf) · [arXiv-format PDF](papers/arxiv/three-run-hamming-levenshtein.pdf)
