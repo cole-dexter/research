@@ -11,3 +11,6 @@ import Chenciner.Kernels.Statements
 import Chenciner.Geometry.Check
 import Chenciner.Equality.Check
 import Chenciner.Equality.Assembly
+import Chenciner.Balance.Check
+import Chenciner.Mixed.Check
+import Chenciner.Equality.CheckEq
