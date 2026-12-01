@@ -476,7 +476,7 @@ theorem exists_offset_path (r s h v tie : ℕ) (ht : tie<2) :
     change (¬k*s+h+tie≤l*r+v) ↔ l*r+v+(1-tie)≤k*s+h
     omega
   rw [hs]
-  exact visits_cross_eq .. 
+  exact visits_cross_eq ..
 
 end RowBrunnMinkowski
 

@@ -14,3 +14,5 @@ The stand-alone files do not assume the conjecture. A separate exact-type audit 
 For the [four-point theorem](../../notes/arxiv-1812.04117-four-point-summand.md), [ThreeLayer.lean](ThreeLayer.lean) proves the integer bound for every admissible three-layer cycle. [FourArithmetic.lean](FourArithmetic.lean) proves the final passage from growth of the summand and its occupied interior to the triangulation inequality. The complete geometric theorem currently has a written proof.
 
 [LayerInduction.lean](LayerInduction.lean) checks the gain under a layer deletion and the numerical contradictions used to establish its existence.
+
+[LayerShadow.lean](LayerShadow.lean) proves the triangular-layer cardinality estimate for every finite subset of the integer lattice. Its injection sends an occupied site to two frontier sites found by moving right and up. The two sites recover the original column and row.

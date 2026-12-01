@@ -77,3 +77,5 @@ theorem interior_row_card_lower {A B X Y : Set Plane} {r s : ℝ}
   rw [rX a ha, rY b hb]
 
 end PlanarSumInterior
+
+#print axioms PlanarSumInterior.interior_row_card_lower

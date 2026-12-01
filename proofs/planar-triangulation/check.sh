@@ -5,6 +5,6 @@ cd "$(dirname "$0")"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}"
-for name in Saturation RowPathComplete RowDefect Translation ThreeLayer LayerInduction FourArithmetic; do
+for name in Saturation RowPathComplete RowDefect Translation LayerShadow ThreeLayer LayerInduction FourArithmetic; do
   lean -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
 done
