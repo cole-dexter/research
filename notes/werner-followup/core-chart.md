@@ -82,3 +82,5 @@ The standard-library radius checker upper-bounds $u$ by squared rational compari
 [Radius checker](../../checks/four-copy-werner/core-chart/core_radius.py) · [Hessian checker](../../checks/four-copy-werner/core-chart/full_chart_check.py) · [Replay instructions](../../checks/four-copy-werner/core-chart/README.md)
 
 A separate argument using the active-site unitary group gives a normalized radius $31/1000$ uniformly through $t=1/2$ and classifies equality in that neighborhood. [Uniform bound and equality cases](uniform-core-neighborhood.md)
+
+At the endpoint the [spectator Hessian formula](spectator-nullity.md) gives the exact physical nullity at a one-site projector times an arbitrary three-site dyad, including an entangled example with 42 additional null directions.
