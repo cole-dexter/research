@@ -1,0 +1,4 @@
+research/repos/
+research/papers/
+*.pdf
+__pycache__/
