@@ -25,7 +25,7 @@ The rank cutoff is sharp in each syndrome. Select three matched positions on one
 
 ## Positive coordinate supports of maximum size in the parity code
 
-The earlier project note [coordinate-code theorem](../four-copy-werner-coordinate-codes.md) proves, for arbitrary numbers of copies and alphabet sizes, the following criterion and its equivalence with separability. The compression to a set of computational Alice rows, with unrestricted Bob, is positive semidefinite precisely when every triple of rows has an even number of coordinates displaying three distinct symbols. Indeed the matched diagonal sector is a sign matrix with unit diagonal, and such a matrix is positive semidefinite exactly when all triangle sign products equal +1. Every other sector is a positive multiple of a principal submatrix of that sign matrix.
+Sirui Lu proved the following qutrit criterion and its equivalence with separability on November 29. Our coordinate-code note gives the endpoint argument for arbitrary alphabet size. [Lu’s November 29 proposition](https://github.com/LionSR/NPTEnt/blob/e1b34c52afcc15eb095a03673eb6fbb4063023d3/docs/qutrit-werner-code-compressions.md#L7-L28) · [Coordinate-code note](../four-copy-werner-coordinate-codes.md) The compression to a set of computational Alice rows, with unrestricted Bob, is positive semidefinite precisely when every triple of rows has an even number of coordinates displaying three distinct symbols. Indeed the matched diagonal sector is a sign matrix with unit diagonal, and such a matrix is positive semidefinite exactly when all triangle sign products equal +1. Every other sector is a positive multiple of a principal submatrix of that sign matrix.
 
 Here we classify the maximum such row sets inside the four-site parity code H. Translate one member to the origin. In the remaining 26 vertices, join u and v when an even number of their coordinates have three distinct entries among 0, u and v. A clique, together with 0, satisfies all triangle conditions: the sign on any edge is the product of the two signs to 0. Conversely, every balanced set containing 0 gives a clique. Exact maximal clique enumeration gives:
 
@@ -49,6 +49,10 @@ Only displacement zero can give an indefinite sector when s=0. Its diagonal form
 The matched sector is nonnegative whenever all distance-three and distance-four entries vanish, including tests with destructive interference in distance-two fibres. The same proof note gives an explicit far-mass bound for a strict violation, a weighted strengthening of the known common-plane result, and a one-sided positivity test using distance-three Plücker coordinates. [Matched-sector support and mass bounds](matched-near-support.md)
 
 A separate determinant estimate shows that a normalized negative matrix would need total absolute opposite minors greater than $10^{-6}$. The condition couples two entries that can cancel in a distance-two fibre to the two crossed entries at distance four. [Opposite-minor bound and equality cases](opposite-minors.md)
+
+An Alice plane whose projection has diagonal $2/27$ on the parity code has a uniform physical lower bound $1/1728$ with unrestricted Bob. The proof also covers an explicit neighborhood in the full 81-dimensional Alice space. Other matched compressions stay positive for arbitrary rank on selected 18-dimensional supports. A generic 19-dimensional Alice subspace already admits all twelve negative directions by inertia when rank is unrestricted. [Uniform two-plane bound](flat-parity-planes.md) · [Fourier support classification](fourier-frames.md) · [Weighted subspaces and generic inertia](parity-subspaces.md)
+
+The 351 coordinate-pair zeros also rule out a closed cone of certificates using bilateral filters of the three-qutrit endpoint and one- or two-copy endpoints of arbitrary finite dimension. [Proof and earlier equality inputs](bilateral-filter-cone.md)
 
 ## An exact obstruction to proving the remaining case by pinching
 
