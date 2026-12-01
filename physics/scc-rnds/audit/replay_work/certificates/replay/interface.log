@@ -1,0 +1,6 @@
+(1) bent top reaches C-I threshold: True [1.4407e-11 +/- 3.52e-16]
+(2a) bent bottom below E(89/250): True
+(3a) bent consecutive overlaps, gaps: []
+mode C L: cells 49, gaps [], lowest below y=7/400: True, top above y=89/250: True
+mode C R: cells 29, gaps [], lowest below y=3/50: True, top above y=89/250: True
+INTERFACES ALL PASS
