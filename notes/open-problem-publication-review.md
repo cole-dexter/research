@@ -4,6 +4,10 @@ The review began at [research main, 7b57276](https://github.com/cole-dexter/rese
 
 ## Independent repository editions
 
+### The sharp approximation factor for worst-case scenario scheduling
+
+For every fixed number of identical machines, the best polynomial-time approximation factor for worst-case total completion time across arbitrarily many listed scenarios equals the number of machines, assuming P differs from NP. A single Smith order gives the guarantee. The hardness holds even for unit jobs and any fixed number of extra machines. This answers the question in Section 3 of Bosman and coauthors. The written reduction uses the hypergraph coloring theorem of Guruswami and Lee. Lean checks the separation inequality. [Source question](https://doi.org/10.1007/s00224-025-10232-z) · [Companion and verification](../papers/minmax-scenario-completion.md) · [Joint PDF](../papers/minmax-scenario-completion.pdf) · [arXiv-format PDF](../papers/arxiv/minmax-scenario-completion.pdf)
+
 ### The exact period of the Miklós–Post subtraction game
 
 For the seeded three-move family of Miklós and Post, the least period is n times the least common multiple of its distinct component periods. This answers their question after Theorem 23 and gives the asymptotic log-period with leading constant 1/4 on the scale of the square root of the maximum move times its logarithm. The primitive-triple conjecture remains open. Lean proves the interlacing step from the component periods, and the paper proves the asymptotic estimate. [Source question](https://doi.org/10.1007/s00182-024-00911-5) · [Companion and verification](../papers/seeded-subtraction-periods.md) · [Joint PDF](../papers/seeded-subtraction-periods.pdf) · [arXiv-format PDF](../papers/arxiv/seeded-subtraction-periods.pdf)
