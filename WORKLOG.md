@@ -4,6 +4,8 @@
 
 ## Current independent research
 
+The paper resolves the pure-state logarithmic-negativity conjecture of Zuppardo and coauthors. If the sender keeps at most three levels, the gain in logarithmic negativity cannot exceed that across the carrier cut. The authors of the original question already exhibited a four-level violation. More generally, the paper determines how the largest universally subadditive joint rank depends on the Rényi order. The probability and matrix lemmas checked in Lean and the earlier mathematical inputs are identified in the companion. [Manuscript and verification](papers/renyi-subadditivity-rank-thresholds.md)
+
 Cole Dexter and GPT 6.2 Astra proved that an absolutely maximally entangled state of four six-level systems requires at least 44 nonzero coefficients in every product basis. A 60-term construction is known. The exact minimum remains open. [Technical note and finite check](notes/ame-six-support.md)
 
 For every fixed number of identical machines, the best polynomial-time approximation factor for worst-case total completion time across arbitrarily many listed scenarios equals the number of machines, assuming P differs from NP. A single Smith order gives the guarantee. The hardness holds even for unit jobs and any fixed number of extra machines. This answers the question in Section 3 of Bosman and coauthors. The written reduction uses the hypergraph coloring theorem of Guruswami and Lee. Lean checks the separation inequality. [Manuscript and verification](papers/minmax-scenario-completion.md)
