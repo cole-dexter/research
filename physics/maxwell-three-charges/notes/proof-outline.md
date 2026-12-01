@@ -1,8 +1,12 @@
 # Proof outline: three positive Coulomb charges have at most four equilibria
 
-**Status (2026-12-01): draft. The computer-assisted step (Section 5) is running; the base-case
-winding computation (Section 6) is not done. Until both are complete and independently checked,
-this is not a proof.**
+**Status (2026-12-01, later): superseded by the paper draft `paper/maxwell-three-charges.tex`,
+which is the authoritative write-up. Corrections relative to this outline (found by internal
+review): in Section 4 the points `e_i` are in *negative* cyclic order and the connectedness of `F`
+uses a *projective* (Klein-model) automorphism of the disc, not a Mobius map; the verification was
+done with `proof/verify2.cpp` in two charts (see `notes/verification-spec.md`), reproduced by the
+independent implementation in `replication/`; the base case is done (`proof/base_case.py`).
+A referee pass over the paper's hand proofs is pending.**
 
 Throughout: charges `zeta_i > 0` at non-collinear `p_1, p_2, p_3`; `T` the open triangle;
 `V = sum zeta_i / r_i`. Sections 1-3 restate `reformulation.md` with the corrections from the
