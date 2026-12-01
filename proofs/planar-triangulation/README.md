@@ -18,3 +18,7 @@ For the [four-point theorem](../../notes/arxiv-1812.04117-four-point-summand.md)
 [LayerShadow.lean](LayerShadow.lean) proves the triangular-layer cardinality estimate for every finite subset of the integer lattice. Its injection sends an occupied site to two frontier sites found by moving right and up. The two sites recover the original column and row.
 
 [CyclicList.lean](CyclicList.lean) proves the bound for every cyclic list of length at least three, directly from the triangular and predecessor inequalities. It includes empty layers and arbitrary admissible integer costs. Dependencies are [ThreeLayer.lean](ThreeLayer.lean), [LayerWalk.lean](LayerWalk.lean), [LayerInduction.lean](LayerInduction.lean) and [LayerContradiction.lean](LayerContradiction.lean). The identification of the layers of an arbitrary planar real sumset with these lists is supplied by the written proof.
+
+[CyclicProfile.lean](CyclicProfile.lean) gives the same bound for ordinary indexed sums, with the last index preceding index zero. An [independent integer replay](../../checks/planar-triangulation/check_cyclic.py) also checks 319,321 complete profiles of lengths three through seven.
+
+[FourTransfer.lean](FourTransfer.lean) proves the geometric implication from the uniform four-point cardinality estimate to the stated square-root inequality, including the case in which the other set has empty occupied interior. The registration-type audit also compiled this proof against the official declaration and its original definition of the triangulation count.
