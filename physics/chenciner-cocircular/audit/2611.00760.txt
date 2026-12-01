@@ -1,0 +1,1416 @@
+                                        Centered Cocircular Central Configurations
+                                       for Homogeneous and Logarithmic Potentials
+                                                                       Chih-Yao Wu
+                                                                 andersonwu2000@gmail.com
+
+                                                                      November 2026
+
+
+                                                                          Abstract
+                                  We classify central configurations of positive masses on a circle centered at their center
+                              of mass. For every number of bodies and every potential r−α with α > 0, the only
+                              such configurations are equal-mass regular polygons. The same conclusion holds for the
+hexagon:2611.00760v1
+
+
+
+
+                              logarithmic potential. The proof first separates the equality of the masses from the angular
+                              geometry. Comparisons obtained from the force equations then reduce mass equality to
+                              inequalities for positive kernels and finite probability laws. Different exponent ranges share
+                              these comparisons, while requiring different estimates to complete the argument.
+
+                           The proof and its exposition were developed with AI agents. A companion Lean development is
+                           separate from the proof below; no formal theorem is used as a premise. This manuscript has not
+                                                       received an independent human review.
+
+
+                       1      Introduction
+                       Albouy, Cabral and Santos asked whether a central configuration on a circle centered at its
+                       center of mass must be an equal-mass regular polygon, throughout the attractive power-law
+                       range [1, Problem 12]. Their question asks for a symmetry conclusion from the force equations
+                       and the geometric constraint, without prescribing the masses. We prove this classification for
+                       the full range, including its logarithmic endpoint.
+                           Let m1 , . . . , mn be positive masses at distinct positions z1 , . . . , zn ∈ R2 . We consider the
+                       attractive force equations
+                                                    X              zj − zi
+                                                           mj                 = −λzi ,   1 ≤ i ≤ n.                            (1.1)
+                                                    j̸=i
+                                                                |zj − zi |α+2
+
+                       For α > 0, these are the central-configuration equations for the potential i<j mi mj |zi −
+                                                                                                                P
+
+                       zj |−α /α. At α = 0 the potential is − i<j mi mj log |zi − zj |. The factor 1/α fixes the force
+                                                              P
+
+                       convention and has no effect on the configurations for positive α.
+                            Our assumption is that the positions lie on a circle centered at their center of mass. After
+                       translation, it reads                                      X
+                                                |zi | = R > 0 (1 ≤ i ≤ n),           mi zi = 0.                    (1.2)
+                                                                                         i
+
+                       The conclusion determines both the masses and the geometry.
+
+                       Theorem 1.1. Let n ≥ 2 and α ≥ 0. If positive masses at distinct positions satisfy (1.1)
+                       and (1.2), then all masses are equal and the positions are the vertices of a regular n-gon.
+                       Conversely, every equal-mass regular n-gon satisfies these equations for some λ > 0.
+
+
+
+                                                                              1
+    We use the physical potential exponent α throughout. In the convention where the pair
+force has distance exponent 2a, the corresponding parameter is a = −1 − α/2. The logarithmic
+case is an endpoint of the force family, not the constant potential obtained by substituting
+zero in r−α .
+    Several parts of this picture were known. Cors, Hall and Roberts proved uniqueness for a
+prescribed cyclic mass order and obtained the equal-mass and logarithmic classifications [2].
+Hampton proved local isolation of the regular polygon in the Newtonian problem [3]. Wang
+obtained a sufficient inequality in the exponent and the number of bodies; in particular it gives
+the Newtonian classification for n ≤ 6 [4]. Tang and Zhu excluded several classes of unequal
+mass words for power-law potentials [5]. The argument here removes the restrictions on the
+number of bodies, the positive masses and the nonnegative potential exponent.
+    The first reduction separates the two parts of the conclusion. For a fixed cyclic ordering of
+the masses, the angular energy is strictly convex after rotations have been removed. Equal
+masses therefore imply a regular polygon. We include this short convexity proof in Section 2.
+The main task is to prove equality of the masses from the full force equations.
+    Section 2 also settles the logarithmic case and configurations with at most four bodies.
+For positive exponents below two we use consecutive force rows to constrain nearby masses.
+The last interval below two combines these bounds with the remainders of a trial angular
+comparison. For exponents at least two we bound the mass ratio from the force equations
+and compare two bounds for the common radial value. Between two and four the comparison
+uses a probability law on the masses, with the diagonal term removed explicitly. Above four
+a quartic estimate controls the trial energy for the full range of larger exponents. The table
+locates the proof in each range.
+
+                   Range                  Argument proving mass equality
+                   α = 0, or 2 ≤ n ≤ 4    Section 2
+                   0<α≤1                  Section 4
+                   1 < α ≤ 9/5            Section 7; Appendices D–H
+                   9/5 < α < 2            Sections 8–9; Appendices B–C
+                   2≤α≤4                  Sections 10–12; Appendix A
+                   α≥4                    Sections 13–14
+
+Section 15 combines the ranges and states explicitly how the hypotheses of each comparison
+follow from the original equations. All decimal constants used in inequalities denote exact
+rational numbers.
+
+
+
+
+                                               2
+Contents
+1 Introduction                                                                                 1
+
+2 Angular convexity and elementary cases                                                       6
+
+3 Two comparisons for the common radial value                                                  7
+  3.1 A continuous extension of the regular-polygon row . . . . . . . . . . . . . . . . 8
+  3.2 The lower comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  3.3 An exact cell identity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+  3.4 The upper comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+4 The interval 0 < α ≤ 1                                                                       11
+  4.1 The positive image kernel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    11
+  4.2 Weighted sums along the configuration . . . . . . . . . . . . . . . . . . . . . . .      13
+  4.3 Transfer to the line and the scalar exclusion . . . . . . . . . . . . . . . . . . . .    16
+
+5 Kernel order and row curvature below two                                                  18
+  5.1 Exact cancellation of the self images . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+6 Cancellation between the equations at adjacent bodies                                        20
+  6.1 Cancellation at a pair of adjacent bodies . . . . . . . . . . . . . . . . . . . . . .    20
+  6.2 Four bounds for the positive-part correction . . . . . . . . . . . . . . . . . . . .     21
+  6.3 The whole lower band . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     22
+
+7 The interval 1 ≤ α ≤ 9/5                                                                     22
+  7.1 Force inequalities at the next two bodies . . . . . . . . . . . . . . . . . . . . . .    22
+  7.2 Signed sampling and positive parts . . . . . . . . . . . . . . . . . . . . . . . . .     23
+  7.3 The comparison functional and the fourth mass . . . . . . . . . . . . . . . . . .        25
+  7.4 Comparison with the power kernel . . . . . . . . . . . . . . . . . . . . . . . . .       27
+  7.5 The adjacent mesh away from the unit gap . . . . . . . . . . . . . . . . . . . .         30
+  7.6 Feasible comparison points near the unit gap . . . . . . . . . . . . . . . . . . .       36
+  7.7 A cone from the source deficit . . . . . . . . . . . . . . . . . . . . . . . . . . . .   37
+  7.8 A comparison with fixed multipliers at the actual geometry . . . . . . . . . . .         39
+  7.9 A fixed-geometry value on the joint cone . . . . . . . . . . . . . . . . . . . . . .     42
+  7.10 Bounding the clipping error . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   42
+  7.11 One value variable and two endpoints . . . . . . . . . . . . . . . . . . . . . . .      43
+  7.12 Returning to the two physical geometries . . . . . . . . . . . . . . . . . . . . .      44
+
+8 The mass-ratio bound for 9/5 ≤ p < 2                                                         44
+  8.1 Normalization and conserved pressure . . . . . . . . . . . . . . . . . . . . . . .       45
+  8.2 A lower bound at the attained edge . . . . . . . . . . . . . . . . . . . . . . . . .     45
+  8.3 A second lower bound and the pressure coordinate . . . . . . . . . . . . . . . .         45
+  8.4 The minimum and its opposite neighbor . . . . . . . . . . . . . . . . . . . . . .        46
+  8.5 A single convex upper envelope . . . . . . . . . . . . . . . . . . . . . . . . . . .     47
+
+9 The interval 9/5 ≤ α < 2                                                                     48
+  9.1 The physical pair law and centered mass coordinates . . . . . . . . . . . . . . .        48
+  9.2 Calibration of the original cell comparison . . . . . . . . . . . . . . . . . . . . .    49
+  9.3 The two complete rank profiles . . . . . . . . . . . . . . . . . . . . . . . . . . .     50
+  9.4 Completion on the full source-supported mass interval . . . . . . . . . . . . . .        51
+
+
+
+                                               3
+10 The source mass bound between two and four                                                    51
+   10.1 The normalized source and its kernel . . . . . . . . . . . . . . . . . . . . . . . .     51
+   10.2 The attained edge has a substantial second mass . . . . . . . . . . . . . . . . .        53
+   10.3 The available period . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   54
+   10.4 Two lower bounds for the same pressure . . . . . . . . . . . . . . . . . . . . . .       54
+   10.5 An upper bound at a minimum mass . . . . . . . . . . . . . . . . . . . . . . . .         56
+   10.6 The scalar pressure comparison . . . . . . . . . . . . . . . . . . . . . . . . . . .     57
+
+11 A positive representation of the analytic row                                                 59
+
+12 The mass comparison between two and four                                                      61
+   12.1 The mean and the exact self fraction . . . . . . . . . . . . . . . . . . . . . . . .     61
+   12.2 A tangent at every real anchor above one . . . . . . . . . . . . . . . . . . . . .       63
+   12.3 Application to the finite mass distribution . . . . . . . . . . . . . . . . . . . . .    64
+
+13 A uniform mass-ratio bound above four                                                         64
+   13.1 One two-sided current primitive . . . . . . . . . . . . . . . . . . . . . . . . . . .    64
+   13.2 One barycenter at the maximum . . . . . . . . . . . . . . . . . . . . . . . . . .        65
+   13.3 The strong one-fifth ratio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   66
+   13.4 The physical count for every exponent above four . . . . . . . . . . . . . . . . .       66
+
+14 One quartic anchor for all exponents at least four                                            67
+   14.1 The quartic anchor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   67
+   14.2 Two mass tangents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    68
+   14.3 The two intervening arcs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   68
+   14.4 One supporting line for the entire ray . . . . . . . . . . . . . . . . . . . . . . .     68
+   14.5 Bounding the error using the mass distribution . . . . . . . . . . . . . . . . . .       69
+
+15 Completion of the classification                                                              70
+
+A A finite-law entropy inequality                                                                71
+  A.1 An affine change of probability . . . . . . . . . . . . . . . . . . . . . . . . . . .      71
+  A.2 Two changes of curvature . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       71
+  A.3 The lower endpoint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     72
+  A.4 The upper endpoint and logarithmic bounds . . . . . . . . . . . . . . . . . . . .          73
+  A.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     74
+
+B Weighted entropy on the whole mass support                                                     74
+
+C A uniform ratio of the two rank gaps                                                           75
+  C.1 A positive differential equation for the concavity gap . . . . . . . . . . . . . . .       75
+  C.2 A bound for the second gap with its full series . . . . . . . . . . . . . . . . . . .      76
+  C.3 Restoring the physical exponent and the common mass scale . . . . . . . . . .              77
+
+D A power-kernel endpoint estimate                                                               78
+  D.1 Power and sum enclosures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       79
+  D.2 One complete following-tail integral . . . . . . . . . . . . . . . . . . . . . . . . .     79
+  D.3 Complete endpoint and downstream interfaces . . . . . . . . . . . . . . . . . .            80
+  D.4 Rational whole-interval verification . . . . . . . . . . . . . . . . . . . . . . . . .     80
+
+E Moment estimates for the joint comparison                                                      81
+
+F The lower diagonal of the joint comparison                                                     85
+
+                                                4
+G A coupled increment on the joint cone   88
+
+H The zero-gap finite far envelope        90
+
+
+
+
+                                     5
+2    Angular convexity and elementary cases
+Write zi = R(cos θi , sin θi ) and dij = |zi − zj |. We label the points in their cyclic order. Taking
+the scalar product of (1.1) with zi and using
+
+                                          zi · (zj − zi ) = − 21 d2ij
+
+gives the common radial value
+
+                                                mj d−α
+                                         X
+                                                            2
+                                Ci :=               ij = 2λR =: C > 0.                           (2.1)
+                                         j̸=i
+
+The tangential projection says that the angular potential is stationary. For α > 0 we also use
+the unscaled energy
+                                         mi mj d−α
+                                     X                        X
+                         Uα (m, θ) =            ij ,   M=         mi ,
+                                           i<j                                i
+
+so that 2Uα = M C and ∂Uα /∂mi = C at a configuration satisfying (2.1).
+
+Lemma 2.1 (Uniqueness for a cyclic mass word). Fix positive masses in a cyclic order, a
+radius R > 0, and α ≥ 0. Up to a common rotation, there is at most one angular critical
+configuration with that order. If one exists, it is the unique minimum of the angular energy on
+the ordered chamber.
+
+Proof. Fix θ1 = 0 and work on the convex chamber 0 < θ2 < · · · < θn < 2π. For 0 < t < 2π,
+put                                (
+                                     [2R sin(t/2)]−α /α, α > 0,
+                          vα (t) =
+                                     − log[2R sin(t/2)], α = 0.
+Differentiation gives, in both cases,
+
+                      vα′′ (t) = 14 [2R sin(t/2)]−α {1 + (α + 1) cot2 (t/2)} > 0.
+
+                             i<j mi mj vα (θj − θi ) is
+                          P
+The second variation of
+
+                                         mi mj vα′′ (θj − θi )(ηj − ηi )2 .
+                                  X
+
+                                   i<j
+
+It vanishes exactly for a common rotation. It is therefore positive definite on the pinned
+chamber. Strict convexity gives the claim by restricting to the segment from a critical point to
+any other point.
+
+Corollary 2.2. Under the hypotheses of Theorem 1.1, equality of the masses implies regularity.
+Equal-mass regular polygons satisfy the equations with λ > 0 for every α ≥ 0.
+
+Proof. In a regular polygon, the terms at forward and backward cyclic rank have opposite
+tangential components. An antipodal term, when present, has zero tangential component. Thus
+the regular polygon is angular critical. Lemma 2.1 proves uniqueness for equal masses. Its center
+of mass is the circle center, since the sum of the nth roots of unity is zero. The radial rows are
+identical and positive by cyclic symmetry, so their common value gives λ = C/(2R2 ) > 0.
+
+Proposition 2.3. Theorem 1.1 holds at α = 0.
+
+Proof. Equation (2.1) becomes M − mi = C. Hence the masses are equal, and Corollary 2.2
+applies.
+
+Proposition 2.4. Theorem 1.1 holds for 2 ≤ n ≤ 4 and every α ≥ 0.
+
+                                                       6
+Proof. For two bodies, m1 z1 = −m2 z2 and equal positive radii imply equal masses at antipodal
+points. For three bodies, the center-of-mass condition gives
+                                      X
+                                             mj (zj − zi ) = −M zi .
+                                      j̸=i
+
+Subtracting λ/M times this identity from the force equation gives
+
+                                     mj d−α−2
+                              X                           
+                                         ij   − λ/M (zj − zi ) = 0.
+                              j̸=i
+
+Three distinct points on a circle are not collinear, so the two chord vectors in this sum are
+independent. Every coefficient is zero. Since α + 2 > 0, the three distances are equal. The
+only linear dependence between the three radius vectors of an equilateral triangle is their sum,
+so the center-of-mass equation forces equal masses.
+    It remains to consider four bodies with α > 0. In their cyclic order, each opposite
+transposition P = (1 3) or (2 4) reverses that order. Reflection of the original critical
+configuration, followed by this relabeling and a rotation, gives an angular critical configuration
+for the mass word P m, with the same energy as the original one. By Lemma 2.1, this is the
+minimum for P m. In particular, at the original angles,
+
+                                       Uα (P m, θ) ≥ Uα (m, θ).
+
+For a transposition of i and j, put δ = (mj − mi )(ei − ej ). The energy is quadratic in the
+masses. Its linear change is C k δk = 0, and its quadratic change is δi δj d−α
+                              P
+                                                                            ij . Consequently
+
+                          Uα (P m, θ) − Uα (m, θ) = −(mi − mj )2 d−α
+                                                                  ij .
+
+Both opposite masses must agree; write the cyclic word as (A, B, A, B). A square is angular
+critical for this word, by cancellation of the two adjacent terms at each vertex. Angular
+uniqueness identifies the positions with that square. Comparing an A row and a B row now
+gives                                             √
+                             (A − B){(2R)−α − 2( 2R)−α } = 0.
+The bracket is strictly negative. Thus A = B, completing the proof.
+
+
+3    Two comparisons for the common radial value
+Assume α > 0. The radial rows give a lower bound for the common value C. A trial
+configuration in consecutive cells of widths proportional to the masses gives an upper bound.
+Sections 10–12 compare these bounds after controlling the mass ratio. For α ≥ 4, Section 14
+pairs the same lower bound with a finite-edge trial upper bound. The proofs below two begin
+with consecutive force rows and Section 9 also uses the remainders in the cell comparison.
+    Put P = α + 1, ν = 1/P , wi = mi /M , and ui = nwi . We distinguish the uniform and
+mass-weighted expectations
+                                 1X                           X
+                        EU f =       fi ,          Ew f =         wi fi = EU (uf ).
+                                 n i                          i
+
+In particular EU u = 1 and Ew (1/u) = 1. The common scale factor is QR = (2R)−α .
+
+
+
+
+                                                      7
+3.1   A continuous extension of the regular-polygon row
+Lemma 3.1. The even density
+
+                                                   2α−1
+                                      µα (ξ) =          |Γ(α/2 + iξ)|2
+                                                  πΓ(α)
+
+is a probability density, and
+                           Z
+                                ezξ µα (ξ) dξ = cos(z/2)−α              (|ℜz| < π),                       (3.1)
+                            R
+
+with the analytic branch taking the value one at zero.
+
+Proof. Let s = α/2. The substitution x = et in Euler’s beta integral gives
+
+                                     est                 Γ(s + iξ)Γ(s − iξ)
+                               Z
+                                         t )2s
+                                               eiξt dt =                    .
+                                R (1 + e                       Γ(2s)
+
+Fourier inversion, applied to the smooth exponentially decaying function on the left, gives
+
+                                                           2πΓ(2s)
+                      Z
+                           eivξ |Γ(s + iξ)|2 dξ =                              (v ∈ R).
+                       R                               [2 cosh(v/2)]2s
+
+For completeness, the needed decay also follows directly from the beta integral. Choose an
+integer k > s. Taking absolute values in B(s + iξ, k − s) yields
+
+                                               |Γ(s + iξ)|   Γ(s)
+                                                           ≤      .
+                                               |Γ(k + iξ)|   Γ(k)
+
+The recurrence and reflection formulas give
+                                                              k−1
+                                                        πξ    Y
+                                   |Γ(k + iξ)|2 =                 (j 2 + ξ 2 ).
+                                                     sinh(πξ) j=1
+
+The quotient at zero is interpreted continuously. Thus µα is bounded by a polynomial times
+e−π|ξ| . Its transform is holomorphic on |ℜz| < π, with all derivatives obtained under the
+integral. The displayed Fourier identity and analytic continuation prove (3.1). Setting z = 0
+proves normalization.
+
+   For real N > 1 define
+                                             sinh((N − 1)πξ/N )
+                                           Z
+                               Sα (N ) =                        µα (ξ) dξ.                                (3.2)
+                                           R     sinh(πξ/N )
+
+This is positive. Its integrand at ξ = 0 has the value N − 1. At infinity its growth is strictly
+smaller than eπ|ξ| , so Lemma 3.1 proves convergence. For integer n ≥ 2 the quotient expands
+as n−1    (1−2k/n)πξ . Using cos((1 − 2k/n)π/2) = sin(πk/n) in (3.1) gives
+  P
+     k=1 e
+
+                                                    n−1
+                                                          sin(πk/n)−α .
+                                                    X
+                                        Sα (n) =                                                          (3.3)
+                                                    k=1
+
+The antipodal rank, when present, appears once.
+   We will also need a representation that keeps the subtracted constant visible. Put
+
+               sinh(πξ)|Γ(α/2 + iξ)|2
+                                                                        Z ∞
+                                                                  α+1             να (ξ)
+      να (ξ) =                        ,              Bα (N ) = 2                2πξ/N
+                                                                                          dξ   (N > 0).
+                       πΓ(α)                                             0    e        −1
+
+                                                          8
+Then
+                                             Sα (N ) = Bα (N ) − Bα (1).                                                  (3.4)
+Indeed, with t = πξ,
+                                                1              1                sinh(t − t/N )
+                                                                       
+                         2 sinh t                       −                   =                  ,
+                                        e2t/N − 1           e2t − 1               sinh(t/N )
+and evenness gives the formula. The function να is O(ξ) at zero and has at most polyno-
+mial growth at infinity. These bounds, together with the exponential denominator, justify
+convergence and count differentiation locally on N > 0.
+   Define the two mass-dependent quantities
+                                                 M
+                              Broot = QR Sα (n)     (EU uν )P ,                                                           (3.5)
+                                                 n
+                                  Vlog = QR exp{Ew log[mi Sα (1/wi )]}.                                                   (3.6)
+
+Our goal in this section is Broot ≤ C ≤ Vlog .
+
+3.2    The lower comparison
+Lemma 3.2 (One chord support). For any finite probability law let t, s ∈ (0, 2π), A > 0,
+c = EA, r = sin(s/2)/ sin(t/2) and b = (s − t) cot(t/2)/2. With P = 1 + α put D(x, c) =
+xP − cP − P cP −1 (x − c). Then
+
+               E(AP r−α ) − cP + αcP Eb = E{rD(A/r, c) + αcP (1 + b − r)} ≥ 0.
+
+Proof. Expand using EA = c. The two remainders are nonnegative by the tangents to the
+convex power and the concave sine, respectively; the sine remainder vanishes only at s = t.
+
+Proposition 3.3. Every configuration under consideration satisfies Broot ≤ C.
+Proof. At forward rank k, take t = 2πk/n, s = θi+k − θi in the cyclic lift, A = mνi under the
+uniform index i. Each gap occurs k times, so EU s = t and EU b = 0. Multiply the lemma by
+QR sin(t/2)−α and sum all nonzero ranks. Each term with mass mi belongs to the radial row
+at i + k, so the left side before subtraction is the average of those rows. The lower bound is
+QR Sα (n)(EU mν )P = Broot by (3.3).
+
+3.3    An exact cell identity
+                                                                                                                 P
+Partition the angular circle into consecutive cells of widths 2πxi , where xi > 0 and                              i xi = 1,
+and let ϕi be their midpoints. For ξ ≥ 0 put
+                                                                         sinh(πξxi )                sinh(πξ(1 − xi ))
+      Kξ (t) = cosh(ξ(π − t)),      0 ≤ t ≤ 2π,                  ai =                ,       bi =                     .
+                                                                             πξ                        sinh(πξxi )
+At zero set ai = xi , bi = (1 − xi )/xi . Write Kij = Kξ (ϕj − ϕi ) with angular differences reduced
+modulo 2π; this is symmetric.
+Lemma 3.4. For arbitrary positive trial masses vi ,
+
+                                                                       vi vj sin((ϕj − ϕi )/2)−α
+                                  X                             X
+                       ∆cell :=             vi2 Sα (1/xi ) −
+                                    i                           i̸=j
+                                    Z ∞X                                        !2
+                                                                    vi   vj
+                            =2                      Kij ai aj          −             µα (ξ) dξ ≥ 0.                       (3.7)
+                                        0     i<j
+                                                                    ai aj
+
+Equality holds exactly when all cell widths and all trial masses are equal.
+
+                                                                9
+Proof. Fix ξ > 0. The integral of Kξ (t − ϕi ) over cell j =
+                                                           ̸ i is 2πaj Kij . The integral over the
+whole circle is 2 sinh(πξ)/ξ. Subtracting the own-cell integral leaves 2 sinh(πξ(1 − xi ))/ξ. Thus
+                                                   X
+                                                          Kij aj = ai bi .
+                                                   j̸=i
+
+Expansion of squares now gives
+                        X               X                      X
+                             bi vi2 −          Kij vi vj =           Kij ai aj (vi /ai − vj /aj )2 .
+                         i              i̸=j                   i<j
+
+The same identity holds at zero by continuity. Integrating against the even      Gamma law, (3.2)
+identifies the diagonal terms, while evenness and (3.1) at z = π − t give 2 0∞ Kξ (t)µα (ξ) dξ =
+                                                                               R
+
+sin(t/2)−α . All separations are strictly between zero and 2π, and all widths lie in (0, 1), so
+each term has a subcritical exponential rate. This justifies the finite integrations and proves
+(3.7).
+    If equality holds, positivity of the density and continuity force vi /ai (ξ) to be independent
+of i for every ξ ≥ 0. At zero this says that vi /xi is constant. The expansion
+                                                                                      !
+                                                             π 2 ξ 2 x2i
+                                    ai (ξ) = xi           1+             + O(ξ 4 )
+                                                                 6
+
+then forces x2i to be constant. The converse follows directly from the squares.
+
+3.4    The upper comparison
+Proposition 3.5. Every configuration under consideration satisfies C ≤ Vlog .
+Proof. Choose the cells of Lemma 3.4 with xi = wi in the original cyclic order. Put fi =
+QR Sα (1/wi ) and choose the trial masses by
+                        M Vlog wi
+                vi2 =             ,             ℓi = log(vi /mi ) = 12 {log Vlog − log(mi fi )}.
+                           fi
+Their calibration gives Ew ℓ = 0 and i vi2 fi = M Vlog .
+                                                 P
+
+   On ordered distinct pairs the probability πij = mi mj d−α       ij /(M C) has both marginals
+w by the radial rows. Apply Lemma 3.2 with t, s the forward lifted physical and trial
+separations, η = ϕ − θ and A = eν(ℓi +ℓj ) . Differentiating the unordered energy gives Dθ Uα [η] =
+−(αM C/2)Eπ b = 0: the angular difference and cotangent both reverse sign on reversing an
+edge. Thus
+                        2Uα (v, ϕ)/(M C) = Eπ (AP r−α ) ≥ (Eπ A)P ≥ 1,
+since Eπ log A = 2νEw ℓ = 0. Finally, multiplying (3.7) by QR yields
+
+                                 M Vlog = 2Uα (v, ϕ) + QR ∆cell ≥ M C.
+
+All force equations used here belong to the original configuration; the cell construction supplies
+a trial energy.
+
+    Combining the comparisons gives a convenient necessary condition. Define
+                                                          ui Sα (n/ui )
+                                                                                           
+                                                           ν
+                             Fα (u) = P log EU u − Ew log               .                              (3.8)
+                                                             Sα (n)
+Cancellation of QR and M/n in (3.5)–(3.6) shows that Fα = log(Broot /Vlog ). Every physical
+configuration therefore satisfies Fα ≤ 0. For 2 ≤ α ≤ 4 the mass-ratio bound yields Fα > 0 off
+uniformity in Section 12. For α ≥ 4, Section 14 instead compares Broot with the finite-edge
+upper U .
+
+                                                               10
+4     The interval 0 < α ≤ 1
+This section proves rigidity in the first positive interval. All infinite sources used below are
+periodic repetitions of the given finite source. Their period is a geometric length; it will not
+be identified with the number of bodies before equality has been proved.
+
+4.1    The positive image kernel
+For p > 0, L > 0 and s > 0, define
+                                                                                 2
+                         2p−1 π p−2 L1−p              p Ls
+                                                                   
+              wp,L (s) =                 sinh(Ls/2) Γ  +   i                          ,                      (4.1)
+                              Γ(p)                    2 2π
+                          Z ∞                                          Z ∞
+                 k(t) =             wp,L (s)e−st ds,         U (t) =         swp,L (s)e−st ds   (t > 0).     (4.2)
+                            0                                           0
+
+The parameters of k and U will be suppressed when fixed. The density is strictly positive.
+Stirling’s formula on vertical lines gives wp,L (s) = O(sp−1 ) at infinity, while wp,L (s) = O(s) at
+zero. Consequently the integrals and all their derivatives converge locally uniformly for t > 0,
+and U = −k ′ .
+Lemma 4.1 (Exact periodization). For 0 < t < L,
+                                                                           p
+                                                                π
+                                X                      
+                                      k(|t + jL|) =                             =: Kp,L (t).                 (4.3)
+                                j∈Z
+                                                           L sin(πt/L)
+
+For all p > 0 the self-image sum
+                                                            ∞
+                                                            X
+                                                   S=2            k(jL),                                     (4.4)
+                                                            j=1
+
+satisfies 0 < S < ∞. For 0 < p < 2 one has
+
+                                               lim{t−p − k(t)} = S.                                          (4.5)
+                                               t↓0
+
+At p = 1, w1,L (s) = tanh(Ls/2) and S = 2 log 2/L.
+Proof. By evenness, (3.1) at α = p gives, for |y| < π,
+                            Z ∞ p
+                               2 |Γ(p/2 + iu)|2
+                                                           cosh(uy) du = cos(y/2)−p .                        (4.6)
+                                0          πΓ(p)
+For s > 0, the geometric series is
+
+                          e−st + e−s(L−t)                              e−st + e−s(L−t)
+            e−s|t+jL| =
+      X                                                                                                 
+                                          ,            sinh(Ls/2)                      = cosh s(L/2 − t) .
+      j∈Z
+                             1 − e−Ls                                     1−e  −Ls
+
+
+Tonelli’s theorem, followed by u = Ls/(2π) and y = π − 2πt/L in (4.6), proves (4.3). The O(s)
+bound at zero implies k(t) = O(t−2 ) for large t, so (4.4) converges. For 0 < p < 2, splitting off
+the j = 0 term in (4.3) gives
+                                                               ∞
+                     t−p − k(t) = t−p − Kp,L (t) +
+                                                               X
+                                                                    {k(jL + t) + k(jL − t)}.
+                                                               j=1
+
+The first difference tends to zero because it is O(t2−p ). The other terms converge to S by
+dominated convergence, using k(jL − t) ≤ k((j − 1/2)L) for 0 < t < L/2. The reflection
+formula at 1/2 + iu gives the stated tanh density.
+                                                R∞
+                                                   Finally, in this case 1 − w1,L (s) = 2/(eLs + 1),
+so (4.5) and dominated convergence give S = 0 2/(eLs + 1) ds = 2 log 2/L.
+
+                                                             11
+Lemma 4.2 (One positive integral for the density orders). Let 0 < p < 2, a = (p − 1)/2,
+b = (2 − p)/2, and Wp (u) = sinh(πu)|Γ(p/2 + iu)|2 /π. Let Y = j≥1 Yj , where the Yj are
+                                                                   P
+
+independent Gamma variables of shape p and rate 4π 2 j 2 . Then, for u > 0,
+                                       2p−2 u     ∞     ra
+                                                     Z
+                                                                    2
+                       Wp (u) =               E              3/2
+                                                                 e−u /(4(r+Y )) dr.                   (4.7)
+                                        Γ(b)    0   (r + Y )
+Consequently Wp (u)/u has strictly negative derivative, and
+                                                              T p+1
+                               Z T
+                                           uWp (u) du <                (T > 0).                       (4.8)
+                                   0                          p+1
+For 1 < p < 2, Wp (u)/up−1 belongs to (0, 1) and has strictly positive derivative.
+Proof. The sum Y is positive and finite almost surely since EY = p/24. Every negative
+moment is finite: for N p > c, couple the first N summands to obtain Y ≥ GN /(4π 2 N 2 ) with
+                                                                     2
+GN ∼ Gamma(N p, 1), so EY −c < ∞. The Euler product gives Ee−t Y = [t/(2 sinh(t/2))]p .
+Put hp (t) = (2 sinh(t/2))−p and cp = Γ(1 − p) cos(πp/2), with c1 = π/2. Beta substitution
+and reflection first give, for 0 < p < 1,
+                                   Z ∞
+                                               hp (t) sin(ut) dt = cp Wp (u).
+                                       0
+
+For complex p use Γ(p/2 + iu)Γ(p/2 − iu) in place of the modulus square. Both sides are
+holomorphic on 0 < ℜp < 2: the sine supplies a factor t at zero, hp decays exponentially at
+infinity, and the pole at p = 1 is removable. The identity theorem extends the equality.
+    The Gamma integral gives
+                                                  t       ∞  Z
+                                                                        2
+                            hp (t) =                   E    ra e−(r+Y )t dr.
+                                               Γ(a + 1) 0
+Since 0∞ hp (t)| sin(ut)| dt < ∞, Tonelli with absolute values justifies Fubini. The Gaussian
+      R
+
+formula                      Z ∞                      √
+                                    −At2                πu −u2 /(4A)
+                                 te      sin(ut) dt =       e
+                              0                       4A3/2
+          √
+and cp = πΓ(b)/(2p Γ(a+1)) prove (4.7). Its integral without the exponential is Y −b B(a+1, b);
+with one additional factor (r + Y )−1 it is Y −b−1 B(a + 1, b + 1). The finite negative moments
+thus justify differentiation and give (Wp /u)′ < 0 and Wp = O(u).
+   The same formula with Y = 0 is exactly up−1 , because
+                             Z ∞
+                                                         2
+                                        ra−3/2 e−u /(4r) dr = 4b Γ(b)u−2b .
+                               0
+
+For the cumulative comparison put
+                                        Z T                                Z T /(2√A)
+                             −3/2                   2 −u2 /(4A)                               2
+                  JT (A) = A                    u e               du = 8                z 2 e−z dz.
+                                           0                                0
+
+It strictly decreases with A > 0. Tonelli, Y > 0, and the pure formula therefore give (4.8)
+directly. This argument uses only positive integrands, also when p < 1.
+    If 1 < p < 2, substitute r + Y = u2 B in (4.7) and divide by up−1 :
+                     Wp (u)   2p−2   ∞          Z
+                            =      E     (B − Y /u2 )a B −3/2 e−1/(4B) dB.
+                     up−1     Γ(b) Y /u2
+Here a > 0. Comparing with Y = 0 puts the ratio in (0, 1). Every integrand, extended by
+zero below its lower endpoint, is nondecreasing in u and has positive derivative on B > Y /u2 .
+Fatou applied to nonnegative forward difference quotients gives a strictly positive derivative of
+the smooth Gamma ratio.
+
+                                                             12
+Lemma 4.3 (Two density orders). For 0 < p ≤ 2, the function s 7→ wp,L (s)/s is nonincreasing.
+For 0 < p ≤ 1, writing ρp (s) = sp−1 /Γ(p), one has
+                                  Z T
+                      H(T ) :=          s{ρp (s) − wp,L (s)} ds ≥ 0           (T > 0).                     (4.9)
+                                   0
+
+The latter inequality is strict when p < 1.
+Proof. Put η = 2π/L. Direct scaling gives wp,L (s) = η p−1 Wp (s/η)/Γ(p). Lemma 4.2 gives
+both assertions for p < 2, and its zero-end bound gives w(s) ≤ Cs. At p = 2 use w2,L (s) = s
+directly.
+
+Lemma 4.4 (Decreasing tests). Let 0 < p ≤ 1. If f ≥ 0 is continuously differentiable and
+nonincreasing on (0, ∞), bounded near zero, and s(ρp − wp,L )f is integrable, then
+                                  Z ∞
+                                        s{ρp (s) − wp,L (s)}f (s) ds ≥ 0.
+                                  0
+
+In particular,
+                                          U (1) ≤ p{k(1) + S}.                                         (4.10)
+                                                                         RT
+Proof. On a finite interval [a, T ], integration by parts gives a H ′ f = H(T )f (T ) − H(a)f (a) −
+RT     ′
+ a Hf ≥ −H(a)f (a). Since H(0) = 0 and f is bounded there, first let a ↓ 0 and then T → ∞.
+This proves the testing assertion without a boundary assumption on H(T )f (T ) at infinity. For
+0 < τ ≤ 1 apply it to                          Z        1
+                                       fτ (s) = p           e−sx dx + e−s .
+                                                    τ
+This
+R∞
+     is a nonnegative decreasing test, bounded by p + 1. The elementary Laplace identity
+          −st ds = t−p gives
+ 0 ρp (s)e
+
+                           0 ≤ p{τ −p − k(τ ) − (1 − k(1))} + p − U (1).
+
+Let τ ↓ 0 and use (4.5).
+
+4.2    Weighted sums along the configuration
+Choose a neighboring pair and one of its endpoints at which mass divided by its incident
+angular gap is maximal among all 2n incidences. Divide masses by this endpoint mass, and
+angular lengths by this gap. Rotate and, if necessary, reverse the circle. The chosen atoms
+are then (0, 1) and (1, b), with 0 < b ≤ 1, and the period is L ≥ 2. Every normalized gap
+is at least each of its endpoint masses. Indeed the quotient defining the chosen incidence is
+maximal. It follows also that the distance between any two atoms along either oriented arc is
+at least each of their endpoint masses.
+     Repeat the finite source periodically on the line. Let the atoms strictly to the left of 0
+have positions −tj , masses qj , and those strictly to the right of 1 have positions 1 + vj , masses
+rj ; both lists are in increasing distance order. They include all translated copies of the two
+chosen atoms, but exclude the atoms at 0 and 1 themselves. They satisfy tj ≥ 1, vj ≥ b, and
+every mass is bounded by the two neighboring distances in its list, the initial distance being
+measured from 0 or 1. All the sums below converge absolutely by periodicity and the O(t−2 )
+decay of k and its derivatives.
+     Define
+
+      C1 (t) = k(t) − k(t + 1),           A(t) = C1 (t) − U (t + 1),          B(t) = U (t) − C1 (t),
+                                                                                          t(3t + 1)
+      PA (s) = 1 − (1 + s)e−s ,         PB (s) = s − 1 + e−s ,                r0 (t) =                 .
+                                                                                       (t + 1)(3t + 2)
+
+                                                        13
+Thus A and B are Laplace transforms with respective densities wPA and wPB . Both densities
+are positive, and PA < PB .
+
+Lemma 4.5 (Kernel comparisons). For 0 < p ≤ 2 and t > 0,
+
+                             0 < A(t) < B(t),                         r0 (t)B(t) ≤ A(t).      (4.11)
+
+The functions A − B/4 on [1, ∞) and B − A/4 on (0, ∞) are positive and strictly convex. They
+have O(t−3 ) decay on each closed positive half-line.
+
+Proof. Differentiation gives PA′ = se−s , PB′ = 1 − e−s , and
+                                       ′
+                                  PA                e−s {s2 + 2 − es − e−s }
+                              
+                                            =                                < 0.
+                                  PB                        PB (s)2
+
+The last sign follows from 2 sinh(s/2) > s. By Lemma 4.3, w(s)/s is also nonincreasing.
+Therefore, for u, v > 0, the product
+
+                         {PA (u)PB (v) − PA (v)PB (u)}{w(u)v − w(v)u}
+
+is nonnegative. Multiply it by uj v j e−t(u+v) and integrate in both variables. Symmetrizing
+gives, for every integer j ≥ 0,
+                        R ∞ j+1              R∞ j
+                         0 s PA (s)e−st ds       s w(s)PA (s)e−st ds
+                        R∞                 ≤ R0∞                     .                        (4.12)
+                         0   sj+1 PB (s)e−st ds                   0    sj w(s)PB (s)e−st ds
+
+For j = 0, the left ratio is r0 (t), by 0∞ sj e−ts ds = j!t−j−1 . This proves (4.11). For positivity
+                                                R
+
+and convexity of A − B/4, use (4.12) for j = 0, 1, 2. The corresponding reference differences
+ s (PA − PB /4)e−st ds are
+R j+1
+
+
+                     j            difference, with y = t − 1 ≥ 0
+                     0            (9y 2 + 17y + 6)/(4t3 (t + 1)3 )
+                     1       (18y 3 + 56y 2 + 51y + 10)/(2t4 (t + 1)4 )
+                     2 (90y + 390y 3 + 585y 2 + 315y + 18)/(2t5 (t + 1)5 ).
+                           4
+
+
+Every numerator is positive. Derivatives of the Laplace transforms insert −s, so the case j = 2
+proves strict convexity. For B − A/4, the positivity of every moment follows directly from
+PB > PA > 0. Finally w(s) ≤ Cs and 0 < PA (s), PB (s) ≤ s2 /2 give an O(t−4 ) bound and
+hence the stated decay.
+
+Lemma 4.6 (A packing inequality and its equality). Let K be a nonnegative continuous
+convex function on [d, ∞), where d > 0, with K(x) = O(x−3 ). Let t0 < t1 < · · · be a sequence
+of bodies on a ray with t0 ≥ d, s0 = t0 , sj = tj − tj−1 > 0, and masses 0 < qj ≤ min(sj , sj+1 ).
+If the sum converges, then
+                                        X                             ∞
+                                                                      X
+                                                    qj K(tj ) ≤ d           K(jd).            (4.13)
+                                            j                         j=1
+
+For a strictly positive Laplace transform of a positive density on (0, ∞), equality with d = 1
+forces tj = j + 1 and qj = sj = 1 for every j.
+
+Proof. An equidistant comparison mesh consists of the points t + js with step s > 0, each
+assigned weight s. It is an auxiliary point sequence, not a new physical configuration. Put
+               P                                   P
+HK (t, s) = s j≥0 K(t + js) and TK (t, s) = s j≥1 K(t + js). Convex secants show that
+HK (t, s) is nondecreasing in s when t ≥ d, and TK (t, s) is nonincreasing whenever t + s ≥ d.
+Here is a finite justification that also allows corners of K. A finite convex function is locally
+
+                                                             14
+absolutely continuous in the interior of its domain and differentiable almost everywhere. On a
+compact interval of positive step sizes, each finite sum below is absolutely continuous away
+from a possible endpoint t + js = d. For almost every step size, put vj = K(t + js) and
+zj = K ′ (t+js) for j ≥ 1. Set z0 = 0: the value v0 = K(t) is constant in the step size. Convexity
+gives vj+1 − vj ≤ szj+1 and szj+1 ≤ vj+2 − vj+1 . Summing these after multiplication by j + 1
+yields
+                     N
+                     X                                                 N
+                                                                       X
+                          (vj + jszj ) ≥ (N + 1)vN ≥ 0,                    (vj + jszj ) ≤ N vN +1 .
+                     j=0                                               j=1
+
+The second upper bound tends locally uniformly to zero by cubic decay. Integrate these
+almost-everywhere inequalities between two interior step sizes and pass to the limit in the
+finite sums. Cubic decay gives locally uniform convergence. Continuity then includes any
+endpoint where a sample equals d. This proves both monotonicities, including the boundary
+function TK (0, s) for s ≥ d. The identity HK (t, s) = sK(t) + TK (t, s) now gives
+
+                                        min(s, h)K(t) + HK (t + h, h) ≤ HK (t, s).
+
+For s ≤ h this is tail monotonicity; for h ≤ s it is head monotonicity. Apply it suc-
+cessively with (t, s, h) = (tj , sj , sj+1 ). The nonnegative remainders telescope and give
+   qj K(tj ) ≤ HK (t0 , s0 ) = TK (0, s0 ) ≤ TK (0, d). For a positive Laplace density the head
+P
+
+and tail monotonicities are strict: this follows by integrating the strict scalar monotonicities of
+s/(1 − e−us ) and s/(eus − 1) for u > 0. If equality holds, no nonnegative local deficit in the
+telescoping inequality can be positive. The boundary strictness first gives s0 = 1; the strict
+one-step inequality gives sj+1 = sj , and positivity of K(tj ) gives qj = min(sj , sj+1 ) = 1. This
+proves the equality claim.
+
+Lemma 4.7 (The force balances). With the incident normalization above, put D = k(1) + S.
+Then
+                                X                       X
+                                         qj A(tj ) +        rj B(vj ) = U (1) + (1 − b)D,                         (4.14)
+                                    j                   j
+                                X                       X
+                                         qj B(tj ) +        rj A(vj ) = bU (1) − (1 − b)D.                        (4.15)
+                                    j                   j
+
+For 0 < p ≤ 1, these identities imply
+
+                                Qp (b) := (3p + 6)b3 + 2pb2 + (p − 4)b − 2 > 0                                    (4.16)
+
+and
+                    ∞
+                    X                                   ∞
+                                                        X
+ 0 ≤ Fp,L (b) :=         {A(j)−B(j)/4}+b                    {B(jb)−A(jb)/4}−(1−b/4)U (1)− 54 (1−b)D. (4.17)
+                    j=1                                 j=1
+
+Proof. At a body position x, sum the image potential over all other atoms and their translates,
+including the nonzero translates of x. By (4.3) the result is the scaled radial row plus mx S,
+where mx is the mass at x. Differentiating the chord potential gives the tangential equation;
+the derivatives from nonzero translates of x cancel in pairs. Subtracting the radial row at 1
+from the row at 0 gives
+                               X                        X
+                                        qj C1 (tj ) −       rj C1 (vj ) = (1 − b)(k(1) + S).                      (4.18)
+                                j                       j
+
+The two zero tangential rows at 0 and 1 give, respectively,
+      X                  X                                        X                  X
+          qj U (tj ) −       rj U (vj + 1) = bU (1),                  rj U (vj ) −       qj U (tj + 1) = U (1).   (4.19)
+
+                                                                 15
+Combining these three identities proves the asserted balances. The ratio r0 is strictly increasing,
+lies in (0, 1), and every vj ≥ b. Lemma 4.5 therefore gives
+                        X                    X                   X                 X
+                 r0 (b){     qj A(tj ) +         rj B(vj )} <        qj B(tj ) +       rj A(vj ).
+
+The strict part follows already from A < B on the nonempty left ray. Substitute the balances.
+Since U (1), D > 0, this implies b > r0 (b) and
+                                                     U (1)
+                      (1 − b)(1 + r0 (b)) <                (b − r0 (b)) ≤ p(b − r0 (b)),
+                                                      D
+where the last step is (4.10). Multiplication by the positive denominator (b + 1)(3b + 2) gives
+exactly (4.16). Finally subtract one quarter of (4.15) from (4.14) and apply Lemma 4.6 to the
+left ray with K = A − B/4, d = 1, and the right ray with K = B − A/4, d = b. Lemma 4.5
+verifies all its hypotheses. The result is (4.17).
+
+4.3   Transfer to the line and the scalar exclusion
+For s, b > 0 write
+                                 b
+                  Tb (s) =              ,   P (s) = PB (s) − 14 PA (s),       cb = 45 (1 − b),
+                             ebs − 1
+                 Eb (s) = P (s){Tb (s) − T1 (s)} − (1 − b)(s/4 + 5/4)e−s ,
+                             Z ∞
+                  Lp (b) =           sp−1 Eb (s) ds.
+                             0
+
+These are the full infinite sampling expressions, rather than truncated approximations.
+Lemma 4.8 (The finite-period comparison). For 0 < p ≤ 1 and 2/3 ≤ b ≤ 1,
+
+                                            Fp,L (b) ≤ Lp (b)/Γ(p).                                 (4.20)
+
+Proof. Summing the geometric series inside the Laplace representations gives
+                                               Z ∞
+                                 Fp,L (b) =           wp,L (s)Eb (s) ds − cb S.                     (4.21)
+                                                 0
+
+For example j≥1 be−jbs = Tb (s); the identity (PA +PB )T1 = (se−s ) accounts for the remaining
+             P
+
+terms. All integrations converge: at zero Eb is bounded, and at infinity it is bounded by a
+polynomial times e−2s/3 for b ∈ [2/3, 1].
+    We need a decreasing test with exactly the constant term cb . Put h(x) = x/(ex − 1) and
+∆b (s) = Tb (s) − T1 (s). Direct differentiation shows h′ < 0 and
+                                              ex {(x − 2)ex + x + 2}
+                                 h′′ (x) =                           > 0.
+                                                     (ex − 1)3
+The numerator in braces has value and first derivative zero at zero, and second derivative
+xex > 0. Also 0 ≤ −h′ (x) ≤ 1, the upper bound following from ex ≥ 1 + x. Thus
+                                                       Z 1
+                                            ∆b (s) =         −h′ (sx) dx
+                                                        b
+
+lies in [0, 1 − b] and is nonincreasing in s. Differentiating P (s)/s shows that it is nondecreasing
+and belongs to [0, 1]: its derivative has the sign of 5/4 − (5/4 + 5s/4 + s2 /4)e−s , which is
+nonnegative by es ≥ 1 + s + s2 /2. The identity
+                                 cb + Eb (s)             P (s)
+                     fb (s) :=               = (1 − b) −       {(1 − b) − ∆b (s)}
+                                      s                    s
+
+                                                         16
+therefore proves that fb is nonnegative, nonincreasing and bounded by 1 − b. Apply Lemma 4.4
+to e−τ s fb (s), τ > 0. Its product with the signed first density is integrable, and the result is
+                                                        Z ∞
+                                    −p
+                        0 ≤ cb {τ        − k(τ )} +             (ρp − wp,L )Eb (s)e−τ s ds.
+                                                            0
+                                                                                             R
+Let τ ↓ 0. Equation (4.5) and dominated convergence yield 0 ≤ cb S + (ρp − w)Eb . Combine
+this with (4.21) to obtain (4.20).
+
+Lemma 4.9 (The scalar sign). For 0 < p ≤ 1 and 2/3 ≤ b < 1, Lp (b) < 0.
+
+Proof. We first prove the assertion at b = 2/3. Put x = es/3 and
+
+                                   x3 (2x + 1)                        25
+                   B∗ (s) =                        ,   R∗ (s) = 4 −      + e−s ,
+                              3(x + 1)(x2 + x + 1)                   s+5
+                                           s+5
+                                  J(s) =       {B∗ (s)R∗ (s) − 1/3}.
+                                             4
+Algebra gives E2/3 (s) = e−s J(s). The factor B∗ is positive and nondecreasing, as is seen from
+                                                                         x
+                               B∗ = 13 (2 − 1/(x + 1))                            .
+                                                                   1 + 1/x + 1/x2
+
+The function R∗ has value zero at zero and positive derivative for s > 0: indeed R∗′ =
+25/(s + 5)2 − e−s > 0, since 1 + s/5 < es/2 . Thus B∗ R∗ increases strictly from zero. Moreover
+B∗ (5) > 8/27 and R∗ (5) > 3/2, so its value at 5 exceeds 1/3. There is exactly one c ∈ (0, 5)
+where J(c) = 0, with J < 0 before it and J > 0 after it.
+    Here is a fully rational certificate for the sign at p = 1. Define
+                                           3t − 1                           3t + 4
+                              f (t) =                   ,        g(t) =                  .
+                                         4t2 (t + 1)2                     4t2 (t + 1)2
+
+Termwise integration of the geometric series, or elementary integration of the Laplace transforms
+of PA , PB , gives
+                                          ∞
+                                          X
+                              L1 (b) =        {f (k) + bg(kb)} − 9/4 + 3b/2.
+                                          k=1
+For t > 0,
+                   1            t2 + 9t + 4                       1            (t + 2)2
+                      − f (t) =              > 0,                    − g(t) =              > 0.
+                   t3           4t3 (t + 1)2                      t3          4t3 (t + 1)2
+                                                                                                  R ∞ −3
+Therefore the tail after N terms is at most (1 + b−2 )/(2N 2 ), by comparison with                 N x   dx.
+At b = 2/3, N = 12, exact rational addition gives
+             12
+             X                                13  5     2804360137027488583
+                  {f (k) + 23 g(2k/3)} +         − =−                        < 0.
+             k=1
+                                             1152 4   2150082517456954080000
+
+Thus 0∞ e−s J(s) ds < 0. For p ≤ 1, the weight sp−1 is nonincreasing. On both sides of the
+    R
+
+crossing c this gives
+                                         sp−1 e−s J(s) ≤ cp−1 e−s J(s).
+The integrals converge, so Lp (2/3) < 0.
+    Finally b 7→ Tb (s) = h(bs)/s is convex, by the displayed formula for h′′ . The coefficient
+P (s) is positive since PB > PA > 0. Consequently b 7→ sp−1 Eb (s) is convex. Write b =
+τ (2/3) + (1 − τ )1 with τ = 3(1 − b) > 0. Since E1 = 0, pointwise convexity and integration
+give Lp (b) ≤ τ Lp (2/3) < 0.
+
+                                                            17
+Theorem 4.10. Under the hypotheses of Theorem 1.1, if 0 < α ≤ 1, the masses are equal and
+the sites form a regular polygon.
+
+Proof. Use the attained incident normalization and take p = α. The cubic inequality (4.16)
+implies b > 2/3. Indeed
+
+    Q1 (b) − Qp (b) = (1 − p)(3b3 + 2b2 + b) ≥ 0,          Q1 (b) = (b − 2/3)(9b2 + 8b + 7/3) − 4/9.
+
+If b < 1, Lemmas 4.7, 4.8 and 4.9 give 0 ≤ Fp,L (b) < 0. Thus b = 1. We use the undivided
+balances to recover equality, without dividing by 1 − b. The identity
+                        ∞
+                        X                       ∞
+                                                X
+                            {A(j) + B(j)} =         {U (j) − U (j + 1)} = U (1)
+                        j=1                     j=1
+
+and (4.14) show that the separate nonnegative packing deficits for the left A ray and the right
+B ray both vanish. These kernels have strictly positive Laplace densities, so the equality part
+of Lemma 4.6 forces every atom on the repeated left ray to have mass one and consecutive
+gap one. Every original atom occurs there. Hence all original masses are equal; equivalently
+the normalized word has all masses and gaps one and its actual period is L = n. Corollary 2.2
+finishes the proof.
+
+
+5      Kernel order and row curvature below two
+The next two exponent intervals use the same image kernel. We establish its density order
+and the curvature of its continued row before using either in a source estimate. Throughout
+this section 1 ≤ p ≤ 2.
+
+Lemma 5.1 (The image density between two powers). For 1 < p < 2 and every period L > 0,
+the density of (4.1) satisfies
+                                                                       ′ (s)
+                                                sp−1                 swp,L
+                     0 < wp,L (s) < ρp (s) :=        ,       p−1<             < 1.                (5.1)
+                                                Γ(p)                 wp,L (s)
+
+In particular wp,L /ρp increases and wp,L /s decreases. At p = 1 the density is tanh(Ls/2); at
+p = 2 it is s.
+
+Proof. Put x = Ls/(2π). The exact scale relation gives wp,L (s)/ρp (s) = Wp (x)/xp−1 .
+Lemma 4.2 gives its strict increase inside (0, 1), and also (Wp (x)/x)′ < 0. These two slopes
+give (5.1). Reflection and recurrence give the literal endpoint densities tanh(Ls/2) and s.
+                                                                                  R∞ j          −ts ds,
+    Two useful consequences keep the original law intact. First, for kj (t) =      0 s wp,L (s)e
+integration by parts gives
+
+                (j + p)kj (t) < tkj+1 (t) < (j + 2)kj (t)     (j ≥ 0, t > 0, 1 < p < 2).          (5.2)
+
+All boundary terms vanish because w = O(s) at zero and the exponential controls infinity.
+Second, with any common positive integrable multiplier, an increasing test has larger expecta-
+tion under the normalized w law than under the normalized ρp law, and smaller expectation
+than under the normalized s law. For example the first statement is the covariance identity
+                           1
+                Cov(f, r) = E[(f (S) − f (S ′ ))(r(S) − r(S ′ ))] ≥ 0,        r = w/ρp ,
+                           2
+with two independent copies of the reference law. Decreasing tests reverse the inequalities.
+These comparisons will be used only with the same multiplier on both sides.
+
+                                                      18
+5.1   Exact cancellation of the self images
+Use the canonical period L = 1, and abbreviate w = wp,1 . Let βB (u) = (eu − 1)−1 and
+                                                   Z ∞
+                                   Sself = 2             w(u)βB (u) du.
+                                                     0
+
+For 1 ≤ p < 2, Lemmas 4.1 and 5.1, followed by monotone convergence in (4.5), give the exact
+equality                      Z        ∞
+                                           {ρp (u) − w(u)} du = Sself .                            (5.3)
+                                   0
+AtR p = 1 this is 0∞ 2/(eu + 1) du = 2 log 2. At p = 2, in contrast, w = ρ2 and Sself =
+                   R
+
+2 0∞ u/(eu − 1) du = π 2 /3. The endpoint’s self term must therefore be retained separately.
+    Let Sp (N ) denote the analytic row from (3.2), and put Fp (N ) = Sp (N )/N p . The substitu-
+tion u = 2πξ in the integral representation gives, for every N > 1,
+                                   2N −p
+                                             Z ∞
+                       Fp (N ) =                    w(u){βB (u/N ) − βB (u)} du.                   (5.4)
+                                    πp         0
+
+In particular Fp (N ) > 0 and Fp (1) = 0.
+Lemma 5.2 (Strict row curvature). For 1 ≤ p ≤ 2, the functions s 7→ Fp (es ) and ϕp (s) =
+log Fp (es ) are strictly increasing and strictly concave on s > 0. Both Fp and log Fp are also
+strictly concave as functions of N > 1.
+Proof. Let Dx = x d/ dx, and write
+
+            rB (x) = βB (x) − 1/x + 1/2 = 12 coth(x/2) − 1/x,                Hp = (Dx + p)2 rB ,
+
+                 Qp = (Dx + p)2 βB ,               Kp = Qp + p2 /2 = (p − 1)2 /x + Hp .
+The functions rB and rB  ′ are positive because sinh z > z and z cosh z > sinh z. With z = x/2,
+
+exact differentiation gives
+
+                    2 sinh3 z H1 (x) = cosh z{sinh2 z + 2z 2 − 3z tanh z} > 0.
+
+The last sign uses sinh2 z > z 2 and tanh z < z. The identity Hp = H1 + 2(p − 1)(Dx + 1)rB +
+(p − 1)2 rB therefore proves Hp > 0 and Kp > 0 for every p ≥ 1. At zero, Hp = O(x); at infinity,
+Kp → p2 /2.
+    Differentiating (5.4) twice, with N = es , yields
+                                              (                                      )
+                                    2N −p          p2
+                                                                Z ∞
+                    −∂s2 Fp (es ) =   p
+                                                      Sself −         w(u)Qp (u/N ) du .           (5.5)
+                                       π           2            0
+
+Local domination follows from w = O(u) and Qp (u) = O(1/u) at zero, and from exponential
+decay at infinity. At p = 1 the sharper Q1 (u) = −1/2 + O(u) applies. The corresponding
+pure-density differentiated integral is zero:
+                                    Z ∞
+                                             ρp (u)Qp (u/N ) du = 0.
+                                       0
+
+After u = N x, it is N p /Γ(p) times the endpoint difference [xp (Dx + p)βB (x)]∞ 0 . At zero this
+tends to zero for p > 1 because its leading term is (p − 1)xp−1 ; at p = 1 that leading coefficient
+vanishes and the remaining term is O(x). At infinity it decays exponentially.
+    For p < 2, subtract this zero integral in (5.5) and use (5.3). The result is the positive
+integral
+                                     2N −p ∞
+                                          Z
+                     −∂s2 Fp (es ) =          (ρp − w)(u)Kp (u/N ) du > 0.                    (5.6)
+                                      πp   0
+
+
+                                                         19
+It is integrable: for p > 1 the possible zero-end term is O(up−2 ), and the total deficit mass is
+finite at infinity. At p = 1 use K1 = H1 = O(u) directly. At p = 2, (5.5) and the zero pure
+integral give −∂s2 F2 (es ) = 4N −2 /3 > 0. Thus the derivative of the positive function Fp (es )
+strictly decreases. It must stay positive, since a nonpositive value would force the function to
+become negative later. Logarithmic strict concavity follows from ϕ′′p = Fp,ss /Fp −(Fp,s /Fp )2 < 0.
+Finally the second derivatives with respect to N are (Fp,ss − Fp,s )/N 2 and (ϕ′′p − ϕ′p )/N 2 , both
+negative.
+
+     For 1 < p ≤ 2, normalization by Cp = 2ζ(p)/π p gives
+
+                               Ap (N ) = Fp (N )/Cp ,           0 < Ap (N ) < 1.
+
+Indeed, in (5.4) substitute u = N x. The ratio w(N x)/ρp (N x) tends to one and is bounded
+by one. Dominated convergence against xp−1 /(ex − 1) gives Fp (N ) → Cp ; the subtracted self
+term tends to zero. Strict increase then proves the upper bound.
+
+
+6     Cancellation between the equations at adjacent bodies
+Lemma 6.1 (Bounds for 1/(ex − 1)). For every x > 0,
+                               1 1   5x         1  1 1 x
+                                − +       2
+                                            < x   < − + .                                             (6.1)
+                               x 2 60 + x    e −1  x 2 12
+
+With h0 (x) = x/(1 − e−x ), we have h0 (x) − 1 < x/2 + x2 /12 and coth t − 1/t < t/3 for t > 0.
+
+Proof. The complete coth partial fractions, with aj = 1/(π 2 j 2 ), aj = 1/6 and a2j = 1/90,
+                                                                             P                   P
+
+give
+                                                          ( aj )2
+                                                           P
+            1     1 1      xX           aj         x                          5x
+               − + =                            > P                       =         .
+         ex − 1 x 2        2 j≥1 1 + (x2 /4)aj     2 aj + (x2 /4) a2j       60 + x2
+                                                                    P
+
+
+This is strict Cauchy–Schwarz for the full positive series, since the aj are not equal. Dropping
+its denominator correction gives the strict upper bound x/12. Use h0 (x) = x + x/(ex − 1) for
+the first consequence; the second uses 1/(e2t − 1) = (coth t − 1)/2.
+
+6.1    Cancellation at a pair of adjacent bodies
+Retain the attained unit edge (0, 1), (1, b) and D = k(1) + S from Section 4. Write the Laplace
+sums of the sequences of bodies on the two rays as
+
+                 qj e−stj ,                  rj e−svj ,        As = 1 − (1 + s)e−s ,   Bs = s − 1 + e−s .
+             X                           X
+    X(s) =                     Y (s) =
+             j                           j
+
+For this section write HB (s) = h0 (s). The corrected balances and torque give
+                 Z
+                     w(As X + Bs Y ) = U (1) + (1 − b)D,
+                 Z                                                           Z
+                     w(Bs X + As Y ) = bU (1) − (1 − b)D,            TX :=       wsX > bU (1).
+
+Lemma 4.6 with K(t) = e−st and d = 1 gives X(s) ≤ 1/(es − 1). Every distance in Y is at
+least b. The integral identities are the balances in Lemma 4.7, and the strict torque bound
+follows from the first row of (4.19). The self-image sum (4.4) converges also at p = 2, so these
+identities include that endpoint.
+
+
+
+                                                          20
+Lemma 6.2.  R
+               Fix 0 < λ < 1 and 0 < b0 < 1. Suppose, whenever b ≤ b0 , the right-ray
+contribution w(As − λbBs )Y is positive. Let ν be a probability law such that the normalized
+density w(s)e−s /k(1) stochastically dominates ν. Define
+
+                          Fλ,b0 (s) = [1 + λb0 − λ(1 + b0 )HB (s) + λb0 s]+ .
+
+If Eν Fλ,b0 < (1 − b0 )(1 + λb0 ), then b > b0 .
+
+Proof. Set c = λb and θ = 1 − λ. Packing gives
+        Z                                                    Z
+            w(Bs − cAs )X ≥ θTX − Eedge ,          Eedge =       ws[θ − (Bs − cAs )/s]+ /(es − 1).
+
+After division by k(1) the correction term is the expectation of [1 + c − (λ + c)HB (s) + cs]+ .
+The positive partial fractions give HB ′ > 1/2; this test decreases in s for b < 1; it increases
+
+with b, since 1 − HB (s) + s = 1 − s/(es − 1) > 0. Thus the stipulated expectation bounds it.
+Subtracting c times the first balance from the second, the coefficient of U (1) after the left-ray
+estimate is b − c − θb = 0. Consequently Eedge > (1 − b)(1 + c)D. But (1 − b)(1 + λb) decreases
+in b, and D > k(1), a contradiction.
+
+6.2    Four bounds for the positive-part correction
+Lemma 6.3. For Gamma laws of shape a and rate one, the following strict bounds hold:
+
+                                       λ      b0  a  EFλ,b0
+                                     4/9     2/3 1 < 35/81
+                                     7/16    5/7 3/2 < 3/8
+                                     1/3     5/8 2   < 9/20
+                                      1/4    1/2 2 < 17/32
+
+Proof. The lower bound in Lemma 6.1 gives HB (s) > 1 + s/2 + 5s2 /(60 + s2 ). In the four
+rows respectively, this bounds F by Q(s)1[0,T ] :
+
+                                             Q(s)          T
+                                                   2
+                                       (15 − 2s − s )/27   3
+                                     9/16 − s/16 − s2 /24  3
+                                     2/3 − s/16 − 5s2 /192 4
+                                      3/4 − s/16 − s2 /48 9/2
+
+Indeed each Q is nonnegative on its displayed interval, and its quadratic coefficient is no
+greater than 5λ(1 + b0 )/(60 + T 2 ). The first three vanish at T . In the last row the rational
+bound in Lemma 6.1 on the raw test at T is −15/3424 < 0. Monotonicity therefore excludes
+the entire tail in every row. The first integral is (11 + 10e−3 )/27 < 35/81. For the second, the
+incomplete-Gamma recurrence and positivity of the remaining shape-1/2 tail give the upper
+bound                                          q
+                                 5/16 + (9/8) 3/π e−3 < 3/8.
+
+Here π > 3 and e3 > 18. The last two integrals are
+
+               37/96 + (191/96)e−4 < 9/20,                1/2 + (215/128)e−9/2 < 17/32.
+
+Use e4 > 32 and e9/2 > 64. All exponential bounds follow from positive partial sums: e3 > 18,
+e4 > 32, and e3/2 > 4.
+
+
+
+                                                     21
+6.3   The whole lower band
+Lemma 6.4. For an original positive centered cocircular source with n ≥ 3, the attained unit
+edge satisfies b > 2/3 when 1 ≤ p ≤ 2, and b > 5/7 when 3/2 ≤ p ≤ 2.
+
+Proof. Lemma 4.5 gives A(t)/B(t) ≥ r0 (t) for t ≥ b. The function r0 increases. The two
+concave polynomials
+
+9(3t + 1) − 4(t + 1)(3t + 2) = −12t2 + 7t + 1,     16(3t + 1) − 7(t + 1)(3t + 2) = −21t2 + 13t + 2
+
+are positive on [0, 2/3] and [0, 5/7], respectively, by their positive endpoint values. Thus the
+required right rays are positive. For 1 < p < 2, Lemma 4.2 makes w/ρp increasing. Hence
+we−s /k(1) dominates Gamma(p, 1). At p = 1, w = tanh(Ls/2) increases; at p = 2, w = s.
+Thus the first correction bound uses Gamma(1, 1) throughout [1, 2], and the second uses
+Gamma(3/2, 1) throughout [3/2, 2]. Apply Lemmas 6.2 and 6.3; the two charges are exactly
+35/81 and 3/8.
+
+
+7     The interval 1 ≤ α ≤ 9/5
+We continue to use the attained incident normalization and the kernels k, U, wp,L of Section 4.
+This section uses two further bodies of the original configuration. Proposition 2.4 has already
+settled n ≤ 4, so it remains to consider n ≥ 5 and p = α in [1, 9/5].
+    The force rows give two inequalities constraining the third and fourth masses. We use
+them to bound an expression that the first two rows require to be nonnegative. For the gap
+u ≤ 7/8 we bound the third mass by one root and compare the resulting mesh along a family
+of kernels. For u > 7/8 we use both mass constraints and compare kernels at fixed geometry.
+
+7.1   Force inequalities at the next two bodies
+Suppose the configuration is not already equal-mass regular. In cyclic order write four
+consecutive atoms as
+
+                         (0, 1),   (1, b),    (1 + u, m),    (1 + u + v, r).                   (7.1)
+
+Lemma 6.4 gives b > 2/3. The mass caps give b ≤ min(1, u), m ≤ min(u, v) and r ≤ v. In fact
+u < 1. To see this, if u ≥ 1, pack the left A ray at unit spacing. On the right, first pack with
+head HB (u, m), increase the step from m to u, then use the decreasing boundary tail to bound
+it by TB (0, 1). The notation HK , TK is that of Lemma 4.6; their strict sampling properties
+hold for A, B because their Laplace densities are positive. The first force balance (4.14) and
+TA (0, 1) + TB (0, 1) = U (1) now force b = 1. The undivided equality argument in Theorem 4.10,
+which used only 0 < p ≤ 2, makes the whole configuration regular, a contradiction. Thus
+
+                  2/3 < b ≤ u < 1,           0 < m ≤ u,       v ≥ max(m, r) > 0.               (7.2)
+
+    For h > 0 introduce the positive Peano kernels
+
+         Ah (t) = k(t) − k(t + h) − hU (t + h),           Bh (t) = hU (t) − k(t) + k(t + h).
+
+Their Laplace densities are w(s)a0 (hs) and w(s)b0 (hs), where
+
+                      a0 (x) = 1 − (1 + x)e−x ,        b0 (x) = x − 1 + e−x .
+
+Both are strictly positive for x > 0. Therefore all positive-kernel packing and strict head/tail
+comparisons in Lemma 4.6 apply at every positive starting point.
+
+                                                  22
+Lemma 7.1 (Two necessary force inequalities). Set Du = k(u) + S, Mu = uU (u) + Du , and
+
+          q(v, m, r) = TBu (0, 1) + uDu − mMu + HAu (v, r),                                  (7.3)
+         H(v, r; m) = uBv (u) + TBv (u, 1) + TAv (0, r) − vrU (v) + (m − r)(k(v) + S).       (7.4)
+
+At the actual configuration parameters (7.1), q(v, m, r) ≥ 0 and H(v, r; m) ≥ 0.
+
+Proof. The second Peano balance across a gap h, with left and right endpoint masses a, c, is
+
+                   left Bh ray + right Ah ray = hcU (h) − (a − c)(k(h) + S).
+
+Indeed, with Ch (t) = k(t) − k(t + h), the radial difference is left Ch ray − right Ch ray =
+(a−c)(k(h)+S) by the calculation in Lemma 4.7. Subtract this from h times the left tangential
+row, left U ray − right U (· + h) ray = cU (h). The coefficients on the two rays are then Bh
+and Ah . Apply it across the gap u. The left ray begins with the unit atom at distance
+one and is bounded by TBu (0, 1). The right ray begins with mass r at distance v and is
+bounded by HAu (v, r). Replacing b by its upper bound u increases the resulting expression by
+(u − b)Du ≥ 0, giving (7.3). Apply the same identity across the gap v. On its left, retain the
+atom of mass b at distance u, bound b by u, and pack all more remote atoms by TBv (u, 1).
+On its right, packing gives TAv (0, r). These are exactly the four terms in (7.4), so H ≥ 0. All
+repeated copies, including self images, occur in these rays; the single term S in each difference
+is the correction for the omitted physical diagonal.
+
+   For the following source estimates we allow the continuous family
+
+                      wθ = (1 − θ)ρp + θwp,L ,             Sθ = θS,      0 ≤ θ ≤ 1,          (7.5)
+
+and use it to evaluate k, U, Ah , Bh , q, H at any fixed arguments. The configuration inequalities
+apply at θ = 1. For 1 ≤ p < 2, wθ (s)/s is nonincreasing: the line term is sp−2 /Γ(p) and the
+image term has this property by Lemma 4.3. Write
+                                            h
+                              βh (s) =           ,   Tu (s) = e−us (u + β1 (s)).
+                                         ehs − 1
+Here h0 (x) = x/(1 − e−x ) as in Lemma 6.1.
+
+7.2   Signed sampling and positive parts
+For later use we record explicitly the properties of x/(ex − 1) needed for signed sampling. Put
+h(x) = x/(ex − 1),
+
+                                                     (x − 1)ex + 1
+              C(x) = 1 − h′0 (x) = −h′ (x) =                       ,     E(x) = 1 − C(x).
+                                                       (ex − 1)2
+
+For x > 0, 0 < C(x) < 1, C ′ < 0, C ′′ > 0, and log C is concave. The first two signs follow
+from ex > 1 + x and the formula for h′′ in Lemma 4.8. To check the last two without an
+uncontrolled series remainder, direct differentiation gives
+
+                                ex V (x)
+                      C ′′ =             ,     V (x) = (x − 3)e2x + 4xex + x + 3,
+                               (ex − 1)4
+
+and
+                           ex J(x)
+   C ′′ C − (C ′ )2 = −             ,    J(x) = e3x + (−2x2 + 3x − 5)e2x + (−2x + 7)ex − x − 3.
+                          (ex − 1)6
+
+
+                                                      23
+The values of V, V ′ , V ′′ , V ′′′ at zero vanish, while
+
+                              V (4) (x) = 16(x − 1)e2x + (4x + 16)ex > 0,
+
+because (1 − x)ex < 1. The values of J through its fourth derivative at zero also vanish, and
+
+                    J (5) (x) = 243e3x − (64x2 + 224x + 240)e2x − (2x + 3)ex > 0.
+
+For the last inequality divide by e2x , use e−x ≤ 1 and ex ≥ 1 + x + x2 /2; what remains is
+at least 17x + (115/2)x2 > 0. Repeated integration proves V, J > 0. It follows that C(x)/x
+and E(x)/x are decreasing. For E, use concavity and E(0+) = 1/2 to get xE ′ (x) ≤ E(x).
+Also, for every q ≥ 1, C(qx)/C(x) is decreasing: differentiate its logarithm, use the negative
+nonincreasing logarithmic derivative of C, and multiply its value at qx by q ≥ 1.
+    We shall repeatedly use a simple signed comparison. If an integrable R
+                                                                                 function f is
+nonnegative before a single crossing s0 > 0 and nonpositive after it, f > 0, and g > 0 is
+decreasing, then           Z        ∞             Z                 ∞
+                                        f (s)g(s) ds ≥ g(s0 )           f (s) ds > 0,        (7.6)
+                                0                               0
+provided the product is integrable. This is a pointwise comparison on the two sides of the
+crossing, so it applies to the entire signed tail.
+    The force-row combination below needs coefficients with a + z = u. The bound a ≤ 6/25
+ensures the left sampling signs in Lemma 7.2. We use the following choice throughout:
+                                          6
+                                a(u) =       u(2 − u), z(u) = u − a(u),
+                                          25
+                                    ℓ(s) = 1 − e−s − a(u)s − z(u)se−s ,
+                                                                        1 − e−s
+                                    gu (s) = z(u) + a(u)e−s −                   .
+                                                                           s
+Define the signed left and right kernels
+
+                          Fu (t) = k(t) − k(t + 1) − a(u)U (t) − z(u)U (t + 1),              (7.7)
+                         Gu (t) = z(u)U (t) + a(u)U (t + 1) − k(t) + k(t + 1),
+                          Ju (t) = max(0, Gu (t)).
+
+Their densities are respectively wθ (s)ℓ(s) and wθ (s)sgu (s).
+Lemma 7.2 (The signed left ray and positive right part). For 0 < u ≤ 1, the left kernel
+Fu has nonnegative values on [1, ∞), increasing head sampling and decreasing tail sampling
+there, and decreasing boundary tail for step sizes at least one. Consequently the sum along its
+left-hand sequence of bodies is at most TFu (0, 1). The function Ju is nonnegative, decreasing
+and convex on (0, ∞), with summable samples on every positive arithmetic ray. It therefore
+satisfies all packing inequalities of Lemma 4.6.
+Proof. Write a = a(u) and z = z(u). Then 0 < a ≤ 6/25, z ≥ 0, a + z ≤ 1. The multiplier ℓ
+has exactly one crossing from positive to negative. Indeed es ℓ(s) = (1 − as)es − 1 − zs; its
+derivative has derivative (1 − 2a − as)es , which changes sign once. The first derivative starts
+at 1 − a − z ≥ 0, and the function itself starts at zero and is negative at s = 1/a. Thus it first
+increases and then decreases through a unique positive zero. Two complete reference moments
+suffice:
+               Z ∞
+                      sℓ(s)se−s ds = 7/4 − 6a − 3z/8 ≥ 1/40,
+               Z 0∞
+                      sℓ(s)C(s) ds = 2(1 − 2(a + z))ζ(3) + 6zζ(4) − 1 − 2z > 0.0079.
+               
