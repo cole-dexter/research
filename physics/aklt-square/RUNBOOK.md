@@ -3,7 +3,11 @@
 See `REPLAY-PLAN.md` for scope, resources and cost. This file is the operating procedure.
 Target: `github.com/pmaronow/aklt-lean`, tag `v1.0`, commit `375f0e0866644630e61dd77324c3b8a8d34e8ef7`.
 
-## 0. Server to order
+## 0. Server
+
+Two options (decided 2026-12-01: a Hetzner Cloud project `research` exists and an API token is configured):
+- Hetzner **Cloud CCX63** (48 dedicated vCPU, 192 GB RAM, 960 GB disk; about EUR 1.61 per hour, capped at about EUR 1,007 per month). Available immediately through the API. Enough for Level A; Level B is at risk on memory.
+- Hetzner **dedicated AX162-R** (below): cheaper for long runs and more memory, but ordered by hand in Hetzner's dedicated-server console.
 
 Hetzner dedicated **AX162-R** (AMD EPYC 9454P, 48 cores / 96 threads, 256 GB DDR5 ECC, 2 x 1.92 TB NVMe).
 - OS: **Ubuntu 24.04 LTS**, default software RAID is fine (RAID 0 gives more space; RAID 1 is safer and
@@ -27,7 +31,6 @@ Long steps must run inside `tmux` so they survive disconnects.
 ## 2. Bootstrap (about 30 minutes)
 
     git clone https://github.com/cole-dexter/research ~/research
-    gh auth login                      # needed only to download the release assets
     bash ~/research/physics/aklt-square/replay/bootstrap.sh
 
 It installs packages and the pinned Lean toolchain, checks out `v1.0`, downloads and checksums the

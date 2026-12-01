@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Bootstrap for the independent verification of pmaronow/aklt-lean v1.0 on a fresh Ubuntu 24.04 server.
-# Run as a normal user with sudo rights.  Idempotent.  Nothing here starts the long computations.
+# Run as a normal user with sudo rights (or as root).  Idempotent.  Nothing here starts the long computations.
+# No GitHub login is needed: the release assets are public.
 set -euo pipefail
 WORK="${WORK:-$HOME/aklt-replay}"
 mkdir -p "$WORK/logs"; cd "$WORK"
 echo "== system packages"
 sudo apt-get update -y
-sudo apt-get install -y git curl wget python3 python3-yaml python3-pip time util-linux coreutils zstd tmux htop build-essential bubblewrap gh jq
+sudo apt-get install -y git curl wget python3 python3-yaml python3-pip time util-linux coreutils zstd tmux htop build-essential bubblewrap jq
 echo "== hardware record"
 { date -u; uname -a; lscpu | head -25; free -g; df -h "$WORK"; bwrap --version; python3 --version; } | tee logs/00-hardware.txt
 echo "== elan (Lean toolchain manager)"
@@ -21,8 +22,12 @@ cd aklt && git fetch --tags && git checkout v1.0 && git rev-parse HEAD | tee ../
 cat lean-toolchain
 echo "== release assets (about 7 GB) and checksums"
 mkdir -p data/release data/h3
-gh release download v1.0 --repo pmaronow/aklt-lean --dir data/release --skip-existing || {
-  echo "gh download failed (not logged in?). Run: gh auth login   then re-run this script."; exit 1; }
+BASE=https://github.com/pmaronow/aklt-lean/releases/download/v1.0
+( cd data/release
+  [ -s SHA256SUMS ] || curl -fsSL -o SHA256SUMS "$BASE/SHA256SUMS"
+  for f in $(awk '{print $2}' SHA256SUMS); do
+    [ -s "$f" ] || curl -fSL --retry 5 --retry-delay 10 -o "$f" "$BASE/$f"
+  done )
 (cd data/release && sha256sum -c SHA256SUMS) | tee ../logs/02-sha256.txt
 tar -xf data/release/h1-inputs.tar -C data
 cp -n data/release/stationary_*_coarse.bin.gz data/release/windows_m10_min.txt data/h3/ 2>/dev/null || true
