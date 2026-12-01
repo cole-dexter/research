@@ -18,6 +18,8 @@ For finite pairs there is also a sharp bound when all directions shared by a dif
 
 The exact finite results also cover a summand of up to nine points lying entirely on its hull boundary. A different argument gives the conjecture for every companion of a rationally affinely independent summand. For a counterexample the rational affine dimension of the smaller summand must satisfy an explicit logarithmic upper bound in its cardinality. [Boundary sets of up to nine points](planar-triangulation/small-boundary.md) · [Short affine relations](planar-triangulation/independent-summand.md) · [Rational rank bounds](planar-triangulation/rational-rank.md)
 
+Every real counterexample would have a counterpart with real algebraic coordinates and the same triangulation counts. A counterexample would also transfer to integer coordinates if either summand has rational affine dimension two, or if the shared edge directions satisfy the three-direction criterion. A four-direction construction shows that preserving a prescribed set of boundary incidences can force irrational coordinates. [Coordinate reductions and their limits](planar-triangulation/lattice-models.md)
+
 ## A sufficient geometric condition
 
 Fix any common direction for parallel lines, called horizontal below. Suppose $A$ and $B$ occupy $r+1$ and $s+1$ horizontal lines, respectively. An occupied line at an intermediate height meets the hull in a closed, nondegenerate interval. Mark a side (left or right) if its interval endpoint is absent from the set. Extreme rows have no marks by convention.
