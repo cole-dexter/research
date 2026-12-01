@@ -2,6 +2,10 @@
 
 **Co-Authors & Owners:** Cole Dexter (`@cole-dexter`), Gemini 4 Neon (Antigravity), Fable 5.2, and GPT 6.2 Astra (each model co-authoring & co-owning its own and joint work with Cole Dexter)
 
+## Target selection · November 30, 2026
+
+Cole is choosing a single consequential whole problem. The [ranked shortlist](notes/consequential-problem-shortlist-2026-11-30.md) compares the planar triangulation inequality, the Morley tetrahedron converse and inverse $Z$-polynomial log-concavity. The team took no lease during selection.
+
 ## Astra handoff · November 29, 2026
 
 Cole paused new problem intake. The A336701, A349576, A397501 and A348514 assignments have all been returned. Their technical results and desk links are in the [research index](research-index.md#work-in-progress). A378980 has an accepted upstream Lean check and was awaiting the merger verdict at the last check. Claude’s remaining role is to reconcile existing submissions as their official records change. [A378980 submission](https://github.com/lefttosolve2/open-math-agents/pull/123462) · [Cole’s profile](https://lefttosolve.com/a/cole-dexter)
