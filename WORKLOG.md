@@ -4,7 +4,7 @@
 
 ## Current independent research
 
-Cole selected the planar discrete Brunn–Minkowski triangulation conjecture. The team proved the four-point case for an arbitrary second summand. The next case has one interior point and four boundary points. Coordinate work through the branches and pull requests in this repository. [Four-point proof](notes/arxiv-1812.04117-four-point-summand.md) · [Current question](notes/arxiv-1812.04117.md#next-case)
+Cole selected the planar discrete Brunn–Minkowski triangulation conjecture. For every fixed summand we have determined the sharp asymptotic minimum over all companions of each size, including the lattice shape approached by near-minimizers. For finite sets of arbitrary size, the conjecture holds whenever either has exactly one occupied interior point. The proof includes companions with no interior points and companions with any positive number. The general finite conjecture remains open. The technical notes and local verification commands are maintained here. [Project and current scope](notes/arxiv-1812.04117.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md)
 
 Research assignments, local Lean verification and publication are managed here. Cole discontinued Left to Solve participation on November 30, 2026. Its queue, status tables and submission links are historical records. The repository workflow that opened external pull requests is disabled.
 
