@@ -25,8 +25,7 @@ hand and tested numerically, but not independently re-proved.** Classification:
   re-implemented):** high-frequency rays (l <= 39) and all uniform certificates for l >= 10.
   The mathematics around them (Hermite identity, endpoint decay, continuation lemma, the
   `A + h B1 + h^2 C` reduction, coverage table) was re-derived by hand and is sound; conclusions were
-  cross-checked rigorously for l = 10, 11, 12 (and partially larger l, see 4.4) on compact
-  rectangles with my own code.
+  cross-checked rigorously for l = 10, 40, 100 on compact rectangles with my own code (4.3).
 * **Application of Hintz-Vasy:** matches the source text (Theorem 1.1, Prop. 2.17, Thm 2.24);
   hypotheses are exactly what Theorem A(a) + Lemma 2.3 provide.
 * Residual risk: (i) common-mode dependence on Arb (my check uses Arb too); (ii) the uniform
@@ -89,7 +88,39 @@ omega-derivative, Arb at 400-2000 bits used as high-precision arithmetic), `code
 (Chebyshev collocation quadratic eigenproblem, double precision, + Newton), `code/spectrum2.py`
 (imaginary-axis sign scan + Newton from the WKB guess). Units `w = omega/kappa_-`.
 
-SPECTRUM_TABLE_PLACEHOLDER
+Purely imaginary modes (sign scan of the pole-removed real Wronskian on `w = -i t`, then Newton;
+l = 0, 1 scanned for t <= 6, l = 2..12 for t <= 3.6):
+
+| l | purely imaginary QNMs, w = omega/kappa_- |
+|---|---|
+| 0 | 0 (exact), **-0.899650971 i**, -1.811922225 i, -2.747316223 i, -3.731126219 i, -4.793798838 i, -5.851002282 i |
+| 1 | -2.451165488 i, -3.391751307 i, -4.335752572 i, -5.283044660 i |
+| 2..12 | none with t <= 3.6 |
+
+Photon-sphere family (Newton from the WKB guess; converged to |dw| < 1e-20):
+
+| l | n = 0 | n = 1 | WKB `8.9517(l+1/2) - 2.5364 i` |
+|---|---|---|---|
+| 0 | no mode near the guess; nearest complex mode found: 1.600407862 - 4.685108865 i | | 4.476 - 2.536 i |
+| 1 | 12.476781394 - 2.565987631 i | 11.971855792 - 7.828767762 i | 13.428 |
+| 2 | 21.823417556 - 2.546020534 i | 21.541738901 - 7.679366044 i | 22.379 |
+| 3 | 30.936623541 - 2.541183255 i | 30.739075473 - 7.643995035 i | 31.331 |
+| 4 | 39.976821662 - 2.539267534 i | 39.824296189 - 7.630024844 i | 40.283 |
+| 5 | 48.984506424 - 2.538313938 i | 48.860170047 - 7.623075655 i | 49.234 |
+| 6 | 57.974847880 - 2.537770324 i | 57.869860675 - 7.619115151 i | 58.186 |
+| 7 | 66.954836836 - 2.537431049 i | 66.863967183 - 7.616643643 i | 67.138 |
+| 8 | 75.928148137 - 2.537205073 i | 75.848039116 - 7.614997584 i | 76.090 |
+| 9 | 84.896899936 - 2.537046990 i | 84.825267310 - 7.613846107 i | 85.041 |
+| 10 | 93.862399600 - 2.536932071 i | 93.797617980 - 7.613009062 i | 93.993 |
+| 11, 12 | Newton not run to convergence (my point evaluator needs > 2500 bits there); WKB: 102.94 - 2.537 i, 111.90 - 2.537 i | | |
+
+Cross-checks: (a) double-precision Chebyshev collocation (N = 100 vs 130/140) independently gives
+0, -0.89965 i, -1.81192 i (l = 0) and -2.45117 i, 12.47678 - 2.56599 i, -3.39175 i (l = 1); for
+l >= 2 its spectrum is polluted by spurious eigenvalues and only the n = 0 photon-sphere mode of
+l = 2, 3, 4 is resolved (agrees). (b) The rigorous counts of 4.2/4.3 show that the lists above are
+*complete* in `Im w >= -1`, `0 <= Re w <= R_l` for l <= 10: exactly the two l = 0 zeros 0 and
+-0.8997 i, nothing else. The region `-1 > Im w` (photon-sphere overtones etc.) is only covered
+non-rigorously and only near the listed modes.
 
 Large-l photon-sphere prediction: `omega ~ Omega (l + 1/2) - i (n + 1/2) lambda`, i.e.
 `w ~ 8.9517 (l + 1/2) - 2.5364 (2n+1) i`. So `Im omega -> -2.536 kappa_-` for the dominant family,
@@ -186,7 +217,25 @@ This covers the full region the paper covers by its 415 discs + Rouche disc. Not
 
 ### 4.3 Extra rigorous counts (beyond what the paper claims)
 
-EXTRA_PLACEHOLDER
+Same method, other rectangles (`code/argp_m1.log`, `code/argp_ext.log`, `code/argp_deep.log`):
+
+| l | rectangle (units kappa_-) | zeros | meaning |
+|---|---|---|---|
+| 0 | [-1/8, 25.325] x [-0.85, 0.125] | **1** | no nonzero l = 0 QNM above -0.85 kappa_- |
+| 1 | [-1/8, 20.125] x [-0.85, 0.125] | **0** | |
+| 0 | [-1/8, 25.325] x [-1, 0.125] | **2** | 0 and exactly one more: the -0.8997 i mode (cf. item 2) |
+| 1..9 | [-1/8, R_l + 1/8] x [-1, 0.125] | **0** each | no QNM with Im >= -kappa_-, Re <= R_l |
+| 10 | [-1/8, 118.125] x [-1, 0.125] | **0** | l = 10 (L = 110, the weakest case of the uniform certificates), y <= 1.257: covers the mode-B, layer, mode-C, bent and the start of the C-I regions |
+| 40 | [-1/8, 100.125] x [-0.61, 0.125] | **0** | L = 1640, y <= 0.276: mode B, layer, mode C regions |
+| 100 | [-1/8, 12.125] x [-0.61, 0.125] | **0** | L = 10100, transition region wR = O(1): mode B / layer / lowest mode-C cells |
+
+For `Im w <= -kappa_+/kappa_- = -0.868` a zero of `Wt` is a QNM in the usual (Leaver/Frobenius) sense;
+the Hintz-Vasy identification is only needed, and only used by the paper, above that line.
+Runs for l = 11, 12 (bottom -1) and l = 20 (Re w <= 203) were started and aborted for lack of
+time before completing the contour; they produced no failure and no result.
+
+These extra counts are independent rigorous evidence (for single values of l) that the paper's
+uniform certificates for l >= 10 reach a true conclusion; they are of course not a proof for all l.
 
 ### 4.4 What was not covered rigorously by me
 
@@ -298,7 +347,7 @@ standard consequence.
   alpha_0 ... infimum of -Im sigma over all non-zero resonances", bounded by gamma_0.
   Conclusion: `u = u_0 chi + u'`, `u' in H_b^{1/2 + alpha beta_1 - 0, alpha}` near r = r_1, i.e.
   `e^{-alpha t_0} H^{1/2 + alpha/kappa_1 - 0}`.
-* Conventions: `beta_1 = 2/|mu'(r_1)| = 1/kappa_-` (HV (2.25)-(2.26)), so the exponent is
+* Conventions: `beta_1 = 2/|mu'(r_1)| = 1/kappa_-` (HV eqs. `EqRNdSRadialPointBeta`, `EqRNdSSurfGrav`), so the exponent is
   `1/2 + alpha/kappa_-` with the Cauchy-horizon surface gravity as in the paper; resonances are
   poles in sigma of the Mellin transform in `tau = e^{-t_*}`, decaying ones in `Im sigma < 0`; no time
   rescaling. `gamma_0 = mu(r_P) nu_min/4 = (1/2r_P) sqrt(mu(r_P)(2 - 3M/r_P))`: HV derive nu_min from
@@ -311,7 +360,7 @@ standard consequence.
   (HV Lemma 2.14(1)) and handles the "no global resonance on the contour line" caveat by moving
   alpha slightly.
 * H^1: need `1/2 + alpha/kappa_- > 1`, i.e. `alpha > kappa_-/2`; available since `alpha < 0.6 kappa_-`
-  gives regularity up to `H^{1.1 - 0}`. HV themselves state (Remark 2.25) that waves are in
+  gives regularity up to `H^{1.1 - 0}`. HV themselves state (remark `RmkRNdSHighReg`) that waves are in
   `H^1_loc` when the gap exceeds `kappa_1/2`. Lemma 2.3 (identification of HV resonances with
   Wronskian zeros; steps (3)-(5)) is standard radial-point reasoning and I found no flaw; it is
   the one place where the paper proves something HV only assert ("order of the pole at 0 ... known").
@@ -326,8 +375,8 @@ standard consequence.
 |---|---|
 | parameters, surface gravities, ODE, exponents, strip inside `Im > -kappa_+` | **[R]** exact, agrees |
 | l <= 9, `Re omega <= R_l`, `-0.6 kappa_- <= Im omega <= 0`: no zero except simple 0 for l = 0 | **[R]** independent method + code (argument principle; nothing sampled); also **[P]** 415/415 discs |
-| l = 10, 11, 12 (and partly larger l) on compact rectangles | **[R]** own code, see 4.3 |
-| spectrum l = 0..12, dominant modes, photon-sphere asymptotics | **[N]** agrees with paper |
+| l = 10 (Re w <= 118, Im >= -1), l = 40 (Re w <= 100), l = 100 (Re w <= 12): no zero | **[R]** own code, see 4.3 |
+| spectrum l = 0..12 (photon-sphere Newton converged for l = 1..10), dominant modes, asymptotics | **[N]** agrees with paper |
 | Hermite identity, endpoint decay, continuation lemma, uniform reduction, coverage table | **[READ]** re-derived, sound |
 | 3pi/8 ray inequality l <= 39, C-I inequality | **[N]** own integrator reproduces the paper's numbers; **[P]** replayed |
 | bent family, mode C, layer lemma, mode B, slit check (l >= 10) | **[P]** replayed identically; mathematics **[READ]**; not re-implemented |
@@ -341,3 +390,26 @@ Remaining risks, in order of importance:
 2. Everything rigorous, mine included, trusts Arb/python-flint 0.9.0.
 3. No formal verification. My own code was written in a few hours and is itself unreviewed; its
    agreement with the paper on every count is evidence for both.
+
+---------------------------------------------------------------------------------------------
+
+## Appendix: files of this audit
+
+| file | content |
+|---|---|
+| `code/setup.py`, `code/derive.py`, `code/polys.json` | exact parameters; symbolic derivation/verification of the polynomial ODE |
+| `code/rig.py` | own Arb evaluator of the Wronskian (value + frequency derivative), tail bounds |
+| `code/tm.py`, `code/argp.py` | own Taylor-model evaluator and argument-principle driver (item 4) |
+| `code/argp_main.log`, `code/argp_m1.log`, `code/argp_ext.log`, `code/argp_deep.log`, `code/argp_out/` | results and per-segment records |
+| `code/spectrum.py`, `code/spectrum2.py`, `code/l0ps.py`, `code/spectrum2_l01.log`, `code/spectrum2_b.log` | non-rigorous spectrum (item 2) |
+| `code/ray_test.py` | numerical test of the 3pi/8 ray, slit condition and C-I inequality (item 5) |
+| `code/cover_check.py` | exact check of the paper's disc cover |
+| `code/replay_ld_all.py`, `replay_work/` | replay of the paper's certificates (item 3): `replay_stdout.log`, `replay_ld_all.log` |
+
+Reproduce item 4: `cd code && python3 derive.py && for l in 0 1 2 3 4 5 6 7 8 9; do python3 argp.py $l; done`
+(about 50 minutes on one core; python-flint 0.9.0).
+
+Caveat on independence: both the paper and this audit use Arb through python-flint; the audit's
+method (argument principle on rectangle boundaries, own majorants, own ODE normal form with the
+extra factor `(r-r_-)(r-r_0)`, pole-removed normalisation) and code are otherwise independent.
+`argp_out/l11_m1.jsonl`, `l20_ext.jsonl` and `l2_deep.jsonl` are incomplete (aborted) runs.

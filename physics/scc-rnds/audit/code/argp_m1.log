@@ -8,3 +8,4 @@
 {'l': 7, 'kind': 'total', 'rect': ['-1/8', '657/8', '-1', '1/8'], 'winding': '[+/- 3.85e-7]', 'unique_int': '0', 'nseg': 70, 'secs': 319.2, 'K': 24, 'prec': 256}
 {'l': 8, 'kind': 'total', 'rect': ['-1/8', '3701/40', '-1', '1/8'], 'winding': '[+/- 4.95e-7]', 'unique_int': '0', 'nseg': 80, 'secs': 395.6, 'K': 24, 'prec': 256}
 {'l': 9, 'kind': 'total', 'rect': ['-1/8', '4117/40', '-1', '1/8'], 'winding': '[+/- 1.13e-6]', 'unique_int': '0', 'nseg': 98, 'secs': 544.6, 'K': 24, 'prec': 256}
+{'l': 10, 'kind': 'total', 'rect': ['-1/8', '945/8', '-1', '1/8'], 'winding': '[+/- 8.85e-7]', 'unique_int': '0', 'nseg': 129, 'secs': 696.9, 'K': 24, 'prec': 256}
