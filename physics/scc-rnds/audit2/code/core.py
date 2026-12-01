@@ -76,12 +76,22 @@ def consts():
 
 # ---------------------------------------------------------------- functions
 def f_real(r):
-    return -A(LAM3) * (r - A(RM)) * (r - 1) * (r - 2) * (r - A(R0)) / (r * r)
+    return -A(LAM3) * (r - A(RM)) * (r - 1) * (r - 2) * (r - A(R0)) * _inv2(r)
+
+
+def _inv2(r):
+    i = 1 / r
+    return i * i
+
+
+def _inv3(r):
+    i = 1 / r
+    return i * i * i
 
 
 def f_c(r):
     """f for acb or acb_series argument"""
-    return -(r - acb(A(RM))) * (r - 1) * (r - 2) * (r - acb(A(R0))) * acb(A(LAM3)) / (r * r)
+    return -(r - acb(A(RM))) * (r - 1) * (r - 2) * (r - acb(A(R0))) * acb(A(LAM3)) * _inv2(r)
 
 
 def fprime_c(r):
@@ -90,23 +100,23 @@ def fprime_c(r):
     x1, x2, x3, x4 = r - a, r - 1, r - 2, r - b
     N = x1 * x2 * x3 * x4
     Np = x2 * x3 * x4 + x1 * x3 * x4 + x1 * x2 * x4 + x1 * x2 * x3
-    return -(Np * r - 2 * N) * acb(A(LAM3)) / (r * r * r)
+    return -(Np * r - 2 * N) * acb(A(LAM3)) * _inv3(r)
 
 
 def V0V1(r):
     """V0 = f/r^2, V1 = f f'/r  (acb)"""
     fr = f_c(r)
-    return fr / (r * r), fr * fprime_c(r) / r
+    return fr * _inv2(r), fr * fprime_c(r) / r
 
 
 def Fq_plus(r):
     """f/(r - r_+)"""
-    return -(r - acb(A(RM))) * (r - 2) * (r - acb(A(R0))) * acb(A(LAM3)) / (r * r)
+    return -(r - acb(A(RM))) * (r - 2) * (r - acb(A(R0))) * acb(A(LAM3)) * _inv2(r)
 
 
 def Fq_c(r):
     """f/(r - r_c)"""
-    return -(r - acb(A(RM))) * (r - 1) * (r - acb(A(R0))) * acb(A(LAM3)) / (r * r)
+    return -(r - acb(A(RM))) * (r - 1) * (r - acb(A(R0))) * acb(A(LAM3)) * _inv2(r)
 
 
 def Fq_plus_prime(r):
@@ -114,7 +124,7 @@ def Fq_plus_prime(r):
     x1, x3, x4 = r - a, r - 2, r - b
     N = x1 * x3 * x4
     Np = x3 * x4 + x1 * x4 + x1 * x3
-    return -(Np * r - 2 * N) * acb(A(LAM3)) / (r * r * r)
+    return -(Np * r - 2 * N) * acb(A(LAM3)) * _inv3(r)
 
 
 def Fq_c_prime(r):
@@ -122,7 +132,7 @@ def Fq_c_prime(r):
     x1, x2, x4 = r - a, r - 1, r - b
     N = x1 * x2 * x4
     Np = x2 * x4 + x1 * x4 + x1 * x2
-    return -(Np * r - 2 * N) * acb(A(LAM3)) / (r * r * r)
+    return -(Np * r - 2 * N) * acb(A(LAM3)) * _inv3(r)
 
 
 def square(center, half):
@@ -199,7 +209,7 @@ def const_piece(th):
 
 # ---------------------------------------------------------------- integrator
 class Step:
-    __slots__ = ('sig0', 'h', 'co', 'pi', 'box')
+    __slots__ = ('sig0', 'h', 'co', 'pi', 'eps')
 
     def eval(self, T):
         """enclosure of r(sig0 + t), t in T (arb, T subset [0,h])"""
@@ -207,12 +217,12 @@ class Step:
         acc = self.co[-1]
         for c in reversed(self.co[:-1]):
             acc = acc * T + c
-        return acc
+        return acc + self.eps
 
 
 def taylor_coeffs(prof, pi, sig, r, n, sgn):
-    """Taylor coefficients a_0..a_{n-1} of solution through (sig, r); sig arb (possibly wide),
-    r acb (possibly wide).
+    """Taylor coefficients a_0..a_{n-1} (in t = sigma - sig) of the solution through (sig, r);
+    r acb ball: the result encloses the coefficients for every initial point in r.
     NOTE: python-flint truncates all series to ctx.cap terms (default 10); the cap is raised here
     and every series length is asserted, so that no coefficient is silently dropped."""
     oldcap = ctx.cap
@@ -244,17 +254,104 @@ def taylor_coeffs(prof, pi, sig, r, n, sgn):
         ctx.cap = oldcap
 
 
-def integrate(prof, sgn, r_init, stop_fn, N=18, tol=1e-40, h0=0.5, hmax=4.0, sig_max=1e5,
-              maxsteps=200000):
-    """Integrate from sigma=0, r=r_init until stop_fn(sig_float, r_ball) is True (checked at step
-    ends).  Returns list of Steps and final (sig, r)."""
+def _taylor_f(m, K):
+    """Taylor coefficients c_0..c_{K-1} of f at the point m (acb)"""
+    oldcap = ctx.cap
+    ctx.cap = K + 4
+    try:
+        ser = f_c(acb_series([acb(m), 1], prec=K))
+        assert ser.prec >= K
+        co = list(ser.coeffs())
+        return co + [acb(0)] * (K - len(co))
+    finally:
+        ctx.cap = oldcap
+
+
+def disc_bounds(m, b, K=10):
+    """Rigorous bounds on the disc D(m,b), b < |m|/2, from the Taylor expansion of
+        f(r) = 1 - 2M/r + Q^2/r^2 - (Lambda/3) r^2      (only singularity: r = 0)
+    at m:  for k >= 3,  |c_k| <= 2M/|m|^{k+1} + Q^2 (k+1)/|m|^{k+2}.
+    Returns (co, tail_f, tail_fp) with
+        sup_{D(m,b)} |f - sum_{k<K} c_k d^k|        <= tail_f,
+        sup_{D(m,b)} |f' - sum_{k<K-1} (k+1) c_{k+1} d^k| <= tail_fp     (d = r - m)."""
+    assert K >= 4
+    co = _taylor_f(m, K)
+    am = abs(acb(m)).lower()
+    b = arb(b)
+    rho = b / am
+    assert bool(rho < arb(6) / 10)
+    twoM, Q2 = 2 * A(MASS), A(QSQ)
+    # sum_{k>=K} rho^k <= rho^K/(1-rho);  sum_{k>=K} (k+1) rho^k <= (K+1) rho^K /(1 - rho (K+2)/(K+1))
+    rK = arb(1)
+    for _ in range(K):
+        rK = rK * rho
+    g1 = rK / (1 - rho)
+    t2 = 1 - rho * (K + 2) / (K + 1)
+    assert bool(t2 > 0)
+    g2 = (K + 1) * rK / t2
+    tail_f = twoM / am * g1 + Q2 / (am * am) * g2
+    # f' tail: sum_{k>=K-1} (k+1)|c_{k+1}| b^k = (1/b) sum_{j>=K} j |c_j| b^j,
+    #   j|c_j| b^j <= 2M/|m| * j rho^j + Q2/|m|^2 * j (j+1) rho^j
+    t3 = 1 - rho * (K + 1) / K
+    t4 = 1 - rho * (K + 2) / K
+    assert bool(t3 > 0) and bool(t4 > 0)
+    h1 = K * rK / t3                   # sum_{j>=K} j rho^j        (ratio (j+1)/j * rho <= (K+1)/K rho)
+    h2 = K * (K + 1) * rK / t4         # sum_{j>=K} j(j+1) rho^j   (ratio (j+2)/j * rho <= (K+2)/K rho)
+    tail_fp = (twoM / am * h1 + Q2 / (am * am) * h2) / b
+    return co, tail_f, tail_fp
+
+
+def sup_abs_f_disc(m, b, K=10):
+    co, tf, _ = disc_bounds(m, b, K)
+    b = arb(b)
+    tot = tf
+    bp = arb(1)
+    for k in range(K):
+        tot = tot + abs(co[k]).upper() * bp
+        bp = bp * b
+    return float(tot.upper()) * (1 + 1e-12)
+
+
+def sup_re_e_fprime_disc(e, m, b, K=10):
+    """upper bound of Re(e * f'(r)) over D(m,b)  (e acb)"""
+    co, _, tfp = disc_bounds(m, b, K)
+    b = arb(b)
+    ae = abs(e).upper()
+    tot = (e * co[1]).real.upper() + ae * tfp
+    bp = b
+    for k in range(1, K - 1):
+        tot = tot + ae * (k + 1) * abs(co[k + 1]).upper() * bp
+        bp = bp * b
+    return float(tot.upper())
+
+
+SING = [0.0, 0.95, 1.0, 2.0, -3.95]
+import math as _m
+
+
+def integrate(prof, sgn, r_init, stop_fn, N=32, qinv=6, hmax=1e9, sig_max=1e6, maxsteps=400000):
+    """Validated integration of dr/dsigma = sgn e^{i theta(sigma)} f(r) from sigma=0, r=r_init, until
+    stop_fn(sig_float, r_ball) is True (checked at step ends).
+
+    One step from (sig_k, r_k) (r_k a ball with midpoint m and radius rad):
+      * choose b > rad; M >= sup |f| on the disc D(m,b) (Taylor expansion of f at m with tail);
+        kap = sup |Im theta(s)| on the complex square of half-side h_c around sig_k (theta is a
+        polynomial on the current piece, hence entire);  require
+              h_c * M * e^{kap} <= b - rad.
+        Then (Picard/continuation argument) for every initial point in r_k the solution of the
+        analytic ODE exists for complex |s - sig_k| <= h_c and satisfies |r(s) - m| <= b there.
+      * Cauchy: its Taylor coefficients satisfy |a_j| <= b / h_c^j (j >= 1), so for real t in [0,h],
+        h = h_c/qinv:   | r(sig_k+t) - sum_{j<N} a_j t^j | <= b q^N/(1-q) =: eps,  q = 1/qinv.
+      * the a_j (j<N) are computed in ball arithmetic for the solution through the midpoint m; the
+        dependence on the initial point is bounded through the (scalar) variational equation.
+    """
     old = ctx.prec
     ctx.prec = PREC_INT
+    q = 1.0 / qinv
     try:
         steps = []
         sig = 0.0               # exact dyadic float
         r = acb(r_init)
-        h = h0
         while True:
             if stop_fn(sig, r):
                 break
@@ -262,55 +359,93 @@ def integrate(prof, sgn, r_init, stop_fn, N=18, tol=1e-40, h0=0.5, hmax=4.0, sig
                 raise RuntimeError('integration did not terminate')
             pi = prof.piece_index(sig)
             nb = prof.next_break(sig)
-            while True:
-                hh = h
-                if nb is not None and sig + hh >= nb - 1e-12 * max(1.0, abs(nb)):
-                    hh = nb - sig          # may round; then sig+hh set to nb exactly below
-                    land = nb
-                else:
-                    land = sig + hh
-                    hh = land - sig
-                hh_up = hh * (1 + 1e-14) + 1e-300   # float upper bound of true land - sig
-                # a-priori box
-                rad = float(acb(r).rad()) if True else 0
-                fr = f_c(r)
-                rho = 2.0 * (float(abs(fr).upper()) * hh_up + rad) + 1e-60
-                box = square(r.mid() if hasattr(r, 'mid') else r, rho)
-                ok = False
-                for _ in range(3):
-                    M = float(abs(f_c(box)).upper())
-                    if M == M and M != float('inf') and rad * (1 + 1e-12) + M * hh_up <= rho:
-                        ok = True
-                        break
-                    rho *= 1.5
-                    box = square(r.mid(), rho)
-                if not ok:
-                    h = hh / 2
+            m = r.mid()
+            rad = float(r.rad().upper()) * (1 + 1e-12) + 1e-300
+            mf = complex(float(m.real), float(m.imag))
+            dist = min(abs(mf - s_) for s_ in SING)
+            best = None
+            for frac in (0.2, 0.35, 0.5):
+                b = frac * dist
+                if b <= 2 * rad:
                     continue
-                # exact step: h_exact = land - sig  (both dyadic floats -> exact arb)
-                hex_ = arb(land) - arb(sig)
-                co = taylor_coeffs(prof, pi, arb(sig), r, N, sgn)
-                Sint = arb(sig).union(arb(land))
-                remc = taylor_coeffs(prof, pi, Sint, box, N + 1, sgn)[N]
-                if not remc.is_finite():
-                    h = hh / 2
+                M = sup_abs_f_disc(m, b)
+                if not (M == M) or M == float('inf') or M <= 0:
                     continue
-                err = float(abs(remc).upper()) * float(hex_.upper()) ** N
-                if err > tol:
-                    fac = (tol / err) ** (1.0 / N) * 0.8
-                    h = hh * max(0.2, min(0.9, fac))
+                hc = (b - rad) / M * (1 - 1e-12)
+                # theta on the complex square around sig of half-side hc
+                Sbox = acb(arb(sig, hc * (1 + 1e-12)), arb(0, hc * (1 + 1e-12)))
+                thb = acb(prof.theta(pi, Sbox))
+                kap = float(abs(thb.imag).upper()) * (1 + 1e-12)
+                if not (kap == kap) or kap == float('inf'):
                     continue
-                break
+                hc2 = hc * _m.exp(-kap) * (1 - 1e-12)     # smaller disc: same kap bound still valid
+                if best is None or hc2 > best[0]:
+                    best = (hc2, b, M)
+            if best is None:
+                raise RuntimeError('no admissible step at sigma=%r rad=%r dist=%r mf=%r nsteps=%d' % (sig, rad, dist, mf, len(steps)))
+            hc, b, Mbest = best
+            hh = min(hc * q, hmax)
+            if nb is not None and sig + hh >= nb - 1e-9 * max(1.0, abs(nb)) and nb - sig <= hc * q * 1.0000001:
+                land = nb
+            elif nb is not None and sig + hh >= nb:
+                land = nb if nb - sig <= hc * q else sig + hh * 0.5
+            else:
+                land = sig + hh
+            hex_ = arb(land) - arb(sig)                     # exact
+            qeff = float(hex_.upper()) / hc * (1 + 1e-12)   # actual h/h_c  (< 1)
+            assert 0 < qeff < 0.5 and land > sig
+            eps = b * qeff ** N / (1 - qeff) * (1 + 1e-9)
+            # Taylor polynomial of the solution through the (exact) midpoint m
+            co = taylor_coeffs(prof, pi, arb(sig), acb(m), N, sgn)
+            # dependence on the initial point r0 in D(m, rad): the flow map Phi_t is analytic in r0 with
+            #   dPhi_t/dr0 = exp( int_0^t sgn e^{i theta} f'(Phi_tau(r0)) dtau ),   Phi_tau(r0) in D(m,b),
+            # hence |Phi_t(r0) - Phi_t(m)| <= rad * exp(t*mu),  mu >= sup Re(sgn e^{i theta(S)} f'(box)).
+            Sreal = arb(sig).union(arb(land))
+            eth = (acb(0, 1) * acb(prof.theta(pi, Sreal))).exp()
+            if sgn < 0:
+                eth = -eth
+            hf = float(hex_.upper())
+            # for REAL t in [0,h] the solutions stay in D(m, rad + h*M) (|e^{i theta}| = 1, |f| <= M on D(m,b))
+            b2 = (rad + hf * Mbest) * (1 + 1e-12)
+            assert b2 <= b
+            mu = sup_re_e_fprime_disc(eth, m, b2)
+            if not (mu == mu) or abs(mu) == float('inf'):
+                raise RuntimeError('non-finite variational bound %r %r %r %r %r' % (sig, mf, b, eth, b2))
+            G0 = max(1.0, _m.exp(mu * hf)) * (1 + 1e-12)      # a-priori bound of |dPhi_t/dr0|, t in [0,h]
+            # refined bound: Phi_tau(r0) lies in  P(tau) + D(eps + rad*G0)  (P = Taylor polynomial at m)
+            nsub = 4
+            tube_r = square(arb(0), arb(eps + rad * G0))
+            tot = 0.0
+            growth_max = 1.0
+            for j in range(nsub):
+                Tj = (hex_ * j / nsub).union(hex_ * (j + 1) / nsub)
+                Tc = acb(Tj)
+                Pj = co[-1]
+                for cc in reversed(co[:-1]):
+                    Pj = Pj * Tc + cc
+                Pj = Pj + tube_r
+                ej = (acb(0, 1) * acb(prof.theta(pi, arb(sig) + Tj))).exp()
+                if sgn < 0:
+                    ej = -ej
+                muj = float((ej * fprime_c(Pj)).real.upper())
+                if not (muj == muj) or abs(muj) == float('inf'):
+                    muj = mu
+                muj = min(muj, mu)
+                tot += muj * (hf / nsub) + 1e-18
+                growth_max = max(growth_max, _m.exp(tot) * (1 + 1e-12))
+            growth_end = _m.exp(tot) * (1 + 1e-12)
             st = Step()
             st.sig0 = sig
             st.h = hex_
-            st.co = co + [remc]
+            st.co = co
             st.pi = pi
-            st.box = box
+            st.eps = square(arb(0), arb(eps + rad * growth_max))
             steps.append(st)
-            r = st.eval(hex_)
+            acc = co[-1]
+            for cc in reversed(co[:-1]):
+                acc = acc * acb(hex_) + cc
+            r = acc + square(arb(0), arb(eps + rad * growth_end))
             sig = land
-            h = min(hmax, hh * 1.6)
         return steps, sig, r
     finally:
         ctx.prec = old

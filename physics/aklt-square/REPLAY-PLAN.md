@@ -48,7 +48,8 @@ provider's own calculator before ordering. Storage and data transfer add a few d
 
 | Provider and machine | vCPU / RAM | Price | Level A (24 h) | Level A+B (14 days) |
 |---|---|---|---|---|
-| **Hetzner** dedicated AX162-R (EPYC 9454P, 2 x 1.92 TB NVMe) | 96 threads / 256 GB | about EUR 199 per month plus a one-off set-up fee of EUR 79-100 | about EUR 280-300 (monthly minimum) | **about EUR 280-300** |
+| **Hetzner** dedicated AX162-2 (EPYC 9454P, 2 x 1.92 TB NVMe) | 96 threads / 256 GB | EUR 842.30 per month or EUR 1.3498 per hour, plus one-off set-up EUR 419 (hetzner.com, 2026-12-01, excl. VAT) | about EUR 450 (24 h hourly + set-up) | **about EUR 870** (14 days hourly + set-up) |
+| **Hetzner** cloud CCX63 (dedicated vCPU, 960 GB disk) | 48 / 192 GB | EUR 1.6138 per hour, capped at EUR 1,006.99 per month, no set-up fee | about EUR 39 | about EUR 540 |
 | **OCI** VM.Standard.E5.Flex, 32 OCPU + 256 GB | 64 / 256 GB | about USD 1.5-1.9 per hour (sources disagree on the unit rates) | about USD 35-46 | about USD 500-650 |
 | **AWS** m7i.16xlarge | 64 / 256 GB | USD 3.23 per hour | about USD 77 | about USD 1,080 |
 | **AWS** r7i.16xlarge | 64 / 512 GB | USD 4.23 per hour | about USD 102 | about USD 1,420 |
@@ -63,13 +64,19 @@ days.
 
 - **If the goal is Level A only:** OCI E5 Flex (cheapest hourly, immediate) or an AWS spot instance;
   about USD 40-100.
-- **If the goal includes Level B (recommended, since it is the part nobody has done):** the Hetzner
-  AX162-R for one month. It is the cheapest by a wide margin for a two-week run, has more threads and
-  3.8 TB of NVMe, and a flat price removes the pressure of a meter running during a risky experiment.
-  Caveats: provisioning a dedicated server can take from hours to a few days; the set-up fee applies;
-  256 GB may prove too little for the full export, in which case add memory (the model scales to
-  1,152 GB at extra cost) or fall back to a 512 GB cloud instance for the export step only.
-- Budget ceiling to plan for: **about EUR 300 on Hetzner, or USD 1,500 on a hyperscaler.**
+- **If the goal includes Level B (recommended, since it is the part nobody has done):** Hetzner.
+  *Correction (2026-12-01, later):* the earlier figure of about EUR 199 per month for an "AX162-R"
+  came from a 2024 press release and is wrong; that model is no longer listed. Live prices for the
+  current AX162 line (EPYC 9454P, excl. VAT): AX162-1 128 GB / 2 x 3.84 TB, EUR 612.30 per month
+  (set-up 304); AX162-2 256 GB / 2 x 1.92 TB, EUR 842.30 (set-up 419); the 512 GB AX162-3 and the
+  256 GB + 2 x 15.36 TB AX162-4 cost EUR 1,597.30 and 1,797.30 (set-up 799 and 899; which is which
+  not confirmed). All are also billed hourly.
+  - Cheapest route: cloud CCX63 (48 vCPU, 192 GB, 960 GB), no set-up fee, created in minutes through
+    the Cloud API. 192 GB is above the 157 GB measured peak of Level A but below the 256 GB budgeted
+    for Level B, so Level B may not fit.
+  - Safer route: AX162-2 (256 GB), ordered in Hetzner Robot; delivery can take hours to days.
+- Budget ceiling to plan for: **about EUR 550 (CCX63, 14 days) to EUR 1,300 (AX162-2, one month
+  plus set-up) on Hetzner, or USD 1,500 on a hyperscaler.**
 
 ## Run plan
 

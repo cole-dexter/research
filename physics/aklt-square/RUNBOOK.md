@@ -7,9 +7,9 @@ Target: `github.com/pmaronow/aklt-lean`, tag `v1.0`, commit `375f0e0866644630e61
 
 Two options (decided 2026-12-01: a Hetzner Cloud project `research` exists and an API token is configured):
 - Hetzner **Cloud CCX63** (48 dedicated vCPU, 192 GB RAM, 960 GB disk; about EUR 1.61 per hour, capped at about EUR 1,007 per month). Available immediately through the API. Enough for Level A; Level B is at risk on memory.
-- Hetzner **dedicated AX162-R** (below): cheaper for long runs and more memory, but ordered by hand in Hetzner's dedicated-server console.
+- Hetzner **dedicated AX162-2** (below): more memory (256 GB), EUR 842.30 per month or 1.3498 per hour plus EUR 419 set-up (2026-12-01), but ordered by hand in Hetzner's dedicated-server console.
 
-Hetzner dedicated **AX162-R** (AMD EPYC 9454P, 48 cores / 96 threads, 256 GB DDR5 ECC, 2 x 1.92 TB NVMe).
+Hetzner dedicated **AX162-2** (https://www.hetzner.com/dedicated-rootserver/ax162/; AMD EPYC 9454P, 48 cores / 96 threads, 256 GB DDR5 ECC, 2 x 1.92 TB NVMe).
 - OS: **Ubuntu 24.04 LTS**, default software RAID is fine (RAID 0 gives more space; RAID 1 is safer and
   1.9 TB is still ample).
 - Optional but worth considering at order time: **512 GB RAM**. Level B's memory need is unmeasured;
