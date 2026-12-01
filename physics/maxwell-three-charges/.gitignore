@@ -1,0 +1,9 @@
+proof/verify
+proof/dbg
+proof/*.npy
+proof/left_*.json
+proof/fail_coarse.txt
+proof/failed_run1.txt
+proof/run1.log
+__pycache__/
+*.pyc
