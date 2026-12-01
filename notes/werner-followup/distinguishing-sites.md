@@ -25,6 +25,8 @@ To see that the mixed-party case extends the same-party criterion, choose Alice'
 
 As an application, suppose the local coefficient matrices of $C$ have a common proper invariant subspace at each of two sites. Remove the upper off-diagonal blocks at the two sites successively by the flag argument. Removing blocks at the first site preserves the given flag at the other because it sets whole slices to zero or takes linear combinations of them. Among the joint diagonal blocks at most two can survive, since their ranks add. If two survive and occupy the same sector at either site, that site's total support has dimension at most two in both laboratories. One-site separability and three-copy positivity give the sign. Otherwise the two surviving rank-one blocks are distinguished at both sites, as required. Thus the original test has nonnegative energy in either case.
 
+With independently chosen logical bases for the two local distinctions, a separate estimate bounds the four interference terms between diagonal and off-diagonal logical cells. If the opposite laboratory also occupies definite sectors of one local flag, all four coefficients are allowed. [Misaligned logical bases and the limit of a fixed phase comparison](misaligned-flags.md)
+
 ## A necessary overlap for each negative test
 
 Consider an arbitrary unit test in Schmidt form $C=\sigma_0 a_0 b_0^*+\sigma_1 a_1 b_1^*$, with orthonormal branch vectors in each laboratory. For any site subset $L$ put
