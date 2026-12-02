@@ -32,6 +32,9 @@ Two things could not be done and limit the study:
   The hosts would have to be allowed in the session's network settings to close this gap.
 - hexagonmath.org's API requires an ORCID sign-in; only its public HTML search could be used.
 
+Two requested numbers are also missing: the mixed volume and the number of tropical cases for n = 4 were not computed (2.4 gives
+anchors instead), and the counterexample search (3c) turned out not to be diagnostic.
+
 ## 1. Novelty check
 
 Protocol: each source queried directly on 2026-12-01; "read" = abstract/full text read, "snippet" = search result only.
@@ -354,3 +357,11 @@ constraints of codimension 6. No experiment here suggests a way in.
 For n = 3 the constant-I condition confines the shape to a curve and the proof is a finite check on three polynomials in three distances;
 for n = 4 it confines the shape to a 3-dimensional set, the velocities cannot be eliminated, and a parameter-uniform finiteness proof in
 17 or more variables is beyond what the BKK/Puiseux method has ever achieved.
+
+## Addendum (2026-12-02): signed-in Hexagon search
+
+A signed-in search of hexagonmath.org (owner's account, read-only) returned 0 results for: Saari,
+Saari's conjecture, constant moment of inertia, relative equilibrium four-body, relative equilibria
+n-body, parallelogram four-body, rhomboidal four-body, homographic, Chenciner. The site has no
+full-text search even when signed in (title, abstract, identifier, contributor only), so signing in
+adds nothing over the public search; a mention only in a paper's body would still be missed.

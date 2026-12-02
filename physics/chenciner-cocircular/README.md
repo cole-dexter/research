@@ -23,3 +23,9 @@ a local uniqueness argument (interval Newton).
 **First numerics** (`numerics/`): no non-regular solution found for n = 4..20 by multi-start search;
 for n = 7 every sampled non-regular configuration has a certificate, with normalised margin at least
 0.05 on random configurations and about `0.075 x distance` near the regular heptagon.
+
+## Prior-work check on Hexagon (2026-12-02, signed-in search)
+
+No formal verification of 2610.00526 is deposited there (queries: Chenciner, Chenciner Lean,
+co-circular formalization, co-circular central configuration); the paper is still at v1. Titles and
+abstracts only; other venues not re-checked on this date.
