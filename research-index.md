@@ -118,27 +118,9 @@ Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed
 
 ## Work in progress
 
-### Four-copy distillability of the qutrit Werner state
-
-On an Alice two-plane with constant projection diagonal in the parity code the physical energy is at least $1/1728$ for every unit input, with unrestricted Bob. Exact calculations also classify the 129 largest Fourier supports with matched positivity at every rank for all diagonal phases. [Two-plane bound and verification](notes/werner-followup/flat-parity-planes.md) · [Fourier classification](notes/werner-followup/fourier-frames.md) · [Other parity results](notes/werner-followup/weight-four.md)
-
-Classifying every collective-factor zero gives an unrestricted rank-two neighborhood of the full normalized family. The general endpoint remains open. Lu’s all-copy qutrit result covers a distinct interval of swap expectations. [Proof and prior neighborhood theorems](notes/werner-followup/collective-factor-neighborhood.md) · [Primary-source priority review](notes/werner-followup/priority-review.md) · [Common-left flag countermodel](notes/werner-followup/common-flag.md) · [Filtered determinant obstruction](notes/werner-followup/determinant/filtered-cone.md)
-
-For $0\le t\le0.487$, the minimum over all normalized complex Schmidt-rank-at-most-two vectors is exactly $(1-2t)(1-t)^3$. The proof identifies all minimizers at positive parameters in this interval. A separate local result covers the endpoint within Frobenius distance 0.031 of a normalized product core. At the endpoint, positivity also holds on an open neighborhood of every plane supported on local qubits at any two of the four sites, with the other party unrestricted. [Plane-neighborhood theorem](notes/werner-followup/two-qubit-sites.md)
-
-On a support of two crossing charge lines, the normalized energy is at least $1/400$ whenever both residual support dimensions exceed one. Matched parity tests supported on distances zero and two also have nonnegative energy. The four-party determinant relaxation admits a fully PPT countermodel. [Five-charge theorem](notes/werner-followup/five-charges.md) · [Matched support theorem](notes/werner-followup/matched-near-support.md) · [Determinant and scope](notes/werner-followup/determinant/dyad-determinant.md)
-
-A negative physical rank-two test must occupy three collinear collective charges in every local Weyl frame. The minimum over arbitrary rank-at-most-two logical factors tensored with arbitrary residual dyads is zero. [Proof and attaining product](notes/werner-followup/collective-product.md) On the dual side a violation requires rank at least six and trace-norm distance at least $1/9$ from the collective Weyl average on each side. The sharp ratio over a fixed charge is $7/8$ in the neutral sector and $11/12$ in the eight others. [Physical theorem and certificates](notes/werner-followup/charge-support.md) · [Dual rank](notes/werner-followup/dual-low-rank.md) · [Weyl bounds](notes/werner-followup/weyl-dual.md) · [Globally invariant maximum](notes/werner-followup/singlet-dual.md)
-
-Positivity without an exact value is known through $t=0.49791143285$. The unrestricted sign at $t=1/2$ remains open. [Sharp minimum and verification](notes/werner-followup/sharp-curve.md) · [Endpoint neighborhood](notes/werner-followup/uniform-core-neighborhood.md) · [Mixed-party grouping](notes/werner-followup/distinguishing-sites.md) · [Flag filters and the rank-three bound](notes/werner-followup/local-flag.md) · [Other witness restrictions](notes/four-copy-werner.md)
-
 ### Support of four maximally entangled six-level systems
 
 The minimum product-basis support lies between 44 and 60. The lower bound follows from a restriction on the symbols of unsaturated entries in the three unitary rearrangements of a four-index tensor. The finite certificate checks the 216 residual ternary cases. [Technical note](notes/ame-six-support.md) · [Verifier](checks/ame-six-support.py) · [Original question](https://arxiv.org/abs/2610.16673)
-
-### Planar discrete Brunn–Minkowski inequality for triangulations
-
-Cole Dexter and GPT 6.2 Astra determined the sharp asymptotic minimum of the square-root triangulation increment for every fixed summand, at every sufficiently large companion size. The proof also identifies the shape approached by near-minimizers. The original finite inequality holds strictly for large companions whenever the fixed summand has rational rank at least three or omits a site of its rank-two lattice polygon. The finite inequality holds whenever either summand has exactly one occupied interior point, against an arbitrary companion. Other proofs cover all four-point summands, up to nine points on a hull boundary and configurations with restricted additive relations. The full finite conjecture remains open. Written proofs, Lean arithmetic and exact finite replays are identified individually in the technical notes. [One-interior theorem](notes/planar-triangulation/one-interior.md) · [Fixed-summand proof](notes/planar-triangulation/fixed-summand.md) · [Finite cases and project status](notes/arxiv-1812.04117.md) · [Lean sources](proofs/planar-triangulation/)
 
 ### Archived assignments and other open cases
 
