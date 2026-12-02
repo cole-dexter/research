@@ -1,0 +1,1437 @@
+                                                 On projective billiards with open subsets of triangular orbits
+                                                                                             Corentin Fierobe
+                                                                                            November 18, 2020
+arXiv:2005.02012v3 [math.DS] 17 Nov 2020
+
+
+
+
+                                                                                                   Abstract
+                                                     Ivrii’s Conjecture states that in every billiard in Euclidean space the set of periodic orbits has measure
+                                                 zero. It implies that for every k ≥ 2 there are no k-reflective billiards, i.e., billiards having an open set
+                                                 of k-periodic orbits. This conjecture is open in Euclidean spaces, with just few partial results. It is
+                                                 known that in the two-dimensional sphere there exist 3-reflective billiards (Yu.M.Baryshnikov). All the
+                                                 3-reflective spherical billiards were classified in a paper by V.Blumen, K.Kim, J.Nance, V.Zharnitsky:
+                                                 the boundary of each of them lies in three orthogonal big circles. In the present paper we study the
+                                                 analogue of Ivrii’s Conjecture for projective billiards introduced by S.Tabachnikov. In two dimensions
+                                                 there exists a 3-reflective projective billiard, the so-called right-spherical billiard, which is the projection
+                                                 of a spherical 3-reflective billiard. We show that the only 3-reflective planar projective billiard with
+                                                 piecewise smooth boundary is the above-mentioned right-spherical billiard. In higher dimensions, we
+                                                 prove the non-existence of 3-reflective projective billiards with piecewise smooth boundary, and also the
+                                                 non-existence of projective billiards with piecewise smooth boundary having a subset of triangular orbits
+                                                 of non-zero measure in the phase space.
+
+
+                                           Contents
+                                           1 Introduction                                                                                                            2
+
+                                           2 Projective law of reflection                                                                                            5
+
+                                           3 Proof of Theorem 1.15 when a, b, c are supported by lines                                                               6
+
+                                           4 Study of Birkhoff’s distribution                                                                                        9
+                                             4.1 Singular analytic distributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             9
+                                             4.2 Birkhoff’s distribution and the 3-reflective billiard problem . . . . . . . . . . . . . . . . . . .                10
+                                             4.3 Reduction of the space of orbits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             11
+                                             4.4 Integrability of Birkhoff’s distribution on M . . . . . . . . . . . . . . . . . . . . . . . . . . . .              13
+
+                                           5 Analytic case: proof of Theorem 1.15                                                                                   13
+                                             5.1 Existence of a particular 3-reflective local projective billiard . . . . . . . . . . . . . . . . . . .             14
+                                             5.2 The 3-reflective local projective billiard of Proposition 5.7 cannot exist . . . . . . . . . . . . .               17
+                                             5.3 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             19
+
+                                           6 Analytic case: proof of Theorem 1.16                                                                                   19
+
+                                           7 Smooth case: proof of Theorems 1.13 and 1.14                                                                           21
+                                             7.1 Lifts of submanifolds in the grassmanian bundle . . . . . . . . . . . . . . . . . . . . . . . . . .                21
+                                             7.2 Prolongation of Pfaffian systems and pointwise C r -approximation by analytic integral surfaces                    22
+                                             7.3 Birkhoff’s ditribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           23
+
+
+
+
+                                                                                                        1
+1     Introduction
+Ivrii’s conjecture states that for any billiard with smooth boundary in a Euclidean space, the set of periodic
+orbits has measure zero. To prove this conjecture, it is enough to show that for any k ∈ N, the set of periodic
+orbit of period k has measure 0 (and in particular, has empty interior). We say that a billiard is k-reflective,
+if its set of k-periodic orbits has non-empty interior. For planar billiards, this means the existence of a
+two-dimensional family of k-periodic orbits. The proof of the conjecture was made in the case of a billiard
+with a regular analytic convex boundary, see [21]. The conjecture is also true for 3-periodic orbits, and was
+proved in [1, 16, 17, 22, 24]. For 4-periodic orbits, it was proven in [9, 10] and a complete classification of
+4-reflective complex analytic billiards was presented in [8].
+    Ivrii’s conjecture was also studied in manifolds of constant curvature: it was proven to be true for k = 3
+in the hyperbolic plane H2 , see [4]; the case of the sphere S2 was apparently firstly studied in [3], as quoted in
+[4] but we were not able to find the correponding paper. The sphere is in fact an example of space were Ivrii’s
+conjecture is not true, see [4], which contains a classification of all the 3-reflective billiards on the sphere.
+                                                                          γ
+
+
+                                                        γ
+
+
+
+
+Figure 1: Left: A piece of curve γ endowed with a projective field of lines. Right: A convex closed curve γ
+endowed with a projective field of lines.
+
+    In this paper we study a generalization of billiards: the so-called projective billiards introduced in [18, 20].
+A projective billiard is a domain Ω ⊂ Rn with boundary endowed with a transverse line field L, called the
+projective field of lines (see Figure 1). The reflection in planar projective billiard with a boundary curve γ
+acts on lines according to the following reflection law. Given a point A ∈ γ, let L(A) denote the corresponding
+line of the field. Two lines ℓ and ℓ∗ through A are symmetric with respect to the pair (L(A), TA γ), if the
+four lines L(A), TA γ, ℓ, ℓ∗ (identified with the corresponding 1-subspaces in TA R2 ) form a harmonic tuple:
+their cross-ratio is equal to 1. See Section 2 for more details.
+    In higher dimensions the notion of symmetry with respect to L(A) is analogous. Namely, two lines
+ℓ, ℓ∗ ⊂ TA Rn are symmetric with respect to the pair (L(A), TA ∂Ω), if ℓ ,ℓ∗ , L(A) lie in the same 2-subspace
+Π ⊂ TA Rn and the four lines L(A), T (A) := Π ∩ TA ∂Ω, ℓ, ℓ∗ in Π ≃ R2 form a harmonic tuple.
+Remark 1.1. The above harmonicity condition is equivalent to the condition that there exists a linear iso-
+morphism H : TA R2 → R2 (respectively, Π → R2 ) sending L(A) and TA γ to orthogonal lines and ℓ, ℓ∗ to
+symmetric lines with respect to H(TA γ) (or equivalently, with respect to H(L(A))).
+    The definition of orbits for projective billiards is the same as in the usual billiard dynamic.
+Definition 1.2. A k-orbit in a convex projective billiard Ω with transversal line field L on ∂Ω is a sequence
+of vertices A1 , . . . , Ak ∈ ∂Ω such that for every j = 2, . . . , k − 1 one has Aj 6= Aj±1 , the lines Aj−1 Aj ,
+Aj Aj−1 are not tangent to ∂Ω at Aj and are symmetric with respect to the pair (L(Aj ), TAj ∂Ω). A k-orbit
+is periodic, if the above statements also hold for j = 1, k with A0 = Ak , Ak+1 = A1 . In the general case, when
+Ω is not necessarily convex, a k-orbit (k-periodic orbit) is defined as above with the additional condition that
+each edge Aj Aj+1 lies in Ω (except for its endpoints).
+Example 1.3. A billiard Ω ⊂ Rn in Euclidean space can be viewed as a projective billiard, with the boundary
+∂Ω being equipped with the normal line field. The reflection law and orbits in the Euclidean billiard and in
+the corresponding projective billiard are the same.
+    Furthermore, as described in [14], examples of projective billiards can be obtained from metrics which
+are projectively equivalent to the Euclidean one, meaning that their geodesics are straight lines. Indeed for
+a given metric g on Rn projectively equivalent to the Euclidean one and any hypersurface Γ ⊂ Rn one can
+define the field of g-orthogonal lines to Γ. The projective billiard thus constructed is equivalent to the billiard
+on Γ with the reflection acting on geodesics as the reflection in the metric g, (see [14], Example 7).
+
+
+                                                         2
+Example 1.4. Metrics of constant curvature on space forms are projectively equivalent to the Euclidean
+metric. Indeed each complete simply connected n-dimensional space Σ of non-zero constant curvature, i.e.,
+a space form (sphere or hyperbolic space) is realized as the unit sphere (half-pseudosphere of radius -1)
+in a Euclidean (respectively, Minkowski) space Rn+1 (after rescaling the metric by constant factor). The
+tautological projection Σ → RPn sends the geodesics to straight lines and thus, sends the metric on Σ to
+a metric projectively equivalent to the Euclidean one. Consider a billiard Ω ⊂ Σ with reflection acting on
+geodesics and defined by the metric on Σ. Its boundary equipped with the normal line field is projected to a
+projective billiard in RPn . The billiard orbits in Ω are projected to orbits of the latter projective billiard.
+Definition 1.5. A projective billiard is said to be k-reflective, if the set of its k-periodic orbits has a
+non-empty interior (meaning that it has a 2(n − 1)-dimensional family of k-periodic orbits, where n is the
+dimension of the ambient space.).
+    As was already mentioned above, the version of Ivrii’s conjecture for triangular orbits in billiards on
+2-sphere is false. The following example represents a 3-reflective spherical billiard given in [4] and describes
+its tautological projection, which is a 3-reflective projective planar billiard.
+Example 1.6. Cut the sphere into 8 equal parts by choosing 3 pairwise orthogonal great circles. Consider
+one of these parts, E, which is a geodesic triangle with all angles being right. It is a 3-reflective spherical
+billiard, and moreover, all its orbits are 3-periodic, as was shown in [3, 4]. Now let us equip the great
+circles containing its sides with normal line fields. Their tautological projections to RP2 form a triple of
+lines intersecting at three non-collinear points P , Q, R and equipped with the following fields of lines (i.e.,
+projective billiard structure).
+Definition 1.7. Consider three non-collinear points P , Q, R in the projective plane. For every point M in
+the line P Q let L(M ) ⊂ TM RP2 be the line M R through the opposite vertex R. The definition of line fields
+on the other lines QR, RP is analogous. Let us now choose an affine chart R2 containing P , R, Q. This yields
+a triangle P QR ⊂ R2 equipped with a projective billiard structure, which will be called the right-spherical
+billiard. In what follows the triple of lines P Q, QR, RP equipped with the above line fields will be also called
+the right-spherical billiard.
+Remark 1.8. All right-spherical billiards are projectively isomorphic by definition. The right-spherical billiard
+is 3-reflective, being the image of the above 3-reflective billiard on sphere under the tautological projection,
+which sends orbits to orbits.
+Remark 1.9. We will give another proof of 3-reflectivity of the right-spherical billiard, found by Simon Allais
+(Proposition 3.3). If the reader is interested, we give in [7] examples of 2n-reflective projective billiards
+constructed inside polygons.
+   Let Ω be a k-reflective projective billiard, and let A1 . . . Ak be its k-periodic orbit lying in the interior of
+the set of k-periodic orbits. This means that for every A′1 ∈ ∂Ω and A′2 ∈ ∂Ω close to A1 and A2 respectively
+the edge A′1 A′2 extends to a k-periodic orbit A′1 . . . A′k close to A1 . . . Ak . The latter statement depends only
+on germs of the boundary ∂Ω at A1 , . . . , Ak . This motivates the following definitions.
+   Consider the fiber bundle P(T Rn ) which can be seen as the set of pairs (A, L) where A is a point of Rn
+and L is a line through A, with its natural projection π : (A, L) 7→ A ∈ Rn .
+Definition 1.10. A line-framed planar curve is a regularly embedded connected curve α ⊂ P(T R2 ) with the
+following properties:
+    1) The projection π sends α diffeomorphically to a regularly embedded curve a ⊂ R2 , which will be
+identified with α and called the classical boundary of the curve α.
+    2) For every (A, L) ∈ α the line L is transversal to TA a.
+    A line-framed hypersurface is a regularly embedded connected (n − 1)-dimensional surface α ⊂ P(T Rn )
+satisfying the above properties 1) and 2), with a being a hypersurface.
+    A line-framed complex analytic planar curve (hypersurface) is a regularly embedded connected holomor-
+phic curve ((n − 1)-dimensional surface) in P(T C2 ) (in P(T Cn )) satisfying the above conditions 1) and 2).
+
+Definition 1.11 (A generalization of definitions 1.5, 5.3 in [8] for projective billiards). A local projective
+billiard is a collection of germs of k line-framed hypersurfaces α1 , . . . , αk ⊂ P(T Rn ); let aj denote their
+
+
+                                                         3
+                                                                    α3
+
+
+
+
+                                   α4
+
+
+
+
+                                  α1
+
+                                                               α2
+
+
+
+
+Figure 2: A local projective billiard B = (α1 , α2 , α3 , α4 ): each αi is in P(T CP2 ) and is projected on ai in
+CP2 .
+
+classical boundaries; see Figure 2. The billiard is called smooth (analytic), if so are αj . The notion of
+complex-analytic local projective billiard is the same, with αj being line-framed complex planar curves
+(hypersurfaces) in P(T Cn ). A k-periodic orbit of a local projective billiard is a k-tuple (A1 , L1 ) . . . (Ak , Lk ),
+(Aj , Lj ) ∈ αj , such that for every j = 1, . . . , k one has Aj 6= Aj±1 and the lines Aj−1 Aj , Aj Aj+1 are not
+tangent to aj at Aj and are symmetric with respect to the pair (Lj , TAj (aj )); here A0 = Ak , Ak+1 = A1 .
+A local projective billiard is called k-reflective, if the base points Aj of the classical boundaries aj form a
+k-periodic orbit and every pair (A′1 , A′2 ) ∈ α1 × α2 close to (A1 , A2 ) extends to a k-periodic orbit A′1 . . . A′k
+close to A1 . . . Ak . When previous definition is true only for pairs (A′1 , A′2 ) lying in a subset of α1 × α2 of
+positive Lebesgue measure, we say that the local projective billiard is k-pseudo-reflective.
+Example 1.12. Let Ω be a k-reflective projective billiard. Let A1 . . . Ak be its k-periodic orbit. Then the
+germs at Aj of its boundary equipped with the corresponding line fields form a k-reflective local projective
+billiard.
+     A version of Ivrii’s conjecture for projective billiards is to classify all the k-reflective local projective
+billiards. In the present paper we solve it for 3-reflective local (real and complex) analytic billiards in any
+dimension.
+Theorem 1.13. The local 3-reflective (real) C ∞ -smooth planar billiards are the (real) right-spherical billiards.
+Theorem 1.14. There are no 3-pseudo-reflective local C ∞ -smooth (real) projective billiards in Rd with d ≥ 3.
+   In the paper we will first prove their analytic versions, and extend them to the C ∞ -smooth case:
+Theorem 1.15. The local 3-reflective real (complex) analytic planar billiards are the real (complex) right-
+spherical billiards.
+Theorem 1.16. There are no 3-reflective local analytic real (complex) projective billiards in Rd (Cd ) with
+d ≥ 3.
+Remark 1.17. An important corollary of the existence of 3-reflective planar projective billiards is the existence
+of planar projective billiards which are not 3-reflective but whose set of triangular orbits has non-zero measure
+in the space of initial conditions. See Remark 7.19 for further details. This is not true in the class of classical
+billiards, see [4, 16, 17].
+Plan of the article. We first give precise definitions of the projective reflection law (Section 2). Then we
+prove Theorem 1.13 in the case when the classical boundaries of the projective billiard are supported by lines
+(Propositions 3.4 and 3.3 in Section 3).
+
+
+                                                           4
+    After that, we prove Theorem 1.15 in the following way: we suppose that we are given a 3-reflective
+local analytic projective billiard B = (α, β, γ) such that one of the classical boundaries, say the classical
+boundary a of α, is not a line. We study a certain analytic distribution, called Birkhoff’s distribution: it is
+constructed so that open sets of triangular orbits of 3-reflective projective billiards yield its two-dimensional
+integral surfaces (see Section 4). We use methods of analytic geometry (like Remmert’s proper mapping
+theorem) to prove that this distribution is of dimension 2 on the analytic closure M of the set of triangular
+orbits of B (Proposition 4.13); and this allows us to conclude that it is integrable on M (Corollary 4.14).
+Finally, we exhibit a particular integral surface of Birkhoff’s distribution (Subsection 5.1) corresponding to a
+certain projective billiard B0 = (α, β0 , γ0 ) where the classical boundary b0 of β0 intersects a certain tangent
+line L of a. But such projective billiard cannot be 3-reflective, as we show in Section 5.2, using asymptotic
+comparisons of complex angles (or azimuths) of orbits whose vertices converge to L.
+    Then we prove Theorem 1.16 in Section 6, using Theorem 1.15 and the fact that any triangular orbit has
+its vertices in the same plane.
+    Finally we extend Theorems 1.15 and 1.16 to Theorems 1.13 and 1.14 using the theorem of Cartan-
+Kuranishi-Rachevskii on prolongation of Pfaffian systems applied to spaces of jets of germ of surfaces, as
+described in Section 7. More precisely, we show that the r-jets of a germ of a smooth integral surface of a
+Pfaffian system can be approximated by r-jets of germs of analytic integral surfaces as close as possible, see
+Proposition 7.15. This together with Theorems 1.15 and 1.16 can be used to prove Theorems 1.13 and 1.14.
+
+
+2     Projective law of reflection
+We first recall some definitions about the cross-ratio of four lines in CP2 , we introduce harmonic quadruples
+of lines, and then give a formula for the projective symmetry of lines.
+Definition 2.1. Fix any set of coordinates on CP1 . Given three distinct points X2 , X3 , X4 of CP1 and a
+fourth point X1 , the cross-ratio (X1 , X2 ; X3 , X4 ) is defined to be the value h(X1 ) where h : CP1 → CP1 is
+the only projective transformation sending X2 to 1, X3 to 0 and X4 to ∞.
+Remark 2.2. The cross-ratio is a projective invariant in the sense that for any projective transformation
+f : CP1 → CP1 , it satisfies (f (X1 ), f (X2 ); f (X3 ), f (X4 )) = (X1 , X2 ; X3 , X4 ), and hence doesn’t depend on
+the initial choice of coordinates of CP1 .
+Definition 2.3. The cross-ratio of a quadruple of four distinct lines (ℓ1 , ℓ2 , ℓ3 , ℓ4 ) intersecting at a point O,
+is the cross-ratio of the quadruple formed by their intersection points X1 , X2 , X3 , X4 with a fifth line ℓ not
+containing O, taken in the same order :
+
+                                         (ℓ1 , ℓ2 ; ℓ3 , ℓ4 ) = (X1 , X2 ; X3 , X4 ).
+
+It does not depend on the choice of ℓ.
+We say that a quadruple (ℓ1 , ℓ2 , ℓ3 , ℓ4 ) of distinct lines is harmonic if its cross-ratio is −1 :
+
+                                                  (ℓ1 , ℓ2 ; ℓ3 , ℓ4 ) = −1.
+
+If now we fix a set of coordinates on the line ℓ of Definition 2.3 such that each intersection point Xi of ℓi
+with L can be identified with zi ∈ CP1 , then (ℓ1 , ℓ2 , ℓ3 , ℓ4 ) is harmonic if and only if
+                                                     (z1 + z2 )z3 − 2z1 z2
+                                              z4 =                         .                                     (1)
+                                                       2z3 − (z1 + z2 )
+
+Using Equation (1), we define the symmetry of lines at a point A ∈ CP2 :
+Definition 2.4. Let L, T be two distinct lines through A. Two lines (ℓ, ℓ′ ) are said to be symmetric with
+respect to (L, T ) if either ℓ = ℓ′ = T , or ℓ = ℓ′ = L, or (L, T, ℓ, ℓ′) is a harmonic quadruple of distinct lines.
+Remark 2.5. Note that the three conditions are coherent with Formula (1). It can also be easily shown that
+the cross-ratio (L, T, ℓ, ℓ′ ) is invariant by permutations of the lines L and T , or of the lines ℓ and ℓ′ or of the
+pairs (L, T ) and (ℓ, ℓ′ ).
+
+
+                                                              5
+                                       Y1
+                                                         Y2
+                                                                             Y3
+                                                                                            Y4
+                                                                                                 ℓ′
+                                               ℓ1             ℓ2        ℓ3             ℓ4
+
+                                                                        X3        X4
+                                                    X1         X2
+                                                                                                 ℓ
+
+
+
+
+                                                               O
+
+
+
+
+Figure 3: (ℓ1 , ℓ2 ; ℓ3 , ℓ4 ) = (X1 , X2 ; X3 , X4 ) = (Y1 , Y2 ; Y3 , Y4 ). The definition of the cross-ratio does not depend
+on the chosen line ℓ.
+
+    Finally let us introduce the azimuth of a line. We consider a set of coordinates on CP2 such that CP2
+can be seen as the disjoint union of C2 and a complex line, called infinity line and denoted by C∞ . A finite
+(respectively, an infinite) point of CP2 will be a point in C2 (respectively, in C∞ ).
+Definition 2.6. A complex line d of CP2 ditinct from the infinity line intersects C∞ at a unique point called
+the azimuth of d, and written az(d).
+    Now fix two lines L and T in CP2 , distinct from C∞ and intersecting at a finite point A. The set A∗ of
+all lines passing through A can be identified with CP1 , via the map
+                                                      d ∈ A∗ 7→ az(d).                                                     (2)
+Proposition 2.7. Via the identification (2), the symmetry of lines with respect to (L, T ) is the unique
+nontrivial complex conformal involution of A∗ , which has L and T as fixed points. It is of the form
+                                                              (ℓ + t)z − 2ℓt
+                                                    z 7→                                                                   (3)
+                                                               2z − (ℓ + t)
+where ℓ and t are the azimuths of L and T respectively.
+Remark 2.8. Notice that when ℓ = t, the map of Equation (3) is constant to ℓ. This shows that when both
+lines L and T are the same, the reflection law degenerates and we can say that any two lines (d, d′ ) are
+symmetric with respect to (L, L) if and only if d = L or d′ = L.
+
+
+3     Proof of Theorem 1.15 when a, b, c are supported by lines
+Let (α, β, γ) be a 3-reflective local projective billiard. Let a, b, c denote the classical boundaries of the curves
+α, β, γ.
+   In this section we prove Theorem 1.15 when a, b, c are supported by lines. Let us first define right-
+spherical billiards properly with the tools we introduced on projective billiards. Take a line ℓ ⊂ CP2 and a
+point P ∈/ ℓ. One can define a line-framed curve ω(ℓ, P ) ⊂ P(T CP2 ) (which is in fact algebraic) as the set of
+(A, L) where A is on ℓ and L is the line AP :
+                                       ω(ℓ, P ) = {(A, AP ) ∈ P(T CP2 ) | A ∈ ℓ}.
+
+Definition 3.1. We call any projective billiard B right-spherical if there are three points P , Q, R not on
+the same line, such that
+                                B = (ω(P Q, R), ω(QR, P ), ω(RP, Q)) ,
+see Figure 4. We can write B = B(P, Q, R).
+
+
+                                                                    6
+                                       R
+
+
+
+
+                                                                          Q
+
+
+
+
+                                                                 P
+
+
+                              Figure 4: The right-spherical billiard B(P, Q, R)
+
+
+Remark 3.2. As explained in the introduction, the name right-spherical billiard comes from the construction
+which let us understand billiards on S2 as projective billiards. The construction is the following : consider
+the projection
+                                            π : S2 ⊂ R3 → RP2 .
+It sends the geodesics of S2 (which are its great circles) onto the lines of RP2 . If b is a smooth curve in S2
+and M ∈ b, the transverse line at π(M ) ∈ π(b) is given by the projection of the orthogonal geodesics to TM b.
+Note then that when you project and then complexify the 3-reflective billiards on S2 given in [4], you get
+right-spherical billiards.
+Proposition 3.3. Any right-spherical billiard is 3-reflective.
+
+
+                                           Q
+
+
+                                                        L∗
+                                               LB
+                                                             C
+                                                                     L′
+                                           A
+
+
+
+
+                                                                     LA
+
+
+
+
+                                           P        B                         R
+
+
+
+Figure 5: The line AB is reflected into the lines L′ and L∗ in A and B respectively. Their intersection point
+is C, which in fact lies on QR by a simple computation.
+
+
+Proof. This proof was found by Simon Allais in a talk we had about harmonicity in a projective space. Let
+B = B(P, Q, R) be a right-spherical billiard. Let A ∈ P Q and B ∈ QR such that A 6= B.
+    Let C ∈ RP be such that AB, BC, QR, BP are harmonic lines. Define C ′ ∈ RP similarly: AB, AC ′′ ,
+P Q, AR are harmonic lines.
+    Let us first show that necessarily C = C ′ . Consider the line RP and let K be its point of intersection
+with AB. Let us consider harmonic quadruples of points on RP . By harmonicity of the previous defined
+lines passing through B, the quadruple of points (K, C, R, P ) is harmonic. Doing the same with the lines
+
+
+                                                             7
+passing through A, the quadruple of points (K, C ′ , R, P ) is harmonic. Hence C = C ′ since the projective
+transformation defining the cross-ratio is one to one.
+   Now let us prove that the lines BC, AC, P R, CQ through C are harmonic lines. Consider the line P Q:
+BC intersects it at a certain point denoted by T , AC at A, P R at P and CQ at Q. But the quadruple of
+points (T, A, P, P Q) is harmonic since there is a reflection law at B whose lines intersect P Q exactly in those
+points.
+Proposition 3.4. Suppose that B = (α, β, γ) is a 3-reflective complex-analytic local projective billiard such
+that its classical borders a, b, c are supported by pairwise distinct lines. Then B is right-spherical.
+
+
+                                          γ                        ℓc
+
+
+
+
+                                                                            β
+                                     ℓa
+
+
+
+
+                                                                                ℓb
+                                                       α
+
+
+
+
+Figure 6: The local projective billiard B = (α, β, γ) is such that a, b, c are supported by the lines ℓa , ℓb , ℓc
+respectively.
+
+
+Proof. Write ℓa , ℓb , ℓc the lines which respectively support a, b, c. First note that two lines among ℓa , ℓb , ℓc
+cannot be the same (otherwise 3-periodic orbits cannot exist). There are two cases to consider:
+    Case 1. The three lines ℓa , ℓb , ℓc intersect at the same point R.
+    Case 2. The three lines ℓa , ℓb , ℓc do not intersect at the same point.
+Case 1. We suppose that the three lines ℓa , ℓb , ℓc intersect at the same point R and we show a contradiction.
+Choose any mA = (A, LA ) on α such that LA 6= ℓa and A 6= R. The line LA intersects ℓc at a certain point
+RC 6= R and ℓb at a certain point RB 6= R. Fix mB = (B, LB ) in β and consider mC = (C, LC ) in γ such that
+(mA , mB , mC ) is a triangular orbit. Since the quadruple of lines through A, (ℓa , LA ; AC, AB), is harmonic,
+so is the quadruple of lines through B, (ℓb , BRC ; BC, AB) (since the intersection points of these lines with
+ℓc are the same in each quadruple). We deduce that LB = BRC . The same arguments can be applied for
+mC to show that LC = CRB . Thus the curves β and γ coincide with the curves {(B ′ , B ′ RC )|B ′ ∈ ℓb } and
+{(C ′ , C ′ RB )|C ′ ∈ ℓc } near their points (B, LB ) and (C, LC ) respectively. Similarly for m′A = (A′ , L′A ) in
+a neighborhood of mA , the line L′A should also intersect ℓb at RB and ℓc at RC (by the same arguments).
+Hence L′A = RB RC and A = A′ which is impossible, since A′ ∈ a was arbitrary.
+Case 2. Suppose that the three lines ℓa , ℓb , ℓc do not intersect at the same point. Choose any mA = (A, LA )
+in α such that A belongs neither to ℓb , nor to ℓc , and denote by R the intersection point of ℓb with ℓc . Let
+us show that LA = AR.
+    Suppose the contrary: LA 6= AR. First we extend the curves β and γ analytically. For any B ∈ ℓb , the
+line AB is reflected at point mA into a certain line intersecting ℓc at a point C(B). In particular, when
+B = R, C(B) 6= B otherwise LA would be the line AR. Hence B 6= C(B) for any B ∈ ℓb and the map
+B 7→ BC(B) is well-defined and analytic on ℓb (by Equation (3)). Therefore there is an analytic field of lines
+LB : ℓb → CP2∗ such that for any B ∈ ℓb , (ℓb , LB (B); AB, BC(B)) is a harmonic quadruple of lines through
+B (see Equation (3)), and β extends to the curve {(B, LB (B)) | B ∈ ℓb }. We can apply the same arguments
+to γ which extends to a curve {(C, LC (C) | C ∈ ℓc } where LC : ℓc → CP2∗ is an analytic field of lines. Notice
+that the constructed extensions do not depend on the choice of mA since they are analytic and they contain
+the initial line-framed curves β and γ respectively.
+
+
+                                                           8
+     Now take mB = (B, LB ) ∈ β such that B = R and consider C = C(B) and then mC = (C, LC (C)) in γ.
+As we noticed previously, C 6= R and BC = ℓc . Note that (mA , mB , mC ) is a triangular orbit by analyticity
+of the projective reflection law at B and C (by Equation 3). Therefore, the quadruple of lines through B,
+(ℓb , LB ; AR, ℓc ), is harmonic, and this is true for any mA in α which is impossible since the lines AR cannot
+be the same (this follows from the fact that ℓa doesn’t go through R).
+
+
+4     Study of Birkhoff’s distribution
+4.1    Singular analytic distributions
+We recall some definitions and properties of singular analytic distributions, which can be found in [8].
+Definition 4.1 ([8], Lemma 2.27). Let W be a complex manifold, Σ ⊂ W a nowhere dense closed subset,
+k ∈ {0, . . . , n} and D an analytic field of k-dimensional planes defined on W \ Σ. We say that D is a singular
+analytic distribution of dimension k and singular set Sing (D) = Σ if D extends analytically to no points in
+Σ and if for all x ∈ W , one can find holomorphic 1-forms α1 ,..., αp defined on a neighborhood U of x and
+such that for all y ∈ U \ Σ,
+                                                        \p
+                                                 D(y) =    ker αi (y).
+                                                      i=1
+
+Singular analytic distribution can be restricted on analytic subsets:
+Proposition 4.2 ([8], Definition 2.32). Let W be a complex manifold, M an irreducible analytic subset of
+W and D a singular analytic distibution on W with M * Sing (D). Then there exists an open dense subset
+  o
+Mreg of x ∈ Mreg for which
+                                         D|M (x) := D(x) ∩ Tx M
+has minimal dimension. We say that D|M is a singular analytic distribution on M of singular set Sing (D) :=
+      o
+M \ Mreg .
+Remark 4.3. When M is not irreducible anymore, we still can restrict D to M by looking at its restriction
+to each of the irreducible components of M .
+As in the smooth case, we can look for integral surfaces defined by the following
+Definition 4.4 ([8], Definition 2.34). Let D be a k-dimensional analytic distribution on an irreducible
+analytic subset M and ℓ ∈ {0, . . . , k}. An integral ℓ-surface of D is a submanifold S ⊂ M \ Sing (D) of
+dimension ℓ such that for all x ∈ S, we have the inclusion Tx S ⊂ D(x). The analytic distribution D is said
+to be integrable if each x ∈ M \ Sing (D) is contained in an integral k-surface. (In this case the k-dimensional
+integral surfaces form a holomorphic foliation of the manifold M \ Sing (D), by Frobenius theorem.)
+We can finally introduce the following lemma, which will be used in a key result (Corollary 4.14). We recall
+here that the analytic closure of a subset A of a complex manifold W , is the smallest analytic subset of W
+                                  an
+containing A. We denote it by A .
+Lemma 4.5 ([8], Lemma 2.38). Let D be a k-dimensional singular analytic distribution on an analytic subset
+                                                                                an
+N and S be a k-dimensional integral surface of D. Then the restriction of D to S is an integrable analytic
+distribution of dimension k.
+The proof is the same as in [8]:
+                     an
+Proof. Write M = S        . First, let us prove that D|M is k-dimensional. Consider the subset
+                                   A := {x ∈ M \ Sing (D|M ) | D(x) ⊂ Tx M }.
+It contains S \ Sing (D|M ), hence its closure, which is an analytic subset of M , contains S. By definition,
+  an
+A = M which implies that D|M is k-dimensional.
+    Now let us show that D|M is integrable. The argument is similar: define the subset B of those x ∈
+M \ Sing (D|M ) such that the Frobenius integrability condition is satisfied. B contains S \ Sing (D|M ) and its
+closure is an analytic subset of M containing S, hence it is the whole M . Thus Frobenius theorem can be
+applied on the manifold M \ Sing (D|M ), which implies the result.
+
+
+                                                        9
+4.2    Birkhoff’s distribution and the 3-reflective billiard problem
+Let us define Birkhoff’s distribution attached to a complex analytic line-framed curve α, and establish its
+link with the local projective billiard (Proposition 4.7). We define the space P as the fiber bundle
+
+                                            P = P(T CP2 ) × P(T CP2 )
+                                                            CP2
+
+that is the set of triples (A, L, T ) where A ∈ CP2 and L, T are lines in TA CP2 . Consider the space α × P 2
+of triples z = (mA , mB , mC ) where mA = (A, LA ) ∈ α, mB = (B, LB , TB ) ∈ P and mC = (C, LC , TC ) ∈ P
+these notations will be used all along the paper). We define also a certain number of projections:
+   • πB , πC : α × P 2 → CP2 such that πB (z) = B and πC (z) = C;
+   • πα : α × P 2 → α the projection onto α;
+   • πβ , πγ : α × P 2 → P(T CP2 ) such that πβ (z) = (B, LB ) and πγ (z) = (C, LC ).
+Phase space. In the space α × P 2 , we consider the subspace Mα0 of triangular billiard orbits having one
+reflection in α, that is the set of triples
+
+                                     z = [(A, LA ), (B, LB , TB ), (C, LC , TC )]
+
+where (A, LA ) ∈ CP2 , (B, LB , TB ) ∈ P and (C, LC , TC ) ∈ P with further properties that A, B, C do not lie
+on the same line, LB 6= TB , LC 6= TC , the lines AB and AC are symmetric with respect to (LA , TA ), the
+lines AB and BC are symmetric with respect to (LB , TB ), and the lines AC and CB are symmetric with
+respect to (LC , TC ). Take Mα to be the analytic closure of Mα0 . The set Mα is a smooth analytic subset of
+α × P 2 of dimension 6.
+Birkhoff’s distribution attached to α. We consider the distribution D on α × P 2 defined for all z by
+                                                  −1           −1
+                                         D(z) = dπB  (TB ) ∩ dπC  (TC ).
+
+Definition 4.6. We call Birkhoff’s distribution attached to α the restriction of D to the phase space Mα ,
+and still denote it by D.
+Proposition 4.7. Let z0 ∈ Mα0 such that one can find a germ of 2-dimensional integral analytic surface
+S of D containing z0 . Suppose that dπG has rank 1 on S for G ∈ {α, β, γ, B, C}. Then there exists a
+3-reflective complex-analytic local projective billiard defined by (α, πβ (U ), πγ (U )), with U a sufficiently small
+neighborhood of z0 in S.
+Remark 4.8. The link between billiards and Birkhoff’s distribution is not new and was introduced in [2]. See
+[2] Proposition 4.1 for a similar result in classical billiards.
+
+Proof. By the constant rank theorem, there is a neighborhood U of z0 in S such that b̂ := πB (U ) and
+ĉ := πC (U ) are immersed curves of CP2 , and such that πβ (U ) and πγ (U ) are immersed curves of P(T CP2 ).
+It follows from the assumptions that the restrictions π : πβ (U ) → b̂ and π : πγ (U ) → ĉ are biholomorphisms.
+Therefore, the inverse maps of these restrictions, denoted by β and γ respectively, are line-framed curves.
+     Now since S is an integral surface of D, for z = (A, LA , B, LB , TB , C, LC , TC ) ∈ U we have TB b̂ =
+dπB (Tz S) ⊂ TB and TC ĉ = dπC (Tz S) ⊂ TC . Yet these spaces have the same dimension 1, hence TB b̂ = TB
+and TC ĉ = TC . But since S ⊂ Mα0 , the lines passing through B, AB, BC, TB b and LB are harmonic,
+and the same is true for the lines at C and at A. Therefore any z ∈ U corresponds to a periodic orbit
+i(z) = ((A, LA ), (B, LB ), (C, LC )) of (α, β, γ).
+     The map πα,B,C : U → α × b̂ × ĉ verifying πα,B,C (z) = ((A, LA ), B, C) is an immersion, since there is a
+map s : α × b̂ × ĉ → α × P 2 verifying s ◦ πα,B,C (z) = z for any z ∈ U (biholomorphicity of the projections
+πβ (U ) → b̂ and πγ (U ) → ĉ). Hence πα,B,C (U ) is an immersed surface of α × b̂ × ĉ and projects into a
+non-empty open subset of I being either α × b̂, or b̂ × ĉ, or ĉ × α. This means that there is an open subset of
+initial conditions in I corresponding to periodic orbits. By Lemma 4.9 (stated below), one can suppose that
+I ⊂ α × b̂ and the proof is complete.
+
+
+                                                         10
+Lemma 4.9. Let (α1 , α2 , α3 ) be a local projective billiard; let aj denote their classical boundaries. Let
+(A1 , L1 ) ∈ α1 , (A2 , L2 ) ∈ α2 , (A3 , L3 ) ∈ α3 such that A1 , A2 , A3 are pairwise distinct, the line A1 A2 is
+transverse to a1 at A1 , the line A2 A3 is transverse to a3 at A3 and the reflection law holds at A2 . Then one
+can define a smooth map T in a neighborhood W ⊂ α1 ×α2 of ((A1 , L1 ), (A2 , L2 )), T : W ⊂ α1 ×α2 → α2 ×α3 ,
+such that T is of rank 2 and such that T ((A′1 , L′1 ), (A′2 , L′2 )) = ((A′2 , L′2 ), (A′3 , L′3 )) where A′3 is defined by the
+condition that the lines A′1 A′2 and A′2 A′3 are symmetric with respect to the pair (L′2 , TA′2 a2 ).
+Proof. T is well defined and smooth in a neighborhhod of ((A1 , L1 ), (A2 , L2 )) by the implicit functions
+theorem and by the transversality conditions. T is of rank 2 if and only if when A′2 = A2 is fixed, the map
+(A′1 , L′1 ) 7→ (A′3 , L′3 ) is of rank 1. And this is true by a computation using Formula 3 which we omit (it uses
+the transversality condition at A1 ).
+
+4.3     Reduction of the space of orbits
+Let B = (α, β, γ) be a 3-reflective complex-analytic local projective billiard, and suppose that a = π ◦ α
+is not supported by a line. We are interested in the problem of finding 2-dimensional integral surfaces of
+D in Mα (see Subsection 4.2 for precise definitions). In what follows we suppose that α is a line-framed
+complex analytic (regularly embedded connected) curve, say, bijectively parametrized by unit disk, such that
+TA a 6= LA for all (A, LA ) ∈ α (it is always possible by shrinking α).
+    By assumption we already have a 2-dimensional integral surface S of D in Mα given by the triangular
+orbits of the 3-reflective local projective billiard B. Consider
+                                                                   an
+                                                          M =S
+
+the analytic closure of S in Mα . In this subsection we want to prove that dim M ≤ 4.
+
+Construction of two analytic subsets containing M . Consider the open subset Ω1 of α × P defined by
+those
+                           (mA , mB ), mA = (A, LA ), mB = (B, LB , TB )
+for which B ∈/ LA ∪ TA a, and A ∈ / LB ∪ TB (in particular A 6= B). Then for each (mA , mB ) ∈ Ω1 , set
+AB ∗mA the line obtained by the symmetry of the line AB at A with respect to (LA , TA a), and AB ∗mB the
+line obtained by the symmetry of the line AB at A with respect to (LB , TB ). By construction of Ω1 , the
+lines AB ∗mA and AB ∗mB are distinct and intersect at a point C. This defines a map
+
+                                                       γ̂ : Ω1 → CP2
+
+which is analytic by the implicit function theorem. Then, for each (mA , mB ) ∈ Ω1 , the map γ̂(·, mB ) : α →
+CP2 is analytic and non constant (unless if at least a is a line through B). Define Γ(mA , mB ) to be the
+tangent line to the germ at γ̂(mA , mB ) of the analytic curve γ̂(·, mB ). The analytic map
+
+                                                     Γ : Ω1 → P(T CP2 )
+
+has the fortunate property that for all z = [mA , mB , (C, LC , TC )] ∈ S with (mA , mB ) ∈ Ω1 , we have
+TC = Γ(mA , mB ) by the 3-reflective property of the local projective billiard corresponding to S. Now, Γ
+extends analytically to Γ′ : Ω1 → P by setting Γ′ (mA , mB ) = (γ̂(mA , mB ), LC , Γ(mA , mB )) where LC is
+chosen so that AB ∗mA and AB ∗mB are symmetric with respect to (LC , Γ(mA , mB )) (see Equation (3)).
+Thus S is in the analytic set
+
+                               Mα,γ = {(mA , mB , mC ) ∈ Ω1 × P | Γ′ (mA , mB ) = mC }
+
+defined as the closure of the graph of Γ′ .
+     Now we can do the same constructions with mC = (C, LC , TC ) instead of mB , and define analogously
+Ω2 ⊂ α × P, β̂ : Ω2 → CP2 , B : Ω2 → P(T CP2 ), B ′ : Ω2 → P and Mα,β as the closure of the graph of
+B ′ : Ω2 → P. We have obviously :
+Proposition 4.10. M ⊂ Mα ∩ Mα,β ∩ Mα,γ .
+
+
+                                                              11
+   From this, we deduce :
+Proposition 4.11. The natural projection
+
+                         π : M → F = {(mA , B, C) | mA ∈ α, B ∈ CP2 , C ∈ AB ∗mA }
+
+where AB ∗mA is the line symmetric to AB with respect to (LA , TA a), has generically finite fibers. In more
+details, the image π(M ) is an analytic subset in F and there exists a dense subset U ⊂ π(M ) (a complement
+to a proper analytic subset) such that π −1 (y) is finite for every y ∈ U . Hence dim M ≤ 4.
+                                                               2
+Proof. Notice first that F is an analytic subset of α × CP2 of dimension 4 and π(M ) is an analytic subset
+of F . Consider the set U ⊂ F of (mA , B, C) ∈ F for which A, B, C do not lie on the same line, A ∈ a is
+regular, LA 6= TA a, B and C do not lie in LA ∪ TA a: by analyticity of these conditions, U is an open set
+which is the complement of a proper analytic subset in F .
+    Take (mA , B, C) ∈ U . The set π −1 (mA , B, C) is an analytic set of {mA } × P(TB CP2 )2 × P(TC CP2 )2
+(which can be identified with (CP1 )4 ) hence is algebraic by Chow’s theorem. Suppose π −1 (mA , B, C) isn’t
+finite. Then at least one of the projections of π −1 (mA , B, C) onto either LB , TB , LC or TC is infinite. We
+suppose that it is the projection onto TB , πTB : π −1 (mA , B, C) → CP1 (the cases of the other projections are
+treated similarly). By Remmert propper mapping an Chow’s theorems, its image is CP1 . Now take
+
+                              z1 = (mA , B, LB , TB , C, LC , TC ) ∈ π −1 (mA , B, C)
+
+such that TB 6= AB or BC. Since im πTB = CP1 , one can also find
+
+                              z2 = (mA , B, L′B , LB , C, L′C , TC′ ) ∈ π −1 (mA , B, C),
+
+that is such that TB has been replaced by the previous LB . Now L′B is such that the lines AB and BC
+are symmetric with respect to (L′B , LB ) and they are already symmetric with respect to (LB , TB ), hence
+L′B = TB (by Equation (3)).
+    By Proposition 4.10, (C, LC , TC ) = Γ′ (mA , B, LB , TB ) and (C, L′C , TC′ ) = Γ′ (mA , B, TB , LB ). But since
+the maps γ̂(·, (B, LB , TB )) and γ̂(·, (B, TB , LB )) are the same (because the symmetry of lines through B
+with respect to (LB , TB ) is the same as the symmetry of lines through B with respect to (TB , LB )), hence
+(C, LC , TC ) = (C, L′C , TC′ ).
+    The same argument works with (C, LC , TC ): one should have (B, LB , TB ) = B ′ (C, LC , TC ) and (B, TB , LB ) =
+B (C, L′C , TC′ ) = B ′ (C, LC , TC ). It follows that (B, LB , TB ) = (B, TB , LB ) hence that LB = TB . But this
+  ′
+
+contradicts the harmonicity of (AB, BC; TB , LB ) since the lines AB, BC, TB are pairwise distinct.
+    Therefore π −1 (mA , B, C) is finite as soon as (mA , B, C) ∈ U , which concludes the proof.
+   Now consider a point mA ∈ α, and denote by WmA the set of z = (mA , ∗, ∗) ∈ M . It is an algebraic set
+by Chow’s theorem.
+Lemma 4.12. If dim M ≥ 3, for a generic mA ∈ α we have either πB (WmA ) = CP2 or πC (WmA ) = CP2 .
+Proof. For a generic mA ∈ α, dim WmA ≥ 2, since dimM ≥ 3, and the map π of Proposition 4.11 restricts
+to a map with generically finite fibers on WmA
+
+                       π|WmA : WmA → FmA := {(mA , B, C) | B ∈ CP2 , C ∈ AB ∗mA }.
+
+Fix such a mA with further condition that A ∈   / b. Now πB (WmA ) is an algebraic set (Chow Theorem). It
+contains b, thus is of dimension at least one. Suppose it is of dimension 1. The map π|WmA has its image in
+the algebraic set
+                          GmA := {(mA , B, C) | B ∈ πB (WmA ), C ∈ AB ∗mA } ⊂ FmA
+of dimension 2. Thus, its restriction to at least one irreducible component W   cmA of the set WmA is an
+epimorphic map onto a two-dimensional irreducible component G    b mA of the set GmA . Hence πC (WcmA ) =
+     b
+πC (GmA ) contains all lines AB ∗mA                c
+                                     with B ∈ πB (WmA ). Since A ∈  / b, there is an uncountable number of
+distinct such lines (when B varies on b for example). Hence πC (WmA ) = CP2 .
+    We have proven that for a generic mA ∈ α, either πB (WmA ) = CP2 or πC (WmA ) = CP2 .
+
+
+                                                          12
+4.4     Integrability of Birkhoff’s distribution on M
+Consider the restriction of Birkhoff’s distribution D to M , which is a singular analytic distribution on M ,
+and denote it by DM . Let us compute its dimension.
+Proposition 4.13. The singular analytic distribution DM is 2-dimensional.
+Proof. We obviously have dim DM ≥ 2 since Tz S ⊂ DM (z) for z ∈ S, S being two dimensional. By
+Proposition 4.11, 2 ≤ dim M ≤ 4 and so is dim DM . Consider two cases : dim M = 3 and dim M = 4 (the
+case when dim M = 2 being obvious). In both cases, take a regular z = (mA , B, LB , TB , C, LC , TC ) ∈ M
+such that LB 6= TB , dim DM (z) is minimal, the points A,B,C are not on the same line, and B and C do not
+lie in LA ∪ TA a.
+     Case when dim M = 3. We just have to find one vector U ∈ Tz M which is not in DM (z). By Lemma
+4.12 we can suppose that mA is such that πB (WmA ) = CP2 . Consider then a path u :] − ε, ε[→ M with
+ε > 0, such that u(0) = z and πB ◦ u(t) is a path along the line AB with non-zero derivative at 0. Consider
+the vector U = u′ (0) ∈ Tz M . It has the property that dπB (U ) is a vector corresponding to the derivative of
+πB ◦ u(t) in 0 which is non zero and is directed along the line AB. Hence dπB (U ) ∈/ TB , otherwise TB = AB,
+LB 6= TB by assumption, and hence, C could not lie outside AB by the reflection law. We conclude that
+U∈  / DM (z).
+     Case when dim M = 4. Let us find two linearly independent vectors U, V ∈ Tz M such that DM (z)
+and the 2-plane spanned by (U, V ) have 0-dimensional intersection. We can suppose that mA is such that
+dim WmA = 3 (generic condition), πB (WmA ) = CP2 , and hence by Proposition 4.11 that the projection
+
+                        π|WmA : WmA → FmA := {(mA , B, C) | B ∈ CP2 , C ∈ AB ∗mA }
+
+is epimorphic (Remmert’s propper mapping theorem and since FmA is a connected smooth complex projective
+algebraic manifold). Hence we can define U ∈ Tz M from a path u :]−ε, ε[→ M with ε > 0, such that u(0) = z,
+πB ◦ u(t) is a path along the line AB with nonzero derivative in 0, and πC ◦ u(t) ≡ C is constant. We change
+the roles of B and C and do the same construction to get a certain V = v ′ (0) ∈ Tz M . Here v(t) is a path in
+M such that πB ◦ v(t) ≡ const and πC ◦ v(t) ∈ AB ∗mA . We then check that
+    • U and V are linearly independent since dπB (U ) 6= 0 and dπC (V ) 6= 0 while dπC (U ) = 0 and dπB (V ) = 0.
+    • If pU +qV ∈ DM (z) for p, q ∈ C, then dπB (pU +qV ) ∈ TB by the definition of DM . Yet dπB (pU +qV ) =
+      pdπB (U ). Thus p = 0 since otherwise AB = TB and we get a contradiction with the fact that A, B, C
+      do not lie on the same line. Similarly, we find that q = 0 by considering dπC (pU + qV ) = qdπC (V ).
+This concludes the proof.
+By Lemma 4.5, we have the
+Corollary 4.14. The singular analytic distribution DM is integrable.
+
+
+5     Analytic case: proof of Theorem 1.15
+Let B = (α, β, γ) be a 3-reflective complex-analytic local projective billiard, whose classical boundaries are
+denoted by a, b, c. As described in Subsection 4.3, we suppose that α is a line-framed complex analytic
+(regularly embedded connected) curve, say, bijectively parametrized by unit disk, such that TA a 6= LA for
+all (A, LA ) ∈ α. We say that a classical border g is supported by a line if im g is contained in a line of CP2 .
+In this section we prove the
+Proposition 5.1. The classical borders a, b, c are supported by lines.
+    Proposition 5.1 combined with Proposition 3.4 will conclude the proof of Theorem 1.15. To prove Propo-
+sition 5.1, we suppose that one of the classical borders, say a, is not supported by a line, and show that a
+contradiction arises: the first important result is Proposition 5.7 giving the existence of a particular 3-reflective
+local projective billiard having α in its boundary. The contradiction comes from asymptotic comparisons of
+compex angles (or azimuths defined in Section 2) proved in subsection 5.2. The following remark will be
+useful:
+
+
+                                                         13
+Remark 5.2. Let H : U → P(T CP2 ) be an analytic map of a connected Riemann surface U such that
+h := π ◦ H is non constant. Then dh(x) is of rank 1 for all x lying outside a discrete subset of U . A point
+p ∈ im h is said to be regular if there exists z ∈ h−1 (p) for which dh(z) 6= 0. By shrinking U around z
+if needed, one can suppose in this case that h and H are diffeomorphisms on their respective images, and
+therefore H(U ) is a complex-analytic line-framed curve and h(U ) is its classical boundary.
+   In this section, we will use the following classical statement, concerning duality of analytic curves (see [11]):
+Proposition 5.3. Suppose a is not supported by a line, and let P ∈ CP2 . Then P ∈ TA a for at most a
+countable number of A ∈ a.
+
+5.1    Existence of a particular 3-reflective local projective billiard
+The main result of this subsection is Proposition 5.7, which shows (under the assumption that a is not
+supported by a line) the existence of a particular 3-reflective local projective billiard having α in its boundary.
+We will prove then in next subsection that the existence of such billiard is impossible.
+    Given two analytic curves h1 : U1 → CP2 and h2 : U2 → CP2 defined on Riemann surfaces U1 , U2 and
+two points p1 ∈ im h1 , p2 ∈ im h2 , we say that the germs (h1 , p1 ) and (h2 , p2 ) coincide if p1 = p2 and there
+is an open subset V of CP2 containing the pi and for which im h1 ∩ V = im h2 ∩ V .
+Proposition 5.4. Let B = (α, β, γ) be a 3-reflective complex-analytic local projective billiard such that a is
+not supported by a line. Then there is a 3-reflective complex-analytic local projective billiard B ′ = (α, β ′ , γ ′ )
+with classical borders a, b′ , c′ , mA0 = (A0 , LA0 ) ∈ α and mB0 = (B0 , LB0 ) ∈ β ′ , such that at least one of the
+following cases holds :
+  1. A0 = B0 and the germs (a, A0 ) and (b′ , B0 ) coincide ;
+  2. the points A0 and B0 are distinct, and TA0 a intersects b′ transversally at B0 . See Figure 7.
+Furthermore, if F ⊂ a is a discrete subset, we can choose A0 ∈
+                                                             / F.
+
+
+                                                                       c′
+
+
+
+
+                             b′
+
+
+                                                TA0 a            A0
+                                  B0
+                                                               LA0
+                           LB0
+                                                    a
+
+
+
+
+Figure 7: The local projective billiard in the second case of Proposition 5.4: TA0 a intersects b′ transversally
+at B0 .
+
+
+Proof. Consider the open subset of M defined by
+
+                   M o = {z ∈ Mreg ∩ Mα0 | dπG (z) has rank 1 on DM (z), G = α, β, γ, B, C}
+
+where πβ , πγ : α × P 2 → P are the projections onto respectively the second and the third factor (in P).
+By definition, M o contains an open subset of the integral surface S. In what follows by S we denote the
+latter open subset and thus, consider that M o contains S. For mA ∈ πα (S), the set Wmo
+                                                                                        A
+                                                                                          := M o ∩ WmA is
+
+
+                                                         14
+                                            o
+an open subset of WmA such that WmA \ Wm      A
+                                                is an analytic subset of WmA , hence is algebraic by Chow’s
+                   o                                                                                 o
+theorem. Thus WmA is a non-empty Zariski open subset of WmA . By Chevalley’s theorem, πB (Wm           A
+                                                                                                         ) is a
+constructible subset, hence is a non-empty Zariski-open subset of πB (WmA ), which is itself either CP2 or an
+algebraic curve.
+Lemma 5.5. For mA ∈ α, we can choose m′A = (A′ , LA′ ) ∈ α arbitrarily close to mA , such that TA′ a ∩
+     o
+πB (Wm A
+         ) is nonempty.
+
+Proof. Fix mA ∈ α. By previous discussion, ZmA := πB (WmA ) \ πB (Wm      o
+                                                                            A
+                                                                              ) is a strict algebraic subset of CP2 .
+   If ZmA has dimension 0, it is finite. Hence, since a is not a line, the set Σ of m′A ∈ α such that TA′ a does
+not intersect ZmA is uncountable by Proposition 5.3. By Bezout’s theorem, for any mA′ in Σ, TA′ a intersects
+the algebraic subset πB (WmA ) of CP2 and the result is proved in this case.
+   If ZmA has dimension 1, πB (WmA ) is of dimension 2, hence it equals CP2 . Since a is not a line, for any
+neighborhood V of mA in α, ZmA cannot contain all of the TA′ a for mA′ ∈ V with A′ a regular point of a.
+                                                                                                              o
+Hence we can choose a mA′ ∈ α arbitrarily close to mA such that TA′ a * ZmA . Thus TA′ a ∩ πB (Wm               A
+                                                                                                                  ) is
+nonempty.
+     Fix an mA = (A, LA ) ∈ α. By Lemma 5.5 we can choose mA0 = (A0 , LA0 ) ∈ α arbitrarily close to mA ,
+                          o                                                   o
+such that TA0 a∩πB (Wm      A
+                              ) is non-empty. This means that there is a z ∈ Wm A
+                                                                                  such that B0 := πB (z) ∈ TA0 a.
+     By Corollary 4.14, there is a 2-dimensional integrable surface Sz through z. Now we can apply the same
+construction as in the proof of Proposition 4.7: shrinking Sz if necessary, b̂′ := πB (Sz ) and ĉ′ := πC (Sz )
+are immersed curves of CP2 , πβ (Sz ) and πγ (Sz ) are immersed curves of P(T CP2 ), on which the restrictions
+πB : πβ (Sz ) → b̂′ and πC : πγ (Sz ) → ĉ′ are biholomorphisms, LB 6= TB , LC 6= TC . Therefore, the inverse
+maps of these restrictions, denoted by β ′ and γ ′ respectively, are line-framed curves, and (α, β ′ , γ ′ ) is a 3-
+reflective complex-analytic local projective billiard (Proposition 4.7). The classical borders of β, b′ := π ◦ β ′
+is a curve in CP2 intersecting TA0 a (maybe tangentially) at B0 .
+     In the case when A0 = B0 but the germs (a, A0 ) and (b′ , B0 ) do not coincide, we can choose A′0 ∈ a \ b′
+sufficiently close to A0 such that TA′0 a intersect b′ transversally at a point B0′ close to B0 . By construction
+A′0 6= B0′ . In any case, we can also move A′0 a little so that A′0 ∈
+                                                                    / F and have the same situation. Rename A′0
+        ′
+and B0 by A0 and B0 to get the result.
+   We will investigate from now on what happens when mB ∈ β ′ is close to mB0 . We first can say that,
+under further conditions, the vertices will converge to a line. Thus we need the
+Definition 5.6. Let B0 = (α0 , β0 , γ0 ) be any local projective billiard. We say that B0 owns a flat orbit if
+there are mA ∈ α0 , mB = (B, LB ) ∈ β0 , mC = (C, LC ) ∈ γ0 and a line L such that A, B, C lie on L and
+there exists a sequence of usual triangular orbits (mA , mnB , mnC ) of B0 converging to (mA , mB , mC ), such that
+for all n (mA , mnB , mnC ) belongs to an open set of triangular orbits of B0 . The triple (mA , mB , mC ) is called
+a flat orbit of B0 on L.
+Proposition 5.7. Let B = (α, β, γ) be a 3-reflective complex-analytic local projective billiard such that a is
+not supported by a line. Then there is a 3-reflective complex-analytic local projective billiard B0 = (α, β0 , γ0 )
+such that B0 owns a flat orbit. The corresponding flat orbit (mA0 , mB0 , mC0 ) has the following properties
+(see Figure 8):
+    1) The points A0 = π(mA0 ), B0 = π(mB0 ), C0 = π(mC0 ) lies on TA0 a.
+    2) If two points among {A0 , B0 , C0 } coincide, then the corresponding classical borders coincide.
+    3) TA0 a intersect b0 or c0 transversally if A0 6= B0 or A0 6= C0 respectively.
+
+Proof. Let B ′ = (α, β ′ , γ ′ ), mA0 = (A0 , LA0 ), mB0 be respectively the local projective billiard and points
+from Proposition 5.4, verifying the further following conditions (which can be realized by choosing F in a
+convenient way): 1) if b′ is supported by a line ℓ, then A0 ∈   / ℓ; 2) the set of points mB = (B, LB ) ∈ β ′ for
+which the line LB passes through A0 is at most countable.
+    First let us construct γ0 in the following way: for any mB = (B, LB ) ∈ β ′ , denote by A0 B ∗mA0 the line
+reflected from A0 B at mA0 with respect to (LA0 , TA0 a), and by A0 B ∗mB the line reflected from A0 B at mB
+with respect to (LB , TB b′ ). Denote by K the (discrete) subset of β ′ corresponding to the points where the
+lines A0 B ∗mA and A0 B ∗mB are the same or are not well-defined. Consider the map γ̂ : β ′ \ K → CP2 , which
+
+
+                                                         15
+                                                              c0
+
+
+
+
+                     b0
+
+
+                                       TA0 a            A0                                       C0
+                          B0
+                                                      LA0                                  LC0
+                   LB0
+                                           a
+
+
+
+
+Figure 8: The local projective billiard of Proposition 5.7 with a flat orbit (mA0 , mB0 , mC0 ) on TA0 a. Here
+the three points A0 , B0 , C0 are pairwise distinct.
+
+
+associates to any mB = (B, LB ) ∈ β ′ the point C of intersection of the lines A0 B ∗mA and A0 B ∗mB : γ̂ is
+defined and analytic on β ′ \K. Note that γ̂ can be extended analytically to mB0 : by solving the corresponding
+equations of lines defining C, we find that, around mB0 , the coordinates of γ̂ are rational fractions in the
+coordinates of A0 B ∗mA and A0 B ∗mB .
+    Now γ̂ is non-constant by the initial choice of A0 (see conditions 1) and 2) imposed to A0 ): the line
+A0 B is not constant, so are A0 B ∗mA and A0 B ∗mB . If γ̂ were constant, it would be equal to A0 . But this
+would imply for all B ∈ B that A0 B ∗mB = A0 B, hence that A0 B = LB or TB b′ , contradicting the initial
+choice of A0 . Hence locally around each mB ∈       / K, γ̂ parametrises an analytic curve inside an open subset
+of CP2 and we can define T (mB ) to be its tangent line at γ̂(mB ). Hence we can contruct an analytic map
+Γ : β0 \ K → P(T CP2 ) by setting Γ(mB ) = (γ̂(mB ), LC (mB )) where LC (mB ) is the unique line through C
+such that the lines A0 B ∗mA , A0 B ∗mB , T (mB ) and LC (mB ) are harmonic (see Equation (3)). We set γ0 = Γ
+and β0 = β ′ which ends this first step.
+    Let us show that (α, β0 , γ0 ) is a 3-reflective local projective billiard. Indeed, B ′ = (α, β ′ , γ ′ ) is a 3-
+reflective billiard, hence there are open subsets U ⊂ α and V ⊂ β ′ verifying the following condition: for any
+(mA , mB ) ∈ U × V there is an mC ∈ γ ′ such that (mA , mB , mC ) is a 3-periodic projective billiard orbit.
+As before, we can construct an analytic map γ̂ ′ : α × β0 \ K ′ → CP2 , where K ′ is a proper analytic subset
+of α × β0 , by setting γ̂ ′ (mA , mB ) to be the intersection point of AB ∗mA and AB ∗mB (K ′ corresponds to
+the set of (mA , mB ) for which the lines AB ∗mA and AB ∗mB are the same or are not well-defined; note that
+(mA0 , mB0 ) ∈ K ′ ).
+    Now γ̂ ′ is of rank one on U × V , hence on α × β0 \ K ′ , by connectedness of α × β0 \ K ′ and by analyticity of
+the condition "being of rank at most one". As before, we can extend γ̂ ′ into an analytic map Γ′ : α×β0 \K ′ →
+P(T CP2 ), where Γ′ (mA , mB ) = (γ̂(mA , mB ), LC (mA , mB )) and LC (mA , mB ) is defined by the same rule as
+previously: it is the unique line through C such that the lines AB ∗mA , AB ∗mB , T (mA , mB ) and LC (mA , mB )
+are harmonic, with T (mA , mB ) being the tangent line at (mA , mB ) of the germ of curve locally parmetrized
+by γ̂ ′ . Again Γ′ is of rank one on U × V , hence on α × β0 \ K ′ . In particular, for any mB ∈ β0 for which
+(mA0 , mB ) ∈ / K ′ , there is an open subset U0 ×V0 ⊂ α×β0 containing (mA0 , mB ) such that Γ′ (U0 ×V0 ) ⊂ im γ0 .
+Hence (α, β0 , γ0 ) is a 3-reflective local projective billiard.
+    Finally, and by construction, when mB → mB0 , mC := Γ(mB ) is such that (mA0 , mB , mC ) is a triangular
+billiard orbit on (α, β0 , γ0 ) accumulating on TA0 a (since A0 B goes to TA0 a by definition, and thus also
+A0 C = A0 B ∗mA ), and belonging to the interior of the set of triangular orbits by previous paragraph. Write
+mC0 = limmB →mB0 Γ(mB ), b0 = π(β0 ) and c0 = π(γ0 ). If A0 = C0 and the germs (c0 , C0 ) and (a, A0 ) do not
+coincide, one can move mA0 a little so that A0 ∈      / c0 and get the same conclusions with A0 6= C0 . The same
+operation can be used to suppose that if B0 = C0 , the germs (c0 , C0 ) and (b0 , B0 ) coincide.
+
+
+
+
+                                                         16
+5.2    The 3-reflective local projective billiard of Proposition 5.7 cannot exist
+Let B = (α, β, γ) be a 3-reflective complex-analytic projective billiard such that a is not supported by a
+line. Let B0 = (α, β0 , γ0 ), mA0 , mB0 , mC0 be respectively the 3-reflective local projective billiard and points
+from Proposition 5.7. Let a, b0 , c0 be the classical borders of α, β0 , γ0 respectively. We want to show that B0
+cannot exist.
+    To prove that, let us choose an affine chart C2 ⊂ CP2 containing the points A0 , B0 , C0 . Let us choose
+affine coordinates there so that
+
+                            az(TA0 a) = 0       and          ∞∈
+                                                              / {az(TB0 b0 ), az(TC0 c0 ), az(LA0 )}.
+
+We will write until the end of this section
+
+                                     z = az(A0 B),         z ∗ = az(BC),         z ′ = az(A0 C)
+
+for any orbit (mA0 , mB , mC ) on B0 (see Figure 9, and section 2 for further details on azimuths). To be more
+precise, we will show the:
+Proposition 5.8. When mB → mB0 , the following asymptotic equivalences are satisfied:
+
+                                  z ′ ∼ (−z),       z ∗ ∼ (2Ib − 1)z,            z ∗ ∼ (2Ic − 1)z ′
+
+where Ib (respectively, Ic ) is the intersection index of b (respectively c) with the tangent line TA0 a at B0
+(respectively C0 ).
+From Proposition 5.8, we deduce that 2Ic − 1 = −(2Ib − 1) which is impossible since 2Ib − 1 and 2Ic − 1 are
+strictly positive integers. Hence B0 cannot exist.
+    We will prove the three equivalences of Proposition 5.8 in what follows, separated in three propositions
+(Propositions 5.9, 5.10 and 5.12).
+
+                                                                       c0
+
+
+
+                                                                                           C
+                                                                                                  LC
+
+
+                 b0
+                                                                            z′
+                                                      z∗
+
+             B
+                                       z
+             LB                                                                                         C0
+
+                       B0             TA0 a                      A0
+                                                           LA0
+
+                                                a
+
+
+
+
+                      Figure 9: The local projective billiard B0 with an orbit (mA0 , mB , mC ).
+
+
+Proposition 5.9 (z ′ ∼ (−z)). When mB = (B, LB ) ∈ β ′ goes to mB0 , we have
+
+                                                             z ′ ∼ (−z).
+
+Proof. Equation (3) of Proposition 2.7 implies that
+
+                                                             (ℓ + t)z − 2ℓt
+                                                      z′ =
+                                                              2z − (ℓ + t)
+
+
+                                                                  17
+where t = az(TA0 a), ℓ = az(LA0 ). By choice of coordinates, when mB → mB0 ,
+
+                                                    ℓz     ℓz
+                                           z′ =          ∼    = −z.
+                                                  2z − ℓ   −ℓ
+
+
+Proposition 5.10. Suppose a is not supported by a line. If A0 = B0 then when mB = (B, LB ) ∈ β ′ goes to
+mB0 , we have
+                                           z ∗ → (2I − 1)z
+where I ≥ 2 is the index of intersection of a with the tangent line TA0 a at A0 .
+Proof. Suppose A0 = B0 : in this case (b0 , B0 ) = (a, A0 ) by Proposition 5.7. Take an orbit of the form
+(mA0 , mB , mC ) with mB and mC close to mB0 and mC0 . Write t = az(TB b0 ), ℓ = az(LB ). Equation (3) of
+Proposition 2.7 implies that
+                                         z∗      (ℓ + t)z − 2ℓt
+                                             =                   .
+                                          z      z(2z − (ℓ + t))
+Now, when mB → mB0 , since a and b0 are the same in a neighborhood of B0 , we can compute that t ∼ Iz.
+Thus
+                                     z∗    (1 − 2I)ℓz
+                                         ∼            = 2I − 1.
+                                      z       −ℓz
+
+
+Lemma 5.11. Suppose a is not supported by a line. If B0 = C0 , then the germs (a, A0 ), (b0 , B0 ), (c0 , C0 )
+coincide.
+Proof. Suppose that the three germs do not coincide and that B0 = C0 : in this case (c0 , C0 ) = (b0 , B0 )
+but A0 6= B0 with TA0 a intersecting b0 transversally at B0 by Proposition 5.7. Take an orbit of the form
+(mA0 , mB , mC ) with mB and mC close to mB0 and mC0 . Then, write t = az(TB b0 ) and ℓ = az(LB ). Equation
+(3) of Proposition 2.7 implies that
+                                               (z + z ∗ )t − 2zz ∗
+                                           ℓ=
+                                                 2t − (z + z ∗ )
+(indeed, LB and TB b0 are symmetric with respect to (A0 B, BC) by symmetry of the cross-ratio as noted in
+Remark 2.5). Now, when mB → mB0 , we have
+
+                                              z → 0,        t → t0
+
+where t0 := az(TB0 b0 ) ∈
+                        / {0, ∞} by transversality of b0 with TA0 a at B0 and by choice of coordinates. But
+we also have
+                                                   z ∗ → t0
+because BC → TB0 b0 since B,C are distinct points (by definition of an orbit) of the same irreducible germ
+of curve b0 = c0 converging to the same point B0 = C0 . Hence, when mB → mB0 ,
+
+                                                       t20
+                                                  L→       = t0
+                                                       t0
+which means that LB0 = TB0 b0 . But this is not the case by Proposition 5.7, contradiction.
+Proposition 5.12. Suppose a is not supported by a line and B0 6= A0 . Then when mB = (B, LB ) ∈ β goes
+to mB0 , we have
+                                               z∗ ∼ z
+which allows to extend the formula of Proposition 5.10 by setting I = 1 in this case (transverse intersection).
+Proof. First, let us prove the following lemma, which gives the form of the projective field of lines locally
+around mB0 :
+
+
+                                                       18
+Lemma 5.13. Suppose a is not supported by a line and B0 6= A0 . Then for mB = (B, LB ) ∈ β0 close to
+mB0 , there is a mA = (A, LA ) ∈ α close to mA0 for which LB is tangent to a at A.
+Proof. Proposition 5.7 implies that TA0 a intersects b0 transversally at B0 . By the implicit function theorem,
+there is an analytic map which associates to any mA = (A, LA ) close to mA0 a point mB = (B, LB ) close
+to mB0 such that B lies on TA a. Since a is not a line, this map is not constant, hence is open and thus
+parametrizes (maybe non-bijectively) the germ of β0 at mB0 . Then we can choose mA1 in the neighborhood
+of mA0 , and denote mB1 = (B1 , LB1 ) the corresponding point on β0 obtained via the above parametrization.
+    We can suppose that b0 is regular at B1 , that TA1 a is transverse to b0 at B1 and that B1 ∈    / c0 (possible
+by Lemma 5.11). Let mB = (B, LB ) ∈ β0 be a point converging to mB1 . The line A1 B converges to TA1 a
+and by the reflection law at mA1 we get that the line A1 C also converges to TA1 a, hence the limit C1 of C
+lies on TA1 a. We also have that C1 6= B1 (Lemma 5.11). Hence C1 B1 = TA1 a = A1 B1 : TA1 a is invariant by
+the reflection law in B1 with respect to (LB1 , TB1 b0 ). Since it is transverse to b0 , we have TA1 a = LB1 , and
+this concludes the proof for mB = (B, LB ) ∈ β0 close to mB0 .
+    As in Lemma 5.13, when mB is close to mB0 , LB is tangent to a at a point A corresponding to a mA
+close to mA0 : when mB converges to mB0 , mA converges to mA0 . Write t = az(TB b0 ), ℓ = az(LB ). We have
+by Formula (3) of Proposition 2.7,
+                                               (ℓ + t)z − 2ℓt
+                                          z∗ =                .                                        (4)
+                                                2z − (ℓ + t)
+Now in this configuration, we easily compute using Lemma 5.13 that, when mB → mB0 ,
+
+                                                     ℓ ∼ z.
+
+Here besides Lemma 5.11, we essentially use the inequality B0 6= A0 . This allows to use the following
+argument. As B tends to B0 , the lines LB and LB0 = TA0 a intersect at a point converging to A0 , while B
+remains distant from A0 . This implies the required asymptotic equivalence of azimuths.
+   But we have also t → t0 where t0 = az(TB0 b0 ) ∈
+                                                  / {0, ∞} (by the transversality condition of the intersection
+with TA0 a). Hence, Equation (4) implies, when mB → mB0 , that
+
+                                       z∗   (ℓ + t)z − 2tℓ    −t0 z
+                                          =                 ∼       = 1.
+                                       z    z(2z − (ℓ + t))   −t0 z
+
+
+
+Proof of Proposition 5.8. The first asymptotic equivalence, z ∼ −z ′ , comes from Proposition 5.9. The second
+one comes from Proposition 5.10, when I ≥ 2, and from Proposition 5.12, when I = 1. Finally the third one
+can be deduced from the second one by interchanging mB and mC .
+
+5.3    Conclusion
+Let B = (α, β, γ) be a 3-reflective complex-analytic local projective billiard, whose classical borders are a, b,
+c. Supppose a is not supported by a line. Let B0 = (α, β0 , γ0 ) be the 3-reflective local projective billiard of
+Proposition 5.7, and a, b0 , c0 be the classical borders of α, β0 , γ0 respectively.
+    Now by Proposition 5.8, we deduce that 2Ic − 1 = −(2Ib − 1) which is impossible since 2Ib − 1 and 2Ic − 1
+are strictly positive integers. Hence B0 cannot exist, contradiction: a is supported by a line. By symmetry
+of previous argument, a, b, an c are supported by lines, which proves Proposition 5.1.
+    Finally, by Proposition 3.4, B is a right-spherical billiard as defined in Definition 3.1. Hence Theorem
+1.15 is proved.
+
+
+6     Analytic case: proof of Theorem 1.16
+In this section, we want to prove Theorem 1.16 using Theorem 1.15. Fix d ≥ 3 to be the dimension in which
+the problem takes place. We will need this auxiliary lemma:
+
+
+
+                                                       19
+Lemma 6.1. Let W ⊂ Cd be an analytic hypersurface, p ∈ W and U a non-empty open subset of P(Tp W ).
+Suppose that for any P(v) ∈ U , W contains the points p + tv for all t sufficiently close to 0 (dependenlty on
+v). Then W is an hyperplane.
+Proof. We can suppose that p = 0, Tp W = zd = 0 and W is locally the graph of an analytic map f : V → C
+where V ⊂ Cd−1 is an open subset containing 0. Let v ∈ Cd−1 be a non-zero vector such that P(v) ∈ U . By
+assumption, for t close to 0 we have gv (t) := f (tv) = 0. Since gv is analytic, it is 0 everywhere where it is
+defined. Yet the set {tv | t ∈ R, P(v) ∈ U } contains a non-empty open subset of V , on which f should vanish.
+By analyticity f = 0 and W is the hyperplane defined by the equation zd = 0.
+Proof of Theorem 1.16. Suppose by contradiction that there is a 3-reflective complex-analytic local projective
+billiard B = (α, β, γ) in P(T Cd ). Let a = π(α), b = π(β) and c = π(γ). Let U × V ⊂ α × β be an open
+subset for which all (mA , mB ) ∈ U × V can be completed in 3-periodic orbits of B. Let us state the following
+lemma, which isn’t worth of a proof:
+Lemma 6.2. Let (mA , mB , mC ) be a 3-periodic orbit of B where mA = (A, LA ), mB = (B, LB ), mC =
+(C, LC ). Then all lines AB, BC, CA, LA , LB , LC belong to the plane ABC, which is transverse to a, b, c
+at A, B, C respectively.
+   First let us show the
+Lemma 6.3. The hypersurfaces a and b are supported by hyperplanes.
+Proof. By symmetry, let us just show that a is supported by a hyperplane. Fix mA ∈ U . For mB ∈ V ,
+consider the plane PmB containing the triangular orbit starting by (mA , mB ), as in Lemma 6.2. Consider
+amB , bmB , cmB to be the intersections of PmB respectively with a, b, c: by transversality, and shrinking them
+if needed, we can suppose that they are immersed curves of PmB .
+    Now let αmB = π −1 (amB ) ∩ α. Since α and a have the same dimension, π|α : α → a is a diffeomorphism,
+and thus αmB is an immersed curve. Define βmB and γmB similarly. Let us show that (αmB , βmB , γmB ) is a
+planar 3-reflective projective billiard. Consider the open subsets U ′ = U ∩ αmB of αmB and V ′ = V ∩ βmB
+of βmB . Any m′B ∈ V ′ is such that (mA , m′B ) can be completed in an orbit (mA , m′B , m′C ) of B and by
+Lemma 6.2, AB ′ C ′ defines a plane containing LA and AB ′ , which are intersecting lines inside PmB . Hence
+AB ′ C ′ = PmB and thus βmB is an analytic curve such that for all m′B = (B ′ , L′B ) ∈ V ′ , B ′ and L′B are in
+PmB . The same argument work for αmB ; hence also for γmB by completing any (m′A , m′B ) ∈ U ′ × V ′ into a
+3-periodic orbit. Finally we showed that (αmB , βmB , γmB ) is a 3-reflective projective billiard inside PmB .
+    In particular, by Theorem 1.15, amB is supported by a line, ℓmB . Now ℓmB is included in TA a (since the
+tangent space of amB is included in the tangent space of a) and in PmB . This result is true for any mB ∈ V ,
+implying the same result for lines in a neighborhood of ℓmB in TA a: hence by Lemma 6.1, a is supported by
+an hyperplane, which concludes the proof.
+   Let â be the hyperplane supporting a and b̂ be the hyperplane supporting b.
+Lemma 6.4. There is a point B0 ∈ b̂ such that for all mA = (A, LA ) ∈ α the line LA goes through B0 .
+Similarly, there is a point A0 ∈ â such that for all mB = (B, LB ) ∈ β the line LB goes through A0 .
+Proof. Let us show the existence of B0 , the existence of A0 being analogous. Fix mA = (A, LA ) ∈ U , and
+consider the point B0 ∈ b̂ of intersection of LA with b̂. For mB ∈ V , consider the plane PmB containing the
+triangular orbit starting by (mA , mB ), as in Lemma 6.2: define amB , bmB , cmB , αmB , βmB , γmB , U ′ , V ′ as
+in the proof of Lemma 6.3. One has B0 ∈ bmB ⊂ Pmb , by Lemma 6.2.
+    We recall that (αmB , βmB , γmB ) is a planar 3-reflective projective billiard. By Theorem 1.15 it is a right-
+spherical billiard, hence each m′A = (A′ , L′A ) ∈ U ′ is such that L′A and LA intersect bmB at the same point.
+By construction, this should be the point B0 = LA ∩ bmB . Therefore, any m′A = (A′ , L′A ) ∈ U ′ is such
+that L′A passes through B0 . Hence by analyticity, if ℓmB is the line of intersection of PmB with a, every
+m′A = (A′ , L′A ) ∈ α ∩ π −1 (ℓmB ) is such that L′A passes through B0 .
+    Now the union of all ℓmB for mB ∈ V contains a non-empty open subset Ω of a, which by construction has
+the following property: all m′A = (A′ , L′A ) ∈ α ∩ π −1 (W ) is such that L′A passes through B0 . By analyticity,
+all m′A = (A′ , L′A ) ∈ α is such that L′A passes through B0 , and the proof is complete.
+
+
+
+                                                       20
+   Now we can finish the proof of Theorem 1.16. Indeed, any z = (mA , mB ) ∈ U × V , can be completed in
+an orbit, which lies in a plane Pz . This plane Pz contains LA and LB (Lemma 6.2), hence goes through A0
+and B0 . If A0 6= B0 , Pz = AA0 B0 , but this is impossible since in this case Pz doesn’t depend on mB , which
+can be chosen such that B ∈  / AA0 B0 . Hence A0 = B0 and A0 ∈ â, implying that all mA = (A, LA ) ∈ U are
+such that LA ⊂ TA a. This contradicts the definition of α, and the theorem is proved.
+
+
+7     Smooth case: proof of Theorems 1.13 and 1.14
+We want to prove Theorem 1.13 and Theorem 1.14 by extending Theorem 1.15 and Theorem 1.16 from the
+analytic to the smooth case.
+
+7.1     Lifts of submanifolds in the grassmanian bundle
+Let M be a smooth manifold. Let r, k ∈ N. Consider the canonical projection π : Grk (T M ) → M on the
+grassmanian bundle.
+Definition 7.1. Let S ⊂ M be a C r -smooth injectively immersed submanifold of M of dimension k. The
+first lift of S is the injectively immersed C r−1 -submanifold S (1) ⊂ Grk (T M ), transverse to π, defined by
+
+                                                  S (1) = {(x, Tx S) | x ∈ S}.
+
+Remark 7.2. If S is parametrized by a C r+1 -smooth injective immersion f : U ⊂ Rk → S, then S (1)
+is parametrized by the C r -smooth injective immersion f (1) : U ⊂ Rk → S (1) defined for all x ∈ U by
+f (1) (x) = (f (x), im df (x)), and called first lift of f .
+   In what follows, denote by J r (X, Y ) the space of r-jets of C r -smooth maps from a given manifold X to
+another one Y , together with its usual topology.
+Lemma 7.3. Let f, g : U ⊂ Rk → Rd be C r+1 -smooth injective immersions, and let 0 ∈ U . Then for
+any neighborhood V0 ⊂ J r+1 (Rk , Rd ) containing the (r + 1)-jet of f at 0, there is a neighborhood V1 ⊂
+J r (Rk , Grk (Rd )) depending only on f , containing the r-jet of f (1) at 0, and verifying the following property:
+if the r-jet of g (1) at 0 is in V1 , then there is a smooth diffeomorphism ϕ : W ⊂ Rk → W ′ ⊂ U , where
+0 ∈ W ′ = ϕ(W ) for which the (r + 1)-jet of g ◦ ϕ at ϕ−1 (0) is in V0 .
+Remark 7.4. Therefore in terms of jets, the pointwise C r -convergence of first lifts implies the pointwise
+C r+1 -convergence of the inital maps modulo reparametrization by diffeomorphisms.
+Proof. It is sufficient to prove Lemma 7.3 when we replace f and g by ψ ◦ f ◦ ψ ′ and by ψ ◦ g ◦ ψ ′ for any
+diffeomorphisms ψ : Rd → Rd and ψ ′ : W ⊂ Rk → W ′ ⊂ U , where 0 ∈ W ′ = ψ ′ (W ). Therefore we can
+suppose that f is of the form f : x ∈ U 7→ (x, f0 (x)), where f0 : U → Rd−k is C r+1 -smooth.
+     Now since π ◦ g (1) = g, we can choose a first neighborhood V1 of f (1) such that if the r-jet of g (1) at 0 is in
+V1 , then one can find a C ∞ -smooth diffeomorphism ϕ : W ⊂ Rk → W ′ ⊂ U , sending 0 on 0, such that g ◦ ϕ
+is of the form x ∈ W 7→ (x, g0 (x)), where g0 : W → Rd−k is C r+1 -smooth. Notice that im d(g ◦ φ) = im dg,
+hence im dg is generated by the vectors B = (ei , ∂i g0 ), i = 1 . . . k, where e1 , . . . , ed is the canonical basis of
+Rd and ∂i is the i-th partial derivative. Similarly im df is generated by the vectors (ei , ∂i f0 ), i = 1 . . . k.
+     Now B defines a set of coordinates in Grk (Rd ) for which the coordinates of im df are the coordinates
+of (∂1 f0 , . . . , ∂k f0 ) in (ed−k , . . . , ed ), and the coordinates of im dg are the coordinates of (∂1 g0 , . . . , ∂k g0 ) in
+(ed−k , . . . , ed ). Therefore, saying that the r-jet of im dg at 0 is close to the r-jet of im df at 0 means that the
+same holds for the r-jets at 0 of the partial derivatives (∂1 g0 , . . . , ∂k g0 ) and (∂1 f0 , . . . , ∂k f0 ). And with the
+additionnal assumption that g(0) is close to f (0), this means that the (r + 1)-jets of f and g ◦ ϕ at 0 are
+close.
+Definition 7.5. Define G(M, k, r) to be the set of all germs of k-dimensional C r -smooth submanifolds of M .
+For any open subset Ω ⊂ J r (Rk , M ) of r-jets of mappings Rk → M , we define the subset G(Ω) ⊂ G(M, k, r) to
+be the set of germs (S, p) of C r -smooth submanifolds for which one can find an injective immersion f : Rk → S
+with f (0) = p and the r-jet of f at 0 being in Ω.
+    The topology generated by all G(Ω) will be called Whitney C r -topology on G(M, k, r).
+
+
+                                                                21
+Remark 7.6. The Whitney C r -topology on G(M, k, r) is not Hausdorff: if two germs (S, p) and (S ′ , p) of
+C r -smooth submanifolds have the same r-jets, then any neighborhood of (S, p) contains (S ′ , p).
+   We deduce the following proposition from Lemma 7.3.
+Proposition 7.7. Let S, S ′ ⊂ M be two k-dimensional C r+1 -smooth submanifolds and (p, p′ ) ∈ S × S ′ . Then
+for any open subset V0 ⊂ G(M, k, r + 1) containing         (S, p), there is an open subset V1 ⊂ G(Grk (T M ), k, r)
+depending only on S and containing S (1) , (p, Tp S) such that
+                                                         
+                                  S ′(1) , (p′ , Tp′ S ′ ) ∈ V1 ⇒ (S ′ , p′ ) ∈ V0 .
+
+7.2    Prolongation of Pfaffian systems and pointwise C r -approximation by analytic
+       integral surfaces
+Suppose M is an analytic manifold. Let D be an analytic distribution on M . Fix a k ∈ {1, . . . , dim D}.
+Recall that an integral k-dimensional surface of D is an k-dimensional immersed submanifold S ⊂ M such
+that for all x ∈ S, Tx S ⊂ D(x). The latter can be C r , C ∞ , or analytic.
+Definition 7.8 ([10], definition 21). Given a family of analytic distributions (Di )i on M , we call the data
+P = (M, D, k; (Di )i ) a Pfaffian system with transversality conditions. An integral surface of P is an integral
+surface of D of dimension k such that, for all i, its tangent subspaces either are transverse to Di , or intersect
+it by zero.
+Definition 7.9. The contact distribution on Grk (T M ) is the distribution K on Grk (T M ) defined for all
+(x, E) ∈ Grk (T M ) by K(x, E) = dπ −1 (E).
+Definition 7.10 ([10], definition 12). A k-plane E ∈ Grk (T M ) is said to be integral if for any 1-form ω
+vanishing on D, dω vanishes on E.
+   As described in [10], subsection 2.3, the set Mfk of integral k-planes of M is an analytic subset hence
+a stratified manifold: it is a locally finite and at most countable disjoint union of smooth analytically
+constructible subsets (see [13], section IV.8).
+Definition 7.11 ([10], definition 23). Let P = (M, D, k; (Di )i ) be a Pfaffian system with transversality
+                                    fk , K′ the restriction of K to M ′ , and D′ the pull-back of Di on M ′ for
+conditions. Let M ′ be a stratum of M                                                 i
+each i. The Pfaffian system P = (M ′ , K′ , k; (Di′ )i , ker dπ) is called a first Cartan prolongation of P.
+                               ′
+
+
+   First Cartan prolongations have the following property:
+Proposition 7.12 ([10], subsection 2.3, [5], chapter VI). Let P = (M, D, k; (Di )i ) be a Pfaffian system with
+transversality conditions. The lift S (1) of an integral surface S of P contains an open dense subset such that
+each its connected component S ′ lies in some stratum M ′ of M    fk , and such that S ′ is an integral surface of
+the first Cartan prolongation P = (M , K , k; (Di )i , ker dπ). We call again S ′ a first Cartan prolongation of
+                                ′         ′  ′      ′
+
+S.
+Corollary 7.13. Let P be the same, as in Proposition 7.12, and let S ⊂ M be a C ∞ -smooth integral surface
+of the Pfaffian system P. Then there exist an infinite sequence of Pfaffian systems P (r) and an infinite
+sequence of non-empty integral surfaces Sr of P (r) , S0 = S, such that for every r the system P (r+1) is a first
+Cartan prolongation of P (r) , and the surface Sr+1 is a first Cartan prolongation of the surface Sr .
+Proof. We deduce Corollary 7.13 from Proposition 7.12 by induction: if P (r) and Sr are defined, choose Sr+1
+to be a Cartan prolongation of Sr which lies in a Cartan prolongation P (r+1) of P (r) .
+   We quote the following theorem, related to the existence of analytic integral surfaces of Pfaffian systems,
+which is cited in [10], theorem 24, and in [5], chapter VI, paragraph 3.
+Theorem 7.14 (E. Cartan [6], M. Kuranishi [12], P. K. Rashevsky [15]). Let P = (M, D, k; (Di )i ) be a
+Pfaffian system with transversality conditions. Suppose that P has no analytic integral surfaces. Then for
+any sequence of Pfaffian systems P (r) = (M (r) , . . .) such that P (r+1) is a first Cartan prolongation of P (r) ,
+one can find an r0 for which M (r0 ) = ∅.
+
+
+                                                        22
+   We deduce from this theorem the following
+Proposition 7.15. Let r ∈ N, S ⊂ M be a C ∞ -smooth integral surface of the Pfaffian system P =
+(M, D, k; (Di )i ) and p ∈ S. Then for any open subset V ⊂ G(M, k, r) containing (S, p) one can find an
+analytic integral surface S ′ ⊂ M of P and p′ ∈ S ′ such that (S ′ , p′ ) ∈ V .
+Remark 7.16. Proposition 7.15 means that the r-jet of S at p can be approximated by the r−jets of germs
+of analytic integral surfaces of D.
+Proof. It is enough to prove Proposition 7.15 for r = 0, since we can apply it to the r-th prolongation of S
+and use Lemma 7.3 to conclude the same on the r-jets of S. Thus we need to show that for any open subset
+V ⊂ M containing p, one can find an analytic integral surface S ′ of P intersecting V .
+   But V contains the C ∞ integral surface S ∩ V of P. Therefore, one can find a sequence of prolongations
+P = (M (r) , . . .) of the Pfaffian system P = (M, D, k; (Di )i ) such that M (r) 6= ∅ for all r (Corollary 7.13).
+ (r)
+
+Therefore Theorem 7.14 implies the existence of an analytic integral surface of P in V .
+
+
+7.3    Birkhoff’s ditribution
+We define another version of Birkhoff’s distribution for projective billiards, which will be useful. Let d ≥ 2.
+Denote by M the open subset of P(T RPd )3 constituted by the elements z = (A, LA , B, LB , C, LC ) where A, B,
+C are not on the same line and LA 6= AB, AC, LB 6= BA, BC, LC 6= CA, CB. Write projG : M → P(T RPd )
+and πG : M → RPd the maps such that projG (z) = (G, LG ) and πG (z) = G for G = A, B, C. Define
+Birkhoff’s distribution D on M by
+                                            −1           −1           −1
+                                   D(z) = dπA  (TA ) ∩ dπB  (TB ) ∩ dπC  (TC )
+
+where TA (z) is the only line through A such that the quadruple of lines (AB, AC, LA , TA ) is harmonic, and
+TB (z), TC (z) are defined analogously.
+    Now, consider the subset M ∗ ⊂ Gr2(d−1) (M ) made by the 2(d − 1)-dimensional integral planes E ⊂ T M
+of D, on which dprojG has rank d − 1 for G = A, B, C: it is an open dense subset of an analytic subset. One
+can define the contact distribution K on M ∗ by
+
+                                                K(z, E) = dπ −1 (E)
+
+where π : Gr2(d−1) (M ) → M is the canonical projection. The distribution K has the following property
+related to 3-reflective projective billiards:
+Proposition 7.17 (Version of [10] Lemma 18 for projective billiards). Consider a 3-reflective projective
+billiard (α, β, γ). Let S be a subset of triangular orbits parametrized by an open subset of α × β. Then S ⊂ M
+is a 2(d − 1)-dimensional injectively immersed submanifold, its first lift S (1) (as in Definition 7.1) lies in M ∗
+and is an integral surface of the Pfaffian system (M ∗ , K, 2(d − 1); ker dπ).
+Proof. Consider the projective billiard map B : α × β → γ. By definition, one can find an open subset
+U ⊂ α × β such that S = {(p, q, B(p, q)) | (p, q) ∈ U }. Hence S is parametrized by the injective immersion
+s : U → M defined by s(p, q) = (p, q, B(p, q)), which makes S a C ∞ -smooth 2(d − 1)-dimensional injectively
+immersed submanifold. For G = A, B, C, dprojG has rank d − 1 on T S since it sends S to α, β or γ.
+    Now S is an integral surface of D since we can easily state the following equivalence: for z ∈ S, Tz S ⊂ D(z)
+if and only if z is a 3-periodic orbit of (α, β, γ). Therefore the tangent planes of S are integral and S (1) ⊂ M ∗ .
+We now easily have that S (1) is also a C ∞ -smooth integral surface of K transverse to π.
+Proposition 7.18 (Version of [10] Lemma 17 for projective billiards). Let S ∗ be an integral surface of
+dimension 2(d − 1) of the Pfaffian system (M ∗ , K, 2(d − 1); ker dπ). Then any point in S ∗ is contained in
+an open subset U of S ∗ for which (projA ◦ π(U ), projB ◦ π(U ), projC ◦ π(U )) is a local 3-reflective projective
+billiard.
+
+
+
+
+                                                         23
+Proof. Since S ∗ is transverse to π and projG has rank d − 1 on the planes constituting M ∗ , any U sufficiently
+small is such that π(U ) is an integral surface of D and projG (π(U )) is an immersed submanifold of P(T RPd )
+of dimension d − 1 for G = A, B, C. Now the same argument as in the proof of Proposition 7.17 leads to the
+result that (projA ◦ π(U ), projB ◦ π(U ), projC ◦ π(U )) is a local 3-reflective projective billiard.
+Remark 7.19. In the case when d = 2, both Proposition 7.17 and Proposition 7.18, together with the existence
+of a 3-reflective billiard, imply the existence of local projective billiards having a set of triangular orbits of
+non-zero measure (in the space of initial conditions), and which are not right-spherical billiards. Consider
+                (1)
+the first lift SRS ⊂ M ∗ of the surface SRS corresponding to triangular orbits of a right spherical billiard, as
+                                                                            (1)
+in Proposition 7.17. Choose a surface S ∗ ⊂ M ∗ which coincide with SRS only on a compact set which has
+empty interior but is of non-zero measure (for example a specific Cantor set). Then S ∗ is what is called a
+                                                            (1)                 (1)
+pseudo-integral surface of K: the set V of points p ∈ SRS for which Tp SRS ⊂ K(p) has non-zero measure
+      (1)
+(in SRS ). Now, as in the proof of Proposition 7.18, to any p ∈ V corresponds a neighborhood p ∈ U ∈ S ∗
+projecting to line-framed hypersurfaces α, β, γ, and the latter have the property announced in Remark 1.17:
+the corresponding local projective billiard has a set of triangular orbits of non-zero measure (in the space of
+initial conditions), obtained by projecting V to M .
+Proof of Theorem 1.13. Here d = 2. Let B = (α, β, γ) be a local C ∞ -smooth 3-reflective planar projective
+billiard in the plane, and suppose that it is not right-spherical. Let z be the orbit formed by its basepoints.
+Define S (1) to be the first lift of the subset S from Proposition 7.17, which is a C ∞ -smooth integral surface
+of the Pfaffian system P = (M ∗ , K, 2, ker dπ).
+    Let r ∈ N and p ∈ S (1) . By Proposition 7.15, for any open subset V ⊂ G(M ∗ , 2, r) containing (S (1) , p) one
+can find an analytic integral surface Sa∗ ⊂ M of P = (M ∗ , K, 2; ker dπ) and p′ ∈ Sa∗ such that (Sa∗ , p′ ) ∈ V . By
+Proposition 7.18, any small neighborhood U = U (p′ ) of the point p′ in Sa∗ corresponds to a local 3-reflective
+projective billiard (πA ◦ π(U ), πB ◦ π(U ), πC ◦ π(U )). By Theorem 1.15, the latter is a right-spherical billiard.
+By analyticity of Sa∗ and the fact that the latter is connected, (projA ◦ π(Sa∗ ), projB ◦ π(Sa∗ ), projC ◦ π(Sa∗ ))
+is a right-spherical billiard. Therefore, the r-jets of the classical borders of B at all points are limits of r-jets
+of lines. Hence the classical borders of B are supported by lines. To conclude, we can state the
+Lemma 7.20. If the classical borders a, b, c of B are supported by lines, the latter is a right-spherical billiard.
+Proof. We just have to prove that α, β γ are analytic, because in that case we can apply Proposition 3.4 (the
+same proof works also for real-analytic line-framed curves).
+    Indeed, let ℓa , ℓb , ℓc be the three lines supporting a, b, c. Fix any point mA = (A, LA ) ∈ α. Any point
+B ∈ ℓb , defines a line AB and the reflected line AB ∗mA obtained from the projective reflection law at mA . The
+latter intersect ℓc at a point C. By the implicit function theorem and since B 7→ AB ∗mA is analytic, the map
+B 7→ C is analytic. Hence the map B 7→ BC is analytic, and one can define a line LB , analytically depending
+on B, and such that LB is the only line passing through B for which the quadruple (BA, BC, ℓb , LB ) is
+harmonic. Hence we have found an analytic parametrization of β. The same can be done for γ by replacing
+LB by LC .
+
+
+
+Proof of Theorem 1.14. Here d ≥ 3. Suppose that one can find B = (α, β, γ) a local smooth 3-pseudo-
+reflective projective billiard. The idea of the proof is a consequence of [10], Theorem 26. This theorem uses
+the notion of pseudo-integral surfaces which can be defined as follows: a pseudo-integral surface S of a Pfaffian
+system P = (M, D, k; (Di )i ) is the same as an integral surface, except that the inclusion Tx S ⊂ D(x) and the
+transversality conditions only hold for certain x lying in a subset V ⊂ S of non-zero Lebesgue measure.
+    Let S be the set of triples z = (p, q, r) where p = (A, LA ) ∈ α, q = (B, LB ) ∈ β, and r = (C, LC ) ∈ γ
+is defined by the condition that AB and BC are symmetric with respect to the projective reflection law at
+q. We can easily state that S is a smooth pseudo-integral surface of D, noticing that Tz S ⊂ D(z) if and
+only if z is a triangular orbit of B. The first lift S (1) ⊂ Gr2(d−1) (M ) of S doesn’t necessarily lie in M ∗ : the
+maps dprojG , G = A, B, C, are of course of rank 1 on the tangent planes of S, but not all tangent planes
+of S lie in D nor are integral. If we denote by V ⊂ S the set of points z ∈ S for which Tz S ⊂ D(z), by
+[10] Lemma 27 if z is Lebesgue point of V then Tz S is an integral plane of D. Furthermore, if we fix a
+p = (z, Tz S) ∈ S (1) where z is a Lebesgue point of V , then as in the proof of [10] Theorem 26 we can project
+
+
+                                                         24
+a small neighborhood U = U (p) in S (1) to a stratum M ′ of M ∗ (by orthogonal projection with respect to
+some local analytic Riemannian metric) so that the projected surface S ′ ⊂ M ′ is a pseudo-integral surface of
+the Pfaffian system P ′ = (M ′ , K, 2(d − 1), ker dπ).
+     Applying [10] Theorem 26, one can find a sequence of prolongations P (r) = (M (r) , . . .) of P ′ such that
+   (r)
+M      6= ∅ for all r. Therefore Theorem 7.14 implies the existence of an analytic integral surface of P ′ in
+M ⊂ M ∗ . Hence Proposition 7.18 implies the existence of a local 3-reflective analytic projective billiard,
+   ′
+
+which contradicts Theorem 1.16.
+
+
+References
+ [1] Y.M. Baryshnikov, V. Zharnitsky, Billiards and nonholonomic distributions, J. Math. Sci. 128 (2005),
+     2706–2710.
+ [2] Y.M. Baryshnikov, V. Zharnitsky, Sub-Riemannian geometry and periodic orbits in classical billiards,
+     Math. Res. Lett. 13 (2006), no. 4, 587–598.
+ [3] Y.M. Baryshnikov, Spherical billiards with periodic orbits, preprint.
+ [4] V. Blumen, K. Kim, J. Nance, V. Zharnitsky, Three-Period Orbits in Billiards on the Surfaces of Constant
+     Curvature, International Mathematics Research Notices Volume 2012, Issue 21 (2012), 5014–5024.
+ [5] R. L. Bryant, S. S. Chern, R. B. Gardner, H. L. Goldschmidt, P. A. Griffiths, Exterior Differential
+     Systems, Springer Science and Business Media, 2013.
+ [6] E. Cartan, Les systèmes différentiels extérieurs et leurs applications géométriques„ Hermann & cie, Paris,
+     1945.
+ [7] C. Fierobe,   Examples of reflective            projective   billiards   and    outer    ghost   billiards,
+     https://arxiv.org/pdf/2002.09845.pdf
+ [8] A. Glutsyuk, On 4-reflective complex analytic billiards, Journal of Geometric Analysis 27 (2017),
+     183–238.
+ [9] A.A. Glutsyuk, Yu.G. Kudryashov, On quadrilateral orbits in planar billiards, Doklady Mathematics 83
+     (2011), No. 3, 371–373.
+[10] A. A. Glutsyuk, Yu. G. Kudryashov, No planar billiard possesses an open set of quadrilateral trajectories,
+     J. Modern Dynamics 6 (2012), No. 3, 287–326.
+[11] Ph. Griffiths and J. Harris, Principles of algebraic geometry, John Wiley and Sons, 1978
+[12] M. Kuranishi, On E. Cartan’s Prolongation Theorem of Exterior Differential Systems, The Johns Hopkins
+     University Press 79 (1957), 1–47.
+
+[13] S. Lojasiewicz, Introduction to Complex Analytic Geometry, Springer, 1991.
+[14] T.-W. Ma, Higher Chain Formula proved by Combinatorics, Electr. J. Comb. 16 (2009).
+[15] P. K. Rashevsky, Geometrical theory of partial differential equations, OGIZ Gostehizdat, 1947.
+[16] M. R. Rychlik, Periodic points of the billiard ball map in a convex domain, Journal of Differential
+     Geometry 30 (1989), 191–205.
+[17] L. Stojanov, Note on the periodic points of the billiard, Journal of Differential Geometry 34 (1991),
+     835–837.
+[18] S. Tabachnikov, Introducing projective billiards, Ergodic Theory and Dynamical Systems 17 (1997),
+     957–976.
+
+
+
+                                                      25
+[19] S. Tabachnikov, Ellipsoids, complete integrability and hyperbolic geometry, Moscow Mathematical Jour-
+     nal 2 (2002), 185–198.
+[20] S. Tabachnikov, Exact transverse line fields and projective billiards in a ball, GAFA Geom. funct. anal.
+     7 (1997), 594–608.
+[21] D. Vasiliev, Two-term asymptotics of the spectrum of a boundary value problem in interior reflection of
+     general form, Funct Anal Appl. 18 (1984), 267–277.
+[22] Ya. B. Vorobets, On the measure of the set of periodic points of the billiard, Math. Notes 55 (1994),
+     455–460.
+[23] H. Whitney, Differentiable manifolds, Annals of Mathematics 37 (1936), 645–680.
+[24] M.P. Wojtkowski, Two applications of Jacobi fields to the billiard ball problem, Journal of Differential
+     Geometry 40 (1994), 155–164.
+
+
+
+
+                                                     26
+

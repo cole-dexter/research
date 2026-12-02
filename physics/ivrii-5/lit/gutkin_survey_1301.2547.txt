@@ -1,0 +1,1432 @@
+                                            BILLIARD DYNAMICS: AN UPDATED SURVEY WITH
+                                                  THE EMPHASIS ON OPEN PROBLEMS
+arXiv:1301.2547v1 [math.DS] 11 Jan 2013
+
+
+
+
+                                                                           EUGENE GUTKIN
+
+
+                                                 Abstract. This is an updated and expanded version of our earlier sur-
+                                                 vey article [62]. Section §1 introduces the subject matter. Sections
+                                                 §2 − §4 expose the basic material following the paradigm of elliptic, hy-
+                                                 perbolic and parabolic billiard dynamics. In section §5 we report on
+                                                 the recent work pertaining to the problems and conjectures exposed in
+                                                 the survey [62]. Besides, in section §5 we formulate a few additional
+                                                 problems and conjectures. The bibliography has been updated and con-
+                                                 siderably expanded.
+
+
+
+
+                                                                              Contents
+                                            1. Introduction                                                                   1
+                                            2. Smooth, strictly convex billiard: elliptic dynamics                            4
+                                            3. Hyperbolic billiard dynamics                                                   8
+                                            4. Polygonal billiard: parabolic dynamics                                        11
+                                            5. Comments, updates, and extensions                                             16
+                                            5.1. The Birkhoff conjecture and related material                                16
+                                            5.2. The Ivrii conjecture and related material                                   18
+                                            5.3. Extensions of the material in § 2                                           19
+                                            5.4. Comments and updates for the material in § 4                                20
+                                            5.5. Ramifications and extensions of the polygonal billiard                      22
+                                            5.6. Security for billiard tables and related questions                          23
+                                            References                                                                       25
+
+
+
+                                                                          1. Introduction
+                                             Billiard dynamics broadly understood is the geodesic flow on a Riemann-
+                                          ian manifold with a boundary. But even this very general framework is not
+                                          broad enough, e.g., for applications in physics. In these applications the
+                                          manifold in question is the configuration space of a physical system. Often,
+                                          it is a manifold with corners and singularities. Some physics models lead
+                                          to the Finsler billiard [80]: The manifold in question is not Riemannian; it
+                                          is Finslerian. The simplest examples of Riemannian manifolds with corners
+
+                                            Date: November 27, 2024.
+                                                                                    1
+2                                      EUGENE GUTKIN
+
+are plane polygons, and some basic physical models yield the billiard on
+triangles [28, 82, 50, 60]
+   The configuration space of the famous gas of elastic balls [129, 137] is
+structured combinatorially like a euclidean polyhedron of a huge number of
+dimensions. In fact, this configuration space is much more complicated, be-
+cause the polyhedron is not flat. The mathematical investigation of this sys-
+tem produced the celebrated Boltzmann Ergodic Hypothesis. After Sinai’s
+seminal papers [129, 130], a modified version of the original conjecture be-
+came known as the Boltzmann-Sinai Hypothesis.
+   However, the bulk of our exposition is restricted to the billiard in a
+bounded planar domain with piecewise smooth boundary. The reason is
+threefold. First of all, this setting allows us to avoid lengthy preliminaries
+and cumbersome formalism: It immediately leads to qualitative mathemat-
+ical questions. (This was also the opinion of G. D. Birkhoff [12].) Second,
+there are basic physical models that correspond to planar billiards [60].
+Third, and most important, there are fundamental problems on the plane
+billiard that are still open. The problems are indeed fundamental: They
+concern the main features of these dynamical systems.
+   In the body of the paper we introduce several open problems of billiard
+dynamics. Our choice of the questions is motivated partly by the personal
+taste and partly by the simplicity of formulation. We review the prelim-
+inaries, discuss the motivation, and outline possible angles of attack. We
+also point out partial results and other evidence toward the answer. For-
+mally, the exposition is self-contained, but the reader may want to consult
+the literature [102, 86, 107, 138, 26, 57, 60].
+   For obvious reasons, we will call the planar domain in question the bil-
+liard table. Its geometric shape determines the qualitative character of the
+motion. Historically, three classes of shapes have mostly attracted atten-
+tion. First, it is the class of smooth and strictly convex billiard tables. For
+several reasons, the corresponding billiard dynamics is called elliptic. Sec-
+ond, it is the piecewise concave and piecewise smooth billiard tables. The
+corresponding dynamics is hyperbolic.1 Billiard tables of the third class are
+the polygons. The corresponding dynamics is parabolic. The three types of
+the billiard are exposed in § 2 – § 3 – § 4 repectively.
+   In the rest of the introduction we describe the basic notation and the
+terminology. Let Y ⊂ R2 be a compact, connected billiard table. See
+Figure 1. Its boundary ∂Y is a finite union of C 1 curves. It may have
+several connected components. The billiard flow on Y is modelled on the
+motion of a material point: The “particle” or the “billiard ball”. At each
+time instant, the state of the system is determined by the position of the
+ball, y ∈ Y , and its velocity, a unit vector v ∈ R2 . (It suffices to consider the
+motion with the unit speed.) The ball rolls along the ray emanating from y,
+in the direction v. At the instant the ball reaches ∂Y , its direction changes.
+
+    1
+        There are also convex billiard tables that yield hyperbolic dynamics. See section 3.
+                               PROBLEMS ON BILLIARDS                              3
+
+
+
+
+                                                                ∂Y
+                              Y
+
+
+
+
+                                                   v′
+                                              y′
+                   y     v
+
+
+
+                                  θ       θ
+                                      x
+
+                             Figure 1. The billiard flow.
+
+Let x ∈ ∂Y be the point in question, and let v ′ be the new direction. The
+transformation, v 7→ v ′ , is the orthogonal reflection about the tangent line
+to ∂Y at x. The vector v ′ is directed inward, and the ball keeps rolling.
+   These rules define: 1) The phase space Ψ of the billiard flow, as the
+quotient of Y × S 1 by the identification (x, v) = (x, v ′ ) above; 2) The billiard
+flow T t : Ψ → Ψ. If Y is simply connected, and ∂Y is C 1 , then Ψ is
+homeomorphic to the three-dimensional sphere.2 In any way, dim Ψ = 3,
+and the reader may think of Ψ as the set of pairs (y, v), such that v is
+directed inward.
+   A few remarks are in order. The rules defining the billiard flow stem
+from the assumptions that the billiard motion is frictionless, and that the
+boundary of the billiard table is perfectly elastic. The orthogonal reflection
+rule v 7→ v ′ insures that billiard orbits are the local minimizers of the dis-
+tance functional. (This property extends to the Finsler billiard [80].) The
+reflection rule is not defined at the corners of the boundary. The standard
+convention is to “stop the ball” when it reaches a corner. Thus, if ∂Y is not
+C 1 , then there are billiard orbits that are not defined for all times. Their
+union has zero volume with respect to the Liouville measure defined below.
+
+  2We are not aware of any uses of this observation in the billiard literature.
+4                                EUGENE GUTKIN
+
+   Set X = ∂Y , and endow it with the positive orientation. Choosing a
+reference point on each connected component, and using the arc length
+parameter, we identify X with the disjoint union of k ≥ 1 circles. In this
+paper, with the exception of § 4, k = 1. The set Φ ⊂ Ψ given by the condition
+y ∈ ∂Y is a cross-section for the billiard flow. The Poincaré mapping ϕ :
+Φ → Φ is the billiard map and Φ is its phase space. The terminology is
+due to G. D. Birkhoff who championed the “billiard ball problem” [12]. Let
+x be the arc length parameter on X. For (x, v) ∈ Φ let θ be the angle
+between v and the positive tangent to ∂Y at x. Then 0 ≤ θ ≤ π, where
+0 and π correspond to the forward and the backward tangential directions
+respectively. This coordinate system fails at the corners of ∂Y . If ∂Y is C 1 ,
+then Φ = X × [0, π]. We will use the notation ϕ(x, θ) = (x1 , θ1 ).
+
+
+
+
+                           ∂Y
+
+
+
+
+                                                                      θ1
+                                                                           x1
+                                                                     θ1
+
+
+
+
+                                 θ
+                             x
+
+
+                        Figure 2. The billiard map.
+
+  Let p, q be the euclidean coordinates in R2 , and let 0 ≤ α < 2π be
+the angle coordinate on the unit circle. The Liouville measure on Ψ has
+the density dν = dpdqdα. It is invariant under the billiard flow. The
+induced Liouville measure µ on Φ is invariant under the billiard map, and
+has the density dµ = sin θdxdθ. Both measures are finite. Straightforward
+computations yield
+(1)              ν(Ψ) = 2πArea(Y ), µ(Φ) = 2 Length(∂Y ).
+
+      2. Smooth, strictly convex billiard: elliptic dynamics
+  The first deep investigation of this framework is due to G. D. Birkhoff [12].
+For this reason, it is often called the Birkhoff billiard. The billiard map is
+an area preserving twist map [102]. An invariant circle is a ϕ-invariant
+                             PROBLEMS ON BILLIARDS                                5
+
+curve Γ ⊂ Φ which is a noncontractible topological circle. Recall that Φ
+is a topological annulus. Both components of ∂Φ are the trivial invariant
+circles. From the geometric optics viewpoint, Φ is the space of light rays
+(i.e., directed lines), and Y is a room whose walls are the perfect mirrors.
+Then Γ ⊂ Φ is a one-parameter family of light rays in Y , and its envelope
+F (Γ) is the set of focusing points of light rays in this family. Note that F (Γ)
+is not a subset of Y , in general. For instance, if Y is an ellipse, then there
+are invariant curves Γ such that F (Γ) are confocal hyperbolas.
+   Let Γ be an invariant circle, and let γ = F (Γ). Then γ ⊂ Int(Y ) [76].
+These curves are the caustics of the billiard table. When ∂Y is an ellipse,
+the caustics are the confocal ellipses. Their union is the region Y \ [f f ′ ],
+where f, f ′ are the foci of ∈ Y . If Y is not a disc, the invariant circles fill
+out a region, C(Φ) ⊂ Φ, whose complement looks like a pair of “eyes”. See
+Figure 3.
+
+
+
+
+        Figure 3. The phase space of the billiard map in an ellipse.
+
+
+Definition 1. A billiard table Y is integrable if the set of invariant circles
+has nonempty interior.
+  The most famous open question about caustics is known as the Birkhoff
+conjecture. It first appeared in print in a paper by Poritsky [121], several
+years after Birkhoff’s death.3
+  3In the introduction to [121], the author says that many years ago, when he was a
+doctoral student of Birkhoff, his advisor communicated the conjecture to him.
+6                                 EUGENE GUTKIN
+
+Problem 1 (Birkhoff conjecture). Ellipses are the only integrable bil-
+liard tables.
+
+  A disc is a degenerate ellipse, with f = f ′ . The preceding analysis applies,
+and the invariant circles fill out all of the phase space. M. Bialy proved the
+converse: If all of Φ(Y ) is foliated by invariant circles, then Y is a disc [10].
+See [11] for an extension of this theorem to the surfaces of arbitrary constant
+curvature. We refer the reader to section § 5 for elaborations and updates
+on the Birkhoff conjecture.
+   Let Y be any oval. If X = ∂Y is sufficiently smooth, and its curvature is
+strictly positive, then the invariant circles fill out a set of positive measure.
+This was proved by V. Lazutkin under the assumption that ∂Y was of class
+C 333 [109]. Lazutkin’s proof crucially uses a famous theorem of J. Moser
+[115].4 The number 333 is chosen in order to satisfy the assumptions in
+[115]. The required smoothness was eventually lowered to C 6 [37]. By a
+theorem of J. Mather [114], the positive curvature condition is necessary for
+the existence of caustics.
+   An invariant noncontractible topological annulus, Ω ⊂ Φ, whose interior
+contains no invariant circles, is a Birkhoff instability region. This is a special
+case of an important concept for area preserving twist maps [102]. Assume
+the Birkhoff conjecture, and let Y be a non-elliptical billiard table. Then Φ
+contains Birkhoff instability regions. The dynamics in an instability region
+has positive topological entropy [3]. Hence, the Birkhoff conjecture implies
+that any non-elliptical billiard has positive topological entropy. By the (met-
+ric) entropy of a billiard we will mean the entropy of the Liouville measure.
+The only examples of convex billiard tables with positive entropy are the
+Bunimovich stadium [17] and its generalizations. These billiard tables are
+not strictly convex, and their boundary is only C 1 . The corresponding bil-
+liard dynamics is hyperbolic. See § 3. This leads to our next open question.
+
+Problem 2. a) Construct a strictly convex C 1 -smooth billiard table with
+positive entropy. b) Construct a convex C 2 -smooth billiard table with pos-
+itive entropy.
+
+   Using an ingenuous variational argument, Birkhoff proved the existence of
+certain periodic billiard orbits [12]. His approach extends to area preserving
+twist maps, and thus yields a more general result on periodic orbits of these
+dynamical systems [102]. In the billiard framework the relevant considera-
+tions are especially transparent. A periodic orbit of period q corresponds to
+an (oriented) closed polygon with q sides, inscribed in Y , and satisfying the
+obvious condition on the angles it makes with ∂Y . Birkhoff called these the
+harmonic polygons. Vice versa, any oriented harmonic q-gon P determines
+    4This is a seminal paper on the KAM theory. See also [116]. The name KAM stands
+for Kolmogorov, Arnold and Moser. See [35] for an exposition.
+                               PROBLEMS ON BILLIARDS                                       7
+
+a periodic orbit of period q. Let 1 ≤ p < q be the number of times the
+pencil tracing P goes around ∂Y . The ratio 0 < p/q < 1 is the rotation
+number of a periodic orbit. Fix a pair 1 ≤ p < q, with p and q relatively
+prime. Let X(p, q) be the set of all inscribed q-gons that go p times around
+∂Y . The space X(p, q) is a manifold with corners. For P ∈ X(p, q) let f (P )
+be the circumference of P . Then harmonic polygons are the critical points
+of the function f : X(p, q) → R. Birkhoff proved that f has at least two
+distinct critical points. One of them delivers the maximum, and the other
+a minimax to the circumference. The corresponding periodic billiard orbits
+are the Birkhoff periodic orbits with the rotation number p/q.
+   By way of example, we take the rotation number 1/2. Then the maximal
+Birkhoff orbit yields the diameter of Y . The minimax orbit corresponds
+to the width of Y . When the diameter and the width of Y are equal, the
+boundary ∂Y is a curve of constant width; then we have a one-parameter
+family of periodic orbits with the rotation number 1/2. They fill out the
+“equator” of Φ. There are other examples of ovals with one-parameter fami-
+lies of periodic orbits having the same length and the same rotation number.
+See [94] and [59, 68] for different approaches.
+   One of the basic characteristics of a dynamical system is the growth rate of
+the number of periodic points. In order to talk about it, we need a counting
+function. The standard counting function fY (n) for the billiard map is the
+number of periodic points of the period at most n. (See § 3 and § 4 for other
+examples.) The set of periodic points is partitioned into periodic orbits, and
+let FY (n) be the number of periodic orbits of period at most n. Birkhoff’s
+theorem bounds FY (n) from below by the number of relatively prime pairs
+1 ≤ p < q ≤ n. This implies a universal cubic lower bound fY (n) ≥ cn3 .
+See, e. g., [85].
+   Since an oval may have infinitely many periodic points of the same period,
+there is no universal upper bound on fY (n). The size of a measurable set is
+naturally estimated by its measure. Let P ⊂ Φ (resp. Pn ⊂ Φ) be the set
+of periodic points (resp. periodic points of period n). For example, if Y is a
+table of constant width, then P2 ⊂ Φ is the equator. Although
+                                                            P∞ it is infinite,
+µ(P2 ) = 0. Since P = ∪∞     P
+                          n=2 n , a disjoint union,  µ(P) =  n=2 µ(Pn ). Thus,
+µ(P) = 0 iff µ(Pn ) = 0 for all n = 2, 3, 4, . . . .
+   The famous Weyl formula gives the leading term and the error estimate
+for the spectral asymptotics of the Laplace operator (with either Dirichlet
+or Neumann boundary conditions) in a bounded domain of the euclidean
+space (of any number of dimensions). The (also famous) Weyl conjecture
+predicts the second term of the asymptotic series [148]. A theorem of V.
+Ivrii [95] establishes the Weyl conjecture for a euclidean domain under the
+assumption that the set of periodic billiard orbits has measure zero.5
+
+   5A more general formula for the spectral asymptotics of the Laplacean, due to Safarov
+and Vassiliev, contains a term accounting for periodic orbits [124]. If periodic points yield
+a set of measure zero, this term vanishes.
+8                               EUGENE GUTKIN
+
+   Ivrii conjectured that the assumption µ(P) = 0 was superfluous: It should
+hold for any euclidean domain with a smooth boundary. Members of the
+Sinai’s dynamics seminar in Moscow promised to him in 1980 to prove the
+desideratum in a few days ... The question is still open. Problem 3 below
+states the conjecture for plane domains.
+
+Problem 3 (Ivrii conjecture). Let Y be a piecewise smooth billiard ta-
+ble. i) Prove that µ(P) = 0. ii) Prove that µ(Pn ) = 0 for all n.
+
+   Although Problem 3 concerns arbitrary billiard tables, it is especially
+challenging for the Birkhoff billiard, hence we have put the problem into
+this section. It is convenient to designate by, say, In the claim µ(Pn ) = 0.
+Thus, Ivrii conjecture amounts to proving In for all n ≥ 2. Claim I2 is
+obvious. Proposition I3 is a theorem of M. Rychlik [123]. His proof depends
+on a formal identity, verified using Maple. L. Stojanov simplified the proof,
+and eliminated the computer verification [135]. Ya. Vorobets gave an inde-
+pendent proof [146]. His argument applies to higher dimensional billiards as
+well. M. Wojtkowski [152] obtained Rychlik’s theorem as an application of
+the mirror equation of the geometric optics and the isoperimetric inequality.
+See [76] for other applications.
+   Ivrii’s conjecture is known to hold in many special cases, e.g., for hyper-
+bolic and parabolic billiard tables. See § 3 and § 4. It holds for billiard
+tables with real analytic boundary [124]. For the generic billiard table the
+sets Pn are finite for all n [119]. The billiard map for a Birkhoff billiard table
+is an area preserving twist map. However, there are smooth area preserving
+twist maps such that µ(P) > 0. Thus, Ivrii’s conjecture is really about the
+billiard map!
+   Recently Glutsyuk and Kudryashov announced a proof of Proposition I4
+[51]. See Section 5.3 for further comments.
+
+
+
+                    3. Hyperbolic billiard dynamics
+   It is customary to say that a billiard table is hyperbolic if the associated
+dynamics is hyperbolic. The dynamics in question may be the billiard flow
+or the billiard map or the induced map on a subset of the phase space. For
+concreteness, we will call a billiard table hyperbolic if the corresponding
+billiard map is hyperbolic. The modern approach to hyperbolic dynamics
+crucially uses the Oseledets multiplicative ergodic theorem [117]. See [102,
+86] for a general introduction into the hyperbolic dynamics and [103, 18, 138]
+(resp. [26]) for introductory (resp. thorough) expositions of the hyperbolic
+billiard.
+   The first hyperbolic billiard tables were made from concave arcs. As a
+motivation, let us consider the following construction. Let P be a convex
+polygon. Replace some of the sides of P by circular arcs whose centers are
+                            PROBLEMS ON BILLIARDS                              9
+
+sufficiently far from P . The result is a “curvilinear polygon”, Y , approxi-
+mating P . Choosing appropriate center points, we insure that the “curved
+sides” of Y are convex inward. It is not important that they be circular, as
+long as they are smooth and convex inward.
+   This class of billiard tables arose in the work of Ya. Sinai on the Boltzmann-
+Sinai gas [129].6 In the Boltzmann gas the identical round molecules are
+confined by a box. Sinai has replaced the box by periodic boundary condi-
+tions. Thus, the molecules of the Boltzmann-Sinai gas move on a flat torus.
+In the “real world”, the confining box is three-dimensional and the number
+of moving molecules is enormous. In the Sinai “mathematical caricature”,
+there are only two molecules on a two-torus. The system reduces to the ge-
+odesic flow on a flat torus with a round hole. Represent the flat torus by the
+2 × 2 square, so that the hole is the central disc of radius 1/2. By the four-
+fold symmetry, the problem reduces to the billiard on the unit square with
+the deleted quarter-disc of radius 1/2, centered at a vertex. See Figure 4.
+
+
+       E                                    D
+
+
+
+
+                                                                       C
+
+
+
+
+       A                                                               B
+
+                     Figure 4. The Sinai billiard table.
+
+
+  6See the Appendix by D. Szasz in [137].
+10                                  EUGENE GUTKIN
+
+   This domain is known as the Sinai billiard.7 Let now P be a (not neces-
+sarily convex) n-gon. Let Y be the region obtained by replacing 1 ≤ m < n
+(resp. all) of the sides of P by circular arcs, satisfying the conditions above.
+Then Y is a semi-dispersive (resp. dispersive) billiard table. The circular
+arcs (resp. the segments) of ∂Y are its dispersive (resp. neutral) com-
+ponents. This terminology extends to the billiard tables whose dispersive
+boundary components are smooth, convex inward curves. These are the
+(semi)dispersive billiard tables. The table in Figure 4 has one dispersive
+and four neutral boundary components.
+   In [130] Sinai proved the hyperbolicity of dispersive billiard tables. After
+the discovery by L. Bunimovich that the stadium and similar billiard tables
+are hyperbolic [17], mathematicians started searching for geometric criteria
+of hyperbolicity. The notion of an invariant cone field [149, 101] proved to
+be very useful.
+   Denote by Vz the tangent plane to the phase space at z ∈ Φ. The differ-
+ential ϕ∗ is a linear map from Vz to Vϕ(z) . By our convention, a subset of a
+vector space is a cone if it is invariant under multiplications by all scalars.
+Definition 2. A family C = {Cz ⊂ Vz : z ∈ Φ} is an invariant cone field if
+the following conditions are satisfied.
+      • 1. The closed cone Cz is defined for almost all z ∈ Φ, and the map
+         z 7→ Cz is measurable.
+      • 2. The cone Cz is has nonempty interior.
+
+       • 3. We have ϕ∗ (Cz ) ⊂ Cϕ(z) .
+
+       • 4. There exists n = n(z) such that ϕn∗ (Cz ) ⊂ int(Cϕn (z) ).
+
+   The hyperbolicity is equivalent to the existence of an invariant cone field
+[149]. Wojtkowski constructed invariant cone fields for several classes of bil-
+liard tables [150]. In addition to the dispersive tables and the generalized
+stadia, he found invariant cone fields for a wide class of locally strictly con-
+vex tables. Wojtkowski’s approach was further extended by Bunimovich, V.
+Donnay, and R. Markarian [26]. Using these ideas, B. Gutkin, U. Smilanski
+and the author constructed hyperbolic billiard tables on surfaces of arbitrary
+constant curvature [53].
+
+Problem 4. Is every semi-dispersive billiard table hyperbolic?
+
+     Let Y be a semi-dispersive n-gon with only one neutral component. Let
+Y ′ be the reflection of Y about this side, and set Z = Y ∪ Y ′ . Since Z is
+    7Unfortunately, there is a fair amount of confusing terminology in the literature. Math-
+ematicians often use the expressions like “Sinai’s billiard” or “the Sinai table” or “a dis-
+persive billiard” interchangeably. Physicists tend to mean by “the Sinai billiard” a special
+billiard table, although not necessarily that of Figure 4.
+                            PROBLEMS ON BILLIARDS                               11
+
+a dispersive billiard table, it is hyperbolic. By the reflection symmetry, the
+table Y is also hyperbolic. In special cases, the reflection trick yields the hy-
+perbolicity of semi-dispersive n-gons with m < n − 1 dispersive components.
+For instance, let P be a triangle with an angle π/n. Let Y be the semi-
+dispersive triangle, whose only dispersive component is located opposite the
+π/n angle. Reflecting Y successively 2n times, we obtain a dispersive bil-
+liard table, Z. Thus, Z is hyperbolic. By the symmetry, the table Y is
+hyperbolic as well. A suitable generalization of the reflection trick will work
+if P is a rational polygon. See § 4. The special case m = 1 of Problem 4 is
+closely related to Problem 9 of § 4.
+   Dispersive billiard tables are ergodic [20]. There are examples of hyper-
+bolic, but nonergodic billiard tables [150]. The consensus is that a typical
+hyperbolic billiard is ergodic. For instance, the stadium and its relatives are
+ergodic [136]. There are no examples of strictly convex hyperbolic billiard
+tables. See Problem 2.
+   For the rest of this section, we consider only dispersive billiard tables. Re-
+ferring the reader to [19, 20, 24, 137, 25, 153] for a discussion of their chaotic
+properties and to open questions about, e.g., the decay of correlations, we
+concentrate on the statistics of periodic orbits in hyperbolic billiards. The
+set of periodic points of any period is finite; let fY (n) be the number of
+periodic points, whose period is less than or equal to n. The asymptotics of
+fY (n), as n → ∞, is an important dynamical characteristic. By theorems
+of Stojanov and Chernov [134, 19], there are 0 < h− < h+ < ∞ such that
+                        log fY (n)           log fY (n)
+(2)      0 < h− ≤ lim inf          ≤ lim sup            ≤ h+ < ∞.
+                   n→∞      n          n→∞       n
+The following two problems were contributed by N. Chernov.
+
+Problem 5. Does the limit
+                                         log fY (n)
+(3)                           h = lim
+                                   n→∞       n
+exist?
+
+Problem 6. If the limit in equation (3) exists, is 0 < h < ∞ the topological
+entropy of the billiard map?
+
+   Problems 5 and 6 fit into the general relationship between the distribution
+of periodic points and the topological entropy [98]. However, the singulari-
+ties, which constitute the paramount feature of billiard dynamics, preclude
+the applicability of smooth ergodic theory. Other techniques have to be
+developed [23, 70, 71].
+
+             4. Polygonal billiard: parabolic dynamics
+  The polygon P that serves as a billiard table is not required to be convex
+or simply connected. It may also have barriers, i. e., obstacles without
+12                                  EUGENE GUTKIN
+
+interior. It is rational if the angles between its sides are of the form πm/n.
+Let N = N (P ) be the least common denominator of these rational numbers.
+A classical construction associates with P a closed surface S = S(P ) tiled
+by 2N copies of P . The surface S has a finite number of cone points; the
+cone angles are integer multiples of 2π. Suppose that P is a simple polygon,8
+and let mi π/ni , 1 ≤ i ≤ p, be its angles. The genus of S(P ) satisfies [57]
+                                                   p
+                                              N X mi − 1
+(4)                         g(S(P )) = 1 +               .
+                                              2    ni
+                                                  i=1
+Equation (4) implies that S(P ) is a torus if and only if P tiles the plane
+under reflections. The billiard in P is essentially equivalent to the geodesic
+flow on S(P ). This observation was first exploited by A. Katok and A.
+Zemlyakov [104], and S(P ) is often called the “Katok-Zemlyakov surface”.
+However, the construction has been in the literature (at least) since the early
+20-th century [133, 45]. We refer to the surveys [57, 60, 131, 113, 138] for
+extensive background material.
+   Surfaces S(P ) are examples of translation surfaces, which are of indepen-
+dent interest [74]. From the viewpoint of classical analysis, a translation
+surface is a closed Riemann surface with a holomorphic linear differential.
+Using holomorphic quadratic (as opposed to linear) differentials, we arrive at
+the notion of half-translation surfaces [73, 74]. Billiard orbits on a polygon
+become geodesics on the corresponding translation (or the half-translation)
+surface. Since billiard orbits change directions at every reflection, the notion
+of the direction of an orbit is not well defined. Geodesics on a translation sur-
+face, on the contrary, do not change their directions. This yields a technical
+advantage of translation surfaces over polygons [104]. The crucial advantage
+comes, however, from the natural action of the group SL(2, R) on translation
+surfaces [106, 110, 111, 144, 131]. See section 5 for elaborations.
+   The geodesic flow of any translation surface, S, decomposes into the one-
+parameter family of directional flows btθ , 0 ≤ θ < 2π. The flow btθ is identified
+with the linear flow on S in direction θ. The Lebesgue measure on S is pre-
+served by every btθ . Thus, not only is the billiard flow of a rational polygon
+not ergodic, it decomposes as a one-parameter family of directional billiard
+flows. Let S be an arbitrary translation surface. A theorem of Kerckhoff,
+Masur, and Smillie [106] says that the flows btθ are uniquely ergodic for
+Lebesgue almost all θ. In particular, the directional billiard flow of a ratio-
+nal polygon is ergodic for almost every direction. The set N (S) ⊂ [0, 2π)
+of non-uniquely ergodic directions has positive Hausdorff dimension for the
+typical translation surface [112]; for particular classes of rational polygons
+and translation surfaces the sets N (S) are countably infinite [55, 144, 27].
+We point out that a typical translation surface does not correspond to any
+polygon, which illustrates the limitations of this relationship for the study
+of polygonal billiard. See section 5 for elaborations on the polygonal billiard
+     8A polygon P is simple if ∂P is connected.
+                            PROBLEMS ON BILLIARDS                              13
+
+and translation surfaces.
+
+   Much less is known about the billiard in irrational (i. e., arbitrary)
+polygons. Denote by T (n) the moduli space of simple euclidean n-gons.
+Since the billiard dynamics is invariant under scaling, in T (n) we identify
+polygons that coincide up to scaling. The space T (n) is a finite union of
+components which correspond to particular combinatorial data. We will
+refer to them as the combinatorial type components. Each component is
+homeomorphic to a relatively compact set of the maximal dimension in a
+Euclidean space. Let λ be the probability measure on T (n), such that
+its restrictions to the combinatorial type components are the correspond-
+ing Lebesgue measures. For instance, the space T (3) ⊂ R2 is given by
+T (3) = {(α, β) : 0 < α ≤ β < π/2}. Thus, T (3) itself is a plane triangle.
+By a theorem in [106], the set E(n) ⊂ T (n) of ergodic n-gons is residual in
+the sense of Baire category [118].
+
+Problem 7. Is λ(E(n)) > 0 ?
+
+   The case of n = 3 is especially interesting, since the mechanical system
+of three elastic point masses moving on a circle (see Figure 5) leads to the
+billiard in an acute triangle [50, 22]. Let m1 , m2 , m3 be the masses. Then
+the angles of the corresponding triangle ∆(m1 , m2 , m3 ) satisfy
+                                    r
+                                       m1 + m2 + m3
+(5)                     tan αi = mi                    .
+                                          m1 m2 m3
+We point out that the rationality of the triangle corresponding to a mechan-
+ical system of point masses does not have any obvious physical meaning.
+In the limit, when m3 → ∞, we obtain the physical system of two elastic
+particles on an interval. Thep limit of ∆(m1 , m2 ,p   m3 ) is the right triangle
+whose angles satisfy tan α1 = m1 /m2 , tan α2 = m2 /m1 .
+   Let P be an irrational polygon. Let α1 , . . . , αk be its angles. If the num-
+bers αi /π simultaneously admit a certain super-exponentially fast rational
+approximation, then P is ergodic [147]. This remarkable theorem yields
+explicit examples of ergodic polygons. However, it does not help with the
+above problem. There is some numerical evidence that irrational polygons
+are ergodic and have other stochastic properties [4, 22]. So far, there are no
+theorems confirming or precluding this.
+
+Problem 8. Give an example of an irrational but nonergodic polygon.
+
+   Let P be an arbitrary n-gon, and let a1 , . . . , an be its sides. For 1 ≤
+i ≤ n let Φi ⊂ Φ be the set of elements whose base points belong to the
+side ai . Then Φ = ∪ni=1 Φi , a disjoint decomposition. By equation (1),
+µ(Φi ) = 2 Length(ai ). The next question/conjecture concerns the structure
+of invariant sets in the phase space of a nonergodic polygon. (Compare with
+14                                  EUGENE GUTKIN
+
+
+
+
+                                                                    m3
+                  m1
+
+
+
+
+                       m2
+
+
+
+
+           Figure 5. Three perfectely elastic particles on the circle.
+
+Problem 4 in § 3.) By [106], the conjecture holds for rational polygons.
+
+Problem/Conjecture 9. Let P be an irrational n-gon, and let M ⊂ Φ be
+an invariant set of positive measure. If Φi ⊂ M for some 1 ≤ i ≤ n, then
+M = Φ.
+
+   The subject of periodic billiard orbits in polygons requires only elemen-
+tary euclidean geometry, and has immediate applications to physics. For
+instance, let ∆(m1 , m2 , m3 ) be the acute triangle corresponding to the sys-
+tem of three elastic point masses equation (5). Periodic billiard orbits in
+∆(m1 , m2 , m3 ) correspond to the periodic motions of this mechanical sys-
+tem. 9 Ironically, periodic orbits in polygons turned out to be especially
+elusive.
+
+Problem 10. Does every polygon have a periodic orbit?
+
+   Every rational polygon has periodic orbits, and much is known about
+them. Certain classes of irrational polygons have periodic orbits [28, 82].
+Every acute triangle has a classical periodic orbit - the Fagnano orbit [61].
+It corresponds to the inscribed triangle of minimal perimeter. It is not
+     9Another connection between billiards and physics arises in the study of mechanical
+linkages [132].
+                            PROBLEMS ON BILLIARDS                                15
+
+known if every acute triangle has other periodic orbits; it is also not known
+if every obtuse triangle has a periodic orbit [47, 83]. See § 5 for updates and
+elaborations.
+   A periodic orbit with an even number of segments is contained in a par-
+allel band of periodic orbits of the same length. The boundary components
+of a band are concatenations of singular orbits, the so-called generalized di-
+agonals [99]. These are the billiard orbits with endpoints at the corners.
+Periodic orbits with an odd number of segments (e. g., the Fagnano or-
+bit) are isolated. They seem to be rare; a rational polygon has at most
+a finite number of them. Denote by fP (ℓ) the number of periodic bands
+of length at most ℓ. This counting function for periodic billiard orbits in
+polygons grows subexponentially [99, 70, 71]. Conjecturally, there should be
+a universal polynomial upper bound on fP (·). See section 5 for elaborations.
+
+Problem 11. Find efficient upper and lower bounds on fP for irrational
+polygons.
+
+   From now until the end of this section we consider only rational polygons.
+By results of Masur [110, 111] and Boshernitzan [15, 16], there exist numbers
+0 < c∗ (P ) ≤ c∗ (P ) < ∞ such that c∗ (P )ℓ2 ≤ fP (ℓ) ≤ c∗ (P )ℓ2 for sufficiently
+large ℓ. We will refer to these inequalities as the quadratic bounds on peri-
+odic billiard orbits. The numbers c∗ (P ), c∗ (P ) are the quadratic constants.
+
+Problem 12. Find efficient estimates for quadratic constants.
+
+   In all known examples fP (ℓ)/ℓ2 has a limit, i. e., c∗ (P ) = c∗ (P ) = c(P ).
+In this case, we say that the polygon has quadratic asymptotics. The preced-
+ing definitions and questions have obvious counterparts for translation sur-
+faces, where periodic billiard orbits are replaced by closed geodesics. There
+is a special class of polygons and surfaces: Those satisfying the lattice prop-
+erty, or, simply, the lattice polygons and translation surfaces [143, 73, 74].
+They have quadratic asymptotics, and there are general expressions for their
+quadratic constants [55, 143, 145, 73, 74]. Besides, the quadratic constants
+for several lattice polygons are explicitly known [143, 145]. These formulas
+contain rather subtle arithmetic. The (normalized) quadratic constant of
+any lattice polygon is an algebraic number [74].
+   There is a lot of information about lattice polygons and lattice translation
+surfaces. Lattice polygons seem to be very rare. All acute lattice triangles
+have been determined [105, 122]. For obtuse triangles the question is still
+open. There is a SL(2, R)-invariant Lebesgue-class finite measure on the
+strata of the moduli space Mg of translation surface of fixed genus [39]. The
+strata correspond to the partitions 2g − 2 = p1 + · · · + pt : pi ∈ N. Hence, we
+can speak of a generic translation surface in Mg (p1 , . . . , pt ). The quadratic
+constant of the generic translation surface S ∈ Mg (p1 , . . . , pt ) depends only
+on the stratum [39, 42, 41]. These results crucially use the relationship
+16                             EUGENE GUTKIN
+
+between the Teichmüller flow [93] on Mg and linear flows on translation
+surfaces. See the surveys [113, 36, 5] for this material.
+   The results for generic translation surfaces have no consequences for ra-
+tional polygons, since the generic translation surface does not correspond to
+a polygon. However, an extension of the Teichmüller flow approach estab-
+lishes the quadratic asymptotics for a special, but nontrivial class of rational
+polygons [40].
+
+Problem 13. Does every rational polygon have quadratic asymptotics?
+
+  The following section contains updates, elaborations, and extensions of
+the preceding material.
+
+                5. Comments, updates, and extensions
+   At the time of writing this text, the problems discussed in the survey [62]
+remain open. However, the works that have since appeared contain sub-
+stantial relevant material. The main purpose of this section is to comment
+on this material. At the same time, we take the opportunity to add a few
+extensions and ramifications that for some reasons did not appear in the
+survey [62]. Accordingly, we have updated and expanded the bibliography.
+   A few recent books contain discussions of the billiard ball problem. The
+book [26] is a thorough exposition of the hyperbolic billiard dynamics. See
+§ 3. The treatise [9] contains several discussions of connections between the
+billiard ball problem and geometry. The material in [9] is relevant for all
+three types of billiard tables discussed above. The latter can be also said
+about [139]. However, the two books are fundamentally different. The book
+[9] is a comprehensive treatise on geometry, where the billiard ball problem is
+but one of a multitude of illustrative examples and applications, while [139]
+is addressed primarily to young American students, and discusses a few
+instances pertaining to the geometric aspect of the billiard. The book [52]
+exposes several applications of convex geometry to the billiard ball problem.
+See the material in § 2.
+
+
+5.1. The Birkhoff conjecture and related material.
+The traditional formulation of the Birkhoff integrability conjecture is in
+terms of the billiard map. See Definition 1 and Problem 1. The billiard
+flow on a smooth, convex table Y is a Hamiltonian system with 2 degrees of
+freedom. The Hamiltonian version of Problem 1 is as follows:
+Problem 1a. Let Y be a smooth, convex billiard table. If the billiard flow
+on Y is an integrable Hamiltonian system, then Y is an ellipse.
+
+   Although Problem 1 and Problem 1a are obviously related, a resolution
+of either one of them would not directly imply a resolution of the other. The
+                           PROBLEMS ON BILLIARDS                               17
+
+results of S. Bolotin [14] provide evidence supporting a positive resolution
+of Problem 1a.
+   Let γ ⊂ R2 be a closed convex curve. Denote by |γ| its perimeter. The
+string construction associates with any ℓ > |γ| a closed convex curve G(γ, ℓ)
+containing γ in its interior. The curve G(γ, ℓ) is obtained by the following
+“physical process”. We take a ring of length ℓ made from a soft, non-
+stretchable material and wrap it around γ. We pull the ring tight with a
+pencil; then, holding it tight, we rotate the pencil all the way around γ.
+The moving pencil will then trace the curve G(γ, ℓ). A gardener could use
+this process to design fences around his flower beds. For this reason, the
+procedure is sometimes called the gardener construction [9].
+   Let Y = Y (γ, ℓ) ⊂ R2 be the billiard table whose boundary is G(γ, ℓ).
+Then γ is a caustic for the billiard on Y [109, 76, 139]. If γ1 is an ellipse and
+ℓ1 > |γ1 |, then γ2 = G(γ1 , ℓ1 ) is a confocal ellipse. Let now ℓ2 > |γ2 |. Then
+γ3 = G(γ2 , ℓ2 ) is a confocal ellipse containing γ1 . There is a unique ℓ3 such
+that γ3 = G(γ1 , ℓ3 ). This transitivity property of gardener’s construction
+is a consequence of the integrability of billiard on an ellipse. The Birkhoff
+conjecture suggests the following problem.
+
+
+Problem 1b. Ellipses are the only closed convex curves satisfying the above
+transitivity.
+
+   This entirely geometric variant of the Birkhoff conjecture is due to R.
+Melrose. A positive solution of Problem 1b is the subject of the PhD thesis
+of Melrose’s student E. Amiran [2]. However, the work [2] contains a serious
+gap, and the question remains open.
+   Let now γ be any closed convex curve. For ℓ > |γ| let Y (ℓ) = Y (γ, ℓ) be
+the corresponding family of convex billiard tables, and let 0 < ργ (ℓ) < 1/2
+be the rotation number of the caustic γ ⊂ Y (ℓ). The rotation function
+ρ(ℓ) = ργ (ℓ) is continuous and monotonically increasing, but not strictly, in
+general. Let r ∈ (0, 1/2) be such that ρ−1 (r) = [a(r), b(r)] is a nontrivial
+interval. Then i) r is rational; ii) for ℓ ∈ [a(r), b(r)] the billiard map of
+Y (ℓ) restricted to the caustic γ is not a rotation. The converse also holds;
+[a(r), b(r)] are the phase locking intervals. The above situation is a special
+case of the dynamical phenomenon called phase locking. It is characteristic
+for one-parameter deformations in elliptic dynamics. See [77] for a study
+and a detailed discussion of this phase locking when γ is a triangle.
+   Let now γ be a convex polygon. Then the C 1 curve G(γ, ℓ) is a con-
+catenation of arcs of ellipses with foci at the corners of γ. At the points
+of transition between these elliptic arcs, typically, only one of the two foci
+changes, causing a jump in the curvature. Thus, a typical billiard table,
+say Y , obtained by this construction, is strictly convex, piecewise analytic,
+but not C 2 . The boundary ∂Y contains a finite number of points where
+the curvature jumps. A. Hubacher studied billiard tables of this class [92].
+18                              EUGENE GUTKIN
+
+She proved that there is an open neighborhood Ω ⊂ Y of ∂Y such that any
+caustic in Y belongs to the complement of Ω [92].
+   Recall that γ is a caustic of Y (γ, ℓ) for any ℓ > |γ|. There is an analogy
+between Hubacher’s theorem and a result in [76] which says that billiard
+caustics stay away from the table’s boundary if it contains points of very
+small curvature. This result is a quantitative version of Mather’s theorem
+[114] that insures nonexistence of caustics if ∂Y has points of zero curvature.
+Hubacher’s theorem replaces them with jump points of the curvature. As
+opposed to [76], the work [92] does not estimate the size of the region Ω ⊂ Y
+free of caustics. It is plausible that for the typical table Y (γ, ℓ) the free of
+caustics region Ω = Ω(γ, ℓ) is the annulus between ∂Y (γ, ℓ) and γ.
+   There are polygons γ such that for special values of the string length ℓ
+the boundary ∂Y (γ, ℓ) is a C 2 curve. Let γ be the regular hexagon with
+the unit side length. Then ∂Y (γ, 14) is a C 2 curve. The work of H. Fetter
+[43] studies the billiard on Y (γ, 14). Fetter suggests that the billiard on
+Y (γ, 14) is integrable, and thus Y (γ, 14) is a counterexample to the Birkhoff
+conjecture. However, the evidence of integrability of Y (γ, 14) presented
+in [43] is mostly numerical. The present author believes that the further
+investigation of the billiard on Y (γ, 14) will confirm the Birkhoff conjecture.
+   The subject of [97] is a billiard version of the famous question of Marc
+Kac: “Can one hear the shape of a drum?” [96]. As an application of their
+results, the authors prove a conditional version of the Birkhoff conjecture.
+
+5.2. The Ivrii conjecture and related material.
+Investigations of Problem 3i) (i.e., the Ivrii conjecture) and Problem 3ii) (i.e.,
+the claims In for n > 2), as well as related questions, remain active. The
+work [8] develops a functional theoretic approach to study billiard caustics.
+As a byproduct, [8] contains yet another proof of Rychlik’s theorem stating
+that the set of 3-periodic billiard orbits has measure zero. The preprint
+[65] announced a solution of the Ivrii conjecture. Unfortunately, the work
+[65] contains a mistake; thus the conjecture remains open. The paper [51]
+announced a proof of the claim I4 : The set of 4-periodic billiard orbits has
+measure zero. The work [51] states several propositions implying the claim,
+and explains the strategy of their proofs. The approach of [51] is based on
+a study of certain foliations, on one hand, and a very detailed analysis of
+singularities of certain mappings, on the other hand. Complete proofs should
+appear shortly. There is a curious connection between the Ivrii conjecture
+and the subject of invisibility [120].
+   It is natural to investigate the counterparts of the Ivrii conjecture for the
+billiard on (simply connected) surfaces of constant curvature. The billiard
+on R2 corresponds to the zero curvature, κ = 0. Multiplying a constant
+curvature by a positive factor does not qualitatively change the geometry;
+thus, it suffices to consider the two cases κ = ±1. The surfaces in question
+are the hyperbolic plane, κ = −1, and the round unit sphere, κ = 1. Let us
+denote them by H2 and S2 respectively. On S2 the immediate analog of the
+                              PROBLEMS ON BILLIARDS                          19
+
+Ivrii conjecture fails. The paper [80] contains an example of a (not strictly)
+smooth, convex billiard table in S2 with an open set of periodic orbits. This
+observation shows the subtlety of the Ivrii conjecture for R2 . The work [13]
+contains a detailed study of 3-periodic orbits for billiard tables in H2 and
+S2 . It shows, in particular, that the set of 3-periodic billiard orbits on a
+Birkhoff billiard table in H2 has measure zero. This is the counterpart of
+Rychlik’s theorem for the hyperbolic plane.
+5.3. Extensions of the material in § 2.
+Nontrivial billiard properties can be roughly divided into three categories:
+i) Those that hold for all tables; ii) Those that hold for the typical table;
+iii) Those that hold for special billiard tables. Studies in category iii) can
+be described as follows: Let P be a property satisfied by a very particular
+billiard table, e. g., the round disc. Are there non-round tables that have
+property P? If the answer is “yes”, then describe the billiard tables having
+property P.
+    The following example illustrates the situation. Let 0 < α ≤ π/2 be an
+angle. Let Y ⊂ R2 be a Birkhoff billiard table. We say that the table Y
+has property Pα if every chord in Y that makes angle α with ∂Y at one end
+also makes angle α with ∂Y at the other end. The round table has property
+Pα for any α. A billiard table with property Pα has a very special caustic
+Γα ; we will say that Γα is a constant angle caustic. Let ρ(θ), 0 ≤ θ ≤ 2π, be
+the radius of curvature for ∂Y . Tables with the caustic Γπ/2 are well known
+to geometers: Their boundaries are the curves of constant width [9, 52]. A
+curve ∂Y has constant width if an only if its radius of curvature satisfies the
+identity
+                            ρ(θ) + ρ(θ + π) = const.
+In particular, there are non-round infinitely smooth, and even real analytic
+billiard tables in this class.
+    For 0 < α < π/2 let Pα be the class of non-round tables with the prop-
+erty Pα . The author has investigated the class Pα about 20 years ago and
+reported the results at the 1993 Pennsylvania State University Workshop
+on Dynamics [59]. The main results in [59] are as follows: The class Pα is
+nonempty if and only if α satisfies
+(6)                               tan(nα) = n tan α
+for some n > 1. The set An ⊂ (0, π/2) of solutions of equation (6) is finite
+and nonempty for n ≥ 4. For every α ∈ An there is an analytic family of
+(nonround) distinct, convex, real analytic tables Yα (s) ∈ Pα : 0 < s < 1. As
+s → 0, the tables Yα (s) converge to the unit disc. The limit Yα (1) of Yα (s),
+as s → 1, also exists, but has corners.
+   It turns out that planar regions satisfying property Pα for some angle α
+are of interest in the mathematical fluid mechanics. Besides the concept
+of Archimedean floating,10 there is a concept of capillary floating in neutral
+  10In fact, this concept goes back to Aristotle.
+20                             EUGENE GUTKIN
+
+equilibrium at a particular contact angle. This concept goes back to Thomas
+Young [154] and was further developed and investigated by R. Finn [44]. If
+Y ∈ Pα , then the infinite cylinder C = Y × R floats in neutral equilibrium
+at the contact angle π − α at every orientation. The work [64] is a detailed
+exposition of the results in [59] aimed, in particular, at the mathematical
+fluid mechanics readership. See [140, 31] for related investigations and [69]
+for additional comments.
+
+5.4. Comments and updates for the material in § 4.
+Although Problem 10 remains open, recent publications [127, 128, 91] pro-
+vided substantial evidence toward the positive answer, i.e., that every poly-
+gon does have a periodic orbit. These papers investigate periodic billiard
+orbits in obtuse triangles. Let ∆(α, β, γ) be the triangle with the angles
+α ≤ β ≤ γ. In [127, 128] R. Schwartz proves that if γ is less than or
+equal 100 degrees, then ∆(α, β, γ) has a periodic orbit. In [91] Hooper
+and Schwartz prove that if the angles α and β are sufficiently close, then
+∆(α, β, γ) has a periodic orbit. If α = β, then ∆ is an isosceles triangle. It is
+well known and elementary that isosceles triangles have periodic orbits. The
+main theorem in [91] says that any triangle which is sufficiently close to an
+isosceles one, has periodic orbit. Note that in the Hooper-Schwartz theorem
+the angles α and β can be arbitrarily small, thus γ can be arbitrarily close
+to 180 degrees.
+   Let ∆ be a triangle, and let a, b, c be the sides of ∆. The works [127, 128,
+91] build on the approach of [47], where periodic billiard orbits were coded
+by words on the alphabet {a, b, c}. The paper [47] studied relationships
+between periodic orbits and the associated words. A periodic billiard orbit
+is stable if it persists under all sufficiently small deformations of ∆. By [47],
+the stability of an orbit is equivalent to a combinatorial property of the
+associated word. For the sake of brevity, I will simply say that the words on
+the alphabet {a, b, c} satisfying this property are stable. Let T ⊂ R2 be the
+moduli space of triangles. Slightly simplifying the situation, we assume that
+T = {(x, y) ∈ R2 : 0 ≤ x, y ≤ 1}. The subsets of obtuse (resp. isosceles)
+triangles are given by x + y < 1 (resp. x = y). Let Wk be the set of stable
+words of length k, and let W = ∪k Wk . For w ∈ W let Tw ⊂ T be the open
+set of triangles having a periodic orbit with the code w. These are the tiles
+in the terminology of [91].
+   The approach of Hooper and Schwartz is to exhibit a sufficient set Wsuf f ⊂
+W so that the tiles {Tw : w ∈ Wsuf f } cover the targeted part of T . It goes
+without saying that this idea cannot be implemented without substantial
+computer power. The computer program “MacBilliards” created by Hooper
+and Schwartz does the job. Besides providing us with ample evidence to-
+wards the conjecture that every polygon has periodic billiard orbits, the
+works [127, 128, 91] have established several facts that show just how intri-
+cate the matter is. In some cases, every finite set is insufficient; then [91]
+sufficient infinite sets.
+                            PROBLEMS ON BILLIARDS                               21
+
+   Unfortunately, the survey [62] has omitted the subject of complexity of
+billiard orbits in polygons, which is very close to Problem 11. We will briefly
+discuss it below. Let P be a polygon, and let A = {a, b, c, . . .} be the set of
+its sides. Following a finite billiard orbit γ and recording the sides that it
+encounters, we obtain a word, w(γ), on the alphabet A. We say that w(γ) is
+the code of γ; the number of letters in w(γ) is the combinatorial length of γ.
+Let Wn (P ) be the set of codes of all billiard orbits with combinatorial length
+n. The function F (n) = |Wn (P )| is the full complexity of the billiard on P .
+Imposing various restrictions on the billiard orbits, we obtain conditional
+or partial complexities F∗ (n). For instance, the function fP (n) in Problem
+11 is the periodic complexity for the billiard on P . Thus, Problem 11 is a
+special case of the following open question.
+
+Problem 14. Find nontrivial, explicit bounds on partial billiard complexi-
+ties for the general polygon.11
+
+   By [99, 70, 71], the full complexity of the billiard in any polygon is subex-
+ponential. This means that for n sufficiently large F (n) < ean for any a > 0.
+Note that this result provides no subexponential bound on F (n). Very few
+nontrivial bounds on billiard complexities are known. Let fP (n) be the
+number of codes for periodic orbits in P of length at most n. For any k ∈ N
+Hooper constructed open sets Xk in the moduli space of polygons such that
+for P ∈ Xk the function fP (n) grows faster than n logk n [88]. Let gP (n) be
+the number of generalized diagonals in P of length at most n. Let T3 be
+the moduli space of triangles, endowed with the Lebesgue measure. Sche-
+glov [125] showed that√
+                         for almost every P ∈ T3 and any ε > 0 the inequality
+gp (n) < const exp(n   3−1+ε  ) holds. Note that Scheglov’s result yields explicit
+subexponential upper bounds on the full and the periodic complexities for
+almost every triangle.
+   To make Problem 14 more concrete, we state below a widely accepted
+conjecture.
+Conjecture 1. There is d ≥ 3 such that the full billiard complexity for any
+polygon has a cubic lower bound and a degree d upper bound.
+
+  The claim is established only for rational polygons, with d = 3. This is
+a consequence of the results of Masur [110, 111] about saddle connections
+on translation surfaces. We will now briefly discuss recent results on partial
+complexities that provide support for it [78]. Let P be an arbitrary polygon.
+Let 0 ≤ θ < 2π be a direction, and let z ∈ P be a point. Coding those billiard
+orbits that start off in direction θ (resp. from the point z) and counting the
+number of words of length less than or equal to n, we obtain the directional
+complexity Fθ (n) (resp. position complexity Fz (n)) for the billiard on P . It
+was known that the directional complexity grows polynomially, i.e., there
+  11The designation general polygon may be replaced by irrational polygon.
+22                                  EUGENE GUTKIN
+
+is d > 0 depending only on P such that Fθ (n) = O(nd ) for all directions
+θ [82]. By [78], for any P and any ε > 0 for almost all directions θ, we
+have Fθ (n) = O(n1+ε ). Another result in [78] says that for any P and
+any ε > 0, for almost all points z ∈ P we have Fz (n) = O(n2+ε ).12 The
+proofs are based on the relationships between the average complexity and
+individual complexities. The concept of a piecewise convex polygon exchange
+introduced in [81] yields a new approach to the billiard complexities. This
+approach works for the polygonal billiard on surfaces of arbitrary constant
+curvature.
+
+5.5. Ramifications and extensions of the polygonal billiard.
+In this section we briefly report on several generalizations of the subject
+in section § 4 that did not get discussed in [62]. The main direction in
+these developments is to replace the usual polygons by noncompact or in-
+finite polygons. The work in this direction started already at the end of
+the last century [33, 34], and flourished after the turn of the century. The
+noncompact polygons in [33, 34] are semi-infinite stairways. A stairway in
+these works is a noncompact polygon, say P , with infinitely many verti-
+cal and horizontal sides, and of finite area. In particular, P is a rational
+noncompact polygon, and we have the obvious family of directional billiard
+flows btθ , 0 ≤ θ ≤ π/2, on P . In addition to studying the ergodicity of these
+flows, the papers [33, 34] investigate escaping orbits in P , a new phenomenon
+caused by the noncompactness of P .
+   There are many kinds of noncompact polygons, both rational and irra-
+tional, bounded or unbounded, with finite or infinite area. More generally,
+there are noncompact polygonal surfaces [67], and in particular, noncompact
+translation surfaces [89, 67]. In this brave new world, there are infinite (as
+opposed to semi-infinite) stairways [90], infinite coverings of compact polyg-
+onal surfaces [67, 46, 30], and even fractals, e.g., the Koch snowflake [108].
+Besides being of interest on its own, the billiard on noncompact polygons
+comes up in physics and engineering [54, 56, 58, 32, 6].
+   All of the questions concerning the dynamics and geometry for compact
+polygons, translation surfaces, etc, have obvious counterparts in the non-
+compact world.13 The answers to these questions are sometimes unexpected
+[46, 30, 142], not at all analogous to the answers in the compact world. Be-
+sides, there are problems in the noncompact world that do not arise in the
+classical setting. One of them is the conservativity of billiard dynamics. In
+the classical setting the conservativity is ensured by the Poincaré recurrence
+theorem. We conclude this necessarily incomplete survey of noncompact
+polygonal billiard with a brief discussion of the billiard for a classical family
+of noncompact, doubly periodic polygons.
+
+     12This establishes, in particular, the unpublished results of Boshernitzan [16].
+     13Except for the billiard on a fractal table where these counterparts are not obvious
+[108].
+                             PROBLEMS ON BILLIARDS                                 23
+
+    Let 0 < a, b < 1, and let R(a, b) be the a × b rectangle. Denote by R(0,0)
+the upright rectangle R(a, b) centered at (1/2, 1/2). For (m, n) ∈ Z2 set
+R(m,n) = R(0,0) + (m, n). The region P̃ (a, b) = R2 \ ∪(m,n)∈Z2 R(m,n) is
+a noncompact rational polygon of infinite area. We will refer to it as the
+rectangular Lorenz gas. The randomized version of P̃ (a, b) is the famous
+wind-tree model of statistical physics [38]. For 0 ≤ θ < π/2 denote by btθ the
+directional billiard flows on P̃ (a, b). The work [30] works out the ergodic
+decomposition of btθ on P̃ (a, b) for particular directions θ and sufficiently
+small a and b, provided that a/b be irrational. The directions in question
+are θ = arctan(q/p) corresponding to (p, q) ∈ N2 such that the flow line of
+btθ emanating from a corner of R(0,0) reaches the homologous corner of R(p,q)
+bypassing the obstacles. Although these directions form a finite set, it is
+asymptotically dense as a, b go to zero. The dissipative component of btθ
+is spanned by the straight lines14 avoiding the obstacles. The conservative
+part of btθ decomposes as a direct sum of 2pq identical ergodic flows. The
+decomposition is as follows. There is a certain subgroup H(p,q) ⊂ Z2 of
+index 2pq. Let S1 , . . . , S2pq ⊂ Z2 be its cosets. The ergodic component of btθ
+corresponding to the coset Si , 1 ≤ i ≤ 2pq, is spanned by the billiard orbits
+that encounter the obstacles R(m,n) , where (m, n) ∈ Si . Thus, the ergodic
+decomposition of the flow in the (p, q) direction is induced by a natural
+partition of the set of obstacles in the configuration space. For instance, the
+two ergodic components of the flow in the direction π/4 correspond to the
+billiard orbits on P̃ (a, b) that encounter the obstacles R(m,n) with even and
+odd m + n respectively.
+    These results follow from the ergodicity of certain Z2 -valued cocycles over
+irrational rotations [30] established by the classical methods of ergodic the-
+ory for infinite invariant measures [1, 29, 126]. The explicit ergodic decom-
+position of the (conservative part of) the directional flows yields nontrivial
+consequences for the recurrence and the spatial distribution of typical bil-
+liard orbits [30]. The recurrence in the direction π/4 has been discussed
+in the physics literature [84]. Judging by the results in [30, 46] etc, the
+noncompact polygonal billiard may yield further surprises.
+5.6. Security for billiard tables and related questions.
+This subject arose quite recently. It has to do with the geometry of billiard
+orbits as curves on the configuration space. Let Ω ⊂ R2 be any billiard
+table. For any pair x, y ∈ Ω (in particular for pairs x, x) let Γ(x, y) be the
+set of billiard orbits in Ω that connect x and y. We say that the pair x, y
+is secure if there exists a finite set {z1 , . . . , zn } ⊂ Ω \ {x, y} such that every
+γ ∈ Γ(x, y) passes through some zi . We say that z1 , . . . , zn are blocking
+points for x, y. We call Ω secure if every pair of points is secure. Thus, to
+show that Ω is insecure means to find a pair x, y that cannot be blocked
+with a finite set of blocking points. The questions that arise are: i) What
+  14With the slopes ±q/p.
+24                              EUGENE GUTKIN
+
+tables Ω are secure?; ii) If Ω is insecure, how insecure is it? For instance, is
+it true that every pair x, y ∈ Ω is insecure, that almost all pairs x, y ∈ Ω are
+insecure, etc.
+   The subject, in disguise of problems about bodyguards came up in the
+Mathematical Olympiad literature. The recent interest in security got trig-
+gered by [87]. The authors, who were then students at Cambridge University,
+studied the security of polygons. The main claim in [87] is that every ra-
+tional polygon is secure. Regular n-gons provide a counterexample to the
+claim: A regular n-gon is secure if and only if n = 3, 4, 6 [63]. See [64] for
+related results. Although the statement is elementary, the proof is not. The
+claim follows from a study of security in translation surfaces, and is based
+on [55, 143, 145, 73, 74, 72]. However, the general study of security for
+polygons has just begun.
+
+Problem 15. To characterize secure polygons. In particular, establish a
+criterion of security for rational polygons.
+
+   Triangles with the angles of 30, 60, 90 and 45, 45, 90 degrees, as well as the
+equilateral triangle and the rectangles are the only polygons whose transla-
+tion surfaces are flat tori, and hence their billiard flows are integrable [55].
+Following [55], we will call them integrable polygons. A polygon P is almost
+integrable if it is tiled under reflections by one of the integrable polygons
+[75]. By [63], every almost integrable polygon is secure.
+
+Conjecture 2. A polygon is secure if and only if it is almost integrable.
+
+   Almost integrable polygons are certainly rational. Conjecture 2 would
+imply, in particular, that every irrational polygon is insecure. At present,
+the problem of insecurity for general polygons seems hopeless. However,
+the security framework makes sense for arbitrary billiard tables, and more
+generally, for arbitrary riemannian manifolds (with boundary, corners, and
+singularities, in general). Security of riemannian manifolds is related to the
+growth of the number of connecting geodesics, and hence to their topological
+entropy [21, 66]. Not much is known about the security in non-polygonal
+billiard tables Ω. Let Ω be a Birkhoff billiard table. Approximating ∂Ω
+locally by the arcs of its osculating circles, it is intuitively clear that pairs
+of sufficiently close points x, y ∈ ∂Ω are insecure; the work [141] confirms it.
+   Much more is known about the security of compact, smooth Riemannian
+manifolds. Flat manifolds are secure [63, 21]. For a flat torus, the proof is
+elementary [63]. For general flat manifolds, this follows from the Bieberbach
+theorem [21].
+
+Conjecture 3. A compact, smooth riemannian manifolds is secure if and
+only if it is flat.
+                              PROBLEMS ON BILLIARDS                                     25
+
+   Conjecture 3 has been established for various classes of compact Rie-
+mannian manifolds [21, 79, 7]. In particular, it holds for all compact sur-
+faces of genus greater than zero [7]. Thus, among surfaces, it remains to
+prove it for arbitrary smooth Riemannian metrics on the two-sphere. The
+work [49] gives examples of totally insecure real analytic metrics on the two-
+sphere; [48] shows that higher dimensional compact Riemannian manifolds
+are generically insecure.
+Acknowledgements. The author gratefully acknowledges discussions with
+many mathematicians concerning this survey and the comments of anony-
+mous referees. The work was partially supported by the MNiSzW Grant N
+N201 384834.
+
+
+                                    References
+ [1] J. Aaronson, An Introduction to Infinite Ergodic Theory, A. M. S., Providence, RI,
+     1997.
+ [2] E. Amiran, Caustics and evolutes for convex planar domains J. Differential Geom.
+     28 (1988), 345 - 357.
+ [3] S. Angenent, A remark on the topological entropy and invariant circles of an area
+     preserving twist map, Proceedings IMA, Vol. 44 (1992), 1 - 6.
+ [4] R. Artuso, G. Casati, I. Guarneri, Numerical study on ergodic properties of triangular
+     billiards, Phys. Rev. E 55 (1997), 6384 - 6390.
+ [5] A. Avila, Chaoticity of the Teichmller flow, in “Homogeneous flows, moduli spaces
+     and arithmetic”, 321 - 338, Clay Math. Proc., 10, Amer. Math. Soc., Providence,
+     RI, 2010.
+ [6] P. Bachurin, K. Khanin, J. Marklof, A. Plakhov, Perfect retroreflectors and billiard
+     dynamics, J. Mod. Dyn. 5 (2011), 33 - 48.
+ [7] V. Bangert and E. Gutkin, Insecurity for compact surfaces of positive genus, Geom.
+     Dedicata 146 (2010), 165 - 191.
+ [8] Yu. Baryshnikov, V. Zharnitsky, Sub-Riemannian geometry and periodic orbits in
+     classical billiards, Math. Res. Lett. 13 (2006), 587 - 598.
+ [9] M. Berger, Geometry revealed. A Jacob’s ladder to modern higher geometry,
+     Springer, Heidelberg, 2010.
+[10] M. Bialy, Convex billiards and a theorem by E. Hopf, Math. Zeitschr. 214 (1993),
+     147 - 154.
+[11] M. Bialy, Hopf rigidity for convex billiards on the hemisphere and hyperbolic plane,
+     preprint arXiv:1205.3873 (2012).
+[12] G.D.       Birkhoff,    Dynamical      Systems,      A.M.S.,     Providence      1927;
+     <http://www.ams.org/bookstore/collseries>.
+[13] V. Blumen, K.Y. Kim, J. Nance, V. Zharnitsky, Three-period orbits in billiards on
+     the surfaces of constant curvature, preprint arXiv:1108.0987v2 (2011).
+[14] S.V. Bolotin, Integrable Birkhoff billiards, Vestnik Moskov. Univ. Ser. I Mat. Mekh.
+     (1990), 33 - 36. (in Russian)
+[15] M. Boshernitzan, A condition for minimal interval exchange maps to be uniquely
+     ergodic, Duke Math. J. 52 (1985), 733 - 752.
+[16] M. Boshernitzan, Unpublished Manuscript.
+[17] L. Bunimovich, On the ergodic properties of certain billiards, Func. Analys. & Appl.
+     8 (1974), 254 - 255.
+[18] L. Bunimovich, Billiards and other hyperbolic systems, pp. 192 - 233 in Encyclopedia
+     of Mathematical Sciences vol. 100, Springer-Verlag, New York 2000.
+26                                  EUGENE GUTKIN
+
+ [19] L. Bunimovich, Ya. Sinai, N. Chernov, Markov partitions for two-dimensional hy-
+      perbolic billiards, Russ. Math. Surv. 45 (1990), 105 - 152.
+ [20] L. Bunimovich, Ya. Sinai, N. Chernov, Statistical properties of two-dimensional hy-
+      perbolic billiards, Russ. Math. Surv. 46 (1991), 47 - 106.
+ [21] K. Burns and E. Gutkin, Growth of the number of geodesics between points and
+      insecurity for Riemannian manifolds, Discrete Contin. Dyn. Syst. 21 (2008), 403 -
+      413.
+ [22] G. Casati and T. Prosen, Mixing property of triangular billiards, Phys. Rev. Lett.
+      83 (1999), 4729 - 4732.
+ [23] N. Chernov, Topological entropy and periodic points of two-dimensional hyperbolic
+      billiards, Funct. Anal. Appl. 25 (1991), 39 - 45.
+ [24] N. Chernov, Entropy, Lyapunov exponents and mean-free path for billiards, J. Stat.
+      Phys. 88 (1997), 1 - 29.
+ [25] N. Chernov, Decay of correlations in dispersing billiards, J. Stat. Phys. 94 (1999),
+      513 - 556.
+ [26] N. Chernov, R. Markarian, Chaotic billiards, American Mathematical Society, Prov-
+      idence, RI, 2006.
+ [27] Y. Cheung, Hausdorff dimension of the set of nonergodic directions, with an appen-
+      dix by M. Boshernitzan, Ann. Math. 158 (2003), 661 - 678.
+ [28] B. Cipra, R. Hanson, E. Kolan, Periodic trajectories in right-triangle billiards, Phys.
+      Rev. E 52 (1995), 2066 - 2071.
+ [29] J.-P. Conze, Recurrence, ergodicity and invariant measures for cocycles over a rota-
+      tion, Contemporary Mathematics 485, A.M.S., Providence, RI, (2009), 45 - 70.
+ [30] J.-P. Conze and E. Gutkin, On recurrence and ergodicity for geodesic flows on non-
+      compact periodic polygonal surfaces, Erg. Theor. & Dyn. Syst. 32 (2012), 491 - 515.
+ [31] V. Cyr, A number theoretic question arising in the geometry of plane curves and in
+      billiard dynamics, Proc. A.M.S. 140 (2012), 3035 - 3040.
+ [32] M. Daniel and E. Gutkin, The dynamics of a generalized Heisenberg ferromagnetic
+      spin chain, Chaos: Interdiscipl. Journ. Nonlin. Science 5 (1995), 439 - 443.
+ [33] M. Degli Esposti, G. Del Magno, M. Lenci, An infinite step billiard, Nonlinearity 11
+      (1998), 991 - 1013.
+ [34] M. Degli Esposti, G. Del Magno, M. Lenci, Escape orbits and ergodicity in infinite
+      step billiards, Nonlinearity 13 (2000), 1275 - 1292.
+ [35] R. de la Llave, A tutorial on KAM theory, 175 - 292, Proc. Sym-
+      pos. Pure Math. 69,             Amer. Math. Soc.,          Providence,     RI, 2001;
+      <ftp://ftp.ma.utexas.edu/pub/papers/llave/tutorial.pdf>.
+ [36] L. DeMarco, The conformal geometry of billiards, Bull. Amer. Math. Soc. 48 (2011),
+      33 - 52.
+ [37] R. Douady, Applications du théorème des tores invariants, Univ. Paris 7, Thèse
+      3-eme cycle, 1982.
+ [38] P. Ehrenfest and T. Ehrenfest, Encyclopedia article (1912); english translation in
+      ”The conceptual foundations of the statistical approach in mechanics”, Cornell Uni-
+      versity Press, Ithaca, N.Y., 1959.
+ [39] A. Eskin, H. Masur, Asymptotic formulas on flat surfaces, Erg. Theor. & Dyn. Sys.
+      21 (2001), 443 - 478.
+ [40] A. Eskin, H. Masur, M. Schmoll, Billiards in rectangles with barriers, Duke Math.
+      J. 118 (2003), 427 - 463.
+ [41] A. Eskin, H. Masur, A. Zorich, Moduli spaces of abelian differentials: The principal
+      boundary, counting problems and the Siegel - Veech constants, Publ. Math. Inst.
+      Hautes Études Sci. 97 (2003), 61 - 179.
+ [42] A. Eskin, A. Okunkov, Asymptotics of numbers of branched coverings of a torus and
+      volumes of moduli spaces of holomorphic differentials, Invent. Math. 145 (2001), 59
+      - 103.
+                              PROBLEMS ON BILLIARDS                                      27
+
+[43] H.L. Fetter, Numerical exploration of a hexagonal string billiard, Physica D 241
+     (2012), 830 - 846.
+[44] R. Finn, Floating bodies subject to capillary attractions, J. Math. Fluid Mech. 11
+     (2009), 443 - 458.
+[45] R.H. Fox and R.B. Kershner, Concerning the transitive properties of geodesics on a
+     rational polyhedron, Duke Math. J. 2 (1936), 147 - 150.
+[46] K. Fraczek, C. Ulcigrai, Non-ergodic Z-periodic billiards and infinite translation sur-
+     faces, arXiv:1109.4584 (2011).
+[47] G. Galperin, A. Stepin, Ya. Vorobets, Periodic orbits in polygons: generating mech-
+     anisms, Russ. Math. Surv. 47 (1992), 5 - 80.
+[48] M. Gerber and Wah-Kwan Ku, A dense G-delta set of Riemannian metrics without
+     the finite blocking property, Math. Res. Letters 18 (2011), 389 - 404.
+[49] M. Gerber and Lihuei Liu, Real analytic metrics on S 2 with total absence of finite
+     blocking, preprint arXiv:1109.1336 (2011).
+[50] S.L. Glashow and L. Mittag, Three rods on a ring and the triangular billiard, J. Stat.
+     Phys. 87 (1997), 937 - 941.
+[51] A.A. Glutsyuk and Yu.G. Kudryashov, On quadrilateral orbits in planar billiards,
+     Dokl. Math. 83 (2011), 371 - 373.
+[52] P.M. Gruber, Convex and discrete geometry, Springer, Berlin, 2007.
+[53] B. Gutkin, U. Smilansky, E. Gutkin, Hyperbolic billiards on surfaces of constant
+     curvature, Comm. Math. Phys. 208 (1999), 65 - 90.
+[54] E. Gutkin and M. Kac, Propagation of chaos and the Burgers equation, SIAM Journ.
+     Appl. Math. 43 (1983), 971 - 980.
+[55] E. Gutkin, Billiard flows on almost integrable polyhedral surfaces, Erg. Theor. &
+     Dyn. Sys. 4 (1984), 560 - 584.
+[56] E. Gutkin, Asymptotics of trajectories for cone potentials, Phys. D 17 (1985), 235
+     - 242.
+[57] E. Gutkin, Billiards in polygons, Physica D 19 (1986), 311 - 333.
+[58] E. Gutkin, Continuity of scattering data for particles on the line with directed repul-
+     sive interactions, Journ. Math. Phys. 28 (1987), 351 - 359.
+[59] E. Gutkin, Billiard tables of constant width and the dynamical characterizations of
+     the circle, Workshop on Dynamics and Related Topics, PennState U. (1993), 21 -
+     24.
+[60] E. Gutkin, Billiards in polygons: Survey of recent results, J. Stat. Phys. 83 (1996),
+     7 - 26.
+[61] E. Gutkin, Two applications of calculus to triangular billiards, Amer. Math. Monthly
+     104 (1997), 618 - 623.
+[62] E. Gutkin, Billiard dynamics: a survey with the emphasis on open problems, Regul.
+     & Chaot. Dyn. 8 (2003), 1 - 13.
+[63] E. Gutkin, Blocking of billiard orbits and security for polygons and flat surfaces,
+     GAFA: Geom. & Funct. Anal. 15 (2005), 83 - 105.
+[64] E. Gutkin, Insecure configurations in lattice translation surfaces, with applications
+     to polygonal billiards, Discr. Contin. Dyn. Syst. 16 (2006), 367 - 382.
+[65] E. Gutkin, A few remarks on periodic orbits for planar billiard tables, preprint
+     arXiv:math/0612039 (2006).
+[66] E. Gutkin, Topological entropy and blocking cost for geodesics in Riemannian man-
+     ifolds, Geom. Dedicata 138 (2009), 13 - 23.
+[67] E. Gutkin, Geometry, topology and dynamics of geodesic flows on noncompact polyg-
+     onal surfaces, Reg. & Chaot. Dyn. 15 (2010), 482 – 503.
+[68] E. Gutkin, Capillary floating and the billiard ball problem, J. Math. Fluid Mech. 14
+     (2012), 363 - 382.
+[69] E. Gutkin, Addendum to: Capillary floating and the billiard ball problem, preprint
+     (2012).
+28                                 EUGENE GUTKIN
+
+ [70] E. Gutkin and N. Haydn, Topological entropy of generalized polygon exchanges, Bull.
+      Amer. Math. Soc. 32 (1995), 50 - 56.
+ [71] E. Gutkin and N. Haydn, Topological entropy of polygon exchange transformations
+      and polygonal billiards, Erg. Theor. & Dyn. Sys. 17 (1997), 849 - 867.
+ [72] E. Gutkin, P. Hubert, T. Schmidt, Affine diffeomorphisms of translation surfaces:
+      periodic points, Fuchsian groups, and arithmeticity, Ann. Sci. Ecole Norm. Sup. 36
+      (2003), 847 - 866.
+ [73] E. Gutkin and C. Judge, The geometry and arithmetic of translation surfaces with
+      applications to polygonal billiards, Math. Res. Lett. 3 (1996), 391 - 403.
+ [74] E. Gutkin and C. Judge, Affine mappings of translation surfaces: geometry and
+      arithmetic, Duke Math. J. 103 (2000), 191 – 213.
+ [75] E. Gutkin and A. Katok, Weakly mixing billiards, Holomorphic dynamics (Mexico,
+      1986), 163 - 176, Lecture Notes Math. 1345, Springer, Berlin, 1988.
+ [76] E. Gutkin and A. Katok, Caustics for inner and outer billiards, Comm. Math. Phys.
+      173 (1995), 101 - 133.
+ [77] E. Gutkin and O. Knill, Billiards that share a triangular caustic, 199 - 213, Adv.
+      Ser. Nonlinear Dynam. 8, World Sci. Publ., River Edge, NJ, 1996.
+ [78] E. Gutkin and M. Rams, Growth rates for geometric complexities and counting func-
+      tions in polygonal billiards, Erg. Theor. & Dyn. Sys. 29 (2009), 1163 - 1183.
+ [79] E. Gutkin and V. Schroeder, Connecting geodesics and security of configurations in
+      compact locally symmetric spaces, Geom. Dedicata 118 (2006), 185 - 208.
+ [80] E. Gutkin and S. Tabachnikov, Billiards in Finsler and Minkowski geometries, J.
+      Geom. & Phys. 40 (2001/2), 277 - 301.
+ [81] E. Gutkin and S. Tabachnikov, Complexity of piecewise convex transformations in
+      two dimensions, with applications to polygonal billiards on surfaces of constant cur-
+      vature, Mosc. Math. J. 6 (2006), 673 - 701.
+ [82] E. Gutkin and S. Troubetzkoy, Directional flows and strong recurrence for polygonal
+      billiards, Pittman Res. Notes in Math. No 362 (1997), 21 - 45.
+ [83] L. Halbeisen and N. Hungerbühler, On periodic billiard trajectories in obtuse trian-
+      gles, SIAM Review 42 (2000), 657 - 670.
+ [84] J. Hardy and J. Weber, Diffusion in a periodic wind-tree model, J. Math. Phys. 21
+      (1980), 1802 - 1808.
+ [85] G.H. Hardy and E.M. Wright, An introduction to the theory of numbers, Oxford U.
+      Press, London 1938.
+ [86] B. Hasselblatt and A. Katok (editors), Handbook of Dynamical Systems, Volume
+      1A, Elsevier, Amsterdam 2002.
+ [87] P. Hiemer, V. Snurnikov, Polygonal billiards with small obstacles, J. Stat. Phys. 90
+      (1998), 453 - 466.
+ [88] W.P. Hooper, Lower bounds on growth rates of periodic billiard trajectories in some
+      irrational polygons, J. Mod. Dyn. 1 (2007), 649 - 663.
+ [89] W.P. Hooper, Dynamics on an infinite surface with the lattice property, preprint
+      arXiv:0802.0189 (2000).
+ [90] W.P. Hooper, P. Hubert, B. Weiss, Dynamics on the infinite staircase, preprint
+      (2010).
+ [91] W.P. Hooper, R.E. Schwartz, Billiards in nearly isosceles triangles, J. Mod. Dyn. 3
+      (2009), 159 - 231.
+ [92] A. Hubacher, Instability of the boundary in the billiard ball problem, Comm. Math.
+      Phys. 108 (1987), 483 - 488.
+ [93] Y. Imayoshi, M. Taniguchi, An introduction to Teichmüller spaces, Springer-Verlag,
+      Tokyo, 1992.
+ [94] N. Innami, Convex curves whose points are vertices of billiard triangles, Kodai Math.
+      J. 11 (1988), 17 - 24.
+                               PROBLEMS ON BILLIARDS                                      29
+
+ [95] V. Ivrii, The second term of the spectral asymptotic expansion for the Laplace-
+      Beltrami operator on manifolds with a boundary, Func. Anal. & Appl. 14 (1980), 98
+      - 106.
+ [96] M. Kac, Can one hear the shape of a drum?, Amer. Math. Monthly 73 (1966), 1 -
+      23.
+ [97] V. Kaloshin and A. Sorrentino, On conjugacy of convex billiards, preprint
+      arXiv:1203.1274 (2012).
+ [98] A. Katok, Lyapunov exponents, entropy and periodic orbits for diffeomorphisms,
+      Inst. Hautes Etudes Sci. Publ. Math. 51 (1980), 137 - 173.
+ [99] A. Katok, The growth rate for the number of singular and periodic orbits for a
+      polygonal billiard, Comm. Math. Phys. 111 (1987), 151 - 160.
+[100] A. Katok, The billiard table as a mathematician’s playground, (in Russian), Publi-
+      cations of the Moscow Center for Continuing Mathematical Education, 2002.
+[101] A. Katok (With the collaboration of Keith Burns), Infinitesimal Lyapunov functions,
+      invariant cone families and stochastic properties of smooth dynamical systems, Erg.
+      Theor. & Dyn. Sys. 14 (1994), 757 - 785.
+[102] A. Katok and B. Hasselblatt, Introduction to the modern theory of dynamical sys-
+      tems, CUP, Cambridge 1995.
+[103] A. Katok, J.-M. Strelcyn, Invariant manifolds, entropy and billiards; smooth maps
+      with singularities, LNM No 1222, Springer-Verlag, Berlin 1986.
+[104] A. Katok, A. Zemlyakov, Topological transitivity of billiards in polygons, Math. Notes
+      18 (1975), 760 – 764.
+[105] R. Kenyon and J. Smillie, Billiards on rational-angled triangles, Comment. Math.
+      Helv. 75 (2000), 65-108.
+[106] S. Kerckhoff, H. Masur, J. Smillie, Ergodicity of billiard flows and quadratic differ-
+      entials, Ann. Math. 124 (1986), 293 - 311.
+[107] V. Kozlov and D. Treshchev, Billiards, A. M. S., Providence 1991.
+[108] M.L. Lapidus, R.G. Niemeyer Sequences of compatible periodic hybrid orbits of pre-
+      fractal Koch snowflake billiards, preprint arXiv:1204.3133 (2012).
+[109] V. Lazutkin, The existemce of caustics for the billiard problem in a convex domain,
+      Math. USSR Izv. 7 (1973), 185 - 214.
+[110] H. Masur, Lower bounds for the number of saddle connection and closed trajectories
+      of a quadratic differential, in “Holomorphic Functions and Moduli”, vol. 2, Springer-
+      Verlag, New York 1988.
+[111] H. Masur, The growth rate of trajectories of a quadratic differential, Erg. Theor. &
+      Dyn. Sys. 10 (1990), 151-176.
+[112] H. Masur and J. Smillie, Hausdorff dimension of sets of nonergodic measured folia-
+      tions, Ann. Math. 134 (1991), 455 - 543.
+[113] H. Masur, S. Tabachnikov, Rational billiards and flat structures, pp. 1015 - 1089 in
+      Handbook of Dynamical Systems, Elsevier, Amsterdam 2002.
+[114] J. Mather, Glancing billiards, Erg. Theor. & Dyn. Sys. 2 (1982), 397 - 403.
+[115] J. Moser, On invariant curves of area-preserving mappings of an annulus, Nachr.
+      Akad. Wiss. Göttingen Math.-Phys. Kl. II (1962), 1 - 20.
+[116] J. Moser, Remark on the paper: “On invariant curves of area-preserving mappings
+      of an annulus”, Nachr. Akad. Wiss. Göttingen Math.-Phys. Kl. II (1962), 1 - 20,
+      Regul. Chaotic Dyn. 6 (2001), 337 - 338.
+[117] V.I. Oseledets, A multiplicative ergodic theorem. Lyapunov characteristic numbers
+      for dynamical systems, Trans. Moscow Math. Soc. 19 (1968), 197 - 231.
+[118] J.C. Oxtoby, Measure and category, Springer-Verlag, New York 1996.
+[119] V. Petkov and L. Stojanov, On the number of periodic reflecting rays in generic
+      domains, Erg. Theor. & Dyn. Sys. 8 (1988), 81 - 91.
+[120] A. Plakhov, V. Roshchina, Invisibility in billiards, Nonlinearity 24 (2011), 847 - 854.
+30                                  EUGENE GUTKIN
+
+[121] H. Poritsky, The billiard ball problem on a table with a convex boundary - An illus-
+      trative dynamical problem, Ann. Math. 51 (1950), 446 - 470.
+[122] J.-Ch. Puchta, On triangular billiards, Comment. Mathem. Helv. 76 (2001), 501 –
+      505.
+[123] M. Rychlik, Periodic points of the billiard ball map in a convex domain, J. Diff.
+      Geom. 30 (1989), 191 - 205.
+[124] Yu. Safarov and D. Vassiliev, The asymptotic distribution of eigenvalues of partial
+      differential operators, A.M.S., Providence 1997.
+[125] D. Scheglov, Complexity of typical triangle billiards, arXiv:1202.1244 (2012).
+[126] K. Schmidt, Lectures on Cocycles of Ergodic Transformations Groups, Lecture Notes
+      in Mathematics, N.1, MacMillan Co., India, 1977.
+[127] R.E. Schwartz, Obtuse triangular billiards. I. Near the (2, 3, 6) triangle, Experiment.
+      Math. 15 (2006), 161 - 182.
+[128] R.E. Schwartz, Obtuse triangular billiards. II. One hundred degrees worth of periodic
+      trajectories, Experiment. Math. 18 (2009), 137 - 171.
+[129] Ya. Sinai, On the foundations of the ergodic hypothesis for a dynamical system of
+      statistical mechanics, Dokl. Akad. Nauk SSSR 153 (1963), 1261 - 1264. (In Russian.
+      English transl: Soviet Math. Dokl. 4 (1963), 1818 - 1822.)
+[130] Ya. Sinai, Dynamical systems with elastic reflections: Ergodic properties of dispersing
+      billiards, Uspekhi Mat. Nauk 25 (1970), 141 - 192. (in Russian)
+[131] J. Smillie, The dynamics of billiard flows in rational polygons, pp. 360 - 382 in
+      Encyclopedia of Mathematical Sciences vol. 100, Springer-Verlag, New York 2000.
+[132] A.B. Sossinsky, Configuration spaces of planar mechanical linkages with one degree
+      of freedom, Russ. J. Math. Phys. 15 (2008), 530–541.
+[133] P. Stäckel, Geodätische linien auf Polyederflächen, Rend. Circ. Mat. Palermo 22
+      (1906), 141 - 151.
+[134] L. Stojanov, An estimate from above on the number of periodic orbits for semi-
+      dispersed billiards, Comm. Math. Phys. 124 (1989), 217 - 227.
+[135] L. Stojanov, Note on the periodic points of the billiard, J. Diff Geom. 34 (1991), 835
+      - 837.
+[136] D. Szasz, On the K-property of some planar hyperbolic billiards, Comm. Math. Phys.
+      145 (1992), 595 - 604.
+[137] D. Szasz (editor), Hard Ball Systems and the Lorentz Gas, Encyclopedia of Mathe-
+      matical Sciences vol. 101, Springer-Verlag, Berlin 2000.
+[138] S. Tabachnikov, Billiards, Soc. Math. de France, Paris 1995.
+[139] S. Tabachnikov, Geometry and billiards, American Mathematical Society, Provi-
+      dence, RI, 2005.
+[140] S. Tabachnikov, Tire track geometry: variations on a theme, Israel J. Math. 151
+      (2006), 1 - 28.
+[141] S. Tabachnikov, Birkhoff billiards are insecure, Discrete Contin. Dyn. Syst. 23
+      (2009), 1035 - 1040.
+[142] R. Trevino, On the ergodicity of flat surfaces of finite area, preprint (2012).
+[143] W. Veech, Teichmuller curves in modular space, Eisenstein series, and an applica-
+      tion to triangulat billiards, Inv. Math. 97 (1989), 553 - 583.
+[144] W. Veech, Modular spaces of quadratic differentials, J. Analyse Math. 55 (1990),
+      117 - 171.
+[145] W. Veech, The billiard in a regular polygon, GAFA 2 (1992), 341 - 379.
+[146] Ya. Vorobets, On the measure of the set of periodic points of a billiard, Mat. Notes
+      55 (1994), 455 - 460.
+[147] Ya. Vorobets, Ergodicity of billiards in polygons, Mat. Sb. 188 (1997), 65 - 112.
+[148] H. Weyl, Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Dif-
+      ferentialgleichungen (mit einer Anwendung auf die Theorie der Hohlraumstrahlung),
+      Math. Ann. 71 (1912), 441 - 479.
+                               PROBLEMS ON BILLIARDS                                     31
+
+[149] M. Wojtkowski, Invariant families of cones and Lyapunov exponents, Erg. Theor. &
+      Dyn. Sys. 5 (1985), 145 - 161.
+[150] M. Wojtkowski, Principles for the design of billiards with nonvanishing Lyapunov
+      exponents, Comm. Math. Phys. 105 (1986), 391 - 414.
+[151] M. Wojtkowski, Measure theoretic entropy of the system of hard spheres, Erg. Theor.
+      & Dyn. Sys. 8 (1988), 133 - 153.
+[152] M. Wojtkowski, Two applications of Jacobi felds to the billiard ball problem, J. Diff.
+      Geom. 40 (1994), 155 - 164.
+[153] L.S. Young, Statistical properties of dynamical systems with some hyperbolicity, Ann.
+      Math. 147 (1998), 585 - 650.
+[154] T. Young, An essay on the cohesion of fluids, Philos. Trans. Roy. Soc. Lond. 95
+      (1805), 65 - 87.
+
+  Nicolaus Copernicus University, Chopina 12/18, Torun 87-100; IM PAN, Sni-
+adeckich 8, Warszawa 10, Poland
+  E-mail address: gutkin@mat.umk.pl,gutkin@impan.pl
+

@@ -1,0 +1,2 @@
+series 2.6s
+KILLED at time box after ~2.3 CPU-min of Singular: no result

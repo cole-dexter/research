@@ -1,0 +1,8 @@
+k 5 N 4 p [4/5, 3, 21/13, 52/23, 27/38] q [655016/192375, 3/4, 125/183, 375516/219155, 219155/655016]
+closure check ['0', '0', '0', '0']
+series time 9.3s
+--- order N=1: +4 eqs (terms [16, 8, 32, 16]), 5 jet variables, Singular 0.0s
+dim 2 mult 5 size 5
+--- order N=2: +6 eqs (terms [227, 146, 73, 535, 373, 227]), 10 jet variables, Singular 0.0s
+dim 3 mult 9 size 16
+KILLED at time box after ~2.4 CPU-min of Singular (process throttled to ~45% of a core): no result

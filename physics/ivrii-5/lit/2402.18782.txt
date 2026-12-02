@@ -1,0 +1,478 @@
+                                                    IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND
+                                                                  SYMPLECTIC BILLIARDS
+
+                                                                                    ANASTASIIA SHARIPOVA
+
+                                                  Abstract. We give a proof for (2n + 1, n) and (2n, n − 1)-periodic Ivrii’s conjecture for planar
+                                                  outer billiards. We also give new simple geometric proofs for the 3 and 4-periodic cases for outer
+                                                  and symplectic billiards, and generalize for higher dimensions in case of symplectic billiards.
+arXiv:2402.18782v2 [math.DS] 29 Oct 2024
+
+
+
+
+                                                                                       1. Introduction
+                                              It was shown by Ivrii [10] that Weyl’s conjecture [20] about distributions of eigenvalues of the
+                                           Laplacian in a domain with a smooth boundary holds with assumption that the set of periodic
+                                           billiard orbits in the domain has measure zero (in the phase space). For convex domains
+                                           with real analytic boundaries the measure of periodic orbits is zero and the assumption holds.
+                                           However, for non-analytic boundaries the question about the measure of periodic billiard orbits
+                                           turned out to be hard and remains a conjecture.
+                                           Conjecture 1.1. (Ivrii,1980) The set of periodic billiard orbits in a domain with a smooth
+                                           boundary (not necessarily convex) has measure zero.
+                                              Recall that the phase space consists of pairs (x, u) where x is a point on the boundary and u
+                                           is a unit vector (velocity) directed inside the domain. A periodic orbit is a finite set of points
+                                           in the phase space that are mapped to each other by a billiard map, and therefore proving the
+                                           zero measure of periodic orbits is equivalent to proving the zero measure of periodic points (in
+                                           the phase space).
+                                              The Ivrii conjecture is hard even for a fixed period. It is clear for period 2 since for each
+                                           boundary point there exists at most one 2-periodic orbit going through it, and hence the set of
+                                           2-periodic orbits has measure zero. For period 3 it is already not obvious. First, Rychlik [13]
+                                           proved using symbolic calculations that the set of 3-periodic orbits for a planar domain has
+                                           measure zero. Stojanov [14] simplified his calculations and later Wojtkovski [21] gave a new
+                                           simple proof using the Jacobi fields. Then Vorobets [18] proved a 3-periodic case for domains in
+                                           higher dimensions. Finally, Glutsyuk and Kudryashov [8] solved the Ivrii conjecture for period
+                                           4 for planar domains. For all other periods the Ivrii conjecture is completely open. Recent
+                                           results of Callis [3] provide an alleged step towards disproving the Ivrii conjecture.
+                                              The Ivrii conjecture is also relevant in other geometries, and was studied in surfaces of
+                                           constant curvatures or for other billiard dynamics. See for example [2] for a proof of the
+                                           conjecture for 3-periodic orbits in billiards on the hyperbolic plane, and a disproof for billiards
+                                           on the 2-sphere. The conjecture was also studied for complex billiards [7] and projective billiards
+                                           [4].
+                                              In this paper we are interested in the similar question as the Ivrii conjecture but for outer
+                                           and symplectic billiards in convex domains. The weaker version of the Ivrii conjecture claims
+                                           that the set of periodic points has an empty interior (nowhere dense). In section 2 we give the
+                                           basic definitions of outer billiard and prove the following theorem
+                                              2020 Mathematics Subject Classification. 37C83, 37C25.
+                                              Key words and phrases. Outer billiard, symplectic billiard, periodic orbit.
+                                              This work is supported by NSF grant DMS-2005444 and by the DFG CRC-TRR 191 “Symplectic structures
+                                           in geometry, algebra and dynamics” (281071066).
+                                                                                                  1
+          IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                    2
+
+Theorem 1.2. The sets of (2n+1, n) and (2n, n−1)-periodic outer billiard orbits for a strongly
+convex planar domain with a smooth boundary have empty interiors.
+   In this paper a strongly convex domain means a domain which has positive curvature (positive
+definite second fundamental form) at every boundary point, and strictly convex means a domain
+such that each line segment connected two boundary points has all its points except endpoints
+in the interior of the domain.
+   (m, k)-periodic means m-periodic orbit with winding number k. The statement of the The-
+orem 1.2 was proven by Tumanov and Zharnitsky [17] for 3 and 4-periodic orbits (which are
+particular examples for n = 1 and n = 2) and by Tumanov [16] for (5, 2) and (6, 2) using
+approach based on exterior differential systems (EDS).
+   The Ivrii conjecture for outer billiards is false if the boundary is not smooth, as there exist
+polygonal billiards having open sets of periodic orbits, see for example Remark 5.1 in [6] or the
+proof of Proposition 5.1 in [5].
+   The idea of our proof is considering the differential of the outer billiard map after several
+iterations and proving that it cannot be identity for these periods. This idea was used by
+Tabachnikov and Genin in their paper [6] to prove this statement for a 3-periodic case. We also
+give new simple geometric proofs for periods 3 and 4.
+   In section 3 we consider symplectic billiards and prove the Ivrii conjecture for periods 3 and
+4 for any dimensions:
+Theorem 1.3. The set of 3 and 4-periodic symplectic billiard orbits in a strongly convex domain
+with a smooth boundary has an empty interior.
+ The statement was proven by Albers and Tabachnikov [1] for a planar case using the EDS
+method.
+                       2. Ivrii’s conjecture for outer billiards
+   Let X be a convex body in the plane R2 . An outer billiard is a dynamical system where a
+point x outside of X is mapped to a point y on the tangent line from x to X such that the point
+of tangency z is a midpoint between x and y. Since there are two tangent lines, we make always
+a choice such that vector xy has the same direction as an orientation of ∂X at a tangency point.
+We denote the outer billiard map by F . Outer billiard map is an area-preserving twist map
+of the exterior of X and in case of a smooth strongly convex body it is well-defined at any
+point. Outer billiard was introduced by Bernhard Neumann [12] as a model to study a stability
+problem. See [15] for a detailed introduction to outer billiards.
+
+
+
+
+                            Figure 1. Outer billiard reflection law
+   One can ask questions about periodic orbits for outer billiards. It is known that for any
+period n and any rotation number there are at least two n-periodic orbits in case of smooth
+convex domains. In this work we are interested in the upper bound (in terms of measure) of
+them. The phase space in the case of outer billiard is the exterior of a convex body and orbit is
+a set of points which are mapped to each other consecutively by the outer billiard map. Outer
+            IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                                           3
+
+billiard trajectory is defined as a polygonal line consisting of segments between consecutive
+points of an outer billiard orbit, and we say that it is n-periodic if the corresponding orbit is
+n-periodic.
+
+2.1. New proofs for n = 3 and n = 4. For these periods we prove an even stronger result
+that any tangent line contains at most two 3 and 4-periodic points. Equivalently, for any
+z ∈ ∂X there is at most one 3-periodic trajectory and at most one 4-periodic trajectory passing
+through z. We always assume that our domain X is strongly convex with a smooth boundary.
+Proposition 2.1. For any z ∈ ∂X there is at most one 3-periodic trajectory passing through
+z.
+
+
+
+
+                                       Figure 2. Two 3-periodic orbits
+
+
+Proof. Let l be a tangent line with tangency point z1 = z and assume we have two 3-periodic
+orbits (x1 , x2 , x3 ) and (x′1 , x′2 , x′3 ) with tangency points z1 , z2 , z3 and z1 , z2′ , z3′ as in the figure
+2. Since the domain is strongly convex, it lies inside both triangles △x1 x2 x3 and △x′1 x′2 x′3 by
+their construction. In particular the midpoints (which are tangency points) of one triangle lie
+inside the other.
+    Without loss of generality assume that x1 lies between x′1 and z1 , which implies that x2 lies
+between x′2 and z1 . The midpoints z2′ and z3′ lie inside △x1 x2 x3 , hence inside △z3 z2 x3 (otherwise
+z2′ lies in quadrilateral x1 x2 z2 z3 and z2 is outside the angle ∠x′1 x′2 z2′ = ∠x′1 x′2 x′3 while it should
+be in △x′1 x′2 x′3 , the same argument for z3′ ).
+    So, the segment z2′ z3′ is inside △z3 z2 x3 and parallel to its side z2 z3 since they are both
+midsegments (for △x′1 x′2 x′3 and △x1 x2 x3 respectively) and parallel to l. Then the length of
+z2′ z3′ is at most length of z2 z3 , but, on the other hand, we have
+                                         |z2′ z3′ | = |z1 x′1 | > |z1 x1 | = |z2 z3 |
+and get a contradiction.                                                                                                 □
+Proposition 2.2. For any z ∈ ∂X there is at most one 4-periodic trajectory passing through
+z.
+Proof. Let l be a tangent line with tangency point z1 = z and assume we have two 4-periodic
+orbits (x1 , x2 , x3 , x4 ) and (x′1 , x′2 , x′3 , x′4 ) with tangency points z1 , z2 , z3 , z4 and z1 , z2′ , z3′ , z4′ re-
+spectively. Since the domain is strongly convex, it lies inside both quadrilaterals x1 x2 x3 x4 and
+          IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                          4
+
+
+
+
+                                 Figure 3. Two 4-periodic orbits
+
+x′1 x′2 x′3 x′4 . In particular the midpoints (which are tangency points) of one quadrilateral lie inside
+the other and form a parallelogram (e.g. z1 z2 ∥ x1 x3 ∥ z3 z4 and z2 z3 ∥ x2 x4 ∥ z4 z1 ).
+    Without loss of generality assume that x1 lies between x′1 and z1 , which implies that x2
+lies between x′2 and z1 . Then midpoints z2′ and z4′ lie inside the angle ∠z2 z1 z4 (from strong
+convexity of X), hence the angle ∠z2′ z1 z4′ is less than angle ∠z2 z1 z4 .
+    Now we prove that a strongly convex body X cannot contain two different inscribed parallel-
+ograms such that they have a common vertex z and the angle at this vertex of one parallelogram
+lies inside the other one (strictly inside for both sides). Let z be an origin. Denote vectors of
+sides from z by v1 , v2 for a parallelogram with a bigger angle and w1 , w2 for a parallelogram
+with a smaller one. Take a basis v1 , v2 . Consider vectors from point z which are inside the angle
+between v1 and v2 and with ends on ∂X. They all, except v1 + v2 , have one of the coordinates
+bigger than 1 and the other bigger than 0 but smaller than 1 (from strong convexity of X).
+
+
+
+
+                        Figure 4. Parallelogram inside a convex domain
+
+   If w1 = (a1 , b1 ) and w2 = (a2 , b2 ), then w1 + w2 = (a1 + a2 , b1 + b2 ) and we know it also
+lies on ∂X. Notice that w1 + w2 ̸= v1 + v2 otherwise the parallelogram with a smaller angle
+is inside the parallelogram with a bigger angle. So, without loss of generality a1 + a2 > 1 and
+b1 + b2 < 1. Hence b1 < 1 and b2 < 1. Then we write
+                                        a1                a2 b 1 − a1 b 2
+                             w1 =            (w1 + w2 ) +                 v2
+                                    a1 + a2                 a1 + a2
+                                        a2                a2 b 1 − a1 b 2
+                             w2 =            (w1 + w2 ) −                 v2
+                                    a1 + a2                 a1 + a2
+For one of them both coefficients are positive (they cannot be zero as w1 , w2 are linearly
+independent and not parallel to v2 ). Without loss of generality it holds for w1 . Then their sum
+          IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                     5
+
+is
+                                        a1      a2 b 1 − a1 b 2
+                                             +                  <1
+                                     a1 + a2      a1 + a2
+because a2 b1 − a1 b2 < a2 b1 < a2 . So, we get that w1 lies in the convex hull of w1 + w2 and v2
+and this contradicts that they all lie on ∂X.                                                  □
+Remark 2.3. One can prove a weaker statement that there are no nearby 4-periodic trajectories
+passing through the same tangency point just using the figure 3. In this case point z3 is inside
+parallelogram z1 z2′ z3′ z4′ which contradicts that it lies on ∂X.
+Corollary 2.4. The sets of 3 and 4-periodic outer billiard orbits for a strongly convex domain
+in R2 with a smooth boundary have empty interiors. Moreover they have measure zero.
+Proof. Assume there is an open set U of n-periodic points. Take any x1 ∈ U and let l be
+a tangent line from x1 to X and z be a tangency point. Then U ∩ l contains an nonempty
+open interval of n-periodic points (any open ball with center in x1 intersects with l by an open
+interval) and hence there is an infinite set of n-periodic trajectories through z which contradicts
+for n = 3 and n = 4 to propositions.
+   Moreover, the set of 3 and 4-periodic points has measure zero. Indeed, let P be the set of
+3-periodic points, and assume by contradiction that it has Lebesgue measure > 0. There exists
+a point x1 ∈ P such that any neighborhood of x1 intersects P with positive measure. Since x1
+lies outside of the domain X, consider a tangent line to ∂X going through x1 , more precisely
+let a point z ∈ ∂X such that Tz ∂X contains x1 .
+   Now consider a neighborhood V of x1 . For any z ′ ∈ ∂X, endow Tz′ ∂X with the one-
+dimensional Lebesgue measure, and consider the intersection Tz′ ∂X ∩ V as a subset of the
+latter line. If V is sufficiently small, there is a neighborhood W ⊂ ∂X of z such that the family
+of sets (Tz′ ∂X ∩ V )z′ ∈W is a partition of V . By Fubini’s theorem, there is a point z ′ ∈ W such
+that Tz′ ∂X ∩ V ∩ P has non-zero measure as a subset of the line Tz′ ∂X. In particular, Tz′ ∂X
+intersects P infinitely many times which contradicts Proposition 2.1. The proof for period 4 is
+similar.
+                                                                                                 □
+Remark 2.5. For higher periods the same idea does not work, one can construct a convex domain
+X with two 5-periodic trajectories passing through the same tangency point. To construct such
+an example, it is enough to find two 5-gons which have the property that they have a common
+midpoint, and the other midpoints of each 5-gon lie inside the other. See figure 5.
+
+
+
+
+                               Figure 5. Two 5-periodic orbits
+          IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                          6
+
+Remark 2.6. This method also does not work for inner (conventional) billiards. As shown
+by Vorobetz [18] (Lemma 1) one-dimensional family of 3-periodic orbits can pass through a
+boundary point.
+2.2. The cases of (2n + 1, n) and (2n, n − 1). For any n-periodic outer billiard orbit we
+define a winding number as follows. Consider the orbit as a polygon with interior   P angles αi and
+                                                                                  1
+external angles βi = π − αi . Then the winding number of this orbit   Pis  m = 2π      βi . Denote by
+                                                                         n
+(n, m) an n-periodic orbit with winding number m. Notice that i=1 αi = π(n − 2m), hence
+0 < 2m < n.
+   Assume we have an open set U of (n, m)-periodic points, then for any x ∈ U : F n (x) = x and
+dF n |x = Id, where F n is the n-th iterate of F . The explicit form for the differential of the outer
+billiard map was found by Katok and Gutkin in [9]: for any point x0 ∈ R2 \ X with tangent
+line l to X and a tangency point z ∈ ∂X choose a coordinate system at x0 such that x-axis has
+the direction of vector zx0 and y-axis as outer normal vector at z. Then in coordinates ∂/∂x
+and ∂/∂y the differential of the outer billiard map at x0 has the following form:
+                                                  −1 − 2ρ
+                                                          
+                                         dF =            r
+                                                   0 −1
+where ρ is a radii of curvature of ∂X at z and r = |x0 z|.
+
+
+
+
+                                   Figure 6. Coordinates for dF
+  Now consider an n-periodic orbit starting from x1 as a polygon, denote its vertices as x1 , ..., xn
+and tangency points as z1 , ..., zn (zi is a midpoint between xi and xi+1 ). Let ρi be a radii of
+curvature of X at point zi , αi be an interior angle between sides xi xi+1 and xi+1 xi+2 , ri = |xi zi |.
+Then differential of F n at x1 is
+                               dF n |x1 = R(−βn )dF |xn ...R(−β1 )dF |x1
+where R(φ) is a matrix of rotation by angle φ. Indeed, after each dF |xi we should change
+coordinates to apply dF |xi+1 and it is given by the rotation by angle −βi = π + αi . We rewrite
+this product denoting the matrix of differential dF |xi by −Ai and having R(−βi ) = −R(αi ):
+                                    dF n |x1 = R(αn )An ...R(α1 )A1
+                            
+                         1 s
+A matrix of the form            is called a shear matrix and corresponds to a horizontal shear
+                         0 1
+transformation. So, the differential of the n-th iterate is equal to the product of rotations
+and shear matrices with positive elements s = 2ρ  r
+                                                    , as the curvature at each boundary point is
+positive. It appears that this product cannot be identity for some sets of angles.
+                              
+                          1 si
+Lemma 2.7. Let Ai =               be a shear matrix with positive si and assume that we have for
+                          0 1
+0 < αi < π
+                                    R(αn )An ...R(α1 )A1 = Id.
+      Pn
+Then i=1 αi > 2π.
+          IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                         7
+
+Proof. Consider all halflines l through the origin and define a quasi-direction of a halfline as
+follows:
+                           
+                           
+                             0, if l has a direction of the positive x-axis;
+                           
+                           1, if l lies in the upper halfplane;
+                    q(l) =
+                           
+                             2, if l has a direction of the negative x-axis;
+                           
+                              3, if l lies in the lower halfplane.
+                           
+
+Each shear matrix of above form rotates a halfline clockwise by some angle and preserves its
+quasi-direction. Each rotation rotates halflines counterclockwise by angles 0 < αi < π and
+does not decrease quasi-direction except for the cases when the line goes from 3 to 0 or 1.
+Consider a halfline l0 spanned by the vector (1, 0)T . After the first shear and the first rotation
+l0 has a quasi-direction 1. The second shear preserves the quasi-direction of l0 equaled 1 and
+rotates l0 clockwise by nonzero angle φ2 . Having R(αn )An ...R(α1 )A1 = Id means that after all
+shears and rotations l0 should return to quasi-direction 0. But to return backPn to 0, l0 should
+be
+Pn  rotated  at
+            Pn  least for one whole cycle  of quasi-directions 0,1,2,3,0.  If   i=1 αi ≤ 2π then
+   i=1 αi −   i=2 φi < 2π and the angle of whole rotation of l0 is less then 2π.                  □
+
+PThe Theorem 1.2 follows from the Lemma 2.7 since any (n, m)-orbit has the sum of angles
+   αi = π(n−2m) which is equal to π for (2n+1, n)-periodic orbit and 2π for (2n, n−1)-periodic
+orbit.
+  The idea of proving that the differential of n-th iterate of the outer billiard map cannot be
+identity apparently does not work for a bigger sum of angles. One can check that for any n ≥ 5,
+choosing α1 = ... = αn = (n−2)π
+                            n
+                                and s1 = ... = sn = 4 cot 2π
+                                                           n
+                                                             we get:
+                                                                n 
+                         cos (n−2)π − sin (n−2)π     1 4 cot 2π
+                                                                     
+                                n            n                n
+                                                                     1 0
+                                                                   =       .
+                         sin (n−2)π
+                               n
+                                     cos (n−2)π
+                                            n
+                                                     0    1          0 1
+
+  For example, for n = 8, we choose αi = 3π/4 and si = 4 and have:
+                                                 8         
+                          cos 3π/4 − sin 3π/4   1 4          1 0
+                                                          =         .
+                          sin 3π/4 cos 3π/4     0 1          0 1
+
+Remark 2.8. This example does not work for n = 3 and n = 4 since cot 2π
+                                                                      3
+                                                                        < 0 and cot 2π
+                                                                                     4
+                                                                                       = 0.
+
+2.3. Example of an 8-periodic union of two segments. For n = 8 it is possible not only
+to find a point with the identical differential of the eighth iterate of the outer billiard map but
+also to have two intersected segments of 8-periodic points as in the figure 7.
+   Consider a regular 8-gon with vertices x1 , ...x8 and midpoints z1 , ...z8 (zi is a midpoint between
+xi and xi+1 ). For each zi draw a hyperbola hi which touches xi xi+1 and has asymptotes xi−1 xi
+and xi+1 xi+2 . Each tangent segment to hyperbola with ends on the asymptotes is bisected by a
+tangency point [19]. So, hi touches xi xi+1 at point zi . Keep small pieces of each hi (intersection
+of the hyperbola with a small ball centered at zi ) and connect them together such that it turns
+to a closed smooth strongly convex curve. Now, one can check that there is a neighborhood U
+of x1 such that each point from segments U ∩ x1 x2 and U ∩ x1 x8 are 8-periodic.
+   Indeed, if we consider a point x′1 close to x1 on the line x1 x8 , it reflects with respect to h1
+to point x′2 on the line x2 x3 (from the hyperbola property described above) and then reflects
+with respect to h2 (same as with respect to z2 ) to the point x′3 on the line x2 x3 , and then x′3
+reflects with respect to h3 to x′4 on x4 x5 . Then x1 x′1 = x4 x′4 from a symmetry. If we continue
+we finally get that x′8 reflects with respect to z8 to x1 . Similarly, we get for the points close to
+x1 on the line x1 x2 .
+         IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                    8
+
+
+
+
+                               Figure 7. Two 8-periodic orbits
+
+2.4. Higher dimensions. For outer billiards in higher dimensions one should consider a con-
+vex body X in the standard symplectic space (R2n , ω). At any point z on the boundary ∂X
+                                                   JNz ⊂ ker ω|Tz ∂X , where Nz is an outer
+there is a one-dimensional characteristicdirection
+                                             0 I
+normal vector at point z ∈ ∂X and J =               is a standard complex structure. Then for
+                                            −I 0
+any point x outside of X there is a unique point z on the boundary such that xz is a tangent
+line with a characteristic direction. Then one can define an outer billiard map as before map-
+ping x to y on the tangent line with characteristic direction such that the tangency point is
+a midpoint between x and y. For a detailed introduction to higher outer (dual) billiards the
+reader is referred to [15].
+Question 2.9. Is it possible that for some z ∈ ∂X there is at least two 3-periodic orbits passing
+through z?
+   Another question connected with periodic points of higher dimensional outer billiards but
+slightly different from the Ivrii conjecture:
+Question 2.10. Is it possible that for some z ∈ ∂X all outer billiard trajectories through z are
+periodic?
+   For planar case the answer is no because of the existence of invariant curves with irrational
+rotation numbers far from ∂X,and so the invariant curves intersect with the tangent line through
+z implying that their intersection points are not periodic. For higher dimensions the existence
+of invariant hypersurfaces is unknown. See [11] for more details about invariant curves for outer
+billiards.
+
+                    3. Ivrii’s conjecture for symplectic billiards
+   Symplectic billiard was introduced by Albers and Tabachnikov [1] as a new inner billiard
+whose generating function is area. The precise definition of the symplectic billiard map is the
+following: for a strictly convex domain X ⊂ R2 the ray xy (x, y ∈ ∂X) reflects to the ray yz if
+xz is parallel to the tangent line of ∂X at point y.
+          IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                      9
+
+
+
+
+                          Figure 8. Symplectic billiard reflection law
+
+   To define symplectic billiard in higher dimensions one needs the choice of a tangent line.
+Similarly to the outer billiard we consider the standard symplectic space (R2n , ω) and a char-
+acteristic direction JNz for each boundary
+                                            point z ∈ ∂X (where Nz is an outer normal vector
+                               0 I
+at point z ∈ ∂X and J =               ). Then one can well define symplectic billiard.
+                             −I 0
+   Albers and Tabachnikov [1] proved using EDS that for planar symplectic billiards the set of
+3-periodic points and 4-periodic points has an empty interior. Now we give easier geometric
+proofs for these periods in both planar and higher-dimensional cases. For period 3 we use
+the results for outer billiards. The idea of our proof for period 4 is similar to the proofs of
+Propositions 2.1 and 2.2 that through any point A on the boundary of a strictly convex body
+there is at most one 4-periodic orbit. This implies that the set of 4-periodic orbits has an empty
+interior.
+
+3.1. 3-periodic orbits. Let X be a convex domain with a smooth boundary. Its 3-periodic
+symplectic billiard trajectories are given by the triangles ABC such that each side is parallel
+to the characteristic line through an opposite point (e.g. JNA parallel to BC). The three char-
+acteristic lines through points A, B, C lie in the same plane and intersect at points A1 , B1 , C1 .
+Then A1 B1 C1 is an outer billiard orbit for X. Indeed, from the parallelism of tangent segments
+A1 B1 , B1 C1 , C1 A1 with sides of the triangle ABC one gets 3 parallelograms: ABA1 C, ABCB1 ,
+and AC1 BC. Clearly, that A, B and C are midpoints of B1 C1 , A1 C1 and A1 B1 respectively. On
+the other hand, for any 3-periodic outer billiard trajectory A1 B1 C1 we have that the triangle
+consisting of the midpoints of A1 B1 C1 is a 3-periodic symplectic billiard trajectory. So, we
+have a one-to-one correspondence between 3-periodic outer billiard trajectories and 3-periodic
+symplectic billiard trajectories, hence one-to-one (continuous) correspondence for 3-periodic
+orbits.
+Lemma 3.1. The set of 3-periodic orbits of symplectic billiard has an empty interior.
+Proof. Since we have a one-to-one correspondence between 3-periodic outer billiard orbits and
+3-periodic symplectic billiard orbits, the planar case follows from corollary 2.4.
+   In higher dimensions (n > 1) if the set of 3-periodic points of symplectic billiard has nonempty
+interior then from the one-to-one correspondence described above we have an injective continu-
+ous map from some open set of 3-periodic points U (which is (4n − 2)-dimensional manifold as
+it is an open set of the phase space for symplectic billiard) to the phase space of outer billiard
+(exterior of the domain which is 2n-dimensional manifold). Hence, for n > 1 we have an in-
+jective continuous map from a manifold of higher dimension to a manifold of lower dimension,
+which is impossible. Thus, the set of 3-periodic points has an empty interior which implies
+empty interior for 3-periodic orbits.
+                                                                                                 □
+
+3.2. 4-periodic orbits.
+           IVRII’S CONJECTURE FOR SOME CASES IN OUTER AND SYMPLECTIC BILLIARDS                                 10
+
+Lemma 3.2. There is at most one 4-periodic symplectic billiard trajectory through a given
+boundary point.
+Proof. We give a general proof which works for any dimension (both planar and higher). Notice
+that for any 4-periodic trajectory ABCD (A, B, C, D are points on the boundary of the body)
+one has that the characteristic line through point A, the characteristic line through point C and
+the segment BD are parallel from the definition of the symplectic billiard map. Similarly, the
+characteristic line through point B, the characteristic line through point D and the segment AC
+are parallel. From strict convexity of the body for any point A there is exactly one point C with
+the opposite characteristic direction and there are unique points B and D with characteristic
+directions parallel to AC. Thus there is at most one 4-periodic trajectory through point A. □
+                                           Acknowledgments
+   The author thanks Sergei Tabachnikov, Vadim Zharnitsky, Peter Albers, Maciej Wojtkowski
+and Alexei Glutsyuk for fruitful discussions during the Mathematical billiard program in the
+Simons Center for Geometry and Physics. The author thanks Piotr Laskawiec for useful com-
+ments and the unknown referees for useful remarks. The author is also grateful to the hospitality
+of the Heidelberg University and the Simons Center.
+                                                References
+ [1] P. Albers and S. Tabachnikov, Introducing symplectic billiards, Adv. Math., 333 (2018), 822–867.
+ [2] V. Blumen, K. Kim, J. Nance, and V. Zharnitsky, Three-period orbits in billiards on the surfaces of constant
+     curvature, Int. Math. Res. Not., 2012 (2012), 5014–5024.
+ [3] K. Callis, Absolutely periodic billiard orbits of arbitrarily high order, preprint, 2022, arXiv:2209.11721.
+ [4] C. Fierobe, On projective billiards with open subsets of triangular orbits, preprint, 2020, arXiv:2005.02012.
+ [5] C. Fierobe, Examples of projective billiards with open sets of periodic orbits, Discrete Contin. Dyn. Syst.,
+     44(11) (2024), 3287–3301.
+ [6] D. Genin and S. Tabachnikov, On configuration spaces of plane polygons, sub-riemannian geometry and
+     periodic orbits of outer billiards, J. Mod. Dyn., 1 (2007), 155–173.
+ [7] A. Glutsyuk, On 4-reflective complex analytic billiards, J. Geom. Anal., 27 (2017), 183–238.
+ [8] A. Glutsyuk and Y. Kudryashov, No planar billiard possesses an open set of quadrilateral trajectories, J.
+     Mod. Dyn, 6 (2012), 287–326.
+ [9] E. Gutkin and A. Katok, Caustics for inner and outer billiards, Comm. Math. Phys., 173 (1995), 101–133.
+[10] V. J. Ivrii, The second term of the spectral asymptotics for a laplace-beltrami operator on manifolds with
+     boundary, Funktsional. Anal. i Prilozhen., 14 (1980), 25–34.
+[11] J. Moser, Stable and random motions in dynamical systems, Ann. of Math. Stud., 77 (1973).
+[12] B. Neumann, Sharing ham and eggs, Iota, 1 (1958), 14–18.
+[13] M. Rychlik, Periodic orbits of the billiard ball map in a convex domain, J. Differential Geom., 30 (1989),
+     191–205.
+[14] L. Stojanov, Note on the periodic points of the billiard, J. Differential Geom., 34 (1991), 835–837.
+[15] S. Tabachnikov, Dual billiards, Russian Math. Surveys, 48(6) (1993), 81–109.
+[16] A. Tumanov, Scarcity of periodic orbits in outer billiards, J. Geom. Anal., 30 (2020), 2479–2490.
+[17] A. Tumanov and V. Zharnitsky, Periodic orbits in outer billiards, Int. Math. Res. Not., 2006 (2006), Art.
+     ID 67089, 17 pp.
+[18] Y. Vorobets, On the measure of the set of periodic points of a billiard, Math. Notes, 55 (1994), 455–460.
+[19] D. Wells, The Penguin Dictionary of Curious and Interesting Geometry, Penguin Books, 1991.
+[20] H. Weyl, Das asymptotische verteilungsgesetz der eigenwerte linearer partieller differentialgleichungen (mit
+     einer anwendung auf die theorie der hohlraumstrahlung), Math. Ann., 71 (1912), 441–479.
+[21] M. Wojtkovski, Two applications of jacobi fields to the billiard ball problem, J. Differential Geom., 40
+     (1994), 155–164.
+
+   Anastasiia Sharipova, Department of Mathematics, Pennsylvania State University, Univer-
+sity Park, PA 16802, USA
+   Email address: sharipova.math@gmail.com
+

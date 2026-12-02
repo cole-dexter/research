@@ -1,0 +1,1063 @@
+                                                A FEW REMARKS ON PERIODIC ORBITS FOR
+                                                       PLANAR BILLIARD TABLES
+arXiv:math/0612039v1 [math.DS] 1 Dec 2006
+
+
+
+
+                                                                           EUGENE GUTKIN
+
+                                                   Abstract. I announce a solution of the conjecture about the mea-
+                                                   sure of periodic points for planar billiard tables. The theorem says
+                                                   that if Ω ⊂ R2 is a compact domain with piecewise C 3 boundary,
+                                                   then the set of periodic orbits for the billiard in Ω has measure zero.
+                                                   Here I outline a proof. A complete version will appear elsewhere.
+
+
+
+
+                                                                          1. Introduction
+                                               Let Ω ⊂ R2 be a connected, compact domain with a piecewise dif-
+                                            ferentiable boundary. We turn Ω into a billiard table by letting a
+                                            dimensionless ball move freely inside, bouncing elastically off of ∂Ω.
+                                            This dynamical system is the billiard in Ω. It is a very special case of
+                                            the geodesic flow. The flow lines are the billiard orbits in Ω; their prop-
+                                            erties reflect the geometry of the domain. The simplicity of the setting
+                                            makes the planar billiard an ideal “playground”: We can ask mean-
+                                            ingful questions about the billiard dynamics essentially from scratch.1
+                                            The billiard in a smooth and convex domain is the “billiard ball prob-
+                                            lem” of G.D. Birkhoff [2]; his study of periodic orbits for the billiard
+                                            ball problem remains a crowning achievement in geometric dynamics.
+                                               The properties of billiard orbits continue to attract our attention,
+                                            suggesting a variety of questions, which seem very basic and turn out
+                                            to be out of reach [4]. Many of the open questions concern periodic
+                                            billiard orbits. These orbits correspond to closed, inscribed polygons
+                                            P ⊂ Ω that have the following property: At every corner of P the
+                                            two angles between P and Ω are equal. Thus, periodic billard orbits
+                                            correspond to harmonic polygons [2]. Using variational considerations,
+                                            Birkhoff discovered that every smooth, convex billiard table had at
+                                            least two infinite families of distinct harmonic polygons, yielding the
+                                            famous Birkhoff periodic orbits.
+
+
+                                              Date: October 30, 2018.
+                                              1This is a free quote of the opinion of G.D. Birkhoff [2].
+                                                                                     1
+2                                EUGENE GUTKIN
+
+   Most open problems in this subject ask if billiard tables have “suf-
+ficiently many” periodic orbits.2 Going in the opposite direction, it is
+natural to ask how big the set of periodic billiard orbits may be. There
+are examples of billiard tables where periodic orbits admit continuous
+deformations. A classical example is the round disc: Rotating har-
+monic polygons, we obtain one-parameter families of periodic orbits of
+the same kind.
+   The property of having continuous families of periodic orbits holds
+for an arbitrary ellipse;3 there are other examples of billiard tables
+with this property. However, all of these examples yield only one-
+parameter periodic families. The question arises if there exists a billiard
+table with a two-parameter periodic family. In such a table we could
+shoot the billiard ball, varying independently the initial position and
+the initial direction, and it would keep returning to the same position
+and direction. The intuition says that no billiard table has the magic
+property. In fact, a well known conjecture states that no billiard table
+has a two-parameter family of periodic orbits [3, 4].
+
+   Periodic billiard orbits are important not only in dynamics; they are
+important in analysis. With a compact euclidean domain Ω ⊂ Rd we
+associate the infinite sequence 0 ≤ λ1 ≤ λ2 ≤ · · · of eigenvalues of
+a laplacean in Ω. There are two classical eigenvalue problems, corre-
+sponding to the dirichlet and the neumann laplaceans. The dirichlet
+eigenfunctions vanish on ∂Ω, while the values of neumann eigenfunc-
+tions are arbitrary on ∂Ω, but their normal derivatives vanish. In what
+follows we will refer to λi as the neumann or dirichlet eigenvalues of Ω.
+The motivation for studying the asymptotics of eigenvalues came from
+physics, and the mathematical formulation goes back to D. Hilbert.
+Seminal results about the eigenvalues of euclidean domains were ob-
+tained by H. Weyl around 1911-1915 [14].
+   Let NΩ (λ) be the number of eigenvalues of Ω ⊂ Rd (either neumann
+or dirichlet) that are less than or equal to λ2 . Weyl’s law is the asymp-
+totic formula
+                       NΩ (λ) = c1 vol(Ω)λd + o(λd ).                   (1)
+The constant c1 is known and depends only on the dimension. Weyl’s
+formula has numerous extensions. It is valid, mutatis mutandis, on
+closed riemannian manifolds, riemannian manifolds with boundaries,
+for higher order differential operators, etc [10].
+    2 For instance, it is not known if every convex polygon has a periodic orbit [4].
+The question is open even for obtuse triangles.
+  3 The disc being a special case of the ellipse.
+                          PERIODIC BILLIARD ORBITS                                3
+
+  The formula equation (1) holds under mild assumptions, but it yields
+only the leading term of the asymptotics of eigenvalues. Note that
+the leading term does not depend at all on the boundary ∂Ω. Weyl
+conjectured that the asymptotic expansion equation (1) continues, and
+that the second term involves vol(∂Ω). The precise formulation of his
+conjecture is the equation
+             NΩ (λ) = c1 vol(Ω)λd ± c2 vol(∂Ω)λd−1 + o(λd−1 ).                  (2)
+The constant c2 is also known and is determined by d; the sign of the
+second term depends on the boundary condition.
+   In [7] V. Ivrii proved Weyl’s conjecture for compact, C ∞ domains
+Ω ⊂ Rd , provided that billiard orbits in Ω satisfy an assumption. In
+order to prove equation (2), Ivrii had to assume that periodic orbits
+for the billiard in Ω spanned a set of measure zero.4
+   During 1979/80 Ivrii had repeatedly asked the Moscow billiard com-
+munity whether the assumption was redundant. The experts assured
+him that no billiard table had a set of positive measure of periodic
+orbits; however, they could not supply a proof.5
+   Ever since the paper [7] appeared, the billiard community at large felt
+that every euclidean billiard table satisfied Ivrii’s assumption. Lacking
+a proof, it became a conjecture. In what follows I will refer to it as
+the measure of periodic points conjecture, or simply the periodic points
+conjecture. The conjecture and its variants figure prominently in the
+dynamics literature [12, 3, 4, 9], and in the analysis literature [10, 8].
+A few partial results towards the conjecture have been obtained, and I
+will comment on them below.
+  In this work I announce a positive solution of the measure of periodic
+points conjecture for planar billiard tables. More precisely, the theorem
+says that if Ω ⊂ R2 is a compact, piecewise C 3 domain, then the
+measure of the set of periodic orbits for the billiard in Ω is zero. This
+paper is preliminary, and I only outline the proofs. A complete version
+will appear elsewhere.
+   From here on, Ω is a planar domain, unless explicitly stated other-
+wise. I will comment now on the variants of the conjecture that are in
+the literature. The billiard dynamics in Ω has two realisations: As the
+billiard flow, and as the billiard map. The phase space of the billiard
+flow is three-dimensional. Phase points are the pairs (position, veloc-
+ity) where the position can be anywhere in Ω. The billiard map is the
+  4For instance, with respect to the canonical invariant measure.
+  5   See http://www.math.toronto.edu/ivrii/Research/preprints/GradTalk3.pdf
+for a colorful account of Ivrii’s interactions with participants of Sinai’s seminar.
+4                                 EUGENE GUTKIN
+
+poincare map with respect to the cross-section that consists of phase
+points where the position is in ∂Ω. This cross-section is the phase space
+of the billiard map. The liouville measure is invariant for the flow, and
+induces the canonical measure for the map. The flow version and the
+map version of the periodic points conjecture are equivalent. In what
+follows we will work only with the billiard map.
+   The phase space for the billiard map is a compact surface with a
+boundary6 that consists of fixed points; we will ignore the boundary,
+and denote by Ψ = Ψ(Ω) the set of interior points. The set Per(Ω)
+of periodic points is a countable union of the sets of n-periodic points,
+Pern (Ω), where 2 ≤ n < ∞. A seemingly different variant of the conjec-
+ture says that for every n the set Pern (Ω) ⊂ Ψ is nowhere dense. This
+claim is formally weaker than the equation µ(Pern (Ω)) = 0; it turns
+out, however, that the two statements are equivalent. See sections 7, 8.
+
+   There are three kinds of partial results towards the periodic points
+conjecture. First, there are results that establish the claim under addi-
+tional assumptions on the billiard table; e. g., assuming the (piecewise)
+real analyticity of ∂Ω [10]. It is worth pointing out that in this case the
+claim is obvious: If the derivative of a real analytic function vanishes on
+an open set, then the function is constant. Thus, if a real analytic bil-
+liard table Ω has an open set of n-periodic orbits, then the nth iterate
+of the billiard map for Ω is the identity map, which is absurd. Results
+of the second kind prove the claim for generic (smooth) billiard tables
+[8]. It is obvious that having continuous families of periodic orbits is a
+non-generic property. In fact, for the generic domain Ω ⊂ Rd the sets
+Pern (Ω) are finite [8]. Hence, generically, µ(Per(Ω)) = 0.
+   Since Per(Ω) = ∪n∈N Pern (Ω), establishing the periodic points con-
+jecture amounts to proving the claim for every n. Partial results of the
+third kind do this for small n. Since 2-periodic points are contained in
+the set of phase points orthogonal to ∂Ω ⊂ Rd , the smallest period for
+which the claim is not obvious is 3. In [9] M. Rychlik proved that the
+set of 3-periodic points for a planar, convex, infinitely differentiable
+billiard table has empty interior. His proof is based on the follow-
+ing proposition.7 For s ∈ ∂Ω let Ψs ⊂ Ψ be the set of phase points
+corresponding to shooting the billiard ball from point s in arbitrary
+directions. Rychlik’s lemma states that Per3 (Ω) ∩ Ψs is nowhere dense
+in Ψs , for any s ∈ ∂Ω. Rychlik’s approach is based on symbolic calcula-
+tions involving the length of orbits, and he relied on a software package
+
+    6 If Ω is simply connected, then it is a topological annulus.
+    7 I will refer to it as Rychlik’s lemma in what follows.
+                        PERIODIC BILLIARD ORBITS                            5
+
+to perform them. In [11] L. Stojanov pointed out that the lengths of pe-
+riodic orbits do not change under deformations; this remark disposed
+of the computer part in Rychlik’s argument. In [13] Ya.B. Vorobets
+proved Rychlik’s lemma using elementary geometry. His proof requires
+only the differentiability of ∂Ω; moreover, it works for euclidean do-
+mains in any dimension. In [15] M.P. Wojtkowski gave another proof
+of Rychlik’s lemma; it is based on an analysis of Jacobi fields for the
+billiard. In [1] Y. Baryshnikov and V. Zharnitsky prove that Per3 (Ω)
+is nowhere dense using external differentiable systems (EDS).8
+
+                      2. Overview of the proof
+   To simplify the exposition, we restrict the discussion in the technical
+part of the paper to convex billiard tables. We remove the restriction
+in section 7, where we state our main results, and outline the proofs.
+In the discussion that follows we assume that Ω is convex.
+   Let ψ be a n-periodic phase point. Suppose that ψ is contained in
+a ball O of n-periodic points. Then the differential DF n is identically
+one on O. In order to study the equation DFψn = 1, we pass to the
+projectivised differential, P DF , that acts on the projectivised tangent
+bundle of Ψ. See section 4.
+   Elements of the projectivised tangent bundle have a geometric optics
+interpretation, and the action of P DF is given by the mirror equation.
+See equation (4). An orbit ψ0 , ψ1 = F (ψ0 ), . . . , ψn−1 = F n−1(ψ0 ), . . .
+yields a sequence of fractional-linear transformations on R ∪ ∞. A
+number x0 ∈ R ∪ ∞ is interpreted as the signed focusing distance of
+an infitesimal light beam sent along the orbit. Then xi = P DF i ◦ x0 is
+the focusing distance for the beam that we obtain after i reflections in
+∂Ω. The transformation xn = P DF n ◦ x0 determines the type of our
+periodic point. We have DFψn = ±1, iff xn ≡ x0 . In this case we say
+that ψ is a degenerate periodic point.
+   Fractional-linear transformations xi = xi (x0 ) involve products of ma-
+trices. These expressions are awkward to work with. We get around
+this difficulty by working instead with the derivatives dxi /dx0 . See
+equation (9). Analysis of these derivatives yields consequences for the
+geometry of harmonic polygons corresponding to degenerate periodic
+points. See Proposition 2.
+   In particular, we obtain an identity relating the distance between
+consecutive reflection points of the billiard ball and the geometry of
+∂Ω at these points. See equation (11).
+  8According to a private communication of Zharnitsky,   they are working on
+Per4 (Ω) using the EDS approach.
+6                           EUGENE GUTKIN
+
+   Suppose now that we have an open ball O ⊂ Ψ of n-periodic points.
+Let s0 , s1 be the endpoints of the directed chord in Ω corresponding
+to a phase point ψ ∈ O. Note that each point si varies independently
+in an open arc, Γi ⊂ ∂Ω. Equation (11) yields a functional identity,
+equation (23), relating the radii of curvature of ∂Ω at s0 , s1 .
+   In section 6 we study this functional identity. Under the assump-
+tion of continuous differentiability of the radius of curvature for ∂Ω,
+we prove that equation (23) has no solutions. See Proposition 3 and
+Corollary 1.
+   In section 7 we obtain the main results of the paper. In this section
+we extend the discussion of sections 4, 5, 6 to compact planar domains
+with a piecewise C 3 boundary, disposing of the convexity assumption.
+   Theorem 1 states that the set of periodic points for the billiard in Ω
+has an empty interior. Periodic points in an open set are degenerate;
+the converse may fail, e. g., the billiard in Ω may have isolated degen-
+erate periodic points. Theorem 2 says that degenerate periodic points
+cannot have odd periods. Theorem 3 is about the measure of the set
+of periodic points. It says that µ(Per(Ω)) = 0. The proof combines
+Theorem 1 with Theorem 4 which is the main result of section 8.
+   Thus, Theorem 3 removes the measure zero assumption in Ivrii’s
+theorem [7]. By Theorem 3 and Ivrii’s result, Weyl’s conjecture holds
+for all compact planar domains with C ∞ boundary.
+   In section 8 we show that Per(Ω) is nowhere dense iff µ(Per(Ω)) = 0.
+We point out that this is a special feature of the billiard dynamics, by
+exhibiting infinitely differentiable, conservative diffeomorphisms of the
+2-torus that do not satisfy this property.
+   Periodic billiard orbits are given by a variational principle. This
+fact and Theorem 1 imply Theorem 4 about the structure of the set
+of periodic billiard orbits. It says that every Pern (Ω) ⊂ Ψ is a finite
+union of curves and points.
+   The billiard map for a compact, convex, planar domain, Ω, is an
+area preserving twist map. It is known that the claim µ(Per(Ω)) = 0
+does not extend to such maps [9]. Hence, it is not surpising that our
+approach is based on the geometry of planar billiards, and that we
+dispose of the convexity assumption. Does the claim µ(Per(Ω)) = 0
+extend to general nonplanar, two-dimensional billiard tables? Section 9
+addresses this question.
+   Let Ω be a compact riemannian surface with a (piecewise) smooth
+boundary. The billiard map for Ω is well defined, and let µ be the
+canonical invariant measure on its phase space Ψ = Ψ(Ω). Let Per(Ω) ⊂
+Ψ be the set of periodic points for the billiard in Ω. Is µ(Per(Ω)) = 0?
+                        PERIODIC BILLIARD ORBITS                         7
+
+Suppose that ∂Ω is geodesically convex. Is µ(Per(Ω)) = 0 then? In
+section 9 we give negative answers to these questions. Let S 2 be the
+round sphere. We construct infinitely smooth, convex billiard tables
+Ω ⊂ S 2 such that the set Per(Ω) has a nonempty interior. Moreover,
+we can make the domains Ω in these examples arbitrarily small. See
+Corollary 3. We can also dispose of the convexity assumption. Thus,
+µ(Per(Ω)) = 0 is not a universal billiard property.
+
+              3. The projectivised tangent bundle
+   We begin by establishing the basic notation. Recall that the bil-
+liard table is a compact domain Ω ⊂ R2 with a piecewise C 3 bound-
+ary ∂Ω. Each connected component of ∂Ω is positively oriented, and
+parametrised by arclength. Let Ψ = ∂Ω × [0, π] be the phase space of
+the billiard map, F : Ψ → Ψ. In the standard coordinatization, phase
+points are the pairs ψ = (s, α) ∈ Ψ, where s ∈ ∂Ω is the footpoint, and
+0 ≤ α ≤ π is the direction angle. The billiard map fixes the boundary
+∂Ψ = ∂Ω × {0, π} pointwise. We will work with the interior of the
+phase space, and use the notation Ψ for it.
+   In order to simplify the exposition, in sections 4, 5, 6, which form
+the basis of the paper, we restrict the setting to convex billiard tables.
+In the proof of our main results in section 7, we extend the discussion
+to nonconvex billiard tables.
+   Let T Ψ be the tangent bundle. The coordinate vector fields ∂/∂s, ∂/∂α
+yield an explicit isomorphism T Ψ = R2 × Ψ. The canonical invariant
+measure satisfies dµ = sin α dsdα. Let (s1 , α1 ) = F (s, α), and let
+DF |(s,α) : T(s,α) Ψ → T(s1 ,α1 ) Ψ be the differential of the billiard ball
+map. The partial derivatives ∂s1 /∂s, ∂s1 /∂α, etc are straightforward
+to compute. See [5], equation 1.1. The invariance of measure µ corre-
+sponds to
+                                         sin α1
+                         det DF |(s,α) ) =         .                     (3)
+                                             sin α
+   Let P (T Ψ) be the projectivised tangent bundle. Identifying the pro-
+jective line P (R2 ) with the augmented real line R ∪ ∞, we obtain an
+isomorphism
+                         P (T Ψ) = Ψ × (R ∪ ∞).
+We will make this isomorphism explicit by coordinatizing P (T Ψ). By a
+ray we mean an oriented straight line. For a phase point ψ ∈ Ψ let Rψ ⊂
+R2 be the corresponding ray. See figure 1. The correspondence ψ 7→ Rψ
+yields an isomorphism of Ψ(Ω) and the space of rays intersecting Ω.9
+  9 Here we use the convexity of Ω.
+8                            EUGENE GUTKIN
+
+                            ∂Ω
+
+
+
+
+                                                     Rψ
+
+
+
+
+                        ψ
+                        α
+                    s
+
+
+
+
+       Figure 1. The ray Rψ ⊂ R2 corresponding to a phase
+       point ψ ∈ Ψ.
+
+
+
+
+   Next, we augment each Rψ to an oriented projective line by adding
+the point ∞; we will use the same notation Rψ for the augmented ray.
+Now we will define a pointwise isomorphism P (Tψ Ψ) ∼ Rψ . Vectors
+in Tψ Ψ correspond to infinitesimal deformations of Rψ . The rays of
+the deformation corresponding to a vector v ∈ Tψ Ψ intersect Rψ at a
+point, f = f (v) ∈ Rψ . The point f (v) does not change under scalings:
+f (tv) = f (v), t 6= 0. On the other hand, any f ∈ Rψ defines an
+infinitesimal deformation of Rψ , which is unique, up to scaling. The
+deformation corresponding to the point ∞ moves Rψ parallel to itself.
+This establishes an isomorphism between two projective lines: Rψ and
+P (Tψ Ψ).
+   It will be useful to view elements of P (T Ψ) as pairs (Rψ , f ∈ Rψ ).
+Let ψ = (s, α), and let x = x(f ) be the signed distance from s to f ;
+this identifies Rψ with R ∪ ∞. The realisation of P (T Ψ) as the space
+of pairs (Rψ , f ∈ Rψ ), and the signed distance yield global coordinates
+on P (T Ψ). In this coordinatization, points of the projectivised tangent
+bundle P (T Ψ) are the triples (s, α, x) where x ∈ R ∪ ∞.
+   Projectivisation of the tangent bundle turns the differential DΨ into
+the projectivised differential P DF : P (T Ψ) → P (T Ψ). Let (s, α) ∈ Ψ
+and let F (s, α) = (s1 , α1 ). In our coordinates on P (T Ψ), the map-
+ping P DF has the global form (P DF )(s, α, x) = (s1 , α1 , x1 ). Since
+both x and x1 are projective coordinates, and since the restriction
+P DF |(s,α) : P (T(s,α) Ψ) → P (T(s1 ,α1 ) Ψ) is a projective transformation,
+the transformation x1 = x1 (s, α; x) is fractional-linear. Its coefficients
+are determined by the geometry of ∂Ω at the points s and s1 .
+                      PERIODIC BILLIARD ORBITS                          9
+
+    4. Focusing, mirror equation and the projectivised
+                         differential
+   The isomorphism of Rψ and P (Tψ Ψ) has an intuitive meaning that
+comes from the geometric optics. In order to explain this intuition,
+we think of the billiard phase points as light rays that are trapped
+inside the room Ω with a perfectly reflecting wall, ∂Ω. Infinitesimal
+deformations of a light ray Rψ correspond to infinitesimal light beams
+centered about Rψ . An infinitesimal light beam is determined by its
+position and by its size. In the correspondence between light beams and
+vectors of the tangent space Tψ Ψ, the size of the beam corresponds to
+the norm of the tangent vector; the position of the beam corresponds to
+the line in Tψ Ψ spanned by the tangent vector. Every infinitesimal light
+beam has a focusing point, f ∈ Rψ ∪ ∞, which determines its position.
+This is an isomorphism of the projective lines Rψ and P (Tψ Ψ).
+   Let R ∈ Ψ be a light ray, and let R1 ∈ Ψ be the reflected light ray.
+An infinitesimal light beam centered about R and focused at f ∈ R
+becomes, after reflection in ∂Ω, an infinitesimal light beam centered
+about R1 . Let f1 ∈ R1 be the focusing point of the reflected beam.
+The transformation f 7→ f1 is given by the projectivised differential
+discussed in section 3. An equation relating f ∈ R and f1 ∈ R1 is the
+mirror equation of geometric optics. Let κ = κ(s) be the curvature of
+∂Ω at the reflection point, and let α be the angle of incidence.
+   Let a and b be the signed distances from the focusing points to the
+reflection point. See figure 2 for notation. Then the mirror equation
+says
+                              1 1        2κ
+                                + =           .                       (4)
+                              a b       sin α
+It follows from elementary euclidean geometry. See [5], Proposition 1.1.
+  We will view Ψ ×(R ∪∞) as an extended phase space, and will study
+the orbits of P DF : Ψ ×(R ∪∞) → Ψ ×(R ∪∞). Let (ψ, x) ∈ Ψ ×(R ∪
+∞) be an extended phase point. Let {(ψi , xi ) = (P DF )i (ψ, x), i ∈ Z},
+be the orbit. See figure 3 for notation.
+  More precisely, the footpoints are si ; the rays are Ri ; the lengths
+are li ; the ith focusing point is fi ∈ Ri ; its coordinate in Ri is xi ;
+we set yi = li − xi . The lemma below gives explicit expressions for
+the fractional-linear transformations Bi+1 : P (Tψi Ψ) → P (Tψi+1 Ψ) and
+their inverses Bi−1 : P (Tψi Ψ) → P (Tψi−1 Ψ). Set
+                               2κi    1
+                                     = .                             (5)
+                              sin αi  λi
+10                          EUGENE GUTKIN
+
+
+
+
+          A
+
+
+
+
+                                                                B
+
+                       a
+
+
+
+
+                                                  b
+
+
+
+
+                                α       α
+                                    s
+
+
+       Figure 2. Focusing of reflected infinitesimal beams:
+       The mirror equation.
+
+
+Lemma 1. Let ∂Ω be a curve of class C 2 with strictly positive cur-
+vature. Let (ψ, x) ∈ Ψ × (R ∪ ∞) be arbitrary. Then for i ∈ Z we
+have
+                                        λ2i+1
+                    xi+1 = λi+1 −                               (6)
+                                  xi − (li − λi+1 )
+and
+                                                  λ2i
+                       yi−1 = λi −                          .          (7)
+                                            yi − (li − λi )
+Proof. By equation (4), we have (for any i)
+                   1   1      1    1    1  1
+                     +     =     ;    +   = .                          (8)
+                   yi xi+1   λi+1 yi−1 xi  λi
+Solving for xi+1 and using xi +yi = li , we obtain the recurrence relation
+equation (6). The derivation of equation (7) goes the same way.
+   We will establish conventions relating matrices A = (a, b; c, d) ∈
+GL(2, R) and fractional-linear transformations by [A] ∈ PGL(2, R) =
+PSL(2, R). Often, we will not notationally distinguish between fractional-
+linear transformations and their representing matrices; if A = (a, b; c, d) ∈
+                           PERIODIC BILLIARD ORBITS                            11
+
+
+
+
+   si−1
+
+      xi−1
+
+
+          fi−1
+                                                                             si+2
+
+
+
+
+                                                                      yi+1
+            yi−1
+
+
+                                                                      fi+1
+
+           αi
+
+                      xi                                       xi+1
+           si
+
+                                                  fi
+                                                       yi
+                                                               αi+1
+
+                                                            si+1
+
+
+           Figure 3. An orbit of the projectivised differential of
+           the billiard map.
+
+GL(2, R), we will use the notation
+                                       az + b
+                                A◦z =         ,
+                                       cz + d
+and call rational functions of this kind fractional-linear. Note that a
+fractional-linear function is linear iff c = 0. Thus c 6= 0 or c = 0 is a
+property of [A].
+   Let the setting be as in Lemma 1. The fractional-linear transforma-
+tion x0 7→ xi is the focusing on ith step. Set Ai = Bi · · · B1 . Then the
+focusing on ith step is given by
+                                 xi = Ai ◦ x0 .
+Definition 1. Let ψ0 ∈ Ψ, and let Ai = (ai , bi ; ci , di ), i ∈ Z, be as
+above. If ci = 0 we say that the focusing on ith step is linear. If ci 6= 0
+we say that the focusing on ith step is nonlinear.
+Lemma 2. The focusing on the first step is always nonlinear. The
+focusing cannot be linear twice in a row.
+Proof. Since the focusing on 0th step is linear, the former claim is a
+particular case of the latter, which is immediate from equation (6).
+12                               EUGENE GUTKIN
+
+   We will not need explicit formulas for the focusing transformations
+xi = Ai ◦ x0 . We will use only their derivatives.
+
+Lemma 3. Let ψ0 ∈ Ψ, and let ψi = F i (ψ0 ), 0 ≤ i, be the orbit. Let
+x0 ∈ R ∪ ∞ be arbitrary, and let xi ∈ R ∪ ∞ be the focusing distance
+on ith step. Then for 1 ≤ k we have
+                                     k
+                              dxk Y (xi − λi )2
+                                  =             .                             (9)
+                              dx0   i=1
+                                        λ2i
+Proof. Differentiating equation (6), we obtain
+                                       x2i+1
+                                dxi+1 = 2 dxi .
+                                        yi
+Solving equation (8) for yi , substituting the expression into the equa-
+tion above, and iterating back to i = 0, we obtain the claim.
+
+                    5. Periodic points and focusing
+  Let n ∈ N. A phase point ψ ∈ Ψ is n-periodic if F n (ψ) = ψ. The
+smallest such n is the minimal period of ψ. A n-periodic point deter-
+mines a harmonic n-gon, P = P (ψ, n) ⊂ Ω. We label the quantities
+pertaining to P by i ∈ Z with the cyclic convention i + n = i, and set
+ψ0 = ψ. If n is not the minimal period, then P is a polygon with a
+multiplicity. See figure 4 for an example.
+  The differential (DFψ )n determines the type of periodic point. By
+equation (3), (DFψ )n ∈ SL(2, R). The n-periodic point ψ ∈ Ψ is hyper-
+bolic, elliptic, or parabolic if (DFψ )n is hyperbolic, elliptic, or parabolic
+respectively.10 By our convention, the matrices ±1 ∈ SL(2, R) are not
+parabolic; if (DFψ )n = ±1, then ψ is a degenerate n-periodic point.
+   Instead of working with differentials, we will use the projectivised
+differentials, or, equivalently, the focusing points. Let f0 ∈ R0 be an
+arbitrary focusing point, and let x0 ∈ R ∪ ∞ be the signed focusing
+distance. Then f0 generates an infinite sequence, fi ∈ Ri , 1 ≤ i, of
+focusing points, and let xi ∈ R ∪ ∞ be the focusing distances. For
+0 ≤ i let Bi = P (DFψi ) ∈ PSL(2, R) be the projectivised differential
+at ψi . For 0 ≤ i < j set Aj,i = Bj−1 · · · Bi .
+Lemma 4. Let ψ ∈ Ψ be a n-periodic point. Then the following state-
+ments are equivalent:
+1. The point ψ is degenerate;
+     10 Note that the type of a n-periodic point depends both on the point and the
+period which need not be minimal.
+                          PERIODIC BILLIARD ORBITS                               13
+
+
+                           s2 = s5
+
+
+
+
+                                                                  s1 = s4
+
+
+
+
+                          s0 = s3
+
+
+
+
+        Figure 4. A 6-periodic phase point; the corresponding
+        harmonic polygon is the triangle s0 s1 s2 traced twice.
+
+2. The identity xn ≡ x0 holds;
+3. For 0 ≤ i ≤ n − 1 we have dxi+n /dxi ≡ 1.
+Proof. Set Di = An+i,i ∈ PSL(2, R). Then ψ is degenerate iff D0 = 1 iff
+Di = 1 for all i. Thus, properties 1 and 2 are equivalent, and 3 follows
+from 1. It remains to show that 3 implies 1.
+   Assume the opposite, i. e., that ψ satisfies condition 3, but it is
+not degenerate. Then for 0 ≤ i ≤ n − 1 we have xi+n ≡ xi + bi for
+some bi 6= 0. Equivalently, every Di = Bn+i−1 · · · Bi is unipotent and
+upper-triangular. By periodicity, Bn+i = Bi . Therefore
+      D1 = Bn Bn−1 · · · B1 = B0 (Bn−1 · · · B1 B0 ) B0−1 = B0 D0 B0−1 .
+Thus, D0 , D1 are unipotent, upper-triangular, and B0 conjugates them.
+Therefore B0 is upper-triangular. But, by equation (6), B0 is not upper-
+triangular.
+Proposition 1. Let ψ ∈ Ψ be n-periodic. Designate any point of the
+orbit ψ, F (ψ), . . . , F n−1 (ψ) as ψ0 ; let λ0 , . . . , λn−1 be the corresponding
+numbers. Let x0 ∈ R ∪ ∞, and let xi = xi (x0 ), 1 ≤ i ≤ n − 1, be
+the corresponding focusing distances. Then ψ is degenerate iff for any
+choice of ψ0 and arbitrary x0 we have
+                            n−1
+                            Y                      n−1
+                                                   Y
+                                  (xi − λi ) = ±         λi .                  (10)
+                            i=0                    i=0
+14                            EUGENE GUTKIN
+
+Proof. By Lemma 3, equation (10) is equivalent to condition 3 of
+Lemma 4.
+
+  Let ψ ∈ Ψ. For 0 ≤ i set ψi = F i (ψ). Let s0 , s1 , . . . ∈ ∂Ω be the
+corresponding sequence of footpoints. Let λi (resp. li = l(si , si+1 )) be
+the corresponding numbers (resp. side lengths).
+Proposition 2. Suppose that ψ is n-periodic. Then ψ is degenerate
+iff n = 2m is even and the following statements hold:
+
+1. For all i we have
+                               li = λi + λi+1 ;                         (11)
+2. We have
+                     λ0 λ2 · · · λ2m−2 = λ1 λ3 · · · λ2m−1 .            (12)
+Proof. Let Bi , Aj,i be as in Lemma 4, and set Ak = Ak,0. Then for
+0 ≤ i the rational function xi = Ai ◦ x0 has one of the expressions
+                 xi = pi + qi (x0 − ri )−1 ; xi = qi x0 − pi            (13)
+where pi , qi , ri ∈ R with qi 6= 0. Thus, xi has the former (resp. latter)
+form iff the focusing on ith step is nonlinear (resp. linear).
+                                        Qn−1
+   The rational function F (x0 ) =          i=0 (xi − λi ) is a product of n
+fractional-linear functions xi (x0 ) − λi . Suppose first that ψ is degener-
+ate. Then, by Lemma 4, F = const.
+   Let I ⊂ {0, 1, . . . , n − 1} (resp. J ⊂ {0, 1, . . . , n − 1}) be the set
+of indices such that xi (x0 ) − λi is linear (resp. nonlinear). Then the
+asymptotics of F (x0 ) as x0 → ∞ satisfy
+                                      |I|−|J|        |I|−|J|−1
+                  F (x0 ) = const x0            + O(x0           )
+with const 6= 0. Since, by Lemma 2, |I| ≤ n/2, our assumption implies
+that |I| = |J| = n/2, hence n = 2m. Since 0 ∈ I, by Lemma 2,
+I = {0, 2, . . . , 2m − 2}, J = {1, 3, . . . , 2m − 1}. Thus, the focusing is
+linear on every even step and nonlinear on every odd step.
+   By equation (6)
+                                             λ2i+1
+              xi+1 − λi+1 = −                                   .       (14)
+                                 (xi − λi ) − (li − λi − λi+1 )
+Calculating from equation (14) the expression xi+2 − λi+2 in terms of
+xi − λi , we see that the function x2 (x0 ) is linear iff l1 − λ1 − λ2 = 0.
+   By periodicity, we can do the preceding analysis starting from any
+point of the orbit. Starting from i − 1, we obtain li − λi − λi+1 = 0.
+Thus the degeneracy implies the identities equation (11).
+                            PERIODIC BILLIARD ORBITS                      15
+
+  Conversely, suppose that the identities equation (11) hold. Then
+by elementary calculations, for 0 ≤ k ≤ m − 1, we have the focusing
+equations
+                             2
+                               λ2k+1 λ22k−1 · · · λ21
+                                                      
+         x2k+1 − λ2k+1 = −                              (x0 − λ0 )−1 ;
+                                λ22k λ22k−2 · · · λ22
+                          2 2
+                             λ2k λ2k−2 · · · λ22
+                                                    
+             x2k − λ2k =                              (x0 − λ0 ).
+                            λ22k−1 λ22k−3 · · · λ21
+Multiplying out these equations, we obtain
+                  2m−1
+                   Y
+                            (xi − λi ) = (−1)m λ21 λ23 · · · λ22m−1 .
+                      i=0
+
+Compairing this with Lemma 4, we conclude that equation (11) implies
+the degenerate focusing iff the identity equation (12) holds.
+Remark 1. The argument above shows that the sign in equation (10)
+is determined by the pairity of n/2. Namely, case i) holds iff n = 0
+mod 4; case ii) holds iff n = 2 mod 4.
+
+6. Degenerate periodic points and a functional relation
+  In this section we will study the relation implied by equation (11).
+We will view phase points ψ ∈ Ψ as directed chords; they correspond
+to pairs (s0 , s1 ). See figure 5.
+
+                                                         Γ1
+
+
+
+                                                                   s1
+                                                              α1
+
+
+
+
+                                 l(s0 , s1 )
+       Γ0
+                 α0
+            s0
+
+
+
+
+            Figure 5. A billiard chord and its attributes.
+
+   Let κ(s), ρ(s) denote the curvature and the radius of curvature. Let
+l(s0 , s1 ) be the chord length. Differentiating with respect to s0 and s1 ,
+and using elementary geometry, we obtain:
+                      dl(s0 , s1 ) = − cos α0 ds0 + cos α1 ds1 ,        (15)
+16                              EUGENE GUTKIN
+
+and                                                   
+                         sin α0                   sin α1
+             dα0 =              − κ(s0 ) d s0 +            d s1 ,         (16)
+                            l                        l
+and                                               
+                    sin α0            sin α1
+           dα1 = −           d s0 + −        + κ(s1 ) d s1 .     (17)
+                       l                 l
+  In the proposition below by a curve we mean a smooth immersion
+f : I → R2 , where I ⊂ R is an open interval. We identify a curve
+with its image Γ ⊂ R2 . By the smoothness class of Γ we will mean the
+smoothness of the mapping f : I → Γ.
+Proposition 3. Let Γ0 , Γ1 ⊂ R2 be C 3 curves and let c be a constant.
+Suppose that for all si ∈ Γi we have
+               ρ(s0 ) sin α0 + ρ(s1 ) sin α1 = (1 + c)l(s0 , s1 ).        (18)
+Then c = 0 and both Γ0 , Γ1 are arcs of a circle.
+Proof. It is classical that the identity equation (18) with c = 0 holds
+for any pair of arcs of a circle.
+   Differentiating the identity equation (18), and using relations (15), (16), (17),
+we obtain
+                         cos α0              cos α1
+              ρ′ (s0 ) +          ρ(s0 ) −           ρ(s1 ) = −c cot α0 ,         (19)
+                            l                   l
+and
+                          cos α1              cos α0
+               ρ′ (s1 ) −          ρ(s1 ) +           ρ(s0 ) = c cot α1 .         (20)
+                              l                   l
+Differentiating the identity equation (19) with respect to s1 , using the
+relations equations (16), (17), and solving for ρ′ (s1 ), we obtain the
+expression
+                                                                                 
+   ′          cos(α0 − α1 )               cos 2α1                             c
+  ρ (s1 ) = −                   ρ(s0 ) +            ρ(s1 ) + tan α1 1 −             .
+                  l cos α1                l cos α1                        sin2 α0
+                                                                                  (21)
+   Subtracting equation (21) from equation (20), we obtain a linear
+relation between ρ(s0 ), ρ(s1 ). After simplifications, we have
+                                                                                   
+sin α0 tan α1            sin α1 tan α1                                      tan α1
+               ρ(s0 ) +                   ρ(s1 ) = tan α1 − c cot α1 +                .
+       l                         l                                          sin2 α0
+A further simplification yields
+                                                                      
+           sin α0 ρ(s0 ) + sin α1 ρ(s1 )                         tan α1
+  tan α1                                   = tan α1 − c cot α1 +           .
+                         l                                       sin2 α0
+                                                                         (22)
+                        PERIODIC BILLIARD ORBITS                         17
+
+From equations (18), (22), we have
+                                                            
+                                                      1
+                 1 + c = 1 − c cot2 α1 +
+                                                   sin2 α0
+implying c = 0.
+   It remains to show that the identity sin α0 ρ(s0 ) + sin α1 ρ(s1 ) =
+l(s0 , s1 ) implies that Γ0 , Γ1 are arcs of the same circle. Subtracting
+equation (20) from equation (19), we obtain the identity
+                   ρ′ (s1 ) − ρ′ (s0 ) = c [cot α0 + cot α1 ] .
+Since c = 0, by our preceding calculations, this implies ρ = const.
+  Note that Proposition 3 yields a characterization of euclidean circles.
+Namely, a round circle is singled out by an identity satisfied by the
+distance between points of any pair of its arcs, no matter how small
+they are. The following statement is immediate from Proposition 3.
+
+Corollary 1. Let Γ0 , Γ1 ⊂ R2 be C 3 curves. For si ∈ Γi let αi be the
+respective angles, and let l(s0 , s1 ) be the distance. The relation
+                  ρ(s0 ) sin α0 + ρ(s1 ) sin α1 = 2 l(s0 , s1 )       (23)
+cannot hold identically.
+
+                             7. Main results
+   We will now apply the preceding material to study periodic points for
+the billiard in a planar, compact domain, with a piecewise C 3 bound-
+ary. Denote by Ell(Ω), Hyp(Ω), Par(Ω), Dgt(Ω) ⊂ Per(Ω) ⊂ Ψ the sets
+of elliptic, hyperbolic, parabolic and degenerate periodic points respec-
+tively. The subscript indicates the period; for instance, Elln (Ω) is the
+set of elliptic n-periodic points.
+Theorem 1. Let Ω ⊂ R2 be a compact domain with a piecewise C 3
+boundary. Then the set of periodic points for the billiard in Ω has an
+empty interior.
+Proof. Assume first that Ω is convex, and that ∂Ω is C 3 . Suppose that
+the claim is false, and let O ⊂ Ψ be an open set of periodic points. Let
+F : Ψ → Ψ be the billiard map. By taking a smaller O, if need be,
+we obtain n ∈ N such that F |nO = Id. Thus, all ψ ∈ O are degenerate
+n-periodic points.
+  Let s0 (ψ), s1 (ψ) be the endpoints of the chord of Ω defined by ψ. As
+ψ varies in O, the points s0 (ψ), s1 (ψ) run through open arcs Γ0 , Γ1 ⊂
+∂Ω. By equation (11), the pairs s0 , s1 satisfy the identity equation (23).
+18                           EUGENE GUTKIN
+
+By Corollary 1, this is impossible. This establishes the claim for convex
+Ω.
+   We observe that convexity of Ω has not been used in the analysis of
+the projectivised differential that led to equation (11). It was conve-
+nient to assume convexity in order to identify phase points with rays
+intersecting Ω. A local version of this identification does not require
+convexity. In some of the analytic arguments that yielded equation (11)
+we used the positivity of λ = ρ(s) sin α/2. These arguments remain
+valid as long as ρ(s) does not change sign. The change of sign can
+occur only at points of ∂Ω where its curvature vanishes, becomes infi-
+nite, or jumps. The two latter possibilities can happen only at isolated
+points of ∂Ω. By going to a smaller open set in Ψ, if need be, we can
+ignore these points. The same argument holds if the curvature vanishes
+at isolated points. Vanishing of the curvature on an interval means that
+∂Ω contains a straight arc. If the set of footpoints of ψ ∈ O contains
+any curved arcs, then we get rid of flat arcs via the reflection trick [4].
+This trick changes ∂Ω; the curve that replaces ∂Ω has an open set of
+periodic billiard orbits which do not pass through flat arcs. Thus, we
+can apply the preceding argument. If the billiard orbits generated by
+O encounter only flat arcs in ∂Ω, then we have a polygonal billiard
+table with an open set of periodic orbits. This is impossible [4].
+   We summarise the preceding argument as follows. Assuming an open
+set of periodic billiard orbits, we either come to a contradiction right
+away, or arrive to a situation considered in Corollary 1. But this is a
+contradiction as well.
+  Several publications have proved the nonexistence of an open set of
+3-periodic billiard orbits [1, 9, 11, 13, 15]. Recall that periodic billiard
+points that belong to an open set of those are necessarily degenerate.
+The converse fails: A billiard table may have isolated degenerate peri-
+odic orbits.
+Theorem 2. Let Ω ⊂ R2 be a compact domain with a piecewise C 3
+boundary. Then for any odd n there are no degenerate n-periodic points
+in Ω.
+Proof. For convex Ω this is a part of Proposition 2. The argument in
+the proof of Theorem 1 that shows how to remove the assumption of
+convexity in that statement, works here just the same.
+   A lebesgue-type measure on a manifold is a measure that is given by
+a local differentiable density. The canonical invariant measure for the
+billiard in Ω ⊂ R2 is lebesgue-type.
+                         PERIODIC BILLIARD ORBITS                              19
+
+Theorem 3. Let Ω ⊂ R2 be a compact domain with a piecewise C 3
+boundary. Let µ be a lebesgue-type measure on Ψ. Then µ(Per(Ω)) = 0.
+Proof. Let n ∈ N be arbitrary. By Theorem 4 of section 8, the set
+Pern (Ω) ⊂ Ψ of n-periodic points is a finite union of submanifolds of
+smaller dimension.
+
+
+  8. Appendix 1: Periodic points of the billiard map and
+          critical locus of the perimeter function
+   The set of n-periodic points of a conservative surface diffeomorphism,
+F : S → S, may have a complicated structure. In particular, it may be
+nowhere dense and have positive measure. We will outline an example.
+   Let T 2 = S 1 × S 1 be the standard torus, and let dµ = dx dy be the
+lebesgue measure. We consider selfmappings of the form F (x, y) = (x+
+f (y), y), G(x, y) = (x, y + g(x)). Then F : T 2 → T 2 , G : T 2 → T 2 ) are
+conservative diffeomorphisms of the same smoothness as the functions
+f : S 1 → S 1 , g : S 1 → S 1 ). The composition H = G ◦ F : T 2 → T 2
+satisfies H(x, y) = (x + f (y), y + g(x + f (y)). Let Zf , Zg ⊂ S 1 be
+the zero sets of f, g, and let fix(·) denote the set of fixed points of a
+diffeomorphism. Then fix(H) = Zf × Zg .
+   For any kantor set K ⊂ S 1 there exists a C ∞ function f : S 1 → S 1
+such that K = Zf . Combining this remark with the preceding analysis,
+we obtain the following statement. Let K ′ , K ′′ ⊂ S 1 be arbitrary cantor
+sets. Then there exists a conservative, C ∞ diffeomorphim H : T 2 → T 2
+such that fix(H) = K ′ × K ′′ .
+   This yields examples of conservative surface diffeomorphisms with
+fractal sets of periodic points. However, this cannot happen for the
+billiard, in view of a relation between its set of n-periodic points and
+the critical locus of the perimeter function on (∂Ω)n . We will now
+establish this relation.
+   Let Ω ⊂ R2 be a compact, strictly convex11 domain with a C k bound-
+ary. Rescaling the metric if need be, we assume without loss of gener-
+ality that |∂Ω| = 1, and identify ∂Ωn with the torus T n = ×n (S 1 ) =
+{(s0 , . . . , sn−1)}. Set
+              p(s0 , . . . , sn−1 ) = l(s0 , s1 ) + · · · + l(sn−1 , s0 ).   (24)
+Note that p(s0 , . . . , sn−1 ) is the perimeter of the inscribed “polygon”
+P (s0, . . . , sn−1 ) with corners s0 , . . . , sn−1 . (By parentheses, we indi-
+cate that consecutive corners si , si+1 need not be distinct. When this
+  11 We make this assumption for simplicity of exposition.
+20                            EUGENE GUTKIN
+
+is the case, we will say that P (s0 , . . . , sn−1 ) is a degenerate polygon.
+Otherwise, P (s0 , . . . , sn−1 ) is a nondegenerate polygon.)
+  By a C k curve in Ψ we will mean the range of a C k immersion
+f : [0, 1] → Ψ.
+Theorem 4. Let Ω ⊂ R2 be a compact domain with a piecewise C 3
+boundary. Then for any n ∈ N the set Pern (Ω) ⊂ Ψ is a finite union
+of C 2 curves and points.
+Proof. Denote by qn : T n → Ψ the projection that sends (s0 , . . . , sn−1)
+to (s0 , s1 ) ∈ Ψ. We will deduce the statement from a sequence of
+claims.
+1. Let critn (Ω) ⊂ T n be the critical locus of the function given
+by equation (24). Then for (s0 , . . . , sn−1 ) ∈ critn (Ω) the “polygon”
+P (s0, . . . , sn−1 ) is either a harmonic n-gon or s0 = · · · = sn−1 .
+   A string of indices 0 ≤ i < j ≤ n−1 is degenerate if si = · · · = sj . Let
+0 ≤ i < j ≤ n−1 be a maximal degenerate string in (s0 , . . . , sn−1 ) ∈ T n .
+If 0 < i or j < n − 1, then, by equation (15), (s0 , . . . , sn−1 ) ∈
+                                                                    / critn (Ω).
+This proves claim 1.
+   We identify the set of completely degenerate n-tuples (s0 , . . . , sn−1)
+with ∂Ω, and denote by hn (Ω) the set of harmonic n-gons. Thus
+critn (Ω) = hn (Ω) ∪ ∂Ω, a disjoint union.
+2. The restriction of qn : T n → Ψ to hn (Ω) yields a surjective, one-to-
+one mapping qn : hn (Ω) → Pern (Ω). Let (s0 , . . . , sn−1 ) ∈ critn (Ω).
+   The criticality condition equation (15) means that (s1 , s2 ) = F (s0 , s1 ),
+etc. Claim 2 is immediate from this observation.
+3. The restriction qn : hn (Ω) → Pern (Ω) is a C 2 diffeomorphism.
+   By claim 2 and compactness of hn (Ω), the map qn : hn (Ω) →
+Pern (Ω) is a homeomorphism. Let ψ = (s0 , s1 ) ∈ Ψ be arbitrary.
+The point (s0 , . . . , sn−1 ) ∈ T n is obtained by applying F i to ψ. Hence
+the smoothness class of the mapping rn : Ψ → T n given by rn (s0 , s1 ) =
+(s0 , . . . , sn−1 ) is that of F ; the latter is 1 less than the smoothness of
+∂Ω. By our assumption, it is C 2 . By claim 1, the restriction of rn to
+Pern (Ω) is the inverse of qn . The claim follows.
+   The set hn (Ω) ⊂ T n is (essentially) the critical locus of the function
+pn given by equation (24). By a separate argument, its critical locus is a
+finite union of C 2 submanifolds. By claim 3, these are also submanifolds
+of Ψ, hence their dimension is at most 2. But, by Theorem 1, their
+dimension is less than 2, i. e., they are points and curves.
+     The following proposition slightly extends Theorem 4.
+                         PERIODIC BILLIARD ORBITS                          21
+
+Corollary 2. Let Ω ⊂ R2 be a compact domain with a piecewise C 3
+boundary. Let n ∈ N.
+  Then |Elln (Ω) ∪ Hypn (Ω)| < ∞; the set Parn (Ω) ∪ Dgtn (Ω) is a finite
+union of C 2 curves and points.
+Proof. Immediate from Theorem 4 and the observation that every point
+in Elln (Ω) ∪ Hypn (Ω) is isolated.
+
+9. Appendix 2: Spherical billiard tables with open sets of
+                       periodic orbits
+   We will outline a construction of compact, C ∞ billiard tables Ω ⊂ S 2
+that have open sets of periodic orbits. Let α, β ⊂ S 2 be two meridians
+forming a bigon, B = B(pπ/q), with angle pπ/q;12 let e be the equator.
+Let a′ ∈ α, b′ ∈ β (resp. a′′ ∈ α, b′′ ∈ β) be arbitrary points that
+are below (resp. above) the equator. Let w ′ , w ′′ ⊂ S 2 be convex arcs
+joining α and β tangentially, whose tangency points are a′ , b′ and a′′ , b′′
+respectively. Let Ω ⊂ S 2 be the convex domain formed by α, β, w ′, w ′′.
+See figure 6 for notation.
+   The concepts and the notation that we have developed for the planar
+billiard pertain to the present situation as well; we will use them from
+now on. Let s0 ∈ ∂Ω be the point where the equator crosses α. Let
+ψ0 = (s0 , π/2) ∈ Ψ be the phase point formed by e at the crossing.
+Proposition 4. There is an open set O ⊂ Ψ containing ψ0 such that
+O \ {ψ0 } consists of periodic points with rotation number p/q.
+Proof. Let E, W be the leftmost, rightmost points of e, and let N, S
+be the north, south poles respectively. Let λ, ρ be the left, right half-
+geodesics forming the geodesic in S 2 passing through N, E, S, W . A
+geodesic γ in a neighborhood of e is determined by the points x =
+x(γ) = γ ∩ λ, y = y(γ) = γ ∩ ρ. Let γ(x, y) ⊂ S 2 be the corresponding
+geodesic.
+   For 0 < ε let Gε be the set of geodesics γ(x, y) such that x, y are ε-
+close to E, W respectively. If ε is sufficiently small, then any γ(x, y) ∈
+Gε intersects α between a′ and a′′ defining a phase point ψ(x, y) ∈ Ψ.
+   We will now compare the billiard orbits in Ω and the bigon B =
+B(pπ/q). Let Ψ̃ be the phase space for the billiard in B. Using the
+notation above, let ψ̃(x, y) ∈ Ψ̃ be the phase point determined by the
+geodesic γ(x, y) when it intersects α. We recall the device of unfolding
+a billiard orbit defined for any spherical polygon [6]. In our case it
+associates with any phase point ψ̃ ∈ Ψ̃ a geodesic, γ(ψ̃), in S 2 and a
+  12 Here p, q ∈ N are relatively prime integers.
+22                                      EUGENE GUTKIN
+
+                                             N
+
+                                            pπ
+                                             q
+
+
+
+                                                     β
+                                    α
+                                                                      ρ
+                                            w ′′
+              λ
+                                                         b′′
+
+
+                              a′′
+                                            Ω                             y
+
+
+        E                                                                     W
+                                  ψ0
+                             s0                                  e
+         x                        ψ
+
+
+
+
+                                                         b′
+                              a′
+
+                                            w′
+
+
+
+
+                                                 S
+
+            Figure 6. A convex billiard table on the round sphere
+            with an open set of periodic orbits.
+
+sequence Bi of isometric images of B arranged along γ(ψ̃), so that any
+two consecutive images are related by a geodesic reflection. We have
+γ(ψ̃(x, y)) = γ(x, y). Using the unfolding, we show that every ψ̃(x, y)
+is a periodic phase point [6]; the sequence of domains Bi returns to the
+“initial position” after 2q consecutive reflections, producing a cyclic
+string of bigons Bi , 0 ≤ i ≤ 2q − 1, with B2q = B0 .13
+    Let γi (x, y) ⊂ γ(x, y) be the segment of γ(x, y) inside Bi . Note
+that the unfolding procedures for the billiard in Ω and the billiard in
+B coincide as long as γi (x, y) intersects the walls of Bi between a′ , a′′
+on one side and between b′ , b′′ on the other. The deviation of γ(x, y)
+from the equator is a continuous function of x, y. Therefore for any
+a′ , a′′ , b′ , b′′ there exists 0 < ε such that every γ ∈ Gε will stay within
+the requred bounds.
+    Let O(ε) ⊂ Ψ (resp. Õ(ε) ⊂ Ψ̃) be the set of phase points corre-
+sponding to γ(x, y) ∈ Gε . Since each point x, y varies independently of
+     13 With the exception of ψ̃
+                                  0 which is always 2-periodic [6].
+                          PERIODIC BILLIARD ORBITS                                23
+
+the other in an open interval, we conclude that O(ε) (resp. Õ(ε)) is an
+open neighborhood of ψ0 (resp. ψ̃0 ). The unfoldings of orbits of phase
+points ψ ∈ O(ε) and ψ̃ ∈ Õ(ε) coincide. The claim now follows from
+the corresponding claim for B(pπ/q) [6].
+  For integers 1 ≤ p < q denote by e(p/q) ⊂ e a segment of length
+pπ/q. The following assertion is immediate from the preceding proof.
+Corollary 3. Let 1 ≤ p < q be relatively prime. There exist convex
+C ∞ domains Ω ⊂ S 2 that contain e(p/q), approximating it arbitrarily
+closely, and such that the following holds: i) The billiard map for Ω has
+an open set O of q-periodic points (and q is the minimal period) with
+rotation number p/q; ii) The corresponding billiard curves have length
+2pπ.
+Remark 2. It is worth pointing out that the phenomenon observed
+in the examples of Corollary 3 holds for nonconvex domains as well.
+Indeed, let Ω be as in Corollary 3, and let Ω ⊂ Ω′ ⊂ S 2 be arbitrary
+domain satisfying ∂Ω′ ∩α = ∂Ω∩α, ∂Ω′ ∩β = ∂Ω∩β. Then the billiard
+in Ω′ has an open set of q-periodic points.
+   Indeed, it is immediate from the preceding discussion that the orbits
+of phase points ψ ∈ O encounter only the common part of ∂Ω and ∂Ω′ .
+Thus, these orbits are “unaware” that they “live” in the bigger billiard
+table Ω′ .
+
+
+
+                                  References
+ [1] Yu. Baryshnikov and V. Zharnitsky, Sub-Riemannian geometry and periodic
+     orbits in classical billiards, Math. Res. Lett. 13 (2006), 587 – 598.
+ [2] G.D. Birkhoff, Collected mathematical papers, Dover Publications, New York
+     1968.
+ [3] E. Gutkin, Problems on billiards,
+     http://www.math.iupui.edu/∼mmisiure/open/(2001).
+ [4] E. Gutkin, Billiard dynamics: A survey with the emphasis on open problems,
+     Reg. & Chaot. Dyn. 8 (2003), 1 – 13.
+ [5] E. Gutkin and A. Katok, Caustics for inner and outer billiards, Comm. Math.
+     Phys. 173 (1995), 101 – 133.
+ [6] E. Gutkin and S. Tabachnikov, Complexity of piecewise convex transforma-
+     tions in two dimensions, with applications to polygonal billiards on surfaces of
+     constant curvature, Mosc. Math. J. 6 (2006), 673 – 701.
+ [7] V. Ivrii, The second term of the spectral asymptotics for a Laplace-Beltrami
+     operator on manifolds with boundary, Func. Anal. Appl. 14 (1980), 98 – 106.
+ [8] V.M. Petkov and L.N. Stoyanov, Geometry of reflecting rays and inverse spec-
+     tral problems, John Wiley, Chichester 1992.
+24                               EUGENE GUTKIN
+
+ [9] M.R. Rychlik, Periodic points of the billiard ball map in a convex domain, J.
+     Diff. Geom. 30 (1989), 191 – 205.
+[10] Yu. Safarov and D. Vassiliev. The asymptotic distribution of eigenvalues of
+     partial differential operators, AMS, Providence 1997.
+[11] L. Stojanov, Note on the periodic points of the billiard, J. Diff. Geom. 34
+     (1991), 835 – 837.
+[12] S. Tabachnikov, Billiards, Soc. Math. France, Paris 1995.
+[13] Ya.B. Vorobets, On the measure of the set of periodic points of a billiard, Math.
+     Notes 55 (1994), 455 – 460.
+[14] H. Weyl, Gesammelte Abhandlungen, Springer-Verlag, Berlin 1968.
+[15] M.P. Wojtkowski, Two applications of Jacobi fields to the billiard ball problem,
+     J. Diff. Geom. 40 (1994), 155 – 164.
+
+  IMPA, Estrada Dona Castorina 110, Rio de Janeiro, Brasil 22460-
+320
+  E-mail address: gutkin@impa.br
+

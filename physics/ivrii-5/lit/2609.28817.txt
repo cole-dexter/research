@@ -1,0 +1,1173 @@
+                                                               Reflective projective billiards in the plane:
+                                                              odd periods, period five, and metric rigidity
+                                                                                       Jorge Lucas González∗
+                                                                                       Independent researcher
+
+                                                                                           August 2026
+arXiv:2609.28817v1 [math.DS] 23 Sep 2026
+
+
+
+
+                                                                                             Abstract
+                                                         We study polygonal projective billiards whose reflection law is constant on each side.
+                                                     We give a single explicit family with an open set of periodic trajectories for every period
+                                                     at least three, including every odd period, and identify the previously known centrally
+                                                     projective examples as a special parameter value. For period five we describe the full
+                                                     scalar-monodromy variety, prove its irreducibility, and show that every configuration
+                                                     preserves a nonzero quadratic form. Under the stated distinct-centre and non-collinearity
+                                                     hypotheses that form is nondegenerate; this yields an explicit unirational classification
+                                                     of the convex five-reflective locus. We also relate the definite members to spherical
+                                                     billiards and prove that, among analytic simply connected constant-curvature surfaces
+                                                     with geodesic walls, only the sphere can carry an open family of periodic trajectories.
+                                                     For general complete analytic ambients with global wall reflections we prove compactness
+                                                     and a common period for the geodesic flow. The arguments reduce the billiard return
+                                                     map to products of harmonic homologies and separate the algebraic closure condition
+                                                     from the strict first-impact inequalities.
+
+                                           Keywords. Projective billiards; periodic trajectories; harmonic homologies; character vari-
+                                           eties; spherical billiards.
+                                           2020 Mathematics Subject Classification. 37C83, 51N15, 14L30, 53A35.
+
+
+                                           1        Introduction
+                                           Ivrii’s conjecture [6] predicts that periodic trajectories in an ordinary Euclidean billiard have
+                                           measure zero. Projective billiards replace perpendicular reflection by a harmonic projective
+                                           involution and admit reflective tables, that is, tables with an open set of trajectories of one
+                                           fixed period. Fierobe constructed the right-spherical triangle and examples of every even
+                                           period at least four [2, 3]. Problem 1 of [4] asks whether odd periods at least five occur and
+                                           whether further examples exist for a fixed period.
+                                               The first main result answers the existence question for every period. The second main
+                                           result gives a complete algebraic and convex classification at period five. The proofs use the
+                                           matrix model H = I − 2OL/(LO) for a harmonic homology. Scalar monodromy supplies
+                                           closure for all nearby rays, while strict inequalities for one witness orbit turn that algebraic
+                                           relation into a genuine open set of billiard trajectories.
+                                               The final part explains the metric meaning of the construction. A definite invariant
+                                           conic gives a spherical billiard in projective coordinates. Conversely, a complete analytic
+                                           Riemannian ambient carrying such an open family, with global isometric wall reflections, has
+                                               ∗
+                                                   Email: jorge.lucas.glez@gmail.com
+
+
+                                                                                                 1
+periodic geodesic flow and is compact. This also resolves negatively the apparent possibility
+of a reflective billiard contained in the Klein disc.
+    The main contributions of this paper are: an explicit convex family with a primitive open
+family for every period n ≥ 3, including all odd periods; a complete algebraic and convex
+classification of the five-reflective locus, including its invariant conic and irreducibility; and
+a metric rigidity theorem giving global periodicity of the geodesic flow, together with spher-
+ical rigidity among simply connected constant-curvature surfaces. The distinction between
+structural theorems, exact rational certificates, and the previously known centrally projective
+examples is maintained throughout.
+    All symbolic certificates mentioned below concern explicit rational data only; the struc-
+tural results and classification proofs are analytic or algebraic.
+
+
+2     Setting
+A projective billiard [1] is a bounded domain Ω ⊂ R2 together with a transversal line field
+assigning to each p ∈ ∂Ω a line L(p) through p not tangent to ∂Ω; reflection is defined by
+requiring the incoming ray, the outgoing ray, the tangent and L(p) to have cross ratio −1.
+    Throughout this paper we restrict to central facet fields: on each facet the transversal lines
+belong to the pencil through one fixed projective centre outside the supporting hyperplane.
+No reduction from arbitrary transversal fields to this class is asserted. Statements about the
+period spectrum use the stated convention on the facets visited by the witness.
+
+Definition 2.1 (Fierobe). Ω is k-reflective if there are a k-periodic orbit (p1 , . . . , pk ) and an
+open U1 × U2 ⊂ (∂Ω)2 containing (p1 , p2 ) every point of which begins a k-periodic orbit.
+
+   The open set is the whole content of the definition, and it is where the difficulty lives:
+exhibiting one periodic orbit is easy, exhibiting a two-parameter family of them is not.
+
+2.1    Reflection as a harmonic homology
+For a covector L and a vector O with LO ̸= 0 put H = I − 2 OL/(LO). Then H 2 = I,
+HO = −O, Hx = x for Lx = 0, and det H = −1.
+
+Proposition 2.2. Let p lie on L, let τ span L, ν = O − p. The involution induced by H
+on the pencil at p sends aτ + bν to aτ − bν; hence the cross ratio of (incoming, outgoing;
+tangent, transversal) is −1. So reflection in the side with transversal field the pencil through
+O is the harmonic homology with axis the side and centre O.
+
+Proof. H fixes p and is an involution, so induces an involution of the pencil at p fixing the
+two distinct lines L and pO; in the coordinate taking them to 0 and ∞ it is m 7→ −m.
+Parametrising by (a : b) with direction aτ + bν, the tangent is (1 : 0), the transversal
+(0 : 1), and with [ij] = ai bj − aj bi the cross ratio of (a : b), (a : −b), (1 : 0), (0 : 1) is
+[13][24]/([14][23]) = −1.
+
+    Consequently, if Hjk · · · Hj1 is scalar then every line returns to itself after the correspond-
+ing k reflections. The converse is false: an isolated trajectory may well close without the
+product being scalar, and it is precisely the scalar case that produces       an open set of closed
+trajectories, which is what Definition 2.1 demands. As det H = (−1)k , for odd k the
+                                                                   Q
+relevant value is −I, which is the identity of PGL3 : there is no determinant obstruction.
+    For the central fields considered here, an open family also forces scalar monodromy. The
+initial lines of a regular family form an open subset of the Grassmannian of projective lines.
+Their invariance under the fixed product is an algebraic incidence condition; vanishing on
+
+
+                                                 2
+an open subset forces it on the entire Grassmannian. A linear map preserving every two-
+dimensional vector subspace preserves every one-dimensional subspace, obtained as an inter-
+section of such subspaces in vector dimension at least three. Applying this to basis vectors
+and their pairwise sums shows that the map is scalar. This necessity concerns an open family;
+an isolated closed orbit does not suffice.
+
+
+3    An openness criterion
+Everything below rests on this; it assumes no symmetry.
+
+Lemma 3.1 (Exit map). Let Ω be a convex polygon, p interior to a side, w pointing into Ω.
+The ray p + sw, s > 0, meets ∂Ω in exactly one point E(p, w), and E is continuous wherever
+E(p, w) is not a vertex.
+
+Proof. Ω is convex and bounded, so s∗ = sup{s > 0 : p + sw ∈ Ω} is finite and E(p, w) =
+p + s∗ w ∈ ∂Ω; uniqueness is convexity. If E(p, w) is interior to a side a then w is not parallel
+to its supporting line, so the intersection determinant is nonzero and Cramer’s rule gives s∗
+near (p, w) as a quotient of polynomials with nonvanishing denominator. Since the interior
+of a is open in ∂Ω, nearby data still exit through a.
+
+Remark 3.2. Requiring nonzero intersection determinants with every supporting hyperplane
+is unnecessarily restrictive: a strict trajectory may be parallel to facets it never reaches.
+Continuity only requires transversality at the actual exit facet, together with persistence of
+the strict inequalities for the other facets.
+
+Theorem 3.3 (Openness criterion). Let Ω be a convex polygon with sides a0 , . . . , ak−1 and
+transversal field on ai the pencil through Oi , with Li Oi ̸= 0. Assume (H1) Hk−1 · · · H0 =
+cI, c ̸= 0; (H2) there is an orbit with itinerary 0, 1, . . . , k − 1 whose impacts are strictly
+interior to their sides, with strictly positive step parameters, each losing side excluded by a
+strict inequality and nonvanishing transversality at each impact; (H3) the return direction is
+uk = κu0 with κ > 0. Then Ω is k-reflective; if the k impacts lie on distinct sides the period
+is primitive.
+
+Proof. Each step is a line–line intersection followed by a reflection, so the impact parameters
+and directions are rational functions of the initial data, with denominators nonvanishing at
+the witness by (H2); the vanishing locus being closed, they are defined and continuous nearby.
+The finitely many strict inequalities of (H2) persist, and by Lemma 3.1 each of the k exit
+maps is continuous with value in the interior of a side, which is open in ∂Ω; composing, the
+itinerary is unchanged for nearby data. By (H1) the product is the identity of PGL3 , so
+every line returns to itself: ℓk = ℓ0 as an unoriented line, and since ℓ0 is not the supporting
+line of a0 the intersection ℓ0 ∩ a0 is a single point, whence pk = p0 . For the orientation,
+(H1) only gives uk = κu0 with κ real nonzero — neither ±1 nor a priori locally constant —
+but κ = (uk · u0 )/(u0 · u0 ) is continuous and nonvanishing and equals a positive number at
+the witness by (H3), so κ > 0 on a smaller neighbourhood. Finally, a proper period d | k,
+0 < d < k, would force pd = p0 ; but pd lies on side ad and p0 on a0 , which are distinct sides,
+and the impacts are interior to them, so pd ̸= p0 .
+
+   Hypotheses (H2)–(H3) are finitely many strict inequalities and (H1) one identity, so they
+can be certified exactly for explicit data. We use this twice.
+
+
+
+
+                                               3
+4    One family for every n
+Fix n ≥ 3, put α = π/n, u = sin α, v = cos α, and let the regular n-gon have vertices
+Vj = (cos 2jα, sin 2jα, 1)⊤ , side i being Vi Vi+1 with supporting covector Li and midpoint Mi .
+Let M
+    ci be the unit vector from the centre towards Mi and set
+
+                                         Oi = −λ M
+                                                 ci ,                                       (1)
+
+the transversal field on side i being the pencil through Oi . No parity is involved: Oi is
+simply a point of the line joining the centre to Mi . Note that λ parametrises the ansatz,
+not a continuum of n-reflective billiards: for each n only the finitely many values λ(n, j) of
+Theorem 4.6 give n-periodicity.
+Remark 4.1. For n odd, M   ci is antipodal to the vertex direction Vi+m with m = (n + 1)/2
+— the unique solution of 2m ≡ 1 (mod n) — so (1) reads Oi = λVi+m , “the opposite vertex
+pushed out by λ”. For λ = 0 all Oi are the centre, which is Fierobe’s centrally projective
+construction, defined for every n. Formulation (1) covers both.
+   From V0 × V1 , using sin 2α = 2uv and cos 2α − 1 = −2u2 , one gets L0 ∝ (−v, −u, v),
+      c0 = (v, u) gives O0 = (−λv, −λu, 1)⊤ and
+while M
+
+                                        L0 O0 = λ + v.                                      (2)
+
+Let R be the rotation by 2α, so Rn = I and ROi = Oi+1 .
+
+Lemma 4.2. Hi = Ri H0 R−i , and with W = H0 R−1 one has P := Hn−1 · · · H0 = R−1 W n R.
+
+Proof. The homology with axis g(L) and centre g(O) is gHg −1 ; take g = Ri . Induction
+gives Hk−1 · · · H0 = Rk−1 (H0 R−1 )k−1 H0 , since Hk Rk−1 (H0 R−1 )k−1 H0 = Rk (H0 R−1 )k H0 .
+Take k = n, use Rn = I and H0 = W R.
+
+Lemma 4.3 (Polarity). If L = µ O⊤ Q for a nondegenerate Q and µ ̸= 0 (i.e. L is the polar
+of O), then H ∈ O(Q).
+
+Proof. µ cancels: H = I − 2OO⊤ Q/s with s = O⊤ QO, so H ⊤ = I − 2QOO⊤ /s and
+H ⊤ QH = Q − 4QOO⊤ Q/s + 4QO s O⊤ Q/s2 = Q.
+
+Lemma 4.4. With c2 = cos 2α: (a) det W = −1; (b) tr W = (λ + cos 3α)/(λ + cos α); (c)
+W preserves Q = diag(1, 1, λv); (d) χW (t) = −(t + 1)(t2 − (tr W + 1)t + 1).
+
+Proof. (a) det W = det H0 det R−1 = (−1)(1); no computation of W is needed.
+    (b) W = R−1 − D  2
+                       O0 L0 R−1 with D = λ + v, so tr W = tr R−1 − D  2
+                                                                         tr(O0 L0 R−1 ), and
+                                                                         −1
+for a rank-one matrix tr(O L M ) = L M O. With L0 = (−v, −u, v) and R the rotation by
+−2α,
+
+     L0 R−1 = v(4u2 − 1), −u(4v 2 − 1), v ,    L0 R−1 O0 = λ(v 2 − u2 ) + v = λc2 + v,
+                                         
+
+
+the terms in 4λu2 v 2 cancelling. Since tr R−1 = 2c2 + 1,
+
+                                            2(λc2 + v)   λ + 2vc2 − v
+                       tr W = (2c2 + 1) −              =              ,
+                                              λ+v           λ+v
+
+and 2vc2 − v = v(4v 2 − 3) = cos 3α.
+   (c) By Lemma 4.3 it suffices that L0 be the polar of O0 , which is one line: QO0 =
+(−λv, −λu, λv)⊤ = λL⊤ 0 ; and R preserves Q, being a rotation in (x, y) fixing z.
+
+
+
+                                               4
+   (d) Suppose first λ ̸= 0, so that Q is nondegenerate. Then W ∈ O(Q) gives W −1 =
+Q−1 W ⊤ Q, similar to W ⊤ , so the spectrum is invariant under µ 7→ µ−1 ; in dimension 3 some
+eigenvalue is fixed, hence ±1, and det W = −1 forces it to be −1. The other two are roots of
+t2 − βt + 1 with β = tr W + 1 by the trace.
+    For λ = 0 the form Q = diag(1, 1, 0) is degenerate and this argument does not apply.
+But (d) is an identity between polynomials in λ, u, v modulo u2 + v 2 − 1 — both sides are
+polynomial in the entries of W , which are rational in λ with denominator λ + v, nonvanishing
+at λ = 0 — and a polynomial identity valid on the Zariski-dense set λ ̸= 0 holds identically.
+Hence (d) holds for every λ, including the value λ = 0 of Proposition 4.8.
+
+Remark 4.5. The case λ = 0 is worth isolating because it is exactly Fierobe’s centrally
+projective family (Proposition 4.8): there all Oi are the centre of the polygon, the invariant
+“conic” degenerates to the doubled line at infinity, and the underlying geometry is Euclidean
+rather than spherical or hyperbolic.
+
+Theorem 4.6. Let n ≥ 3 and let j be an integer with 1 ≤ j < n/2. Put θ = (n − 2j)π/n ∈
+(0, π), C = cos θ and
+                                          v (2v 2 − 1 − C)
+                          λ = λ(n, j) =                    .                       (3)
+                                               C −1
+Then the projective billiard (1) on the regular n-gon is n-reflective, with primitive period n.
+
+Proof. Algebraic closure. First λ + v = v(2v 2 − 2)/(C − 1) = 2vu2 /(1 − C) > 0 since
+C ∈ (−1, 1), v > 0, u ̸= 0; so by (2) the transversal field is admissible. Substituting (3) in
+Lemma 4.4(b) gives (tr W + 1)/2 = C, so by Lemma 4.4(d) the eigenvalues of W are −1 and
+the roots of t2 − 2Ct + 1, namely e±iθ ; they are distinct from each other and from −1, so W
+is diagonalisable and, as nθ = (n − 2j)π ≡ nπ (mod 2π),
+
+                           W n = diag (−1)n , einθ , e−inθ = (−1)n I,
+                                                          
+
+
+which is the identity of PGL3 for either parity. Hence P = (−1)n I by Lemma 4.2.
+    The midpoint orbit. By (1) the points Oi , the centre and Mi are collinear, and in a regular
+polygon the radius to the midpoint of a side is perpendicular to it; so the transversal at Mi
+is normal to side i, and there the projective law is the optical one by Proposition 2.2. The
+midpoint polygon is the classical periodic orbit of the Euclidean billiard in the regular n-gon
+— the perpendicular bisector of side i is a symmetry axis fixing Mi and swapping Mi−1 , Mi+1
+— and traversing it once returns the same direction, so κ = 1.
+    Admissibility. All impacts are at t = 1/2, strictly interior, so none is a vertex. A polygon
+is not strictly convex, so we argue with convexity alone: Mi and Mi+1 are interior to distinct
+sides, so the chord [Mi , Mi+1 ] is not contained in ∂Ω; as Ω is convex with both endpoints on
+∂Ω, its interior lies in the interior of Ω, for otherwise convexity would put the whole segment
+in the boundary. Hence Mi+1 is the first boundary point met, every other side being excluded
+strictly.
+    Theorem 3.3 now applies, the n impacts lying on n distinct sides.
+
+Corollary 4.7. There are k-reflective projective billiards for every k ≥ 3, of either parity; in
+particular for every odd k ≥ 5.
+
+Proposition 4.8 (Where Fierobe’s family sits). λ(n, j) = 0 if and only if θ = 2α, i.e.
+j = (n − 2)/2, which is an integer if and only if n is even. Thus the centrally projective
+construction is the λ = 0 member of the family exactly for even n, and for odd n it does not
+belong to the family.
+
+
+
+                                               5
+Proof. λ = 0 forces 2v 2 − 1 = C, i.e. cos 2α = cos θ with both angles in (0, π), hence θ = 2α
+and (n − 2j)/n = 2/n.
+
+Remark 4.9. This is exactly [2, Prop. 1.5]: for odd n the centre is not an n-reflective member,
+and the construction yields period 2n instead. The invariant conic is x2 +y 2 = −λ cos(π/n)z 2 :
+these are billiards of constant curvature in projective coordinates, and which curvature is
+decided by the sign of λ, as follows.
+
+Proposition 4.10 (Which geometry, and where the mirrors sit). Since C < 1, the sign of
+λ(n, j) is that of C − cos 2α, so
+
+                              λ > 0 ⇐⇒ θ < 2α ⇐⇒ j > n−2
+                                                      2 .
+
+With 1 ≤ j < n/2 an integer this gives: for n odd, exactly one member with λ > 0, namely
+j = (n − 1)/2; for n even, none, and j = (n − 2)/2 is the Euclidean λ = 0 member of
+Proposition 4.8; every other member has λ < 0. Moreover, whenever λ < 0 the invariant
+conic is a real circle of radius2 = −λ cos α, and
+                                        cos 2α − C
+                     −λ < cos α ⇐⇒                 < 1 ⇐⇒ cos 2α < 1,
+                                          1−C
+which always holds; so radius2 < cos2 α, the conic lies strictly inside the inscribed circle of
+the polygon, and no mirror meets it. Sharper, with u = sin α, v = cos α:
+
+         −λ < v 3 ⇐⇒ cos 2α − v 2 < C (1 − v 2 ) ⇐⇒ −u2 < C u2 ⇐⇒ C > −1,
+
+also always true; so radius2 < v 4 , which is the inradius2 of the midpoint orbit, and the conic
+lies strictly inside the region enclosed by every orbit of the family.
+
+Remark 4.11 (The three geometries, stated carefully). For λ > 0 the form is definite and
+the geometry is genuinely spherical, and λ = 0 is the Euclidean case. For λ < 0 the form
+has signature (2, 1), the group is O(2, 1), and the absolute is a real conic — and here one
+must be careful, because the domain does not sit inside one Cayley–Klein component. By
+Proposition 4.10 the conic lies strictly inside the domain, so the domain straddles the absolute:
+part of it is the Klein disc, where the invariant metric is Riemannian of curvature −1, and
+part is the exterior, where the metric is Lorentzian. No single metric makes the whole domain
+a metric billiard, and the invariant metric degenerates along the conic, which is an interior
+curve of the domain. So calling the λ < 0 branch “hyperbolic” would be wrong; what is true,
+and all that is used anywhere in these notes, is that a nondegenerate conic is preserved.
+    The orbits, on the other hand, do sit in one component: by the sharper inequality of
+Proposition 4.10 the conic lies strictly inside the hole enclosed by every orbit of the family,
+so no orbit ever crosses the absolute and the dynamics of the family is de Sitter even though
+the domain is not.
+    There is in fact no 5-reflective projective billiard, among those satisfying the hypotheses
+of Theorem 5.17 — convex pentagon, pairwise distinct centres, no four centres collinear —
+whose domain lies inside the Klein disc of its invariant conic. Indeed, by that theorem such
+a configuration preserves a nondegenerate conic and each centre is the pole of its mirror, so a
+domain inside the Klein disc would be a hyperbolic billiard with totally geodesic walls, and
+Theorem 5.26 below excludes k-reflectivity for every k. Thus the indefinite members above
+necessarily straddle the absolute; none is a genuine hyperbolic-plane billiard.
+                                              √            √
+Remark 4.12. For n = 5, j = 2: λ = (2 + 5)/2. The 5 is forced by the pentagon, not by
+                √ λ(n, j) is a rational function of cos(π/n) and so lies in Q(cos(π/n)), which
+the construction:
+for n = 5 is Q( 5) and for n = 7, 9 is a cubic field.
+
+                                               6
+5     Five reflections: examples, moduli and classification
+5.1    Imposing a conic makes the problem rational
+By Lemma 4.3, if all k homologies preserve a conic Q then each centre is the pole of its
+axis, so a single vector ni determines the mirror; with Q = x2 + y 2 + z 2 the homology is the
+ordinary reflection Ri = I − 2ni n⊤
+                                  i /(ni·ni ), rational whenever ni is, and the closure condition
+becomes a product of k reflections in O(3) equal to ±I. For k = 5 this can be solved rather
+than searched.
+
+Proposition 5.1. Let n0 , n1 , n2 ∈ Q3 with B := −R2 R1 R0 ̸= I, and let w span ker(B − I).
+Choose n4 ∈ Q3 with n4 · w = 0. Then R3 := BR4 is a reflection with rational normal, and
+R4 R3 R2 R1 R0 = −I.
+
+Proof. det Ri = −1, so det B = +1 and B is a rotation; w ∈ ker(B−I) is rational by Gaussian
+elimination. From n4 ·w = 0 we get R4 w = w, and a reflection whose mirror plane contains the
+axis conjugates the rotation to its inverse: R4 BR4 = B −1 . Hence (BR4 )2 = B(R4 BR4 ) = I
+and det(BR4 ) = −1. An involution of O(3) of determinant −1 is either a reflection or −I,
+and BR4 = −I would give B = −R4 , whence ker(B − I) = ker(R4 + I) = ⟨n4 ⟩ and n4 · w = 0
+would read n4 · n4 = 0; so R3 := BR4 is a reflection, its normal spans ker(R3 + I) and is
+rational. Finally R3 R4 = B = −R2 R1 R0 gives the stated identity.
+
+5.2    A second, inequivalent 5-reflective billiard
+Theorem 5.2. The configuration n0 = (1, 0, −3), n1 = (3, 2, 2), n2 = (−1, 0, 1), n3 =
+(−8, 9, 5), n4 = (0, −2, 2) defines a 5-reflective projective billiard, not projectively equivalent
+to the n = 5 member of Theorem 4.6.
+
+Proof. The hypotheses of Theorem 3.3 are verified in exact rational arithmetic: (H1) the
+product of the five reflections is −I over Q, computed in both orders; the five successive cross
+products of consecutive edge vectors share a nonzero sign, so the pentagon is convex with
+sides in cyclic order and no vertex at infinity; (H2) the witness orbit with t0 = t1 = 1/14 has
+at each step a first hit on the next side with 0 < t < 1 and s > 0 strictly, every losing side
+excluded strictly, and nonvanishing transversality; (H3) u5 = κu0 with κ > 0, and t5 − t0 = 0
+exactly. The five impacts lie on five distinct sides.
+    For inequivalence, the n = 5 member of Theorem 4.6 has a projective symmetry of order
+5 cycling its mirrors, which is a projective invariant; determining the unique g ∈ PGL3 with
+n0 7→ n1 7→ · · · 7→ n4 and checking g(n4 ) ̸∝ n0 shows the present configuration has none.
+
+5.3    The case k = 4, and its failure for k = 6
+Theorem 5.3. For k = 4, every configuration whose homologies preserve a common conic
+is degenerate: the normals are coplanar, hence the four lines concurrent.
+
+Proof. R0 R1 R2 R3 = I gives R0 R1 = R3 R2 , each side a product of exactly two reflections,
+hence a rotation with axis n0 × n1 resp. n3 × n2 . Equal rotations have equal axes, so all four
+ni are orthogonal to a common vector.
+
+Remark 5.4. The same statement for general even k is false. For k = 6 one gets R0 R1 R2 =
+R5 R4 R3 , three reflections on each side, a factorisation that always exists. Explicitly n =
+(−2, 3, 3), (−3, −1, −1), (−2, −2, 3), (1, −3, 2), (2, 1, −3), (3, 4, 3) satisfies R0 · · · R5 = +I ex-
+actly over Q, preserves x2 + y 2 + z 2 , and has normals of rank 3.
+
+
+
+                                                  7
+5.4    Dimensions
+Let Vk be the variety of configurations of k lines with k centres whose product of ho-
+mologies is scalar, and Sk ⊂ Vk the closed subset of those preserving a conic. Through-
+out, M = M (L• , O• ) denotes the 3k × 6 matrix of the linear system in the six unknowns
+Q11 , Q12 , Q13 , Q22 , Q23 , Q33 whose i-th block of three rows expresses the vanishing of the cross
+product QOi × L⊤     i , so that ker M is the space of invariant forms and Sk = {rank M ≤ 5}.
+Both dimensions below are computed at explicit rational points; semicontinuity propagates
+the values to the component through each point.
+
+Theorem 5.5. At the configuration of Theorem 5.2 (k = 5) and at that of Remark 5.4
+(k = 6):
+
+             dim Vk = 4k − 8,        dim(moduli) = 4k − 16,          dim Sk = 2k + 2,
+
+and these values hold on a Zariski-open subset of the component through each point.
+
+Proof. Parametrise a configuration by (Li , Oi ) ∈ (R3 )2k , which is 6k coordinates with 2k
+scaling directions acting trivially. The condition that the product be scalar is the vanishing
+of the traceless part of P , i.e. 8 equations. At each of the two points the Jacobian of those
+8 equations has rank exactly 8, computed over Q by Gaussian elimination; rank being lower
+semicontinuous, it is 8 on a Zariski-open subset. Hence dim Vk = 6k − 2k − 8 = 4k − 8
+there. The infinitesimal stabiliser, the space of X ∈ gl3 with XOi ∝ Oi and Li X ∝ Li for
+all i, is computed exactly to be one-dimensional, i.e. spanned by I, so the PGL3 -stabiliser
+is trivial; being upper semicontinuous, it is trivial generically, and the moduli dimension is
+(4k − 8) − 8 = 4k − 16.
+    For Sk , fix the conic Q and parametrise by (n1 , . . . , nk ), which is 2k projective parameters.
+Every reflection then lies in O(Q) by Lemma 4.3, so the product does too, and the closure
+condition is at most dim O(Q) = 3 conditions; at both points the Jacobian in the ni directions
+has rank exactly 3 over Q, attaining the bound. As the invariant conic is unique up to scale at
+both points — the solution space of Li ∝ (QOi )⊤ is one-dimensional, again computed exactly
+— letting Q range over the 5-dimensional space of conics gives dim Sk = 5+2k−3 = 2k+2.
+
+Corollary 5.6. 2k + 2 = 4k − 8 if and only if k = 5. Consequently:
+  (i) for k = 5, S5 has the same dimension as V5 , hence is a union of irreducible components
+      of V5 ; in particular the component through the configuration of Theorem 5.2, which
+      preserves a conic, is contained in S5 , so every configuration in that component preserves
+      a conic. Whether the conic is nondegenerate at every point of the component is a
+      separate question; see Remark 5.43;
+ (ii) for k ≥ 6, Sk is a proper closed subset of Vk , so the generic configuration on the
+      component through the point of Remark 5.4 preserves no conic, and therefore comes
+      from no geometry of constant curvature.
+
+5.5    The threshold at k = 5
+Corollary 5.6(i) says that one component of V5 lies in S5 . We now prove a statement that
+does not depend on irreducibility, valid on an explicit open subset of V5 . The mechanism is
+to group the five mirrors as 2 + 2 + 1.
+    Recall first that the involutions of PGL3 are exactly the harmonic homologies, and note
+the following normal form, which also removes the fifth mirror from the problem.
+
+Proposition 5.7. Let H0 , . . . , H3 be harmonic homologies and M = H3 H2 H1 H0 . There
+is a harmonic homology H4 with H4 H3 H2 H1 H0 = −I if and only if M 2 = I and M ̸= I;
+
+                                                  8
+then H4 = −M −1 is unique. Consequently dim V5 = 16 − 4 = 12, since dim Inv4 = 16
+and the involutions form a subvariety of codimension 8 − 4 = 4 in PGL3 , in agreement with
+Theorem 5.5.
+
+Proof. H4 := −M −1 gives the relation, and det H4 = (−1)3 det M −1 = −1 since det M = 1.
+So H4 is a harmonic homology iff H42 = I, i.e. M 2 = I; and M = I gives H4 = −I, trivial in
+PGL3 .
+
+Lemma 5.8. Let H0 , H1 be harmonic homologies and A = H1 H0 . Then H0 AH0 = A−1 and
+A has eigenvalue 1. If moreover A is diagonalisable with eigenvalues 1, λ, λ−1 and λ ̸= ±1,
+then in an eigenbasis (e1 , e2 , e3 ) the conics preserved by A form the pencil
+
+                                    PA = {α x21 + 2β x2 x3 },
+
+and every member of PA is preserved by H0 and by H1 . Thus PA is exactly the set of conics
+preserved by both.
+
+Proof. H0 AH0 = H0 H1 H0 H0 = H0 H1 = (H1 H0 )−1 = A−1 . Hence A is conjugate to A−1 ,
+so its spectrum is stable under µ 7→ µ−1 ; in dimension 3 some eigenvalue is fixed by that
+involution, hence equals ±1, and det A = 1 excludes −1, since then the remaining two would
+be mutually inverse with product 1 ̸= −1. So 1 is an eigenvalue.
+    In the eigenbasis, τA (Q) = A⊤ QA multiplies the entry Qij by λi λj , so Q is fixed exactly
+when Qij = 0 unless λi λj = 1; for λ ̸= ±1 this leaves Q11 and Q23 , i.e. the stated pencil.
+    Since H0 conjugates A to A−1 , it maps the µ-eigenspace        A to the µ−1 -eigenspace: it
+                                                                 of 
+                                                            p
+fixes e1 and interchanges e2 , e3 . So in that basis H0 =        q , and H02 = I forces p2 = 1
+                                                              r
+and qr = 1. A direct computation then gives H0 (x1 )H0 = p2 x21 = x21 and H0⊤ (x2 x3 )H0 =
+                                                      ⊤  2
+
+qr x2 x3 = x2 x3 , so τH0 is the identity on PA ; and H1 = AH0 then preserves it too. Conversely
+a conic preserved by both is preserved by A.
+
+Theorem 5.9. Let H0 , . . . , H4 be harmonic homologies with H4 H3 H2 H1 H0 = −I, and sup-
+pose A = H1 H0 and B = H3 H2 are diagonalisable with eigenvalues 1, λ±1 and 1, µ±1 respec-
+tively, λ, µ ̸= ±1. Then H0 , . . . , H4 preserve a common nonzero quadratic form
+                                                   a             b     c
+                   Q = α x21 + 2β x2 x3 ,    α=       ,    β=      or    ,
+                                                   w1           w3    w2
+in the notation of the proof. If w2 = w3 = 0, the displayed formula is replaced by Q = x2 x3 .
+Otherwise β is defined using whichever of w2 , w3 is nonzero; the relation b w2 = c w3 makes
+the two definitions agree when both apply. Nondegeneracy of Q is not read off from these
+coordinates; under the geometric hypotheses of Lemma 5.11 it follows from that lemma.
+
+Proof. Work in an eigenbasis of A, so A = diag(1, λ, λ−1 ) and, by Lemma 5.8, the conics
+preserved by H0 and H1 are the pencil PA = {αx21 + 2βx2 x3 }.
+    Put N = BA. By Proposition 5.7, N 2 = I; also det N = 1 and N ̸= I, so N has
+eigenvalues (1, −1, −1) and can be written N = 2P − I with P = ww̃/s of rank one, s =
+w̃w ̸= 0. Write w = (w1 , w2 , w3 )⊤ and w̃ = (a, b, c).
+    If w2 = w3 = 0, then the lower 2 × 2 block of N is −I and the form Q = x2 x3 is preserved
+by A, by N , and hence by B = N A−1 . Since B is regular semisimple, Lemma 5.8 gives
+preservation by H2 , H3 , and then by H4 . Assume henceforth that (w2 , w3 ) ̸= (0, 0).
+    When does B preserve a member of PA ? Since B = N A−1 and A⊤ QA = Q for Q ∈ PA ,
+we have B ⊤ QB = (A−1 )⊤ (N ⊤ QN )A−1 , which equals Q if and only if N ⊤ QN = Q. The
+
+
+                                               9
+relation forces the conic condition. By Lemma 5.8 applied to the pair (H2 , H3 ), B has
+eigenvalue 1, i.e. det(B − I) = 0. As B − I = (N − A)A−1 and det A = 1, this says
+det(N − A) = 0. Now N − A = −D + 2s ww̃ with D = I + A = diag(2, 1 + λ, 1 + λ−1 ), so by
+the rank-one determinant formula
+                                                            s − 2w̃D−1 w
+              det(N − A) = det(−D) 1 − 2s w̃D−1 w = − det D ·              .
+                                                                    s
+With D−1 = diag 12 , 1+λ
+                       1    λ
+                               
+                         , 1+λ   the numerator is
+
+                                             2(bw2 + λcw3 )   (λ − 1)(bw2 − cw3 )
+             s − 2w̃D−1 w = bw2 + cw3 −                     =                     ,
+                                                 1+λ                 1+λ
+the terms in aw1 cancelling. Since det D = 2(1 + λ)2 /λ,
+
+                                           2(1 + λ)(λ − 1) (b w2 − c w3 )
+                         det(N − A) = −
+                                                       λs
+
+                                           b w2 = c w3 .                                        (4)
+As λ ̸= ±1 and s ̸= 0, det(N − A) = 0 is equivalent to (4).
+    For Q = αx21 + 2βx2 x3 one computes w⊤ Q = (αw1 , βw3 , βw2 ). If w1 = 0, the relation
+(4) and a direct trace calculation give tr B = −1, contradicting µ ̸= ±1; hence w1 ̸= 0.
+Thus α = a/w1 , while β is determined by the nonzero one of w2 , w3 , and the two remaining
+components are compatible by (4). (If exactly one of w2 , w3 vanishes, say w2 = 0, then (4)
+reads c w3 = 0, hence c = 0, and the remaining components determine β.)
+    For the resulting Q, one has w̃ = ρw⊤ Q for some ρ ̸= 0. Since s = w̃w ̸= 0, also
+w⊤ Qw ̸= 0, and direct substitution gives
+
+                                     ww⊤ Q
+                              N =2         − I,        N ⊤ QN = Q.
+                                     w⊤ Qw
+This direct computation is valid even when Q is degenerate; no converse form of the polarity
+lemma is being used.
+    Hence there is Q ∈ PA preserved by B. By Lemma 5.8 it is preserved by H0 and H1 ;
+being preserved by B and lying in PB — again by Lemma 5.8, the conics preserved by B
+are exactly those preserved by H2 and H3 — it is preserved by H2 and H3 ; and therefore by
+H4 = −(BA)−1 .
+
+   Write V5reg ⊂ V5 for the open subset where A and B are regular semisimple with λ, µ ̸= ±1.
+Corollary 5.10. Every configuration in V5reg preserves a nonzero invariant quadratic form,
+so rank M ≤ 5 there; since that is a closed condition, it also holds on V5reg . If the configuration
+is a convex pentagon with pairwise distinct centres and no four centres collinear, Lemma 5.11
+makes the form nondegenerate and the billiard has constant curvature.
+
+5.6    Closing the two gaps
+Lemma 5.11 (Nondegeneracy is geometric). Let Q ̸= 0 be an invariant form of a configu-
+ration with Li Oi ̸= 0 for all i, and suppose Q is degenerate, with kernel K. Then for each i
+exactly one of the following holds: Oi ∈ K, or K ⊂ Li . Consequently:
+   (i) if dim K = 1, say K = ⟨p⟩, then at least two of the centres coincide (both equal to p);
+  (ii) if dim K = 2, at least four of the centres are collinear.
+Hence if the centres are pairwise distinct and no four of them are collinear, every nonzero
+invariant form is a nondegenerate conic.
+
+                                                10
+Proof. Invariance gives QOi = µi L⊤                                                ⊤
+                                       i for scalars µi , possibly zero: indeed Hi QHi = Q
+expands to Li v + vLi = κLi Li with v = QOi , and the left side has rank 2 unless v ∥ L⊤
+               ⊤ ⊤              ⊤
+                                                                                            i ,
+                                                                              ⊤
+while the right side has rank ≤ 1. If µi = 0 then Oi ∈ K. If µi ̸= 0 then Li ∈ im Q = K ⊥ ,
+i.e. Li vanishes on K, that is K ⊂ Li . The two are exclusive: Oi ∈ K ⊂ Li would give
+Li Oi = 0.
+     (i) Let T = {i : p ∈ Li }. If |T | ≥ 4, then among four of the five sides there are two
+adjacent pairs, and p would equal two distinct vertices of the polygon. So |T | ≤ 3 and
+|S| = 5 − |T | ≥ 2 where S = {i : Oi = p}.
+     (ii) Here K is a line ℓ, and K ⊂ Li forces Li = ℓ; the sides being distinct, this happens
+for at most one i. So at least four indices have Oi ∈ ℓ.
+
+Proposition 5.12 (Every component has dimension at least 12). Every irreducible compo-
+nent of V5 has dimension ≥ 12.
+Proof. By Proposition 5.7, V5 = φ−1 (Inv) with φ : Inv4 → PGL3 the product map. A
+harmonic homology is a pair (L, O) with LO ̸= 0 modulo two scalings, so dim Inv = 6 − 2 = 4
+and Inv has codimension 8 − 4 = 4 in PGL3 ; also Inv4 is irreducible of dimension 16. Locally
+Inv is cut out by 4 equations, so every component of the preimage has codimension at most
+4 in Inv4 , i.e. dimension at least 16 − 4 = 12.
+
+Proposition 5.13 (Where regularity fails). A = H1 H0 fails to be regular semisimple only if
+λ = −1 or λ = 1. One has A2 = I if and only if H0 and H1 commute; among such pairs,
+A = I (so λ = 1) exactly when H1 = H0 , and λ = −1 exactly when H1 ̸= H0 . If λ = 1 with
+A ̸= I then A is unipotent. The commuting locus has dimension 6 inside the 8-dimensional
+Inv2 , and the unipotent locus dimension 7.
+Proof. The spectrum of A is {1, λ, λ−1 } by Lemma 5.8, so regular semisimplicity fails exactly
+when λ = ±1. Now A2 = I if and only if H1 H0 = (H1 H0 )−1 = H0 H1 , i.e. iff the two
+commute; and then A = I iff H1 = H0 , which is the case λ = 1, while A ̸= I forces the
+eigenvalues (1, −1, −1), i.e. λ = −1. Two commuting involutions of PGL3 are simultaneously
+diagonalisable, so the pair is determined by a projective frame modulo the diagonal torus:
+dimension 8 − 2 = 6. If λ = 1 then A is unipotent; the regular unipotent class of PGL3 has
+dimension 8 − 2 = 6, of codimension 1 in the 7-dimensional locus of elements with eigenvalue
+1, whose preimage in Inv2 is all of Inv2 ; so the unipotent locus has dimension 8 − 1 = 7.
+
+Lemma 5.14 (Factorisation fibres). Let X be a product of two harmonic homologies, and let
+                             FX = {(J0 , J1 ) ∈ Inv2 : J1 J0 = X}.
+Using the determinant-one lift of X, the following are the maximal dimensions of the fibres:
+                                 Jordan type of X       dim FX
+                                          I                4
+                                  diag(1, −1, −1)          2
+                                    J2 (1) ⊕ [1]           2
+                                        J3 (1)             1
+                              diag(1, ρ, ρ−1 ), ρ ̸= ±1    1.
+The non-semisimple type with eigenvalues (1, −1, −1) has fibre dimension 1.
+Proof. The condition on J0 is J0 X = X −1 J0 , together with J02 = I and tr J0 = 1; then
+J1 = XJ0 . In the regular semisimple case the solutions have the form
+                                            
+                                  1 0 0
+                                 0 0 q  ,          q ̸= 0,
+                                  0 q −1 0
+
+                                              11
+up to projective sign. For J3 (1) they are
+                                                      
+                                     1 1 − q q(q − 1)/2
+                                   0 −1          q    ,
+                                     0    0       1
+
+and for J2 (1) ⊕ [1] they lie in the two two-parameter families
+                                                           
+                                  −1 r s            1 r 0
+                                 0 1 0 ,        0 −1 0 .
+                                   0 0 1            0 s 1
+
+                                                                          and a2 + bc = 1,
+                                                                        
+For diag(1, −1, −1) the generic solutions are diag(1, J) with J = ac −a
+                                                                      b
+
+a two-dimensional quadric. The identity has the full four-dimensional space Inv. For the
+                                 1 0 0
+non-semisimple type, take X = 0 −1 1 . The two one-parameter families
+                                   0 0 −1
+                                                        
+                               1 0 0                1 0 0
+                              0 −1 r  ,          0 1 r 
+                               0 0 1                0 0 −1
+
+solve J0 X = X −1 J0 , J02 = I and tr J0 = 1; these are all the solutions, so the fibre has
+dimension 1. These normal forms give the table.
+
+Proposition 5.15 (Global dimension of the non-regular locus). Let Z ⊂ V5 be the locus
+where A or B fails to be regular semisimple. Then every irreducible component of Z has
+dimension at most 11. Consequently V5reg is dense in every irreducible component of V5 .
+
+Proof. We prove the assertion for the branch where A is non-regular; the branch for B is
+identical after cyclically relabelling the five homologies. Write N = BA for the determinant-
+one lift of the involution in Proposition 5.7, and put
+
+                            CA = {N ∈ Inv : det(N A−1 − I) = 0}.
+
+The determinant condition is necessary because B = N A−1 = H3 H2 has eigenvalue 1. The
+five non-regular Jordan types of A and the corresponding dimensions of the pair (H0 , H1 ) are
+
+              A        dim{(H0 , H1 )} dim CA dim{(N, H2 , H3 ) : H3 H2 = N A−1 }
+              I             4            4                     6
+       diag(1, −1, −1)      6            4                   ≤5
+            J3 (1)          7            3                   ≤4
+         J2 (1) ⊕ [1]       6            3                   ≤5
+        (1) ⊕ J2 (−1)       7            3                   ≤4
+
+   Here is the exact calculation behind the last two columns. Write N = 2ww̃/(w̃w) − I
+and, on the chart w = (1, u, v), write w̃ = (1 − pu − qv, p, q). For A = J3 (1), det(N − A) is
+twice
+                         2pu2 − puv − 2pv + 2quv − qv 2 − 2u + v,
+an irreducible nonzero equation; neither tr(N A−1 ) − 3 nor tr(N A−1 ) + 1 contains it as a
+factor. Thus dim CA = 3, and the non-regular sublocus of B has dimension at most 2. For
+A = J2 (1) ⊕ [1], the determinant is 4u(pu + qv − 1) and tr(N A−1 ) + 1 vanishes on it, so every
+such B has a factorisation fibre of dimension at most 2, giving the bound 5. The other two
+
+
+
+                                              12
+affine charts give the same conclusions. For the non-semisimple type A = (1) ⊕ J2 (−1), the
+triples (det(N − A), tr(N A−1 ) − 3, tr(N A−1 ) + 1) in the three charts are
+
+          (−4pv, −2(2pu + pv + 2qv), −2(2pu + pv + 2qv − 2)),
+           4v(pu + qv − 1), 2(puv + 2pu + qv 2 − v − 2), 2(puv + 2pu + qv 2 − v) ,
+                                                                                
+
+          (−4q, 2(2pu − q − 2), 2(2pu − q)).
+In each line the determinant is nonzero and neither trace polynomial has a common irreducible
+factor with it. Hence dim CA = 3, its regular part has factorisation fibres of dimension 1,
+and its non-regular part has dimension at most 2 and fibres of dimension at most 2, giving
+the bound 4. For A = diag(1, −1, −1) the determinant vanishes identically, but the non-
+regular locus of B = N A is a proper closed subset of the four-dimensional Inv; its fibres have
+dimension at most 2, while the regular part has fibres of dimension 1. The exceptional point
+B = I has a four-dimensional factorisation fibre, but its inverse image is only the single point
+N = A, so this still gives the bound 5. The case A = I gives B = N , a non-trivial involution,
+and has dimension 4 + 2 = 6.
+    The first column follows from the conjugacy-class dimensions and Lemma 5.14: the
+classes of a regular unipotent, a subregular unipotent, a non-trivial involution, and the non-
+semisimple (1) ⊕ J2 (−1) type have dimensions 6, 4, 4, 6, respectively. Adding the last column
+to the second gives at most 10, 11, 11, 11, 11; hence the whole A-branch has dimension at
+most 11. The same holds for the B-branch. Since Proposition 5.12 gives dimension at least
+12 for every component of V5 , no component is contained in Z, proving density.
+
+Corollary 5.16 (Density). Let Z ⊂ V5 be the locus where A or B fails to be regular semisim-
+ple. The regular locus V5reg is dense in every irreducible component of V5 .
+Proof. This is Proposition 5.15.
+
+Theorem 5.17. Let H0 , . . . , H4 be harmonic homologies with H4 H3 H2 H1 H0 = −I bounding
+a convex pentagon, with pairwise distinct centres and no four centres collinear. Then the five
+mirrors preserve a nondegenerate conic, and the billiard is one of constant curvature —
+in the Cayley–Klein sense, for which see Remark 4.11: the signature of the conic decides the
+geometry, and only the definite case is a metric billiard on the whole domain.
+Proof. By Proposition 5.15, the configuration lies in V5reg . By Corollary 5.10 and the closed-
+ness of rank M ≤ 5 there is a nonzero invariant form. Lemma 5.11 and the hypotheses on
+the centres make it nondegenerate.
+
+5.7   Classification and irreducibility at k = 5
+Everything above was arranged so as not to need irreducibility of V5 . It is in fact irreducible,
+and the proof is a fibration of V5reg over the possible values of A; the same coordinates then
+show that Proposition 5.1 is exhaustive, so k = 5 is completely classified. All algebraic
+varieties in the irreducibility argument are complexified; irreducibility over C implies irre-
+ducibility over R, and does not assert connectedness of the real locus. We use geometrically
+irreducible generic fibres and explicitly exclude components supported over proper subsets of
+the base. Equal fibre dimensions alone would not suffice.
+Lemma 5.18. Inv is the open subset {(w, w̃) ∈ RP2 ×RP2 : w̃w ̸= 0} via N = 2ww̃/(w̃w)−I,
+irreducible of dimension 4. If A is regular semisimple with eigenvalues 1, λ±1 and λ ̸= ±1,
+then
+                             CA = {N ∈ Inv : det(N − A) = 0}
+is a nonempty proper irreducible hypersurface of Inv, of dimension 3.
+
+                                               13
+Proof. That N satisfies N w = w and N = −I on ker w̃, so it is the harmonic homology of
+centre w and axis w̃ up to the sign that is trivial in PGL3 ; every element of Inv has this form
+and w̃w ̸= 0 is LO ̸= 0. So Inv is open in RP2 × RP2 , irreducible of dimension 4.
+    In an eigenbasis of A the boxed formula in the proof of Theorem 5.9 reads det(N − A) =
+−2(1 + λ)(λ − 1)(bw2 − cw3 )/(λs) with w̃ = (a, b, c), so with λ ̸= ±1 and s ̸= 0 the equation
+det(N − A) = 0 is exactly bw2 = cw3 , a form of bidegree (1, 1) on RP2 × RP2 . Such a
+form is reducible only if it factors as (a linear form in w)(a linear form in w̃) — the only
+splitting available in bidegree (1, 1) — that is, only if its coefficient matrix has rank 1. That
+matrix is here diag(0, 1, −1), of rank 2. So bw2 − cw3 is irreducible and CA is an irreducible
+hypersurface of dimension 3. It is nonempty (w = w̃ = e1 ) and proper (w = w̃ = e2 gives
+bw2 − cw3 = 1).
+
+Theorem 5.19 (Irreducibility). V5 is irreducible, of dimension 12.
+
+Proof. By Proposition 5.15, V5reg is dense in every irreducible component of V5 ; hence V5 =
+V5reg and it suffices to prove V5reg irreducible. Also dim V5reg ≥ 12, by Proposition 5.12 and
+that same density.
+     Let π : V5reg → PGL3 , π(H0 , . . . , H4 ) = A = H1 H0 , with image A. By Lemma 5.8 every
+element of A is regular semisimple with eigenvalues 1, λ±1 , λ ̸= ±1; let T be the set of
+all such. T is the image of PGL3 × (A1 \ {0, ±1}) → PGL3 , (g, λ) 7→ g diag(1, λ, λ−1 )g −1 ,
+hence irreducible; the fibres are cosets of a maximal torus up to a finite group, so dim T =
+8 + 1 − 2 = 7.
+     The fibre. Fix A ∈ A. A point of π −1 (A) is a triple (H0 , N, H2 ) with H0 ∈ FA , N ∈ CA
+such that B := N A−1 is regular semisimple with µ ̸= ±1, and H2 ∈ FB ; then H1 = AH0 ,
+H3 = BH2 and H4 = −N −1 are determined. Indeed N = M = H3 H2 H1 H0 lies in Inv by
+Proposition 5.7, which also gives H4 = −M −1 ; and B = N A−1 = H3 H2 has eigenvalue 1 by
+Lemma 5.8, which is det(N − A) = 0 since det A = 1. By Lemma 5.14 the fibres FA and FB
+are, in the regular semisimple case, the punctured line {q ̸= 0}: irreducible of dimension 1. By
+Lemma 5.18 the admissible N form a nonempty open subset of the irreducible 3-fold CA . The
+family of factorisations of B is smooth of relative dimension one on this open subset: after an
+etale base change ordering the three simple eigenvalues and choosing local eigenvectors, the
+formula of Lemma 5.14 identifies it with the product with Gm . Smoothness descends under
+this base change. In particular the projection is open, so every component dominates the
+base; its geometrically irreducible generic fibre then permits only one component. Taking the
+product with FA proves that π −1 (A) is geometrically irreducible of dimension 1 + 3 + 1 = 5.
+     No vertical components. Each irreducible component D of V5reg has dimension at least 12,
+by Propositions 5.12 and 5.15. Since all fibres of π have dimension 5, dim π(D) ≥ dim D−5 ≥
+7. The irreducible base T has dimension 7, hence every D dominates T . The preceding fibre
+description remains valid over an algebraic closure of the function field of T , where it is
+irreducible. Distinct dominating components would give distinct components of that generic
+fibre. There is therefore exactly one component, of dimension 7 + 5 = 12. Its closure is
+V5 .
+
+Corollary 5.20. V5 = S5 . Every configuration of five harmonic homologies with scalar
+product preserves a nonzero quadratic form — not merely those of an open subset.
+
+Proof. Corollary 5.10 gives V5reg ⊆ S5 , and S5 = {rank M ≤ 5} is closed in V5 , so V5 =
+V5reg ⊆ S5 ⊆ V5 .
+
+   This supersedes Corollary 5.6(i), which only placed S5 among the components of V5 .
+
+
+
+
+                                               14
+Theorem 5.21 (The construction is exhaustive). Let Q be nondegenerate, let Ri = I −
+2ni n⊤      ⊤
+     i Q/(ni Qni ) be Q-reflections with R4 R3 R2 R1 R0 = −I and R3 ̸= R4 , and put B =
+−R2 R1 R0 . Then B ̸= I and there is w ̸= 0 with Bw = w and n⊤    4 Qw = 0; consequently
+R3 = BR4 . So every such tuple arises from the construction of Proposition 5.1, performed
+with the form Q.
+Proof. Since (−X)−1 = −X −1 , the relation gives R4 R3 = −(R2 R1 R0 )−1 = B −1 , hence
+R3 R4 = B. If B = I then R3 = R4 , excluded. Apply Lemma 5.8 to the pair (R4 , R3 ),
+whose product is R3 R4 = B: it gives R4 BR4 = B −1 and that B has eigenvalue 1. So R4
+preserves E = ker(B − I) ̸= 0 and acts on it as an involution, whence E is spanned by ±1-
+eigenvectors of R4 . If all of them had eigenvalue −1 then E would lie in the (−1)-eigenline
+⟨n4 ⟩, so E = ⟨n4 ⟩ and R4 w = −w for w spanning E; then Bw = w reads R3 R4 w = w, i.e.
+R3 w = −w, so n3 ∥ w ∥ n4 and R3 = R4 , excluded. Hence some w ∈ E \ {0} has R4 w = w,
+i.e. n⊤
+      4 Qw = 0; and R3 = R3 R4 R4 = BR4 .
+
+Remark 5.22. Proposition 5.1 was stated for Q = x2 + y 2 + z 2 . For an indefinite Q the same
+construction works, with one hypothesis added: w must be non-isotropic. The step “a reflec-
+tion whose mirror contains the axis conjugates the rotation to its inverse” is the statement
+that a reflection of the 2-dimensional space w⊥Q inverts its rotation group, and that needs
+w⊥Q nondegenerate. Both signatures occur among genuine billiards, by Proposition 4.10.
+Remark 5.23 (What is classical here, and what is not). Worth saying plainly, because it is
+the first thing a reader will suspect. In Theorem 4.6 the eigenvalues of W are −1 and e±iθ
+with θ a rational multiple of π, so W has finite order. For the spherical member the mirror
+group is therefore finite, and it can be identified: at n = 5, j = 2 the Gram matrix of the
+five normals in the metric of the invariant conic is circulant with
+                                                                              √
+                 gi,i = 1,      gi,i±1 = 12 = cos π3 ,         gi,i±2 = 1−4 5 = cos 3π
+                                                                                     5 ,
+
+and the group generated has order 60 in PGL3 , i.e. 120 in O(3): it is the icosahedral group H3 ,
+and the five mirrors are five of its fifteen.√ So the spherical member is a spherical kaleidoscope
+seen in RP2 , and that is also where its 5 comes from. What is not classical about it is the
+reason it exists at all for odd n: that −I is trivial in PGL3 , which is what turns [2, Prop. 1.5]
+from a wall into a Z/2 obstruction one can pass.
+     Neither of these applies to the configuration of Theorem 5.2. Its normals are rational, so
+each tr(Ra Rb ) is rational, and by Niven’s theorem the only rational values of cos(qπ) with
+q rational are 0, ± 12 , ±1; eight of the ten pairs fall outside that list, so those products have
+infinite order and the mirror group is infinite. It is not a kaleidoscope, which is what makes
+it, and not the symmetric pentagon, the answer to the second question of Problem 1.
+
+5.8    Development: what the relation does to the metric billiard
+When
+Q       the invariant conic is nondegenerate the billiard is a metric one, and the relation
+   Hi = cI then says something sharp about the lengths of the orbits. The tool is the
+classical development of a billiard trajectory, stated here with care, because the naive version
+— “the unfolded arc runs from p0 to g(p0 )” — is not what is true, and the difference is the
+whole point.
+Lemma 5.24 (Development). Let M be a Riemannian surface of constant curvature, Ω ⊂ M
+a domain bounded by totally geodesic walls, and let γ : [t0 , tk ] → Ω be a billiard trajectory
+with bounces at t1 < · · · < tk off the walls a1 , . . . , ak , with reflections Haj ∈ Isom(M ). Put
+g0 = id, gj = Ha1 · · · Haj , and define σ(t) = gj (γ(t)) for t ∈ [tj , tj+1 ]. Then σ is a geodesic
+of M of the same length as γ. If moreover γ is a k-periodic orbit, then
+                             σ(tk ) = gk σ(t0 ),         σ ′ (tk ) = gk σ ′ (t0 ),
+
+                                                   15
+that is, gk translates the geodesic σ along itself by the length of the orbit.
+
+Proof. Continuity at tj : the left value is gj−1 γ(tj ), the right value is gj γ(tj ) = gj−1 Haj γ(tj ) =
+gj−1 γ(tj ), because γ(tj ) lies on the wall aj , which Haj fixes pointwise. Continuity of the veloc-
+ity: the reflection law is γ ′ (t+             ′ −          ′ +              ′ +             2 ′ −
+                                  j ) = Haj γ (tj ), so σ (tj ) = gj−1 Haj γ (tj ) = gj−1 Haj γ (tj ) =
+gj−1 γ ′ (t−       ′ −                                                                     1
+           j ) = σ (tj ). Each piece is the isometric image of a geodesic, so σ is a C concatena-
+tion of geodesics, hence a geodesic; and isometries preserve length.
+    For a k-periodic orbit, γ(tk ) = γ(t0 ) =: p0 and γ ′ (t+             ′ +
+                                                                  k ) = γ (t0 ), with p0 on the wall
+ak . Hence σ(tk ) = gk−1 γ(tk ) = gk−1 Hak p0 = gk p0 = gk σ(t0 ); and γ ′ (t−                  ′ +
+                                                                                     k ) = Hak γ (tk ) =
+Hak γ ′ (t+           ′                  ′ +          ′
+           0 ) gives σ (tk ) = gk−1 Hak γ (t0 ) = gk σ (t0 ).
+
+   The two constant-curvature
+                 Q            cases now behave in opposite ways, and for a single reason:
+what the relation Hi = cI, which is the identity of PGL3 , does to the metric.
+
+Theorem 5.25 (What an open family requires). Let M be a complete simply connected
+surface of constant curvature and let Ω ⊂ M be a domain bounded by finitely many totally
+geodesic walls. Suppose there is an open set of k-periodic orbits, all with the same itinerary
+a1 , . . . , ak . Then the isometry g = Ha1 · · · Hak translates a two-parameter family of
+geodesics of M along themselves, all by the same positive length.
+
+Proof. The itinerary is fixed, so g is one isometry, the same for every orbit of the family. By
+Lemma 5.24 each orbit develops to a geodesic translated along itself by g, by the length of
+that orbit; and the space of orbits is 2-dimensional, with distinct orbits developing to distinct
+geodesics. Lengths are locally constant on the family, since a translation length is determined
+by g and the geodesic, and the family is connected.
+
+    Which isometries can do that is then a question with a three-line answer in each of the
+three geometries, and the answers are completely different.
+
+Theorem 5.26 (Only the sphere). In Theorem 5.25:
+   (i) M = H2 : impossible. A hyperbolic isometry translates only its axis, and ellip-
+       tic, parabolic and identity isometries translate no geodesic by a positive length. So
+       a geodesic-walled billiard in the hyperbolic plane is never k-reflective, for any k.
+  (ii) M = E2 : impossible. A translation by v ̸= 0 translates exactly the geodesics parallel
+       to v, a one-parameter family; a glide reflection translates only its axis; rotations and
+       reflections translate none. So a flat-mirror billiard in the Euclidean plane is never
+       k-reflective either.
+ (iii) M = S 2 : possible, and only one way. The isometries translating every great circle
+       along itself are exactly ±I, with translation lengths π and 2π; every other isometry
+       translates at most one great circle. So g = ±I, and every orbit of the family has length
+       congruent to π or to 0 modulo 2π; see Lemma 5.35 for when the first value is attained.
+
+Proof. (i) and (ii) are the classification of isometries of H2 and E2 together with the obser-
+vation that a 2-parameter family of geodesics cannot fit inside a 1-parameter one.
+    (iii) −I maps every great circle to itself and shifts it by π; the identity shifts it by 2π.
+Conversely a rotation about an axis a translates only the great circle polar to a, and a
+rotation-reflection other than −I translates at most one. Alternatively, invariance of a great
+circle is a polynomial condition on its normal. If it holds on an open set, it holds on every
+normal; a linear map preserving every normal line is scalar. Orthogonality then gives ±I.
+
+Remark 5.27 (The one fact behind everything). Theorem 5.26 says that among the three
+constant-curvature geometries the sphere is the only home for k-reflective billiards, and iden-
+tifies the mechanism exactly: the relation must be ±I on S 2 . Both signs are trivial in PGL3 ,
+
+                                                   16
+whereas −I is the nontrivial antipodal isometry and +I is the identity isometry. That single
+sentence contains all of the following, which looked like separate phenomena:
+  (a) odd k exists at all, because −I is trivial in PGL3 : the obstruction of [2, Prop. 1.5] is a
+       Z/2 and not a wall (Theorem 4.6);
+  (b) the length of every orbit of the family is an odd multiple of π, because that is how far
+       −I moves a great circle (Theorem 5.33), and it is π itself whenever the domain satisfies
+       both the hemisphere and total-chord bound of Lemma 5.35;
+  (c) nothing exists in the hyperbolic plane, because there the identity of PGL3 is the identity
+       isometry and moves nothing;
+  (d) nothing exists for flat mirrors in the Euclidean plane either, which is why Fierobe’s
+       Euclidean examples must use a transversal field that is not the normal — they are
+       projective billiards and not metric ones;
+  (e) and in RPn with n odd the whole thing collapses to even k, because every real scalar ma-
+       trix has positive determinant in even vector rank, whereas an odd number of reflections
+       has negative determinant; see [9].
+So the subject exists because the double cover S 2 → RP2 is nontrivial, and the projective
+setting is not a convenience: it is where the phenomenon lives.
+Remark 5.28 (Attribution). Part (ii) is classical — it is the standard unfolding argument for
+polygonal billiards. Part (i) is elementary and may well be folklore; what is in the literature
+is the stronger and harder statement for smooth boundaries at k = 3, proved by Jacobi fields
+in [5], together with the classification of the 3-reflective spherical billiards as those bounded
+by three orthogonal great circles. We claim novelty for neither (i) nor (ii); the content here
+is the trichotomy of Theorem 5.26 and the identification, in Remark 5.27, of ±I as the whole
+mechanism.
+
+5.9   Global periodicity of an analytic ambient
+The constant-curvature classification above has the following consequence for general analytic
+ambients. A common refocusing time does not by itself identify the first conjugate locus, so
+no general roundness conclusion is included here.
+Theorem 5.29 (Global periodicity of the ambient). Let (M n , g) be connected, complete and
+real analytic, with n ≥ 2. Let the walls of a billiard domain be totally geodesic hypersurfaces
+whose reflections extend to global isometries. Suppose a nonempty open family of regular k-
+periodic orbits has a common itinerary. On a connected sufficiently small part of that family
+the length is a constant ℓ > 0. Let G be the composition of wall reflections in the unfolding
+convention. Then dG = Φℓ on SM . Moreover:
+   (i) expp (ℓv) = G(p) for every p ∈ M and unit v ∈ Tp M ;
+  (ii) Φ2ℓ = id and G2 = id;
+ (iii) M is compact and diam M ≤ ℓ;
+ (iv) if G = id then Φℓ = id; otherwise G has no fixed point.
+Proof. For a smooth variation of a closed billiard polygon, the first variation of its total
+length is the sum over vertices of ⟨u−      +                −        +
+                                      i − ui , δpi ⟩, where ui and ui are the incoming and
+outgoing unit velocities. Reflection makes their difference normal to the wall and δpi tangent
+to it. Thus the derivative is zero. Smooth dependence of the regular geodesic segments gives
+a constant length ℓ on a connected local family; no minimizing assumption on the segments
+is needed for this first variation.
+    Unfolding gives dG(v) = Φℓ (v) for the initial vectors of the family. A local flow box
+extending the transverse impact section supplies a nonempty open subset of SM with the
+same identity. Both maps are analytic and SM is connected for n ≥ 2, so the identity holds
+everywhere. Projection to M proves (i).
+
+                                               17
+    Let J(v) = −v be velocity reversal. It commutes with dG and satisfies JΦt J = Φ−t .
+Therefore Φℓ = dG = JdGJ = Φ−ℓ , so Φ2ℓ = id. Also d(G2 ) = id, and projection gives
+G2 = id.
+    Differentiating (i) in the unit initial direction produces nonzero Jacobi fields vanishing at
+times 0 and ℓ. Hence every geodesic from p has a conjugate point by time ℓ and cannot min-
+imize beyond that time. Completeness and Hopf–Rinow give diam M ≤ ℓ and compactness.
+    Finally suppose G(p) = p. The orthogonal involution dGp has eigenvalues ±1. A unit −1
+eigenvector would yield γv (ℓ) = p and γ̇v (ℓ) = −v. The geodesics t 7→ γv (ℓ − t) and t 7→ γv (t)
+then have the same initial data, so are equal; differentiating at ℓ/2 contradicts unit speed.
+Thus dGp = I, and an isometry fixing a point with identity derivative is the identity on a
+connected complete manifold. This proves (iv).
+
+Remark 5.30 (Scope of the conclusion). For the round sphere the two possibilities are the
+identity and antipodal map; on real projective space the latter induces the identity. These
+are examples of the theorem, not a classification of all its analytic ambients. To invoke
+Wiedersehen rigidity one would additionally need to identify the first conjugate locus, a step
+not proved here. The direct constant-curvature result of Theorem 5.26 remains independent
+of this issue.
+Remark 5.31 (Three branches, and what projectivity buys). Theorem 5.29 is metric: it needs
+the walls to be totally geodesic for some metric. A projective billiard need not be metric, and
+comparing which of the examples in these notes escape gives a trichotomy, all three cases of
+which occur here:
+  (1) definite invariant conic: the associated Cayley–Klein metric is the round metric in
+      projective coordinates, and its spherical lift satisfies the theorem. This is the symmetric
+      pentagon, Theorem 5.2, and the higher-dimensional metric examples of [9], discussed
+      in that companion paper;
+  (2) indefinite invariant conic: pseudo-Riemannian, and the theorem does not apply. This
+      is the branch λ < 0 of Theorem 4.6, of signature (2, 1), and it is where all but one
+      member of the family lives;
+  (3) no invariant conic at all : nothing to apply. This is Fierobe’s Euclidean family and, by
+      Corollary 5.6(ii), the generic configuration once k ≥ 6.
+In particular Remark 5.27(d) becomes a theorem rather than an observation: Fierobe’s Eu-
+clidean examples must use a transversal field other than the normal, because with the normal
+they would be metric billiards in the plane with geodesic walls, which Theorem 5.29 forbids.
+And branch (2) is not an exception to the mechanism but the same one: the geodesics of
+a Cayley–Klein geometry whose plane section meets the quadric in an ellipse are closed, of
+a common projective length, with −I acting as the half-turn, and that holds whatever the
+signature.
+Remark 5.32 (Why odd k was the hard case). Taking determinants, det G = (−1)k and
+det(−In+1 ) = (−1)n+1 , so in the metric branch G = −I forces k ≡ n + 1 (mod 2) and
+G = +I forces k even. For n = 2, within the definite spherical branch, this says k odd
+⇐⇒ G = −I ⇐⇒ L ≡ π (mod 2π), the residue and not the value being what the relation
+determines (Theorem 5.33). So the odd case is not one case among several: it is exactly
+the rigid one, whereas even k admits G = +I and with it the Euclidean escape of branch
+(3), which is where the known examples were. And at k = 5 there is no escape by branch
+(3) under the centre hypotheses of Theorem 5.17, which supply a nondegenerate invariant
+conic; consistently, the family of Theorem 4.6 has exactly one spherical member for each n
+and everything else of signature (2, 1).
+Theorem 5.33 (Spherical: the length is determined modulo 2π). Let a k-reflective projective
+billiard preserve a positive definite conic Q, so that by Proposition 2.2 it is the metric billiard
+
+                                                18
+of the round metric of Q with totally geodesic mirrors. If Hk−1 · · · H0 = −I then every orbit
+of the k-periodic family has length L ≡ π (mod 2π); if +I, L ≡ 0 (mod 2π).
+
+Proof. Theorem 5.26(iii), or directly: by Lemma 5.24 the developed curve is a great-circle
+arc translated along itself by g = ±I. A translation of a closed great circle is determined
+only modulo its length 2π.
+
+Remark 5.34 (A correction, and where it came from). An earlier version of this statement
+asserted L = π outright. That is not what the development gives: nothing in g = −I
+distinguishes π from 3π. The error was found on 9 August 2026 while trying to use the
+statement elsewhere, and the tell was already in the file: the verifier for the seven-reflection
+example of [9] bounds the seven arcs separately in order to conclude L = π, and that work
+would have been redundant had the theorem been true as stated.
+   The short branch is recovered by a hypothesis that costs nothing in practice.
+
+Lemma 5.35 (Short branch). Suppose in addition that the spherical domain lies in an open
+hemisphere. Then every arc of the orbit is shorter than π, and since t 7→ t/(2 sin(t/2))
+increases on (0, π] with value π/2 at the endpoint,
+                                          πX
+                                    L ≤      p̂j+1 − p̂j ,
+                                          2
+                                             j
+
+the sum being of Euclidean chords between the unit vectors of consecutive impacts. Hence if
+the chords sum to less than 4 then L < 2π, and with Theorem 5.33 this forces L = π.
+
+Proof. A convex subset of an open hemisphere has diameter < π, so each arc is minor and
+the chord determines it. The stated inequality is t ≤ (π/2) · 2 sin(t/2) on (0, π], which is the
+monotonicity just quoted. Summing and using π2 · 4 = 2π gives the conclusion.
+
+Remark 5.36. The point of trading arcs for chords is arithmetic, not geometric: an arc is a
+transcendental function of rational data, whereas the square of a chord between unit vectors
+is 2 − 2⟨u, v⟩ and is algebraic over Q. So the hypothesis of Lemma 5.35 can be certified
+exactly, which the value of the arc cannot.
+Remark 5.37 (A sharper budget). The constant π/2 is the worst case and is attained only
+when an arc equals π. Since t 7→ t/(2 sin(t/2)) increases, it suffices to bound the largest arc:
+if every arc is at most π/2 — equivalently, if consecutive impacts have positive inner product,
+                                                                                            √
+which is a rational condition — then the constant improves to (π/2)/(2 sin(π/4)) = π/(2 2)
+and the hypothesis becomes
+                             X                     √
+                                 p̂j+1 − p̂j < 4 2 = 5.656 . . .
+                              j
+
+instead of 4. This matters when one wants to iterate a construction: each composition adds√
+chords, the crude budget runs out quickly, and the sharpened one is larger by a factor 2
+at no cost, since the extra hypothesis is checked by the same rational data. The point came
+up in checking a composition that already spent 3.081 of the crude budget of 4 after a single
+step.
+
+Corollary 5.38. Every orbit of the family of Theorem 5.2 has length exactly π.
+
+Proof. The pentagon lies in the open hemisphere z > 0 of the chart, so Lemma 5.35 applies.
+The five chords of the witness orbit are bounded above, by exact rational bracketing of the
+square roots involved, by numbers summing to less than 2.972 < 4.
+
+
+                                                 19
+Remark 5.39. Before 9 August 2026 this corollary was asserted as a consequence of Theo-
+rem 5.33 alone, and the supporting decimal arc lengths came from a floating-point computa-
+tion that certifies nothing. The statement was right and the proof was not. It is now checked
+over Q by verificadores/longitud_pi.py.
+Remark 5.40 (Why this is the spectrally interesting example). Ivrii’s conjecture, which opened
+these notes, matters because the second term of the Weyl asymptotics needs the periodic
+set to have measure zero. A k-reflective billiard with definite conic is a genuine spherical
+billiard whose periodic set has positive measure, so it is a place where that mechanism can be
+examined rather than assumed — and by Remark 5.23 the two examples behave completely
+differently. The symmetric pentagon is a kaleidoscope: it unfolds to a finite group, every
+orbit is periodic, and its spectrum is explicit in spherical harmonics. The configuration of
+Theorem 5.2 has infinite mirror group, so it does not unfold to anything finite, yet it still
+carries a two-parameter family of 5-periodic orbits, all of length exactly π by Corollary 5.38.
+In the trace formula a d-parameter family of periodic orbits of common length contributes
+with amplitude ∼ k d/2 against k 0 for an isolated unstable orbit, so the peak of the length
+spectrum at L = π should grow like k. That is a falsifiable statement about an explicit
+rational configuration, and the exponent is the observable.
+Corollary 5.41 (Classification at k = 5). Every convex 5-reflective projective billiard —
+convex pentagon, pairwise distinct centres, no four centres collinear — is obtained thus: take
+a nondegenerate Q and n0 , n1 , n2 with n⊤    i Qni ̸= 0; put B = −R2 R1 R0 and take w ̸= 0
+in ker(B − I); take n4 with n4 Qw = 0 and n⊤
+                                 ⊤
+                                                    4 Qn4 ̸= 0; set R3 = BR4 . The parameter
+space is irreducible of dimension 2 + 2 + 2 + 1 = 7 and the moduli space has dimension
+7 − dim O(Q) = 4 = 4k − 16, in agreement with Theorem 5.5. In particular the moduli space
+of convex 5-reflective projective billiards is irreducible and unirational.
+Proof. By Theorem 5.17 there is a nondegenerate invariant conic Q. The first paragraph of
+the proof of Lemma 5.11 gives QOi = µi L⊤    i , and µi ̸= 0 because Q is nondegenerate and
+Oi ̸= 0; so each mirror is the polar of its centre and Hi is the Q-reflection with normal
+ni = Oi . The centres being pairwise distinct gives R3 ̸= R4 , so Theorem 5.21 applies and the
+tuple is in the image. The parameter space is an open subset of (RP2 )3 × RP1 , irreducible
+of dimension 7; the generic PGL3 -stabiliser is trivial by Theorem 5.5, and the subgroup
+preserving Q is O(Q), of dimension 3.
+
+Remark 5.42 (Scope, stated once and plainly). Proposition 5.15 is an exact algebraic di-
+mension argument: it enumerates the five Jordan types of a non-regular A — which by
+Lemma 5.8 exhaust the possibilities, since A has determinant one and eigenvalue one, so a
+spectrum {1, λ, λ−1 } that is diagonalisable whenever λ ̸= ±1 — and bounds each stratum
+by a conjugacy-class dimension plus a factorisation fibre. It does not rely on the numerical
+Newton and SVD experiment of densidad_global.py, which is retained only as a consis-
+tency check and decides nothing. Thus the regular locus is dense in every component of V5 ,
+and Theorem 5.17 is a global statement under its stated geometric hypotheses on the centres.
+Those hypotheses are imposed explicitly; convexity alone is not used as a substitute for them.
+Remark 5.43 (Scope of the classification). Proposition 5.15 and Theorem 5.19 establish the
+algebraic density and irreducibility assertions. The invariant form is nonzero on all of V5
+by Corollary 5.20; its nondegeneracy in the convex classification uses the distinct-centre and
+non-collinearity hypotheses of Theorem 5.17. No classification of arbitrary transversal fields,
+or roundness theorem for every analytic Riemannian ambient, is asserted.
+Remark 5.44. The phenomenon is sharp, and the grouping 2 + 2 + 1 is what makes it work.
+A single harmonic homology preserves a 4-dimensional space of conics, two of them a 2-
+dimensional one, and three generic ones preserve none; so a common conic for five mirrors is
+
+                                              20
+not dimensional slack but a consequence of the relation. The same argument does not apply
+for k = 6, where the natural grouping is 2 + 2 + 2 and one would need three pencils to meet,
+consistently with Corollary 5.6(ii).
+
+
+Reproducibility and computational disclosure
+The proofs of the structural theorems are independent of numerical computation. For the
+explicit rational examples, the supplementary scripts check matrix identities, ranks and strict
+inequalities in exact arithmetic. Research and manuscript development used primarily AI
+assistance: OpenAI chat models Sol and Luna 5.6 and Anthropic Claude models Fable and
+Opus 5 supported literature, drafting, checks, code, and revision. Jorge Lucas González
+reviewed the mathematics and assumes full responsibility; no AI system is an author.
+
+
+Conclusion
+The paper settles the existence of primitive open families in every period starting at three
+and gives the complete five-reflective algebraic and convex classification. The metric result
+identifies the spherical realization and excludes the apparent Klein-disc alternative. The
+exact certificates support the displayed rational examples, while the structural conclusions
+do not rely on numerical computation.
+
+
+References
+ [1] S. Tabachnikov, Introducing projective billiards, Ergodic Theory Dynam. Systems 17
+     (1997), 957–976, doi:10.1017/S0143385797086239.
+
+ [2] C. Fierobe, Examples of projective billiards with open sets of periodic orbits, Discrete
+     Contin. Dyn. Syst. 44 (2024), 3287–3301, doi:10.3934/dcds.2024059.
+
+ [3] C. Fierobe, On projective billiards with open subsets of triangular orbits, Israel J. Math.
+     267 (2025), 501–548, doi:10.1007/s11856-024-02712-z; arXiv:2005.02012.
+
+ [4] M. Bialy, C. Fierobe, A. Glutsyuk, M. Levi, A. Plakhov and S. Tabachnikov, Open
+     Problems on Billiards and Geometric Optics, Arnold Math. J. 8(3–4) (2022), 411–422,
+     doi:10.1007/s40598-022-00198-y.
+
+ [5] V. Blumen, K. Y. Kim, J. Nance and V. Zharnitsky, Three-period orbits in billiards on
+     the surfaces of constant curvature, Int. Math. Res. Not. (2012), 5014–5024,
+     doi:10.1093/imrn/rnr228.
+
+ [6] V. Ya. Ivrii, Second term of the spectral asymptotic expansion of the Laplace–Beltrami
+     operator on manifolds with boundary, Funct. Anal. Appl. 14 (1980), 98–106,
+     doi:10.1007/BF01086550.
+
+ [7] L. W. Green, Auf Wiedersehensflächen, Ann. of Math. (2) 78 (1963), 289–299.
+
+ [8] A. L. Besse, Manifolds all of whose geodesics are closed, Ergebnisse der Mathematik
+     und ihrer Grenzgebiete 93, Springer, 1978.
+
+ [9] J. Lucas González, Reflective projective billiards in higher dimensions: monodromy,
+     threshold phenomena, and explicit polytopes, companion manuscript (2026).
+
+
+
+                                              21
+
