@@ -1,0 +1,10 @@
+n=3 (control: conjecture is a theorem) masses=[1.0, 1.0, 1.0]  required shape variation >= 0.10  starts=12  (379s)
+   obj=-2.849  std(I)/I=1.387e-03  shape-variation=9.907e-02  rmin=0.402 rmax=1.378
+   obj=-2.770  std(I)/I=1.640e-03  shape-variation=9.877e-02  rmin=0.401 rmax=1.379
+   obj=-2.558  std(I)/I=2.702e-03  shape-variation=9.900e-02  rmin=0.395 rmax=1.377
+   obj=-1.830  std(I)/I=1.478e-02  shape-variation=2.232e-01  rmin=0.512 rmax=1.421
+   over all starts: min std(I)/I = 1.387e-03, median = 2.959e-01
+n=4 equal masses=[1.0, 1.0, 1.0, 1.0]  required shape variation >= 0.10  starts=2  (426s)
+   obj=0.299  std(I)/I=3.190e-01  shape-variation=4.755e-01  rmin=0.061 rmax=2.300
+   obj=0.528  std(I)/I=2.919e-01  shape-variation=4.863e-01  rmin=0.047 rmax=2.529
+   over all starts: min std(I)/I = 2.919e-01, median = 3.055e-01

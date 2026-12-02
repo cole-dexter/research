@@ -1,0 +1,1 @@
+complex n=4 masses=[1, 2, 3, 4] u=30.000 w=3.100: unknowns=11 eqs=11 (U derivatives 1..6); starts=14 converged=0 distinct=0  (409s)

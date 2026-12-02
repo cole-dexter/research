@@ -5,36 +5,42 @@
 import numpy as np, sys, time
 from scipy.optimize import least_squares
 ORD=9
+TL=1e9
 def setord(k):
     global ORD
     ORD=k
-def smul(a,b): return np.convolve(a,b)[:ORD]
+def smul(a,b):
+    # a,b: (..., ORD) series, truncated product
+    out=np.zeros(np.broadcast(a,b).shape,complex)
+    for k in range(ORD):
+        out[...,k]=(a[...,:k+1]*b[...,k::-1][...,:k+1]).sum(-1) if k>0 else a[...,0]*b[...,0]
+    return out
+def smul(a,b):
+    out=np.zeros(np.broadcast(a,b).shape,complex)
+    for i in range(ORD):
+        out[...,i:]+=a[...,i:i+1]*b[...,:ORD-i]
+    return out
 def spow(a,e):
-    # (a)^e for series with a[0]!=0 via recurrence
-    c=np.zeros(ORD,complex); c[0]=a[0]**e
+    c=np.zeros(a.shape,complex); c[...,0]=a[...,0]**e
     for k in range(1,ORD):
         s=0
-        for j in range(1,k+1): s+=(e*j-(k-j))*a[j]*c[k-j]
-        c[k]=s/(k*a[0])
+        for j in range(1,k+1): s=s+(e*j-(k-j))*a[...,j]*c[...,k-j]
+        c[...,k]=s/(k*a[...,0])
     return c
 def taylorU(m,Z,Zb,W,Wb):
-    n=len(m)
+    n=len(m); m=np.asarray(m,float); iu,ju=np.triu_indices(n,1)
     z=np.zeros((n,ORD),complex); zb=np.zeros((n,ORD),complex)
     z[:,0]=Z; zb[:,0]=Zb; z[:,1]=W; zb[:,1]=Wb
-    for k in range(0,ORD-2):   # coefficient k of acceleration determines coefficient k+2
-        acc=np.zeros(n,complex); accb=np.zeros(n,complex)
-        for i in range(n):
-            for j in range(i+1,n):
-                dz=z[j]-z[i]; dzb=zb[j]-zb[i]
-                r2=smul(dz,dzb); inv3=spow(r2,-1.5)
-                f=smul(dz,inv3)[k]; fb=smul(dzb,inv3)[k]
-                acc[i]+=m[j]*f; acc[j]-=m[i]*f; accb[i]+=m[j]*fb; accb[j]-=m[i]*fb
-        z[:,k+2]=acc/((k+1)*(k+2)); zb[:,k+2]=accb/((k+1)*(k+2))
-    U=np.zeros(ORD,complex)
-    for i in range(n):
-        for j in range(i+1,n):
-            U+=m[i]*m[j]*spow(smul(z[j]-z[i],zb[j]-zb[i]),-0.5)
-    return U
+    fac=np.array([1.0/((k+1)*(k+2)) for k in range(ORD-2)])
+    for it in range((ORD+1)//2):
+        dz=z[ju]-z[iu]; dzb=zb[ju]-zb[iu]
+        inv3=spow(smul(dz,dzb),-1.5); f=smul(dz,inv3); fb=smul(dzb,inv3)
+        acc=np.zeros((n,ORD),complex); accb=np.zeros((n,ORD),complex)
+        np.add.at(acc,iu,m[ju,None]*f); np.add.at(acc,ju,-m[iu,None]*f)
+        np.add.at(accb,iu,m[ju,None]*fb); np.add.at(accb,ju,-m[iu,None]*fb)
+        z[:,2:]=acc[:,:ORD-2]*fac; zb[:,2:]=accb[:,:ORD-2]*fac
+    dz=z[ju]-z[iu]; dzb=zb[ju]-zb[iu]
+    return ((m[iu]*m[ju])[:,None]*spow(smul(dz,dzb),-0.5)).sum(0)
 def unpack(m,x):
     n=len(m); m=np.asarray(m,float); M=m.sum()
     # unknowns: z_2..z_{n-1} , zb_2..zb_{n-1} relative to body n?  Use: free coords for bodies 1..n-1, body n from c.o.m.; gauge z_1=zb_1
@@ -69,6 +75,7 @@ def run(m,u,w,nstart,seed,label,real=False):
             # invariant fingerprint: sorted squared distances
             Z,Zb,W,Wb=unpack(m,x); r2=sorted([ (Z[i]-Z[j])*(Zb[i]-Zb[j]) for i in range(n) for j in range(i+1,n)],key=lambda c:(round(c.real,6),round(c.imag,6)))
             sols.append((x,sv[-1]/sv[0],abs(U[nd+1]),abs(U[nd+2]),np.array(r2)))
+        if time.time()-t0>TL: nstart=s+1; break
     # dedupe
     uniq=[]
     for s_ in sols:
@@ -83,6 +90,7 @@ def run(m,u,w,nstart,seed,label,real=False):
     sys.stdout.flush()
 if __name__=='__main__':
     ns=int(sys.argv[1]) if len(sys.argv)>1 else 40
+    TL=float(sys.argv[3]) if len(sys.argv)>3 else 1e9
     if sys.argv[2]=='3': run([1,1,1],3.5,0.9,ns,1,'complex')
     if sys.argv[2]=='4': run([1,1,1,1],7.0,1.3,ns,2,'complex')
     if sys.argv[2]=='4u': run([1,2,3,4],30.0,3.1,ns,3,'complex')

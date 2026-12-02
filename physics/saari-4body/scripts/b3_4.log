@@ -1,0 +1,4 @@
+complex n=4 masses=[1, 1, 1, 1] u=7.000 w=1.300: unknowns=11 eqs=11 (U derivatives 1..6); starts=19 converged=2 distinct=2  (506s)
+    Jacobian smallest/largest singular value: min 9.17e-06 median 9.60e-06  (all >1e-8 => isolated solutions)
+    |next Taylor coeff of U| at solutions: min 1.96e+03 median 2.81e+03 (nonzero => not constant-U trajectories)
+    solutions with all r_ij^2 real positive: 0
