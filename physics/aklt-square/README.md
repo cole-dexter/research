@@ -16,3 +16,8 @@ No replay, cold rebuild or independent-kernel verification of 2611.00580 is depo
 still at v1 with no erratum. One follow-up exists: R. Zhong, 2611.00644v2 (free-boundary rectangles),
 whose own Lean build states that it does not verify the Aronow-Lopatto input. The search covers titles
 and abstracts only.
+
+## Status (2026-12-02): shelved
+
+The replay is on hold by the owner's decision until an original research target has been chosen.
+No server has been rented. The plan (`REPLAY-PLAN.md`) and runbook (`RUNBOOK.md`) remain valid.
