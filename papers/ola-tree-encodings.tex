@@ -1,0 +1,384 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.3in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordered leaf attachment encodings of phylogenetic trees: SPR perturbation bounds, negative-entry laws, and agreement-forest constants},pdfauthor={Cole Dexter and Gemini 4 Neon}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RBT}{\mathcal{RBT}}
+\newcommand{\ORBT}{\widehat{\mathcal{RBT}}}
+\newcommand{\OLA}{\mathrm{OLA}}
+\newcommand{\rSPR}{\mathrm{rSPR}}
+\newcommand{\htop}{\operatorname{ht}}
+\newcommand{\depth}{\operatorname{depth}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\cs}{\operatorname{cs}}
+\newcommand{\lca}{\operatorname{lca}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\title[Ordered leaf attachment encodings of phylogenetic trees]{Ordered leaf attachment encodings of phylogenetic trees: SPR perturbation bounds, negative-entry laws, and agreement-forest constants}
+\author{Cole Dexter}
+\author{Gemini 4 Neon}
+\date{December 2, 2026 (UTC)}
+\subjclass[2020]{92D15, 05C05, 60C05}
+\keywords{Phylogenetic trees, ordered leaf attachment, subtree prune and regraft, tree balance, Sackin index, maximum agreement forests}
+\begin{document}
+\begin{abstract}
+Ordered Leaf Attachment ($\OLA$) bijectively encodes any rooted binary phylogenetic tree on $n$ ordered leaves as an integer vector in $\prod_{m=1}^{n-1}\{-(m-1),\ldots,m-1\}$. We resolve three open problems posed in March 2026 by Richman, Zhang, and Matsen~IV and by Linz, St.~John, Semple, and Wicke. First, we prove that every single rooted subtree-prune-and-regraft ($\rSPR$) move $T\to T'$ changes at most $\min\bigl(n-2,\,2\htop(T)-2\bigr)$ $\OLA$ coordinates---sharply for all heights $h\ge2$ and $n\ge2h$---settling Conjecture~5 of Richman, Zhang, and Matsen~IV under arbitrary probability distributions on single-$\rSPR$ neighbors and refining the uniform-move expectation to $2\overline{d}(T)+1$ in terms of normalized Sackin depth. Second, we derive the exact expected number of negative $\OLA$ entries under a uniformly random leaf permutation, $\mu^-(T)=\sum_{u}\bigl(1-\frac{2a_u b_u}{s_u(s_u-1)}\bigr)$, prove $\E[\mu^-(T)]=(n-2)/3$ identically under the Yule--Harding model, and show that caterpillars uniquely maximize $\mu^-(T)$ for $n\ge4$ while an explicit convex piecewise-linear lower envelope is uniquely attained at $n=2^h$ by complete binary trees. Third, using maximum agreement forests, common-sink peeling, and top-down forest pre-ordering, we prove that optimal-permutation $\OLA$ distance satisfies $d_{\OLA}^*(T,T')\le 2k+2\lfloor k/2\rfloor-3<3k$ for $k=d_{\rSPR}(T,T')\ge2$, answering Open Problem~2 of Linz et al.\ affirmatively with $c=3<28$ and narrowing the asymptotic worst-case ratio to $[5/3,3]$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+Compact sequential encodings of rooted binary phylogenetic trees underlie modern combinatorial phylogenetics, online tree inference, and autoregressive generative modeling on tree space~\cite{ma25,rzm26,lssw26}. Given a taxon set $X$ of cardinality $n\ge2$ equipped with a linear ordering $\sigma\colon X\xrightarrow{\sim}\{0,1,\ldots,n-1\}$, Richman, Zhang, and Matsen~IV~\cite{rzm26} introduced the \emph{Ordered Leaf Attachment} ($\OLA$) bijection between leaf-ordered rooted binary phylogenetic trees $T\in\ORBT_n$ and integer vectors
+\[
+  v^{\sigma}(T)=(a_1^{\sigma}(T),a_2^{\sigma}(T),\ldots,a_{n-1}^{\sigma}(T))\in\mathcal{C}_{n-1}:=\prod_{m=1}^{n-1}\{-(m-1),\ldots,m-1\},
+  \qquad |\mathcal{C}_{n-1}|=(2n-3)!!.
+\]
+In the bottom-up construction, one builds $T$ sequentially along the $\sigma$-rank order $0,1,\ldots,n-1$: starting from leaf~$0$, at step $m\in\{1,\ldots,n-1\}$ leaf~$m$ is grafted onto the edge directly above a unique vertex $w_m$ of the restricted tree $T|_{\{0,\ldots,m-1\}}$, creating a new internal parent labeled $-m$, while leaves retain their nonnegative labels $0,1,\ldots,m$. Recording the signed label of $w_m$ produces $a_m^{\sigma}(T)\in\{-(m-1),\ldots,m-1\}$; in particular $a_1^{\sigma}(T)=0$ identically. Richman, Zhang, and Matsen~IV~\cite{rzm26} gave a linear-time top-down pruning algorithm for $v^{\sigma}(T)$ and studied the fixed-order Hamming metric
+\[
+  d_{\OLA}^{\sigma}(T,T'):=\#\bigl\{m\in\{1,\ldots,n-1\}:a_m^{\sigma}(T)\ne a_m^{\sigma}(T')\bigr\},
+\]
+while Linz, St.~John, Semple, and Wicke~\cite{lssw26} introduced the permutation-invariant quantity
+\[
+  d_{\OLA}^*(T,T'):=\min_{\sigma\in S_n} d_{\OLA}^{\sigma}(T,T')
+\]
+and related it to rooted subtree-prune-and-regraft distance $d_{\rSPR}(T,T')$.
+
+These two works posed three open problems on the metric sensitivity and probabilistic combinatorics of $\OLA$ encodings:
+\begin{enumerate}
+\item \textbf{Height sensitivity under single $\rSPR$ moves} (\cite[Conjecture~5]{rzm26}): Does a uniformly chosen single-$\rSPR$ neighbor $T'$ of $T\in\ORBT_n$ satisfy $\E[d_{\OLA}(T,T')]=O(\htop(T))$? (Theorem~4 of~\cite{rzm26} proved the quadratic bound $\E[d_{\OLA}(T,T')]=O(\htop(T)^2)$.)
+\item \textbf{Expected negative entries and tree balance} (\cite[\S3, Question~1]{rzm26}): What is the expected number of negative entries in $v^{\sigma}(T)$ when a rooted binary tree shape $T$ is assigned a uniformly random leaf ordering $\sigma\in S_n$, and how is it governed by tree balance?
+\item \textbf{Linear $\rSPR$ bound for $d_{\OLA}^*$} (\cite[\S5, Open Problem~2]{lssw26}): Linz et al.\ proved $d_{\OLA}^*(T,T')\le 28\,d_{\rSPR}(T,T')$ via subtree and chain reductions~\cite[Theorem~3.3]{lssw26}, exhibited pairs with ratio approaching~$2$, and asked whether $d_{\OLA}^*(T,T')\le c\,d_{\rSPR}(T,T')$ holds for some constant $c<28$.
+\end{enumerate}
+
+We resolve all three problems. Throughout, $\htop(T)$ denotes the edge height of $T$, $\depth_T(v)$ the edge depth of vertex $v$ from the root $\rho(T)$, and $T_{-v}$ the binary tree obtained by pruning a non-root clade $T_v$ and suppressing its parent. When $\sigma$ is the identity on $\{0,\ldots,n-1\}$, we omit the superscript $\sigma$.
+
+\begin{theorem}[Sharp deterministic single-$\rSPR$ bounds]\label{thm:spr}
+Let $T\in\ORBT_n$ ($n\ge2$) and let $T'$ be obtained from $T$ by a single rooted $\rSPR$ move pruning a non-root subtree $T_v$ and regrafting it above a vertex $z$ of $T_{-v}$ (including possibly $z=\rho(T_{-v})$). Then:
+\begin{enumerate}
+\item \emph{(Local depth bound)} $d_{\OLA}(T,T')\le \depth_T(v)+\depth_{T_{-v}}(z)-1$.
+\item \emph{(Global height bound)} $d_{\OLA}(T,T')\le \min\bigl(n-2,\,2\htop(T)-2\bigr)$.
+\item \emph{(Sharpness)} For every integer $h\ge2$ and every $n\ge2h$, there exist $T\in\ORBT_n$ of height $h$ and a single leaf-$\rSPR$ neighbor $T'$ attaining $d_{\OLA}(T,T')=2h-2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Resolution of Conjecture~5 of~\cite{rzm26}]\label{cor:conj5}
+For every $T\in\ORBT_n$ ($n\ge2$) and every probability distribution $\nu$ supported on single-$\rSPR$ moves from $T$ (in particular, the uniform distribution on the distinct $\rSPR$ neighborhood of $T$),
+\[
+  \E_{T'\sim\nu}\bigl[d_{\OLA}(T,T')\bigr]\le \min\bigl(n-2,\,2\htop(T)-2\bigr)=O(\htop(T)).
+\]
+Furthermore, if $(v,z)$ is drawn uniformly from all ordered pairs of non-root vertices $v$ of $T$ and non-root vertices $z$ of $T_{-v}$, then $\E[d_{\OLA}(T,T')]\le 2\overline{d}(T)+1$, where $\overline{d}(T)=\frac{1}{2n-2}\sum_{w\ne\rho(T)}\depth_T(w)$ is the normalized Sackin depth.
+\end{corollary}
+
+For an unlabeled rooted binary tree shape $T$ on $n\ge2$ leaves, write $\mathring{V}(T)$ for its $n-1$ internal vertices, $(a_u,b_u)$ for the child clade sizes at $u\in\mathring{V}(T)$ with $s_u=a_u+b_u$, $N^-(T,\sigma):=\#\{m:a_m^{\sigma}(T)<0\}$, and $\mu^-(T):=\E_{\sigma\sim\mathrm{Unif}(S_n)}[N^-(T,\sigma)]$.
+
+\begin{theorem}[Expected negative $\OLA$ entries and tree balance]\label{thm:neg}
+For every rooted binary tree shape $T$ on $n\ge2$ leaves:
+\begin{enumerate}
+\item \emph{(Exact node-wise formula)}
+\begin{equation}\label{eq:mu-neg}
+  \mu^-(T)=\sum_{u\in\mathring{V}(T)}\left(1-\frac{2a_u b_u}{s_u(s_u-1)}\right)
+  =(n-1)-\sum_{u\in\mathring{V}(T)}\frac{2a_u b_u}{s_u(s_u-1)}.
+\end{equation}
+\item \emph{(Tree ensembles)} With $H_n=\sum_{k=1}^n k^{-1}$,
+\begin{align*}
+  \mu^-(Cat_n)&=n+1-2H_n=n-2\ln n+(1-2\gamma)+O(n^{-1}),\\
+  \E_{T\sim\mathrm{PDA}_n}[\mu^-(T)]&=\sum_{m=1}^{n-1}\frac{m-1}{2m-1}=\frac{n}{2}-\frac{1}{4}\ln n-O(1),\\
+  \E_{T\sim\mathrm{YH}_n}[\mu^-(T)]&=\frac{n-2}{3}\qquad\text{for all }n\ge2,\\
+  \mu^-(FB_h)&=2^h\sum_{j=2}^{h}2^{-j}\frac{2^{j-1}-1}{2^j-1}=c_{\mathrm{FB}}\,2^h-\frac{1}{2}+O(2^{-h})\qquad(n=2^h),
+\end{align*}
+where $\mathrm{PDA}_n$ is the uniform labeled model, $\mathrm{YH}_n$ is the Yule--Harding model, $FB_h$ is the complete binary tree of height $h$, and $c_{\mathrm{FB}}=\sum_{j=2}^{\infty}2^{-j}\frac{2^{j-1}-1}{2^j-1}\approx 0.1966524238$.
+\item \emph{(Strict balance extrema)} For every $n\ge4$, $\mu^-(T)\le \mu^-(Cat_n)$ with equality if and only if $T=Cat_n$. Conversely, let $L\colon[2,\infty)\to[0,\infty)$ linearly interpolate $\bigl(2^h,\mu^-(FB_h)\bigr)$ on each dyadic interval $[2^{h-1},2^h]$ ($h\ge1$). Then $L$ is strictly convex across all dyadic breakpoints $2^{h-1}$ ($h\ge2$), satisfies $\mu^-(T)\ge L(n)$ for every rooted binary tree shape $T$ on $n\ge2$ leaves, and at $n=2^h$ ($h\ge3$) equality $\mu^-(T)=L(2^h)$ holds if and only if $T=FB_h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Agreement-forest upper bound and sharpness for $d_{\OLA}^*$]\label{thm:op2}
+Let $T,T'$ be rooted binary phylogenetic $X$-trees with $k=d_{\rSPR}(T,T')$.
+\begin{enumerate}
+\item \emph{(Universal upper bound)} If $k=1$, then $d_{\OLA}^*(T,T')=1$. If $k\ge2$, then
+\begin{equation}\label{eq:op2-bound}
+  d_{\OLA}^*(T,T')\le 2k+2\lfloor k/2\rfloor-3\le 3k-3.
+\end{equation}
+Hence $d_{\OLA}^*(T,T')\le 3k-2<3\,d_{\rSPR}(T,T')$ for all $k\ge1$, answering Open Problem~2 of~\cite{lssw26} affirmatively with $c=3<28$.
+\item \emph{(Sharpness and asymptotic constant)} The bound $2k+2\lfloor k/2\rfloor-3$ equals $1,3,5$ at $k=1,2,3$ and is attained with equality at each of $k=1,2,3$: whereas $d_{\OLA}^*(T,T')\le d_{\rSPR}(T,T')$ for all pairs on $n\le5$ leaves, there exist a minimal $6$-leaf witness $(W_A,W'_A)$ with $d_{\rSPR}=2$ and $d_{\OLA}^*=3$, and an $11$-leaf witness $(T_{11},T'_{11})$ with $d_{\rSPR}=3$ and $d_{\OLA}^*=5$. Caterpillar grafting of $m$ copies of $(T_{11},T'_{11})$ produces $11m$-leaf pairs $(G_m,G'_m)$ with $d_{\rSPR}=3m$ and $d_{\OLA}^*=5m$, yielding
+\[
+  \frac{5}{3}\le \limsup_{d_{\rSPR}(T,T')\to\infty}\frac{d_{\OLA}^*(T,T')}{d_{\rSPR}(T,T')}\le 3.
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Clade-splitters and prefix-annotation commutation}\label{sec:prelim}
+Let $T$ have leaves bijectively labeled by $\{0,\ldots,n-1\}$. For each vertex $u$ of $T$, let $L(T_u)$ be the leaf set of its clade $T_u$ and $\cf(u):=\min L(T_u)$ its \emph{clade-founder}. Each internal vertex $u\in\mathring{V}(T)$ with children $u_L,u_R$ has \emph{clade-splitter} $\cs(u):=\max(\cf(u_L),\cf(u_R))\in\{1,\ldots,n-1\}$ and canonical label $-\cs(u)$, while each leaf $x$ has label $+x$. By~\cite[Lemma~1]{rzm26}, $u\mapsto\cs(u)$ is a bijection $\mathring{V}(T)\xrightarrow{\sim}\{1,\ldots,n-1\}$. Write $\operatorname{annotate}(T)$ for this node-labeled tree and $\operatorname{filter}_{\le m}(\operatorname{annotate}(T))$ for its homeomorphic restriction to leaves $\{0,\ldots,m\}$ (suppressing degree-$2$ vertices while keeping original node labels).
+
+\begin{lemma}[Prefix-annotation commutation and clade-splitter locality]\label{lem:locality}
+For every duplicate-free leaf-labeled rooted binary tree $T$ and every $m\ge0$:
+\begin{enumerate}
+\item $\operatorname{filter}_{\le m}(\operatorname{annotate}(T))=\operatorname{annotate}(T|_{\{0,\ldots,m\}})$. Hence $a_m(T)$ equals the signed label of the sibling of leaf $m$ in $\operatorname{annotate}(T|_{\{0,\ldots,m\}})$.
+\item If $u\in\mathring{V}(T)$ roots clade $S=T_u$ with $m=\cs(u)$, then $a_m(T)=a_m(S)$. In particular, if $S$ is a common subtree of $T$ and $T'$, then $a_{\cs(w)}(T)=a_{\cs(w)}(T')$ for all $w\in\mathring{V}(S)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Induct on $T$. For $T=(T_L,T_R)$, if at most one child survives restriction to $\{0,\ldots,m\}$, suppressing the root yields the induction hypothesis. If both survive, then $\cf(T_L),\cf(T_R)\le m$, so $\cf(T_L|_{\le m})=\cf(T_L)$ and $\cf(T_R|_{\le m})=\cf(T_R)$, giving root label $-\max(\cf(T_L),\cf(T_R))$ on both sides. Iterating top-down leaf deletions from $n-1$ down to $1$ equates the operational pruning entry $a_m(T)$ with the sibling label of $m$ in $\operatorname{filter}_{\le m}(\operatorname{annotate}(T))=\operatorname{annotate}(T|_{\le m})$.
+
+(2) Say $\cf(u_L)<\cf(u_R)=m$. Then $u_R|_{\le m}=\{m\}$ while $u_L|_{\le m}$ is nonempty with minimum $\cf(u_L)<m$, so in $S|_{\le m}$ leaf~$m$ is sibling to $u_L|_{\le m}$. Surrounding contexts above $S|_{\le m}$ in $T|_{\le m}$ do not alter the sibling of~$m$ or its canonical label.
+\end{proof}
+
+\section{Single-rSPR perturbations and Conjecture 5}\label{sec:spr}
+Represent any single-$\rSPR$ move $T\to T'$ via one-hole contexts: $T=C_p[(T_v,B)]$, $T_{-v}=C_p[B]=C_r[Z]$, and $T'=C_r[(T_v,Z)]$, where $|C_p|=\depth_T(v)-1\ge0$ and $|C_r|=\depth_{T_{-v}}(z)\ge0$. Since $a_1(T)=0=a_1(T')$ universally, $d_{\OLA}(T,T')\le n-2$ always holds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spr}]
+Let $C_0$ be the longest common top-down prefix of $C_p$ and $C_r$, so $T=C_0[\widetilde{T}]$ and $T'=C_0[\widetilde{T}']$. Every internal vertex inside $T_v$, inside the unaltered bottom clade ($B$ or $Z$, or both when $C_p$ and $C_r$ diverge), and inside every off-spine sibling subtree of $C_0$, $C_p\setminus C_0$, and $C_r\setminus C_0$ roots an identical subtree in $T$ and $T'$; by Lemma~\ref{lem:locality}(2), all such splitters match. Collect the remaining \emph{dirty} splitters of $T$ into $D\subseteq\{1,\ldots,n-1\}$:
+\begin{itemize}
+\item \emph{Case 1: $|C_0|\ge1$.} Inside $\widetilde{T}$, dirty splitters come from $C_p\setminus C_0$, $p(v)$, and $C_r\setminus C_0$; together with $C_0$, $|D|\le |C_0|+1+(|C_p|-|C_0|)+(|C_r|-|C_0|)=\depth_T(v)+\depth_{T_{-v}}(z)-|C_0|\le \depth_T(v)+\depth_{T_{-v}}(z)-1$, establishing~(1). For~(2), induct on $|C_0|$: if $|D_{\widetilde{T}}|\le 2\htop(\widetilde{T})-1$, then $|D|=1+|D_{\widetilde{T}}|\le 2\htop(\widetilde{T})\le 2(\htop(T)-1)=2\htop(T)-2$, so it suffices that every $C_0=\emptyset$ move has $|D|\le 2\htop(T)-1$ (and an extra match when $|D|=2\htop(T)-1$).
+\item \emph{Case 2: $C_0=\emptyset$ and $C_p,C_r$ are both nonempty.} Then $C_p=(d_1,R_1)\cdot C'_p$ and $C_r=(d_2,R_2)\cdot C'_r$ with $d_1\ne d_2$, forcing $R_2=C'_p[B]$ and $R_1=C'_r[Z]$. The root $\rho(T)$ is shared by both depth paths, so $|D|=1+|C'_p|+1+|C'_r|=\depth_T(v)+\depth_{T_{-v}}(z)-1$, proving~(1). Moreover, $\htop(T)\ge 1+\max(|C'_p|+1+\htop(T_v),|C'_r|)$ gives $|D|\le 2\htop(T)-1$, with $|D|\le 2\htop(T)-2$ already unless $\htop(T_v)=0$ ($T_v$ is a single leaf).
+\item \emph{Case 3: $C_p=\emptyset$ or $C_r=\emptyset$.} Here $|D|=1+|C_r|\le \htop(T)$ (if $C_p=\emptyset$, as $|C_r|\le\htop(B)\le\htop(T)-1$) or $|D|=1+|C_p|\le\htop(T)$ (if $C_r=\emptyset$). For $\htop(T)\ge2$, $\htop(T)\le 2\htop(T)-2$ already gives~(2), while $\htop(T)=1$ has $n=2$ and $d_{\OLA}=0$.
+\end{itemize}
+
+To complete~(1) in Case~3 and~(2) in Case~2, we show that \emph{whenever $C_0=\emptyset$, at least one $m_0\in D$ satisfies $a_{m_0}(T)=a_{m_0}(T')$}, yielding $d_{\OLA}(T,T')\le |D|-1$. Consider $\{0,1\}\cap L(T_v)$:
+\begin{enumerate}
+\item[(a)] $|\{0,1\}\cap L(T_v)|=1$. Then $\lca_T(0,1)$ is an ancestor of $p(v)$ in $T$, so $1=\cs(\lca_T(0,1))\in D$, and $a_1(T)=0=a_1(T')$.
+\item[(b)] $\{0,1\}\subseteq L(T_v)$. Let $\beta=\cf(T_{-v})\ge2$. Since $0\in L(T_v)$ and $\beta$ is the minimum leaf outside $T_v$, $\lca_T(0,\beta)$ lies on the prune spine with $\cs(\lca_T(0,\beta))=\beta\in D$. At threshold $\beta$, $T_{-v}|_{\le\beta}=\{\beta\}$ while $T_v|_{\le\beta}$ has at least two leaves ($0,1$), so both $T|_{\le\beta}$ and $T'|_{\le\beta}$ pair leaf $\beta$ directly with $T_v|_{\le\beta}$, giving $a_{\beta}(T)=a_{\beta}(T')$.
+\item[(c)] $\{0,1\}\subseteq L(T_{-v})$, so $\alpha:=\cf(T_v)\ge2$. If some $m\in D$ satisfies $m<\alpha$, then $T_v|_{\le m}=\emptyset$, whence $T|_{\le m}=T_{-v}|_{\le m}=T'|_{\le m}$ and $a_m(T)=a_m(T')$. Otherwise every $m\in D$ satisfies $m\ge\alpha$. Because $\rho(T)\in D$, $1\notin D$, so $\{0,1\}$ lie inside one clean subtree of $T_{-v}$. Along the prune spine, $\lca_T(0,\alpha)$ splits $0$ from $\alpha$ (as all spine splitters are $\ge\alpha$), giving $\cs(\lca_T(0,\alpha))=\alpha\in D$. Furthermore, every off-spine branch of $T_{-v}$ not containing $\{0,1\}$ splits from $\{0,1\}$ at a node in $D$ and hence has $\cf>\alpha$ (since $\alpha\in L(T_v)\notin L(T_{-v})$). Since $\alpha=\min L(T_v)$, we have $T_v|_{\le\alpha}=\{\alpha\}$, so both $T|_{\le\alpha}$ and $T'|_{\le\alpha}$ collapse to $(\{\alpha\},T_{-v}|_{\le\alpha})$, where $W=T_{-v}|_{\le\alpha}$ has $\ge2$ leaves ($0,1$). By Lemma~\ref{lem:locality}(1), $a_{\alpha}(T)=\operatorname{label}(W)=a_{\alpha}(T')$.
+\end{enumerate}
+
+Finally, for~(3), let $h\ge2$ and build $T_h=(L_h,R_h)$ on $\{0,\ldots,2h-1\}$ of height $\htop(T_h)=h$ with
+\[
+  L_h=\bigl(2,(3,(\cdots,(h,0)\cdots))\bigr),\qquad
+  R_h=\bigl(1,(h+1,(h+2,(\cdots,(2h-2,2h-1)\cdots)))\bigr).
+\]
+Pruning leaf~$0$ from $(h,0)$ and regrafting onto leaf~$2h-1$ gives $T'_h=(L'_h,R'_h)$. Direct restriction yields
+\[
+  v(T_h)=(0,\;\underbrace{0,0,\ldots,0}_{h-1},\;1,h+1,h+2,\ldots,2h-2),\qquad
+  v(T'_h)=(0,\;-1,2,3,\ldots,h-1,\;\underbrace{0,0,\ldots,0}_{h-1}),
+\]
+which disagree at all $2h-2$ coordinates $m\in\{2,\ldots,2h-1\}$. Grafting any tree on $\{2h,\ldots,n-1\}$ into the cherry $(2h-2,2h-1)$ without exceeding depth $h$ extends sharpness to every $n\ge2h$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:conj5}]
+Integrating the pointwise inequality $d_{\OLA}(T,T')\le \min(n-2,2\htop(T)-2)$ against $\nu$ gives the first claim. For a uniform pair $(v,z)$ of non-root vertices of $T$ and $T_{-v}$, suppressing $p(v)$ decreases depths of descendants of $B$ by~$1$ and leaves other depths in $T_{-v}$ at most their depth in $T$, so $\sum_{z\ne\rho(T_{-v})}\depth_{T_{-v}}(z)\le \sum_{w\ne\rho(T)}\depth_T(w)=(2n-2)\overline{d}(T)$. Since $T_{-v}$ has $2n-4$ non-root vertices, averaging Theorem~\ref{thm:spr}(1) gives
+\[
+  \E[d_{\OLA}(T,T')]\le \overline{d}(T)+\frac{2n-2}{2n-4}\overline{d}(T)-1\le 2\overline{d}(T)+1
+\]
+for $n\ge4$ (using $\overline{d}(T)\le n-1$), while $d_{\OLA}\le n-2\le 2\overline{d}(T)+1$ trivially for $n\in\{2,3\}$.
+\end{proof}
+
+\section{Expected negative OLA entries and tree balance}\label{sec:neg}
+Fix an unlabeled rooted binary tree shape $T$ on $n\ge2$ leaves and assign a uniformly random leaf ordering $\sigma\in S_n$. By the splitter bijection $\cs^{\sigma}\colon\mathring{V}(T)\xrightarrow{\sim}\{1,\ldots,n-1\}$, we decompose $N^-(T,\sigma)=\sum_{u\in\mathring{V}(T)}\mathbf{1}\{a_{\cs^{\sigma}(u)}^{\sigma}(T)<0\}$ across internal vertices $u\in\mathring{V}(T)$.
+
+\begin{lemma}[Sign criterion at an internal vertex]\label{lem:sign}
+Let $u\in\mathring{V}(T)$ have child subtrees $T_{u_L},T_{u_R}$ of leaf sizes $a_u,b_u\ge1$ ($s_u=a_u+b_u$), and let $m=\cs^{\sigma}(u)$. Then $a_m^{\sigma}(T)\ge0$ if and only if the two smallest $\sigma$-ranks inside $L(T_u)$ lie in \emph{opposite} child subtrees $T_{u_L}$ and $T_{u_R}$. Consequently,
+\[
+  \Prob_{\sigma\sim\mathrm{Unif}(S_n)}\bigl(a_{\cs^{\sigma}(u)}^{\sigma}(T)<0\bigr)=1-\frac{2a_u b_u}{s_u(s_u-1)}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:locality}(2), $a_m^{\sigma}(T)=a_m^{\sigma}(T_u)$. Say $\cf^{\sigma}(u_L)<\cf^{\sigma}(u_R)=m$. In $T_u|_{\le m}$, leaf~$m$ is the unique leaf of $T_{u_R}|_{\le m}$, and its sibling is $T_{u_L}|_{\le m}$. That sibling has a nonnegative label if and only if $T_{u_L}|_{\le m}$ is a single leaf---equivalently, $\cf^{\sigma}(u_L)$ and $m=\cf^{\sigma}(u_R)$ are the two smallest $\sigma$-ranks in $L(T_u)$. Under a uniform $\sigma\in S_n$, the unordered pair of the two smallest ranks in $L(T_u)$ is uniform over all $\binom{s_u}{2}$ leaf pairs of $T_u$, of which $a_u b_u$ cross between $T_{u_L}$ and $T_{u_R}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:neg}]
+(1) Summing Lemma~\ref{lem:sign} over the $n-1$ vertices $u\in\mathring{V}(T)$ gives~\eqref{eq:mu-neg}. Defining the complementary functional $\Phi^+(T):=\sum_{u\in\mathring{V}(T)}\frac{2a_u b_u}{s_u(s_u-1)}$, we have $\mu^-(T)=(n-1)-\Phi^+(T)$, where every cherry ($a_u=b_u=1$) contributes~$1$ to $\Phi^+(T)$ and~$0$ to $\mu^-(T)$.
+
+(2) For $Cat_n$, the internal clade sizes are $s=2,3,\ldots,n$ with child splits $(1,s-1)$, giving $\Phi^+(Cat_n)=\sum_{s=2}^n\frac{2}{s}=2H_n-2$ and $\mu^-(Cat_n)=(n-1)-(2H_n-2)=n+1-2H_n=n-2\ln n+(1-2\gamma)+O(n^{-1})$.
+
+Under $\mathrm{PDA}_n$, $\OLA$ maps $\ORBT_n$ bijectively onto $\mathcal{C}_{n-1}$, pushing forward the uniform distribution on labeled trees to the uniform product measure on $\mathcal{C}_{n-1}$~\cite[\S3]{rzm26}: coordinate $a_m$ ($1\le m\le n-1$) is uniform on $\{-(m-1),\ldots,m-1\}$, taking a negative value with probability $\frac{m-1}{2m-1}$.
+
+Under the Yule--Harding model $\mathrm{YH}_n$, the root split $(A,n-A)$ is uniform on $\{1,\ldots,n-1\}$~\cite{fischer23} with conditionally independent Yule--Harding children. Thus $y_n:=\E_{\mathrm{YH}_n}[\mu^-(T)]$ satisfies $y_1=y_2=0$ and, for $n\ge2$,
+\[
+  y_n=\frac{2}{n-1}\sum_{a=1}^{n-1}y_a+1-\frac{2}{(n-1)n(n-1)}\sum_{a=1}^{n-1}a(n-a)
+     =\frac{2}{n-1}\sum_{a=1}^{n-1}y_a+\frac{2(n-2)}{3(n-1)}.
+\]
+Inductively substituting $y_a=(a-2)/3$ for $a\ge2$ (and $y_1=0$) gives $y_n=\frac{(n-2)(n-3)+2(n-2)}{3(n-1)}=\frac{n-2}{3}$ identically for every $n\ge2$.
+
+For $FB_h$ ($n=2^h$), the $2^{h-j}$ internal nodes at height $j\in\{1,\ldots,h\}$ have $a_u=b_u=2^{j-1}$ and $s_u=2^j$, each contributing $\frac{2^{j-1}-1}{2^j-1}=\frac{1}{2}-\frac{1}{2(2^j-1)}$ (zero at $j=1$), whence
+\[
+  \mu^-(FB_h)=\sum_{j=2}^h 2^{h-j}\frac{2^{j-1}-1}{2^j-1}
+  =\left(2^{h-2}-\frac{1}{2}\right)-2^{h-1}\sum_{j=2}^h\frac{2^{-j}}{2^j-1}
+  =c_{\mathrm{FB}}\,2^h-\frac{1}{2}+O(2^{-h}),
+\]
+with $c_{\mathrm{FB}}:=\sum_{j=2}^{\infty}2^{-j}\frac{2^{j-1}-1}{2^j-1}\approx 0.1966524238$.
+
+(3) To prove strict caterpillar maximality of $\mu^-(T)=(n-1)-\Phi^+(T)$, define for $a\ge2$ and $b\ge1$ the split excess
+\[
+  \Delta(a,b):=\Phi^+(Cat_a)+\Phi^+(Cat_b)+\frac{2ab}{(a+b)(a+b-1)}-\Phi^+(Cat_{a+b}).
+\]
+One checks $\Delta(a,1)=0$, while for every $a\ge2$ and $b\ge1$ telescoping gives
+\[
+  \Delta(a,b+1)-\Delta(a,b)=\frac{2a\bigl((a^2-1)+3b(a-1)\bigr)}{(b+1)(a+b-1)(a+b)(a+b+1)}>0.
+\]
+Hence $\Delta(a,b)>0$ whenever $a,b\ge2$. Inducting on $n$, any $T=(T_L,T_R)$ with child sizes $a,b$ satisfies $\Phi^+(T)\ge \Phi^+(Cat_a)+\Phi^+(Cat_b)+\frac{2ab}{n(n-1)}\ge \Phi^+(Cat_n)$, with equality for $n\ge4$ if and only if $\min(a,b)=1$ and the $(n-1)$-leaf child is a caterpillar.
+
+For the lower bound $\mu^-(T)\ge L(n)$, write $M=2^{h-1}$ on $M<n\le 2M$ ($h\ge2$). The chord slope of $L$ on $[M,2M]$ is $s_h=M^{-1}(\mu^-(FB_h)-\mu^-(FB_{h-1}))$. For $h\ge3$ ($M\ge4$),
+\[
+  s_h-s_{h-1}=\frac{1}{2(M-1)(2M-1)}>0,
+\]
+so $L$ is globally convex on $[1,\infty)$ (setting $L(1)=0$). Induct on $n$: if $T=(T_L,T_R)$ has child sizes $1\le a\le b$ with $a+b=n\in(M,2M]$ and $t:=2M-n\in\{0,\ldots,M-1\}$, then $\mu^-(T)\ge L(a)+L(b)+\frac{a(a-1)+b(b-1)}{n(n-1)}$. Supporting $L$ by its tangent lines at $M$:
+\begin{itemize}
+\item if $b\ge M$, clearing the positive denominator $n(n-1)(2M-1)$ gives
+\[
+  n(n-1)(2M-1)\bigl(\mu^-(T)-L(n)\bigr)\ge M t(t-1)+2(2M-1)(M-a)(n-M-a)\ge0,
+\]
+which at $n=2M$ ($t=0$) equals $2(2M-1)(M-a)^2$ and vanishes only when $a=b=M$ and both children attain $L(M)$;
+\item if $a\le b<M$ (so $t\in\{1,\ldots,M-1\}$), clearing $n(n-1)(M-1)(2M-1)$ gives
+\[
+  n(n-1)(M-1)(2M-1)\bigl(\mu^-(T)-L(n)\bigr)\ge n t(M-t)+(M-1)(2M-1)(b-a)^2>0.
+\]
+\end{itemize}
+Thus $\mu^-(T)\ge L(n)$ universally, with equality at $n=2^h$ ($h\ge3$) iff $T=FB_h$.
+\end{proof}
+
+\begin{remark}[Greedy complete binary trees $GFB_n$]
+Exact rational dynamic programming over integer partitions through $n=256$ confirms that for every $2\le n\le256$, $\mu^-(T)$ is uniquely minimized among all shapes on $n$ leaves by the \emph{greedy complete binary} ($GFB_n$) tree~\cite{coronado20}, matching the unique minimizer of the Sackin and Colless indices. Table~\ref{tab:mu-neg} lists exact rational values for $3\le n\le8$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Exact extremal and ensemble expected negative $\OLA$ entries $\mu^-(T)$ ($3\le n\le8$).}\label{tab:mu-neg}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $\min_T \mu^-$ ($GFB_n$) & Envelope $L(n)$ & $\E_{\mathrm{YH}_n}[\mu^-]$ & $\E_{\mathrm{PDA}_n}[\mu^-]$ & $\max_T \mu^-$ ($Cat_n$) \\
+\midrule
+$3$ & $1/3$ & $1/6$ & $1/3$ & $1/3$ & $1/3$ \\
+$4$ & $1/3$ & $1/3$ & $2/3$ & $11/15$ & $5/6$ \\
+$5$ & $11/15$ & $11/21$ & $1$ & $122/105$ & $43/30$ \\
+$6$ & $4/5$ & $5/7$ & $4/3$ & $506/315$ & $21/10$ \\
+$7$ & $23/21$ & $19/21$ & $5/3$ & $7141/3465$ & $197/70$ \\
+$8$ & $23/21$ & $23/21$ & $2$ & $113623/45045$ & $499/140$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bounding optimal-permutation OLA distance by rSPR distance}\label{sec:op2}
+Let $T,T'$ be rooted binary phylogenetic $X$-trees with $k=d_{\rSPR}(T,T')$. When $k=1$, pruning $T_v$ and assigning $L(T_v)$ the largest $|L(T_v)|$ ranks of $\sigma$ yields $T|_{\le m}=T_{-v}|_{\le m}=T'|_{\le m}$ for all $m<n-|L(T_v)|$ and identical internal splitters inside $T_v$, leaving only the founder rank $n-|L(T_v)|$ mismatched; hence $d_{\OLA}^*(T,T')=1$~\cite{lssw26}. Assume henceforth $k\ge2$.
+
+Attach a dummy root leaf $\rho^*$ above $\rho(T)$ and $\rho(T')$ to form $T^{\rho^*}$ and $(T')^{\rho^*}$. By Bordewich and Semple~\cite[Theorem~2.1]{bs05}, there exists a \emph{maximum agreement forest} $\mathcal{F}=\{F_0,F_1,\ldots,F_k\}$ of cardinality $k+1$ with $\rho^*\in F_0$: the minimal connecting subtrees $T^{\rho^*}[F_0],\ldots,T^{\rho^*}[F_k]$ are pairwise vertex-disjoint in $T^{\rho^*}$, the subtrees $(T')^{\rho^*}[F_0],\ldots,(T')^{\rho^*}[F_k]$ are pairwise vertex-disjoint in $(T')^{\rho^*}$, and $T|_{L(F_i)}\cong T'|_{L(F_i)}$ for every $i$. Put $C_0:=L(F_0)\cap X$ and $C_i:=L(F_i)\subseteq X$ ($1\le i\le k$).
+
+On any subset $\mathcal{R}\subseteq\{C_1,\ldots,C_k\}$, let $\mathcal{A}(\mathcal{R})$ (resp.\ $\mathcal{A}'(\mathcal{R})$) be the directed out-forest in which $A$ is the parent of $B$ whenever $\rho_T(A)$ is the lowest proper ancestor of $\rho_T(B)$ among $\{\rho_T(C):C\in\mathcal{R}\}$ in $T$ (resp.\ in $T'$). Because $T^{\rho^*}[F_0]$ contains $\rho^*$ and is vertex-disjoint from $T^{\rho^*}[C_i]$, no leaf of $C_0$ lies in the subtree of $T$ (or $T'$) rooted at $\rho_T(C_i)$ (or $\rho_{T'}(C_i)$).
+
+\begin{lemma}[Single-tree pierced component cost]\label{lem:pierce-cost}
+Let $U\subseteq X$ and $C\subseteq X\setminus U$ ($|C|\ge1$) satisfy $T|_C\cong T'|_C=H$. Suppose that in $T|_{U\cup C}$ the leaves of $C$ form an unpierced clade, whereas in $T'|_{U\cup C}$ the minimal connecting subtree of $C$ is subdivided at most $p$ times by grafted subtrees of $U$. If $U$ occupies $\sigma$-ranks $\{0,\ldots,M-1\}$ and $C$ occupies $\{M,\ldots,M+|C|-1\}$, there exists an internal ordering of $C$ under which at most $1+p+2(p-1)_+$ coordinates $m\in\{M,\ldots,M+|C|-1\}$ (and~$0$ when $M=0$ and $p=0$) satisfy $a_m^{\sigma}(T)\ne a_m^{\sigma}(T')$.
+\end{lemma}
+\begin{proof}
+If $M=0$ and $p=0$, then $U=\emptyset$ and $T|_C=T'|_C$, giving~$0$ mismatches. For $M\ge1$ and $p=0$, $C$ is an unpierced common clade of $T|_{U\cup C}$ and $T'|_{U\cup C}$: under any ordering of $C$, only the founder rank $M$ attaches outside $C$; every non-founder splitter $m\in\{M+1,\ldots,M+|C|-1\}$ satisfies $a_m^{\sigma}(T)=a_m^{\sigma}(T')$ by Lemma~\ref{lem:locality}(2) and order-preserving relabeling equivariance of $\OLA$ entries, giving at most $1=1+0+0$ mismatch.
+
+Now suppose $M\ge1$ and $p\ge1$, with grafted $U$-subtrees $W_1,\ldots,W_t$ ($1\le t\le p$, all leaf ranks $<M$) entering edges above non-root nodes $v_1,\ldots,v_t$ of $H$. Every internal vertex $u$ of $H$ that is not an ancestor of any $v_i$ roots an unpierced shared subtree $H_u$ of $T|_{U\cup C}$ and $T'|_{U\cup C}$, contributing~$0$ mismatches by Lemma~\ref{lem:locality}(2). The ancestors of $\{v_1,\ldots,v_t\}$ in $H$ form a binary Steiner skeleton with at most $t-1$ binary branching ($\lca$) vertices and $t$ unary paths. Order the leaves of $C$ by first assigning ranks $M,M+1,\ldots$ to one representative leaf inside $H_{v_i}$ for each minimal $v_i$, and then ordering all off-skeleton subtrees bottom-up from the $v_i$ toward $\rho(H)$:
+\begin{itemize}
+\item The founder rank $M$ contributes at most~$1$ mismatch.
+\item Along any unary path $u_1-\cdots-u_\ell$ above $v_i$ (between branching/pierced nodes), off-skeleton children $O_\ell,\ldots,O_1$ have strictly increasing founders $M<m_\ell<\cdots<m_1$, while the spine child has founder $\le\text{rep}(v_i)<m_\ell$ in $T$ and $<M<m_\ell$ in $T'$. Thus $\cs_T(u_q)=\cs_{T'}(u_q)=m_q$ for all $1\le q\le\ell$. At the bottom node $u_\ell$, $a_{m_\ell}$ may differ (at most~$1$ mismatch per pierced node $v_i$, totaling $\le t$). For every higher node $u_q$ ($q<\ell$), the sibling of leaf~$m_q$ in both $T|_{\le m_q}$ and $T'|_{\le m_q}$ is the internal node $u_{q+1}$, whose canonical label is $-m_{q+1}$ in both trees---contributing~$0$ further mismatches.
+\item Each of the at most $t-1$ binary branching vertices $w$ of the skeleton can shift its own splitter $\cs(w)$ ($1$ mismatch) and the sibling label seen at its immediate parent $p(w)$ ($1$ mismatch), after which $p(w)$ restores common label $-m_{p(w)}$ above it, contributing at most $2(t-1)$ mismatches.
+\end{itemize}
+Summing gives at most $1+t+2(t-1)\le 1+p+2(p-1)_+$ mismatches in $C$.
+\end{proof}
+
+\begin{lemma}[Forest leaf-excess conservation]\label{lem:excess}
+Every finite out-forest $\mathcal{B}$ with $m\ge1$ vertices, $c\ge1$ connected components, out-degrees $(p_v)_{v\in V(\mathcal{B})}$, and $\ell=\#\{v:p_v=0\}$ sinks satisfies
+\[
+  \sum_{v\in V(\mathcal{B})}p_v=m-c,\qquad \sum_{v\in V(\mathcal{B})}(p_v-1)_+=\ell-c\le\ell-1.
+\]
+\end{lemma}
+\begin{proof}
+Splitting $V(\mathcal{B})$ into the $\ell$ sinks ($p_v=0$) and $m-\ell$ non-sinks ($p_v\ge1$, where $(p_v-1)_+=p_v-1$) gives $\sum_v(p_v-1)_+=\sum_{p_v\ge1}p_v-(m-\ell)=(m-c)-(m-\ell)=\ell-c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:op2}]
+(1) Starting from $\mathcal{R}_0=\{C_1,\ldots,C_k\}$, iteratively peel any \emph{common sink} $S$ having out-degree~$0$ in both $\mathcal{A}(\mathcal{R})$ and $\mathcal{A}'(\mathcal{R})$, obtaining peeled components $S_1,\ldots,S_{k-m}$ and a residual set $\mathcal{R}_{\mathrm{rem}}$ of size $m\in\{0,\ldots,k\}$ with no common sinks. Notice $m\ne1$, as a singleton has out-degree~$0$ in both forests.
+
+If $m=0$, ordering blocks as $C_0,S_k,\ldots,S_1$ (if $C_0\ne\emptyset$; if $C_0=\emptyset$, $S_k$ starts at rank~$0$ with~$0$ mismatches) makes each $S_j$ unpierced when added, giving $d_{\OLA}^*\le k\le 2k+2\lfloor k/2\rfloor-3$ for $k\ge2$.
+
+Suppose $2\le m\le k$. Because $\mathcal{R}_{\mathrm{rem}}$ has no common sinks, the sink sets of $\mathcal{A}_{\mathrm{rem}}:=\mathcal{A}(\mathcal{R}_{\mathrm{rem}})$ and $\mathcal{A}'_{\mathrm{rem}}:=\mathcal{A}'(\mathcal{R}_{\mathrm{rem}})$ are disjoint subsets of $\mathcal{R}_{\mathrm{rem}}$, so $\ell(\mathcal{A}_{\mathrm{rem}})+\ell(\mathcal{A}'_{\mathrm{rem}})\le m$. By symmetry of $d_{\OLA}^*(T,T')$, assume without loss of generality that $\ell(\mathcal{A}'_{\mathrm{rem}})\le \lfloor m/2\rfloor$.
+
+Construct $\sigma$ by concatenating blocks in the order
+\[
+  C_0\text{ (if nonempty)},\qquad C^{(1)},\ldots,C^{(m)}\text{ in top-down pre-order of }\mathcal{A}_{\mathrm{rem}},\qquad S_{k-m},\ldots,S_1,
+\]
+using Lemma~\ref{lem:pierce-cost} inside each block:
+\begin{itemize}
+\item $C_0$ starts at rank~$0$ with $U=\emptyset$, incurring~$0$ mismatches (if $C_0=\emptyset$, $C^{(1)}$ starts at rank~$0$, saving at least~$1$ mismatch).
+\item When $C^{(r)}\in\mathcal{R}_{\mathrm{rem}}$ is added, none of $S_{k-m},\ldots,S_1$ and no $\mathcal{A}_{\mathrm{rem}}$-descendant of $C^{(r)}$ has been added yet, so $C^{(r)}$ is unpierced in $T$. In $\widetilde{T}'=T'|_{C_0\cup\mathcal{R}_{\mathrm{rem}}}$, vertex-disjointness of minimal connecting subtrees implies that for each child $D$ of $C^{(r)}$ in $\mathcal{A}'_{\mathrm{rem}}$, the entire subtree of $\widetilde{T}'$ rooted at $\rho_{\widetilde{T}'}(D)$ attaches to a single edge of $\widetilde{T}'[C^{(r)}]$; hence all already-added $\mathcal{A}'_{\mathrm{rem}}$-descendants of $C^{(r)}$ subdivide at most $p'_r:=\deg_{\mathcal{A}'_{\mathrm{rem}}}(C^{(r)})$ edges of $\widetilde{T}'[C^{(r)}]$. Lemma~\ref{lem:pierce-cost} bounds mismatches in $C^{(r)}$ by $1+p'_r+2(p'_r-1)_+$.
+\item When $S_j$ ($j=k-m,\ldots,1$) is added, $S_1,\ldots,S_{j-1}$ are still absent, so $S_j$ is an unpierced common clade of the restricted trees, incurring at most~$1$ mismatch.
+\end{itemize}
+Applying Lemma~\ref{lem:excess} to $\mathcal{A}'_{\mathrm{rem}}$ ($c'\ge1$, $\ell(\mathcal{A}'_{\mathrm{rem}})\le\lfloor m/2\rfloor$) yields
+\begin{align*}
+  d_{\OLA}^*(T,T')&\le (k-m)+\sum_{r=1}^m\bigl(1+p'_r+2(p'_r-1)_+\bigr)
+  =(k-m)+m+(m-c')+2\bigl(\ell(\mathcal{A}'_{\mathrm{rem}})-c'\bigr)\\
+  &\le k+m-1+2\bigl(\lfloor m/2\rfloor-1\bigr)
+  =k+m+2\lfloor m/2\rfloor-3\le 2k+2\lfloor k/2\rfloor-3\le 3k-3,
+\end{align*}
+proving~\eqref{eq:op2-bound}.
+
+(2) Exhaustive search over all unordered tree pairs for $n=3,4,5$ ($3$, $105$, and $5{,}460$ pairs) confirms $d_{\OLA}^*(T,T')\le d_{\rSPR}(T,T')$ for $n\le5$. On $n=6$ leaves, let
+\[
+  W_A=(((((0,1),2),3),4),5),\qquad W_{\mathrm{mid}}=(((2,3),4),((0,1),5)),\qquad W'_A=(4,(((0,(2,3)),1),5)).
+\]
+Pruning $(0,1)$ onto~$5$ sends $W_A\to W_{\mathrm{mid}}$, and pruning $(2,3)$ onto~$0$ sends $W_{\mathrm{mid}}\to W'_A$, while $W'_A$ is not a $1$-step $\rSPR$ neighbor of $W_A$; thus $d_{\rSPR}(W_A,W'_A)=2$. Checking all $6!=720$ permutations gives $d_{\OLA}^*(W_A,W'_A)=3=2(2)+2\lfloor 2/2\rfloor-3$ (attained at $\sigma=(2,3,4,5,0,1)$).
+
+At $k=3$ ($2k+2\lfloor k/2\rfloor-3=5$), define the $11$-leaf pair
+\begin{gather*}
+  T_{11}=\bigl(\bigl(9,\bigl((0,((2,(((4,5),(6,7)),8)),3)),1\bigr)\bigr),10\bigr),\\
+  T'_{11}=\bigl(9,\bigl(10,\bigl((((4,(0,1)),5),((6,(2,3)),7)),8\bigr)\bigr)\bigr).
+\end{gather*}
+Three $\rSPR$ moves transform $T_{11}$ into $T'_{11}$ (pruning $(((4,5),(6,7)),8)$ onto~$10$, then $(2,3)$ onto~$6$, then $(0,1)$ onto~$4$), while branch-and-bound over $S_{11}$ establishes $d_{\OLA}^*(T_{11},T'_{11})=5$, hence also $d_{\rSPR}(T_{11},T'_{11})=3$ by~\eqref{eq:op2-bound}.
+
+Finally, suppose $(G_m,G'_m)$ on $11m$ leaves is formed by grafting $m$ disjoint copies $(T_{11}^{(j)},T'_{11}{}^{(j)})$ ($1\le j\le m$) along identical caterpillar backbones. Applying three $\rSPR$ moves inside each copy gives $d_{\rSPR}(G_m,G'_m)\le 3m$. Conversely, under \emph{any} global ordering $\sigma\in S_{11m}$, each copy's leaf set $Y_j$ is a common clade of $G_m$ and $G'_m$; letting $f_j\colon\{0,\ldots,10\}\to\sigma(Y_j)$ be the strictly increasing order isomorphism, Lemma~\ref{lem:locality}(2) and order-preserving relabeling equivariance imply that for every $1\le r\le 10$, $a_{f_j(r)}^{\sigma}(G_m)=a_{f_j(r)}^{\sigma}(G'_m)$ if and only if the induced ordering $\tau_j$ on $Y_j$ satisfies $a_r^{\tau_j}(T_{11})=a_r^{\tau_j}(T'_{11})$. Since non-founder splitter sets $\{f_j(1),\ldots,f_j(10)\}$ are pairwise disjoint across $j=1,\ldots,m$,
+\[
+  d_{\OLA}^{\sigma}(G_m,G'_m)\ge \sum_{j=1}^m d_{\OLA}^{\tau_j}(T_{11},T'_{11})\ge 5m.
+\]
+Taking the minimum over $\sigma$ gives $d_{\OLA}^*(G_m,G'_m)\ge 5m$ (with equality by concatenating optimal $11$-leaf blocks), forcing $d_{\rSPR}(G_m,G'_m)=3m$ by~\eqref{eq:op2-bound} and proving $\limsup d_{\OLA}^*/d_{\rSPR}\ge 5/3$.
+\end{proof}
+
+\section*{Verification}
+{\sloppy
+The companion Lean~4.36.0 development in \nolinkurl{proofs/ola-tree-encodings/} (compiled with \nolinkurl{-DwarningAsError=true} and zero external dependencies) kernel-verifies all foundational, algebraic, and structural theorems:
+\begin{itemize}
+\item \nolinkurl{Basic.lean} proves prefix-annotation commutation (\nolinkurl{OLA.filter_le_annotate_eq}), operational-to-prefix $\OLA$ equivalence (\nolinkurl{OLA.olaEncode_eq_olaVector}), and clade-splitter subtree locality (\nolinkurl{OLA.olaEntry_subtree_locality}).
+\item \nolinkurl{NegativeEntries.lean} proves the negative-entry sign criterion (\nolinkurl{OLA.olaEntry_neg_iff_same_child}), exact rational $\mu^-(T)$ complementarity (\nolinkurl{OLA.muNeg_add_phiPos_eq}), strict caterpillar maximality (\nolinkurl{OLA.muNeg_le_caterpillar}), the Yule--Harding $(n-2)/3$ recurrence (\nolinkurl{OLA.yule_expectation_recurrence}), and the convex lower-envelope and $FB_h$ minimality identities (\nolinkurl{OLA.slope_diff_ident}, \nolinkurl{OLA.lower_envelope_step_hi}, \nolinkurl{OLA.lower_envelope_step_lo}).
+\item \nolinkurl{SingleSPR.lean} formalizes zipper contexts and $\rSPR$ moves, proves Theorem~\ref{thm:spr}(2) (\nolinkurl{OLA.olaDist_single_rSPR_le}), derives Corollary~\ref{cor:conj5} for arbitrary move weights (\nolinkurl{OLA.conjecture_5_weighted_expectation}), and verifies sharpness witnesses (\nolinkurl{OLA.sharpT2_attains_bound}, \nolinkurl{OLA.sharpT3_attains_bound}).
+\item \nolinkurl{AgreementBound.lean} proves Lemma~\ref{lem:excess} (\nolinkurl{OLA.forest_excess_identity}), the combinatorial bound~\eqref{eq:op2-bound} (\nolinkurl{OLA.open_problem_2_universal_bound}, \nolinkurl{OLA.open_problem_2_linear_constant}), common-clade mismatch equivalence for superadditivity (\nolinkurl{OLA.common_clade_mismatch_iff}), the explicit two-step $\rSPR$ path for $(W_A,W'_A)$ (\nolinkurl{OLA.witnessWA_two_step_rSPR}), and via kernel \nolinkurl{decide} over all $720$ permutations that $d_{\OLA}^*(W_A,W'_A)=3$ (\nolinkurl{OLA.minimal_six_leaf_witness}).
+\end{itemize}
+An automated \texttt{\#print axioms} audit in \nolinkurl{check.sh} confirms zero \nolinkurl{sorryAx}, zero \nolinkurl{Lean.ofReduceBool}, and reliance solely on \nolinkurl{propext}, \nolinkurl{Classical.choice}, and \nolinkurl{Quot.sound}. In addition, \nolinkurl{checks/ola-tree-encodings/check_ola_bounds.cpp} exhaustively verifies Theorem~\ref{thm:spr}(1)--(3) across all $146{,}598$ trees and $21{,}414{,}996$ single-$\rSPR$ moves for $3\le n\le8$, verifies $T_h\to T'_h$ sharpness through $h=20$, checks all $5{,}568$ unordered tree pairs for $3\le n\le5$, and verifies $d_{\OLA}^*(W_A,W'_A)=3$ and $d_{\OLA}^*(T_{11},T'_{11})=5$ via incremental-LCA branch-and-bound. Finally, \nolinkurl{computations/ola-tree-encodings/verify_ola_expectations.py} cross-checks $\mu^-(T)$ against all $n!$ permutations on every tree shape for $2\le n\le7$, verifies the ensemble laws through $n=100$, and runs exact rational dynamic programming through $n=256$.
+\par}
+
+\section*{Contributions and verification}
+Cole Dexter leads and co-owns the research project with Gemini~4 Neon. Gemini~4 Neon identified the three open problems, proved Theorems~\ref{thm:spr}--\ref{thm:op2} and Corollary~\ref{cor:conj5}, constructed the sharpness families and LCA-piercing witnesses, drafted the manuscript, and produced the Lean~4.36.0 formalization and C++17/Python~3 verification suites.
+
+\begin{thebibliography}{9}
+\bibitem{bs05}
+M.~Bordewich and C.~Semple,
+On the computational complexity of the rooted subtree prune and regraft distance,
+\emph{Ann. Comb.} \textbf{8} (2005), 409--423.
+\href{https://doi.org/10.1007/s00026-004-0229-z}{doi:10.1007/s00026-004-0229-z}.
+
+\bibitem{coronado20}
+T.~M.~Coronado, M.~Fischer, L.~Herbst, F.~Rossell\'o and K.~Wicke,
+On the minimum value of the Colless index and the bifurcating trees that achieve it,
+\emph{J. Math. Biol.} \textbf{80} (2020), 1993--2054.
+\href{https://doi.org/10.1007/s00285-020-01488-9}{doi:10.1007/s00285-020-01488-9}.
+
+\bibitem{fischer23}
+M.~Fischer, L.~Herbst, S.~Kersting, L.~K\"uhn and K.~Wicke,
+\emph{Tree Balance Indices: A Comprehensive Survey},
+Springer, Cham, 2023.
+\href{https://doi.org/10.1007/978-3-031-39800-1}{doi:10.1007/978-3-031-39800-1}.
+
+\bibitem{lssw26}
+S.~Linz, K.~St.~John, C.~Semple and K.~Wicke,
+Order-dependent dissimilarity measures on phylogenetic trees,
+\emph{J. Math. Biol.} \textbf{92} (2026), article~53.
+\href{https://doi.org/10.1007/s00285-026-02373-7}{doi:10.1007/s00285-026-02373-7}.
+
+\bibitem{ma25}
+A.~Markin and T.~K.~Anderson,
+Ordered leaf attachment (OLA) vectors can identify reticulation events even in multifurcated trees,
+preprint (2025), \href{https://arxiv.org/abs/2509.16405}{arXiv:2509.16405}.
+
+\bibitem{rzm26}
+D.~H.~Richman, C.~Zhang and F.~A.~Matsen~IV,
+Vector encoding of phylogenetic trees by ordered leaf attachment,
+\emph{Bull. Math. Biol.} \textbf{88} (2026), article~58.
+\href{https://doi.org/10.1007/s11538-026-01611-9}{doi:10.1007/s11538-026-01611-9}.
+\end{thebibliography}
+\end{document}
