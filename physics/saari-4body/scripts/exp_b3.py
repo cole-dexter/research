@@ -5,6 +5,9 @@
 import numpy as np, sys, time
 from scipy.optimize import least_squares
 ORD=9
+def setord(k):
+    global ORD
+    ORD=k
 def smul(a,b): return np.convolve(a,b)[:ORD]
 def spow(a,e):
     # (a)^e for series with a[0]!=0 via recurrence
@@ -48,13 +51,13 @@ def F(x,m,u,w,nd):
     U=taylorU(m,Z,Zb,W,Wb)
     return np.array([I-1,Id,K-u/2,U[0]-u,L-w]+[U[k] for k in range(1,nd+1)]), U
 def run(m,u,w,nstart,seed,label,real=False):
-    n=len(m); nun=1+2*(n-2)+2*(n-1); nd=nun-5
+    n=len(m); nun=1+2*(n-2)+2*(n-1); nd=nun-5; setord(nd+3)
     rng=np.random.default_rng(seed); sols=[]; t0=time.time(); nconv=0
     def res(v):
         x=v[:nun]+(0 if real else 1j*v[nun:]); f,_=F(x,m,u,w,nd); return np.concatenate([f.real,f.imag]) if not real else f.real
     for s in range(nstart):
         v0=rng.normal(size=nun if real else 2*nun)*0.8
-        try: r=least_squares(res,v0,method='lm',xtol=1e-14,ftol=1e-14,max_nfev=4000)
+        try: r=least_squares(res,v0,method='lm',xtol=1e-14,ftol=1e-14,max_nfev=1500)
         except Exception: continue
         if np.abs(r.fun).max()<1e-9:
             nconv+=1; x=r.x[:nun]+(0 if real else 1j*r.x[nun:])
@@ -80,6 +83,6 @@ def run(m,u,w,nstart,seed,label,real=False):
     sys.stdout.flush()
 if __name__=='__main__':
     ns=int(sys.argv[1]) if len(sys.argv)>1 else 40
-    run([1,1,1],3.5,0.9,ns,1,'complex')
-    run([1,1,1,1],7.0,1.3,ns,2,'complex')
-    run([1,2,3,4],30.0,3.1,ns,3,'complex')
+    if sys.argv[2]=='3': run([1,1,1],3.5,0.9,ns,1,'complex')
+    if sys.argv[2]=='4': run([1,1,1,1],7.0,1.3,ns,2,'complex')
+    if sys.argv[2]=='4u': run([1,2,3,4],30.0,3.1,ns,3,'complex')

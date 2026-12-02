@@ -13,6 +13,7 @@ PASS l>=10 <=> L=l(l+1)>=110
 PASS C-I log all_ok (y >= 513/500, pointwise for every L >= 110)
 PASS bent log all_ok
 PASS bent cells tile [89/250, 513/500] exactly (shared rational end points)
+PASS endpoint decay q_+- > 0 on bent paths and C-I ray (smallest wR = [33.4236 +/- 2.71e-5] kappa_-)
 PASS mode C L: 49 cells k=0..48 all ok (cell k = [9/25 (47/50)^(k+1), 9/25 (47/50)^k], exact tiling)
 PASS mode C R: 29 cells k=0..28 all ok (cell k = [9/25 (47/50)^(k+1), 9/25 (47/50)^k], exact tiling)
 PASS mode C top 9/25 >= bent bottom 89/250

@@ -20,6 +20,10 @@ formal verification of the Zenodo certificates.
 - The authors' certificates replay successfully (415 of 415 discs; all record files identical).
 - The compact part for l <= 9 was re-proved rigorously with our own Arb code and a different method
   (argument principle on rectangles), finding exactly the simple zero at 0 for l = 0 and none otherwise.
-- The non-compact parts (large frequency for l <= 39; uniform certificates for l >= 10) were re-derived
-  by hand and replayed but not independently re-implemented; they still rest on the authors' programs.
+- The non-compact parts (large frequency for l <= 39; uniform certificates for l >= 10) were
+  independently re-implemented and re-proved on 2026-12-02: see `audit2/AUDIT2.md`. Every inequality
+  passed with our own validated integrator (Arb), and an exact check found no gap in the dispatch over
+  (l, frequency). No discrepancy with the paper. Caveats: Arb is common to the paper and both audits;
+  the audit-2 code (about 1000 lines) has not itself been reviewed; the analytic lemmas were re-derived
+  by hand only.
 - The use of Hintz-Vasy was checked against the source.

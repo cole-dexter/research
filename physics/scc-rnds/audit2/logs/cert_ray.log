@@ -40,3 +40,7 @@ tail lemma right: Re(e^{i th} f/(r-rc)) <= -0.04306420636033315 True
 {'l': 34, 'R_over_km': '1802/5', 'ok': True, 'evals': 382, 'sup': [16.78059514583344, 16.780617888062135], 'minB_lower': 4.216396427869162, 'Rcrit_over_km_upper': 309.65579050300414, 'q_minus_pos': True}
 {'l': 35, 'R_over_km': '1854/5', 'ok': True, 'evals': 382, 'sup': [17.76769339314823, 17.767717469758928], 'minB_lower': 4.461557025630145, 'Rcrit_over_km_upper': 318.61575770096465, 'q_minus_pos': True}
 {'l': 36, 'R_over_km': '1904/5', 'ok': True, 'evals': 382, 'sup': [18.78299445813716, 18.78301985353358], 'minB_lower': 4.675843092265975, 'Rcrit_over_km_upper': 327.5756751381485, 'q_minus_pos': True}
+{'l': 37, 'R_over_km': '1956/5', 'ok': True, 'evals': 382, 'sup': [19.826498339970904, 19.826525143455513], 'minB_lower': 4.933831615561081, 'Rcrit_over_km_upper': 336.53554767780196, 'q_minus_pos': True}
+{'l': 38, 'R_over_km': '2008/5', 'ok': True, 'evals': 382, 'sup': [20.89820503792683, 20.898233287825242], 'minB_lower': 5.1987508933893185, 'Rcrit_over_km_upper': 345.4953783924294, 'q_minus_pos': True}
+{'l': 39, 'R_over_km': '412', 'ok': True, 'evals': 382, 'sup': [21.99811455137303, 21.998144283990072], 'minB_lower': 5.470600927626432, 'Rcrit_over_km_upper': 354.45517043780194, 'q_minus_pos': True}
+ALL OK secs 254.0
