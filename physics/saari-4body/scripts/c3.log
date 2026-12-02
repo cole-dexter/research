@@ -1,0 +1,11 @@
+n=3 control masses=[1.0, 1.0, 1.0] T=8 required shape variation >= 0.10  starts=34  (133s)
+   obj=-1.971  std(I)/I=9.547e-03  shape-variation=9.779e-02  rmin=0.359 rmax=1.376
+   obj=-1.844  std(I)/I=1.338e-02  shape-variation=9.828e-02  rmin=0.337 rmax=1.389
+   obj=-0.933  std(I)/I=1.167e-01  shape-variation=3.295e-01  rmin=0.426 rmax=1.664
+   obj=-0.927  std(I)/I=1.183e-01  shape-variation=3.426e-01  rmin=0.153 rmax=1.561
+   feasible optima: 17; min std(I)/I = 9.547e-03, median = 2.364e-01
+n=4 equal masses=[1.0, 1.0, 1.0, 1.0] T=8 required shape variation >= 0.10  starts=4  (244s)
+   obj=-0.132  std(I)/I=3.096e-01  shape-variation=5.029e-01  rmin=0.089 rmax=2.547
+   obj=0.085  std(I)/I=4.032e-01  shape-variation=2.293e-01  rmin=0.081 rmax=3.840
+   obj=0.108  std(I)/I=4.383e-01  shape-variation=2.859e-01  rmin=0.082 rmax=3.842
+   obj=0.233  std(I)/I=3.773e-01  shape-variation=4.655e-01  rmin=0.069 rmax=2.757

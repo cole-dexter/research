@@ -82,7 +82,7 @@ Relevant items:
 - **I. Older n = 4-adjacent results** (snippets): Lawson-Stoica, "Constant locked inertia tensor trajectories for simple mechanical systems with symmetry"
   (a *generalized* conjecture, with the whole inertia tensor constant, holds for spatial 3- and 4-body problems: stronger hypothesis);
   Diacu-Perez-Chavela-Santoprete (collinear n-body, any n); Roberts (counterexamples for other potentials; arXiv:0909.4904 gives a rhombus-based
-  counterexample for a different potential); Schelin (arXiv:math/0510012, generic vector fields); arXiv:1306.1047, 1308.2376 (variational/elliptic-type special classes).
+  counterexample for a different potential); Schmah-Stoica (arXiv:math/0510012, "Saari's conjecture is true for generic vector fields"; the brief's "Schelin?" is this paper); arXiv:1306.1047, 1308.2376 (variational/elliptic-type special classes).
 
 **Verdict on novelty.** Saari's conjecture for n = 4 is open in all three forms (planar equal masses; planar general masses; spatial).
 Confidence about 90%: the residual 10% is (a) Hexagon full-text content behind the ORCID wall and (b) the possibility of an
@@ -270,7 +270,30 @@ All runs on one core.
 
 ### 3c. Numerical search for a counterexample
 
-C_PLACEHOLDER
+Objective: minimise std(I)/mean(I) over a time window, over planar initial conditions normalised to I = 1, I' = 0, I'' = 0, under a penalty
+forcing the motion to be non-rigid (rms relative variation of the r_ij at least delta) and bounded (0.15 < r_ij < 4). Nelder-Mead from random
+starts; numba Dormand-Prince integrator, tolerance 1e-10 (`scripts/exp_c2.py`, `exp_c3.py`, `exp_c4.py`). The three-body problem, where the
+conjecture is a theorem, is the control.
+
+| Run | starts | best std(I)/I at shape variation >= 0.1 |
+|---|---|---|
+| n = 3 equal masses, random starts, T = 20 (control) | 12 | 1.4e-3 (shape variation 0.099, r between 0.40 and 1.38) |
+| n = 3 equal masses, perturbed Lagrange starts, T = 8 (control) | 34 | 9.5e-3 |
+| n = 3 equal masses, small perturbations, T = 6 (control) | 41 | 7.6e-2 |
+| n = 4 equal masses, random starts, T = 20 | 2 | no feasible optimum (0.29 with a near-collision) |
+| n = 4 equal masses, perturbed square, T = 8 | 4 | no feasible optimum (0.31) |
+| n = 4 equal masses, small perturbations of the square, T = 6 | 20 | no feasible optimum (0.20, r_min = 0.11) |
+| n = 4, 2+2 hierarchy (two circular binaries of size eps on a circular orbit of size 1), no optimisation | - | eps = 0.3, 0.2, 0.1, 0.05: std(I)/I = 2.9e-2, 1.2e-2, 4.8e-3, 1.3e-3 with shape variation 0.11, 0.080, 0.041, 0.020 |
+
+Reading:
+- No counterexample candidate appeared: nothing for n = 4 came within two orders of magnitude of the control.
+- The experiment is **not diagnostic**, for two reasons. First, the optimiser was weak for n = 4 (16 parameters, unstable square, few starts per
+  minute), so the n = 4 rows mostly measure the optimiser. Second, and more fundamentally, the control shows that for n = 3, where no exact
+  solution exists, non-rigid motions with I constant to 1e-3 are easy to find, and the hierarchical family shows that
+  std(I)/(shape variation) tends to 0 like eps at the boundary of configuration space. There is no gap for a float search to detect:
+  only a residual at the 1e-10 level, tracked by continuation to a certified solution, would mean anything.
+- I therefore assign no weight to 3c either way. The prior that the conjecture is true for n = 4 rests on the n = 3 theorem, the collinear
+  theorem and the Schmah-Stoica genericity result, not on this search.
 
 ## 4. Verdict
 

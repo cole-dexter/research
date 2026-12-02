@@ -1,0 +1,16 @@
+2+2 hierarchical, equal masses, no optimisation: eps, std(I)/I, shape variation, ratio
+   0.30  2.895e-02  1.123e-01  2.577e-01  ok=True
+   0.20  1.172e-02  7.989e-02  1.467e-01  ok=True
+   0.10  4.759e-03  4.077e-02  1.167e-01  ok=True
+   0.05  1.283e-03  2.042e-02  6.284e-02  ok=True
+n=3 control (amp 0.12, T=6) masses=[1.0, 1.0, 1.0] T=6 required shape variation >= 0.10  starts=41  (112s)
+   obj=-1.120  std(I)/I=7.591e-02  shape-variation=3.779e-01  rmin=0.159 rmax=1.610
+   obj=-0.977  std(I)/I=1.053e-01  shape-variation=3.459e-01  rmin=0.148 rmax=1.359
+   obj=-0.976  std(I)/I=1.055e-01  shape-variation=3.459e-01  rmin=0.148 rmax=1.359
+   obj=-0.976  std(I)/I=1.056e-01  shape-variation=3.457e-01  rmin=0.148 rmax=1.355
+   feasible optima: 28; min std(I)/I = 7.591e-02, median = 1.737e-01
+n=4 equal (amp 0.12, T=6) masses=[1.0, 1.0, 1.0, 1.0] T=6 required shape variation >= 0.10  starts=20  (258s)
+   obj=-0.561  std(I)/I=2.024e-01  shape-variation=3.053e-01  rmin=0.114 rmax=1.845
+   obj=-0.489  std(I)/I=3.124e-01  shape-variation=4.110e-01  rmin=0.137 rmax=2.132
+   obj=-0.393  std(I)/I=3.136e-01  shape-variation=3.356e-01  rmin=0.117 rmax=2.046
+   obj=-0.296  std(I)/I=5.062e-01  shape-variation=4.000e-01  rmin=0.149 rmax=3.068
