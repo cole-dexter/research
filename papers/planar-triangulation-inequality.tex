@@ -1,0 +1,769 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\addtolength{\textheight}{\baselineskip}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\title[The planar triangulation inequality]{The planar Brunn--Minkowski inequality for triangulation counts}
+\author{Cole Dexter}
+\author{GPT 6.2 Astra}
+\hypersetup{pdftitle={The planar Brunn-Minkowski inequality for triangulation counts},pdfauthor={Cole Dexter and GPT 6.2 Astra},pdfsubject={Additive combinatorics and discrete geometry}}
+\date{December 3, 2026}
+\subjclass[2020]{05B45, 11P70, 52C35}
+\keywords{planar sumset, triangulation, Brunn--Minkowski inequality, convex layers, lattice polygon}
+\begin{document}
+\begin{abstract}
+For a finite noncollinear set in the plane, let its triangulation count be the number of triangles in a triangulation using every site. We prove that the square root of this count is superadditive under Minkowski addition, as conjectured by Matolcsi and Ruzsa. Removing the occupied boundary of one summand decreases the mixed triangulation count by at least the occupied perimeter of the other. Matching the two cumulative perimeter integrals reduces the problem to a comparison along a single layer with one summand supported on its boundary. Row estimates give this comparison for two-line supports. In the other cases a filtration by a general Laurent polynomial bounds cardinality growth. Two finite ranges in the resulting scalar inequalities are checked by exact integer recurrences.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The triangulation inequality}
+For a finite noncollinear set $P\subset\mathbb R^2$, write
+$P^\circ=P\cap\intr\conv P$ for its occupied interior. A triangulation of $\conv P$ with vertex set $P$ has
+\[
+ \tau(P)=|P|+|P^\circ|-2
+\]
+triangles, by Euler's formula and the incidences of edges with triangles. Write $A+B=\{a+b:a\in A,\ b\in B\}$. Matolcsi and Ruzsa proposed the following analogue of the planar Brunn--Minkowski inequality. It appears as equation~(3) in the 2013 preprint of B\"or\"oczky and Hoffman~\cite{BH} and as Conjecture~1 of B\"or\"oczky, Matolcsi, Ruzsa, Santos and Serra~\cite{BMRSS}.
+\begin{theorem}\label{thm:main}
+For all finite noncollinear $A,B\subset\mathbb R^2$,
+\[
+     \sqrt{\tau(A+B)}\ \ge\ \sqrt{\tau(A)}+\sqrt{\tau(B)} .
+\]
+\end{theorem}
+The coefficient is sharp. For positive integers $k,l$, the full lattice squares $[0,k]^2\cap\mathbb Z^2$ and $[0,l]^2\cap\mathbb Z^2$ have triangle counts $2k^2,2l^2$ and $2(k+l)^2$ for their sum.
+The literature establishes, among other cases, the inequality when both inputs are on their respective boundaries and when one consists of three points~\cite{BH,BMRSS}. Serra subsequently reported progress on the problem~\cite{Serra}. Our result concerns Conjecture~1; the same paper poses a further question about the existence of particular mixed subdivisions. We will use one quantitative consequence of its subdivision theorem: for two noncollinear boundary supports $H,K$ each containing at least four sites,
+\begin{equation}\label{eq:boundary-pair}
+ \tau(H+K)\ge 2\big(\tau(H)+\tau(K)\big).
+\end{equation}
+Indeed, equation~(21) in the proof of Theorem~8 of~\cite{BMRSS} supplies at least $(\tau(H)+\tau(K))/2$ mixed parallelograms. Refining these cells adds two triangles each to the pure triangle count. Refinement to include any remaining sites can only increase the count. The statement includes triangular hulls with additional occupied edge sites. For two boundary supports of arbitrary cardinalities at least three, we also use their published square-root inequality.
+
+\section{Removing occupied boundaries}\label{sec:transport}
+Define $b(P)$ for a planar support as its number of occupied boundary points. For nonempty supports of dimension at most one set $b(P)=2(|P|-1)$ and $\tau(P)=0$. Then $\tau(P)=2|P|-b(P)-2$ in all dimensions considered here. Define the mixed gain
+\[
+ X(P,Q)=\frac{\tau(P+Q)-\tau(P)-\tau(Q)}2 .
+\]
+For two planar inputs the desired inequality is equivalent to $X(P,Q)\ge\sqrt{\tau(P)\tau(Q)}$.
+
+\begin{lemma}\label{lem:layer}
+For any nonempty finite supports $P,Q$ in the plane, $E(P,Q)=b(P+Q)-b(P)-b(Q)$ is nonnegative. If $P$ is planar with nonempty successor $P'=P^\circ$, then
+\[
+ X(P,Q)-X(P',Q)=b(Q)+\delta+\tfrac12\big(E(P,Q)+E(P',Q)\big),
+\]
+where
+\[
+ \delta=|(P+Q)^\circ|-|P'+Q|\ge0.
+\]
+\end{lemma}
+\begin{proof}
+For a planar polygon the occupied boundary count is the sum, over its directed edge normals, of the number of sites on the exposed face minus one. On the union of the two polygons' normal lists, an absent edge has a singleton face and contributes zero. With any given normal the exposed sites of the sum are the sums of the exposed sites, and ordered addition on a line gives $|I+J|\ge |I|+|J|-1$. The same proof includes a nontrivial segment alongside a polygon by assigning its two opposite normals perpendicular to the segment the contribution $|P|-1$ each. For two parallel segments use the line inequality. Two transverse segments form a grid with exactly the sum of the assigned perimeters on the boundary of its parallelogram. Translation covers singletons.
+
+Every point of $P'+Q$ is strictly inside $\conv(P+Q)$, since a small open disk can be placed about its first summand in $\conv P$. Put $C=P+Q$, $C'=P'+Q$. The triangle-count formula gives
+$\tau(C)-\tau(C')=b(C)+b(C')+2\delta$ and
+$\tau(P)-\tau(P')=b(P)+b(P')$. Subtraction gives the identity, also when $P'$ or $C'$ has dimension less than two.
+\end{proof}
+
+Let $A=A_0,\ldots,A_m$ be the chain formed by passing to the occupied strict interior as long as it is nonempty and the support is planar. Define $B=B_0,\ldots,B_n$ likewise. A last layer is a point, a collinear support, or a planar set with every occupied point on its boundary. Interpolate the numbers $b(A_i)$ linearly at consecutive integers to define $a(x)$, and do the same with $b(B_j)$ to define $b(y)$. Let $V(x,y)$ be the continuous, cellwise bilinear interpolation of $X(A_i,B_j)$. On the interior of each cell Lemma~\ref{lem:layer} gives
+\[
+               -V_x\ge b(y),\qquad -V_y\ge a(x)
+\]
+by interpolating the corresponding decreases along its opposite edges.
+Write $T=\tau(A)>0$ and $t=\tau(B)>0$. The residual quantities
+\[
+ T(x)=T-2\int_0^x a(u)\,du,\qquad t(y)=t-2\int_0^y b(v)\,dv
+\]
+equal the actual triangle counts at integer arguments, by the identity for $\tau(P)-\tau(P')$.
+
+\begin{proposition}\label{prop:transport}
+It is sufficient to prove the following two assertions for every finite noncollinear $H$ supported on its boundary, writing $s=\tau(H)=|H|-2$.
+\begin{enumerate}
+\item For every finite planar $S$, $X(H,S)\ge\sqrt{s\tau(S)}$.
+\item If $S'=S^\circ$ is nonempty and $i=|S'|$, put $X=X(H,S)$, $W=X(H,S')$, $t_0=\tau(S)$ and $t_1=\tau(S')$. For $0\le f\le1$, $u=1-f$,
+\begin{equation}\label{eq:edge}
+ uX+fW\ \ge\ \sqrt{s\,[u^2t_0+2uf(2i-2)+f^2t_1]} .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Follow the increasing path defined by $T(x)/T=t(y)/t$, beginning at $(0,0)$, stopping as soon as either coordinate reaches its last layer. If an initial support is already a last layer, assertion~1 applies immediately. Otherwise the profiles are positive in the interior of their intervals; only a last singleton may have zero perimeter. The normalized cumulative integrals therefore have continuous inverses. On each open piece of the path between grid lines,
+\[
+  y'=\frac{t\,a(x)}{T\,b(y)},\qquad
+ -\frac{dV}{dx}\ge b(y)+a(x)y'\ge2\sqrt{t/T}\,a(x).
+\]
+The last inequality is arithmetic--geometric mean. There are finitely many pieces. Integrating and using continuity at their endpoints gives
+\[
+ V(0,0)\ge V(x,y)+\sqrt{Tt}\big(1-T(x)/T\big)
+\]
+also at the stopping point. If a zero perimeter occurs there, take the limit from the open interval.
+
+Write $\rho=T(x)/T=t(y)/t$ at the stop. If $\rho=0$, both coordinates have reached their terminal zero-count cores and their mixed gain is nonnegative. If $\rho>0$, one terminal support is planar; call it $H$ and interchange the two inputs if needed. The other coordinate is either an integer, where assertion~1 applies, or lies a fraction $f$ of the way from $S$ to $S'$. On this edge $V=uX+fW$. Direct integration of the linear boundary profile gives
+\[
+ t(y)=t_0-2b(S)f-(b(S')-b(S))f^2
+     =u^2t_0+2uf(2i-2)+f^2t_1.
+\]
+Here $t_0-b(S)=2i-2$ even if the successor is collinear. Assertion~2 gives $V(x,y)\ge\sqrt{T(x)t(y)}=\rho\sqrt{Tt}$. Adding the integrated bound proves the theorem.
+\end{proof}
+
+The subsequent endpoint and segment bounds give nonnegative mixed gains at both ends of each terminal edge. At a planar endpoint this follows from the corresponding outer endpoint bound, and for a degenerate successor it follows from the segment estimate below. In particular we may prove \eqref{eq:edge} by squaring. If $X^2\ge s t_0$, $W^2\ge s t_1$ and $XW\ge s(2i-2)$, coefficientwise comparison suffices. When the last comparison is short, the inequality still follows from
+\[
+ (X^2-st_0)(W^2-st_1)\ge\big(s(2i-2)-XW\big)^2
+\]
+by arithmetic--geometric mean.
+
+\section{Comparison at a terminal supported on two lines}
+\label{sec:thin-terminal}
+For this section $H$ is a noncollinear finite set on the boundary of its
+convex hull, $s=|H|-2=\tau(H)$, and $S$ is a noncollinear finite set
+whose strict interior support $S'$ is nonempty. Set
+\[
+ N=|S|,\quad i=|S'|,\quad T=\tau(S),\quad T'=\tau(S'),
+\]
+and write
+\[
+ X=X(H,S),\qquad W=X(H,S').
+\]
+Thus $T=2i-2+b(S)$, where $b(S)$ counts its occupied boundary. The
+one-layer inequality gives $X\ge W+s+2$. The claim to be verified
+at this terminal is that for $u,f\ge0$, $u+f=1$,
+\begin{equation}\label{eq:thin-terminal-target}
+  (uX+fW)^2\ge s\big(u^2T+2uf(2i-2)+f^2T'\big).
+\end{equation}
+
+\subsection{Row paths}
+Fix a direction for horizontal lines. For a planar set $P$ on $d+1$
+occupied horizontal lines numbered $0$ through $d$, write
+$a_j=|P_j|-1$. At each intermediate line let $e_j$ count the endpoints
+of its closed hull slice missing from $P_j$. Put $e_0=e_d=0$. Counting
+strict interior sites gives
+\begin{equation}\label{eq:thin-row-tri}
+ \tau(P)=a_0+a_d+\sum_{0<j<d}(2a_j+e_j).
+\end{equation}
+For a second planar set $L$ with $h+1$ occupied lines, let $c_k$ be its
+row cardinalities minus one. Suppose every intermediate row of $L$
+contains both endpoints of its hull slice. For any monotone path from
+$(0,0)$ to $(d,h)$ in the rectangle of row indices, moving one index by
+one at each step, we have
+\begin{equation}\label{eq:thin-path}
+ X(L,P)\ \ge \sum_{k\text{-steps at }j}(a_j+e_j/2)
+       +\sum_{j\text{-steps at }k} c_k .
+\end{equation}
+Indeed, the path selects rows at strictly increasing physical heights
+in $L+P$. At its vertex $(j,k)$, ordered addition on a line supplies
+at least $a_j+c_k+1$ sites. At an intermediate sum height,
+each missing endpoint of $P_j$ places the corresponding endpoint of
+$P_j+L_k$ strictly inside the corresponding end of the sum hull slice.
+Either that side of the output row is missing, or the output supplies
+an extra point beyond $P_j+L_k$. In either event the corresponding
+contribution in \eqref{eq:thin-row-tri} is at least one. Extra sites
+at the two ends are distinct. The intermediate output row therefore
+pays at least $2(a_j+c_k)+e_j$. The two extreme output rows pay their
+ordinary widths. Unvisited rows contribute nonnegatively. Add the
+averages of $a_j+c_k$ at consecutive vertices of the path. The terms
+from sweeping each separate width profile account for its two extreme
+half-widths and all its intermediate widths. The repeated width
+terms are exactly the two sums on the right of \eqref{eq:thin-path}
+without the marks. Each intermediate $j$ occurs once plus the number of
+$k$-steps taken there. Cancelling the input triangle counts gives
+\eqref{eq:thin-path}.
+
+Suppose now that $L=H$ has exactly two rows, of widths $p,q$ from
+bottom to top, and write $w=(p+q)/2=s/2$. Switching to the upper row
+at row $j$ of $P$ gives
+\begin{equation}\label{eq:thin-switch}
+ X(H,P)\ge a_j+e_j/2+jp+(d-j)q.
+\end{equation}
+Give each interior switch index weight $1/d$ and each extreme index
+weight $1/(2d)$. These weights sum to one, their mean is $d/2$, and
+the weighted mean of $a_j+e_j/2$ equals $\tau(P)/(2d)$. Consequently,
+with $v=X(H,P)$,
+\begin{equation}\label{eq:thin-directional}
+ \tau(P)\le2d(v-wd),\qquad
+ v^2-s\tau(P)\ge(v-2wd)^2 .
+\end{equation}
+Using the two extreme switches separately bounds the sum of the
+extreme widths by $2v-2wd$. Since each intermediate row has at most
+two occupied boundary points,
+\begin{equation}\label{eq:thin-perimeter}
+ b(P)\le2v-2wd+2d .
+\end{equation}
+
+\subsection{A planar inner layer}
+Suppose $S'$ is planar. Let $r+1$ and $n+1$ be the numbers of
+occupied lines of $S$ and $S'$ in the two-row direction of $H$.
+Then $r\ge n+2$. First let $|H|\ge4$, so $w\ge1$. Set
+\[
+ m=i/(n+1)-1,\quad R=n+2,\quad U=X-wR,\quad V=W-wn.
+\]
+Uniform averaging over the $n+1$ indices in \eqref{eq:thin-switch},
+now including the two extremes with full weight, gives $V\ge m$.
+The one-layer inequality gives $U\ge V+2$. We claim
+\[
+   T\le2RU,\qquad T'\le2nV,\qquad 2i-2\le RV+nU .
+\]
+The second is \eqref{eq:thin-directional} and the third follows from
+$RV+nU\ge(n+2)m+n(m+2)=2i-2$. For the first use
+$T=2i-2+b(S)\le2i-2+2X-2wr+2r$ by \eqref{eq:thin-perimeter}.
+The difference between $2RU$ and this upper bound, divided by two, is
+\[
+ (n+1)[X-(m+wR+2)]+(w-1)(r-R)\ge0 .
+\]
+Thus the area polynomial in \eqref{eq:thin-terminal-target} is bounded
+by $2(uR+fn)(uU+fV)$ before multiplication by $s$. The gain $uX+fW$
+equals $w(uR+fn)+(uU+fV)$. The square of the difference of these last
+two summands proves \eqref{eq:thin-terminal-target}.
+
+\subsection{The triangle and its doubled lattice support}
+This argument covers both a triangle $H=\{0,a,b\}$ and
+$H=\{0,a,b\}+\{0,a,b\}$ for linearly independent real vectors
+$a,b$, up to translation. Write $d=1$ or $2$ respectively.
+Choose the base parallel to $a$ at the bottom. The successive row
+widths of $H$ are $d,d-1,\ldots,0$, all intermediate endpoints
+are occupied, and $s=d^2$, $s+2=3d$. For a planar set $P$ on
+$n+1$ rows in this direction, take every $H$-step at row $j$ of $P$.
+By \eqref{eq:thin-path}, putting $v=X(H,P)$, we have
+\[
+                  v/d\ge j+|P_j|-1+e_j/2.
+\]
+Half-weighting the extreme indices as above yields
+$v/d\ge n/2+\tau(P)/(2n)$, whence $v^2\ge s\tau(P)$.
+The extreme index gives $n\le v/d$. Summing the upper bounds
+$|P_j|\le v/d+1-j$ gives
+\[
+ 2|P|\le(n+1)(2v/d+2-n)\le(v/d+1)(v/d+2),
+\]
+since the last difference is $(v/d-n)(v/d-n+1)$. Apply this to
+$P=S'$. From $X\ge W+3d$, we obtain
+\[
+       XW\ge W(W+3d)\ge d^2(2i-2).
+\]
+Together with the two endpoint square bounds, this proves
+\eqref{eq:thin-terminal-target} for both configurations.
+
+\subsection{A point or segment as inner layer}
+For any terminal $H$ and point $S'$, $W=T'=2i-2=0$, so the
+outer endpoint inequality $X^2\ge sT$ suffices.
+If $S'$ is collinear with $i\ge2$, slice $H$ parallel to its line.
+Each of the $k+1$ occupied rows gains at least $i-1$ sites,
+where $k\ge1$. The hull slice in every row extends by the segment's
+two endpoints, and a side is occupied after addition exactly when it
+was occupied before. Formula \eqref{eq:thin-row-tri} gives
+$W\ge k(i-1)$, since $T'=0$. If $k\ge2$, then
+$XW\ge(s+2)W\ge s(2i-2)$, and the outer endpoint inequality again
+suffices. This last implication applies to arbitrary hollow terminal
+sets $H$ for which the planar outer endpoint has been established.
+
+If $k=1$, then $H$ lies on two parallel lines. In their direction
+$S$ has $r+1$ occupied lines with $r\ge2$, since its strict interior
+is occupied. By \eqref{eq:thin-directional},
+\[
+ uX+fW\ge ur s/2+\big[uT/(2r)+f(i-1)\big].
+\]
+The two terms are nonnegative, and four times their product is at
+least $s[u^2T+2uf(2i-2)]$. This proves
+\eqref{eq:thin-terminal-target} and completes the degenerate cases.
+
+\section{Cardinality growth from two hyperplane sections}
+\label{sec:sectionalgrowth}
+
+The following form of the uniform-position argument keeps track of the
+dimension before restriction to a hyperplane. All varieties and vector
+spaces in this section are over $\mathbb C$.
+
+\begin{lemma}\label{lem:sectionproduct}
+Let $C\subset\mathbb P^n$ be an integral nondegenerate curve of degree
+$D$, where $n\ge2$. Divide its coordinate linear forms by one nonzero
+linear form and denote their span in $\mathbb C(C)$ by $V$.
+If $U\subset\mathbb C(C)$ has finite dimension $u\ge1$, then
+\[
+ \dim(VU)-u\ \ge\ \min\{D,n-1+\min(u,n)\},
+\]
+where $VU$ is the linear span of the products.
+\end{lemma}
+\begin{proof}
+Put $r=\min(u,n)$ and take $r$ independent functions in $U$.
+On a dense smooth open subset of $C$ all members of $U$ are regular
+and the fixed denominator is nonzero. A general hyperplane meets $C$
+there in $D$ distinct points $Z$. They span the cutting hyperplane:
+on the projective normalization, any other linear form vanishing on
+$Z$ divided by the cutting form has no pole, so the ratio is constant.
+Nondegeneracy then gives proportionality of the two ambient forms.
+Thus $D\ge n$. For $n\ge3$ the uniform position theorem~\cite[Ch.~III, \S2]{ACGH} implies that
+every $n$ points of $Z$ are linearly independent in projective
+coordinates. For $n=2$ this just says that the points on the cutting
+line are distinct. The restricted product estimate for two linear
+systems is Schlesinger~\cite{Schlesinger}, Theorem~3.3.2 and Corollary~3.3.3,
+for $n\ge3$. We give the remaining incidence and interpolation
+arguments to include arbitrary rational subspaces and $n=2$.
+
+The ordered $r$-tuples of distinct points at which the chosen functions
+have dependent evaluations form a locus of dimension at most $r-1$:
+the evaluation vectors on the open curve span the dual, since otherwise
+a nonzero rational function in their span would vanish identically.
+Through any projectively independent $r$-tuple the space of hyperplanes
+has dimension $n-r$. Hence the hyperplanes through a bad projectively
+independent tuple belong to a locus whose closure has dimension at most
+$n-1$. A general hyperplane avoids it; all its $r$-tuples are
+projectively independent by the preceding paragraph. Thus restricting
+$V$ to $Z$ gives independence on every $n$ columns and the chosen
+functions give independence on every $r$ columns.
+
+Order $k=\min(D,n+r-1)$ of the points. At the $h$th point divide the
+$h-1$ earlier points into two groups of sizes at most $n-1$ and $r-1$.
+Choose a member of $V$ and a combination of the chosen functions,
+respectively, each zero on its group and nonzero at point $h$.
+Their products have triangular evaluations and give $k$ independent
+restrictions. The cutting form, divided by the fixed denominator,
+multiplies $U$ injectively into the kernel of restriction. This adds
+$u$ dimensions.
+\end{proof}
+
+For a noncollinear finite support $H$ translate a member to the origin.
+Let $L=\langle H-H\rangle_{\mathbb Z}$ and let $m=|H|$.
+If $L$ has rank two we use its actual lattice area. In rank at least
+three we may use an arbitrarily large area lower bound in the following
+lemma. This concerns cardinalities only.
+
+\begin{lemma}\label{lem:sectionbudget}
+Suppose $m\ge4$. In rank two put $D=2\operatorname{area}_L(\operatorname{conv} H)$;
+in higher rank let $D$ be any positive integer.
+For each nonempty finite planar $K$, put $g=|H+K|-|K|$. There are
+finite sequences of nonnegative integer masses $u_h$ and charges $d_h$,
+beginning at $h=0$, such that
+\begin{align*}
+ \sum_hu_h&=|K|, & \sum_hd_h&=g,\\
+ d_h&\ge\min\{D,m-3+\min(u_h,m-2)\} &&(u_h>0),\\
+ \sum_{k>h}d_k&\ge u_h. &&
+\end{align*}
+\end{lemma}
+\begin{proof}
+Move each occupied coset of $L$ in $K$ into $L$ by a separate translation,
+with the resulting finite $H$-sumsets pairwise disjoint. For example,
+after moving the cosets to $L$, translate successively by sufficiently
+large multiples of one nonzero group element. This preserves both
+cardinalities. In rank two the identification with $\mathbb Z^2$ is
+induced by an invertible real-linear map, since $H$ is noncollinear.
+For rank $d\ge3$, choose a primitive integral linear form $g_1$
+injective on the union of $H,K,H+K$ in $\mathbb Z^d$ by avoiding
+finitely many hyperplanes, then extend it to a dual lattice basis.
+The map $(g_1,g_2+Tg_3)$ is surjective onto $\mathbb Z^2$ and remains
+injective on these finite sets for every integer $T$. As $H$ spans
+$\mathbb Q^d$ and contains zero, two of its vectors have nonzero
+determinant under $(g_1,g_3)$. Their triangle with the origin has
+normalized area tending to infinity under the displayed maps.
+The projected support still generates $\mathbb Z^2$. Choose $T$ so
+that its normalized area $D_0$ is at least $D$. In rank two use $D_0=D$.
+
+Let $R=\mathbb C[x^{\pm1},y^{\pm1}]$, let $V_H$ be the monomial
+span of $H$ in the chosen model, and let $p$ be a general element of
+$V_H$. The projective Zariski closure $Y\subset\mathbb P^{m-1}$ of the
+monomial image of the two-dimensional torus is an integral surface. The monomial map identifies the torus with its image inside
+the dense coordinate torus, because the characters indexed by $H$
+generate the entire lattice. Its degree is $D_0$ by the toric degree
+formula \cite[Theorem~4.16]{Sturmfels}, which uses the lattice generated by the support and
+does not require normality or saturation. By Bertini the general
+hyperplane section has irreducible support and is smooth on the torus;
+the hyperplane contains no boundary component. The closure of its torus
+curve has degree $D_0$: it is the only one-dimensional component and
+has generic multiplicity one. The Laurent hypersurface $(p)$ is prime.
+Indeed on the torus it is irreducible and reduced, or equivalently its
+unique nonunit irreducible factor has multiplicity one there.
+
+This curve is nondegenerate inside the cutting $\mathbb P^{m-2}$.
+For if $pq$ lies in $V_H$ and is nonzero, additivity of Newton polytopes
+gives $P+\operatorname{Newt}(q)\subseteq P$, $P=\operatorname{conv}H$;
+boundedness forces $q$ to be constant. Thus the restricted coordinate
+space $\overline V_H\subset\operatorname{Frac}(R/(p))$ has dimension
+$m-1$. In the torus chart these coordinates are precisely the monomials,
+trivialized by the coordinate at $0\in H$.
+
+Let $M$ be the monomial span of $K$ and $Q=V_H M$. For $h\ge0$ take
+the residue spaces of $p^{-h}(M\cap p^hR)$ and $p^{-h}(Q\cap p^hR)$
+in $R/(p)$ and denote their dimensions by $u_h,z_h$. These filtrations
+stop: in any direction of positive width for $P$, the width of a nonzero
+multiple of $p^h$ is at least $h$ times that width, whereas all
+polynomials in $Q$ have uniformly bounded width. The graded dimensions
+telescope, giving $\sum u_h=|K|$, $\sum z_h=|H+K|$. As $1,p\in V_H$,
+we have $z_h\ge u_h$ and $z_{h+1}\ge u_h$. Put $d_h=z_h-u_h$.
+Then, counting zero input layers as well,
+\[
+  \sum_{k>h}d_k\ \ge\ \sum_{k>h}(u_{k-1}-u_k)=u_h .
+\]
+The output residue space at $h$ contains $\overline V_H$ times the
+input residue space at $h$. Lemma~\ref{lem:sectionproduct} with
+$n=m-2$ and actual degree $D_0$ gives the asserted charge.
+\end{proof}
+
+\section{Boundary layers with at least ten sites}
+\label{sec:largeterminal}
+
+Here $H$ is noncollinear with all $a=s+2$ sites on its boundary
+and $s\ge8$. Assume its difference rank is at least three, or is two
+and the hull has an interior lattice point in its own affine lattice.
+In rank two let $b$ and $J$ count all boundary and interior lattice
+points. Scott's theorem~\cite{Scott} gives either $(b,J)=(9,1)$ or
+$b\le2J+6$. As $b\ge a\ge10$, Pick's theorem gives
+$2\operatorname{area}_L=b+2J-2\ge2b-8\ge2s-4$.
+In higher rank Lemma~\ref{lem:sectionbudget} permits $D=2s-4$ directly.
+
+\begin{lemma}\label{lem:largebudget}
+For such $H$, every nonempty finite planar test set $K$ of cardinality
+$q$ (with any affine dimension) has gain
+\[
+ g=|H+K|-q\ \ge\ s/2+2\sqrt{(s-2)q}.
+\]
+\end{lemma}
+\begin{proof}
+Set $c(u)=\min(2s-4,s-1+u)$ for positive $u$. By
+Lemma~\ref{lem:sectionbudget} every occupied mass $u$ pays at least
+$c(u)$ and has at least $u$ total budget after it. For any tail of
+budget $g$ and positive mass, prove its mass at most
+$L(g)=(g-s/2)^2/(4(s-2))$. Every such budget is at least $s+1$,
+where $L$ is increasing.
+
+For a single occupied mass $u$ the budget is at least $c(u)+u$.
+For the unsaturated value $c(u)=s-1+u$,
+\[
+ L(s-1+2u)-u=(2u-(s/2-1))^2/(4(s-2)).
+\]
+On the saturated branch $D=2s-4$ put $v=D-s/2\ge s-2$; then
+$(u+v)^2\ge4uv\ge4u(s-2)$. With another occupied mass following,
+let $t$ be the entire budget after $u$. Thus $t\ge\max(u,s+1)$.
+By induction the tail mass is at most $L(t)$, and
+$L(t+c)-L(t)=c(2t+c-s)/(4(s-2))$. For $c=D$ this equals
+$t+(s-4)/2\ge u$. Otherwise $u\le s-3$, $c\ge2u$, and
+$2t+c-s\ge2s$. This covers $u$ and completes the induction.
+\end{proof}
+
+\begin{lemma}\label{lem:outerend}
+Under the hypotheses of this section, every noncollinear finite $K$
+satisfies $X(H,K)\ge\sqrt{s\tau(K)}$.
+\end{lemma}
+\begin{proof}
+Write $q=|K|$ and let $k$ count its occupied strict interior points.
+When $k=0$, the all-boundary theorem of B\"or\"oczky and Hoffman
+(2015), or Theorem~8 of B\"or\"oczky et al.\ (2020), applies.
+Suppose $k>0$. All sums of an interior site of $K$ and a site of $H$
+are strict interior sites of $H+K$. Applying Lemma~\ref{lem:largebudget}
+to $K$ and to its $k$ interior sites gives
+\[
+  2X(H,K)\ge2\sqrt{s-2}(\sqrt q+\sqrt k).
+\]
+This implies the required estimate if $(s-2)\sqrt{qk}\ge q+k-s$.
+For $q\le(s-1)^2$, the concave quadratic
+$y\mapsto(s-2)\sqrt q\,y-q-y^2+s$ on $[1,\sqrt q]$ has endpoint
+values $(\sqrt q+1)(s-1-\sqrt q)$ and $(s-4)q+s$, both nonnegative.
+For $q\le25k$, $(q+k)/\sqrt{qk}\le6\le s-2$.
+
+Otherwise $q>(s-1)^2\ge6s$ and $q>25k$. The boundary support
+$K_0$ has $q-k\ge4$ points. Equation~(21) in the proof of Theorem~8
+of B\"or\"oczky et al.\ gives a mixed subdivision for $(H,K_0)$
+with at least $(\tau(H)+\tau(K_0))/2$ mixed parallelograms. Refining
+it gives $\tau(H+K_0)\ge2(\tau(H)+\tau(K_0))$. Since $K_0$ and $K$
+have the same hull, adding the omitted sites cannot decrease
+$\tau(H+K_0)$. Hence
+\[
+  2X(H,K)\ge s+q-3k-2>22q/25>
+     2\sqrt{26/150}\,q>2\sqrt{s(q+k-2)} .
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:largeterminal}
+Let $S$ be planar with $N$ sites and let its occupied strict interior
+$S'$ be planar with $i$ sites and $j$ occupied strictly interior sites.
+Write $X=X(H,S)$ and $W=X(H,S')$. Under the hypotheses of this
+section, for every $0\le f\le1$,
+\[
+ ((1-f)X+fW)^2\ge s\bigl((1-f)^2(N+i-2)+2f(1-f)(2i-2)+f^2(i+j-2)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:outerend} gives $X^2\ge s(N+i-2)$ and $W^2\ge s(i+j-2)$
+with $X,W\ge0$. Thus $XW\ge2s(i-1)$ suffices. If the product falls
+short, the arithmetic--geometric mean inequality still gives the
+claim provided
+\[
+  (2s(i-1)-XW)^2\le (X^2-s(N+i-2))(W^2-s(i+j-2)).
+\]
+The one-layer boundary gain gives $X\ge a+W$. Explicitly, $H+S'$
+is strictly interior to $H+S$, so the difference of their triangle
+counts is at least the sum of their occupied boundary counts.
+That sum is at least $2a+b(S')+b(S)$, whereas
+$\tau(S)-\tau(S')=b(S)+b(S')$. When $i-j\ge4$, the mixed-subdivision
+bound (21) used in Lemma~\ref{lem:outerend}, applied to $H$ and the
+boundary support of $S'$, yields $2W\ge s+i-3j-2$.
+
+Let $G(q)$ be the minimum total integer budget for a history of positive
+masses summing to $q$, with each mass $u$ paying at least $c(u)$ and
+the total budget strictly after it at least $u$. Extra unoccupied
+charges are allowed, and $G(0)=0$. Applying the bound separately to a
+set and its occupied strict interior gives
+\[
+ 2X\ge G(N)+G(i)-s,\qquad
+ 2W\ge G(i)+G(j)-s\quad(j>0).
+\]
+The proof of Lemma~\ref{lem:largebudget} uses only these history rules.
+In particular $X\ge2\sqrt{(s-2)i}$, and if $j>0$ then
+$W\ge\sqrt{s-2}(\sqrt i+\sqrt j)$.
+
+For $3\le i\le s+2$, $XW\ge W^2+(s+2)W$ suffices because
+$(s+2)\sqrt{s(i-2)}\ge si$.
+Indeed $(s+2)^2(i-2)-si^2=-(i-s-2)(si-2(s+2))\ge0$.
+For $j\ge4i/(s-2)^2$ the two square-root growth bounds give
+$XW\ge2(s-2)i(1+\sqrt{j/i})\ge2si$.
+We may thus assume $i>s+2$ and $j<4i/(s-2)^2\le i/9$; here
+$i-j\ge4$, as required for (21).
+
+Set $v=i/s$, $\beta=1-12/(s-2)^2$, $\gamma=\sqrt{1-2/s}$.
+Combining the bound for $X$ with $2W\ge s+i-2-12i/(s-2)^2$ gives
+$XW\ge2si$ whenever
+\[
+  \gamma\bigl((1-2/s)/\sqrt v+\beta\sqrt v\bigr)\ge2 .
+\]
+For $v\ge16$ the second term alone is at least
+$\sqrt{3/4}\,(2/3)4>2$. For $s\ge128$ the expression is increasing
+for $v\ge3/2$, as $\beta v\ge1-2/s$ there. At $v=3/2$ use
+$\gamma\ge99/100$, $\beta\ge999/1000$, $1-2/s\ge63/64$; indeed
+$(99/100)^2(63/64+3(999/1000)/2)^2>6$.
+
+For $s\ge128$ and $s+2<i<3s/2$, both $G(i)$ and $G(N)$ are at
+least $3s-3$. To see this for any total mass $q\ge s+1$, one occupied
+layer pays the cap $2s-4$ and has reserve at least $q$ if it is the
+only layer. If there are at least two and one has a charge at least
+$2s-4$, a second charge of at least $s$ and final reserve of at least
+one suffice. If no charge reaches $2s-4$, summing the unsaturated
+charges gives at least $2(s-1)+q$. It follows that $2X\ge5s-6$.
+Using $W\ge\sqrt{s(i-2)}$, the claim follows from
+$(i-1)^2/(i-2)=i+1/(i-2)\le3s/2+1$ and
+$(5s-6)^2\ge16s(3s/2+1)$.
+
+It remains to check $8\le s\le127$, $s+3\le i\le16s$, and
+$0\le j\le i-3$, $j(s-2)^2<4i$. The following integer recurrence
+specifies the entire finite calculation. Let $Q(g)$ be the largest
+mass affordable with budget $g$. At the first positive mass $u$, one
+may take its charge to be $c(u)$, making all remaining budget available
+both as a reserve for $u$ and for paying the later layers. Starting from $Q(0)=0$, this gives
+\[
+ Q(g)=\max\bigl(\{Q(g-1)\}\cup
+ \{u+Q(g-c(u)):u\ge1,\ g-c(u)\ge u\}\bigr).
+\]
+Smaller positive masses on any layer remain affordable with the same
+budget; hence all masses between $0$ and $Q(g)$ occur. Invert this
+array to obtain $G(q)=\min\{g:Q(g)\ge q\}$. In the following,
+$\operatorname{ceilroot}(n)$ is the least nonnegative integer $z$ with $z^2\ge n$.
+\begin{verbatim}
+for s from 8 to 127:
+    compute G up to argument 16*s+5
+    for i from s+3 to 16*s:
+        for j from 0 to min(i-3, floor((4*i-1)/(s-2)^2)):
+            w = max(s+i-2-3*j, ceilroot(4*s*(i+j-2)))
+            if j>0: w = max(w,G(i)+G(j)-s)
+            x = max(G(i+3)+G(i)-s, 2*(s+2)+w)
+            record (s,i,j,x,w) whenever x*w < 8*s*(i-1)
+\end{verbatim}
+Here $w,x$ bound $2W,2X$ from below, using $N\ge i+3$.
+The $141{,}156$ triples record just $(8,13,0,40,19)$.
+For that triple $G(13)=23$, $G(17)=26$, so $N\ge17$ gives
+$2X\ge41$ and $41\cdot19\ge8s(i-1)$. For $N=16$ the shortfall
+in the scaled mixed product is $8s(i-1)-40\cdot19=8$. The two scaled
+diagonal reserves are $40^2-4s(16+13-2)=736$ and
+$19^2-4s(13-2)=9$; their product exceeds $8^2$. The initial
+square-root criterion covers the whole interval.
+\end{proof}
+
+\section{Terminal supports with four through nine sites}
+\label{sec:small-terminal}
+
+Suppose that \(H\) consists of \(s+2\) points on its own boundary, with
+\(2\le s\le7\). We prove the terminal comparison when the normalized
+area of its hull, in the lattice of its own differences, is at least
+the integer \(d\) in the following table. For difference rank greater
+than two we use the finite-set projection in the filtration argument
+and require no area hypothesis.
+\[
+\begin{array}{c|rrrrrr}
+s&2&3&4&5&6&7\\ \hline
+d&3&4&6&7&8&9
+\end{array}
+\]
+In particular, every rank-two hull with at least one interior lattice
+point qualifies: Pick's formula gives area \(b+2J-2\ge s+2\) in
+normalized units, since \(b\ge s+2\) and \(J\ge1\). The five-site
+subset with full hull in the exceptional hollow polygon \(2\Delta\)
+qualifies as well. After a symmetry fixing \(2\Delta\) its omitted
+midpoint is on the hypotenuse, so the two other midpoints and the
+origin generate the unit lattice and the normalized area is four.
+
+\paragraph{A bound for each sumset.}
+For any nonempty finite \(U\) put \(q=|U|\) and \(g=|H+U|-q\).
+The sectional filtration provides positive masses \(u\) summing to \(q\).
+An occupied layer costs at least \(c(u)=\min(d,s-1+u)\), and at least
+\(u\) units of budget follow that charge. Indeed, the curve bound is
+\(\min(D,s-1+\min(u,s))\) in degree \(D\ge d\), and \(d\le2s-1\).
+We claim
+\begin{equation}
+ g\ge s/2+\sqrt{2d(q-1)}.                                      \label{eq:small-growth}
+\end{equation}
+Put \(L(g)=1+(g-s/2)^2/(2d)\). A nonempty history has \(g\ge s+1\),
+and \(L\) increases on this interval. For a single occupied layer with
+\(c=d\), the budget is at least \(u+d\); then
+\((u+d-s/2)^2\ge4u(d-s/2)\ge2du\). On the other branch the budget
+is at least \(s-1+2u\). Since \(d\le s+2\),
+\[
+ (s/2-1+2u)^2-2du\ge4u^2-8u+(s/2-1)^2\ge-4.
+\]
+Thus \(L(g)\ge u\) in both cases. For a nonlast occupied layer the
+remaining budget \(t\) is at least \(\max(u,s+1)\). Its increment
+in \(L\) is \(c(2t+c-s)/(2d)\). If \(c=d\) this is at least \(u\).
+Otherwise \(u\le d-s\le2\), and the increment is at least
+\((s-1+u)(2s+1+u)/(2d)\ge u\), by checking \(u=1,2\) and using
+\(2\le s,\ d\le s+2\). Induction proves \(q\le L(g)\), which gives
+\eqref{eq:small-growth}.
+
+\paragraph{Planar endpoints.}
+Let \(S\) have \(N\) sites and \(i\) occupied strict interior sites.
+Put \(X=X(H,S)\). We first prove \(X\ge\sqrt{s(N+i-2)}\) without using
+terminal interpolation. For \(i=0\) this is the published
+boundary-pair theorem. If \(i>0\) write \(S'\) for the set of those
+interior sites. The inclusion of \(H+S'\) in the strict interior of
+\(H+S\), followed by \eqref{eq:small-growth} for \(S,S'\), gives
+\begin{equation}
+ 2X\ge g(S)+g(S')-s
+ \ge\sqrt{2d}\,(\sqrt{N-1}+\sqrt{i-1}).                         \label{eq:small-x}
+\end{equation}
+Here \(g(U)=|H+U|-|U|\). If \(9(i-1)\ge N-1\), the ratio
+\(r=\sqrt{(i-1)/(N-1)}\) belongs to \([1/3,1]\), so
+\(5(1+r)^2-8(1+r^2)=(3r-1)(3-r)\ge0\). Since \(d\ge5s/4\), this
+proves the endpoint. If \(9(i-1)<N-1\), then \(i<(N+8)/9\).
+When \(N\ge100\), the boundary of \(S\) contains at least four sites,
+as does \(H\). Applying the mixed subdivision estimate (21) from the
+proof of Theorem~8 of B\"or\"oczky--Matolcsi--Ruzsa--Santos--Serra
+to this boundary and \(H\), and then restoring all deleted sites, gives
+\begin{equation}
+           2X\ge s+N-2-3i .                                     \label{eq:small-delete}
+\end{equation}
+In fact, the mixed subdivision has at least half the sum of the two
+triangle counts in parallelograms, each yielding two triangles in
+addition to the pure triangles. Thus the boundary sum has triangle
+count at least \(2(s+N-i-2)\). Restoring sites only increases that
+count. The right side of \eqref{eq:small-delete} exceeds
+\(2N/3+s-14/3\), which is larger than \(6\sqrt N\) for \(N\ge100\):
+\((2/3)\sqrt N-8/(3\sqrt N)\ge32/5\). Also \(4s(N+i-2)<36N\).
+This proves the endpoint throughout this range. The \(581\) remaining
+pairs per column with \(4\le N<100,\ 9(i-1)<N-1,\ 1\le i\le N-3\)
+are verified below.
+
+\paragraph{Interpolation at a planar successor.}
+Suppose \(S'\) is planar with \(j\) occupied strict interiors.
+Write \(W=X(H,S')\), \(t_0=N+i-2,\ t_1=i+j-2\). The endpoint
+argument applies also to \(W\). It suffices that \(XW\ge2s(i-1)\), by
+expanding the squares in the terminal comparison. When \(j\ge1\),
+\eqref{eq:small-x} for \(S\) and \(S'\) yields
+\[
+       XW\ge d(i-1)\bigl(1+\sqrt{(j-1)/(i-1)}\bigr).
+\]
+Therefore we may restrict to
+\(d^2(j-1)<(2s-d)^2(i-1)\), which includes \(j=0\).
+Set \(z=i-1\). In all six columns \((2s-d)^2/d^2\le25/81\);
+hence \(j<1+25z/81\). If \(z\ge10000\), then \(i-j\ge4\), so
+\eqref{eq:small-delete} for \(S'\) gives
+\(2W\ge s+i-2-3j>s-4+2z/27\). In each column
+\(4s/\sqrt{2d}<20/3\), whereas
+\[
+       (s-4)/\sqrt z+2\sqrt z/27
+          \ge -2/100+200/27>20/3.
+\]
+Combining this with \(X\ge\sqrt{2dz}\) proves the product condition.
+
+\paragraph{Exact finite comparisons.}
+Here are the recursions and bounds for the remaining integer checks.
+For budgets \(g\ge0\), define \(Q(0)=0\) and \(Q(g)\) to be the maximum
+of \(Q(g-1)\) and all
+\[
+                 u+Q(g-c(u)),\qquad 1\le u\le g-c(u).
+\]
+This bounds the mass affordable under the filtration rules, by induction
+on \(g\) at the first positive layer, allowing unused budget. On the
+constant-cost branch it suffices to use \(u=g-d\) if
+\(g-d\ge d-s+1\). Let \(G(n)=\min\{g:Q(g)\ge n\}\).
+Each physical gain at mass \(n\) is at least \(G(n)\).
+For the \(581\) endpoint pairs above, start with
+\(x=G(N)+G(i)-s\) and increase \(x\) to
+\(\max(x,s+N-2-3i)\) when \(N-i\ge4\).
+In every pair \(x\ge0,\ x^2\ge4s(N+i-2)\). This completes
+the endpoint proof independently of the interpolation.
+
+For \(3\le i\le10000\), enumerate \(0\le j\le i-3\) satisfying
+\(d^2(j-1)<(2s-d)^2(i-1)\).
+Start \(w=\lceil\sqrt{4st_1}\rceil\); take its maximum with
+\(G(i)+G(j)-s\) when \(j>0\) and with \(s+i-2-3j\) when \(i-j\ge4\).
+Then \(2W\ge w\). The occupied boundary recurrence gives
+\(X\ge s+2+W\). For each \(N=i+3,i+4,\ldots\) set
+\[
+ x=\max\bigl(2(s+2)+w,\ G(N)+G(i)-s,\
+                        \lceil\sqrt{4st_0}\rceil\bigr),
+\]
+also taking its maximum with \(s+N-2-3i\) when \(N-i\ge4\).
+Thus \(2X\ge x\). If \(xw\ge8s(i-1)\), stop the \(N\)-loop:
+its other values have at least as large an \(x\). Otherwise check
+\begin{equation}
+ \bigl(x^2-4st_0\bigr)\bigl(w^2-4st_1\bigr)
+                       \ge \bigl(8s(i-1)-xw\bigr)^2.              \label{eq:small-cop}
+\end{equation}
+The two factors on the left are nonnegative. The arithmetic--geometric
+mean of their contributions with weights \((1-f)^2,f^2\) proves
+the terminal comparison. All loops reach the stopping condition before
+\(N>10005\). The counts of comparisons requiring \eqref{eq:small-cop}
+are as follows; all entries pass in exact integer arithmetic.
+\[
+\begin{array}{c|rrrrrr}
+s&2&3&4&5&6&7\\ \hline
+\text{non-product triples }(i,j,N)&0&2&0&3&42&23013
+\end{array}
+\]
+
+\paragraph{Degenerate successors.}
+If \(S'\) consists of one point, \(t_1=W=i-1=0\) and the endpoint
+suffices. If \(S'\) is collinear with \(i\ge2\), slice \(H\) in the
+direction of its line. Each of the \(R\ge2\) occupied rows gains at
+least \(i-1\) sites upon adding \(S'\). In an intermediate row the left
+and right geometric endpoints extend by the two extremities of the
+segment \(\operatorname{conv}S'\). Each extended endpoint is occupied
+exactly if the corresponding original endpoint was occupied. Therefore
+the row also gains at least \(i-1\) interior sites. It follows that
+\(W\ge(R-1)(i-1)\ge i-1\) and \(t_1=0\). For \(i\ge s-1\), peeling
+gives \(X\ge s+2+W\ge2s\). For \(N+i\ge4s+2\), the planar endpoint
+gives \(X\ge2s\). Both suffice for the product condition. On
+\(2\le i<s-1,\ i+3\le N<4s+2-i\), put \(w=2(i-1)\) and take
+\(x=\max(2(s+2)+w,G(N)+G(i)-s,\lceil\sqrt{4st_0}\rceil)\).
+The same integer test, using the product when available and otherwise
+\eqref{eq:small-cop} with \(t_1=0\), passes every pair. This completes
+the terminal interpolation in the six columns.
+
+\section{Completion of the proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We verify that the two assertions of Proposition~\ref{prop:transport} exhaust all possible stopping configurations. For a planar terminal $H$, translate an occupied site to the origin and let $\Lambda$ be the group generated by all differences of its sites. Its rank is at least two. If it has rank greater than two, the projection in Lemma~\ref{lem:sectionbudget} gives the required degree for every finite cardinality test. If it has rank two, generators of a lattice basis in the real plane are linearly independent, since $H$ is noncollinear. We may therefore take its actual convex hull in those lattice coordinates.
+
+A terminal on three sites is a triangle. Section~\ref{sec:thin-terminal} proves the required comparisons in that case. In higher cardinalities the estimates in Sections~\ref{sec:largeterminal} and~\ref{sec:small-terminal} cover rank greater than two, and also rank two when the hull contains a strict interior \emph{lattice} point. Such a point need not be occupied. For the remaining rank-two polygons the classification of hollow lattice polygons gives lattice width one or, up to affine unimodular equivalence, the doubled unimodular triangle~\cite[Theorem~2.5]{BN}. At width one all sites occupy two parallel lines, covered in Section~\ref{sec:thin-terminal}. In the exceptional triangle, its three vertices are occupied and only its three side midpoints are optional. With zero or one midpoint the support lies on two parallel lines. With two midpoints its normalized area four meets the $s=3$ bound of Section~\ref{sec:small-terminal}. With all three midpoints the support is the six-site doubled triangle of Section~\ref{sec:thin-terminal}. For a nonplanar successor the final paragraph of that section applies once the outer endpoint bound has been proved. This gives both assertions for every terminal, and Proposition~\ref{prop:transport} proves the theorem.
+\end{proof}
+
+\section*{Verification and contributions}
+The geometric reduction, the row comparison, and the curve and lattice arguments above are written proofs. The remaining bounded integer inequalities were checked with two implementations using exact arithmetic. One maximizes the mass affordable at fixed budget. The other minimizes cost at fixed mass and tests the minimum of the quadratic directly. Both are available with the manuscript. Companion Lean files check specified scalar implications used in the proof. The transport and algebraic geometry steps are verified by the written argument. The \href{https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.md}{companion and reproducibility instructions} link the \href{https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.pdf}{joint edition} and the \href{https://github.com/cole-dexter/research/blob/main/papers/arxiv/planar-triangulation-inequality.pdf}{sole-author edition}.
+
+Cole Dexter selected the problem and directed this independent research. GPT 6.2 Astra and parallel Codex agents developed the convex-layer argument, the row and algebraic growth estimates, the terminal case analysis, the verification programs and the manuscript. Separate agent reviews checked the argument and reimplemented the finite comparisons. We acknowledge Gemini 4 Carbon for background work on the broader planar problem.
+
+\begin{thebibliography}{99}
+\bibitem{ACGH} E. Arbarello, M. Cornalba, P. A. Griffiths and J. Harris, \emph{Geometry of Algebraic Curves}, vol.~I, Grundlehren der mathematischen Wissenschaften 267, Springer, 1985, Ch.~III, \S2. \href{https://doi.org/10.1007/978-1-4757-5323-3}{doi:10.1007/978-1-4757-5323-3}.
+\bibitem{BN} V. Batyrev and B. Nill, Multiples of lattice polytopes without interior lattice points, \emph{Mosc. Math. J.} \textbf{7} (2007), 195--207. \href{https://arxiv.org/abs/math/0602336}{arXiv:math/0602336}.
+\bibitem{BH} K. J. B\"or\"oczky and B. Hoffman, A note on triangulations of sumsets, \emph{Involve} \textbf{8} (2015), 75--85. \href{https://arxiv.org/abs/1311.0531}{arXiv:1311.0531}; \href{https://doi.org/10.2140/involve.2015.8.75}{doi:10.2140/involve.2015.8.75}.
+\bibitem{BMRSS} K. J. B\"or\"oczky, M. Matolcsi, I. Z. Ruzsa, F. Santos and O. Serra, Triangulations and a discrete Brunn--Minkowski inequality in the plane, \emph{Discrete Comput. Geom.} \textbf{64} (2020), 396--426. \href{https://arxiv.org/abs/1812.04117}{arXiv:1812.04117}; \href{https://doi.org/10.1007/s00454-019-00131-9}{doi:10.1007/s00454-019-00131-9}.
+\bibitem{Schlesinger} E. E. Schlesinger, \emph{The Spectrum of Projective Curves}, Ph.D. thesis, University of California, Berkeley, 1996, Theorem~3.3.2 and Corollary~3.3.3. \href{https://math.berkeley.edu/publications/spectrum-projective-curves}{University of California, Berkeley thesis record}.
+\bibitem{Scott} P. R. Scott, On convex lattice polygons, \emph{Bull. Austral. Math. Soc.} \textbf{15} (1976), 395--399. \href{https://doi.org/10.1017/S0004972700022826}{doi:10.1017/S0004972700022826}.
+\bibitem{Serra} O. Serra, Triangulations and the Brunn--Minkowski inequality, \emph{Combinatorial and Additive Number Theory (CANT 2021)}, conference abstract, p.~30. \href{https://www.theoryofnumbers.com/cant/CANT2021-abstracts.pdf}{Conference abstracts}.
+\bibitem{Sturmfels} B. Sturmfels, \emph{Gr\"obner Bases and Convex Polytopes}, University Lecture Series 8, American Mathematical Society, 1996, Theorem~4.16.
+\end{thebibliography}
+\end{document}
