@@ -2,7 +2,7 @@
 
 Cole Dexter and GPT 6.2 Astra (Codex). Technical note, November 30, 2026, Pacific time.
 
-Every real counterexample to the planar triangulation conjecture would have a counterpart with real algebraic coordinates and exactly the same three triangulation counts. An integer counterexample also follows under a condition on the shared edge directions. In particular, it follows whenever either summand has rational affine dimension two. This is a reduction of the open conjecture. [Böröczky, Matolcsi, Ruzsa, Santos and Serra, Conjecture 1](https://arxiv.org/abs/1812.04117)
+Every real counterexample to the planar triangulation conjecture would have a counterpart with real algebraic coordinates and exactly the same three triangulation counts. An integer counterexample also follows under a condition on the shared edge directions. In particular, it follows whenever either summand has rational affine dimension two. The subsequent [two-rank theorem](rank-three-pair.md#real-configurations-reduce-to-integer-configurations) proves that every real counterexample meets this criterion. [Böröczky, Matolcsi, Ruzsa, Santos and Serra, Conjecture 1](https://arxiv.org/abs/1812.04117)
 
 For a noncollinear finite set $X\subset\mathbb R^2$, write $b_X$ for the number of its points on the boundary of its convex hull and $\tau(X)=2|X|-b_X-2$ for its triangulation count. The conjecture asks whether $\sqrt{\tau(A+B)}\ge\sqrt{\tau(A)}+\sqrt{\tau(B)}$.
 
@@ -50,7 +50,7 @@ In any additive model, the image of each allowed sum is the same combination of 
 
 The image of a marked site is the mean of the images of the four corners with $(i,j)\in\{0,2\}^2$. If the marked image lies on a supporting line, all four corners must lie on that line. Thus each of the four pairs has parallel images. Write $x',y',u',v'$ for the images. Injectivity keeps $x',y'$ nonzero. If they were parallel, the first two constraints would put all generators on one line, contrary to noncollinearity. Hence $u'=a x'$ and $v'=b y'$ for some real $a,b$. The third parallelism, expressed in the basis $(x',y')$, gives $a=b$. The fourth gives $ab=2$. Rational images would make $a,b$ rational, which is impossible.
 
-The original pair $A=B$ satisfies the conjecture by its equal-hull case. The example shows why preserving all additive incidences and selected boundary labels can force irrationality. Whether every hypothetical counterexample has some integer counterpart remains open. [Böröczky et al., Theorem 2](https://arxiv.org/pdf/1812.04117#page=3)
+The original pair $A=B$ satisfies the conjecture by its equal-hull case. The example shows why preserving all additive incidences and selected boundary labels can force irrationality. The subsequent [two-rank theorem](rank-three-pair.md#real-configurations-reduce-to-integer-configurations) guarantees an integer counterpart to every hypothetical strict failure. The new pair retains the failure and the two summand cardinalities. [Böröczky et al., Theorem 2](https://arxiv.org/pdf/1812.04117#page=3)
 
 ## Saturated polygons and missing sums
 

@@ -1,7 +1,7 @@
 # A finite search for the planar discrete Brunn–Minkowski conjecture
 
-Böröczky, Matolcsi, Ruzsa, Santos and Serra conjecture that finite noncollinear planar sets satisfy
-`√T(A+B) ≥ √T(A) + √T(B)`. Here `A+B` is their Minkowski sum and `T(S)` counts the triangles in a triangulation using every point of `S`. This directory contains three bounded searches over integer coordinates. All 8,421,186 candidate visits satisfied the inequality. The conjecture for arbitrary finite planar sets remains open. [Original paper, *Discrete & Computational Geometry* 64 (2020), 396–426](https://doi.org/10.1007/s00454-019-00131-9) · [Formalized statement](https://github.com/lefttosolve2/open-math-agents/pull/63455)
+Böröczky, Matolcsi, Ruzsa, Santos and Serra conjectured that finite noncollinear planar sets satisfy
+`√T(A+B) ≥ √T(A) + √T(B)`. Here `A+B` is their Minkowski sum and `T(S)` counts the triangles in a triangulation using every point of `S`. This directory contains three bounded searches over integer coordinates. All 8,421,186 candidate visits satisfied the inequality. The repository manuscript gives a proof for arbitrary noncollinear finite planar sets. [Original paper, *Discrete & Computational Geometry* 64 (2020), 396–426](https://doi.org/10.1007/s00454-019-00131-9) · [Proof and verification materials](../../papers/planar-triangulation-inequality.md)
 
 ## Reproduce the search
 

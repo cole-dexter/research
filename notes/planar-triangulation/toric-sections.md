@@ -46,7 +46,7 @@ $$
 $$
 we obtain $4t(n+i-2)\le (x+y-t)^2$ using $x'+y'\ge t$ and $x+y\ge x'+y'$. Finally $x+y=\tau(A+B)-\tau(A)$, proving $\sqrt{\tau(A+B)}\ge\sqrt{\tau(A)}+\sqrt{\tau(B)}$.
 
-For $t\ge9$ the scalar proof gives $n\le F_t(g)+\max(0,t/8-1)$; the sharpened form with zero error needs further argument if $F_t(x)<0$ in the last remainder. The [all-cardinalities argument](toric-all-cardinalities.md) supplies the remaining cardinality estimate. The [boundary-companion argument](one-interior.md) completes the triangulation consequence for one occupied interior point and any summand size. The general multi-interior triangulation problem remains open.
+For $t\ge9$ the scalar proof gives $n\le F_t(g)+\max(0,t/8-1)$; the sharpened form with zero error needs further argument if $F_t(x)<0$ in the last remainder. The [all-cardinalities argument](toric-all-cardinalities.md) supplies the remaining cardinality estimate. The [boundary-companion argument](one-interior.md) completes the triangulation consequence for one occupied interior point and any summand size. The [complete planar proof](../../papers/planar-triangulation-inequality.md) treats arbitrary finite noncollinear summands.
 
 **Uniform error beyond the exact range.** Set $E_t=\max(0,t/8-1)$. For all $t\ge3$, the same argument gives $n\le F_t(x)+E_t$ and $i\le F_t(y)+E_t$ for the growth parameters in the triangulation consequence. This includes $i=0$ since $F_t+E_t\ge0$ everywhere. As before $n\le i+y$, so $n\le F_t(x')+E_t$ even when $x'=y+t$, and $i\le F_t(y')+E_t$ even when $y'=x'$. Consequently
 $$

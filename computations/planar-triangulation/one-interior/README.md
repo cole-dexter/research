@@ -4,7 +4,7 @@ Let $B$ and $S$ be nonempty subsets of the integer board $\{0,1,2,3\}^2$. The te
 
 $$g^2-tg+2t-2tn.$$
 
-Every slack in this domain is nonnegative. The unrestricted inequality remains a conjecture.
+Every slack in this finite test is nonnegative. A subsequent growth estimate proves the bound for arbitrary finite nonempty companions, using $n\le 1+g(g-t)/(2t)$. [All-cardinalities theorem](../../../notes/planar-triangulation/toric-all-cardinalities.md)
 
 ## Replay
 
