@@ -8,7 +8,7 @@ This index gives the original questions, mathematical results, and verification 
 
 ### The planar triangulation inequality · Matolcsi and Ruzsa
 
-Cole Dexter and GPT 6.2 Astra give a written proof that the square root of the triangulation count is superadditive under Minkowski addition for arbitrary finite noncollinear planar sets. The proof compares successive occupied convex layers, then bounds the first terminal layer. Two exact integer implementations verify the finite comparisons, and Lean verifies ten scalar lemmas. [Original conjecture](https://arxiv.org/abs/1812.04117) · [Joint PDF](papers/planar-triangulation-inequality.pdf) · [arXiv-format PDF](papers/arxiv/planar-triangulation-inequality.pdf) · [Sources, prior work and replay instructions](papers/planar-triangulation-inequality.md)
+Cole Dexter and GPT 6.2 Astra give a written proof that the square root of the triangulation count is superadditive under Minkowski addition for arbitrary finite noncollinear planar sets. The proof compares successive occupied convex layers, then bounds the first terminal layer. Two exact integer implementations verify the finite comparisons, and Lean verifies ten scalar lemmas. [Original conjecture](https://arxiv.org/abs/1812.04117) · [Joint PDF](papers/planar-triangulation-inequality.pdf) · [arXiv-format PDF](papers/arxiv/planar-triangulation-inequality.pdf) · [Sources, prior work and replay instructions](papers/planar-triangulation-inequality.md) · [Technical archive](notes/planar-triangulation/README.md)
 
 ### Ordered leaf attachment encodings of phylogenetic trees
 
