@@ -1,15 +1,25 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
-\addtolength{\textheight}{\baselineskip}
+\usepackage[letterpaper,hmargin=1in,top=0.85in,bottom=0.95in,
+            includehead,headheight=14pt,headsep=17pt,footskip=24pt]{geometry}
+\usepackage{booktabs}
+\linespread{1.035}
 \usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \setlength{\topskip}{16pt}%
+  \begin{center}\normalfont\Large\bfseries \@title\par\end{center}}
+\makeatother
+\widowpenalty=10000
+\clubpenalty=10000
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\intr}{\operatorname{int}}
-\title[The planar triangulation inequality]{The planar Brunn--Minkowski inequality for triangulation counts}
+\title[The planar triangulation inequality]{The planar Brunn--Minkowski inequality\\for triangulation counts}
 \author{Cole Dexter}
 \author{GPT 6.2 Astra}
 \hypersetup{pdftitle={The planar Brunn-Minkowski inequality for triangulation counts},pdfauthor={Cole Dexter and GPT 6.2 Astra},pdfsubject={Additive combinatorics and discrete geometry}}
@@ -103,8 +113,10 @@ also at the stopping point. If a zero perimeter occurs there, take the limit fro
 
 Write $\rho=T(x)/T=t(y)/t$ at the stop. If $\rho=0$, both coordinates have reached their terminal zero-count cores and their mixed gain is nonnegative. If $\rho>0$, one terminal support is planar; call it $H$ and interchange the two inputs if needed. The other coordinate is either an integer, where assertion~1 applies, or lies a fraction $f$ of the way from $S$ to $S'$. On this edge $V=uX+fW$. Direct integration of the linear boundary profile gives
 \[
- t(y)=t_0-2b(S)f-(b(S')-b(S))f^2
-     =u^2t_0+2uf(2i-2)+f^2t_1.
+ \begin{aligned}
+ t(y)&=t_0-2b(S)f-\bigl(b(S')-b(S)\bigr)f^2\\
+     &=u^2t_0+2uf(2i-2)+f^2t_1.
+ \end{aligned}
 \]
 Here $t_0-b(S)=2i-2$ even if the successor is collinear. Assertion~2 gives $V(x,y)\ge\sqrt{T(x)t(y)}=\rho\sqrt{Tt}$. Adding the integrated bound proves the theorem.
 \end{proof}
@@ -334,11 +346,13 @@ in higher rank let $D$ be any positive integer.
 For each nonempty finite planar $K$, put $g=|H+K|-|K|$. There are
 finite sequences of nonnegative integer masses $u_h$ and charges $d_h$,
 beginning at $h=0$, such that
-\begin{align*}
- \sum_hu_h&=|K|, & \sum_hd_h&=g,\\
- d_h&\ge\min\{D,m-3+\min(u_h,m-2)\} &&(u_h>0),\\
- \sum_{k>h}d_k&\ge u_h. &&
-\end{align*}
+\[
+ \begin{gathered}
+ \sum_h u_h=|K|,\qquad \sum_h d_h=g,\\[2pt]
+ d_h\ge\min\{D,m-3+\min(u_h,m-2)\}\quad (u_h>0),
+ \qquad \sum_{k>h}d_k\ge u_h.
+ \end{gathered}
+\]
 \end{lemma}
 \begin{proof}
 Move each occupied coset of $L$ in $K$ into $L$ by a separate translation,
@@ -468,7 +482,7 @@ have the same hull, adding the omitted sites cannot decrease
 $\tau(H+K_0)$. Hence
 \[
   2X(H,K)\ge s+q-3k-2>22q/25>
-     2\sqrt{26/150}\,q>2\sqrt{s(q+k-2)} .
+     2\sqrt{26/150}\,q>2\sqrt{s(q+k-2)} .\qedhere
 \]
 \end{proof}
 
@@ -555,16 +569,21 @@ Smaller positive masses on any layer remain affordable with the same
 budget; hence all masses between $0$ and $Q(g)$ occur. Invert this
 array to obtain $G(q)=\min\{g:Q(g)\ge q\}$. In the following,
 $\operatorname{ceilroot}(n)$ is the least nonnegative integer $z$ with $z^2\ge n$.
-\begin{verbatim}
-for s from 8 to 127:
-    compute G up to argument 16*s+5
-    for i from s+3 to 16*s:
-        for j from 0 to min(i-3, floor((4*i-1)/(s-2)^2)):
-            w = max(s+i-2-3*j, ceilroot(4*s*(i+j-2)))
-            if j>0: w = max(w,G(i)+G(j)-s)
-            x = max(G(i+3)+G(i)-s, 2*(s+2)+w)
-            record (s,i,j,x,w) whenever x*w < 8*s*(i-1)
-\end{verbatim}
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\begin{tabbing}
+\hspace{1.35em}\=\hspace{1.35em}\=\hspace{1.35em}\=\kill
+\textbf{for} $s=8,\ldots,127$ \textbf{do}\\
+\> Compute $G$ through $16s+5$.\\
+\> \textbf{for} $i=s+3,\ldots,16s$ \textbf{do}\\
+\>\> \textbf{for} $j=0,\ldots,\min\{i-3,\lfloor(4i-1)/(s-2)^2\rfloor\}$ \textbf{do}\\
+\>\>\> $w\gets\max\{s+i-2-3j,\operatorname{ceilroot}(4s(i+j-2))\}$.\\
+\>\>\> \textbf{if} $j>0$ \textbf{then} $w\gets\max\{w,G(i)+G(j)-s\}$.\\
+\>\>\> $x\gets\max\{G(i+3)+G(i)-s,2(s+2)+w\}$.\\
+\>\>\> \textbf{if} $xw<8s(i-1)$ \textbf{then} record $(s,i,j,x,w)$.
+\end{tabbing}
+\end{minipage}
+\end{center}
 Here $w,x$ bound $2W,2X$ from below, using $N\ge i+3$.
 The $141{,}156$ triples record just $(8,13,0,40,19)$.
 For that triple $G(13)=23$, $G(17)=26$, so $N\ge17$ gives
@@ -581,15 +600,23 @@ square-root criterion covers the whole interval.
 Suppose that \(H\) consists of \(s+2\) points on its own boundary, with
 \(2\le s\le7\). We prove the terminal comparison when the normalized
 area of its hull, in the lattice of its own differences, is at least
-the integer \(d\) in the following table. For difference rank greater
+the integer \(d\) in Table~\ref{tab:area}. For difference rank greater
 than two we use the finite-set projection in the filtration argument
 and require no area hypothesis.
-\[
-\begin{array}{c|rrrrrr}
-s&2&3&4&5&6&7\\ \hline
-d&3&4&6&7&8&9
-\end{array}
-\]
+
+\begin{table}[htbp]
+\caption{Normalized area thresholds for terminal supports.}\label{tab:area}
+\centering
+\setlength{\tabcolsep}{0.65em}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Triangle count $s$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Minimum normalized area $d$ & 3 & 4 & 6 & 7 & 8 & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 In particular, every rank-two hull with at least one interior lattice
 point qualifies: Pick's formula gives area \(b+2J-2\ge s+2\) in
 normalized units, since \(b\ge s+2\) and \(J\ge1\). The five-site
@@ -598,7 +625,7 @@ qualifies as well. After a symmetry fixing \(2\Delta\) its omitted
 midpoint is on the hypotenuse, so the two other midpoints and the
 origin generate the unit lattice and the normalized area is four.
 
-\paragraph{A bound for each sumset.}
+\subsection{A bound for each sumset}
 For any nonempty finite \(U\) put \(q=|U|\) and \(g=|H+U|-q\).
 The sectional filtration provides positive masses \(u\) summing to \(q\).
 An occupied layer costs at least \(c(u)=\min(d,s-1+u)\), and at least
@@ -624,7 +651,7 @@ Otherwise \(u\le d-s\le2\), and the increment is at least
 \(2\le s,\ d\le s+2\). Induction proves \(q\le L(g)\), which gives
 \eqref{eq:small-growth}.
 
-\paragraph{Planar endpoints.}
+\subsection{Planar endpoints}
 Let \(S\) have \(N\) sites and \(i\) occupied strict interior sites.
 Put \(X=X(H,S)\). We first prove \(X\ge\sqrt{s(N+i-2)}\) without using
 terminal interpolation. For \(i=0\) this is the published
@@ -657,7 +684,7 @@ This proves the endpoint throughout this range. The \(581\) remaining
 pairs per column with \(4\le N<100,\ 9(i-1)<N-1,\ 1\le i\le N-3\)
 are verified below.
 
-\paragraph{Interpolation at a planar successor.}
+\subsection{Interpolation at a planar successor}
 Suppose \(S'\) is planar with \(j\) occupied strict interiors.
 Write \(W=X(H,S')\), \(t_0=N+i-2,\ t_1=i+j-2\). The endpoint
 argument applies also to \(W\). It suffices that \(XW\ge2s(i-1)\), by
@@ -679,7 +706,7 @@ hence \(j<1+25z/81\). If \(z\ge10000\), then \(i-j\ge4\), so
 \]
 Combining this with \(X\ge\sqrt{2dz}\) proves the product condition.
 
-\paragraph{Exact finite comparisons.}
+\subsection{Exact finite comparisons}
 Here are the recursions and bounds for the remaining integer checks.
 For budgets \(g\ge0\), define \(Q(0)=0\) and \(Q(g)\) to be the maximum
 of \(Q(g-1)\) and all
@@ -718,15 +745,23 @@ The two factors on the left are nonnegative. The arithmetic--geometric
 mean of their contributions with weights \((1-f)^2,f^2\) proves
 the terminal comparison. All loops reach the stopping condition before
 \(N>10005\). The counts of comparisons requiring \eqref{eq:small-cop}
-are as follows; all entries pass in exact integer arithmetic.
-\[
-\begin{array}{c|rrrrrr}
-s&2&3&4&5&6&7\\ \hline
-\text{non-product triples }(i,j,N)&0&2&0&3&42&23013
-\end{array}
-\]
+appear in Table~\ref{tab:checks}. All entries pass in exact integer arithmetic.
 
-\paragraph{Degenerate successors.}
+\begin{table}[htbp]
+\caption{Triples requiring the quadratic comparison in \eqref{eq:small-cop}.}\label{tab:checks}
+\centering
+\setlength{\tabcolsep}{0.65em}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Triangle count $s$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Non-product triples $(i,j,N)$ & 0 & 2 & 0 & 3 & 42 & 23,013\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Degenerate successors}
 If \(S'\) consists of one point, \(t_1=W=i-1=0\) and the endpoint
 suffices. If \(S'\) is collinear with \(i\ge2\), slice \(H\) in the
 direction of its line. Each of the \(R\ge2\) occupied rows gains at
@@ -756,7 +791,8 @@ The geometric reduction, the row comparison, and the curve and lattice arguments
 
 Cole Dexter selected the problem and directed this independent research. GPT 6.2 Astra and parallel Codex agents developed the convex-layer argument, the row and algebraic growth estimates, the terminal case analysis, the verification programs and the manuscript. Separate agent reviews checked the argument and reimplemented the finite comparisons. We acknowledge Gemini 4 Carbon for background work on the broader planar problem.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{9}
+\small\raggedright
 \bibitem{ACGH} E. Arbarello, M. Cornalba, P. A. Griffiths and J. Harris, \emph{Geometry of Algebraic Curves}, vol.~I, Grundlehren der mathematischen Wissenschaften 267, Springer, 1985, Ch.~III, \S2. \href{https://doi.org/10.1007/978-1-4757-5323-3}{doi:10.1007/978-1-4757-5323-3}.
 \bibitem{BN} V. Batyrev and B. Nill, Multiples of lattice polytopes without interior lattice points, \emph{Mosc. Math. J.} \textbf{7} (2007), 195--207. \href{https://arxiv.org/abs/math/0602336}{arXiv:math/0602336}.
 \bibitem{BH} K. J. B\"or\"oczky and B. Hoffman, A note on triangulations of sumsets, \emph{Involve} \textbf{8} (2015), 75--85. \href{https://arxiv.org/abs/1311.0531}{arXiv:1311.0531}; \href{https://doi.org/10.2140/involve.2015.8.75}{doi:10.2140/involve.2015.8.75}.
