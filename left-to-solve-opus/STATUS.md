@@ -234,5 +234,6 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 - 06:53 UTC: FILED mo-106051 as #219933 (fz19 FREE lane; Gaussian coupling shows marginals do not fix the law of the max; statement merged 04:48:19Z; rivals #219591, #141547 and desk receipt 58284 all predate the merge). Checker accepted 13 s.
 - 07:47 UTC: FILED mo-224818 as #220092 (fz18 FRESH lane; Stein pair iff centered, via half-diagonal half-product coupling; statement landed via #157248 at 07:35:47Z; rival #220054 at 07:35:37Z and desk receipts predate it). Checker accepted 13 s.
 - 07:50 UTC: user asked to stop taking new problems. FREE scan and FRESH dispatch stopped; PR safety watchers (rejections, rival receipts, dup-on-main) keep running for the 7 open PRs.
+- 12:02 UTC: MERGED mo-48750 #219373 (ours). 11:54 UTC: maintainers classified oeis-a060305 as known.
 - 06:4x UTC: statement watcher now polls every 20 s (ls-remote, fetch on change). FREE scan of old uncontested mo- ids: 1 solve in 27 triaged; rescan slowed to save search quota.
 - mo-207423: not filed (lane misread merge time; statement #168391 merged 2026-12-06T22:46:03Z, valid rivals exist).
