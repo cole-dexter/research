@@ -238,3 +238,5 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 - 12:22 UTC: MERGED mo-410490 #219470 (ours), despite the queued faddat receipt 58177 from 04:27.
 - 06:4x UTC: statement watcher now polls every 20 s (ls-remote, fetch on change). FREE scan of old uncontested mo- ids: 1 solve in 27 triaged; rescan slowed to save search quota.
 - mo-207423: not filed (lane misread merge time; statement #168391 merged 2026-12-06T22:46:03Z, valid rivals exist).
+
+- 2026-12-07 12:53Z: MERGED mo-254585 (#219883, 12:53:46Z) and mo-106051 (#219933, 12:53:49Z). Grandfathered rivals #138928 and #141547 were still open; ours merged first.
