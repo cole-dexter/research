@@ -229,3 +229,6 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 - New target class: 1873 catalogue problems one open leaf from closing via a merged reduction (closing pays step points at once). Batches H0, H1, H4, H5, H7, H9, H10 (280 leaves): 0 solves; every last leaf is the hard core (step peeling leaves the core last). H2, H3, H6, H8, H11, H12 pending.
 - Fresh statements: bigdegenenergy and kent234535 file proofs 3-35 s after each statement merge (pre-solved). Our 4 filings today came from statements they missed.
 - Dispatch of new batches paused for lanes that return empty; fresh-statement dispatch continues.
+- 06:28 UTC: FILED mo-234567 as #219881 (fz10 lane; Grothendieck topology existence; rivals #219828 and desk receipts predate the 06:10:23Z statement merge). Checker accepted 16 s.
+- 06:28 UTC: FILED mo-254585 as #219883 (fs0 lane; continuity of minimum Sobolev energy in the split point; site kind open; only rival #138928 predates the 2026-12-03 merge). Checker accepted 15 s.
+- mo-207423: not filed (lane misread merge time; statement #168391 merged 2026-12-06T22:46:03Z, valid rivals exist).
