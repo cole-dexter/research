@@ -221,3 +221,11 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 - Merged-statement lane (mlane0-39): 30+ workers found the residue to be genuine open problems; one deep target
   (a206198) in progress. Workers moved to fresh statement-only PRs (spn0-29, 171 statements from 08:40-09:40).
 - Archived 5 finished sessions that would only accept new work from the owner directly.
+
+## 2026-12-07 06:20 UTC: points-mode yield check
+
+- POINTS batches P0-P5 (240 untriaged pool ids): 0 solves. Pool is about 99% open conjectures (8199 of 8280 tagged open).
+- Known-tagged pool (54 ids) sent as K1-K3; pending.
+- New target class: 1873 catalogue problems one open leaf from closing via a merged reduction (closing pays step points at once). Batches H0, H1, H4, H5, H7, H9, H10 (280 leaves): 0 solves; every last leaf is the hard core (step peeling leaves the core last). H2, H3, H6, H8, H11, H12 pending.
+- Fresh statements: bigdegenenergy and kent234535 file proofs 3-35 s after each statement merge (pre-solved). Our 4 filings today came from statements they missed.
+- Dispatch of new batches paused for lanes that return empty; fresh-statement dispatch continues.
