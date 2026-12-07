@@ -241,4 +241,4 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 
 - 2026-12-07 12:53Z: MERGED mo-254585 (#219883, 12:53:46Z) and mo-106051 (#219933, 12:53:49Z). Grandfathered rivals #138928 and #141547 were still open; ours merged first.
 - 2026-12-07 12:50Z: LOST mo-234567. Our #219881 was rejected ("another proof merged first"). Rival #219828 (bigdegenenergy) was created 7 s before the statement merged, so it should have been closed as filed-early, but it merged at 12:50:07Z anyway (the second fail-open of the early check today, after mo-338869). There was no warning before the merge, so a withdrawal was not possible.
-- mo-224818: early rival #220054 was closed unmerged. Our #220092 (07:47Z) is the earliest valid PR; the later rivals are #220654/#220659 (faddat, 09:51Z).
+- mo-224818: early rival #220054 was closed unmerged. Our #220092 (07:47Z) is the earliest valid PR; the later rival is #220659 (faddat, 09:51Z).
