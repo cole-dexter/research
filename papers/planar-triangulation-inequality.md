@@ -1,6 +1,6 @@
 # The planar Brunn–Minkowski inequality for triangulation counts
 
-Cole Dexter and GPT 6.2 Astra. December 3, 2026. [Joint PDF](planar-triangulation-inequality.pdf) · [Standalone LaTeX](planar-triangulation-inequality.tex) · [Sole-author arXiv-format PDF](arxiv/planar-triangulation-inequality.pdf) · [Standalone arXiv-format LaTeX](arxiv/planar-triangulation-inequality.tex)
+Cole Dexter and GPT 6.2 Astra. First released December 3, 2026. Revised December 11, 2026. [Joint PDF](planar-triangulation-inequality.pdf) · [Standalone LaTeX](planar-triangulation-inequality.tex) · [Sole-author arXiv-format PDF](arxiv/planar-triangulation-inequality.pdf) · [Standalone arXiv-format LaTeX](arxiv/planar-triangulation-inequality.tex)
 
 ## The question and result
 
@@ -44,4 +44,19 @@ The 2013 and 2018 preprints prove restricted cases. The arithmetic-mean inequali
 
 Cole Dexter directed the project. GPT 6.2 Astra and Codex agents developed and reviewed the mathematical argument, designed the checks, formalized the indicated scalar statements, and prepared the manuscript. Gemini 4 Carbon contributed background work on the broader planar problem.
 
-The December 5 circulation review records the priority search, the independent checks of the written argument and direct geometric tests on 210,681 pairs. The supporting archive includes technical notes, finite certificates and the associated Lean lemmas. [Circulation review](../notes/planar-triangulation/circulation-review.md) · [Supporting mathematics](../notes/planar-triangulation/README.md)
+The December 5 circulation review of the earlier 15-page edition records the priority search, the independent checks of the written argument and direct geometric tests on 210,681 pairs. The supporting archive includes technical notes, finite certificates and the associated Lean lemmas. [Circulation review](../notes/planar-triangulation/circulation-review.md) · [Supporting mathematics](../notes/planar-triangulation/README.md)
+
+## December 11 revision
+
+Both editions now have 12 pages. The revision distinguishes Conjectures 1 and 5, credits the planar boundary estimate in Böröczky and Hoffman’s Lemma 3, corrects the uniform-position citation to Chapter III §1 of *Geometry of Algebraic Curves* and clarifies the role of the curve argument. It links to a [fixed version of the verification instructions](https://github.com/cole-dexter/research/blob/ce582a555e4427106c742e4d40f1e2f44bfeba76/papers/planar-triangulation-inequality.md). The theorem and the finite comparisons are unchanged.
+
+The independent arithmetic, geometric checks and ten scalar Lean statements were replayed for this revision. The three supplementary tests can be run from the repository root with Python 3 and a C++17 compiler.
+
+~~~sh
+python3 -I checks/planar-triangulation-inequality/dec05_geometry.py
+python3 -I checks/planar-triangulation-inequality/dec05_row_paths.py
+g++ -std=c++17 -O2 checks/planar-triangulation-inequality/dec05_frontiers.cc -o /tmp/dec05_frontiers
+/tmp/dec05_frontiers
+~~~
+
+The geometry programs cover 210,681 pairs and 34,030 row-path cases. The expanded arithmetic run tests 300,330,090 small cases and 354,903 large cases. These additional runs are consistency checks. The ranges needed for the proof are specified in the manuscript.

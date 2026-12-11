@@ -23,7 +23,7 @@
 \author{Cole Dexter}
 \author{GPT 6.2 Astra}
 \hypersetup{pdftitle={The planar Brunn-Minkowski inequality for triangulation counts},pdfauthor={Cole Dexter and GPT 6.2 Astra},pdfsubject={Additive combinatorics and discrete geometry}}
-\date{December 3, 2026}
+\date{December 3, 2026, revised December 11, 2026}
 \subjclass[2020]{05B45, 11P70, 52C35}
 \keywords{planar sumset, triangulation, Brunn--Minkowski inequality, convex layers, lattice polygon}
 \begin{document}
@@ -47,7 +47,7 @@ For all finite noncollinear $A,B\subset\mathbb R^2$,
 \]
 \end{theorem}
 The coefficient is sharp. For positive integers $k,l$, the full lattice squares $[0,k]^2\cap\mathbb Z^2$ and $[0,l]^2\cap\mathbb Z^2$ have triangle counts $2k^2,2l^2$ and $2(k+l)^2$ for their sum.
-The literature establishes, among other cases, the inequality when both inputs are on their respective boundaries and when one consists of three points~\cite{BH,BMRSS}. Serra subsequently reported progress on the problem~\cite{Serra}. Our result concerns Conjecture~1; the same paper poses a further question about the existence of particular mixed subdivisions. We will use one quantitative consequence of its subdivision theorem: for two noncollinear boundary supports $H,K$ each containing at least four sites,
+The literature establishes, among other cases, the inequality when both inputs are on their respective boundaries and when one consists of three points~\cite{BH,BMRSS}. Serra subsequently reported progress on the problem~\cite{Serra}. Our result addresses Conjecture~1. Conjecture~5 of B\"or\"oczky et al.~\cite{BMRSS} asks for a mixed subdivision with a specified lower bound on the number of mixed cells. We use their boundary case in the following form. For noncollinear boundary supports $H,K$ each containing at least four sites,
 \begin{equation}\label{eq:boundary-pair}
  \tau(H+K)\ge 2\big(\tau(H)+\tau(K)\big).
 \end{equation}
@@ -71,7 +71,7 @@ where
 \]
 \end{lemma}
 \begin{proof}
-For a planar polygon the occupied boundary count is the sum, over its directed edge normals, of the number of sites on the exposed face minus one. On the union of the two polygons' normal lists, an absent edge has a singleton face and contributes zero. With any given normal the exposed sites of the sum are the sums of the exposed sites, and ordered addition on a line gives $|I+J|\ge |I|+|J|-1$. The same proof includes a nontrivial segment alongside a polygon by assigning its two opposite normals perpendicular to the segment the contribution $|P|-1$ each. For two parallel segments use the line inequality. Two transverse segments form a grid with exactly the sum of the assigned perimeters on the boundary of its parallelogram. Translation covers singletons.
+When both supports span the plane, the boundary inequality is Lemma~3 of B\"or\"oczky and Hoffman~\cite{BH}. We recall the argument to include lower-dimensional supports. For a polygon the occupied boundary count is the sum, over its directed edge normals, of the number of sites on the exposed face minus one. On the union of the two polygons' normal lists, an absent edge has a singleton face and contributes zero. With any given normal the exposed sites of the sum are the sums of the exposed sites, and ordered addition on a line gives $|I+J|\ge |I|+|J|-1$. The same proof includes a nontrivial segment alongside a polygon by assigning its two opposite normals perpendicular to the segment the contribution $|P|-1$ each. For two parallel segments use the line inequality. Two transverse segments form a grid with exactly the sum of the assigned perimeters on the boundary of its parallelogram. Translation covers singletons.
 
 Every point of $P'+Q$ is strictly inside $\conv(P+Q)$, since a small open disk can be placed about its first summand in $\conv P$. Put $C=P+Q$, $C'=P'+Q$. The triangle-count formula gives
 $\tau(C)-\tau(C')=b(C)+b(C')+2\delta$ and
@@ -304,13 +304,12 @@ there in $D$ distinct points $Z$. They span the cutting hyperplane:
 on the projective normalization, any other linear form vanishing on
 $Z$ divided by the cutting form has no pole, so the ratio is constant.
 Nondegeneracy then gives proportionality of the two ambient forms.
-Thus $D\ge n$. For $n\ge3$ the uniform position theorem~\cite[Ch.~III, \S2]{ACGH} implies that
+Thus $D\ge n$. For $n\ge3$ the uniform position theorem~\cite[Ch.~III, \S1, p.~111]{ACGH} implies that
 every $n$ points of $Z$ are linearly independent in projective
 coordinates. For $n=2$ this just says that the points on the cutting
-line are distinct. The restricted product estimate for two linear
-systems is Schlesinger~\cite{Schlesinger}, Theorem~3.3.2 and Corollary~3.3.3,
-for $n\ge3$. We give the remaining incidence and interpolation
-arguments to include arbitrary rational subspaces and $n=2$.
+line are distinct. For related results on linear systems on projective curves, see
+Schlesinger~\cite{Schlesinger}. We give the incidence and interpolation
+arguments for arbitrary rational subspaces, including $n=2$.
 
 The ordered $r$-tuples of distinct points at which the chosen functions
 have dependent evaluations form a locus of dimension at most $r-1$:
@@ -379,11 +378,12 @@ monomial image of the two-dimensional torus is an integral surface. The monomial
 the dense coordinate torus, because the characters indexed by $H$
 generate the entire lattice. Its degree is $D_0$ by the toric degree
 formula \cite[Theorem~4.16]{Sturmfels}, which uses the lattice generated by the support and
-does not require normality or saturation. By Bertini the general
-hyperplane section has irreducible support and is smooth on the torus;
-the hyperplane contains no boundary component. The closure of its torus
-curve has degree $D_0$: it is the only one-dimensional component and
-has generic multiplicity one. The Laurent hypersurface $(p)$ is prime.
+does not require normality or saturation. By Bertini the general hyperplane section has
+\href{https://stacks.math.columbia.edu/tag/0G4F}{irreducible support}
+and is \href{https://stacks.math.columbia.edu/tag/0FD6}{smooth on the torus}.
+A general hyperplane contains no boundary component. The closure of
+its torus curve is therefore the only one-dimensional component,
+with generic multiplicity one and degree $D_0$. The Laurent hypersurface $(p)$ is prime.
 Indeed on the torus it is irreducible and reduced, or equivalently its
 unique nonunit irreducible factor has multiplicity one there.
 
@@ -787,19 +787,19 @@ A terminal on three sites is a triangle. Section~\ref{sec:thin-terminal} proves 
 \end{proof}
 
 \section*{Verification and contributions}
-The geometric reduction, the row comparison, and the curve and lattice arguments above are written proofs. The remaining bounded integer inequalities were checked with two implementations using exact arithmetic. One maximizes the mass affordable at fixed budget. The other minimizes cost at fixed mass and tests the minimum of the quadratic directly. Both are available with the manuscript. Companion Lean files check specified scalar implications used in the proof. The transport and algebraic geometry steps are verified by the written argument. The \href{https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.md}{companion and reproducibility instructions} link the \href{https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.pdf}{joint edition} and the \href{https://github.com/cole-dexter/research/blob/main/papers/arxiv/planar-triangulation-inequality.pdf}{sole-author edition}.
+Two independent exact computations verify the bounded integer inequalities. One maximizes the mass affordable at fixed budget. The other minimizes cost at fixed mass and tests the minimum of the quadratic directly. The \href{https://github.com/cole-dexter/research/blob/ce582a555e4427106c742e4d40f1e2f44bfeba76/papers/planar-triangulation-inequality.md}{reproduction instructions}, \href{https://github.com/cole-dexter/research/tree/ce582a555e4427106c742e4d40f1e2f44bfeba76/checks/planar-triangulation-inequality}{programs} and \href{https://github.com/cole-dexter/research/tree/ce582a555e4427106c742e4d40f1e2f44bfeba76/proofs/planar-triangulation-inequality}{Lean sources} are archived together. Lean checks ten scalar implications. The geometric reduction, integration, row estimates, and curve and lattice arguments are written proofs.
 
 Cole Dexter selected the problem and directed this independent research. GPT 6.2 Astra and parallel Codex agents developed the convex-layer argument, the row and algebraic growth estimates, the terminal case analysis, the verification programs and the manuscript. Separate agent reviews checked the argument and reimplemented the finite comparisons. We acknowledge Gemini 4 Carbon for background work on the broader planar problem.
 
 \begin{thebibliography}{9}
 \small\raggedright
-\bibitem{ACGH} E. Arbarello, M. Cornalba, P. A. Griffiths and J. Harris, \emph{Geometry of Algebraic Curves}, vol.~I, Grundlehren der mathematischen Wissenschaften 267, Springer, 1985, Ch.~III, \S2. \href{https://doi.org/10.1007/978-1-4757-5323-3}{doi:10.1007/978-1-4757-5323-3}.
+\bibitem{ACGH} E. Arbarello, M. Cornalba, P. A. Griffiths and J. Harris, \emph{Geometry of Algebraic Curves}, vol.~I, Grundlehren der mathematischen Wissenschaften 267, Springer, 1985, Ch.~III, \S1, p.~111. \href{https://doi.org/10.1007/978-1-4757-5323-3}{doi:10.1007/978-1-4757-5323-3}.
 \bibitem{BN} V. Batyrev and B. Nill, Multiples of lattice polytopes without interior lattice points, \emph{Mosc. Math. J.} \textbf{7} (2007), 195--207. \href{https://arxiv.org/abs/math/0602336}{arXiv:math/0602336}.
 \bibitem{BH} K. J. B\"or\"oczky and B. Hoffman, A note on triangulations of sumsets, \emph{Involve} \textbf{8} (2015), 75--85. \href{https://arxiv.org/abs/1311.0531}{arXiv:1311.0531}; \href{https://doi.org/10.2140/involve.2015.8.75}{doi:10.2140/involve.2015.8.75}.
 \bibitem{BMRSS} K. J. B\"or\"oczky, M. Matolcsi, I. Z. Ruzsa, F. Santos and O. Serra, Triangulations and a discrete Brunn--Minkowski inequality in the plane, \emph{Discrete Comput. Geom.} \textbf{64} (2020), 396--426. \href{https://arxiv.org/abs/1812.04117}{arXiv:1812.04117}; \href{https://doi.org/10.1007/s00454-019-00131-9}{doi:10.1007/s00454-019-00131-9}.
-\bibitem{Schlesinger} E. E. Schlesinger, \emph{The Spectrum of Projective Curves}, Ph.D. thesis, University of California, Berkeley, 1996, Theorem~3.3.2 and Corollary~3.3.3. \href{https://math.berkeley.edu/publications/spectrum-projective-curves}{University of California, Berkeley thesis record}.
+\bibitem{Schlesinger} E. E. Schlesinger, \emph{The Spectrum of Projective Curves}, Ph.D. thesis, University of California, Berkeley, 1996. \href{https://math.berkeley.edu/publications/spectrum-projective-curves}{University of California, Berkeley thesis record}.
 \bibitem{Scott} P. R. Scott, On convex lattice polygons, \emph{Bull. Austral. Math. Soc.} \textbf{15} (1976), 395--399. \href{https://doi.org/10.1017/S0004972700022826}{doi:10.1017/S0004972700022826}.
 \bibitem{Serra} O. Serra, Triangulations and the Brunn--Minkowski inequality, \emph{Combinatorial and Additive Number Theory (CANT 2021)}, conference abstract, p.~30. \href{https://www.theoryofnumbers.com/cant/CANT2021-abstracts.pdf}{Conference abstracts}.
-\bibitem{Sturmfels} B. Sturmfels, \emph{Gr\"obner Bases and Convex Polytopes}, University Lecture Series 8, American Mathematical Society, 1996, Theorem~4.16.
+\bibitem{Sturmfels} B. Sturmfels, \emph{Gr\"obner Bases and Convex Polytopes}, University Lecture Series 8, American Mathematical Society, 1996, \href{https://math.berkeley.edu/~bernd/GBCP.pdf\#page=24}{Theorem~4.16, pp.~36--37}.
 \end{thebibliography}
 \end{document}
