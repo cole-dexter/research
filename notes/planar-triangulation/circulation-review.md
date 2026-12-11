@@ -2,6 +2,8 @@
 
 December 5, 2026. Reviewed against the [public manuscript, merge 45c90d8](https://github.com/cole-dexter/research/pull/118).
 
+**Edition note, December 11.** The 15-page count below pertains to the December 5 review. Both [current editions](../../papers/planar-triangulation-inequality.md#december-11-revision) run to 12 pages. The theorem and finite verification programs are unchanged.
+
 **Decision.** Suitable for circulation as an AI-assisted research preprint for expert scrutiny. The independent internal proof reviews found no blocking gap. The statement is Conjecture 1 of Böröczky, Matolcsi, Ruzsa, Santos and Serra, for every pair of finite noncollinear planar sets and their actual sumset. Their Conjecture 5, about finding a particular mixed subdivision, is a further question. No external referee report or end-to-end Lean proof was obtained.
 
 ## Public priority

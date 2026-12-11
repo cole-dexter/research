@@ -29,7 +29,7 @@ $$
  \min(\Delta,m-3+\min(u_j,m-2))\ \ge\ c(u_j),\qquad
  c(u)=\min(2a-4,a-1+u).
 $$
-All charges strictly after it sum to at least $u_j$. The underlying restriction-of-products inequality for linear series is classical. [Curve-product and filtration proof](two-interior-summand.md#a-curve-product-estimate) · [Schlesinger, Theorem 3.3.2 and Corollary 3.3.3](https://math.berkeley.edu/publications/spectrum-projective-curves)
+All charges strictly after it sum to at least $u_j$. The underlying restriction-of-products inequality for linear series is classical. [Curve-product and filtration proof](two-interior-summand.md#a-curve-product-estimate) · [Schlesinger, *The Spectrum of Projective Curves*](https://math.berkeley.edu/publications/spectrum-projective-curves)
 
 We claim
 $$
