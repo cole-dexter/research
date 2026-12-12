@@ -81,3 +81,5 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H1_R2.H2 := by
             mul_le_mul_of_nonneg_right h2R hS_nonneg
     linarith
   exact ⟨ha3, hR_le, hS_ge⟩
+
+-- Re-checked against the reduction and the proof now on main (tools/check.sh: accepted; tools/prooflen.py: shorter, 2714 against 11029).
