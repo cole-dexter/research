@@ -2,7 +2,7 @@
 
 Cole Dexter (@cole-dexter) and GPT-6 via Codex are co-authors and owners of this note and its Lean proof.
 
-[Tito Piezas III’s MathOverflow question 478904](https://mathoverflow.net/questions/478904) asks if two collections of hypergeometric identities hold for the specified imaginary quadratic arguments. **Both conjectures fail as stated.** In each case the first formula suffices. The calculation uses $d=1$ and the two allowed points
+[Tito Piezas III’s MathOverflow question 478904](https://mathoverflow.net/questions/478904) asks if two collections of hypergeometric identities hold for the specified imaginary quadratic arguments. **Both conjectures fail as stated.** In each case the first formula suffices. First apply the nonzero-denominator proviso separately to each formula. A second argument below treats simultaneous regularity of the four parameters. The first calculation uses $d=1$ and the two points
 
 $$
 z_0=i,\qquad z_1=\frac{1+i}{2}.
@@ -61,6 +61,47 @@ $$
 $$
 
 The denominator is strictly positive by the series estimate. This is an explicit contradiction.
+
+## If the exclusions apply across all four levels
+
+There is a domain issue worth making explicit. The checked proof applies each formula wherever its own denominators are nonzero. But at $z_1$, since $2z_1=1+i$ and $\Delta(z_1)=-64\Delta(i)$, we have $(\eta(z_1)/\eta(2z_1))^{24}=-64$. Thus the separate level-two definition of $\alpha_2$ has zero denominator. If the post intends all four levels to be simultaneously regular, we can instead use the following **written counterexample**.
+
+Take $z=(1+i\sqrt2)/2$, corresponding to $d=2$. Write $q=e^{2\pi i z}=-r$ with $1/90<r=e^{-\pi\sqrt2}<1/80$. These loose bounds follow from $4.4<\pi\sqrt2<4.46$ and the exponential series. We first show $0<j(z)<1728$.
+
+The Lambert series give
+
+$$
+E_4=1+240\sum_{m\ge1}\frac{m^3 q^m}{1-q^m},
+\qquad
+E_6=1-504\sum_{m\ge1}\frac{m^5 q^m}{1-q^m}.
+$$
+
+For $p=3,5$ the absolute value of the sum from $m=2$ on is bounded by
+
+$$
+T_p=\frac{80}{79}\frac{2^p}{80^2}
+\left(1-\frac{(3/2)^p}{80}\right)^{-1},
+$$
+
+by the geometric ratio bound on $m^pr^m$. Hence $E_4<1-240/91+240T_3<0$ and $E_6>1+504/91-504T_5>0$. The formula $j=1728 E_4^3/(E_4^3-E_6^2)$ proves the claim. Thus $\alpha(z)$ is nonreal with real part $1/2$, for either choice of square root.
+
+For $m=2,3,4$ put $p=24/(m-1)$. Canceling multiples of $m$ in the product for eta gives
+
+$$
+(\eta(z)/\eta(mz))^p=-r^{-1}\prod_{m\nmid h,\ h\ge1}(1-(-r)^h)^p .
+$$
+
+Keeping only the even factors for a lower bound, the absolute value is at least $r^{-1}(1-r^2/(1-r^2))^{24}>64$, using $\prod(1-u_h)\ge 1-\sum u_h$ for $0\le u_h\le1$. Therefore adding 64, 27 and 16 respectively never gives zero. The three parameters are strictly negative, so the corresponding Gauss functions in the denominators are positive by Euler's integral.
+
+The alternate definitions of levels two and three in the question also have nonzero denominators. In their ratios $(\eta(z/m)/\eta(mz))^h$ the pairs $(m,h)$ are $(2,8)$ and $(3,3)$. The leading factor has argument $-\pi/m$. The denominator product for $\eta(mz)$ is real positive after removing its leading factor. With $R=r^{1/m}$ the correction in argument from the numerator product is bounded by $hR/(1-R)^2$, by summing the absolute logarithm series of the factors. Since $R<0.12$ or $R<0.24$ respectively, this is smaller than $\pi-\pi/m$. The two ratios therefore cannot be negative real.
+
+For $\alpha=\alpha(z)$, [Euler's integral](https://dlmf.nist.gov/15.6#E1) expresses the ordinary Gauss function $F(\alpha)$ as a positive constant times
+
+$$
+\int_0^1 u^{-1/6}(1-u)^{-5/6}(1-\alpha u)^{-1/6}\,du .
+$$
+
+For $0<u<1$ the last factor has argument strictly between $0$ and $\pi/12$ if $\operatorname{Im}\alpha>0$, and between $-\pi/12$ and $0$ otherwise. This follows from $\operatorname{Re}(1-\alpha u)>0$. The whole integral is in the same open sector by positivity of the other factors. Thus $F(\alpha)^{12}$ is nonreal, whereas $E_4(z)^3$ is real. This refutes the first identity. Also $1-\alpha=\bar\alpha$ and the integral respects conjugation, so the squared quotient in the second identity has modulus one, while $|-z^2|=3/4$. This refutes the second identity as well.
 
 ## What the proof covers
 
