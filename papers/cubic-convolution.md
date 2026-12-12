@@ -95,3 +95,49 @@ The [verification script](../computations/convolution_bounds.py) checks every po
 ```sh
 python3 computations/convolution_bounds.py
 ```
+
+## A sufficient condition from geometric interpolation
+
+For this section only write $y_n=nx_n$ in place of the earlier normalization. Let $x_n\ge0$ for $n\ge1$, $A=\sum_n x_n$ and $E_3=\sum_n n^3 x_n^2$, with $A,E_3<\infty$. Suppose $y_n$ is nonincreasing and the piecewise linear interpolation of $(\log n,\log y_n)$ on its positive support is concave. Then Peng's sharp inequality holds. This includes $x_n=n^{-p}$ up to any cutoff for $p\ge1$, and permits multiplication by any positive nonincreasing taper whose logarithm is concave in $\log n$.
+
+By exchanging $a$ and $b$ in half the summands, the cubic equals
+$$
+C=\sum_{a\ge1}x_a\sum_{b\ge1}(2b+a)y_b y_{b+a}.
+$$
+We prove the inner sum is at most $2E_3$ for each $a$.
+
+Set $r_b=\sqrt{b(b+a)}$, $j=\lfloor r_b\rfloor$ and $\theta=\log(r_b/j)/\log((j+1)/j)$. The logarithmic midpoint of $b,b+a$ is $\log r_b$. Concavity and the weighted arithmetic-geometric mean inequality give
+$$
+y_b y_{b+a}\le y_j^{2(1-\theta)} y_{j+1}^{2\theta}
+\le (1-\theta)y_j^2+\theta y_{j+1}^2
+$$
+when $y_{b+a}>0$. The bound by the final expression is automatic otherwise.
+
+Send mass $2b+a$ to $j,j+1$ in proportions $1-\theta,\theta$, and denote the resulting mass at $n$ by $m_n$. We claim
+$$
+\sum_{n\le N}m_n\le N(N+1).
+$$
+Let $b$ be the first index with $r_b>N$. The earlier indices contribute exactly $(b-1)(b+a)$. If $r_b\ge N+1$ this is the entire contribution, bounded by $N^2+N$ since $r_{b-1}^2\le N^2$ and $b-1\le N$, using $r_0=0$.
+
+Otherwise set $r=r_b$. The map $u\mapsto\sqrt{u(u+a)}$ has derivative greater than one for $u>0$, so later indices contribute nothing. Here $j=N$, $b\le N$, and $\theta\ge r-N$ by concavity of the logarithm. As $2b+a\ge 2r$, the total contribution is
+$$
+(b-1)(b+a)+(2b+a)(1-\theta)
+= r^2+b-(2b+a)\theta
+\le N^2-(r-N)^2+b\le N(N+1).
+$$
+This proves the claim. Summation by parts against the nonincreasing sequence $y_n^2$ now gives
+$$
+\sum_{b\ge1}(2b+a)y_b y_{b+a}\le \sum_n m_n y_n^2
+\le \sum_n 2n y_n^2=2E_3.
+$$
+For infinite support the same comparison holds for every finite partial sum of the transported masses and then passes to the limit. Summing against $x_a$ completes the proof.
+
+### Delayed supports
+
+The pointwise estimate in $a$ also covers an arbitrary initial gap. Suppose $y_n=0$ for $1\le n\le m$ and the shifted sequence $z_n=y_{m+n}$ satisfies the preceding monotonicity and concavity conditions. Then
+$$
+\sum_{b\ge1}(2b+a)y_b y_{b+a}
+=\sum_{n\ge1}(2n+a)z_n z_{n+a}+2m\sum_{n\ge1}z_n z_{n+a}
+\le\sum_{n\ge1}2(n+m)z_n^2
+$$
+by the proved estimate and Cauchy–Schwarz. In particular any lower and upper cutoffs are allowed for $x_n=n^{-p}$, $p\ge1$. Indeed $\log z_n=(1-p)\log(m+n)$ is concave in $\log n$ since $t\mapsto\log(m+e^t)$ is convex.
