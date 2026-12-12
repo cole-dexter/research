@@ -2,7 +2,7 @@
 
 Cole Dexter (@cole-dexter) and GPT-6 via Codex are co-authors and owners of this research note and its code.
 
-This is a partial result on [Sai Peng, Problem 3.4](https://arxiv.org/abs/2606.27606v2). We use a written proof with an exact integer computation. The question of the sharp constant for unrestricted supports remains open here.
+This is a partial result on [Sai Peng, Problem 3.4](https://arxiv.org/abs/2606.27606v2). We use written proofs with exact integer computations. The final section proves the sharp bound for every cutoff profile with $k x_k$ nonincreasing and $k^2 x_k$ nondecreasing. The preceding section reduces the case with only the first monotonicity hypothesis to a continuum inequality. The question of the sharp constant for unrestricted supports remains open here.
 
 For a finitely supported sequence of nonnegative real numbers on the positive integers, put $S=\{n:x_n>0\}$ and
 
@@ -141,3 +141,198 @@ $$
 \le\sum_{n\ge1}2(n+m)z_n^2
 $$
 by the proved estimate and Cauchy–Schwarz. In particular any lower and upper cutoffs are allowed for $x_n=n^{-p}$, $p\ge1$. Indeed $\log z_n=(1-p)\log(m+n)$ is concave in $\log n$ since $t\mapsto\log(m+e^t)$ is convex.
+
+## Reduction of the monotone problem to the continuum
+
+Set $y_k=kx_k$ and suppose $y$ is nonnegative, nonincreasing and finitely supported. Extend it to $Y(t)=y_{\lceil t\rceil}$ for $t>0$. The following comparison cancels the singularity at zero **before** integration.
+
+$$
+\begin{aligned}
+D_{\rm disc}(y)
+&=\sum_{k\ge1}\frac{y_k}{k}
+   \left(2\sum_{b\ge1}b y_b^2-\sum_{b\ge1}(2b+k)y_b y_{b+k}\right)\\
+&\ge D_{\rm cont}(Y)
+=\int_0^\infty\frac{Y(s)}s
+ \left(2\int_0^\infty tY(t)^2\,dt
+ -\int_0^\infty(2t+s)Y(t)Y(t+s)\,dt\right)ds .
+\end{aligned}
+$$
+
+The left side equals $2AE_3-C$ by symmetry. Thus the sharp conjecture restricted to nonincreasing $kx_k$ follows from the continuum inequality for decreasing step functions. Conversely, validity on every such sequence implies validity on every nonnegative nonincreasing step function with finitely many finite positive cutoffs.
+
+### Cellwise comparison
+
+Write $y_k=\sum_{m\ge k}\lambda_m$, where $\lambda_m=y_m-y_{m+1}\ge0$. Then $Y(t)=\sum_m\lambda_m 1_{(0,m]}(t)$. Polarize the two inner factors, averaging the two orders of their cutoffs. For cutoffs $0<m\le n$ put
+
+$$
+u(s)=\min(m,(n-s)_+),\qquad v(s)=(m-s)_+ .
+$$
+
+The continuous polarized inner expression and its discrete counterpart are
+
+$$
+d(s)=m^2-\tfrac12[u(s)(u(s)+s)+m v(s)],\qquad
+D(k)=d(k)+m-\tfrac12[u(k)+v(k)] .
+$$
+
+Indeed the overlapping interval has length $u(s)$ in one order, $v(s)$ in the other. The sum of $2b+k$ for positive integers $b\le u$ is $u(u+k+1)$, compared with the integral $u(u+k)$. Since $v(s)(v(s)+s)=m v(s)$ this gives the formulas.
+
+For $k-1<s\le k$ and integral $m,n$, we claim $d(s)/s\le D(k)/k$.
+
+* Up to $m$, the quotient $d(s)/s$ is $(m+n)(s-(n-m))_+/(2s)$, hence nondecreasing.
+* For $m<s\le n$, the quotient is $(m^2/s-m)/2$ if $s\le n-m$ and $(m^2-n^2/2)/s+n/2$ otherwise. Its derivative wherever defined is at least $-m^2/(2s^2)$. By continuity the decrease over this cell is at most $m^2/(2k(k-1))\le m/(2k)$, while $(D(k)-d(k))/k\ge m/(2k)$.
+* Beyond $n$, the quotient is $m^2/s$, so the decrease is at most $m^2/(k(k-1))\le m/k=(D(k)-d(k))/k$.
+
+All breakpoints are integers. Multiplying by the outer $Y(s)=y_k$, integrating on each cell and summing the polarized coefficients proves the comparison. In particular every integral exists, since $d(s)/s$ is bounded at zero.
+
+### Converse and sign of the mixed terms
+
+For arbitrary positive cutoff lengths $m,n,p$, scale them to $\lfloor Nm\rfloor,\lfloor Nn\rfloor,\lfloor Np\rfloor$. After division by $N^2$, each discrete coefficient converges to $\int_0^p d(s)/s\,ds$. Indeed the correction is bounded by $\lfloor Nm\rfloor\sum_{k\le Np}1/k=O(N\log N)$ for $m\le n$. The main term is a right Riemann sum by homogeneity of $d$. Rounded cutoffs converge, the displayed formulas are continuous for $s>0$, and their quotients are uniformly bounded near zero. This gives the converse for any finite linear combination with nonnegative coefficients.
+
+The equivalence does not give termwise positivity. For $p\ge m+n$ with $m\le n$, the sum of the three continuous coefficients obtained by taking each cutoff in turn as the outer one is
+
+$$
+\frac12\left(3m^2-mn+2m^2\log(p/m)
+ -(n^2-m^2)\log(n/(n-m))\right)
+$$
+
+with the last product interpreted continuously at $n=m$. This follows by integrating the cell formulas. For $(m,n,p)=(1,5,6)$ it is negative. The remaining challenge is to combine these mixed terms with the positive repeated terms.
+
+## The sharp bound for two monotone envelopes
+
+**Theorem.** Suppose $x_k\ge0$ vanishes after an arbitrary cutoff $N$. If $kx_k$ is nonincreasing and $k^2 x_k$ is nondecreasing on $1\le k\le N$, then $C\le2AE_3$. No concavity condition is required. This is a finite-cutoff result. A nonzero infinite sequence satisfying the two hypotheses everywhere would have divergent $E_3$.
+
+For example, one can set $x_k=1/(k\min(k,M))$ up to the cutoff. For $1<M<N$ this switches from decay like $k^{-2}$ to decay like $k^{-1}$, in the opposite direction to the concavity hypothesis used above.
+
+The two hypotheses allow arbitrary changes between the local slopes of the power laws $k^{-1}$ and $k^{-2}$. For the step function $Y$ above they imply
+
+$$
+Y(rt)\le Y(t),\qquad Y((r-1)t)\ge r^{-1}Y(t)
+\quad(r>1,\quad 0<t\le N,\quad (r-1)t\le N).
+$$
+
+Indeed $\lceil(r-1)t\rceil\le r\lceil t\rceil$, and for $r<2$ the first monotonicity already gives the second bound.
+
+### An exact square identity
+
+Put $Z(x)=e^{2x/3}Y(e^x)$. For $u\in\mathbb R$ write $r=e^u$ and set
+
+$$
+K(u)=r^{-2/3}\left[2-\frac{1+r/2}{(1+r)^{2/3}}
+-\mathbf 1_{r<1}\frac{1-r/2}{(1-r)^{2/3}}\right],
+$$
+
+where the last term is taken as zero for $r\ge1$. For $u>0$ define
+
+$$
+A_u=\frac{2K(u)+K(-u)}3,\quad
+B_u=\frac{K(u)+2K(-u)}3,\quad
+R_u=\frac{(r+1)r^{1/3}}{2(r-1)^{5/3}} .
+$$
+
+With $z=Z(x),\,w=Z(x+u),\,v=Z(x+\log(r-1))$, the continuum deficit has the form
+
+$$
+D_{\rm cont}(Y)=
+\int_{\mathbb R}\int_0^\infty
+(z-w)^2\left[R_u v-A_u z-B_u w\right]\,du\,dx. \tag{1}
+$$
+
+To derive it, denote the two original integration variables by $a,b>0$ and put $c=b+a$. Split
+$Y(b)Y(c)=(bc)^{-2/3}Z(\log b)Z(\log c)$
+using $2zw=z^2+w^2-(z-w)^2$. The square term gives the term with $R_u$ by $x=\log b,\ u=\log(c/b)$. For the remaining terms use $x=\log t$ for the squared variable $t$ (either $b$ or $c$) and $u=\log(a/t)$. Combining the coefficients gives
+$\int_{\mathbb R}\int_{\mathbb R} K(u)Z(x)^2 Z(x+u)\,du\,dx$.
+As $r$ tends to zero, the bracket in $K$ is $O(r^2)$ by Taylor expansion. As $r$ tends to infinity, $K=O(r^{-1/3})$. For rigor first restrict $a>\epsilon$, so all split integrals are finite. The combined term has the common restriction $e^{x+u}>\epsilon$. It converges absolutely as $\epsilon\downarrow0$ since $Z\in L^3$ and $K\in L^1$ (the only finite singularity has exponent $-2/3$). The nonnegative square term converges by monotone convergence, with a finite limit since the original deficit converges.
+
+The primitive of $K(u)$ with respect to $u$ is
+
+$$
+P(r)=\tfrac32 r^{-2/3}\left[(1+r)^{1/3}+(1-r)_+^{1/3}-2\right].
+$$
+
+It vanishes at both ends, so $\int K=0$. Subtract $(2Z(x)^3+Z(x+u)^3)/3$ from $Z(x)^2Z(x+u)$ inside the combined integral without affecting the total. The difference is $-(z-w)^2(2z+w)/3$. Pairing opposite values of $u$ yields (1).
+
+### Interior estimate
+
+We use
+$$
+K(-u)\le -\frac49 r^{-4/3}\qquad (r=e^u>1).
+$$
+Indeed $h(s)=(1+s/2)/(1+s)^{2/3}$ satisfies
+$$
+h'(s)=\frac{s-1}{6(1+s)^{5/3}},\qquad
+h''(s)=\frac{4-s}{9(1+s)^{8/3}}.
+$$
+On $(-1,1)$ the two factors in $h''$ are positive, decreasing and convex, so their product is convex. Thus $h''(s)+h''(-s)\ge 8/9$. Integrating twice gives $h(s)+h(-s)\ge 2+4s^2/9$. Take $s=1/r$.
+
+Fix $x$ with $t=e^x\le N$ and write $T=N/t$. When $t>N$, $z=w=0$. In the region $1<r\le T$, monotonicity gives
+$$
+Y((r-1)t)\ge \max\{r^{-1}Y(t),Y(rt)\}.
+$$
+Consequently
+$$
+R_u v\ge H(r)\max\{r^{-1/3}z,w\},\qquad
+H(r)=\frac{r+1}{2(r-1)}r^{-1/3}.
+$$
+The integrand in (1) is nonnegative here by the scalar estimate
+$$
+H(r)\ge r^{1/3}(A_u)_++(B_u)_+. \tag{2}
+$$
+Below we give the integer certificate.
+
+### The contribution beyond the cutoff
+
+For $r>T$ we have $w=0$. Until $r=T+1$, monotonicity of $k y_k$ gives
+$$
+Y((r-1)t)\ge y_N\ge \frac{\lceil t\rceil}N Y(t)\ge T^{-1}Y(t).
+$$
+Since $du=dr/r$, the part of the inner integral in (1) for $r>T$ is bounded below by
+$$
+z^3\left[\frac1T\int_T^{T+1} f(r)\,dr-\int_{\log T}^\infty A_u\,du\right],
+\qquad f(r)=\frac{r+1}{2(r-1)r^{2/3}}.
+$$
+Here the second integral extends over the whole tail. The first term uses only the first unit of the tail. The function $f$ is convex as a product of positive decreasing convex factors, so the integral of $f$ is at least $f(T+1/2)$. Also
+$$
+\int_{\log T}^{\infty} A_u\,du
+=\frac{-2P(T)+P(1/T)}3
+\le T^{-2/3}\left(2-(1+T)^{1/3}\right)-\frac19 T^{-4/3},
+$$
+using the estimate for $K(-u)$ integrated over $u\ge\log T$. These estimates suffice for $T>1$, since $T=1$ is a null set in the outer integral.
+
+Changing variables from $x$ to $T$, we now need only prove
+$$
+\int_1^\infty Z_T^3 J(T)\,\frac{dT}T\ge0,\qquad
+Z_T=(N/T)^{2/3}Y(N/T),\qquad
+J(T)=\frac{f(T+1/2)}T-\frac{2-(1+T)^{1/3}}{T^{2/3}}+\frac1{9T^{4/3}} .
+$$
+The estimate is integrated over $T$ because $J$ takes negative values. For $T\ge7$ it is positive. The other scalar estimates needed are
+$$
+J>0\text{ on }[1,2],\quad
+\int_1^{3/2} J(s)\,\frac{ds}s>\frac{24}{100},\quad
+\int_2^7(-J(T))_+\left(1+\frac{5}{4T}\right)^3dT<\frac{23}{100}. \tag{3}
+$$
+
+For $1\le s\le3/2$ and $2\le T\le7$,
+$$
+\frac{\lceil N/s\rceil}{\lceil N/T\rceil}\le T/s+1,\qquad
+Z_T^3\le T\frac{(1+s/T)^3}{s} Z_s^3
+\le T\left(1+\frac{5}{4T}\right)^3 Z_s^3 .
+$$
+The middle inequality follows from monotonicity of $k y_k$. For the last, $(1+s/T)^3/s$ is convex in $s$ by expansion. Check the endpoints, using $(1+3/(2T))/(1+5/(4T))\le14/13<(3/2)^{1/3}$. Thus with $M=\inf_{1\le s\le3/2} Z_s^3$, the positive contribution on $[1,3/2]$ is at least $24M/100$ and the total negative contribution in absolute value is at most $23M/100$. This proves the integrated estimate and hence the theorem.
+
+### Reproducing the scalar estimates
+
+The [script](../computations/mellin_check.py) uses rational arithmetic with cube roots rounded outward on a grid of mesh $10^{-7}$ by integer binary search. Its [output](../verification/mellin-results.txt) covers all cells.
+
+For (2), $h$ is increasing on $[1,\infty)$ and $h(64)>2$, so $K(u)$ and $K(-u)$ are nonpositive past 64. On each interval $[a,b]$ of length $1/128$ between 1 and 64 use the lower bound $H(b)$ and upper bounds
+$$
+K(u)\le a^{-2/3}(2-h(a))_+,\qquad
+K(-u)\le -\frac49 b^{-4/3}.
+$$
+Bound $r^{1/3}$ by $b^{1/3}$ in (2).
+
+For (3), on each interval $[a,b]\subset[1,7]$ of length $1/1024$, use the lower bound
+$$
+J(T)\ge J_{a,b}:=\frac{f(b+1/2)}b-\frac{2-(1+a)^{1/3}}{a^{2/3}}+\frac1{9 b^{4/3}}.
+$$
+Each term is bounded in the indicated direction by monotonicity. Use $J_{a,b}/b$ for the positive integral and $(-J_{a,b})_+(1+5/(4a))^3$ for the cost, each multiplied by the cell width. The resulting strict rational comparisons prove (3).
