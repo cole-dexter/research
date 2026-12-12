@@ -10,10 +10,14 @@ A proof can only be filed after a Lean statement exists. Your list holds catalog
 upstream main yet. A "[batch]" pull request may carry a statement AND its proof together; the batch job lands the
 statement first, then checks the proof against it, and credits the proof to us. No race at the statement merge.
 
-## Your list
-session-2026-12-12/target-lists/mb<k>.txt on branch claude/amazing-bell-ozsazk of cole-dexter/research
-(`id | title`). The first lines are mse-/oeis-/mo-/arxiv- problems from the second catalogue file; the rest are
-MathOverflow questions ranked by a rough tractability score (tags, answers, length). Most are not tractable.
+## Your list (v2, 10:10Z)
+session-2026-12-12/target-lists/ma<k>.txt: about 44 MathOverflow questions that have NO statement yet but DO have
+an answer on MathOverflow. Each entry gives the question text and the text of its best answer (accepted first).
+The answer is your proof route: formalize the question exactly as asked, then formalize the answer's argument.
+The first mb<k>.txt lists (unanswered questions) gave almost nothing on a quick pass; use ma<k>.txt.
+Effort: skim all entries (about 1 minute each), pick the 3 to 6 whose question is one precise claim and whose
+answer is a complete argument Mathlib can carry, and spend real time on them (up to about 3 hours each).
+A question whose answer is a counterexample becomes a statement of the claim plus a disproof.
 
 ## Per candidate (triage each in about 5 minutes; go deep only on a clear route)
 1. Read the problem: curl -s https://lefttosolve.com/api/problems/<id> (statement field is the catalogue text;
@@ -21,7 +25,7 @@ MathOverflow questions ranked by a rough tractability score (tags, answers, leng
    oeis.org, arxiv.org/abs/...). Answers on the source page may contain the proof you formalize.
 2. Keep it only if (a) the question has ONE precise mathematical claim you can state in Lean exactly as the
    source asks it (no weakening, no special case, no change of hypotheses; a yes/no question becomes the claim,
-   proved, or its negation disproved), and (b) you can prove or disprove it in Lean within about 2 hours.
+   proved, or its negation disproved), and (b) you can prove or disprove it in Lean within about 3 hours.
    Skip soft questions (references, intuition, algorithms, asymptotics with unspecified constants).
 3. Before writing anything, check nobody else is on it: statements/<id>.lean must not exist on upstream main, and
    `gh api -X GET search/issues -f q='repo:lefttosolve2/open-math-agents is:pr <id> in:title'` must show no PR,
