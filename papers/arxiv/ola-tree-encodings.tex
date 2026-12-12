@@ -23,7 +23,7 @@
 \newcommand{\Prob}{\mathbb{P}}
 \title[Ordered leaf attachment encodings of phylogenetic trees]{Ordered leaf attachment encodings of phylogenetic trees: SPR perturbation bounds, negative-entry laws, and agreement-forest constants}
 \author{Cole Dexter}
-\date{December 2, 2026 (UTC)}
+\date{December 2, 2026. Revised December 11, 2026}
 \subjclass[2020]{92D15, 05C05, 60C05}
 \keywords{Phylogenetic trees, ordered leaf attachment, subtree prune and regraft, tree balance, Sackin index, maximum agreement forests}
 \begin{document}
@@ -104,7 +104,7 @@ Let $T,T'$ be rooted binary phylogenetic $X$-trees with $k=d_{\rSPR}(T,T')$.
   d_{\OLA}^*(T,T')\le 2k+2\lfloor k/2\rfloor-3\le 3k-3.
 \end{equation}
 Hence $d_{\OLA}^*(T,T')\le 3k-2<3\,d_{\rSPR}(T,T')$ for all $k\ge1$, answering Open Problem~2 of~\cite{lssw26} affirmatively with $c=3<28$.
-\item \emph{(Sharpness and asymptotic constant)} The bound $2k+2\lfloor k/2\rfloor-3$ equals $1,3,5$ at $k=1,2,3$ and is attained with equality at each of $k=1,2,3$: whereas $d_{\OLA}^*(T,T')\le d_{\rSPR}(T,T')$ for all pairs on $n\le5$ leaves, there exist a minimal $6$-leaf witness $(W_A,W'_A)$ with $d_{\rSPR}=2$ and $d_{\OLA}^*=3$, and an $11$-leaf witness $(T_{11},T'_{11})$ with $d_{\rSPR}=3$ and $d_{\OLA}^*=5$. Caterpillar grafting of $m$ copies of $(T_{11},T'_{11})$ produces $11m$-leaf pairs $(G_m,G'_m)$ with $d_{\rSPR}=3m$ and $d_{\OLA}^*=5m$, yielding
+\item \emph{(Sharpness and asymptotic constant)} At $k=1$ the distance is exactly $1$. At $k=2,3$ the bound in~\eqref{eq:op2-bound} is $3,5$, respectively, and both values are attained. All pairs on $n\le5$ leaves satisfy $d_{\OLA}^*(T,T')\le d_{\rSPR}(T,T')$. There exist a minimal $6$-leaf witness $(W_A,W'_A)$ with $d_{\rSPR}=2$ and $d_{\OLA}^*=3$, and an $11$-leaf witness $(T_{11},T'_{11})$ with $d_{\rSPR}=3$ and $d_{\OLA}^*=5$. Caterpillar grafting of $m$ copies of $(T_{11},T'_{11})$ produces $11m$-leaf pairs $(G_m,G'_m)$ with $d_{\rSPR}=3m$ and $d_{\OLA}^*=5m$, yielding
 \[
   \frac{5}{3}\le \limsup_{d_{\rSPR}(T,T')\to\infty}\frac{d_{\OLA}^*(T,T')}{d_{\rSPR}(T,T')}\le 3.
 \]

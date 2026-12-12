@@ -1,36 +1,40 @@
 # Open research
 
-Independent research in mathematics, theoretical computer science, and quantum information. Cole Dexter leads the program. The joint manuscripts credit the researchers and AI models who contributed to each result. [Authors and ownership](AUTHORS.md)
+Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) contains **40 completed answers** and [one separate manuscript](papers/README.md#other-repository-manuscripts) that resolves part of a wider question. Each joint edition credits its contributors and identifies the role of AI in the work.
 
-[Manuscript catalog](papers/README.md#published-papers) · [Research results and proofs](research-index.md) · [Open investigations](research-index.md#work-in-progress)
+[Search the portfolio](https://co-dex.io/#papers) · [Browse by subject](research-index.md) · [Read the papers](papers/README.md#published-papers) · [Authors and credit](AUTHORS.md)
+
+## Recent work
+
+- **December 11, 2026.** The [planar Brunn–Minkowski paper](papers/planar-triangulation-inequality.md) now identifies the original conjecture and pins the sources for its finite checks. The [tree-encoding paper](papers/ola-tree-encodings.md) clarifies the separate distance-one case in Theorem 4.
+- **December 7–10, 2026.** [Five MathOverflow formalizations and three Ramsey reductions](proofs/december-2026.md) were merged upstream. The archive links each statement or subcase to its Lean source and review record.
 
 ## Selected results
 
-| Area | Result | Read |
+| Question | Result | Read |
 | --- | --- | --- |
-| Discrete geometry | We prove the Matolcsi–Ruzsa triangulation inequality for every pair of finite noncollinear sets in the real plane. | [Paper](papers/planar-triangulation-inequality.pdf) · [Proof and verification](papers/planar-triangulation-inequality.md) · [Supporting results](notes/planar-triangulation/README.md) |
-| Mathematical phylogenetics | We settled three March 2026 open problems on Ordered Leaf Attachment (OLA) tree encodings posed by Richman, Zhang, and Matsen IV and by Linz, St. John, Semple, and Wicke: every single rooted SPR move changes at most $\min(n-2, 2\,\mathrm{ht}(T)-2)$ coordinates (resolving Conjecture 5), expected negative entries satisfy $\mu^-(T)=\sum_u(1-\frac{2a_u b_u}{s_u(s_u-1)})$ with Yule–Harding mean $(n-2)/3$ and strict caterpillar/complete-binary extrema, and optimal-permutation OLA distance satisfies $d_{\mathrm{OLA}}^*(T,T')\le 2k+2\lfloor k/2\rfloor-3\lt 3k$ for $k=d_{\mathrm{rSPR}}(T,T')\ge2$ (lowering $c=28$ to $c=3$ in Open Problem 2). | [Paper](papers/ola-tree-encodings.pdf) · [Proofs and verification](papers/ola-tree-encodings.md) |
-| Quantum entanglement | The nine Bell probabilities give an exact test for genuine three-dimensional entanglement in a Bell-diagonal qutrit pair. Two states with the same 60%, 20%, 20% spectrum can fall on opposite sides of the boundary. | [Paper](papers/qutrit-bell-schmidt-number.pdf) · [Criterion and examples](papers/qutrit-bell-schmidt-number.md) |
-| Quantum information | We settled the qutrit conjecture of Zuppardo and coauthors. For a pure three-party state, if the sender keeps a system with at most three levels, the gain in logarithmic negativity cannot exceed the logarithmic negativity across the carrier cut. The original authors gave a four-level counterexample. Our paper also determines the sharp joint-rank thresholds for Rényi subadditivity. | [Paper](papers/renyi-subadditivity-rank-thresholds.pdf) · [Proof and verification](papers/renyi-subadditivity-rank-thresholds.md) |
-| Robust scheduling | For every fixed $m\ge3$, the best polynomial-time approximation factor on $m$ identical machines is $m$, assuming $\mathrm{P}\ne\mathrm{NP}$. This answers the question of Bosman and coauthors about worst-case total completion time with an unrestricted number of listed scenarios. | [Paper](papers/minmax-scenario-completion.pdf) · [Hardness proof and matching algorithm](papers/minmax-scenario-completion.md) |
-| Graph theory | We classified the leafless graphs that attain the extremal vertex or edge metric dimension, settling two conjectures of Knor, Sedlar and Škrekovski about the number of distance landmarks needed to distinguish vertices or edges. | [Paper](papers/extremal-graph-localization.pdf) · [Proof and graph checks](papers/extremal-graph-localization.md) |
-| Combinatorics on words | We characterized the maximum Hamming–Levenshtein gap of three-run words and gave a formula counting words of every length at each fixed positive gap. | [Three-run theorem](papers/three-run-hamming-levenshtein.md) · [Fixed-gap enumeration](papers/fixed-hamming-levenshtein-levels.md) |
-| Combinatorial games | We determined the exact period and its asymptotic growth for the seeded three-move family of Miklós and Post. | [Paper](papers/seeded-subtraction-periods.pdf) · [Recurrence and verification](papers/seeded-subtraction-periods.md) |
-| Combinatorics | We proved Colin Barker's 2018 generating-function and recurrence conjecture for OEIS A146123 (n × n arrays of squares with every (n-3) × (n-3) subblock summing to 4 and every entry equal to a neighbor), with a self-contained kernel-verified Lean 4 proof. | [Paper](papers/oeis-a146123-square-four-arrays.pdf) · [Lean proof](proofs/OEISA146123.lean) · [Note](notes/oeis-a146123.md) |
-| Number theory | An explicit counterexample disproves Karttunen’s prime-shift coprimality conjecture for OEIS A378980. Lean checks the counterexample against the conjectured statement. | [Paper](papers/oeis-a378980.pdf) · [Lean proof](proofs/oeis-a378980.lean) |
+| How does a planar triangulation count grow under addition? | The square root of the count is superadditive for finite noncollinear point sets. | [Paper](papers/planar-triangulation-inequality.pdf) · [Proof guide](papers/planar-triangulation-inequality.md) |
+| How much can pruning and regrafting change a tree encoding? | The number of changed coordinates is at most twice the tree height minus two. The paper also gives an expectation formula and a bound for optimal leaf ordering. | [Paper](papers/ola-tree-encodings.pdf) · [Three results](papers/ola-tree-encodings.md) |
+| When is a pair of qutrits genuinely three-dimensionally entangled? | For Bell-diagonal pairs, the nine Bell probabilities give an exact test. States with the same spectrum can fall on opposite sides. | [Paper](papers/qutrit-bell-schmidt-number.pdf) · [Criterion](papers/qutrit-bell-schmidt-number.md) |
+| Can entanglement gain exceed the carrier’s logarithmic negativity? | For a pure three-party state it cannot if the sender keeps a system with at most three levels. The paper also determines sharp rank thresholds for Rényi subadditivity. | [Paper](papers/renyi-subadditivity-rank-thresholds.pdf) · [Proof guide](papers/renyi-subadditivity-rank-thresholds.md) |
+| How well can we schedule for the worst listed scenario? | For fixed $m\ge3$ identical machines, the optimal polynomial-time approximation factor is $m$, assuming $\mathrm{P}\ne\mathrm{NP}$. | [Paper](papers/minmax-scenario-completion.pdf) · [Algorithm and hardness](papers/minmax-scenario-completion.md) |
 
-The catalog also covers permutation inequalities, graph constructions, tilings, scheduling designs, and integer sequences. Each entry links to the joint edition and the edition prepared for submission. [All manuscripts](papers/README.md)
-
-## Open investigations
-
-- **Quantum entanglement.** What is the smallest number of nonzero coefficients needed to describe an absolutely maximally entangled state of four six-level systems in a product basis? Our lower bound is 44. A known construction uses 60. [Technical note and certificate](notes/ame-six-support.md)
+Other starting points include [graph localization](papers/extremal-graph-localization.md), [three-run words](papers/three-run-hamming-levenshtein.md), [fixed edit gaps](papers/fixed-hamming-levenshtein-levels.md), [subtraction games](papers/seeded-subtraction-periods.md), [square arrays](notes/oeis-a146123.md) and [a prime-shift counterexample](papers/oeis-a378980.md).
 
 ## Reading and reproducing the work
 
-The catalog records completed answers to independently posed questions. Each paper states its hypotheses, credits earlier results, and identifies the scope of its verification. The joint PDF and standalone TeX source are in [papers/](papers/). The [arXiv-format editions](papers/arxiv/) list Cole Dexter as sole author and disclose the AI contributions. External preprint records are linked in the catalog where available.
+| If you want to… | Start here |
+| --- | --- |
+| Find a manuscript or its original question | [Papers and editions](papers/README.md) · [Build a PDF](papers/README.md#verification-and-rebuilds) |
+| Check the scope of a result | [Research index](research-index.md) · [Technical notes](notes/README.md) · [Publication reviews](notes/open-problem-publication-review.md) |
+| Inspect a formal statement or replay a proof | [Lean guide](proofs/README.md) · [Example replay](proofs/renyi-subadditivity-rank-thresholds/README.md) |
+| Run an independent calculation | [Checks](checks/README.md) · [Computations](computations/README.md) · [Certificates](certificates/README.md) |
+| Trace the research history | [Worklog](WORKLOG.md) · [November proof inventory](ROOT_RESULTS.md) · [Credit audit](notes/left-to-solve-credit.md) |
 
-- [Lean proofs](proofs/) give the formal declarations. The paper or its companion identifies whether Lean verifies the full theorem, a supporting lemma, or a finite certificate.
-- [Checks](checks/), [computations](computations/), and [certificates](certificates/) contain the programs and data used for reproducible calculations. For an example, see the [Rényi proof replay](proofs/renyi-subadditivity-rank-thresholds/README.md).
-- [Technical notes](notes/) document partial results and open cases. The [publication review](notes/open-problem-publication-review.md) records source questions, prior work, and verification for the manuscripts.
+A Lean file may verify a complete theorem, a lemma or a finite calculation. For example, the planar proof combines written geometry with ten formal scalar lemmas and finite arithmetic checks. Each paper’s companion explains the division of work and the required toolchain.
 
-The [worklog](WORKLOG.md) records the transition to independent research on November 30, 2026. The earlier [accepted-proof inventory](ROOT_RESULTS.md) and [credit audit](notes/left-to-solve-credit.md) are dated historical records.
+## Open investigations
+
+How few nonzero coefficients can represent an absolutely maximally entangled state of four six-level systems in a product basis? The [support bound and certificate](notes/ame-six-support.md) give a lower bound of 44, while a known construction uses 60.
+
+The [open questions index](research-index.md#work-in-progress) and [physics studies](physics/README.md) explain what remains unresolved and where earlier work takes priority. The [working files](wip/README.md) and [historical development tools](fleet/README.md) preserve intermediate approaches separately from the manuscripts.

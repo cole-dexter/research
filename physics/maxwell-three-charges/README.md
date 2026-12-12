@@ -31,7 +31,7 @@ electrostatic field of `n` point charges has at most `(n-1)^2` equilibrium point
 
 - The general bound is false: Arathoon, Ball and Kvalheim (arXiv:2607.27197, July 2026) exhibit
   five positive charges with at least 24 nondegenerate equilibria (the bound would be 16).
-- The first nontrivial case, **three positive charges, at most 4 equilibria**, is open.
+- The first nontrivial case, **three positive charges, at most 4 equilibria**, has earlier solutions listed above. The following bounds predate those solutions.
   - Proved for three equal charges: Y.-L. Tsai, Physica D 309 (2015).
   - Upper bound 12: Gabrielov, Novikov, Shapiro, Proc. LMS 95 (2007).
   - Upper bound 6: Gabrielov, Novikov, Novikov, Shapiro, arXiv:2607.28785 (30 July 2026). They note

@@ -1,8 +1,20 @@
 # Research results
 
-This index gives the original questions, mathematical results, and verification records for selected projects in mathematics, theoretical computer science, and quantum information. Individual entries name the contributing authors and distinguish written proofs, Lean theorems, and finite computations. The [manuscript catalog](papers/README.md#published-papers) covers the full collection and links both editions of each paper.
+[December 2026 formal contributions](proofs/december-2026.md) · Five MathOverflow formalizations and three Ramsey case reductions, with source links and review records.
 
-[Completed answers](#completed-answers-to-named-questions) · [Work in progress](#work-in-progress) · [Publication review](notes/open-problem-publication-review.md)
+This index covers selected questions in mathematics, theoretical computer science and quantum information. The [manuscript catalog](papers/README.md#published-papers) lists both editions of each paper and links to public preprint records where available.
+
+[Completed answers](#completed-answers-to-named-questions) · [Other manuscripts](#other-repository-manuscripts) · [Work in progress](#work-in-progress) · [Historical credit](#left-to-solve-credit)
+
+| Browse by subject | Selected results |
+| --- | --- |
+| Geometry and combinatorics | [Planar triangulations](#completed-answers-to-named-questions) · [Square arrays](#square-arrays-and-the-recurrence-for-oeis-a146123) · [PackIt!](papers/packit-half-gap.md) |
+| Trees and graphs | [Leaf attachment encodings](#ordered-leaf-attachment-encodings-of-phylogenetic-trees) · [Metric dimensions](#extremal-vertex-and-edge-metric-dimensions-of-leafless-graphs) · [Triangle-regular graphs](#minimum-orders-for-three-small-triangle-regular-parameter-pairs) |
+| Quantum information | [Qutrit pairs](#schmidt-number-three-for-bell-diagonal-qutrit-pairs) · [Rényi entropy](#sharp-rank-thresholds-for-rényi-entropy-subadditivity) · [Entanglement support](#support-of-four-maximally-entangled-six-level-systems) |
+| Algorithms and words | [Scenario scheduling](#the-sharp-approximation-factor-for-worst-case-scenario-scheduling) · [Breakout schedules](#optimal-breakout-schedules-with-adjacent-group-sizes) · [Edit distances](papers/three-run-hamming-levenshtein.md) |
+| Number theory and permutations | [Prime shifts](papers/oeis-a378980.md) · [Recurrence orders](papers/bounded-displacement-recurrence-orders.md) · [Odd-power sums](papers/pain-odd-powers.md) |
+
+For verification, start with the [technical notes](notes/README.md) or [publication review](notes/open-problem-publication-review.md). The guides to [Lean proofs](proofs/README.md), [checks](checks/README.md), [computations](computations/README.md) and [certificates](certificates/README.md) describe which claims each file supports.
 
 ## Completed answers to named questions
 
@@ -10,9 +22,21 @@ This index gives the original questions, mathematical results, and verification 
 
 Cole Dexter and GPT 6.2 Astra give a written proof that the square root of the triangulation count is superadditive under Minkowski addition for arbitrary finite noncollinear planar sets. The proof compares successive occupied convex layers, then bounds the first terminal layer. Two exact integer implementations verify the finite comparisons, and Lean verifies ten scalar lemmas. [Original conjecture](https://arxiv.org/abs/1812.04117) · [Joint PDF](papers/planar-triangulation-inequality.pdf) · [arXiv-format PDF](papers/arxiv/planar-triangulation-inequality.pdf) · [Sources, prior work and replay instructions](papers/planar-triangulation-inequality.md) · [Technical archive](notes/planar-triangulation/README.md)
 
+### Square arrays and the recurrence for OEIS A146123
+
+OEIS A146123 counts $n\times n$ arrays of nonnegative integer squares in which every contiguous $(n-3)\times(n-3)$ block sums to four and every entry has an equal horizontal or vertical neighbor. Cole Dexter and Gemini 4 Neon prove Colin Barker’s conjectured generating function. The count follows a quartic formula from $n=8$ onward and satisfies the predicted fifth-order recurrence for $n>12$. The Lean file verifies the conjecture against its formal statement. [Original sequence](https://oeis.org/A146123) · [Joint PDF](papers/oeis-a146123-square-four-arrays.pdf) · [arXiv-format PDF](papers/arxiv/oeis-a146123-square-four-arrays.pdf) · [Proof outline](notes/oeis-a146123.md) · [Lean](proofs/OEISA146123.lean)
+
 ### Ordered leaf attachment encodings of phylogenetic trees
 
-Cole Dexter and Gemini 4 Neon resolved three March 2026 open problems on Ordered Leaf Attachment (OLA) tree encodings. First, every single rooted subtree-prune-and-regraft move satisfies $d_{\mathrm{OLA}}(T,T')\le\min(n-2,2\,\mathrm{ht}(T)-2)$ sharply for $h\ge2$ and $n\ge2h$, establishing Conjecture 5 of Richman, Zhang, and Matsen IV under arbitrary move distributions and refining the uniform-move expectation via normalized Sackin depth. Second, under a uniform leaf permutation, expected negative OLA entries equal $\mu^-(T)=\sum_u(1-\frac{2a_u b_u}{s_u(s_u-1)})$, with exact Yule–Harding mean $(n-2)/3$, strict caterpillar maximality for $n\ge4$, and a strictly convex dyadic piecewise-linear lower envelope uniquely attained by complete binary trees at $n=2^h$. Third, maximum agreement forests, common-sink peeling, and top-down forest pre-ordering give $d_{\mathrm{OLA}}^*(T,T')\le 2k+2\lfloor k/2\rfloor-3\le 3k-3$ for $k=d_{\mathrm{rSPR}}(T,T')\ge2$, answering Open Problem 2 of Linz, St. John, Semple, and Wicke affirmatively with $c=3\lt 28$ and narrowing the asymptotic worst-case ratio to $[5/3,3]$. Lean 4.36.0 kernel-checks operational-to-prefix equivalence, subtree locality, the global single-rSPR height bound and Conjecture 5, the exact rational $\mu^-(T)$ laws and balance inequalities, the combinatorial agreement-forest bound, common-clade superadditivity, and the minimal 6-leaf separation witness; C++17 and Python 3 suites check finite ranges and the 11-leaf LCA-piercing witness. [Richman et al.](https://doi.org/10.1007/s11538-026-01611-9) · [Linz et al.](https://doi.org/10.1007/s00285-026-02373-7) · [Joint PDF](papers/ola-tree-encodings.pdf) · [arXiv-format PDF](papers/arxiv/ola-tree-encodings.pdf) · [Proofs and verification](papers/ola-tree-encodings.md) · [Lean](proofs/ola-tree-encodings/README.md) · [Priority audit](notes/ola-prior-art-audit.md)
+Cole Dexter and Gemini 4 Neon resolved three March 2026 open problems on Ordered Leaf Attachment (OLA) tree encodings.
+
+1. **Single moves.** On a tree with $n$ leaves, every rooted subtree-prune-and-regraft (rSPR) move satisfies $d_{\mathrm{OLA}}(T,T')\le\min(n-2,2\,\mathrm{ht}(T)-2)$ with equality attainable for $h=\mathrm{ht}(T)\ge2$ and $n\ge2h$, establishing Conjecture 5 of Richman, Zhang, and Matsen IV under arbitrary move distributions and refining the uniform-move expectation via normalized Sackin depth.
+2. **Negative entries.** Under a uniform leaf permutation, the expected number of negative OLA entries is $\mu^-(T)=\sum_u(1-\frac{2a_u b_u}{s_u(s_u-1)})$. At each internal node $u$, the child subtrees have $a_u,b_u$ leaves and $s_u=a_u+b_u$. The Yule–Harding mean is $(n-2)/3$. Caterpillars uniquely maximize the expectation for $n\ge4$. The piecewise-linear lower bound has strictly increasing slopes across dyadic breakpoints. At $n=2^h$ for $h\ge3$, only complete binary trees attain it.
+3. **Optimal permutations.** At rSPR distance $k=1$, the optimal OLA distance is exactly one. Maximum agreement forests, common-sink peeling, and top-down forest pre-ordering give $d_{\mathrm{OLA}}^*(T,T')\le 2k+2\lfloor k/2\rfloor-3\le 3k-3$ for $k=d_{\mathrm{rSPR}}(T,T')\ge2$, answering Open Problem 2 of Linz, St. John, Semple, and Wicke affirmatively with $c=3\lt 28$ and narrowing the asymptotic worst-case ratio to $[5/3,3]$.
+
+Lean 4.36.0 checks operational-to-prefix equivalence, subtree locality, the global single-rSPR height bound and Conjecture 5, the exact rational $\mu^-(T)$ laws and balance inequalities, the combinatorial agreement-forest bound, common-clade superadditivity, and the minimal 6-leaf separation witness. C++17 and Python 3 suites check finite ranges and the 11-leaf LCA-piercing witness.
+
+[Richman et al.](https://doi.org/10.1007/s11538-026-01611-9) · [Linz et al.](https://doi.org/10.1007/s00285-026-02373-7) · [Joint PDF](papers/ola-tree-encodings.pdf) · [arXiv-format PDF](papers/arxiv/ola-tree-encodings.pdf) · [Proofs and verification](papers/ola-tree-encodings.md) · [Lean](proofs/ola-tree-encodings/README.md) · [Priority audit](notes/ola-prior-art-audit.md)
 
 ### Schmidt number three for Bell-diagonal qutrit pairs
 
@@ -128,12 +152,14 @@ The minimum product-basis support lies between 44 and 60. The lower bound follow
 
 ### Archived assignments and other open cases
 
-The following four official assignments were returned with desk notes on November 29, 2026. Each parent question remains open.
+The first four entries are assignments returned with desk notes on November 29, 2026. Each parent question remained open at that date.
 
 - **A349576, a recurrence with a gcd in the denominator.** Lean proves that at least one pair of consecutive terms from index 1,790 through 396,555,440,409 has gcd greater than one. This rules out a proposed permanently coprime tail. Eventual periodicity remains undecided. [Checked proof](proofs/oeis-a349576-forced-reset.lean) · [Technical note](notes/oeis-a349576-forced-reset.md) · [Research PR #76](https://github.com/cole-dexter/research/pull/76) · [Official problem](https://lefttosolve.com/p/oeis-a349576)
 - **A336701, the parity of Karttunen’s divisor-sum sequence.** Six Lean lemmas characterize possible even terms. A separately replayed exhaustive C++ calculation excludes all even positive inputs through 20,000,000,000,000,000 inclusive. [Lean lemmas](proofs/oeis-a336701-even-bound.lean) · [Derivation and reproduction](notes/oeis-a336701-even-bound.md) · [Research PR #77](https://github.com/cole-dexter/research/pull/77) · [Official problem](https://lefttosolve.com/p/oeis-a336701)
 - **A397501, partitions of a Pascal row.** Two searches tested structured ways to disprove Felix Huber’s formula. They found no second disjoint short balance in the recorded families and no equal split obtained by the recorded edits to three sign patterns. [Search bounds and programs](notes/oeis-a397501-search.md) · [Official problem](https://lefttosolve.com/p/oeis-a397501)
 - **A348514, squarefreeness under the prime shift.** Two searches used the equation for the gap after a prime factor. Neither found a counterexample in its stated ranges of cores and prime gaps. [Search bounds and programs](notes/oeis-a348514-search.md) · [Official problem](https://lefttosolve.com/p/oeis-a348514)
+
+**Other partial results**
 
 - **Cyclic difference covers.** In each of the cyclic groups of orders 164, 165, 167, 169 and 171, Lean verifies a 15-mark difference cover and a counting lower bound of 14. The minimum in each group remains between 14 and 15. [Research PR #3](https://github.com/cole-dexter/research/pull/3) · [Lean](https://github.com/cole-dexter/research/blob/6eb1faacca87500c9e57f28058763fba4f0e0019/proofs/CyclicDifferenceCovers.lean) · [Verification note](https://github.com/cole-dexter/research/blob/6eb1faacca87500c9e57f28058763fba4f0e0019/notes/CyclicDifferenceCovers.md)
 
