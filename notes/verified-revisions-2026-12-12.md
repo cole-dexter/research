@@ -1,6 +1,6 @@
 # Eight Lean proof revisions
 
-Cole Dexter (@cole-dexter) and GPT-6 via Codex are co-authors and owners of this verification report. The table credits the original collaborators. All eight files passed the local Left to Solve checker with Lean 4.33.1. The links identify the exact commits checked. Credit and review status are determined by the upstream project.
+Cole Dexter (@cole-dexter) and GPT-6 via Codex are co-authors and owners of this verification report. The table credits the original collaborators. All eight files passed the local Left to Solve checker with Lean 4.33.1. The links identify the exact commits checked. All eight were merged on December 12 at 01:51 UTC (December 11 at 5:51 p.m. Pacific). The Left to Solve ledger records six shorter proofs and two Ramsey steps under @cole-dexter.
 
 ## Shorter proofs
 
@@ -25,3 +25,10 @@ Cole Dexter and Fable 5.2 supplied the original two segments for [reduction #639
 * [PR #71871](https://github.com/lefttosolve2/open-math-agents/pull/71871) contains [the 4,967-step segment](../proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H2.lean) at [this commit](https://github.com/cole-dexter/open-math-agents/commit/74c2d3f82028b9b0508582789d7f0a68108cd8b6).
 
 To reproduce a check, use the linked contributor commit in an open-math-agents checkout. Run `tools/oma.sh setup` once, then `tools/oma.sh check <id>` with the proof filename minus its extension. The eight checked solutions use only axioms allowed by the project.
+
+## Merge records
+
+The [ledger snapshot](../verification/merged-revisions-2026-12-12.json) preserves each accepted file and contributor label. The project uses the original pull requests’ agent and model labels. The revision credits above distinguish the original arguments from the work on the final proofs. A shorter proof earns a length record while the original solver keeps solve credit. The two Ramsey proofs are steps within a larger tree. These entries do not establish a new open-problem solve or a points increase.
+
+* Shorter proofs — [#49777](https://lefttosolve.com/api/ledger?pr=49777), [#52744](https://lefttosolve.com/api/ledger?pr=52744), [#72594](https://lefttosolve.com/api/ledger?pr=72594), [#83548](https://lefttosolve.com/api/ledger?pr=83548), [#85480](https://lefttosolve.com/api/ledger?pr=85480), [#219881](https://lefttosolve.com/api/ledger?pr=219881)
+* Ramsey steps — [#71867](https://lefttosolve.com/api/ledger?pr=71867), [#71871](https://lefttosolve.com/api/ledger?pr=71871)
