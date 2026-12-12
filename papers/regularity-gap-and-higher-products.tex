@@ -1,0 +1,737 @@
+\newcommand{\DoNotLoadEpstopdf}{} % All figures use TikZ.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=1.05in,top=0.88in,bottom=0.95in,
+            includehead,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\linespread{1.07}
+\setlength{\jot}{5pt}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \setlength{\topskip}{16pt}%
+  \begin{center}\normalfont\Large\bfseries \@title\par\end{center}}
+\makeatother
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newtheorem*{sharptheorem}{Theorem A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cone}{\operatorname{cone}}
+
+\title[The sharp regularity gap with a triangular summand]{The sharp regularity gap for planar mixed subdivisions with a triangular summand}
+\author{Cole Dexter}
+\author{Gemini 4 Carbon}
+\hypersetup{
+  pdftitle={The sharp regularity gap for planar mixed subdivisions with a triangular summand},
+  pdfauthor={Cole Dexter and Gemini 4 Carbon},
+  pdfsubject={Discrete, computational, and tropical geometry; additive combinatorics}
+}
+\date{Repository preprint, December 11, 2026}
+\subjclass[2020]{52B55, 14T10, 05B45, 68U05, 52B11, 14P05}
+\keywords{mixed subdivision, Cayley trick, regular triangulation, convex liftings, tropical curves, discrete Brunn--Minkowski inequality, computational complexity}
+
+\begin{document}
+
+\begin{abstract}
+Let $A$ be a finite noncollinear point set in the plane and let $\Delta$ consist of the three vertices of a triangle. Let $K$ be the largest number of mixed parallelograms in a fine mixed subdivision induced by a full triangulation of the Cayley configuration, and let $R$ be the largest number attainable by a regular triangulation. We prove $R\ge\min\{K,\lceil 2K/3\rceil+1\}$. Integer examples attain equality for every $K\ge6$, so the infimum of $R/K$ is $2/3$. If all three projections along the edge normals of $\Delta$ separate the sites of $A$, we prove the stronger sharp bound $R\ge\lceil 5K/6\rceil$. The proof expresses $R$ as a maximum over permutations of $A$ of the total number of strict records in three projections. This gives an exact algorithm using $O(|A|^4)$ operations. The key geometric step merges the sites of two monotone paths while allowing additional sites between them. We also determine the smallest support size giving a strict gap, extend the record formula to cells of type $(1,d-1)$ against a simplex, and give weighted counting formulas for products and homothetic supports.
+\end{abstract}
+
+\maketitle
+\raggedbottom
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $A,B\subset\mathbb R^2$ be finite noncollinear sets. Write $A+B=\{a+b:a\in A,\ b\in B\}$. A full triangulation of $P$ has vertex set exactly $P$. Write $b(P)=|P\cap\partial\conv P|$ for the number of occupied boundary sites. Euler's formula gives the number of triangles in any full planar triangulation
+\[
+ \tau(P)=2|P|-b(P)-2.
+\]
+
+\begin{definition}[Compatible fine mixed subdivisions]
+Write $\Cay(A,B)=(A\times\{0\})\cup(B\times\{1\})$. Take a full geometric triangulation $\mathcal T$ of this configuration, with intersections equal to common faces. The slice at height $1/2$, scaled horizontally by two, is the associated compatible fine mixed subdivision $M$. We retain the labels of the summands on all cells. This is the Cayley correspondence for fine subdivisions~\cite{HRS,DLRS}.
+A tetrahedron with vertex sets $F\times\{0\}$ and $G\times\{1\}$ gives the cell $\conv F+\conv G$ of type $(|F|-1,|G|-1)$. We write $M_{i,j}$ for the cells of type $(i,j)$. The restrictions to the two bases give full triangulations $T_A,T_B$. Each base triangle belongs to one tetrahedron, hence there are $\tau(A)$ and $\tau(B)$ pure triangles. The remaining cells are nondegenerate parallelograms in $M_{1,1}$, also written $M_{11}$.
+\end{definition}
+
+Identify each simplex with its convex hull and count paths by their edges. A subdivision is \emph{regular} if the lower hull of heights $\Omega=(\omega_A,\omega_B)$ induces $\mathcal T$. For $\mu\in\mathbb R^2$ minimize $\omega_A(a)-\langle\mu,a\rangle$ on $A$ and similarly on $B$. Choosing the last slope coordinate to equalize the minima gives a common lower face. A regular $(1,1)$-cell gives a transverse crossing of the two loci of nonunique minima. These curves are trivalent for fine liftings. Lattice smoothness also requires unimodular dual triangles~\cite{MS}.
+
+Define
+\[
+ R(A,B)=\max_{M\text{ regular}}|M_{11}|,\qquad
+ R_{\mathrm{all}}(A,B)=\max_{M\text{ compatible}}|M_{11}|.
+\]
+Both maxima allow the two full base triangulations to vary. A generic perturbation of strictly convex heights produces at least one full regular triangulation. Conjecture~5 of B\"or\"oczky, Matolcsi, Ruzsa, Santos and Serra~\cite{BMRSS} asks whether the unrestricted maximum is at least $\sqrt{\tau(A)\tau(B)}$. Our companion manuscript~\cite{DexterI} studies a regular strengthening. The planar comparisons here are independent of that strengthening. Our higher-dimensional product result specifies exactly where such an input could be used.
+
+How large a fraction of the optimum can be lost by requiring a regular lifting? Our main result answers this when one support has the minimum possible size.
+
+\begin{sharptheorem}
+Let $\Delta$ consist of the three vertices of a triangle and put $K=R_{\mathrm{all}}(A,\Delta)$. Then
+\[
+ R(A,\Delta)\ge\min\bigl\{K,\lceil 2K/3\rceil+1\bigr\}.
+\]
+Thus $R=K$ whenever $K\le5$. For every integer $K\ge6$ there is a pair of integer supports attaining equality with that value of the unrestricted maximum. In particular
+\[
+ \inf_{A,\Delta}\frac{R(A,\Delta)}{R_{\mathrm{all}}(A,\Delta)}=\frac23.
+\]
+If the three projections of $A$ along the edge normals of $\Delta$ are each injective, then
+\[
+ R(A,\Delta)\ge \left\lceil\frac{2K+|A|-1}{3}\right\rceil
+                 \ge \left\lceil\frac{5K}{6}\right\rceil.
+\]
+Both inequalities are equalities for an infinite family with $K$ unbounded.
+
+The regular maximum depends only on the three weak projection orders of $A$ along the outward normals of $\Delta$. It is computable in $O(|A|^4)$ operations.
+\end{sharptheorem}
+
+A compatible subdivision supplies three monotone paths with a common anchor. A permutation of $A$ can retain every site, in order, from any two of those paths as a strict record in the respective projection. We realize such records by choosing heights at successively larger scales, then exposing all remaining sites. This retains visits while allowing extra steps between visited sites. Sections~\ref{sec:records}--\ref{sec:strict} prove the bounds, and the family in Theorem~\ref{thm:reggap}(3) gives sharpness for injective projections.
+
+\subsection{A triangle as one summand}
+Bihan~\cite[Theorems~1.1, 1.4 and 1.5]{Bihan} proved discrete mixed-volume and sharp product bounds for nondegenerate tropical solutions. We give a planar counting argument valid for unrestricted compatible subdivisions and an explicit full-support regular realization of the product bound.
+
+\begin{theorem}[Monotone-tripod duality, straight-ray regularity, and sharp universal ceiling]\label{thm:tripod}
+Let $A\subset\mathbb R^2$ be any finite noncollinear point set.
+\begin{enumerate}
+\item \emph{(Monotone-tripod decomposition for $|\Delta|=3$.)} Let $\Delta=\{b_0,b_1,b_2\}\subset\mathbb R^2$ be a noncollinear triangle with edges $e_k=[b_{k+1},b_{k+2}]$ (indices modulo~$3$) and outward unit normals $n_k\in S^1$ ($k=0,1,2$). In \emph{every} (regular or non-regular) compatible fine mixed subdivision $M$ of $\conv(A+\Delta)$ using all sites of $A$ and $\Delta$, with induced full triangulation $T_A$:
+\begin{itemize}\raggedright
+\item there is a unique anchor site $a_*\in A$ such that $M_{0,2}=\{a_*+\Delta\}$;
+\item the pure cells $M_{2,0}$ partition $T_A=\mathcal R_0\sqcup\mathcal R_1\sqcup\mathcal R_2$ via $\mathcal R_j=\{F\in T_A:F+b_j\in M_{2,0}\}$; and
+\item for each $k\in\{0,1,2\}$, the edge set $E_k(M):=\{f\in E(T_A):f+e_k\in M_{11}(M)\}$ forms a single simple path $P_k=(a_*=v_{k,0},v_{k,1},\ldots,v_{k,L_k})$ in $T_A$, with no transverse crossings (shared vertices and edges are allowed) and strictly $\langle n_k,\cdot\rangle$-increasing to $\max_{a\in A}\langle n_k,a\rangle$, with
+\begin{equation}\label{eq:tripodbound}
+ |M_{11}(M)|\ =\ |P_0|+|P_1|+|P_2|\ \le\ 2(|A|-1).
+\end{equation}
+\end{itemize}
+\item \emph{(Straight-ray tropical criterion and universal $\tfrac13$-slice bound.)} A compatible subdivision with the data in part~(1) is regular if and only if there exist a dual origin $\mu_*\in\mathbb R^2$ and a strict regular height $\omega_A:A\to\mathbb R$ inducing $T_A$ such that $\omega_A(a)-\langle\mu_*,a\rangle>\omega_A(a_*)-\langle\mu_*,a_*\rangle$ for all $a\ne a_*$ and $\nabla\omega_A|_F\in\mu_*+\intr\cone(n_{j+1},n_{j+2})$ for all $F\in\mathcal R_j$ ($j=0,1,2$), so that the three straight dual rays $\mu_*+\mathbb R_{>0}n_k$ cross precisely the dual edges of $P_k$. Moreover, a single one-dimensional regular slice achieves
+\begin{equation}\label{eq:slice3}
+ R(A,\Delta)\ \ge\ \max_{k\in\{0,1,2\}}\Bigl(\bigl|\{\langle n_k,a\rangle:a\in A\}\bigr|-1\Bigr)\ \ge\ \left\lceil\frac{1}{3}\,R_{\mathrm{all}}(A,\Delta)\right\rceil.
+\end{equation}
+\item \emph{(Sharp universal ceiling for arbitrary $(|A|,|B|)$.)} For every pair of finite noncollinear sets $A,B\subset\mathbb R^2$,
+\begin{equation}\label{eq:ceiling}
+ R(A,B)\ \le\ R_{\mathrm{all}}(A,B)\ \le\ |A+B|-|A|-|B|+1\ \le\ (|A|-1)(|B|-1).
+\end{equation}
+Conversely, for all integers $n,m\ge 3$ and any $0<\varepsilon<\frac{1}{4(n^2+m^2)}$, the oppositely bowed convex arcs $A_n=\{(t,-\varepsilon t^2):t\in\mathbb Z,\ 0\le t<n\}$ and $B_m=\{(-\varepsilon s^2,s):s\in\mathbb Z,\ 0\le s<m\}$ under heights $\omega_A(a_t)=t^2+t^3$, $\omega_B(b_s)=s^2+s^3$ achieve $R(A_n,B_m)=R_{\mathrm{all}}(A_n,B_m)=(n-1)(m-1)$.
+\end{enumerate}
+\end{theorem}
+
+Even two uniquely triangulated supports can have a strict gap between the maxima.
+
+\begin{theorem}[Seven-site threshold and a linear gap]\label{thm:reggap}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Universal equality for $|A|+|B|\le 6$.)} Whenever $A,B\subset\mathbb R^2$ are finite noncollinear sets with $|A|+|B|\le 6$ (so $|A|=|B|=3$), every compatible fine mixed subdivision of $\conv(A+B)$ is regular. Hence $R(A,B)=R_{\mathrm{all}}(A,B)$.
+\item \emph{(Seven-site example.)} Let
+\begin{equation}\label{eq:min7}
+ A_{\rm int}\ =\ \bigl\{(0,0),\,(8,3),\,(-7,6),\,(-2,-9)\bigr\},\qquad
+ \Delta_{\rm int}\ =\ \bigl\{(3,0),\,(-2,2),\,(-1,-3)\bigr\}.
+\end{equation}
+Both $A_{\rm int}$ ($\tau(A_{\rm int})=3$) and $\Delta_{\rm int}$ ($\tau(\Delta_{\rm int})=1$) admit \emph{unique}---hence $2$D-regular---full planar triangulations, yet
+\[
+ R(A_{\rm int},\Delta_{\rm int})\ =\ 5\ <\ 6\ =\ 2(|A_{\rm int}|-1)\ =\ R_{\mathrm{all}}(A_{\rm int},\Delta_{\rm int}).
+\]
+
+\item \emph{(Exact $5L$ vs.\ $6L$ spiral-propeller family.)} Let $R_{120^\circ}$ denote counterclockwise rotation by $2\pi/3$, put $u_k=R_{120^\circ}^k(\cos 20^\circ,\sin 20^\circ)$ ($k=0,1,2$), let $\Delta=\{b_0,b_1,b_2\}$ with $b_k=R_{120^\circ}^k(\cos 265^\circ,\sin 265^\circ)$ (outward normals $n_k=R_{120^\circ}^k(\cos 85^\circ,\sin 85^\circ)$), and for each $L\ge 1$ define the $(3L+1)$-point concentric spiral propeller
+\begin{equation}\label{eq:propeller}
+ A_L\ :=\ \bigl\{(0,0)\bigr\}\ \cup\ \bigcup_{\ell=1}^L 3^\ell\bigl\{u_0,\,u_1,\,u_2\bigr\}\ \subset\ \mathbb R^2.
+\end{equation}
+Then for \emph{every} integer $L\ge 1$,
+\begin{equation}\label{eq:5L6L}
+ R(A_L,\Delta)\ =\ 5L\qquad\text{and}\qquad R_{\mathrm{all}}(A_L,\Delta)\ =\ 6L\ =\ 2(|A_L|-1).
+\end{equation}
+
+This family attains the universal ceiling $2(|A_L|-1)$ for the unrestricted count, with all three projection orders strict. Its ratio is $5/6$. The block examples for the first bound in Theorem A have tied projections when $K\ge7$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Counting and certification}
+\begin{theorem}[Certificates and exact classes]\label{thm:complexity}
+Let $A,B\subset\mathbb Q^2$ be finite noncollinear sets and $N=|A|+|B|$.
+\begin{enumerate}
+\item A full triangulation $\mathcal T$ of $\Cay(A,B)$ has $f_3(\mathcal T)=\tau(A)+\tau(B)+|M_{11}|$ tetrahedra. For an integer $K$, both decision problems $R_{\mathrm{all}}\ge K$ and $R\ge K$ belong to $\mathrm{NP}$.
+\item For a prescribed marginal triangulation $T_A$, a regular extension using all sites exists if and only if $T_A$ is regular. If it is nonregular, the regular optimization problem with this marginal is infeasible.
+\item For $A=pP\cap\mathbb Z^2$, $B=qP\cap\mathbb Z^2$ with $P$ a lattice polygon and $p,q$ positive integers, every compatible subdivision has at most $2pq\,\Area(P)$ mixed cells. There is a regular subdivision attaining this number. The bowed arcs of Theorem~\ref{thm:tripod}(3) have explicit optimal heights computable in $O(N)$ arithmetic operations.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Higher dimensions}
+For full-dimensional supports in $\mathbb R^d$ the Cayley convention gives cells of type $(k,d-k)$ from simplices with $k+1$ bottom vertices and $d-k+1$ top vertices. In~\cite[eq.~(5)]{BMRSS} the question is which triangulations admit a compatible subdivision satisfying
+\begin{equation}\label{eq:eq5}
+ \|M\|:=\sum_{k=0}^d\binom dk|M_{k,d-k}|\ \ge\
+ (|T_A|^{1/d}+|T_B|^{1/d})^d.
+\end{equation}
+Here $|T_A|$ counts maximal simplices. We specify the triangulations induced by our liftings.
+
+\begin{theorem}[Product refinements and homothetic pairs]\label{thm:products}
+Let $d\ge 2$.
+\begin{enumerate}
+\item \emph{(Product formula.)} Write $d=2r+s$ ($r,s\ge 0$). Let $A_1,\ldots,A_r,B_1,\ldots,B_r\subset\mathbb R^2$ be finite noncollinear planar sets, and let $L_1,\ldots,L_s,M_1,\ldots,M_s\subset\mathbb R$ be finite $1$D chains with $p_i=|L_i|-1\ge 1$ and $q_i=|M_i|-1\ge 1$. For any $T\in GL_d(\mathbb R)$, factorwise dilations $\lambda_j,\mu_j,\alpha_i,\beta_i>0$, and translations $c_A,c_B\in\mathbb R^d$, set
+\begin{align*}
+ A\ &=\ T\bigl(\lambda_1 A_1\times\cdots\times\lambda_r A_r\times\alpha_1 L_1\times\cdots\times\alpha_s L_s\bigr)+c_A\ \subset\ \mathbb R^d,\\
+ B\ &=\ T\bigl(\mu_1 B_1\times\cdots\times\mu_r B_r\times\beta_1 M_1\times\cdots\times\beta_s M_s\bigr)+c_B\ \subset\ \mathbb R^d.
+\end{align*}
+Given regular fine planar liftings $(\omega_{A_j},\omega_{B_j})$ exposing all sites with $\tau_j=\tau(A_j)$, $\sigma_j=\tau(B_j)$, and $m_j=|M_{11}^{(j)}|$, choose strictly convex chain heights with disjoint slope sets in each pair. A common pulling refinement of the separable lifting induces a regular fine mixed subdivision $M$ exposing all sites of $A$ and $B$ whose cell counts obey
+\begin{equation}\label{eq:genpoly}
+ \sum_{k=0}^d \binom{d}{k}|M_{k,d-k}|\,t^k\ =\ \frac{d!}{2^r}\prod_{j=1}^r\bigl(\tau_j t^2+2m_j t+\sigma_j\bigr)\prod_{i=1}^s\bigl(p_i t+q_i\bigr).
+\end{equation}
+
+In particular, if the planar liftings satisfy $m_j\ge (1+D_j)\sqrt{\tau_j\sigma_j}$ for prescribed $D_j\ge 0$, then
+\begin{equation}\label{eq:prodBM}
+\begin{aligned}
+ \|M\|&\ge\frac{d!}{2^r}\prod_{j=1}^r
+ \bigl[(\sqrt{\tau_j}+\sqrt{\sigma_j})^2+2D_j\sqrt{\tau_j\sigma_j}\bigr]
+ \prod_{i=1}^s(p_i+q_i)\\
+ &\ge (|T_A|^{1/d}+|T_B|^{1/d})^d.
+\end{aligned}
+\end{equation}
+Equality between the outer terms requires $m_j=\sqrt{\tau_j\sigma_j}$ and $D_j=0$ for every planar factor, and a common value for all the ratios $\sqrt{\tau_j/\sigma_j}$ and $p_i/q_i$ that occur.
+
+\item \emph{(Universal homothetic equality in $\mathbb R^d$.)} Let $A=\{a_1,\ldots,a_n\}\subset\mathbb R^d$ ($d\ge 2$) be any finite full-dimensional set, let $T_A$ be any regular full triangulation induced by generic $\omega_A:A\to\mathbb R$, and let $B=\lambda A+c$ ($\lambda>0$, $c\in\mathbb R^d$). For every sufficiently small staircase $0<\varepsilon_1<\cdots<\varepsilon_n$, setting $\omega_B(\lambda a_i+c)=\lambda\omega_A(a_i)+\varepsilon_i$ induces a regular fine mixed subdivision exposing every site with $|M_{k,d-k}|=|T_A|$ ($0\le k\le d$) and $\|M\|=2^d|T_A|=(|T_A|^{1/d}+|T_B|^{1/d})^d$.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis on $m_j$ is automatic for a product of chains. For planar factors one can use any certified factor lifts, including the examples above. Transferring a bound from~\cite{DexterI} requires that bound for the particular planar liftings. The homothetic construction builds on the diagonal staircase of~\cite[Theorem~9]{BMRSS}, supplying explicit coherent heights for every positive dilation.
+
+\begin{proposition}[Even-dimensional joins]\label{thm:parity}
+Suppose $A=X_1*\cdots*X_s$ is a full-dimensional affine join in $\mathbb R^{2r}$, with $s,r\ge2$ and $d_i=\dim\aff X_i$. Either one factor is a point, or at least one has dimension at least two. In the second case with no point factors and $2r=4$, the factor dimensions are $2,1$ up to order. In the point case $A=\{p\}*A'$ and every full triangulation satisfies
+\[
+ g_{2r-1}(\partial T_A)=|T_A|+g_{2r-2}(\partial T_{A'})\ge |T_A|+2r,
+\]
+where $g_j$ counts boundary simplices of dimension $j$.
+\end{proposition}
+
+\section{Monotone-tripod duality and the universal ceiling}\label{sec:tripod}
+
+\subsection{Near-top slice geometry of the Cayley prismoid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tripod}(1)]
+\emph{Step 1: Horizontal slice of $\Cay(A,\Delta)$ near $z=1$.} Because $|\Delta|=3$ is noncollinear, $\Delta$ has the unique triangulation $\{\Delta\}$ ($\tau(\Delta)=1$). Every compatible fine mixed subdivision $M$ of $\conv(A+\Delta)$ therefore contains a unique $(0,2)$-cell $a_*+\Delta$ ($a_*\in A$) and partitions $T_A=\mathcal R_0\sqcup\mathcal R_1\sqcup\mathcal R_2$ via $\mathcal R_j=\{F\in T_A:F+b_j\in M_{2,0}\}$.
+
+Write $F\times G$ in a tetrahedron list for the convex hull of the bottom copy of $F$ and the top copy of $G$. Let $\mathcal T$ be the corresponding $3$D triangulation of $\Cay(A,\Delta)$, and slice $\mathcal T$ by the horizontal plane $H_\varepsilon=\{z=1-\varepsilon\}$ for $0<\varepsilon\ll 1$:
+\begin{itemize}\raggedright
+\item the $(1,3)$-tetrahedron $\{a_*\}\times\Delta$ meets $H_\varepsilon$ in the central triangle $\Delta_\varepsilon(a_*):=\varepsilon a_*+(1-\varepsilon)\Delta$;
+\item each $(3,1)$-tetrahedron $F\times\{b_j\}$ ($F\in\mathcal R_j$) meets $H_\varepsilon$ in $\varepsilon F+(1-\varepsilon)b_j$, confined to the $O(\varepsilon)$-disk of radius $\varepsilon\max_{a\in A}\|a\|$ around corner $(1-\varepsilon)b_j$; and
+\item each $(2,2)$-tetrahedron $f\times e_k$ ($f=[u,v]\in E_k(M)$) meets $H_\varepsilon$ in the thin parallelogram strip $\Pi_\varepsilon(f,e_k):=\varepsilon[u,v]+(1-\varepsilon)e_k$, whose two long edges of length $(1-\varepsilon)\|e_k\|$ are parallel to $e_k$ and separated in direction $n_k$ by perpendicular width $\varepsilon|\langle n_k,v-u\rangle|>0$.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step 2: Tracing the outward normal rays $\gamma_k$.} Fix $k\in\{0,1,2\}$, let $m_k=\tfrac12(b_{k+1}+b_{k+2})$ be the midpoint of $e_k$, and trace the outward normal ray
+\[
+ \gamma_k(t)\ :=\ \varepsilon a_*+(1-\varepsilon)m_k+t\,n_k\ \in\ H_\varepsilon\qquad (t\ge 0).
+\]
+
+Choose $\varepsilon$ small enough that displacements of size $2\varepsilon\max_{a\in A}\|a\|$ are smaller than one quarter of each scaled edge length and each distance from the scaled midpoint ray to another scaled edge. These finitely many distances are positive since the entire outward ray except its starting point lies strictly beyond the supporting line. Thus the ray misses the corner cells and the strips indexed by other edges. It crosses the long sides of every strip indexed by $e_k$ in their relative interiors: the projection along $e_k$ stays within $2\varepsilon\max\|a\|$ of its midpoint. To see that the strips occur on the outward side, extend the ray to a line. In a neighborhood of the midpoint of fixed positive radius, the central triangle fills the inward half of the neighborhood for all sufficiently small $\varepsilon$. All candidate strip crossings lie within $O(\varepsilon)$ of the starting point, and disjointness of cell interiors excludes inward crossings.
+
+The successive strips therefore meet along long sides, beginning at the side labelled by $a_*$ and ending at a site maximizing $\langle n_k,\cdot\rangle$. Indeed the exposed face of the whole slice in that direction is the scaled edge translated by the scaled maximizing face of $A$, and it also meets our ray. Common sides have the same labels by the Cayley construction. Each traversal increases the projection strictly, so the path is simple. If the anchor already maximizes the projection the path is empty. All three paths use edges of $T_A$ and hence have no transverse crossings. Their edge counts, with an edge counted separately for each path using it, sum to $|M_{11}|$.
+
+\medskip
+\noindent\emph{Step 3: The Gauss divergence two-path cap.} By Gauss's divergence theorem on $\Delta$,
+\begin{equation}\label{eq:gauss}
+ \sum_{k=0}^2 \|e_k\|\,n_k\ =\ 0,\qquad \|e_k\|>0\quad (k=0,1,2).
+\end{equation}
+Taking the inner product of~\eqref{eq:gauss} with $a-a_*$ for any site $a\in A\setminus\{a_*\}$ gives $\sum_{k=0}^2\|e_k\|\langle n_k,a-a_*\rangle=0$, so $\langle n_k,a-a_*\rangle>0$ can hold for at most \emph{two} indices $k\in\{0,1,2\}$. Because every vertex entered by $P_k$ after $a_*$ satisfies $\langle n_k,a-a_*\rangle>0$, each of the $|A|-1$ non-anchor sites is visited by at most two of $P_0,P_1,P_2$, proving~\eqref{eq:tripodbound}.
+\end{proof}
+
+\subsection{The regularity criterion and the one-ray bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tripod}(2)]
+Adding an affine function $\ell(x,z)=\langle\mu_0,x\rangle+c_0+c_1 z$ to $\Omega$ preserves the lower-hull triangulation of $\Cay(A,\Delta)$. Because $\Delta=\{b_0,b_1,b_2\}$ is affinely independent, there is a unique pair $(\mu_*,-c_*)$ with $\omega_\Delta(b_j)=\langle\mu_*,b_j\rangle-c_*$ ($j=0,1,2$). A dual slope $\mu\in\mathbb R^2$ minimizes $\omega_\Delta(b_j)-\langle\mu,b_j\rangle=\langle\mu_*-\mu,b_j\rangle-c_*$:
+\begin{itemize}\raggedright
+\item uniquely at $b_j$ iff $\mu\in\mu_*+\intr\cone(n_{j+1},n_{j+2})$;
+\item simultaneously along $e_k=[b_{k+1},b_{k+2}]$ iff $\mu\in\mu_*+\mathbb R_{>0}n_k$; and
+\item simultaneously at all three corners of $\Delta$ iff $\mu=\mu_*$.
+\end{itemize}
+
+For a regular subdivision these tests force the stated anchor and colors. Conversely, set $\omega_\Delta(b)=\langle\mu_*,b\rangle$. The hypotheses give exactly the prescribed pure cells. A nontransverse tie of two edges would put a dual edge of $T_A$ along a ray of $\Delta$. Their overlap would contain either a dual vertex of $T_A$ on a ray or the origin $\mu_*$ on the dual edge. Both are excluded. The remaining mixed cells are simplicial.
+
+To see that the pure data determine the rest, fix a bottom edge $f$. In the link of $f$ the intervening top vertices trace a simple chain along the boundary of $\Delta$. Its endpoints come from the labels of the two incident pure triangles for an interior edge. For a boundary edge one endpoint comes from its incident pure triangle and the other lies in the face of $\Delta$ maximizing the outer normal of $f$. If that maximizing face is an edge, the endpoint can depend on the boundary triangulation. In that case contract this top edge in the triangle boundary: it is parallel to $f$ and cannot occur as a step. For any endpoint $v$ of $f$ other than $a_*$, the positive dependence in~\eqref{eq:gauss} and spanning of the normals imply that some $k$ satisfies $\langle n_k,v-a_*\rangle<0$. Then $e_k$ cannot occur on $f$ in either subdivision by part~(1).
+
+In the parallel case this forbidden edge differs from the contracted one, because the latter's outer normal maximizes on $f$. Thus deleting the forbidden edge leaves a tree, also after the possible contraction. The simple chain is determined by its endpoints in that tree. In the contracted case there is at most one remaining available step, so contraction loses no step information. Hence the mixed cells agree for every $f$. Equivalently, the three rays encounter exactly the prescribed paths.
+
+To prove~\eqref{eq:slice3}, pick $k\in\{0,1,2\}$ maximizing $s_k:=|\{\langle n_k,a\rangle:a\in A\}|-1$, let $n_k^\perp\in S^1$ be orthogonal to $n_k$, and set
+\[
+ \omega_A(a)\ =\ \langle n_k,a\rangle^2+\varepsilon\langle n_k^\perp,a\rangle^2+\delta\psi(a),\qquad
+ \omega_\Delta(b_j)\ =\ K\,\mathbf 1_{\{j=k\}}.
+\]
+
+Choose $K$ large enough to keep $b_k$ strictly above its two tied companions along $\mu=2t n_k$ for the compact interval from the least to the greatest projection of $A$. At each projected value $t$ the leading cost on $A$ is $(\langle n_k,a\rangle-t)^2-t^2$. The finite positive gaps to other levels survive small $\varepsilon$ and then a sufficiently small generic perturbation $\delta\psi$. Such a perturbation keeps all sites exposed, since the unperturbed quadratic form is positive definite. It also breaks ties within each level and makes the subdivision fine. Indeed any affine dependence in the Cayley configuration involves the bottom sites, since the three top sites are independent. The sweep visits each level and therefore has at least $s_k$ transitions. As $|P_j|\le s_j$ in every subdivision, $R_{\mathrm{all}}\le\sum_j s_j\le3s_k\le3R$.
+\end{proof}
+
+\subsection{The product ceiling}
+\begin{proof}[Proof of Theorem~\ref{thm:tripod}(3)]
+Put $a=|A|$, $b=|B|$, $p=\tau(A)+\tau(B)$ and $q=|M_{11}|$. The boundary of the slice has $b(A)+b(B)$ segments. Indeed in each supporting direction the exposed summands are vertices or subdivided edges. When both are edges, their Cayley face is a strip with all its vertices on two parallel sides. Every triangle in the strip has exactly one base interval, and each interval is used once. This also describes the case with only one exposed edge. Counting incidences gives $2E=3p+4q+b(A)+b(B)$, and Euler's formula yields
+\[
+ |V(M)|=1+E-p-q=a+b-1+q.
+\]
+Since $V(M)\subseteq A+B$ and $|A+B|\le ab$, the ceiling follows.
+
+For the arcs take $h_A(t)=t^2+t^3$ and $h_B(s)=s^2+s^3$. The simultaneous ties at $t-1,t$ and $s-1,s$ have equations
+\begin{align*}
+ \mu_x-\varepsilon(2t-1)\mu_y&=(2t-1)+3t^2-3t+1,\\
+ \mu_y-\varepsilon(2s-1)\mu_x&=(2s-1)+3s^2-3s+1 .
+\end{align*}
+For $1\le t<n$, $1\le s<m$ the determinant is $1-\varepsilon^2(2t-1)(2s-1)>0$. Both components of the solution are positive. The cost $u^3+(1+\varepsilon\mu_y)u^2-\mu_xu$ is strictly convex on nonnegative integers, and so is its counterpart for $B$. Thus each pair of ties gives a mixed parallelogram, exposing all sites in total.
+
+The cost polynomials are monic cubics, so four sites cannot tie on either side. At a triple tie $i,j,k$ on $A$, comparison of coefficients gives
+$\mu_y=-(1+i+j+k)/\varepsilon$ and $\mu_x=-(ij+jk+ki)$. Thus $1+\varepsilon\mu_x>1/4$, and the $B$ cost is uniquely minimized at zero. The same holds with the two roles interchanged. Finally no edge of $A$ is parallel to an edge of $B$, since the relevant determinants have a factor $1-\varepsilon^2(i+j)(s+t)>0$. Consequently the lifting is fine, and all $(n-1)(m-1)$ crossings count.
+\end{proof}
+
+\subsection{Regular optimization by orderings}\label{sec:records}
+
+For $k=0,1,2$, let $x_k(a)=\langle n_k,a\rangle$, allowing any positive rescaling of each normal. In a permutation $a_1,\ldots,a_n$ of $A$ count a record on ray $k$ at position $i>1$ if
+\[
+ x_k(a_i)>\max_{j<i} x_k(a_j).
+\]
+Let $r$ be the total number of these records, counting a position once for each ray on which it sets a record. We claim that
+\begin{equation}\label{eq:records}
+ R(A,\Delta)=\max_{\text{permutations of } A} r.
+\end{equation}
+
+\emph{From a lifting to an order.}
+Subtract the affine function agreeing with the three top heights, extended independently of the last coordinate. All top heights are now zero. Sort the bottom sites by nondecreasing adjusted height $h$, breaking ties arbitrarily. The anchor is the unique first site. Each later site $a_i$ visited on ray $k$ uniquely minimizes $h(a)-t x_k(a)$ for some $t>0$ on that ray, since consecutive crossings are transverse and distinct. For $j<i$ the strict inequality of costs and $h(a_j)\le h(a_i)$ imply $x_k(a_j)<x_k(a_i)$. Thus every step ends at a record.
+
+\emph{From an order to a lifting.}
+Set all top heights to zero and give $a_i$ provisional height $h_i=D^{2i}$ with $D>1$ large. For each record $(i,k)$ use slope $\mu=D^{2i+1}n_k$. At that slope $a_i$ uniquely minimizes the bottom cost. Against earlier sites the strict projection gain times $D^{2i+1}$ dominates $D^{2i}$. Against later sites the increase in height has order at least $D^{2i+2}$ and dominates all projection differences times $D^{2i+1}$. The first site uniquely minimizes at zero.
+
+We need a full lifting, even for sites that never set a record. Let $W$ contain these finitely many witnesses $(i,\mu)$, including $(1,0)$. For sufficiently small $\eta>0$ set
+\[
+ g(a)=\max_{(i,\mu)\in W}
+ \bigl\{h_i+\langle\mu,a-a_i\rangle+\eta\|a-a_i\|^2\bigr\}.
+\]
+At a site with a witness the value remains $h_i$, by the strict inequalities at the witnesses of other sites and finiteness. Thus each witness still gives a strict minimum, with slack at least $\eta\|a-a_i\|^2$ away from $a_i$. At every site the tangent plane to any active quadratic lies strictly below $g$ at all other sites. Hence all bottom sites are exposed. A sufficiently small generic perturbation of bottom heights preserves these strict minima and full exposure. It gives a fine lifting since every Cayley circuit involves a bottom site. Each ray visits every one of its records in order, starting at $a_1$, and so yields at least its record count in mixed cells. This proves~\eqref{eq:records}.
+
+\emph{Algorithm.}
+Replace coordinate values by their ranks, with equal values sharing a rank. A state $v$ is the triple of running maxima. Initialize each possible one-site state with score zero. Appending a site with rank vector $w$ leads to $v'=\max(v,w)$ coordinatewise, with gain $|\{k:w_k>v_k\}|$. Ignore transitions with zero gain. Every used site stays dominated by the state, so no positive transition reuses a site. Conversely one can omit zero-gain steps of a permutation and append any unused sites at the end. Thus the longest path to the triple of global maxima yields exactly~\eqref{eq:records}. The sum of ranks strictly increases along each transition, and there are at most $n^3$ states with at most $n$ transitions each. This gives $O(n^4)$ operations and $O(n^3)$ space, including predecessor pointers for an optimal ordering. For rational input, unnormalized edge normals give rational comparisons of polynomial bit size.
+
+\subsection{Retaining the sites of two paths}\label{sec:merge}
+\begin{proof}[Proof of the lower bound in Theorem A]
+Take an arbitrary compatible subdivision. For any two of its paths use their normal functionals as coordinates $x,y$. Translate the common vertex of the corresponding top edges to zero. Those edges $e_x,e_y$ now lie respectively on the negative $y$-axis and the negative $x$-axis. If $p$ is a site on the first path and $q$ on the second, then
+\begin{equation}\label{eq:heads}
+ p\ne q\quad\Longrightarrow\quad x(q)<x(p)\ \text{ or }\ y(p)<y(q).
+\end{equation}
+Indeed the Cayley faces $\{p\}\times e_x$ and $\{q\}\times e_y$ can meet only on the top when $p\ne q$. Slicing at height $t/(1+t)$ and rescaling by $1+t$ makes $p+t e_x$ and $q+t e_y$ disjoint for every $t>0$. If both strict inequalities failed, the point $(x(p),y(q))$ would lie in both closed segments for all large $t$. This also handles equality in either coordinate.
+
+Merge the two lists in path order, beginning with their common anchor. When the next sites $p,q$ agree, output the site once and advance both lists. Otherwise, if $x(q)<x(p)$, output $q$ and advance the second list. In the remaining case $y(p)<y(q)$, so output $p$ and advance the first. When one list ends, append the other. A site output from just one list has strictly smaller projection in the other coordinate than every remaining site of that other list. In particular it cannot be repeated. Induction shows that every noninitial site of each path is a record in its own coordinate. Append any unused sites.
+
+Taking the two longest paths of a maximizing unrestricted subdivision, write their lengths as $u,v$ and the third length as $w\le\min(u,v)$. Our ordering starts at the same anchor. If $w>0$ there must be at least one record on the third ray since its maximum exceeds the anchor projection. The lifting in Section~\ref{sec:records} consequently gives
+\[
+ R\ge u+v+\mathbf{1}_{\{w>0\}}\ge
+ \min\{K,\lceil 2K/3\rceil+1\},\qquad K=u+v+w.
+\]
+If $w=0$ the first bound gives $R=K$, and if $w>0$ use $w\le\lfloor K/3\rfloor$. The construction retains the specified sites of the two paths in order. Extra sites may intervene, so it gives no prescription of their successive edges.
+\end{proof}
+
+\subsection{An integer family attaining the finite bound}\label{sec:blocks}
+\begin{proof}[Proof of sharpness in Theorem A]
+Let $m_0,m_1,m_2$ be any positive integers and $H=1+\max_i m_i$. Take top sites $b_0=(-1,0)$, $b_1=(0,-1)$, $b_2=(0,0)$. Use the three unnormalized outward normal functionals
+\[
+ x_0(x,y)=x,\qquad x_1(x,y)=y,\qquad x_2(x,y)=-x-y.
+\]
+In the bottom support put the origin $O$ and three blocks $U_i$ of sites $u_{i,t}$, $1\le t\le m_i$, characterized by
+\[
+ x_i(u_{i,t})=t,\qquad x_{i-1}(u_{i,t})=H,\qquad x_{i+1}(u_{i,t})=-H-t,
+\]
+with indices modulo three. In ordinary coordinates the three blocks are $(t,-H-t)$, $(H,t)$ and $(-H-t,H)$. We will show that
+\begin{equation}\label{eq:blockcounts}
+ K=3+\sum_i m_i,\qquad R=K-\min_i m_i .
+\end{equation}
+
+\emph{Projection bounds.}
+With anchor $O$, path $i$ has at most $m_i+1$ steps since its distinct positive projections are $1,\ldots,m_i,H$. For anchor $u_{i,t}$, path $i-1$ is empty, path $i$ has at most $m_i-t+1$ steps, and path $i+1$ has at most $t+m_{i+1}+1$ steps. The last count includes $t-1$ higher negative levels, zero and $m_{i+1}+1$ positive levels. Their sum is at most $m_i+m_{i+1}+2$. This proves the unrestricted upper bound and rules out noncentral anchors for the claimed regular optimum.
+
+\emph{Regular optimum.}
+In an ordering beginning at $O$, the first block site, say from $U_i$, immediately reaches the final value $H$ on ray $i-1$. It precludes all $m_{i-1}$ intermediate positive records on that ray. This gives the upper bound for $R$ by~\eqref{eq:records}. Choose $i$ with $m_{i-1}$ smallest and append the three blocks in order $U_i,U_{i+1},U_{i-1}$, each in increasing $t$. Rays $i$ and $i+1$ attain all their positive levels and ray $i-1$ has one record. This proves the second formula, given the claimed value of $K$.
+
+\emph{Unrestricted construction.}
+The boundary of the bottom hull visits the blocks in cyclic order, within each block in increasing $t$. In block zero the points have $x_2=H$, and the chord from $u_{0,m_0}$ to $u_{1,1}$ has outward normal $(H+m_0+1,-(H-m_0))$. This functional increases along $U_0$, decreases along $U_1$, and is negative on $U_2$. It ties the chord endpoints and uniquely selects $b_1$ on the top. The map $(x,y)\mapsto(-x-y,x)$ cycles the three rays of first sites, taking the formula for one block to that for the next. On the top, compose it with translation by $(-1,0)$ to cycle the top labels. Thus the same checks apply cyclically with the corresponding block lengths. The first sites of the three blocks sum to zero and are noncollinear, so $O$ is interior.
+
+Use the bottom fan at $O$ and the anchor tetrahedron $\{O\}\times\Delta$. For each $i$ use the path
+\[
+ P_i=(O,u_{i,1},\ldots,u_{i,m_i},u_{i+1,1}).
+\]
+For each directed step $f$ add $f\times e_i$. For every step after the first, complete its bottom fan triangle with top label $b_{i+2}$. Figure~\ref{fig:blocks} illustrates the construction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(0.55cm,0cm)},y={(0.275cm,0.47631cm)},font=\small,>=Latex]
+\coordinate (O) at (0,0);
+\foreach \t in {1,2,3}{
+ \coordinate (a\t) at (\t,{-4-\t});
+ \coordinate (b\t) at (4,\t);
+ \coordinate (c\t) at ({-4-\t},4);
+ \foreach \q in {a,b,c}{\draw[black!35] (O)--(\q\t);}
+}
+\foreach \p/\q/\col in {a/b/blue!75!black,b/c/teal!80!black,c/a/red!70!black}{
+ \draw[->,very thick,\col] (O)--(\p1);
+ \draw[->,very thick,\col] (\p1)--(\p2);
+ \draw[->,very thick,\col] (\p2)--(\p3);
+ \draw[->,very thick,\col] (\p3)--(\q1);
+}
+\foreach \v in {O,a1,a2,a3,b1,b2,b3,c1,c2,c3}{\fill (\v) circle (1.25pt);}
+\node[below left] at (O) {$O$};
+\node[left] at (a1) {$u_{0,1}$};
+\node[right] at (b1) {$u_{1,1}$};
+\node[above] at (c1) {$u_{2,1}$};
+\node[below right,blue!75!black] at ($(a3)!0.45!(b1)$) {$P_0$};
+\node[above,teal!80!black] at ($(b3)!0.5!(c1)$) {$P_1$};
+\node[left,red!70!black] at ($(c3)!0.5!(a1)$) {$P_2$};
+\end{tikzpicture}
+\caption{Bottom fan and three paths for $m_0=m_1=m_2=3$ in oblique coordinates. Twelve mixed cells are compatible. The regular optimum is nine.}\label{fig:blocks}
+\end{figure}
+
+Here is the face verification. Each directed step with vector $d$ satisfies $\det(d,b_{i+2}-b_{i+1})=x_i(d)>0$. Across a face joining the step to $b_{i+2}$ the pure triangle must therefore be on the left, and across the face at $b_{i+1}$ it must be on the right. On the initial spoke the adjacent triangles have exactly these labels. Each unused spoke has the same label on both sides. Along a boundary step the left label is $b_{i+2}$, leaving only the face at $b_{i+1}$ unpaired.
+
+Faces with two top vertices pair along the path because the projections strictly increase. The first pairs with the anchor tetrahedron and the last is $\{u_{i+1,1}\}\times e_i$. For a block $U_i$ the terminal face of $P_{i-1}$ and the remaining boundary faces of its within-block steps triangulate precisely the lateral face $\conv U_i\times e_{i-1}$ in Cayley notation. They form the fan from $b_{i+1}$ to the bottom intervals and the triangle joining $u_{i,1}$ to the top edge. This description includes $m_i=1$, when there are no intervals. The remaining three chords carry the supporting labels calculated above. These exhaust the lateral boundary, since a lateral facet must expose an edge of at least one base. Both bases are covered by their prescribed triangulations.
+
+To justify the face test, along a generic line from outside the hull the two tetrahedra at every paired facet give opposite jumps in the sum of their indicators. The boundary jumps coincide with those of the hull, so coverage has multiplicity one off the face planes. Closure gives coverage everywhere. At a contact point $z$, take a ball so small that it meets only simplices and faces containing $z$. Generic polygonal paths within the ball and hull between incident tetrahedron interiors avoid edges and cross only paired facets. The minimal face containing $z$ agrees on both sides of each crossing. Hence all tetrahedra containing $z$ have a common face containing it. Applied at every point of a pairwise intersection this proves the common-face property.
+
+Thus the subdivision has $\sum_i(m_i+1)$ mixed cells, proving~\eqref{eq:blockcounts}. For any $K\ge6$ distribute $K-3$ as evenly as possible among the three positive block sizes. Then $\min m_i=\lfloor K/3\rfloor-1$, giving the asserted sharp bound. Equal blocks tending to infinity give the infimum $2/3$.
+\end{proof}
+
+\subsection{Injective projections}\label{sec:strict}
+\begin{proof}[Proof of the stronger bound in Theorem A]
+Assume all three projection orders are strict. We use an insertion property of records. Start with any ordering of a subset of sites, including a designated first site. Mark any set of its records that we wish to preserve. Mark the initial site in all three coordinates as well, without adding to its score.
+
+To insert an omitted site $q$, find the last position at which some marked coordinate has value smaller than the corresponding value at $q$. Such a position exists, since by~\eqref{eq:gauss} and spanning, $q$ improves on the initial site in at least one direction. Insert $q$ immediately after that position. The marked coordinate was a strict record, so $q$ sets a new record in it. Every later marked value is strictly larger than the corresponding projection of $q$, by the choice of position and injectivity. Thus every mark is retained. Mark this new record permanently before the next insertion. At each stage the marked positions, including all previously inserted sites, are records in their marked coordinates, with the initial site still first. Thus the score increases by at least one per insertion over the initially marked count.
+
+Now take a maximizing compatible subdivision and let $D$ count its nonanchor sites visited on two paths. By Theorem~\ref{thm:tripod}(1), no site other than the anchor has three visits. Therefore
+\[
+ D\ge K-(|A|-1).
+\]
+Choose a path containing at least $\lceil 2D/3\rceil$ of the doubly visited sites. Start our order with the anchor and then just these doubly visited sites in path order. Each sets records in both of its path coordinates. Indeed two sites shared with the same second path occur in the same order on both paths by~\eqref{eq:heads}. A site shared with the other path has negative projection relative to the anchor in the remaining direction by~\eqref{eq:gauss}. It therefore cannot obstruct the second record.
+
+Mark both records of each selected site and insert the others. By~\eqref{eq:records},
+\[
+ R\ge |A|-1+\lceil 2D/3\rceil
+   \ge\left\lceil\frac{2K+|A|-1}{3}\right\rceil
+   \ge\lceil 5K/6\rceil,
+\]
+where the last step uses $K\le 2(|A|-1)$. For the concentric family in Theorem~\ref{thm:reggap}(3), $K=6L$, $|A|-1=3L$ and $R=5L$. Its three orders are strict by~\eqref{eq:shellorder} and the distinct negative projections. Hence equality holds throughout.
+\end{proof}
+
+\section{The seven-vertex threshold and a gap with strict projections}\label{sec:reggap}
+
+\subsection{The cyclic telescoping torque obstruction}
+
+The obstruction separating $R(A,B)$ from $R_{\mathrm{all}}(A,B)$ is a telescoping identity along the three straight rays of a tropical line.
+
+\begin{lemma}[Cyclic telescoping torque obstruction]\label{lem:torque}
+Let $\Delta=\{b_0,b_1,b_2\}\subset\mathbb R^2$ be a noncollinear triangle with edges $e_k=[b_{k+1},b_{k+2}]$ and outward unit normals $n_0,n_1,n_2\in S^1$ (indices modulo~$3$), and let $\pi$ be a permutation of $\{0,1,2\}$. If three sites $u_0,u_1,u_2\in A$ satisfy
+\begin{equation}\label{eq:posproj}
+ \langle n_{\pi(k)},\,u_{k+1}-u_k\rangle\ >\ 0\qquad\text{for all }k\in\{0,1,2\},
+\end{equation}
+then \emph{no} regular fine mixed subdivision of $\conv(A+\Delta)$ can simultaneously contain $[u_0,u_1]+e_{\pi(0)}$, $[u_1,u_2]+e_{\pi(1)}$, and $[u_2,u_0]+e_{\pi(2)}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $(\omega_A,\omega_\Delta)$ exposed all three cells $[u_k,u_{k+1}]+e_{\pi(k)}$ ($k=0,1,2$), and let $\mu_*\in\mathbb R^2$ be the dual slope tying $\Delta$. The dual witness $\mu^{(k)}$ of $[u_k,u_{k+1}]+e_{\pi(k)}$ must lie on the ray $\mu^{(k)}=\mu_*+t_k n_{\pi(k)}$ with $t_k>0$, and must tie $u_k$ with $u_{k+1}$ on $A$:
+\[
+ \omega_A(u_{k+1})-\omega_A(u_k)\ =\ \langle\mu_*,\,u_{k+1}-u_k\rangle+t_k\langle n_{\pi(k)},\,u_{k+1}-u_k\rangle.
+\]
+Summing over $k=0,1,2$ telescopes both the left-hand side and the $\mu_*$-term to zero, leaving $0=\sum_{k=0}^2 t_k\langle n_{\pi(k)},u_{k+1}-u_k\rangle>0$, a contradiction.
+\end{proof}
+
+\subsection{Lee's six-point threshold and the integer witness}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex, font=\footnotesize]
+  \begin{scope}[xshift=0cm, yshift=0.12cm, scale=0.27]
+    \coordinate (O) at (0,0);
+    \coordinate (W1) at (8,3);
+    \coordinate (W2) at (-7,6);
+    \coordinate (W0) at (-2,-9);
+
+    \fill[gray!7] (W1) -- (W2) -- (W0) -- cycle;
+    \draw[gray!70, thick] (W1) -- (W2) -- (W0) -- cycle;
+    \draw[gray!80, thick] (O) -- (W1) (O) -- (W2) (O) -- (W0);
+
+    % Cyclic outer transitions blocked by Lemma 3.1
+    \draw[very thick, red!75!black, ->] (W0) -- node[left, font=\scriptsize, xshift=-1pt] {$e_0:\,+10$} (W2);
+    \draw[very thick, red!75!black, ->] (W2) -- node[above, font=\scriptsize, yshift=1pt] {$e_2:\,+15$} (W1);
+    \draw[very thick, red!75!black, ->] (W1) -- node[below right, font=\scriptsize] {$e_1:\,+18$} (W0);
+
+    \foreach \pt in {O,W0,W1,W2} {
+      \fill[black] (\pt) circle (2pt);
+    }
+    \node[above, font=\scriptsize] at (-0.4,0.45) {$a_*=(0,0)$};
+    \node[right, font=\scriptsize] at (W1) {$w_1=(8,3)$};
+    \node[above left, font=\scriptsize] at (W2) {$w_2=(-7,6)$};
+    \node[below, font=\scriptsize] at (W0) {$w_0=(-2,-9)$};
+
+  \end{scope}
+\end{tikzpicture}
+\caption{The integer example. The arrows show the three outer transitions required for six mixed cells. The labels give their positive projections onto the corresponding unnormalized normals.}\label{fig:tripod}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reggap}(1)--(2)]
+\textbf{(1) Universal equality for $|A|+|B|\le 6$.} Noncollinearity forces $|A|,|B|\ge 3$, so $|A|+|B|\le 6$ implies $|\Cay(A,B)|=6=3+3$ in $\mathbb R^3$. By Lee's theorem on $(d+3)$-point configurations in $\mathbb R^d$~\cite{Lee} (see~\cite{DLRS}), every triangulation of $\Cay(A,B)$ is regular, giving $R(A,B)=R_{\mathrm{all}}(A,B)$.
+
+\medskip
+\noindent\textbf{(2) Minimal $4+3=7$ witness $(A_{\rm int},\Delta_{\rm int})$.} Write $a_*=(0,0)$, $w_0=(-2,-9)$, $w_1=(8,3)$, $w_2=(-7,6)$ for $A_{\rm int}$ and $b_0=(3,0)$, $b_1=(-2,2)$, $b_2=(-1,-3)$ for $\Delta_{\rm int}$ (Figure~\ref{fig:tripod}). Since $a_*=\frac{69}{210}w_0+\frac{75}{210}w_1+\frac{66}{210}w_2\in\intr\conv\{w_0,w_1,w_2\}$, both $A_{\rm int}$ and $\Delta_{\rm int}$ admit \emph{unique} ($2$D-regular) planar triangulations. Outward unnormalized edge normals $N_k=\|e_k\|n_k$ of $\Delta_{\rm int}$ are $N_0=(-5,-1)$, $N_1=(3,-4)$, and $N_2=(2,5)$, ordering $A_{\rm int}$ strictly along each direction:
+\begin{align*}
+ k=0:\quad &\langle N_0,w_1\rangle=-43\ <\ \langle N_0,a_*\rangle=0\ <\ \langle N_0,w_0\rangle=19\ <\ \langle N_0,w_2\rangle=29,\\
+ k=1:\quad &\langle N_1,w_2\rangle=-45\ <\ \langle N_1,a_*\rangle=0\ <\ \langle N_1,w_1\rangle=12\ <\ \langle N_1,w_0\rangle=30,\\
+ k=2:\quad &\langle N_2,w_0\rangle=-49\ <\ \langle N_2,a_*\rangle=0\ <\ \langle N_2,w_2\rangle=16\ <\ \langle N_2,w_1\rangle=31.
+\end{align*}
+
+\emph{Topological attainment $R_{\mathrm{all}}(A_{\rm int},\Delta_{\rm int})=6$.} Partition $\Cay(A_{\rm int},\Delta_{\rm int})\subset\mathbb R^3$ into $10$ tetrahedra:
+\begin{itemize}\raggedright
+\item $1$ $(1,3)$-anchor $\{a_*\}\times\Delta_{\rm int}$ and $3$ $(3,1)$-tetrahedra $\{a_*,w_0,w_2\}\times\{b_1\}$, $\{a_*,w_1,w_0\}\times\{b_2\}$, $\{a_*,w_2,w_1\}\times\{b_0\}$;
+\item $3$ inner $(2,2)$-steps $[a_*,w_k]\times e_k$ ($k=0,1,2$); and
+\item $3$ outer cyclic $(2,2)$-steps $[w_0,w_2]\times e_0$, $[w_1,w_0]\times e_1$, $[w_2,w_1]\times e_2$.
+\end{itemize}
+
+In the displayed order the absolute determinants are
+\[
+ 23,75,66,69,19,12,16,10,18,15.
+\]
+Their sum is $323$, six times the hull volume. For clarity, the following finite test reproduces this certificate and the next one. For the hull, enumerate triples of outer vertices with all other outer vertices strictly on one side and sum their absolute cone determinants from a bottom site. Omit the bottom face when coning from the base. For each tetrahedron write the four facet halfspaces with the omitted vertex inside. For each pair, solve every independent triple of bounding plane equations from the eight inequalities. Keep the solutions satisfying all eight. In each case the resulting set equals the common vertices of the pair. These are all extreme points of the bounded intersection, giving the common-face condition. The volume sum then proves coverage. Here the upper bound in~\eqref{eq:tripodbound} is six, proving unrestricted optimality.
+
+\emph{Regular upper and lower bounds $R(A_{\rm int},\Delta_{\rm int})=5$.} In any $6$-cell subdivision $M$, choosing anchor $w_0$ caps $|P_1|=0$ and $|P_0|\le 1$ ($|M_{11}|\le 4$), and symmetrically for $w_1,w_2$. Thus the anchor must be $a_*=(0,0)$, forcing $|P_0|=|P_1|=|P_2|=2$. By the projection table above, the unique length-$2$ increasing paths from $a_*$ are $P_0=(a_*,w_0,w_2)$, $P_1=(a_*,w_1,w_0)$, and $P_2=(a_*,w_2,w_1)$. Their outer edges satisfy
+\[
+ \langle N_0,w_2-w_0\rangle=10>0,\qquad \langle N_2,w_1-w_2\rangle=15>0,\qquad \langle N_1,w_0-w_1\rangle=18>0.
+\]
+
+This contradicts Lemma~\ref{lem:torque}. For the reverse bound take
+$\omega_A(a_*,w_0,w_2,w_1)=(0,1,2,4)$ and $\omega_\Delta=0$. The minimizing sites along the rays $tN_k$, $t\ge0$, in order, are
+\[
+ (a_*,w_0,w_2),\qquad (a_*,w_0),\qquad (a_*,w_2,w_1).
+\]
+The respective breakpoints are $(1/19,1/10)$, $1/30$, and $(1/8,2/15)$. All other costs are strictly larger at each breakpoint. These five transverse ties survive a sufficiently small generic perturbation. All sites remain exposed, proving regular optimality.
+\end{proof}
+
+\begin{example}\label{ex:nine}
+This example has a maximizing unrestricted subdivision with a regular bottom marginal. Label the bottom sites $0,\ldots,5$ and the top sites $6,7,8$, in order, by
+\begin{align*}
+ A&=\{(60,0),(-30,52),(-30,-52),(19,5),(-14,14),(-5,-19)\},\\
+ \Delta&=\{(10,1),(-6,8),(-4,-9)\}.
+\end{align*}
+The three increasing projection orders are $035412$, $143520$, $254301$. From each outer anchor the sum of the available path lengths is six, and from each inner anchor it is nine. To attain nine, the paths must take every step after the anchor. Their last edges are then $1\to2$, $2\to0$, $0\to1$, excluding a regular lifting by Lemma~\ref{lem:torque}.
+
+The following list gives an unrestricted realization with nine mixed cells. Each word denotes one tetrahedron:
+\[
+\begin{gathered}
+ 0137\quad0256\quad0356\quad1248\quad1347\quad2458\quad3456\quad5678\\
+ 4578\quad1478\quad1278\quad2568\quad0268\quad4567\quad3467\quad0367\quad0167.
+\end{gathered}
+\]
+The preceding intersection test gives common faces for all $136$ pairs. Coning the nonbase hull facets to site $0$ and summing the tetrahedral determinants both give $11454$. The first seven tetrahedra induce exactly the bottom triangulation from heights $(0,0,0,-1,-1,-1)$, as one checks by interpolating each triangle's plane and testing the three remaining heights. This is an existence statement about a regular marginal.
+
+For the regular maximum take bottom heights $(16,5,9,0,2,1)$ and zero top heights. Along the three rays $tN_k$ starting at the origin, the lower envelopes of the six costs give
+\[
+\begin{array}{ccl}
+ N_k & \text{sites} & \text{successive breakpoints }t \\
+ (-17,-2)&35412&1/456,\;1/87,\;3/196,\;1/52\\
+ (10,-14)&3520&1/96,\;2/53,\;7/172\\
+ (7,16)&31&5/409 .
+\end{array}
+\]
+At each listed breakpoint only the indicated pair attains the minimum. A generic perturbation preserves these eight crossings and full exposure. Thus $R=8$ and $R_{\rm all}=9$.
+\end{example}
+
+\subsection{Concentric spiral propellers and the \texorpdfstring{$5L$}{5L} versus \texorpdfstring{$6L$}{6L} gap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reggap}(3)]
+Write $a_*=(0,0)$ and $u_{\ell,k}=3^\ell u_k$ ($1\le\ell\le L$, $k\in\{0,1,2\}$ modulo~$3$) for $(A_L,\Delta)$ in~\eqref{eq:propeller}. By $120^\circ$ symmetry $\langle n_k,u_{\ell,k+r}\rangle=3^\ell\langle n_0,u_r\rangle$, all normal projections are controlled by
+\begin{align*}
+ \alpha &:=\ \langle n_0,u_0\rangle\ =\ \cos 65^\circ\ \approx\ 0.42262,\qquad
+ \beta\ :=\ \langle n_0,u_1\rangle\ =\ \cos 55^\circ\ \approx\ 0.57358,\\
+ \gamma &:=\ \langle n_0,u_2\rangle\ =\ -\cos 5^\circ\ \approx\ -0.99619.
+\end{align*}
+We have $0<\alpha<\beta<3\alpha$ and $\gamma<-1/3$. Indeed $\alpha=\sin25^\circ>25/90$ by strict concavity of sine on the first quadrant, $\beta=\sin35^\circ<\sin45^\circ<3(25/90)$ and $\cos5^\circ>\cos60^\circ$. Thus the positive projections along each $n_k$ interleave strictly shell-by-shell:
+\begin{equation}\label{eq:shellorder}
+ 0=\langle n_k,a_*\rangle<\langle n_k,u_{1,k}\rangle<\langle n_k,u_{1,k+1}\rangle<\cdots<\langle n_k,u_{L,k}\rangle<\langle n_k,u_{L,k+1}\rangle,
+\end{equation}
+while $\langle n_k,u_{\ell,k+2}\rangle=3^\ell\gamma<0$ on every ring $\ell\ge 1$.
+
+\medskip
+\noindent\emph{Step 3a: Unrestricted attainment.}
+Use the anchor tetrahedron $\{a_*\}\times\Delta$. Color each bottom triangle with the index of the top vertex completing its pure tetrahedron. In the central ring give $[a_*,u_{1,k},u_{1,k+1}]$ color $k+2$, where brackets denote convex hull. Between rings $\ell$ and $\ell+1$ take the triangles
+\begin{align*}
+ F^-_{\ell,k}&=[u_{\ell,k},u_{\ell,k+1},u_{\ell+1,k}]
+                      &&\text{of color }k+1,\\
+ F^+_{\ell,k}&=[u_{\ell,k+1},u_{\ell+1,k+1},u_{\ell+1,k}]
+                      &&\text{of color }k+2 .
+\end{align*}
+These split each trapezoid of the annulus along its indicated diagonal. Add a tetrahedron $f\times e_k$ for every successive edge $f$ in
+\[
+ P_k=(a_*,u_{1,k},u_{1,k+1},u_{2,k},u_{2,k+1},\ldots,u_{L,k},u_{L,k+1}),
+\]
+with the sequence truncated after the first ring if $L=1$.
+
+We verify the oriented faces. For a directed path step $d$, the determinant $\det(d,b_{k+2}-b_{k+1})=\|e_k\|\langle n_k,d\rangle$ is positive. Thus the mixed tetrahedron pairs with the pure triangle on the left at label $b_{k+2}$ and with the one on the right at $b_{k+1}$: in a transverse slice the strip runs from the right label to the left label. On a center spoke the two incident colors are $k+2$ on the left and $k+1$ on the right. On a directed ring edge the triangle inside the ring has color $k+2$, and the outer $F^-_{\ell,k}$ has color $k+1$ when present. On the annulus diagonal from $u_{\ell,k+1}$ to $u_{\ell+1,k}$, the left triangle is $F^+_{\ell,k}$ and the right one $F^-_{\ell,k}$. The unused radial edge between consecutive copies of $u_k$ has adjacent triangles $F^-_{\ell,k}$ and $F^+_{\ell,k-1}$, both of color $k+1$, so their pure tetrahedra meet directly.
+
+Faces with two top vertices pair consecutively along each path, since the projections strictly increase. At the start they meet the anchor tetrahedron, whose opposite corner lies on the inward side of $e_k$. At the end the vertex $u_{L,k+1}$ maximizes the projection onto $n_k$, giving a supporting face. The other unmatched lateral faces are the last ring edges with label $b_{k+1}$. Indeed the outer normal of the ring edge with $k=0$ has angle $80^\circ$ and uniquely selects $b_1$ at $25^\circ$ over $b_2$ at $145^\circ$ and $b_0$ at $265^\circ$. Rotation gives the other two. These six supported faces exhaust the lateral facets, as the two hull triangles have no parallel edges. The bottom and top triangulations supply the two bases.
+
+The face test in Section~\ref{sec:blocks} now proves coverage and the common-face property. By~\eqref{eq:tripodbound} this gives $R_{\mathrm{all}}=6L$.
+
+\medskip
+\noindent\emph{Step 3b: Regular upper bound $R(A_L,\Delta)\le 5L$.} Let $M$ be any regular subdivision of $(A_L,\Delta)$ with anchor $a_*'\in A_L$ and tripod paths $P_0,P_1,P_2$. Group $A_L\setminus\{a_*'\}$ into $L$ triples $S_1,\ldots,S_L$ by setting $S_\ell=R_\ell:=\{u_{\ell,0},u_{\ell,1},u_{\ell,2}\}$ when $a_*'=a_*$ (or replacing $a_*'\in R_{\ell_0}$ by $a_*$ in $S_{\ell_0}$ when $a_*'\in R_{\ell_0}$). Writing $\deg_{\mathrm{in}}(v)$ for the number of paths visiting $v$, we verify $\sum_{v\in S_\ell}\deg_{\mathrm{in}}(v)\le 5$ for every $1\le\ell\le L$:
+\begin{itemize}\raggedright
+\item \emph{Outer shells ($a_*'=a_*$ or $\ell_0<\ell$):} Since $\|a_*'\|\le 3^{\ell-1}$ and $\langle n_k,u_{\ell,k+2}\rangle<-3^{\ell-1}\le\langle n_k,a_*'\rangle$, path $P_k$ cannot visit $u_{\ell,k+2}$. Achieving $6$ visits on $R_\ell$ would force each $P_k$ to visit both $u_{\ell,k}$ and $u_{\ell,k+1}$, which by~\eqref{eq:shellorder} must occur via the direct edge $[u_{\ell,k},u_{\ell,k+1}]$ ($k=0,1,2$); since $\langle n_k,u_{\ell,k+1}-u_{\ell,k}\rangle=3^\ell(\beta-\alpha)>0$, Lemma~\ref{lem:torque} rules this out, leaving $\le 5$ visits.
+\item \emph{Inner shells ($\ell<\ell_0$, $a_*'=u_{\ell_0,j}$):} Both $\langle n_j,a_*'\rangle=3^{\ell_0}\alpha$ and $\langle n_{j-1},a_*'\rangle=3^{\ell_0}\beta$ exceed $3^\ell\beta=\max_{v\in R_\ell}\langle n_j,v\rangle$ (the maximum is the same in all three directions), so neither $P_j$ nor $P_{j-1}$ can enter $R_\ell$, leaving $\le 3<5$ visits.
+\item \emph{Anchor shell ($\ell=\ell_0$, $a_*'=u_{\ell_0,j}$):} On $S_{\ell_0}=\{a_*,u_{\ell_0,j+1},u_{\ell_0,j+2}\}$, $P_j$ visits at most $u_{\ell_0,j+1}$ ($1$ visit), $P_{j-1}$ visits $0$ sites, and $P_{j+1}$ visits at most $3$ sites, giving $\le 4<5$ visits.
+\end{itemize}
+Summing over $\ell=1,\ldots,L$ proves $R(A_L,\Delta)\le 5L$.
+
+\medskip
+
+\noindent\emph{Step 3c: Regular attainment.}
+Apply~\eqref{eq:records} with the center first and then the sites of each ring in order $u_{\ell,0},u_{\ell,1},u_{\ell,2}$, from inner to outer. The strict interleaving in~\eqref{eq:shellorder} gives two records per ring on each of rays $0,1$ and one per ring on ray $2$. Thus $R\ge5L$.
+\end{proof}
+
+\section{Counting and certification}\label{sec:complexity}
+\begin{proof}[Proof of Theorem~\ref{thm:complexity}]
+Each bottom and top triangle belongs to just one tetrahedron. The remaining tetrahedra are the mixed ones. This gives the identity for $f_3$ and an additive adjustment of the target when maximizing the number of tetrahedra on a two-level configuration. Other triangulation objectives, including minimization on convex $3$-polytopes~\cite{BDLRG}, have different complexity questions.
+
+A certificate has at most $\binom N4$ tetrahedra. Test nonzero volume, use of every site, equality of the sum of absolute volumes with the hull volume, and intersection of each pair exactly in its common face, as in the finite test of Section~\ref{sec:reggap}. The hull volume in general is obtained by triangulating each supporting polygon and coning to an interior point. The fixed-dimensional rational operations have polynomial bit complexity. For regularity add a variable for every height and one affine supporting function per tetrahedron. Require equality on its vertices and slack at least one at every other site. Any strict solution scales to that margin. Rational linear programming decides feasibility in polynomial time.
+
+Restriction of a regular lifting proves necessity of marginal regularity. For sufficiency, choose a height in the open cone for the prescribed full triangulation, and a strictly convex lifting on the other marginal. A sufficiently small joint generic perturbation preserves both full exposures and the prescribed triangulation. The reason is that strict supporting-plane inequalities persist, and one can avoid the finitely many circuit hyperplanes.
+
+For the lattice case, Pick's theorem gives $\tau(A)=2p^2\Area(P)$ and $\tau(B)=2q^2\Area(P)$. Every pure triangle has area $1/2$ and every mixed parallelogram has positive integral area. Thus
+\[
+ |M_{11}|\le (p+q)^2\Area(P)-\tfrac12(\tau(A)+\tau(B))=2pq\Area(P).
+\]
+To realize equality, choose a full regular triangulation of $P\cap\mathbb Z^2$, with convex piecewise affine interpolant $f$. Its triangles are unimodular. Give $a\in A$ height $pf(a/p)$ and $b\in B$ height $qf(b/q)$. The full-dimensional coarse Cayley cells pair $p\sigma$ with $q\sigma$ for single triangles $\sigma$: the minimizer faces on the two sides are dilates of the same face and can span a full slice only for a triangle.
+
+For a site in $p\sigma$ write its barycentric coordinates relative to $\sigma$ as integer weights $i,j,k\ge0$ summing to $p$, so the site equals the corresponding weighted sum of the vertices. Add a small positive multiple of $i^2+j^2+k^2$ to its height, with the analogous prescription at scale $q$. This agrees on overlaps because the weight opposite a common edge is zero. In the plane of triples with fixed sum, these squared norms induce the unit triangular mesh. Indeed each elementary triangle is a translate of the three coordinate vectors or of their negatives. Its center is equidistant from the three vertices and strictly farther from all other mesh sites, since among integer triples of sum one the squared norm is minimized exactly by the coordinate vectors. The circumscribed empty circles give strict lower planes. The mesh covers the scaled triangle and uses all its sites.
+
+Take a further sufficiently small generic perturbation. Each of these marginal triangles persists, and every mixed cell refines a single coarse pair. For this last assertion, a sequence of arbitrarily small perturbations producing a new full simplex outside every coarse cell would have a fixed such simplex on a subsequence. Its affine supporting planes would converge to a supporting plane for the unperturbed heights, a contradiction. The same refinement argument applies at both perturbation scales. Consequently both edges of any mixed cell have unit mesh directions in the same unimodular coordinates. Any two nonparallel such directions have determinant of absolute value one. This attains the bound. For the bowed arcs evaluate the cubic heights of Theorem~\ref{thm:tripod}(3) once per site.
+\end{proof}
+
+\section{Products, homothetic pairs and joins}\label{sec:products}
+
+\subsection{A simplex partner in arbitrary dimension}
+\begin{corollary}\label{cor:high}
+Let $A\subset\mathbb R^d$ be finite and full-dimensional, $d\ge2$, and let $B$ be the vertices of a $d$-simplex. Write $K_1$ and $R_1$ for the maximum numbers of type $(1,d-1)$ cells over all compatible and all regular fine subdivisions respectively. Then $R_1$ equals the maximum record count for the $d+1$ outward facet normals of $B$. It can be computed in $O_d(|A|^{d+2})$ operations, and
+\[
+ R_1\ge \left\lceil \frac{2K_1}{d+1}\right\rceil.
+\]
+\end{corollary}
+
+\begin{proof}
+In a slice near the top, trace the outward normal ray from the translated and scaled barycenter of each facet of the anchor simplex. The proof of Theorem~\ref{thm:tripod}(1) applies with each edge replaced by a facet $F$. Indeed cells supported on other facets or lower-dimensional top faces stay away from that ray for small bottom weight. Each cell over $F$ is a thin prism whose bases parallel to $F$ meet the ray in their relative interiors. The resulting path is strictly increasing in the normal coordinate of $F$ and ends at its maximum. Each type $(1,d-1)$ cell contributes exactly one step. With top heights normalized to zero the slopes exposing $F$ form its open normal ray, so the proof of~\eqref{eq:records} applies verbatim. The dynamic program now has at most $|A|^{d+1}$ states.
+
+For the two-path merge use barycentric coordinates of the top simplex. Translate a point of its affine span to an origin and let $\ell_i$ be the linear part of barycentric coordinate $i$. The outward normal functional for the opposite facet $F_i$ is $-\ell_i$. In coordinates $z\mapsto (\ell_k(z)+t\lambda_k(0))_k$ of total mass $t$, where $\lambda_k$ are the barycentric functions, points of $p+t F_i$ have $i$th coordinate $\ell_i(p)$ and all other coordinates at least $\ell_k(p)$. For distinct $i,j$, if $\ell_i(p)\ge\ell_i(q)$ and $\ell_j(q)\ge\ell_j(p)$, assign these two coordinates $\ell_i(p),\ell_j(q)$ and every other coordinate at least $\max\{\ell_k(p),\ell_k(q)\}$. Since there is a third coordinate, for all sufficiently large $t$ we can make their sum $t$. This gives an intersection with $q+t F_j$, impossible for distinct sites on the respective paths. Thus~\eqref{eq:heads} holds, and merging the two longest paths gives the bound by averaging.
+\end{proof}
+
+The corollary controls one cell type. In higher dimensions the weighted inequality~\eqref{eq:eq5} depends on the other types as well.
+
+\subsection{A compatible pulling refinement}
+\begin{proof}[Proof of Theorem~\ref{thm:products}(1)]
+A common invertible map and separate translations act by an affine isomorphism in Cayley space. Scaling one factor and its heights by the same positive number preserves its minimizing sets at each slope. We may therefore work with unscaled products.
+
+Choose strictly convex chain heights, for instance $x^2$ on $L_i$ and $y^2+\xi_i y$ on $M_i$, with $\xi_i$ avoiding the finitely many coincidences between slopes of consecutive intervals in the two chains. On the product take the sum of the individual factor heights on each side. Minimization separates. Each site is exposed because its open set of strictly minimizing slopes is a product of nonempty open sets. The full coarse mixed cells are exactly the products of full factor cells. In particular each chain pair contributes $p_i$ intervals coming from the first chain and $q_i$ from the second.
+
+For a coarse cell write $u_j\in\{0,1,2\}$ for the first dimension of its $j$th planar factor, and $w_i\in\{0,1\}$ for that of its $i$th chain factor. Put $k=\sum_j u_j+\sum_i w_i$. The two marginal faces are products of simplices of dimensions $k$ and $d-k$, with complementary direction spaces. Their Cayley cell is their affine join.
+
+Fix one total order of all Cayley sites. Pull each in that order by lowering its height at successively smaller positive scales. This gives a coherent refinement on all cells at once. Lowering one vertex of a flat cell cones it to the facets missing that vertex because the affine functions through the lowered point and those facets are supporting and strictly below the remaining vertices. Previously distinct cells can only be refined if the scale is small enough, by the finiteness argument above. Repeating gives the pulling triangulation and restricts on every face to its induced order. The triangulation of a join is the join of its two pulling triangulations, since its facets are joins with one factor replaced by a facet, and the coning recursion acts on that factor.
+
+Use affine coordinates on each complementary factor space sending each simplex to the corresponding standard simplex. In these coordinates a pulling triangulation of any product of standard simplices is unimodular. Each facet is again a product of standard simplices in its induced lattice. Every vertex off the facet is at lattice distance one, since a facet is defined by vanishing of one barycentric coordinate in one factor. Coning therefore preserves unit normalized volume, proving the assertion by induction. For comparison, a regular triangulation of a three-dimensional cube can include the determinant-two tetrahedron on the four even-parity vertices.
+
+The coarse cell has volume $\prod_j(u_j!(2-u_j)!)^{-1}$ in the chosen coordinates. By the join and unimodularity arguments, its fine cells all have type $(k,d-k)$ and volume $1/(k!(d-k)!)$. The number $N(C)$ of these cells thus satisfies
+
+\[
+ N(C)\ =\ \frac{k!(d-k)!}{\prod_{j=1}^r u_j!(2-u_j)!},\qquad
+ \binom{d}{k}N(C)\ =\ \frac{d!}{2^r}\prod_{j=1}^r\binom{2}{u_j}.
+\]
+
+Summing $\binom dkN(C)t^k$ over the coarse cells gives~\eqref{eq:genpoly}. Its extreme coefficients give $|T_A|=(d!/2^r)\prod_j\tau_j\prod_i p_i$ and the analogous formula on $B$. Evaluate at $t=1$, insert the assumed bounds for $m_j$, and then drop the nonnegative excesses. Weighted H\"older with planar weights $2/d$ and chain weights $1/d$ gives
+
+\[
+ \prod_{j=1}^r\bigl(\tau_j^{1/2}+\sigma_j^{1/2}\bigr)^{2/d}\prod_{i=1}^s(p_i+q_i)^{1/d}\ \ge\ \left(\prod_{j=1}^r\tau_j\prod_{i=1}^s p_i\right)^{\!1/d}+\left(\prod_{j=1}^r\sigma_j\prod_{i=1}^s q_i\right)^{\!1/d}.
+\]
+
+Raising to the $d$th power and restoring the common factor $d!/2^r$ proves~\eqref{eq:prodBM}. Equality requires equality in all factor bounds, vanishing of every dropped excess, and proportionality of the two-entry vectors in H\"older, giving the stated ratios.
+\end{proof}
+
+\subsection{Universal homothetic staircase subdivisions in \texorpdfstring{$\mathbb R^d$}{Rd}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}(2)]
+Take $c=0$ so $B=\lambda A$. At $\varepsilon=0$ ($\omega_B^0(\lambda a_i)=\lambda\omega_A(a_i)$), the unique dual slope $\mu_\sigma$ of each $d$-simplex $\sigma=\conv\{a_{i_0},\ldots,a_{i_d}\}\in T_A$ ($i_0<\cdots<i_d$) simultaneously exposes $\sigma$ and $\lambda\sigma$, forming the coarse prism $\Cay(\sigma,\lambda\sigma)$. Turning on $0<\varepsilon_1<\cdots<\varepsilon_n\ll 1$ refines each prism locally without losing open site cells. Subtracting the base affine witness on $\Cay(\sigma,\lambda\sigma)$ reduces local heights to $\tilde\omega_A(a_{i_r})=0$ and $\tilde\omega_B(\lambda a_{i_r})=\varepsilon_{i_r}$. For each $0\le k\le d$, let $y(x)=\langle\eta,x\rangle+c_0$ be the unique affine function on $\mathbb R^d$ with $y(a_{i_r})=-(\varepsilon_{i_k}-\varepsilon_{i_r})/\lambda$ for $0\le r<k$ and $0$ for $k\le r\le d$. Then $L_k(x,z)=y(x)+(\varepsilon_{i_k}+(\lambda-1)c_0)z$ matches $(\tilde\omega_A,\tilde\omega_B)$ on the staircase simplex
+\[
+ S_k(\sigma)\ :=\ \bigl\{(\lambda a_{i_0},1),\ldots,(\lambda a_{i_k},1),\,(a_{i_k},0),\ldots,(a_{i_d},0)\bigr\}
+\]
+and lies strictly below all other vertices of $\Cay(\sigma,\lambda\sigma)$ (by $(\varepsilon_{i_k}-\varepsilon_{i_r})/\lambda>0$ for $r<k$ on $z=0$ and $\varepsilon_{i_r}-\varepsilon_{i_k}>0$ for $r>k$ on $z=1$). These simplices cover the prism. Indeed at a fixed level $z$ the barycentric masses in the common simplex have total $1-z+\lambda z$. Allocate mass $\lambda z$ to the top in increasing index order and the remainder to the bottom. The single split index is the pivot $k$. Thus the simplex interiors are disjoint and the enumeration is exhaustive. Summing one $(d-k,k)$-cell per $\sigma\in T_A$ gives $|M_{k,d-k}|=|T_A|$ and $\|M\|=\sum_{k=0}^d\binom{d}{k}|T_A|=2^d|T_A|=(|T_A|^{1/d}+|T_B|^{1/d})^d$.
+\end{proof}
+
+\subsection{Even-dimensional joins}
+\begin{proof}[Proof of Proposition~\ref{thm:parity}]
+The affine join has dimension $\sum_i d_i+s-1$. When all $d_i$ are one this is $2s-1$, an odd number. When all $d_i\ge1$ and $2r=4$, necessarily $s=2$ and $d_1+d_2=3$. A point factor makes $A$ a pyramid. Each maximal simplex must contain that vertex, as all other vertices lie in the base hyperplane. Its boundary consists of the base triangulation and the cones over the base boundary. The $(2r-1)$-dimensional base has at least $2r$ facets, which proves the count.
+\end{proof}
+
+The parity observation only excludes joins made entirely of segments. It gives no general mixed-cell lower bound against a simplex. For two independently rotated cyclic four-polytopes, or for free sums of planar polygons in complementary planes, it remains to determine when a regular lifting can yield cubically many cells of type $(2,2)$ as the support sizes grow together. Transversality alone gives no quantitative lower bound. On two orthogonal unit circles the squared-norm lifting is constant, so another choice of heights is necessary even to produce a fine subdivision.
+
+\section*{Checks and contributions}
+Exact checks for the seven-site and nine-site examples test explicit finite certificates. Additional integer and rational tests implement the record algorithm and verify finite instances of the sharp family. One Lean module verifies the merge of two increasing lists under~\eqref{eq:heads} and the arithmetic of the finite bound. Another verifies selected scalar implications and polynomial identities, including the cyclic contradiction. The geometric decomposition, the family construction and the pulling argument are written proofs. Numerical hull computations and bounded mixed-integer optimization in the exploratory scripts supply examples only.
+
+\textit{AI contribution disclosure.} Cole Dexter selected the research direction and guided the investigation. Gemini~4 Carbon, operating through Antigravity, developed the original manuscript, its constructions, the Lean calculations and computational experiments. GPT~6.2 Astra, operating through OpenAI Codex, contributed earlier foundational work on the planar triangulation problem. Further review with GPT-6 through OpenAI Codex developed the record formula, the two-path merge, the sharp family in Theorem A and the simplex extension, checked finite certificates and revised the geometric proofs.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{BDLRG}
+A.~Below, J.~A. De~Loera, and J.~Richter-Gebert,
+The complexity of finding small triangulations of convex $3$-polytopes,
+\emph{J. Algorithms} \textbf{50} (2004), 134--167.
+\href{https://doi.org/10.1016/S0196-6774(03)00092-0}{doi:10.1016/S0196-6774(03)00092-0}.
+
+\bibitem{Bihan}
+F.~Bihan,
+Irrational mixed decomposition and sharp fewnomial bounds for tropical polynomial systems,
+\emph{Discrete Comput. Geom.} \textbf{55} (2016), 907--933.
+\href{https://doi.org/10.1007/s00454-016-9780-8}{doi:10.1007/s00454-016-9780-8}.
+
+\bibitem{BMRSS}
+K.~J. B\"or\"oczky, M.~Matolcsi, I.~Z. Ruzsa, F.~Santos, and O.~Serra,
+Triangulations and a discrete Brunn--Minkowski inequality in the plane,
+\emph{Discrete Comput. Geom.} \textbf{64} (2020), 396--426.
+\href{https://arxiv.org/abs/1812.04117}{arXiv:1812.04117};
+\href{https://doi.org/10.1007/s00454-019-00131-9}{doi:10.1007/s00454-019-00131-9}.
+
+\bibitem{DLRS}
+J.~A. De~Loera, J.~Rambau, and F.~Santos,
+\emph{Triangulations: Structures for Algorithms and Applications},
+Algorithms and Computation in Mathematics 25, Springer, Berlin, 2010.
+\href{https://doi.org/10.1007/978-3-642-12971-1}{doi:10.1007/978-3-642-12971-1}.
+
+\bibitem{DexterI}
+C.~Dexter and Gemini~4~Carbon,
+Regular mixed subdivisions and the planar discrete Brunn--Minkowski inequality, \href{https://github.com/cole-dexter/research/blob/main/papers/mixed-subdivision-conjecture.md}{repository preprint}, December 2026.
+
+\bibitem{HRS}
+B.~Huber, J.~Rambau and F.~Santos,
+The Cayley trick, lifting subdivisions and the Bohne--Dress theorem on zonotopal tilings,
+\emph{J. Eur. Math. Soc.} \textbf{2} (2000), 179--198.
+\href{https://doi.org/10.1007/s100970050003}{doi:10.1007/s100970050003}.
+
+\bibitem{Lee}
+C.~W. Lee,
+Regular triangulations of convex polytopes,
+in \emph{Applied Geometry and Discrete Mathematics: The Victor Klee Festschrift} (P.~Gritzmann and B.~Sturmfels, eds.),
+DIMACS Ser.\ Discrete Math.\ Theoret.\ Comput.\ Sci.\ 4, Amer.\ Math.\ Soc., Providence, RI, 1991, pp.~443--456.
+
+\bibitem{MS}
+D.~Maclagan and B.~Sturmfels,
+\emph{Introduction to Tropical Geometry},
+Graduate Studies in Mathematics 161, Amer.\ Math.\ Soc., Providence, RI, 2015.
+
+\end{thebibliography}
+
+\end{document}

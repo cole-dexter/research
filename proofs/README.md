@@ -7,6 +7,7 @@ The [research index](../research-index.md) describes the questions and results. 
 | Project | What Lean checks | Where to start |
 | --- | --- | --- |
 | Planar triangulation inequality | Ten scalar lemmas used in the written geometric proof | [Instructions](../papers/planar-triangulation-inequality.md#reproduce-the-checks) · [Two Lean files](planar-triangulation-inequality/) |
+| Mixed subdivisions | 100 selected deductions in eight modules across four papers | [Lean replay](mixed-subdivisions/) · [Scope](../papers/mixed-subdivisions.md) |
 | Ordered leaf attachment in phylogenetic trees | The single-move height bound, expectation formulas, agreement-forest estimates and a six-leaf witness | [Module guide and replay](ola-tree-encodings/README.md) |
 | Bell-diagonal qutrit pairs | Both directions of the centered Bell-line criterion | [Formal statement and replay](qutrit-bell-schmidt-number/README.md) |
 | Rényi entropy | Probability and matrix lemmas used to prove the rank thresholds | [Lean build order](renyi-subadditivity-rank-thresholds/README.md) · [Mathematical scope](../papers/renyi-subadditivity-rank-thresholds.md) |

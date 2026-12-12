@@ -1,0 +1,1318 @@
+\newcommand{\DoNotLoadEpstopdf}{} % All figures are drawn directly in TikZ.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=1.05in,top=0.88in,bottom=0.95in,
+            includehead,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\linespread{1.07}
+\setlength{\jot}{5pt}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \setlength{\topskip}{16pt}%
+  \begin{center}\normalfont\Large\bfseries \@title\par\end{center}}
+\makeatother
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title[Mixed subdivisions and discrete Brunn--Minkowski]{Regular mixed subdivisions and the planar discrete Brunn--Minkowski inequality}
+\author{Cole Dexter}
+\author{Gemini 4 Carbon}
+\hypersetup{
+  pdftitle={Regular mixed subdivisions and the planar discrete Brunn-Minkowski inequality},
+  pdfauthor={Cole Dexter and Gemini 4 Carbon},
+  pdfsubject={Discrete and computational geometry; additive combinatorics}
+}
+\date{Repository preprint, December 11, 2026}
+\subjclass[2020]{52B55, 05B45, 14T10, 14P05, 68U05, 52B11}
+\keywords{mixed subdivision, Cayley trick, triangulation, discrete Brunn--Minkowski inequality, Gardner--Gronchi inequality, polynomial-time construction, convex layers, tropical curves, Viro patchworking}
+
+\begin{document}
+
+\begin{abstract}
+For finite noncollinear sets $A,B\subset\mathbb R^2$, let $\tau(A)$ and $\tau(B)$ denote the numbers of triangles in full triangulations. We give a proof of Conjecture~5 of B\"or\"oczky, Matolcsi, Ruzsa, Santos, and Serra by constructing a regular fine mixed subdivision with at least $\lceil\sqrt{\tau(A)\tau(B)}\rceil$ parallelograms. The triangulations of the summands are chosen together. Peeling the outer layers reduces the problem to a hollow polygon paired with a second set and its strict interior. We compare these two pairs by prescribing the order of transitions between parallel rows of the summands. For rational input the construction gives rational heights in deterministic polynomial time.
+
+We derive a stability estimate from the perimeters of the successive layers, prove sumset inequalities for any number of planar summands, and give simultaneous mixed-cell bounds for several classes of tuples. A staircase example distinguishes these results from bounds with a prescribed triangulation. We also give applications to tropical intersections and sparse real roots, and counterexamples to the universal existence version of the higher-dimensional mixed-subdivision inequality in every odd dimension $d\ge3$.
+\end{abstract}
+
+\maketitle
+\raggedbottom
+
+\section{Main results}\label{sec:intro}
+
+\subsection{Mixed subdivisions and Conjecture~5}
+
+For planar convex bodies $K,L$ the Brunn--Minkowski inequality gives
+\[
+ \sqrt{\Area(K+L)}\ge\sqrt{\Area(K)}+\sqrt{\Area(L)}.
+\]
+Matolcsi and Ruzsa asked whether the numbers of triangles in triangulations of finite point sets obey the same square-root superadditivity. Throughout, a \emph{planar set} means a finite noncollinear subset of $\mathbb R^2$. For such a point set $P\subset\mathbb R^2$, write $P^\circ=P\cap\intr\conv P$ for its occupied strict interior and $b(P)=|P\cap\partial\conv P|$ for its occupied hull-boundary count. By Euler's formula, every full triangulation $T_P$ of $\conv P$ with vertex set $V(T_P)=P$ contains
+\[
+ \tau(P)\ =\ 2|P|-b(P)-2\ =\ |P|+|P^\circ|-2
+\]
+triangles. (When $1\le |P|<\infty$ and $\dim\aff P\le 1$, we set $b(P)=2(|P|-1)$ and $\tau(P)=0$, so that $\tau(P)=2|P|-b(P)-2$ remains valid for all nonempty $P$.) Matolcsi and Ruzsa conjectured that for all finite noncollinear $A,B\subset\mathbb R^2$,
+\begin{equation}\label{eq:conj1}
+ \sqrt{\tau(A+B)}\ \ge\ \sqrt{\tau(A)}+\sqrt{\tau(B)};
+\end{equation}
+this appears as equation~(3) of B\"or\"oczky and Hoffman~\cite{BH} and as Conjecture~1 of B\"or\"oczky, Matolcsi, Ruzsa, Santos, and Serra~\cite{BMRSS}.
+
+To seek a geometric mechanism behind~\eqref{eq:conj1}---analogous to subdividing a Minkowski sum of polygons into pure pieces and mixed parallelograms---B\"or\"oczky, Matolcsi, Ruzsa, Santos, and Serra~\cite[Conjecture~5]{BMRSS} formulated a sharper polyhedral conjecture for mixed subdivisions of $\conv(A+B)$.
+
+We also call a planar set \emph{hollow} if every site is on the boundary of its convex hull. Throughout, an \emph{elementary segment} on a row or hull edge joins consecutive sites.
+
+\begin{definition}[Compatible and regular fine mixed subdivisions]
+Given full triangulations $T_A,T_B$ with vertex sets $A,B$, a \emph{compatible fine mixed subdivision} $M$ is a labeled subdivision obtained by slicing a triangulation of the Cayley configuration inducing $T_A,T_B$ on its two fibers (Section~\ref{sec:cayley}). In particular, labels on common faces agree. The resulting tiling of $\conv(A+B)$ has the following $2$-cells.
+\begin{itemize}\raggedright
+\item $\tau(A)$ pure translates $F+b$ ($F\in T_A$, $b\in B$) and $\tau(B)$ pure translates $a+G$ ($a\in A$, $G\in T_B$), each triangle of $T_A$ and $T_B$ appearing once, and
+\item a family $M_{11}$ of nondegenerate mixed parallelograms $e_A+e_B$ ($e_A\in E(T_A)$, $e_B\in E(T_B)$, $e_A\not\parallel e_B$).
+\end{itemize}
+We say that $M$ is \emph{regular} (\emph{coherent}) if it is induced via the Cayley trick~\cite{HRS,DLRS} by the lower convex hull of a scalar height function on $\Cay(A,B)$. A site is used when it is a vertex on the corresponding fiber. Write $R(A,B)$ for the maximum of $|M_{11}|$ over all regular fine mixed subdivisions of $\conv(A+B)$ using every site of $A$ and $B$ (setting $R(A,B)=0$ if $\dim\conv(A+B)\le 1$), and $R_{\mathrm{all}}(A,B)$ for the maximum over all (regular or non-regular) compatible fine mixed subdivisions.
+\end{definition}
+
+Splitting each mixed parallelogram into two triangles and inserting any omitted sumset sites shows that $|M_{11}|\ge\sqrt{\tau(A)\tau(B)}$ implies~\eqref{eq:conj1}. B\"or\"oczky et al.\ proved the mixed bound for a triangle paired with an arbitrary planar set and for two hollow sets, and showed that prescribing one triangulation can prevent the bound~\cite[Proposition~6 and Theorems~7--8]{BMRSS}. We allow both triangulations to vary.
+
+\begin{theorem}[Regular mixed subdivisions for Conjecture~5]\label{thm:conj5}
+For every pair of finite noncollinear point sets $A,B\subset\mathbb R^2$,
+\[
+ R(A,B)\ \ge\ \sqrt{\tau(A)\tau(B)}.
+\]
+Equivalently, there exist full triangulations $T_A,T_B$ using every site of $A$ and $B$ and a compatible regular fine mixed subdivision $M$ of $\conv(A+B)$ containing at least $\lceil\sqrt{|T_A||T_B|}\rceil$ mixed parallelograms.
+\end{theorem}
+
+The proof of~\eqref{eq:conj1} in~\cite{DexterAstra} uses hyperplane sections, hollow lattice polygons and finite comparisons by integer recurrences. Here we work directly on the Cayley configuration over $\mathbb R^2$. Table~\ref{tab:overview} lists the principal results.
+
+\begin{table}[ht]
+\centering
+\caption{Results on mixed subdivisions and their applications.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & Result & Reference \\
+\midrule
+Planar pairs & $R(A,B)\ge\sqrt{\tau(A)\tau(B)}$, polynomial construction & Thms.~\ref{thm:conj5}, \ref{thm:algo-stab}(1) \\
+Stability & Surplus from the convex layers & Thms.~\ref{thm:algo-stab}(2), \ref{thm:master} \\
+Sumsets & Interior counts and equality conditions & Thms.~\ref{thm:master}, \ref{thm:equality} \\
+Several summands & Joint schedules and a fixed-triangulation obstruction & Thm.~\ref{thm:ksummand} \\
+Tropical and real roots & Transverse intersections and real lower bounds & Thm.~\ref{thm:viro} \\
+Odd $d\ge3$ & Failure of~\eqref{eq:bmrss5} on joins of subdivided segments & Thm.~\ref{thm:3ddisproof}(1)--(2) \\
+Extreme vertices & Lower bounds against a simplex & Thm.~\ref{thm:3ddisproof}(3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Polynomial-time realization, conservation laws, and Gardner--Gronchi inequalities}
+
+The construction can be implemented with rational arithmetic. The layer argument also bounds the surplus above the geometric mean.
+
+\begin{theorem}[Polynomial-time constructive realization and quantitative stability]\label{thm:algo-stab}
+Let $A,B\subset\mathbb R^2$ be finite noncollinear sets with $N=|A|+|B|$.
+\begin{enumerate}
+\item \emph{(Rational realization.)} If $A,B\subset\mathbb Q^2$, a deterministic algorithm constructs rational heights $(\omega_A,\omega_B)$ and an associated regular fine mixed subdivision as in Theorem~\ref{thm:conj5}. Its bit complexity and the bit lengths of the heights are polynomial in $N$ and the maximum bit length $\ell$ of an input numerator or denominator.
+\item \emph{(Outer-perimeter and first-layer curvature stability.)} Suppose $A^\circ\ne\emptyset$ and $B^\circ\ne\emptyset$. Set $s_1=\min\!\bigl(\frac{b(A)+b(A^\circ)}{\tau(A)},\frac{b(B)+b(B^\circ)}{\tau(B)}\bigr)\in(0,1]$, $\overline\alpha_P=\max(b(P),b(P^\circ))/\allowbreak\sqrt{\tau(P)}$, $\hat b_0^P=b(P)/\allowbreak\sqrt{\tau(P)}$, $\Delta_0=(\hat b_0^A)^2-(\hat b_0^B)^2$, and $\Delta_1=(b(A)-b(A^\circ))-(b(B)-b(B^\circ))$. Then
+\begin{equation}\label{eq:stab}
+\begin{aligned}
+ R(A,B)-\sqrt{\tau(A)\tau(B)}
+ &\ge \frac{\sqrt{\tau(A)\tau(B)}\,s_1}{2\overline\alpha_A\overline\alpha_B(\overline\alpha_A+\overline\alpha_B)^2}\!\left[\Bigl(\Delta_0-\tfrac12\Delta_1 s_1\Bigr)^2+\tfrac{1}{12}\Delta_1^2 s_1^2\right]\\
+ &\ge \frac{\sqrt{\tau(A)\tau(B)}\,s_1(\hat b_0^A+\hat b_0^B)^2}{8\overline\alpha_A\overline\alpha_B(\overline\alpha_A+\overline\alpha_B)^2}\!\left(\frac{b(A)}{\sqrt{\tau(A)}}-\frac{b(B)}{\sqrt{\tau(B)}}\right)^{\!2}.
+\end{aligned}
+\end{equation}
+On rectangular product grids $A=X_A\times Y_A$ ($|X_A|=m_1+1,|Y_A|=n_1+1$) and $B=X_B\times Y_B$ ($|X_B|=m_2+1,|Y_B|=n_2+1$), $R(A,B)-\sqrt{\tau(A)\tau(B)}\ge(\sqrt{m_1 n_2}-\sqrt{m_2 n_1})^2$, with equality on grids of consecutive integers in both coordinates.
+\end{enumerate}
+\end{theorem}
+
+The same argument uses all the convex layers. The resulting sumset bounds apply to arbitrary finite planar supports. Compare the common-lattice setting of~\cite[Theorem~7.2]{GG} and the discussion in~\cite[p.~3]{BMRSS}.
+
+\begin{definition}[Layer profiles and multi-summand counts]
+For a finite noncollinear set $P\subset\mathbb R^2$ with strict-interior convex-layer chain $P=P_0\supset\cdots\supset P_{p_P}$ (stop at a hollow polygon, a segment or a singleton), set $s_i^P=1-\tau(P_i)/\tau(P)$ ($0\le i\le p_P$, $s_P^*:=s_{p_P}^P$) and define its $\mathrm{Aff}_2(\mathbb R)$-invariant \emph{layer profile} $\alpha_P:[0,s_P^*]\to[0,\infty)$ by continuous piecewise-affine interpolation of $\alpha_P(s)^2$ through $\bigl(s_i^P,b(P_i)^2/\tau(P)\bigr)_{i=0}^{p_P}$, with slope $-\kappa_i^P=-(b(P_i)-b(P_{i+1}))$ on $[s_i^P,s_{i+1}^P]$. Write $x_P(s)$ for the inverse of $x\mapsto 1-T_P(x)/\tau(P)$, with $T_P$ the integrated layer perimeter in Section~\ref{sec:cayley}. For a hollow input $s_P^*=0$ and $x_P(0)=0$.
+
+For a compatible fine mixed subdivision $M$ of $\conv(A_1+\cdots+A_k)$ ($k\ge 2$) using every site of each $A_r$, write $M_{r,s}$ ($1\le r<s\le k$) for the mixed parallelograms $e_{A_r}+e_{A_s}$ translated by one site of each other summand, $R_k(A_1,\ldots,A_k)$ for the maximum of $\sum_{1\le r<s\le k}|M_{r,s}|$ over regular $M$ (zero when the sum has dimension less than two), $V^\circ(M)=V(M)\cap\intr\conv(\sum A_r)$, $b_{\mathrm{omit}}(M)=|((\sum A_r)\cap\partial\conv(\sum A_r))\setminus V(M)|$, and $i_{\mathrm{omit}}(M)=|(\sum A_r)^\circ\setminus V(M)|$.
+\end{definition}
+
+\begin{theorem}[Conservation of vertex counts and sumset bounds]\label{thm:master}
+Let $k\ge 2$ and let $A_1,\ldots,A_k\subset\mathbb R^2$ be finite noncollinear sets.
+\begin{enumerate}
+\item \emph{(Exact interior-vertex and $3$D Cayley $f$-vector conservation.)} Every compatible fine mixed subdivision $M$ (regular or non-regular) using all sites of $A_1,\ldots,A_k$ satisfies $b(V(M))=\sum_{r=1}^k b(A_r)$ and
+\begin{equation}\label{eq:conservation}
+ \sum_{1\le r<s\le k}|M_{r,s}(M)|\ =\ |V(M)|-\sum_{r=1}^k |A_r|+k-1\ =\ |V^\circ(M)|-\sum_{r=1}^k |A_r^\circ|+k-1.
+\end{equation}
+For $k=2$ ($A_1=A,A_2=B$), if $\mathcal T$ is the corresponding triangulation of $\Cay(A,B)\subset\mathbb R^3$, then $|V(M)|=f_1^{(1,1)}(\mathcal T)$ and $|M_{11}(M)|=|V^\circ(M)|-|A^\circ|-|B^\circ|+1=f_3(\mathcal T)-\tau(A)-\tau(B)$.
+\item \emph{(Surplus from the layer profiles.)} For $k=2$ write $A=A_1$ and $B=A_2$. On each complete layer of $A$ we have $\int_{s_i^A}^{s_{i+1}^A}\alpha_A(s)^{-1}\,ds=2/\sqrt{\tau(A)}$ ($\int_0^s\alpha_A(u)^{-1}\,du=2x_A(s)/\sqrt{\tau(A)}$). With $s^*=\min(s_A^*,s_B^*)$ and terminal surplus $\mathcal S_{\mathrm{term}}(A,B)\ge 0$,
+\begin{equation}\label{eq:onion}
+\begin{aligned}
+ R(A,B)-\sqrt{\tau(A)\tau(B)} &\ge \mathcal S_{\mathrm{term}}(A,B)+\sqrt{\tau(A)\tau(B)}\,\mathcal D_{\mathrm{onion}}(A,B),\\
+ \mathcal D_{\mathrm{onion}}(A,B) &:= \frac{1}{2}\int_0^{s^*}\frac{(\alpha_A(s)-\alpha_B(s))^2}{\alpha_A(s)\alpha_B(s)}\,ds,
+\end{aligned}
+\end{equation}
+where $\mathcal D_{\mathrm{onion}}(A,B)$ is a sum of $O(|A|+|B|)$ elementary terms, with endpoint values understood by limits. For $s^*>0$ it vanishes exactly when $\alpha_A=\alpha_B$ on $[0,s^*]$. When $0<s\le s^*$ and both profiles satisfy $\alpha_P\ge\underline\alpha_P>0$ on $[0,s]$, writing $\hat p_P(s)=x_P(s)/\sqrt{\tau(P)}$ gives
+\[
+ \mathcal D_{\mathrm{onion}}(A,B)\ge
+ (\underline\alpha_A+\underline\alpha_B)
+ \frac{(\hat p_A(s)-\hat p_B(s))^2}{\hat p_A(s)+\hat p_B(s)}.
+\]
+\item \emph{(Interior and total sumset bounds.)} For all $k\ge 2$ and all finite noncollinear $A_1,\ldots,A_k\subset\mathbb R^2$,
+\begin{equation}\label{eq:gg}
+ \bigl|(A_1+\cdots+A_k)^\circ\bigr|\ \ge\ \sum_{r=1}^k |A_r^\circ|-k+1+\left\lceil\sum_{1\le r<s\le k}\sqrt{\tau(A_r)\tau(A_s)}\right\rceil,
+\end{equation}
+and $|\sum_{r=1}^k A_r|\ge\allowbreak\sum_{r=1}^k |A_r|-k+1+\allowbreak\lceil\sum_{r<s}\allowbreak\sqrt{\tau(A_r)\tau(A_s)}\rceil$ (strengthened at $k=2$ by adding $\sqrt{\tau(A)\tau(B)}\allowbreak\mathcal D_{\mathrm{onion}}(A,B)+\allowbreak\mathcal S_{\mathrm{term}}(A,B)$ inside the ceiling, and sharp for all $k\ge 2$ on repeated copies of a full rectangular lattice grid, including two-row grids). Moreover, for any lattice polygon $P_0\subset\mathbb R^2$ and integers $p,q\ge 1$, Theorem~\ref{thm:algo-stab}(1) constructs on $A=(pP_0)\cap\mathbb Z^2$ and $B=(qP_0)\cap\mathbb Z^2$ a unimodular regular fine mixed subdivision ($\Area(\sigma)=1$ on $M_{11}$) with $V(M)=A+B=((p+q)P_0)\cap\mathbb Z^2$~\cite{Koelman}.
+\item \emph{(Independent dilations and upper bounds.)} The invariants $R(A,B)$ and $R_{\mathrm{all}}(A,B)$ are preserved under $(A,B)\mapsto(\lambda_A T A+c_A,\lambda_B T B+c_B)$ ($\lambda_A,\lambda_B>0$, $T\in GL_2(\mathbb R)$), yielding
+\begin{equation}\label{eq:sandwich}
+\begin{aligned}
+ &\left\lceil\sqrt{\tau(A)\tau(B)}\bigl(1+\mathcal D_{\mathrm{onion}}(A,B)\bigr)+\mathcal S_{\mathrm{term}}(A,B)\right\rceil \ \le\ R(A,B)\ \le\ R_{\mathrm{all}}(A,B)\\
+ &\quad \le\ \min\!\Bigl(\min_{\lambda>0}\bigl|(A+\lambda B)^\circ\bigr|-|A^\circ|-|B^\circ|+1,\, \Bigl\lfloor\frac{2\operatorname{MV}(\conv A,\conv B)}{\Delta_{\min}(A,B)}\Bigr\rfloor\Bigr),
+\end{aligned}
+\end{equation}
+where $\Delta_{\min}(A,B)=\min\{|\det(a_2-a_1,b_2-b_1)|>0:a_i\in A,b_j\in B\}$. In particular, $R((pP_0)\cap\mathbb Z^2,\allowbreak\lambda((qP_0)\cap\mathbb Z^2))=\allowbreak R_{\mathrm{all}}=2pq\Area(P_0)$ for every lattice polygon $P_0$, all integers $p,q\ge1$ and every $\lambda>0$.
+\end{enumerate}
+\end{theorem}
+
+Splitting each mixed parallelogram along a diagonal and counting sumset points omitted from $V(M)$ yields an exact $k$-summand deficit decomposition that strictly separates the equality loci of Conjectures~1 and~5 at arbitrary layer depth.
+
+\begin{theorem}[Deficit decomposition and strict separation of equality loci]\label{thm:equality}
+Let $k\ge 2$ and let $A_1,\ldots,A_k\subset\mathbb R^2$ be finite noncollinear sets.
+\begin{enumerate}
+\item For every compatible fine mixed subdivision $M$ using all sites of $A_1,\ldots,A_k$,
+\begin{equation}\label{eq:deficit}
+\begin{aligned}
+ \tau(A_1+\cdots+A_k)-\Bigl(\sum_{r=1}^k\sqrt{\tau(A_r)}\Bigr)^{\!2}
+ &= 2\sum_{1\le r<s\le k}\Bigl(|M_{r,s}|-\sqrt{\tau(A_r)\tau(A_s)}\Bigr)\\
+ &\quad +b_{\mathrm{omit}}(M)+2i_{\mathrm{omit}}(M).
+\end{aligned}
+\end{equation}
+Consequently, Theorem~\ref{thm:conj5} gives $\sqrt{\tau(A_1+\cdots+A_k)}\ge\sum_{r=1}^k\sqrt{\tau(A_r)}$ over $\mathbb R^2$ without algebraic geometry, and for $k=2$, twice~\eqref{eq:stab} bounds $\tau(A+B)-(\sqrt{\tau(A)}+\sqrt{\tau(B)})^2$ from below under the hypotheses of Theorem~\ref{thm:algo-stab}(2).
+\item Let $\mathcal E_{\mathrm{Conj\,1}}^{(k)}$ be the locus where $\sqrt{\tau(\sum_{r=1}^k A_r)}=\allowbreak\sum_{r=1}^k\sqrt{\tau(A_r)}$, and let $\mathcal E_{\mathrm{Conj\,5}}^{(k)}$ be the locus where $\max_M\allowbreak\sum_{r<s}|M_{r,s}|=\allowbreak\sum_{r<s}\sqrt{\tau(A_r)\tau(A_s)}$. Here $\max_M$ ranges over all compatible fine subdivisions, including nonregular ones. Suppose
+\[
+ R_k(A_1,\ldots,A_k)\ge\sum_{r<s}\sqrt{\tau(A_r)\tau(A_s)},
+\]
+as holds for every pair by Theorem~\ref{thm:conj5}. Then the tuple lies in $\mathcal E_{\mathrm{Conj\,1}}^{(k)}$ if and only if it lies in $\mathcal E_{\mathrm{Conj\,5}}^{(k)}$ and some (equivalently, every) optimal $M$ satisfies $V(M)=A_1+\cdots+A_k$.
+\item Within the class satisfying the lower bound on $R_k$ in part~(2), the inclusion $\mathcal E_{\mathrm{Conj\,1}}^{(k)}\subset\mathcal E_{\mathrm{Conj\,5}}^{(k)}$ is strict at every $k\ge 2$. For $A_*=\{(0,0),(3,0),(0,3),(1,1)\}$ and any $\lambda_1,\ldots,\lambda_k>0$, $\max_M\sum_{r<s}|M_{r,s}|=R_k(\lambda_1 A_*,\ldots,\lambda_k A_*)=3\binom{k}{2}$, whereas $(\lambda_1 A_*,\ldots,\lambda_k A_*)\in\mathcal E_{\mathrm{Conj\,1}}^{(k)}$ iff $\lambda_1=\cdots=\lambda_k$ (for $k=2$ and $\lambda\ne1$ we have $\tau(A_*+\lambda A_*)=21>12$). Likewise, for $k=2$ and any integers $m,n,p,q\ge 1$, the scaled grid pair $\bigl([0,pm]\times[0,pn]\cap\mathbb Z^2,\allowbreak\lambda([0,qm]\times[0,qn]\cap\mathbb Z^2)\bigr)$ lies in $\mathcal E_{\mathrm{Conj\,5}}^{(2)}$ for all $\lambda>0$ (layer depth $\lfloor\min(pm,pn)/2\rfloor$), yet lies outside $\mathcal E_{\mathrm{Conj\,1}}^{(2)}$ whenever $\lambda\ne 1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Multi-summand facet conflicts, sparse real roots, and higher-dimensional failure}
+
+Repeated use of the two-set theorem gives sumset bounds but does not prescribe a single compatible subdivision for the whole tuple. We call a planar set \emph{slice-complete} parallel to a given line if, on each parallel line containing a site, both endpoints of the convex hull section are sites. A \emph{critical direction} for a hollow polygon is a horizontal direction in coordinates satisfying Lemma~\ref{lem:bisect}.
+
+\begin{theorem}[Multi-summand regular mixed subdivisions and three-body facet conflict]\label{thm:ksummand}
+Let $k\ge 2$ and let $A_1,\ldots,A_k\subset\mathbb R^2$ be finite nonempty sets.
+\begin{enumerate}
+\item \emph{(Peeling one layer.)} If $A_1$ is planar with nonempty strict interior $A'_1=A_1^\circ$ and $A_2,\ldots,A_k$ are nonempty, then
+\begin{equation}\label{eq:kpeel}
+ R_k(A_1,A_2,\ldots,A_k)-R_k(A'_1,A_2,\ldots,A_k)\ \ge\ \sum_{s=2}^k b(A_s).
+\end{equation}
+\item \emph{(Families with a simultaneous mixed-cell bound.)} If $A_1,\ldots,A_k$ are planar and either (a) the terminal strict-interior convex-layer core of every $A_r$ has $\tau=0$ (in particular, whenever each $A_r$ is centrally symmetric and contains its center), (b) $A_1,\ldots,A_k$ are slice-complete parallel to a common line, or (c) $A_1\subset\partial\conv A_1$ is an arbitrary hollow planar set and $A_2,\ldots,A_k$ are slice-complete parallel to a critical direction of $A_1$, then
+\begin{equation}\label{eq:kconj5}
+ R_k(A_1,\ldots,A_k)\ \ge\ \sum_{1\le r<s\le k}\sqrt{\tau(A_r)\tau(A_s)}.
+\end{equation}
+\item \emph{(Obstruction with a prescribed triangulation.)} For $m\ge 1$, let
+\[
+ B_m\ =\ \{(-1,m+1),\,(m+1,-1)\}\ \cup\ \{(i,i)\}_{i=0}^m\ \cup\ \{(i,i+1)\}_{i=0}^{m-1}
+\]
+($\tau(B_m)=4m$). Put $p_m=(-1,m+1)$, $q_m=(m+1,-1)$ and $z_i=(\lfloor i/2\rfloor,\lceil i/2\rceil)$ for $0\le i\le2m$. Prescribe the triangulation $T_{B_m}$ consisting of the two fans from $p_m,q_m$ over consecutive $z_i$. Let
+\[
+ A_2=\{(0,0),(-1,-2),(2,1)\},\quad
+ A_3=\{(0,0),(-1,2),(2,-1)\}.
+\]
+There is a regular fine subdivision of $(B_m,A_3)$ inducing $T_{B_m}$ with at least $2m\ge2\sqrt m$ mixed cells. At $m=10$ every such regular subdivision has at most $39$ mixed cells. For $(B_m,A_2)$ the sharp upper bound with this triangulation is six, attained regularly. The upper bound of six persists in any compatible fine mixed subdivision, regular or otherwise, with additional summands and the same prescribed $T_{B_m}$. Thus for $m\ge10$, no extension of the indicated subdivision of $(B_m,A_3)$ to the triple can also meet the pair bound $|M_{1,2}|\ge2\sqrt m$ for $(B_m,A_2)$.
+\end{enumerate}
+\end{theorem}
+
+Because the mixed subdivisions of Theorems~\ref{thm:conj5} and~\ref{thm:ksummand} are \emph{regular} and expose every input site, Legendre--Fenchel duality and Viro--Sturmfels patchworking~\cite{Sturmfels94,Sturmfels,Viro} translate them directly into universal existential lower bounds in tropical intersection theory and sparse real algebraic geometry, complementing Bernstein's mixed-volume upper bound. For $P\subset\mathbb R^2$ and $\omega_P:P\to\mathbb R$, let $F_P(\mu)=\min_{p\in P}(\omega_P(p)-\langle\mu,p\rangle)$ and let
+\[
+ \mathcal T(F_P)\ =\ \bigl\{\mu\in\mathbb R^2:\bigl|\arg\min_{p\in P}(\omega_P(p)-\langle\mu,p\rangle)\bigr|\ge 2\bigr\}
+\]
+be its min-tropical curve. A site $p\in P$ is \emph{tropically active} if its dominance cell $C_P(p)$ has nonempty interior in $\mathbb R^2$.
+
+\begin{theorem}[Active-support tropical B\'ezout and sparse real-root lower bounds]\label{thm:viro}
+Let $A,B\subset\mathbb R^2$ be finite noncollinear exponent supports.
+\begin{enumerate}
+\item \emph{(Tropical intersections.)} There exist $\omega_A:A\to\mathbb R$ and $\omega_B:B\to\mathbb R$ such that every site of $A$ and $B$ is tropically active, $\mathcal T(F_A)$ and $\mathcal T(F_B)$ are trivalent real-exponent tropical curves with $\tau(A)$ and $\tau(B)$ vertices, and $|\mathcal T(F_A)\cap\mathcal T(F_B)|=R(A,B)\ge\lceil\sqrt{\tau(A)\tau(B)}\rceil$, with every intersection transverse.
+\item \emph{(Real Laurent polynomial systems.)} If $A,B\subset\mathbb Z^2$, there exist nonzero real coefficients $c_a,d_b$ such that the sparse system
+\[
+ \sum_{a\in A}c_a x^{a_1}y^{a_2}\ =\ \sum_{b\in B}d_b x^{b_1}y^{b_2}\ =\ 0
+\]
+has at least $R(A,B)\ge\lceil\sqrt{\tau(A)\tau(B)}\rceil$ isolated, transverse real roots in $(\mathbb R^*)^2$. For the full lattice supports of integral homothetic polygons $P,cP$ ($c\in\mathbb Z_{\ge1}$), this attains the Bernstein bound $2\operatorname{MV}(P,cP)$. Given the mixed cells of a regular fine subdivision $M$, the coefficient \emph{signs} guaranteeing at least $|M_{11}|$ roots for sufficiently small patchworking parameter can be chosen in $O((|A|+|B|)|M_{11}|)$ conditional-expectation steps. This cost excludes finding an optimal lifting and choosing a numerical parameter.
+\item \emph{(Positive quadrant $(\mathbb R_{>0})^2$ and Khovanskii fewnomials over $\mathbb R^2$.)} For arbitrary real supports $A,B\subset\mathbb R^2$, there exist real exponential sums $\sum_{a\in A}c_a e^{\langle u,a\rangle}=\sum_{b\in B}d_b e^{\langle u,b\rangle}=0$ ($c_a,d_b\in\mathbb R\setminus\{0\}$) with at least $\lceil\tfrac49 R(A,B)\rceil\ge\lceil\tfrac49\sqrt{\tau(A)\tau(B)}\rceil$ isolated, transverse real roots $u\in\mathbb R^2$ (positive roots $x=e^u\in(\mathbb R_{>0})^2$), and at least $\lceil\sqrt{\tau(A)\tau(B)}\rceil$ positive roots whenever $A,B$ are slice-complete along a common direction.
+\end{enumerate}
+\end{theorem}
+
+In higher dimensions B\"or\"oczky et al.\ ask which triangulations admit a mixed subdivision satisfying their equation~(5)~\cite[p.~5]{BMRSS}. We examine the universal existence version. Given full-dimensional finite $A,B\subset\mathbb R^d$, can one always choose full triangulations $T_A,T_B$ and a compatible fine mixed subdivision $M$ of $\conv(A+B)$ satisfying
+\begin{equation}\label{eq:bmrss5}
+ \|M\|^{1/d}\ \ge\ |T_A|^{1/d}+|T_B|^{1/d},\qquad
+ \|M\|\ :=\ \sum_{k=0}^d \binom{d}{k}|M_{k,d-k}|,
+\end{equation}
+where $M_{k,d-k}$ denotes the nondegenerate $(k,d-k)$ Minkowski cells $\sigma_A+\sigma_B$ ($\sigma_A\in F_k(T_A)$, $\sigma_B\in F_{d-k}(T_B)$, $\Vol_d(\sigma_A+\sigma_B)>0$)? As in the plane, compatibility is in the sense of the Cayley correspondence. The odd-dimensional counterexamples below exclude every choice of full triangulations.
+
+\begin{theorem}[Odd-dimensional counterexamples and bounds against a simplex]\label{thm:3ddisproof}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Explicit $3$D disproof.)} In $\mathbb R^3$, for each integer $m\ge 1$, let $A_m=\{(i,0,0):0\le i\le m\}\cup\{(0,j,m):0\le j\le m\}\subset\mathbb Z^3$ and $B_m=6m\,\{0,e_1,e_2,e_3\}\subset\mathbb Z^3$. Then $T_{A_m}$ and $T_{B_m}$ are unique with $|T_{A_m}|=m^2$ and $|T_{B_m}|=1$, while \emph{every} compatible mixed subdivision $M$ (regular or non-regular) satisfies $|M_{1,2}|\le 4m+1$, $|M_{2,1}|\le 10m-1$, and $\|M\|\le m^2+42m+1$ (whereas regular boundary extrusion achieves $\|M\|\ge m^2+6m+1$). Thus~\eqref{eq:bmrss5} fails for all $m\ge 2740$. At $m=3375=15^3$ we get $\|M\|\le 11{,}532{,}376<11{,}543{,}176=226^3$. On $(10 A_m,B_{\mathrm{magic}})$ with $B_{\mathrm{magic}}=\{(0,0,0),(2,2,1),(2,3,1),(3,2,1)\}$, $\|M\|\le m^2+30m+13$ also contradicts~\eqref{eq:bmrss5} at $m=1000$ since $1{,}030{,}013<101^3$.
+\item \emph{(Sharp odd-dimensional scaling law.)} For every integer $r\ge 2$ and odd dimension $d=2r-1\ge 3$, there exist integer families $A_{d,m},B_{d,m}\subset\mathbb Z^d$ supported on the boundaries of their respective convex hulls ($|A_{d,m}|=r(m+1)$, $|B_{d,m}|=d+1$) with unique full triangulations $|T_{A_{d,m}}|=N=m^r$ and $|T_{B_{d,m}}|=1$ such that both regular and arbitrary mixed subdivisions obey
+\[
+ d r\,m^{r-1}\ \le\ \max_{M\text{ regular}}\bigl(\|M\|-N-1\bigr)\ \le\ \max_{M}\bigl(\|M\|-N-1\bigr)\ =\ \Theta_d\!\left(N^{\frac{d-1}{d+1}}\right),
+\]
+falling below~\eqref{eq:bmrss5}'s required $d N^{\frac{d-1}{d}}$ by the exact exponent gap $\frac{d-1}{d(d+1)}$.
+\item \emph{(Constructive positive theorems in $\mathbb R^d$, $d\ge 2$.)} Conversely, for \emph{every} full-dimensional set $A\subset\mathbb R^d$ in strict convex position (every $a\in A$ is an extreme vertex of $\conv A$) and \emph{every} vertex set $B$ of a $d$-simplex in $\mathbb R^d$, a regular pulling and directed-edge extrusion lifting achieves $\|M\|\ge\frac{2d+1}{d+1}|T_A|+2^d-d-1$ (and $\ge\frac{d+2}{2}|T_A|+2^d-1+\frac{d(d-2)}{2}$ when no facet normal of $\conv A$ is orthogonal to an edge of $B$, satisfying~\eqref{eq:bmrss5} for every $|T_A|\ge 1$ in $d=3$ and every cyclic $4$-polytope $C_4(n)$ in $d=4$). Moreover, for full-dimensional $B$, adding a collar around a full-dimensional core of $A$ preserves the core regular triangulation and adds at least $g_{d-1}(\partial T'_B)\ge d+1$ mixed $(1,d-1)$-cells, where $g_{d-1}$ counts the boundary simplices in the induced triangulation of $B$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{\emph{Proof roadmap.}}
+The first difficulty is that removing a layer of one summand need not remove the same fraction of triangles as removing a layer of the other. Section~\ref{sec:cayley} measures the gain of each peel by following the outward rays of the dual edges of the other summand. Interpolating these gains lets us peel both sets at the same relative rate. We stop when one set is hollow. At this point the other set can be partway through a peel.
+
+Section~\ref{sec:bandswitch} constructs a lifting for a hollow set against an arbitrary planar set. It orders the transitions between parallel rows of the two sets. A missing endpoint on a row earns extra mixed cells through the outward rays of the hollow set. Section~\ref{sec:endpoint} averages these counts for a complete pair. Section~\ref{sec:interp} treats a fractional peel by comparing the counts on the two sides of the peel. In Section~\ref{sec:algo-stab} the bounds become a deterministic construction using rational heights.
+
+\section{The Cayley trick and transport across convex layers}\label{sec:cayley}
+
+\subsection{Cayley liftings and peeling one layer}
+
+By the Cayley trick~\cite{HRS,DLRS}, fine mixed subdivisions $M$ of $\conv(A_1+\cdots+A_k)$ ($A_1,\ldots,A_k\subset\mathbb R^2$) compatible with full triangulations $(T_{A_1},\ldots,T_{A_k})$ correspond bijectively---via intersection with the barycentric slice $\lambda_1=\cdots=\lambda_k=\tfrac{1}{k}$ rescaled by $k$---to simplicial triangulations $\mathcal T$ of
+\[
+ \Cay(A_1,\ldots,A_k)\ =\ \conv\!\left(\bigcup_{r=1}^k A_r\times\{e_r\}\right)\ \subset\ \mathbb R^2\times\aff(\Delta_{k-1})\ \cong\ \mathbb R^{k+1}
+\]
+whose vertex set is $\bigcup_{r=1}^k (A_r\times\{e_r\})$, where $\{e_1,\ldots,e_k\}$ is the standard basis of $\mathbb R^k$ spanning $\Delta_{k-1}$. Because the coordinate faces $\lambda_r=1$ are exposed faces of $\Cay(A_1,\ldots,A_k)$, any height tuple $\omega_r:A_r\to\mathbb R$ ($1\le r\le k$) whose lower hull on each fiber $A_r$ exposes all of $A_r$ (with generic tie-breaking) induces a regular fine mixed subdivision using every site of $A_1,\ldots,A_k$.
+
+In particular, for $k=2$ ($\Cay(P,Q)=\conv((P\times\{0\})\cup(Q\times\{1\}))\subset\mathbb R^3$), a $3$-simplex $\sigma\in\mathcal T$ appears on the lower hull if and only if there exist a dual slope $\mu\in\mathbb R^2$ and intercepts $h_0,h_1\in\mathbb R$ satisfying $\omega_P(p)-\langle\mu,p\rangle\ge h_0$ on $P$ and $\omega_Q(q)-\langle\mu,q\rangle\ge h_1$ on $Q$, with equality precisely on $\sigma_P$ and $\sigma_Q$.
+
+Here and below a generic lifting avoids the finitely many linear equations on the heights coming from minimal affine dependencies of the Cayley sites. This guarantees that each lower face is simplicial. It also rules out ties of parallel edges on two fibers, or a three-site tie on one fiber simultaneous with an edge tie on another. At a transverse edge tie on two fibers, with no other ties, the four sites therefore determine a mixed cell.
+
+For a generic regular lifting of several summands, the mixed cells of type $(r,s)$ correspond bijectively to the mixed cells of the two-fiber restriction. Indeed, at a transverse tie between one edge from each of the two fibers the spatial slope $\mu$ is unique. Every further fiber has a unique minimizer there, since an additional tie would violate genericity. Choosing these minimizers extends the pair to a unique full cell. Conversely every mixed cell restricts to such a pair.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex, font=\small]
+  % ==================== PANEL (a): Peeling one layer ====================
+  \begin{scope}[xshift=-4.0cm, scale=0.88]
+    % Outer collar (A_1)_partial
+    \coordinate (y0) at (-2.1,-1.5);
+    \coordinate (y1) at (2.2,-1.1);
+    \coordinate (y2) at (2.4,1.3);
+    \coordinate (y3) at (0.1,2.2);
+    \coordinate (y4) at (-2.2,1.1);
+    \fill[blue!5] (y0)--(y1)--(y2)--(y3)--(y4)--cycle;
+    \draw[thick, blue!60!black] (y0)--(y1)--(y2)--(y3)--(y4)--cycle;
+
+    % Inner island A'_1 = A_1^\circ
+    \coordinate (p0) at (-1.0,-0.6);
+    \coordinate (p1) at (0.8,-0.3);
+    \coordinate (p2) at (0.9,0.8);
+    \coordinate (p3) at (-0.6,0.9);
+    \fill[orange!14] (p0)--(p1)--(p2)--(p3)--cycle;
+    \draw[thick, orange!80!black] (p0)--(p1)--(p2)--(p3)--cycle;
+
+    % Supporting hyperplane <u, x> = alpha'_1 at p'_1 = p2
+    \draw[dashed, gray!80!black, thick] (0.25,2.05) -- (1.55,-0.45);
+    \node[gray!75!black, font=\scriptsize] at (1.05,-0.82) {$\langle u,x\rangle=\alpha'_1$};
+
+    % New mixed edge [p'_1, y_1] -> y2
+    \draw[very thick, red!75!black, ->] (p2) -- (y2);
+    % Outward normal u
+    \draw[thick, teal!75!black, ->] (1.35,1.55) -- (2.15,1.97) node[above right, inner sep=1pt, font=\scriptsize] {$u\perp e^s$};
+
+    % Points
+    \foreach \pt in {y0,y1,y2,y3,y4} \fill[blue!70!black] (\pt) circle (1.9pt);
+    \foreach \pt in {p0,p1,p2,p3} \fill[orange!85!black] (\pt) circle (1.9pt);
+    \fill[red!75!black] (p2) circle (2.3pt);
+    \fill[red!75!black] (y2) circle (2.3pt);
+
+    \node[below left, inner sep=2pt, font=\scriptsize] at (p2) {$p'_1$};
+    \node[right, inner sep=2pt, red!75!black] at (y2) {$y_1$};
+    \node[orange!80!black, font=\scriptsize] at (-0.08,0.12) {$A'_1=A_1^\circ$};
+    \node[blue!65!black, font=\footnotesize] at (-1.15,-1.08) {$(A_1)_\partial$};
+
+    \node[font=\footnotesize] at (0.1,-2.35) {\textbf{(a)} Peeling one layer. $[p'_1,y_1]+e^s\in M_{1,s}\setminus M'_{1,s}$};
+  \end{scope}
+
+  % ==================== PANEL (b): Critical Bisection & K-Band Structure ====================
+  \begin{scope}[xshift=3.85cm, scale=0.88]
+    % Hollow polygon H with horizontal bottom u_0=2, shared chord at y=0.3 (u_{i_1}=1), top u_r=1
+    \coordinate (b0) at (-1.6,-1.5);
+    \coordinate (b1) at (-0.1,-1.5);
+    \coordinate (b2) at (1.5,-1.5);
+    \coordinate (l1) at (-2.2,-0.6);
+    \coordinate (l2) at (-1.9,0.3);
+    \coordinate (r1) at (2.1,0.3);
+    \coordinate (l3) at (-1.2,1.25);
+    \coordinate (t0) at (-0.4,1.95);
+    \coordinate (t1) at (0.9,1.95);
+    \coordinate (r2) at (1.7,1.15);
+
+    % Band shadings
+    \fill[teal!8] (b0)--(b2)--(r1)--(l2)--(l1)--cycle;
+    \fill[purple!7] (l2)--(r1)--(r2)--(t1)--(t0)--(l3)--cycle;
+
+    % Shared chord y = alpha_{i_1}
+    \draw[dashed, thick, teal!75!black] (l2)--(r1);
+    \draw[dotted, gray] (-2.55,-1.5)--(2.45,-1.5) node[right, font=\scriptsize] {$\alpha_0\ (u_0=2)$};
+    \draw[dotted, gray] (-2.55,0.3)--(2.45,0.3) node[right, font=\scriptsize] {$\alpha_{i_1}\ (u_{i_1}=1)$};
+    \draw[dotted, gray] (-2.55,1.95)--(2.45,1.95) node[right, font=\scriptsize] {$\alpha_r\ (u_r=1)$};
+
+    % Boundary of H
+    \draw[very thick, black!80] (b0)--(b1)--(b2)--(r1)--(r2)--(t1)--(t0)--(l3)--(l2)--(l1)--cycle;
+
+    % Outward normal u_nu on left segment
+    \draw[thick, red!75!black, ->] (-1.55,0.78) -- (-2.3,1.33) node[above left, inner sep=1pt, font=\scriptsize] {$u_\nu=(-1,-\gamma_\nu)$};
+
+    \foreach \pt in {b0,b1,b2,l1,l2,r1,l3,t0,t1,r2} \fill[black!85] (\pt) circle (2.0pt);
+
+    \node[teal!70!black, font=\scriptsize, align=center] at (-0.05,-0.58) {Band $1$\\[-1pt]($p_{1,L}=2,\ p_{1,R}=1$)};
+    \node[purple!75!black, font=\scriptsize, align=center] at (0.14,1.05) {Band $2$\\[-1pt]($p_{2,L}=2,\ p_{2,R}=2$)};
+
+    \node[font=\footnotesize] at (0.2,-2.35) {\textbf{(b)} Two bands in a hollow set};
+  \end{scope}
+\end{tikzpicture}
+\caption{\textbf{(a)} In the proof of Theorem~\ref{thm:ksummand}(1), a ray normal to a boundary segment $e^s$ of the other summand yields a chord $[p'_1,y_1]$ across the layer. \textbf{(b)} A hollow set with two bands separated by a shared chord, in the coordinates of Lemma~\ref{lem:bisect}.}
+\label{fig:peel-band}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ksummand}(1)]
+Choose generic heights on $(A'_1,A_2,\ldots,A_k)$ attaining the core maximum and using every site. We use the term \emph{core} even when $A'_1$ is a singleton or a segment. Let $(A_1)_\partial=A_1\setminus A'_1$ be the collar. Keep the old heights and assign
+\[
+ \omega_1(y)=M+\varepsilon\|y\|^2+\delta\psi(y),\qquad y\in(A_1)_\partial,
+ \qquad 0<\delta\ll\varepsilon\ll M ,
+\]
+with generic $\psi$ of magnitude at most one. Such heights can be chosen generic on the entire Cayley configuration. Indeed any additional affine dependence to be avoided involves a collar site with nonzero coefficient.
+
+\emph{Preserving the core.} Take one supporting affine function for each maximal lower simplex of the old configuration, extending from its affine span if necessary. Take also one strictly exposing slope for each old site on the first fiber. For sufficiently large $M$, all these planes are strictly below the new heights at every collar site, so the old simplices and old exposed sites persist. In particular, every old mixed parallelogram persists. If the old sum has dimension at most one, its mixed count is zero. Each collar site $y_0$ is itself exposed. Take a nonzero outward normal $u$ of a supporting line through $y_0$ and test $\mu=\Lambda u+2\varepsilon y_0$. For other sites $y$ on the line the excess is $\varepsilon\|y-y_0\|^2+O(\delta)>0$, and off the line the term in $\Lambda$ makes it positive for large $\Lambda$.
+
+\emph{Counting new cells.} Fix $2\le s\le k$ and an elementary boundary segment $e$ of $A_s$ with outward normal $u$. For a collinear summand take each of its elementary segments with both perpendicular unit normals. A singleton gives no segments. There is a ray $\mu_0+\lambda u$, $\lambda\ge0$, on which precisely the endpoints of $e$ minimize on $A_s$. In fact, choose the tangential component of $\mu_0$ to tie the endpoints. On the supporting line they are strictly below the other sites because the induced triangulation uses all sites. A sufficiently large normal component excludes all sites off that line.
+
+Increase this component so that throughout the ray the same site $p'_1\in A'_1$ minimizes among the core sites and maximizes $\langle u,\cdot\rangle$ there. Denote the latter maximum by $\alpha'_1$ as in Figure~\ref{fig:peel-band}(a). Such a site is unique for all sufficiently large normal components. A persistent tie would give a core edge parallel to $e$ at a common slope, contrary to genericity. Increase $M$ so that $p'_1$ beats every collar site at $\mu_0$, simultaneously for all the finitely many rays. Because $p'_1$ lies strictly inside $\conv A_1$, some collar site has larger scalar product with $u$. At the first change of minimizer on the first fiber, exactly one collar site $y_1$ ties $p'_1$ by genericity, and $\langle u,y_1-p'_1\rangle>0$. Thus $[p'_1,y_1]+e$ is a new mixed parallelogram in the two-fiber restriction. It extends to a unique mixed cell of the full subdivision.
+
+Different summands or different segments give different labeled cells. The two choices of normal for a collinear summand cannot give the same chord $[p'_1,y_1]$, as the scalar product with $y_1-p'_1$ would have to be positive for both. Counting contributes at least $\sum_{s=2}^k b(A_s)$ new cells, as claimed.
+\end{proof}
+
+\subsection{Convex-layer transport to hollow terminals}
+
+Let $A_r=(A_r)_0\supset(A_r)_1\supset\cdots\supset(A_r)_{p_r}$ ($1\le r\le k$) be the chains formed by repeatedly passing to the strict interior of the current planar set whenever that interior contains a site. Include a segment or singleton reached at the last step. Interpolate $b((A_r)_j)$ linearly between consecutive integers to define $a_r(x_r)$ on $[0,p_r]$, and set
+\[
+ T_r(x_r)\ :=\ \tau(A_r)-2\int_0^{x_r} a_r(u)\,du,
+\]
+which equals $\tau((A_r)_j)$ at integer $x_r=j$ since $\tau(P)-\tau(P^\circ)=b(P)+b(P^\circ)$. Let $V(x_1,\ldots,x_k)$ denote the cellwise multilinear interpolation of $R_k((A_1)_{j_1},\ldots,(A_k)_{j_k})$.
+
+\begin{proposition}[Convex-layer transport and hollow-terminal reduction]\label{prop:transport}
+\leavevmode
+\begin{enumerate}
+\item For arbitrary planar $A_1,\ldots,A_k\subset\mathbb R^2$, following the synchronized curve $T_r(x_r(\sigma))/\tau(A_r)=(1-\sigma)^2$ from $\sigma=0$ to the first terminal stop $\sigma^*\in[0,1]$ yields
+\[
+\begin{aligned}
+ R_k(A_1,\ldots,A_k)\ \ge\ {} & V\bigl(x_1(\sigma^*),\ldots,x_k(\sigma^*)\bigr)\\
+ & +\bigl(1-(1-\sigma^*)^2\bigr)\sum_{1\le r<s\le k}\sqrt{\tau(A_r)\tau(A_s)}.
+\end{aligned}
+\]
+In particular, if $\tau((A_r)_{p_r})=0$ for all $1\le r\le k$, then $\sigma^*=1$ and~\eqref{eq:kconj5} holds.
+\item For $k=2$, Theorem~\ref{thm:conj5} follows once we establish both estimates below for every planar hollow set $H\subset\partial\conv H$ ($s=\tau(H)=|H|-2\ge 1$) and every planar set $S\subset\mathbb R^2$.
+\begin{enumerate}
+\item[(a)] \emph{(Outer endpoint bound.)} $R(H,S)\ge\sqrt{s\tau(S)}$, and
+\item[(b)] \emph{(Terminal interpolation.)} whenever $S'=S^\circ\ne\emptyset$ ($i=|S'|$), writing $X=R(H,S)$, $W=R(H,S')$, $t_0=\tau(S)$, and $t_1=\tau(S')$,
+\begin{equation}\label{eq:interp-target}
+ uX+fW\ \ge\ \sqrt{s\bigl(u^2 t_0+2uf(2i-2)+f^2 t_1\bigr)}\qquad\forall\,f\in[0,1],\ u=1-f.
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:ksummand}(1), $-\partial_{x_r}V\ge\sum_{s\ne r}a_s(x_s)$ inside each grid cell. Along $T_r(x_r(\sigma))=(1-\sigma)^2\tau(A_r)$ on $(0,\sigma^*)$, $a_r(x_r)>0$ gives $a_r(x_r)x'_r(\sigma)=(1-\sigma)\tau(A_r)$, so AM--GM on each pair $1\le r<s\le k$ gives
+\[
+ -\frac{d}{d\sigma}V\bigl(x_1(\sigma),\ldots,x_k(\sigma)\bigr)
+ \ \ge\ \sum_{1\le r<s\le k}\bigl(x'_r a_s+x'_s a_r\bigr)
+ \ \ge\ 2(1-\sigma)\sum_{1\le r<s\le k}\sqrt{\tau(A_r)\tau(A_s)}.
+\]
+Integrating across the finitely many grid intervals and passing to the endpoint by continuity proves~(1) and Theorem~\ref{thm:ksummand}(2)(a). In the centrally symmetric case the center remains strictly interior as long as the current set is planar, so the terminal count is zero. For $k=2$ with $(1-\sigma^*)^2>0$, one coordinate reaches a planar hollow core $H$ with $T_1(p_1)=s>0$, after relabeling. If the other coordinate is an integer, (a) gives the required terminal bound. Otherwise it stops at $j+f$ between $S=B_j$ and $S'=B_{j+1}$. Direct integration, using $t_0-b(S)=2i-2$, gives $T_2(j+f)=u^2t_0+2uf(2i-2)+f^2t_1$, so (b) gives $V(x_1(\sigma^*),x_2(\sigma^*))\ge(1-\sigma^*)^2\sqrt{\tau(A_1)\tau(A_2)}$.
+\end{proof}
+
+\section{Ordering row transitions and rounding the cuts}\label{sec:bandswitch}
+
+\subsection{Bands in a hollow set}
+
+Let $H\subset\partial\conv H$ be a hollow planar set with $|H|=s+2\ge 3$ ($s=\tau(H)\ge 1$). Fix Cartesian coordinates $(x,y)$ in which $H$ occupies $r+1$ horizontal lines $y=\alpha_0<\alpha_1<\cdots<\alpha_r$ ($r\ge 1$), and write $H_i=H\cap\{y=\alpha_i\}$, $u_i=|H_i|-1\ge 0$. Because $H$ has no strict interior sites, for every intermediate level $0<i<r$ the open chord $\relint(\conv H\cap\{y=\alpha_i\})$ misses $H$, so $H_i$ consists of at most the two boundary endpoints of that slice. Thus either $u_i=1$ (a shared horizontal chord) or $u_i=0$ (a single left or right site).
+
+Let $0=i_0<i_1<\cdots<i_{K-1}<i_K=r$ ($K\ge 1$) collect $0$, $r$, and all intermediate indices with $u_i=1$, partitioning $H$ into $K$ vertical \emph{bands} $m=1,\ldots,K$ spanning $[\alpha_{i_{m-1}},\alpha_{i_m}]$ (Figure~\ref{fig:peel-band}(b)). Within band $m$, the sites along $\partial_L\conv H$ and $\partial_R\conv H$ form $p_{m,L}\ge 1$ left and $p_{m,R}\ge 1$ right elementary non-horizontal boundary segments $e_{m,L,\nu}^H$ and $e_{m,R,\nu}^H$. Since the $(p_{m,L}-1)$ interior left sites and $(p_{m,R}-1)$ interior right sites of band $m$ lie at distinct $y$-levels, band $m$ spans
+\[
+ r_m\ :=\ i_m-i_{m-1}\ =\ p_{m,L}+p_{m,R}-1\ \ge\ 1
+\]
+elementary $y$-strips of $H$. Putting $p_L=\sum_{m=1}^K p_{m,L}$ and $p_R=\sum_{m=1}^K p_{m,R}$, we have
+\begin{equation}\label{eq:band-totals}
+ r\ =\ \sum_{m=1}^K r_m\ =\ p_L+p_R-K,\qquad
+ u_0+u_r+p_L+p_R\ =\ |H|\ =\ s+2.
+\end{equation}
+
+Similarly, for any planar set $S\subset\mathbb R^2$ occupying $d+1$ horizontal lines $y=\beta_0<\cdots<\beta_d$ ($d\ge 1$), write $S_j=S\cap\{y=\beta_j\}$, $v_j=|S_j|-1\ge 0$, and let $e_{j,L}^S,e_{j,R}^S\in\{0,1\}$ indicate whether the left or right endpoint of $\conv S\cap\{y=\beta_j\}$ is absent from $S_j$ ($e_0^S=e_d^S=0$, $e_j^S=e_{j,L}^S+e_{j,R}^S$), so that
+\[
+ \tau(S)\ =\ v_0+v_d+\sum_{0<j<d}(2v_j+e_j^S).
+\]
+
+In the next construction the summands move from bottom to top. Each band of $H$ crosses all its strips while $S$ stays at one row. A cut $j_m$ specifies that row for band $m$. The first line of the bound counts crossings during the moves of $S$. In the second line, the first term counts crossings during the moves of $H$, and the other two terms use missing endpoints on $S$.
+
+\begin{theorem}[Ordering the bands]\label{thm:bandswitch}
+For every hollow planar set $H\subset\partial\conv H$, every planar set $S\subset\mathbb R^2$, and every monotone integer tuple $0\le j_1\le j_2\le\cdots\le j_K\le d$, there exists a regular fine mixed subdivision $M(j_1,\ldots,j_K)$ using every site of $H$ and $S$ such that
+\begin{equation}\label{eq:bandswitch}
+\begin{aligned}
+ |M_{11}(j_1,\ldots,j_K)|\ \ge\ {} & j_1 u_0+(j_K-j_1)+(d-j_K)u_r\\
+ & +\sum_{m=1}^K\bigl(r_m v_{j_m}+p_{m,L}e_{j_m,L}^S+p_{m,R}e_{j_m,R}^S\bigr).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Interleave the $K$ bands of $H$ and $d$ strips of $S$ in the order $S$-strips $1,\ldots,j_1$, band~$1$ of $H$, $S$-strips $j_1+1,\ldots,j_2$, $\ldots$, band~$K$ of $H$, $S$-strips $j_K+1,\ldots,d$. Let $T_m^H,T_j^S\in\{1,\ldots,K+d\}$ denote their positions in this order, and choose positive scales satisfying
+\[
+ M\ \gg\ C_3 M_{\mathrm{in}}\ \gg\ M_{\mathrm{in}}\ \gg\ \varepsilon'\ \gg\ \varepsilon\ \gg\ \delta\ >\ 0,
+\]
+where $C_3>1$ depends only on $H$. The separations are for the fixed finite input, so they can depend on coordinate gaps. Define piecewise-linear functions $f_H,f_S$ with $f_H(\alpha_0)=f_S(\beta_0)=0$ and strip slopes
+\[
+ \frac{f_H(\alpha_i)-f_H(\alpha_{i-1})}{\alpha_i-\alpha_{i-1}}\ =\ M T_m^H+M_{\mathrm{in}}i\quad (i_{m-1}<i\le i_m),\qquad
+ \frac{f_S(\beta_j)-f_S(\beta_{j-1})}{\beta_j-\beta_{j-1}}\ =\ M T_j^S,
+\]
+and set $\omega_H(x,y)=f_H(y)+\varepsilon x^2+\delta\psi_H(x,y)$ and $\omega_S(x,y)=f_S(y)+\varepsilon' x^2+\delta\psi_S(x,y)$ with generic perturbations $\psi_H,\psi_S$ of magnitude at most one.
+
+\emph{Full exposure.} On $S$, $f_S$ has slope jumps $\ge M\gg\varepsilon'\gg\delta$ across rows while $\varepsilon' x^2$ is strictly convex along each row. On $H\subset\partial\conv H$, every site $h_0\in H$ lies on a supporting edge $E=F(\conv H,u_E)$. Tilting by $\Lambda u_E$ ($\Lambda\to+\infty$) isolates $H\cap E$, along which $\varepsilon x^2$ (if $E$ is horizontal) or the $M_{\mathrm{in}}$ slope jumps of $f_H$ (if $E$ is non-horizontal, as $x$ is affine in $y$ along $E$) strictly expose $h_0$.
+
+We count three disjoint groups of mixed parallelograms. For a horizontal elementary segment, the tie slope $\mu_x$ is the height difference divided by the horizontal displacement. The two endpoints are the unique minimizers within that row, by strict convexity. At this fixed $\mu_x$, the minimum of $\omega-\mu_x x-\mu_y y$ on each row is affine in $\mu_y$. Its intercept differs from the prescribed vertical height by $O(\varepsilon')$, uniformly over all the finitely many tie slopes used below. Thus each strip transition shifts from its prescribed slope by $O(\varepsilon')$, with a constant that may depend on the smallest row gap. This is smaller than one third of the minimum separation. A simultaneous tie of two horizontal segments is excluded by genericity, so the changing fiber has a unique winner on each of the two exchanging rows.
+\begin{itemize}\raggedright
+\item \emph{Group~1 ($\Delta y(e_H)=0$, $\Delta y(e_S)>0$).} Each $S$-step $j\in\{1,\ldots,d\}$ occurs at a band boundary $i_{m(j)}\in\{0,i_1,\ldots,i_{K-1},r\}$ carrying $u_0$, $1$, or $u_r$ horizontal $H$-segments. Fixing one such elementary segment $e_H=[(x',\alpha_{i_{m(j)}}),(x'',\alpha_{i_{m(j)}})]$ via $\mu_x=\varepsilon(x'+x'')+O(\delta)$ and sweeping $\mu_y\in[M T_j^S-M/3,M T_j^S+M/3]$ keeps $e_H$ uniquely minimizing on $H$ while $S$ steps from $S_{j-1}$ to $S_j$, yielding $j_1 u_0+(j_K-j_1)+(d-j_K)u_r$ parallelograms.
+\item \emph{Group~2 ($\Delta y(e_H)>0$, $\Delta y(e_S)=0$).} For $m\in\{1,\ldots,K\}$, elementary segment $e_S=[(x'_S,\beta_{j_m}),(x''_S,\beta_{j_m})]$ in the row $S_{j_m}$, and $i\in\{i_{m-1}+1,\ldots,i_m\}$, fixing $\mu_x=\varepsilon'(x'_S+x''_S)+O(\delta)=O(\varepsilon')$ and sweeping $\mu_y\in[M T_m^H+M_{\mathrm{in}}(i-\tfrac13),M T_m^H+M_{\mathrm{in}}(i+\tfrac13)]$ keeps $e_S$ minimizing on $S$ ($M\gg M_{\mathrm{in}}$) while $H$ transitions from $H_{i-1}$ to $H_i$ ($M_{\mathrm{in}}\gg\varepsilon'$), yielding $\sum_{m=1}^K r_m v_{j_m}$ parallelograms.
+\item \emph{Group~3 ($\Delta y(e_H)>0$, $\Delta y(e_S)\ne 0$).} Suppose $0<j_m<d$ and $e_{j_m,L}^S=1$. Fix $\nu\in\{1,\ldots,p_{m,L}\}$ and let $e_\nu=e_{m,L,\nu}^H=[a_{\nu-1},a_\nu]\subset F(\conv H,u_\nu)$ have $x$-normalized outward normal $u_\nu=(-1,-\gamma_\nu)$ ($\langle u_\nu,h\rangle\le\langle u_\nu,a_\nu\rangle-\eta_H$ on $H\setminus F_\nu$). Put
+\[
+ \tilde\mu_\nu\ =\ \Bigl(0,\,\frac{\omega_H(a_\nu)-\omega_H(a_{\nu-1})}{y(a_\nu)-y(a_{\nu-1})}\Bigr)\ =\ \bigl(0,\,M T_m^H+O(r M_{\mathrm{in}})\bigr)
+\]
+and trace the ray $\mu(\lambda)=\tilde\mu_\nu+(C_3 M_{\mathrm{in}}+\lambda)u_\nu$ for $\lambda\ge 0$. Along $H\cap F_\nu$, $\omega_H-\langle\tilde\mu_\nu,\cdot\rangle$ has successive secant slopes increasing by at least $M_{\mathrm{in}}/2$ for small perturbations, keeping $e_\nu$ strictly below $(H\cap F_\nu)\setminus e_\nu$. On $H\setminus F_\nu$, the part of $f_H$ with slopes $M T_{m'}^H$ lies on or above the affine extension of its piece on band $m$. The remaining terms after subtracting the tie plane are bounded below by $-O_H(M_{\mathrm{in}})$, so $(C_3 M_{\mathrm{in}}+\lambda)\eta_H$ dominates them for large $C_3=C_3(H)$. Hence $e_\nu$ uniquely minimizes on $H$ for all $\lambda\ge 0$. Meanwhile on $S$, at $\lambda=0$, $M\gg C_3 M_{\mathrm{in}}\gg\varepsilon'$ selects the leftmost site $b_{j_m,\min}\in S_{j_m}$; as $\lambda$ grows, $-\langle u_\nu,(x,\beta_{j_m})\rangle=x+\gamma_\nu\beta_{j_m}$ keeps $b_{j_m,\min}$ below $S_{j_m}\setminus\{b_{j_m,\min}\}$. Since $e_{j_m,L}^S=1$, the actual left endpoint of the convex section lies strictly to the left of $b_{j_m,\min}$ and has larger scalar product with $u_\nu$. Some site of $S$ therefore also has larger scalar product. The first breakpoint $\lambda_1>0$ ties $b_{j_m,\min}$ with some $b_1\in S\setminus S_{j_m}$ satisfying $\langle u_\nu,b_1-b_{j_m,\min}\rangle>0$ ($[b_{j_m,\min},b_1]\not\parallel e_\nu$). Right segments with $e_{j_m,R}^S=1$ behave symmetrically, and $|H|\ge 3$ ensures all $p_L+p_R$ non-horizontal boundary segments of $H$ are distinct.
+\end{itemize}
+Summing Groups~1--3 proves~\eqref{eq:bandswitch}.
+
+For later use, if $S$ is a single horizontal row of $i$ sites, the same construction gives $r(i-1)$ cells from Group~2 alone. Give $S$ a strictly convex quadratic height, select the horizontal tie slope of each successive segment, and sweep vertically through the $r$ separated transitions on $H$. Each sweep keeps that segment exposed throughout. This also works with one site, giving the bound zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ksummand}(2)(b)]
+Suppose $A_m$ occupies $r_m+1$ horizontal rows with widths $v^{(m)}_j$ (number of sites minus one). Independently choose $U_m$ uniformly on $(0,1)$ and schedule the $i$th strip jump at
+\[
+ t_{m,i}=(i-1+U_m)/r_m,\qquad 1\le i\le r_m .
+\]
+Order all jumps by time, almost surely without ties, and assign vertical slopes $M$ times their ranks. Add a strictly convex horizontal term $\varepsilon_m x^2$ and a generic perturbation of smaller order, with $M\gg\varepsilon_k\gg\cdots\gg\varepsilon_1>0$. Each site is exposed as in the preceding proof. At each jump the horizontal segments in the current row of another summand contribute one mixed cell apiece, by the sweeps in Groups~1 and~2. These sweeps require only separated strip slopes and strict convexity on each row. By the two-fiber correspondence they work simultaneously for all pairs.
+
+For a fixed $t\in[0,1]$, the number $J_m(t)$ of preceding jumps is almost surely $\lfloor r_mt+1-U_m\rfloor$, of mean $r_mt$. Its distribution is
+\[
+ \Pr(J_m(t)=j)=(1-|r_mt-j|)_+,\qquad x_+:=\max(x,0).
+\]
+This integrates over $t$ to $1/(2r_m)$ for the endpoint rows and $1/r_m$ for intermediate rows. The expected counting measure of jumps of $A_s$ is $r_s\,dt$, since the $i$th jump is uniform on its own subinterval. For $m\ne s$ independence and slice completeness therefore give
+\[
+ \mathbb E\sum_{i=1}^{r_s} v^{(m)}_{J_m(t_{s,i})}
+ =\frac{r_s}{2r_m}\biggl(v^{(m)}_0+v^{(m)}_{r_m}
+       +2\sum_{j=1}^{r_m-1}v^{(m)}_j\biggr)
+ =\frac{r_s}{2r_m}\tau(A_m).
+\]
+Adding the contributions in both directions and applying AM--GM proves the claim, since some ordering attains at least the mean.
+\begin{align*}
+ \mathbb E\!\left[\sum_{1\le r<s\le k}|M_{r,s}|\right]
+ &\ge \sum_{1\le r<s\le k}\left(\frac{r_s}{2r_r}\tau(A_r)+\frac{r_r}{2r_s}\tau(A_s)\right)
+ \ \ge\ \sum_{1\le r<s\le k}\sqrt{\tau(A_r)\tau(A_s)}.\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Critical hull-edge bisection and exact Stieltjes rounding}
+
+To balance left and right boundary capacities $p_L$ and $p_R$ of a hollow polygon $H$, we choose a canonical coordinate frame by bisecting the normal measure of $\partial\conv H$ on $S^1$, and then convert continuous band-switch schedules on $[0,1]^K$ into integer cut indices $(j_1,\ldots,j_K)$ without rounding loss.
+
+\begin{lemma}[Critical hull-edge bisection]\label{lem:bisect}
+Every hollow planar set $H\subset\partial\conv H$ ($|H|=s+2\ge 3$) admits Cartesian coordinates $(x,y)$ in which
+\begin{equation}\label{eq:bisect}
+ u_0\ \ge\ u_r\ \ge\ 0,\qquad u_0\ \ge\ 1,\qquad |p_L-p_R|\ \le\ u_0-u_r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mu_H$ assign mass~$1$ on $S^1$ to the outward unit normal of each of the $s+2$ elementary boundary segments of $\partial\conv H$. For $w(\theta)=(\cos\theta,\sin\theta)$, the step function $g(\theta)=\mu_H((\theta,\theta+\pi))-\mu_H((\theta+\pi,\theta+2\pi))$ satisfies $g(\theta+\pi-0^+)=-g(\theta-0^+)$ and is locally constant off the finite set $\{\theta:\mu_H(\{\pm w(\theta)\})\ge 1\}$. Hence $g(\theta_0-0^+)g(\theta_0+0^+)\le 0$ at some critical $\theta_0$. With $a_\pm=\mu_H(\{\pm w(\theta_0)\})$ ($a_++a_-\ge 1$) and $p_L,p_R$ the two open-semicircle masses in the order used in $g$, $g(\theta_0\mp 0^+)=(p_L-p_R)\pm(a_+-a_-)$ gives $|p_L-p_R|\le|a_+-a_-|$. Replacing $\theta_0$ by $\theta_0+\pi$ if $a_->a_+$ and rotating so $w(\theta_0)=(0,-1)$ gives $u_0=a_+\ge a_-=u_r\ge 0$, $u_0\ge 1$, and $|p_L-p_R|\le u_0-u_r$. The last inequality is invariant under interchanging the two semicircles.
+\end{proof}
+
+\begin{lemma}[Exact Stieltjes discretization]\label{lem:stieltjes}
+Let $(T_1,\ldots,T_K)$ be a coupled random vector on $[0,1]^K$ with $0\le T_1\le\cdots\le T_K\le 1$ a.s., such that each $T_m$ has density $f_m\ge 0$ on $(0,1)$ (plus optional atoms at $\{0,1\}$) and $T_K$ has nondecreasing density $f_K$ on $(0,1)$ plus an atom $\theta_K\ge 0$ at $t=1$ ($\int_0^1 f_K+\theta_K=1$). Suppose $A_H,B_H\ge 0$ satisfy
+\[
+ \sum_{m=1}^K r_m f_m(t)\ge B_H,\quad
+ 2\sum_{m=1}^K p_{m,L}f_m(t)\ge B_H,\quad
+ 2\sum_{m=1}^K p_{m,R}f_m(t)\ge B_H
+\]
+for almost every $t\in(0,1)$, and either
+\begin{enumerate}
+\item[(i)] $u_0=1$, $u_r=0$, and $\mathbb E[T_K]\ge A_H$, or
+\item[(ii)] $T_1=\cdots=T_K\sim\operatorname{Unif}(0,1)$ ($f_1=\cdots=f_K=1$, $\theta_K=0$) and $A_H=\tfrac12(u_0+u_r)$.
+\end{enumerate}
+Then for every planar $P\subset\mathbb R^2$ on $d+1$ horizontal lines ($d\ge 1$),
+\begin{equation}\label{eq:heart}
+ R(H,P)\ \ge\ A_H d+\frac{B_H}{2d}\tau(P),\qquad
+ R(H,P)\ \ge\ A_H d+B_H\!\left(\frac{|P|}{d+1}-1\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Define the nearest-integer rounding map $\iota:[0,d]\to\{0,\ldots,d\}$ by $\iota(y)=0$ on $[0,\tfrac12)$, $\iota(y)=j$ on $[j-\tfrac12,j+\tfrac12)$ ($1\le j\le d-1$), and $\iota(y)=d$ on $[d-\tfrac12,d]$. On each unit interval $[j,j+1]$, $\int_j^{j+1}(\iota(y)-y)\,dy=0$ and $\Phi(x):=\int_x^d(\iota(y)-y)\,dy=\tfrac12\dist(x,\mathbb Z)^2\ge 0$. Under~(i), using a right-continuous version $f_K(t)=\int_{[0,t]}d\nu(s)$ with $\nu\ge 0$ and $\iota(d)-d=0$, Fubini's theorem applies since the absolute rounding error is at most $1/2$ and $f_K$ is integrable. It gives
+\[
+ \mathbb E\bigl[\iota(dT_K)-dT_K\bigr]\ =\ \frac{1}{d}\int_{[0,1)}\Phi(d\,s)\,d\nu(s)\ \ge\ 0;
+\]
+under~(ii), $\mathbb E[\iota(dT_1)]=\tfrac d2$ by the symmetry $\iota(d(1-t))=d-\iota(dt)$ a.e. Setting $J_m=\iota(dT_m)$ in~\eqref{eq:bandswitch} and integrating the density lower bounds over the preimages under $t\mapsto\iota(dt)$, namely $I_0=[0,\tfrac{1}{2d})$, $I_j=[\tfrac{2j-1}{2d},\tfrac{2j+1}{2d})$, and $I_d=[1-\tfrac{1}{2d},1]$ yields the first inequality of~\eqref{eq:heart}.
+
+For the second inequality, set $\tilde\iota(t)=\min(d,\lfloor(d+1)t\rfloor)$, giving each $j\in\{0,\ldots,d\}$ equal measure $\tfrac{1}{d+1}$. For $k\in\{0,\ldots,d\}$, $\int_{k/(d+1)}^1(\tilde\iota(t)-dt)\,dt=\frac{k(d+1-k)}{2(d+1)^2}$, and on $[\frac{k}{d+1},\frac{k+1}{d+1}]$ the antiderivative $\tilde\Phi(x)=\int_x^1(\tilde\iota(t)-dt)\,dt$ attains its minimum at $t_*=k/d$, where
+\[
+ \tilde\Phi(k/d)\ =\ \frac{k(d+1-k)}{2(d+1)^2}-\frac{k^2}{2d(d+1)^2}\ =\ \frac{k(d-k)}{2d(d+1)}\ \ge\ 0.
+\]
+Thus $\mathbb E[\tilde\iota(T_K)]\ge d\,\mathbb E[T_K]$ under~(i) (and equals $\tfrac d2$ under~(ii)), while $\sum_{m=1}^K r_m f_m\ge B_H$ integrates over the $d+1$ equal cells to $\frac{B_H}{d+1}\sum_{j=0}^d v_j=B_H(\frac{|P|}{d+1}-1)$.
+\end{proof}
+
+\section{The hollow-polygon outer endpoint theorem}\label{sec:endpoint}
+
+We now verify the first condition in Proposition~\ref{prop:transport}(2).
+
+\begin{theorem}[Hollow-polygon outer endpoint bound]\label{thm:endpoint}
+For every hollow planar set $H\subset\partial\conv H$ ($|H|=s+2\ge 3$) and every planar set $S\subset\mathbb R^2$,
+\[
+ R(H,S)\ \ge\ \sqrt{s\tau(S)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Orient $(H,S)$ in the bisection coordinates of Lemma~\ref{lem:bisect}. By AM--GM on the first inequality of~\eqref{eq:heart}, $R(H,S)\ge\sqrt{2A_H B_H\tau(S)}$, so it suffices to construct a schedule in Lemma~\ref{lem:stieltjes} with $2A_H B_H\ge s$.
+
+\emph{Case~1. $U:=u_0+u_r\ge 2$.} Take $T_1=\cdots=T_K\sim\operatorname{Unif}(0,1)$, which yields $2A_H B_H=U\min(r,2\min(p_L,p_R))$. Here $s=U+p_L+p_R-2\ge U$ and $r=p_L+p_R-K\ge\tfrac12(p_L+p_R)=\tfrac12(s+2-U)$, so $2(Ur-s)\ge(U-2)(s-U)\ge 0$. Also $2\min(p_L,p_R)=(p_L+p_R)-|p_L-p_R|\ge s+2-2U$. If $U\ge s/2$, then $2U\min(p_L,p_R)\ge 2U\ge s$. If $2\le U<s/2$, then $U(s+2-2U)-s=(U-1)(s-2U)>0$.
+
+\emph{Case~2. $u_0=1$, $u_r=0$, $K=1$.} Here $r=p_L+p_R-1=s$ and $2\min(p_L,p_R)=s+1-|p_L-p_R|\ge s$, so $T_1\sim\operatorname{Unif}(0,1)$ gives $2A_H B_H=s$.
+
+\emph{Case~3. $u_0=1$, $u_r=0$ and $K\ge2$.} Bisection gives $2p_L,2p_R\ge s$. Use one common time for the first $k=K-1$ bands and a second time for the last band. For each group write $(r_i,a_i,b_i)$ for its strip count and twice its left and right side counts, respectively, using $i=1,2$ locally for the two groups. Thus
+\[
+ r_1=(a_1+b_1)/2-k,\qquad r_2=(a_2+b_2)/2-1,\qquad
+ r_1+r_2=s-k,\qquad a_1,b_1\ge2k .
+\]
+Let $c_i=\min(r_i,a_i,b_i)$. In each schedule below apply both inverse distribution functions to the same uniform random variable. The first cumulative distribution dominates the second, so the two times are ordered.
+
+\emph{When $c_1=r_1$.} Write $\Delta=(a_1+b_1)/2-2k$. The two sides in the first group differ by at most $\Delta$ elementary segments, so the last two differ by at most $\Delta+1$. Hence $r_2-c_2\le\Delta$, and
+$2c_1+c_2=s+\Delta-(r_2-c_2)\ge s$.
+Use the densities $f_1=z^{-1}\mathbf 1_{(0,z)}$ and $f_2=(1-z)^{-1}\mathbf 1_{(z,1)}$ with $z=c_1/(c_1+c_2)$. Lemma~\ref{lem:stieltjes} gives $B_H=c_1+c_2$, $A_H=(1+z)/2$ and $2A_HB_H=2c_1+c_2\ge s$.
+
+\emph{When $c_1<r_1$.} By reflection take $c_1=a_1<r_1<b_1$. Then $b_1-a_1>2k\ge2$. Bisection gives $a_2>b_2$, so $a_2>r_2\ge b_2$. Set
+\[
+ u=r_1-a_1>0,\quad v=a_2-r_2\ge2,\quad
+ w=v-u=(a_1+a_2)-(r_1+r_2)\ge k,\quad \lambda=u/v\in(0,1).
+\]
+Put $T=r_1+\lambda r_2=a_1+\lambda a_2$. The third capacity satisfies $b_1+\lambda b_2-T=2k+2\lambda>0$. Take $z=T/(T+b_2(1-\lambda))$, so $z>\lambda$ since $T>\lambda b_2$, and use
+\[
+ f_1=z^{-1}\mathbf1_{(0,z)},\qquad
+ f_2=\frac{\lambda}{z}\mathbf1_{(0,z)}
+        +\frac{1-\lambda}{1-z}\mathbf1_{(z,1)} .
+\]
+The second density is nondecreasing. Before $z$ the common lower bound on the three weighted densities is $T/z$, and after $z$ it is $b_2(1-\lambda)/(1-z)=T/z$. Thus $B_H=T/z$, $A_H=(1+z-\lambda)/2$ and
+\[
+ 2A_H B_H=T(2-\lambda)+b_2(1-\lambda)^2 .
+\]
+Let $\delta=a_1+a_2-s$. Then $\delta\in\{0,1,2\}$ by bisection, $w=k+\delta$, and $a_2-b_2=2(v-1)$. Substitution gives
+\[
+\begin{aligned}
+ v^2(2A_HB_H-s)
+ &= \delta v^2+w\bigl(a_1 v-2(v-1)w\bigr)\\
+ &= wv(a_1-2k)+\delta(v-w)^2+(2-\delta)w^2\ \ge\ 0 .
+\end{aligned}
+\]
+This covers all cases.
+\end{proof}
+
+\section{Hollow-polygon terminal interpolation and proof of \texorpdfstring{Theorem~\ref{thm:conj5}}{Theorem 1.1}}\label{sec:interp}
+
+To complete Theorem~\ref{thm:conj5}, it remains to prove condition~(b) of Proposition~\ref{prop:transport}(2) across the terminal fractional peel between $S$ and its first strict interior $S'=S^\circ$.
+
+\begin{theorem}[Hollow-polygon terminal interpolation]\label{thm:interp}
+Let $H\subset\partial\conv H$ ($|H|=s+2\ge 3$) be a hollow planar set and let $S\subset\mathbb R^2$ be a planar set with nonempty strict interior $S'=S^\circ$ ($i=|S'|$). Writing $X=R(H,S)$, $W=R(H,S')$, $t_0=\tau(S)$, and $t_1=\tau(S')$, inequality~\eqref{eq:interp-target} holds for all $f\in[0,1]$, $u=1-f$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:ksummand}(1) at $k=2$, $X\ge W+b(H)=W+s+2$, and by Theorem~\ref{thm:endpoint}, $X^2\ge s t_0$ and $W^2\ge s t_1$ (the latter is trivial for a lower-dimensional $S'$). Squaring~\eqref{eq:interp-target} shows that it holds whenever either $XW\ge s(2i-2)$ or
+\[
+ (X^2-s t_0)(W^2-s t_1)\ \ge\ \bigl(s(2i-2)-XW\bigr)^2.
+\]
+
+\subsection*{Step~1. Degenerate inner layer \texorpdfstring{$S'$}{S'} or two-line hollow \texorpdfstring{$H$ ($r=1$)}{H (r=1)}}
+If $i=1$, then $W=t_1=2i-2=0$ and $X^2\ge s t_0$ suffices. If $S'$ is a collinear segment of $i\ge 2$ sites ($t_1=0$), slice $H$ parallel to $S'$ into $k+1$ lines ($k\ge 1$). The single-row version of Group~2 after Theorem~\ref{thm:bandswitch} gives $W\ge k(i-1)$. When $k\ge 2$, $XW>(s+2)\cdot 2(i-1)>s(2i-2)$. When $k=1$, $H$ lies on two lines parallel to $S'$, along which $S$ occupies $d+1$ lines ($d\ge 2$ since $S'\subset\intr\conv S$), and~\eqref{eq:heart} gives $X\ge\frac{s}{2}d+\frac{t_0}{2d}$. Then $uX+fW\ge u\frac{sd}{2}+(u\frac{t_0}{2d}+f(i-1))$, and AM--GM yields $(uX+fW)^2\ge s(u^2 t_0+2uf(2i-2))$.
+
+Assume henceforth that $S'$ is planar ($i\ge 3$). Choose coordinates by Lemma~\ref{lem:bisect}. If $H$ occupies two horizontal lines ($r=1$, so $K=1$, $p_L=p_R=1$, $u_0+u_1=s$, $u_0\ge u_1\ge 0$), we use the following two estimates.
+\begin{itemize}\raggedright
+\item If $u_0=1,u_1=0$ ($s=1$, $H$ is a triangle), \eqref{eq:bandswitch} on $S'$ ($n+1$ rows) gives $W\ge k+v'_k$ for all $0\le k\le n$, whence $n\le W$ and $2i=2\sum_{k=0}^n(v'_k+1)\le(n+1)(2W+2-n)\le(W+1)(W+2)$, giving $XW\ge W(W+3)\ge 2i-2$.
+\item If $s\ge 2$ ($A:=\tfrac s2\ge 1$), let $S,S'$ occupy $d+1,n+1$ lines ($d\ge R:=n+2\ge 3$) and put $m=\frac{i}{n+1}-1$, $U=X-AR$, $V=W-An$. By~\eqref{eq:heart}, $V\ge m$ and $t_1\le 2nV$. By $X\ge W+s+2$, $U\ge V+2$, so $RV+nU\ge(n+2)m+n(m+2)=2i-2$. Summing~\eqref{eq:bandswitch} at $j=0,d$ on $S$ gives $b(S)\le v_0+v_d+2d\le 2X-2Ad+2d$, whence $2RU-t_0\ge 2(n+1)(U-m-2)+2(A-1)(d-R)\ge 0$ and $s(u^2 t_0+2uf(2i-2)+f^2 t_1)\le 4A(uR+fn)(uU+fV)\le(uX+fW)^2$.
+\end{itemize}
+
+We may therefore assume that $S'$ is planar and $r\ge2$ in the chosen coordinates, so $s\ge2$ by~\eqref{eq:band-totals}. Let $S,S'$ occupy $d+1,n+1$ horizontal lines ($n\ge1$, $d\ge n+2$) with widths $v_j,v'_k$ and $q:=\max_{0\le k\le n}v'_k$.
+
+\subsection*{Step~2. \texorpdfstring{$u_r=0$ and $u_0\ge 2$ ($r\ge 2$)}{ur=0 and u0>=2 (r>=2)}}
+By Case~1 of Theorem~\ref{thm:endpoint}, $\sigma:=s/u_0\le\min(r,s/2)$. Synchronized~\eqref{eq:bandswitch} ($j_1=\cdots=j_K=k$) on $S'$ gives $ku_0+rv'_k\le W$, so $U'_h=\{k:v'_k\ge h\}$ has $|U'_h|\le\frac{W-rh}{u_0}+1$. Summing over $0\le h\le\lfloor W/r\rfloor=:q_0\ge q$ and writing $W=rq_0+\eta$ ($\eta\ge 0$) gives
+\begin{align*}
+ W(W+s+2)-s(2i-2) &\ge r(r-\sigma)q_0^2+2(r-\sigma)q_0\eta+\eta^2\\
+ &\quad +\bigl(r(s+2-\sigma)-2s\bigr)q_0+(s+2-2\sigma)\eta\ \ge\ 0,
+\end{align*}
+since $r(s+2-\sigma)-2s\ge(r-2)s+r(2-\sigma)\ge 0$ when $\sigma\le 2$, and $\ge\sigma(s+2-\sigma)-2s\ge 0$ by concavity on $[2,s/2]$ when $\sigma>2$.
+
+\subsection*{Step~3. \texorpdfstring{$u_0\ge u_r\ge 1$ ($r\ge 2$)}{u0>=ur>=1 (r>=2)}}
+Put $A=\tfrac12(u_0+u_r)\ge1$, $B=s/(2A)$, $m=i/(n+1)-1$, $R=n+2\le d$, $U=X-AR$, and $V=W-An$. Case~1 of Theorem~\ref{thm:endpoint} gives $B\le\min(r,2p_L,2p_R)$, so~\eqref{eq:heart} gives $V\ge Bm$ and $Bt_1\le2nV$. Also $r=p_L+p_R-K\ge\max(p_L,p_R)$ and
+\[
+ p_L+p_R=s+2-2A\ge2B
+\]
+by $(2A-2)(s-2A)\ge0$. Let $1\le j_0<\cdots<j_n\le d-1$ be the rows of $S$ occupied by $S'$. Each endpoint present on such a row gives an additional site beyond the inner sites, while a missing endpoint earns its corresponding side count. Thus
+\[
+ r v_{j_k}+p_L e_{j_k,L}^S+p_R e_{j_k,R}^S
+ \ge r v'_k+p_L+p_R\ge B(v'_k+2).
+\]
+Average~\eqref{eq:bandswitch} with all cuts at $j_k$. Since $j_k\ge k+1$ and $u_0\ge u_r$, the mean horizontal contribution is at least $AR+(d-R)u_r$. Hence $U\ge B(m+2)+(d-R)u_r$ and $RV+nU\ge B(2i-2)$. Summing the two synchronized bounds at $j=0,d$ gives $B(v_0+v_d)\le 2X-2Ad$. Using $b(S)\le v_0+v_d+2d$ and $t_0=b(S)+2i-2$ yields
+\[
+ \tfrac12(2RU-Bt_0)\ge(n+1)[U-B(m+2)-(d-R)u_r]
+ +[(n+1)u_r+A-B](d-R).
+\]
+\begin{enumerate}
+\item If $(n+1)u_r+A\ge B$, then $Bt_0\le 2RU$ and $s(u^2 t_0+2uf(2i-2)+f^2 t_1)\le 4A(uR+fn)(uU+fV)\le(uX+fW)^2$.
+\item If $(n+1)u_r+A<B$, then $s=2AB>2A(n+1+A)$, and $W(W+s+2)>s(2i-2)$ holds in each of the three subcases below.
+\begin{itemize}\raggedright
+\item If $q=0$, then $n=i-1\ge2$. For $A\ge\tfrac32$, taking all cuts at $n$ gives $W\ge u_0n\ge2n$. For $A=1$, bisection gives $p_L=p_R=B>i+1$. Row~$1$ is a singleton on an intermediate line and misses an endpoint, so $W\ge n+B>2n$. Either bound suffices.
+\item For $q\ge1$ and $A\ge\tfrac32$, we have $u_0\ge2$ and $W\ge u_0n$. From $V\ge Bm$ we get $s(2i-2)\le4A(n+1)(W-An)+2sn$. The quadratic
+\[
+ F(W)=W(W+s+2)-4A(n+1)(W-An)-2sn
+\]
+is increasing for $W\ge An$, since $F'(An)>2(A^2-A+1)$ by $s>2A(n+1+A)$. Put $\delta_u=u_0-A$. Then
+\[
+\begin{aligned}
+ F(u_0n)/n&=(u_0-2)s+u_0^2 n+2u_0-4A(n+1)\delta_u\\
+ &\ge n[\delta_u^2+3A^2-4A]+2u_0(A^2-A+1)-4A>0 .
+\end{aligned}
+\]
+The last two terms sum to at least $4(A-1)^2$.
+\item For $q\ge1$ and $A=1$, bisection gives $B=p_L=p_R=s/2$, so $n\le s/2-2$. Use $W\ge n+\frac{s}{2}q$ and $2i-2\le2(n+1)q+2n$. The resulting lower bound for $W(W+s+2)-s(2i-2)$ increases with $q\ge1$, since its derivative is $s(sq/2+s/2-n-1)>0$. At $q=1$ it equals
+\[
+ n^2-2(s-1)n+\tfrac34s^2-s
+ =2s+(s/2-2-n)(3s/2-n)\ge2s .
+\]
+\end{itemize}
+\end{enumerate}
+
+\subsection*{Step~4. \texorpdfstring{$u_0=1$, $u_r=0$ and $r\ge2$}{One bottom segment and no top segment}}
+Here $p_L+p_R=s+1$ and $\min(p_L,p_R)=\lfloor(s+1)/2\rfloor\ge s/2$. A synchronized cut at row $j$ of $S'$ earns at least $j+rv'_j$. On a singleton intermediate row, it also earns at least $\lfloor(s+1)/2\rfloor$ because at least one endpoint is missing. We first use these facts in three special cases.
+\begin{itemize}
+\item If $q=0$, cut at $n-1$ ($n=i-1\ge2$). Then $W\ge n-1+s/2$ and
+$W(W+s+2)-2sn\ge n^2+3s^2/4-s-1>0$.
+\item If $n=1$ and $v'_1=0$, then $q\ge1$ and $i=q+2$. Cutting at zero gives $W\ge rq\ge(s+1)q/2$ since $r\ge\max(p_L,p_R)$. The resulting lower bound for $W(W+s+2)-2s(q+1)$ increases with $q\ge1$ and at $q=1$ is $(3s^2-8s+5)/4>0$ for $s\ge2$.
+\item If $K=1$, then $r=s$. For $1\le h\le q$ put $U'_h=\{j:v'_j\ge h\}$. Cutting at $\max U'_h$ gives $|U'_h|\le W-sh+1$. Also $n\le W-(\lfloor(s+1)/2\rfloor-1)$ by cutting at $n$ if $v'_n>0$, or at $n-1$ otherwise. The latter row is intermediate by the preceding case, so either its width is positive or it misses an endpoint. Write $W=sq+r_0$. Substituting these estimates into $i=n+1+\sum_{h=1}^q |U'_h|$ gives
+\[
+ W(W+s+2)-s(2i-2)\ge r_0(r_0-(s-2))+s(s-2)
+ \ge\tfrac14(s-2)(3s+2)\ge0 .
+\]
+\end{itemize}
+
+Suppose now $K\ge2$, $q\ge1$, and the cross term falls short, i.e.,
+$\Sigma:=s(2i-2)-XW>0$. We group the first $k=K-1$ bands and give them a common cut, leaving a second cut for the last band. Denote the two groups' side counts by $(P_L,P_R)$ and $(p_{K,L},p_{K,R})$. Define the parameters by
+\[
+\begin{aligned}
+ \Delta&=(P_L-k)+(P_R-k)\ge0,& c&=\min(p_{K,L},p_{K,R})\ge1,\\
+ P&=P_L+P_R=2k+\Delta,& R&=P-k=k+\Delta,\\
+ t&=p_{K,L}+p_{K,R}-1,& s&=P+t .
+\end{aligned}
+\]
+Here $R$ and $t$ count the strips in the respective groups. Since $|P_L-P_R|\le\Delta$, bisection gives $|p_{K,L}-p_{K,R}|\le\Delta+1$ and $2c-1\le t\le2c+\Delta$.
+
+Put
+\[
+ a=W-sq,\quad D=X-W-s-2\ge0,\quad
+ Y=s-2-a,\quad\gamma=2(c-1+\Delta).
+\]
+The argument below finds a common factor for the two margins. First we will prove
+$\Sigma\le(Y-\gamma)\sqrt{W^2-st_1}$ by counting the rows of $S'$ and varying the schedule. Then we will show $X^2-st_0\ge(Y-\gamma)^2$ by counting the rows of $S$. Together these estimates suffice.
+
+\emph{Step~4a. Counting the inner rows.} Let $j_*$ be an index of a widest row of $S'$. For $1\le h\le q$ put $U'_h=\{j:v'_j\ge h\}$. Since $j_*\in U'_h$, the two cuts $(j_*,\max U'_h)$ are ordered. In~\eqref{eq:bandswitch} the horizontal contribution is the second cut itself. Consequently
+\[
+ W\ge\max U'_h+Rq+th,\qquad |U'_h|\le W-Rq-th+1.
+\]
+If $v'_n>0$ use $(j_*,n)$, and otherwise use $(j_*,n-1)$. In the latter case $j_*\le n-1$ and $n\ge2$. At the second cut the last band earns at least $c$ beyond the horizontal contribution, either from a positive width ($t\ge c$) or from a missing endpoint. Thus $\delta_n:=W-Rq-(c-1)-n\ge0$. Summing the row bounds gives
+\[
+ i=n+1+\sum_{h=1}^q |U'_h|
+ \le n+1+q(W-Rq+1)-tq(q+1)/2 .
+\]
+On substituting $n=W-Rq-(c-1+\delta_n)$, the identity $2R+t=s+\Delta$ gives
+\begin{equation}\label{eq:shortfall}
+\begin{aligned}
+ 0<\Sigma&\le aY-Z-WD,\\
+ Z&:=s\Delta q(q+1)+2s(c-1+\delta_n)\ge\gamma s .
+\end{aligned}
+\end{equation}
+In particular $aY>\gamma s$. Since $a+Y=s-2>0$, both $a$ and $Y$ are positive and less than $s$. Hence $a\ge\gamma+1$, $a\le s-3$ by integrality, and $Y>\gamma$.
+
+We need enough capacity in the first group to use the schedule below. The bound $s\gamma<aY\le(s-2)^2/4$ gives $s>4\gamma$. If $k\le\Delta$, then $\Delta\ge1$ and $s=2k+\Delta+t\le4\Delta+2c\le4\gamma$, impossible. Hence $R=k+\Delta\le2k\le2\min(P_L,P_R)$. Put
+\[
+ c_2=\min(t,2c),\quad \tilde c_1=(s-c_2)/2,\quad B_0=\tilde c_1+c_2 .
+\]
+Since $t-c_2\le\Delta$ and $2R+t=s+\Delta$, we have $0<\tilde c_1\le R$.
+
+\emph{Step~4b. The inner margin.} For $0<y\le1$ put $z=\tilde c_1/(\tilde c_1+c_2y)$. Choose the first group's time uniformly on $(0,z)$ and the last band's time uniformly on $(z,1)$ with probability $y$, setting it equal to $1$ otherwise. At $y=0$ take the first time uniform on $(0,1)$ and the last identically one. The last density is nondecreasing. The first group's three capacities are at least $\tilde c_1$ and the last band's at least $c_2$. Thus Lemma~\ref{lem:stieltjes}(i) applies with
+\[
+ B(y)=\tilde c_1+c_2y,\qquad A(y)=1-y(1-z)/2,\qquad 2A(y)B(y)=s-c_2(1-y)^2 .
+\]
+As $\xi=(1-y)/B(y)$ ranges over $[0,1/\tilde c_1]$, we have $1/B(y)=(1+c_2\xi)/B_0$. Solving the first inequality of~\eqref{eq:heart} for $t_1$ gives
+\[
+ W^2-st_1\ge\left(W-\frac{sn(1+c_2\xi)}{B_0}\right)^2-sc_2 n^2\xi^2.
+\]
+By the definition of $\delta_n$,
+\[
+ sn-B_0 W=\tilde c_1a-Z/2+\tfrac{s}{2}\bigl[(t-c_2)q+\Delta q^2\bigr]
+ \ge\tilde c_1a-Z/2>0 ,
+\]
+since $Z<aY$ and $Y=s-2-a\le s-c_2$. Also $n<W$ and $B_0^2-sc_2=\tilde c_1^2$. Thus the quadratic on the right is concave, with maximum at
+$\xi_*=(sn-B_0W)/(\tilde c_1^2 n)\in(0,1/\tilde c_1)$. Evaluating it there gives
+\begin{equation}\label{eq:miraclesq}
+ \sqrt{W^2-s t_1}\ \ge\ \frac{sn-B_0W}{\tilde c_1}
+ \ \ge\ a-\frac{Z}{s-c_2}\ >0 .
+\end{equation}
+Using $Y>\gamma$, $2+\gamma\ge2c\ge c_2$ and~\eqref{eq:shortfall}, we obtain
+\[
+ (Y-\gamma)\sqrt{W^2-st_1}-\Sigma
+ \ge \frac{(a+2+\gamma-c_2)Z}{s-c_2}-a\gamma
+ \ge a(Z/s-\gamma)\ge0 .
+\]
+
+\emph{Step~4c. The outer margin.} Since $t_0=|S|+i-2$ and $X=W+s+2+D$, we have
+\begin{equation}\label{eq:crown}
+ 2(X^2-st_0)=X(X+s+2)-s(2|S|-2)-\Sigma+XD .
+\end{equation}
+Write $E=[2(X^2-st_0)-2Y^2]/s$. A nonnegative $E$ suffices since $Y>\gamma\ge0$.
+
+Let $j^\circ$ be the row of $S$ containing $S'_{j_*}$. Each of the two endpoints of this section either contributes a missing-end term or supplies an additional site of weight $R\ge\max(P_L,P_R)$. The first group therefore earns at least $Rq+P$ beyond the horizontal contribution. Taking cuts $(j^\circ,d)$ gives $d+1\le C:=X-Rq-P+1$. Write $q_S=\max_jv_j$, $U_h=\{j:v_j\ge h\}$ and $Q=\max(q_S,q+1)$. We claim
+\[
+ |S|\le C+\sum_{h=1}^{Q}\min(C,X-RQ-th+1) .
+\]
+For $q_S\ge q+1$, cut first at a widest row of $S$ and then at $\max U_h$ for each $1\le h\le q_S$. These are ordered cuts and $|U_h|\le1+\max U_h$, proving the claim by summation. If $q_S\le q$, then $v_{j^\circ}\ge q$ so $q_S=q$. Use $(j^\circ,\max U_h)$ for $1\le h\le q$ to get $|U_h|\le C-th$, at most the claimed bound since $P-R=k\ge1$. The extra term at $h=q+1$ is nonnegative because
+\[
+ X-(R+t)(q+1)+1=k(q+1)+a+3+D>0 .
+\]
+
+Set $Q=q+2+m$, so $m\ge-1$. Using the second entry of each minimum yields
+\[
+ |S|\le C+Q(X-RQ+1)-tQ(Q+1)/2 .
+\]
+Substitute this and $\Sigma\le aY-s\Delta q(q+1)-2s(c-1)-WD$ from~\eqref{eq:shortfall} into~\eqref{eq:crown}. Using $W=sq+a$ and $2R+t=s+\Delta$ gives
+\begin{align*}
+ E\ge{}&2c-2+4\Delta+2\Delta q(q+3)+(s+\Delta)m^2\\
+       &+m\bigl[2(s-3-a)+t+4\Delta+2\Delta q\bigr]\\
+       &+2D^2/s+D\bigl[(4a+8)/s-2m+2q-2\bigr].
+\end{align*}
+When $m\ge0$, group $sm^2-2mD+2D^2/s=((sm-D)^2+D^2)/s$. The remaining terms are nonnegative since $a\le s-3$ and $q\ge1$.
+
+When $m=-1$, use $C$ in the first summand ($h=1$) of the row estimate and the second entry in all the others. This changes the bound for $E$ by exactly $2(k-t)$, of either sign, since $X-R(q+1)-t+1-C=k-t$. Dropping the nonnegative $D$ terms and using $q\ge1$, $t\le2c+\Delta$ gives
+\[
+ E\ge 2a+2c+4+2\Delta q(q+2)-4t
+ \ge L:=2a-6c+2\Delta+4 .
+\]
+Only $L<0$ remains. Since $L=2a-3\gamma+8\Delta-2$ and $a\ge\gamma+1$, we have $L\ge-\gamma$. Also $L$ is an even integer, so $L\le-2$ gives $2a\le3\gamma$. Consequently $aY>\gamma s$ implies $Y>2s/3$. As $Y>\gamma$,
+\[
+ X^2-st_0\ge Y^2-s\gamma/2
+ =(Y-\gamma)^2+\gamma\bigl[(Y-\gamma)+(Y-s/2)\bigr]
+ \ge(Y-\gamma)^2 .
+\]
+Combining the two margins gives $(X^2-st_0)(W^2-st_1)\ge\Sigma^2$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj5}]
+Combine Proposition~\ref{prop:transport}(2), Theorem~\ref{thm:endpoint}, and Theorem~\ref{thm:interp}.
+\end{proof}
+
+\subsection{Sharpness at fractional peels}
+
+The product comparison in Step~4 can be tight even when the cross term alone is insufficient. The examples below occur on synchronized paths starting from two dilations of the same lattice trapezoid.
+
+\begin{proposition}\label{prop:sharp-fraction}
+For a dense set of fractions $f\in(0,1)$, there are pairs $H,S$ reached at the terminal stop of Proposition~\ref{prop:transport} for which~\eqref{eq:interp-target} is an equality and $XW<s(2i-2)$.
+\end{proposition}
+
+\begin{proof}
+Write $P(h,w)=\{(x,y)\in\mathbb Z_{\ge0}^2:x\le w,\ x+y\le h\}$ for integers $h>w\ge1$. It has $b=2h+w$ and $\tau=2hw-w^2$ by Pick's theorem. Fix integers $k\ge2$, $q\ge1$, $1\le a\le2k-2$, and put
+\[
+ n=(k+1)q+a,\qquad H=P(k+1,1),\qquad S=P(n+3,q+2).
+\]
+Then $H$ is hollow, $s=2k+1$, and $S'=(1,1)+P(n,q)$. For any $P(h,w)$ as above we have
+\[
+ R(H,P(h,w))=h+kw .
+\]
+Indeed, cut all $k+1$ bands of $H$ at row $h-w$ in~\eqref{eq:bandswitch}. The bound is $h-w+(k+1)w$. Conversely, the hulls add to $\conv P(h+k+1,w+1)$ since corresponding vertices add. Subtracting the two pure areas leaves $h+kw$ for the mixed cells, each of which has integer area at least one.
+
+Therefore $W=sq+a$ and $X=W+s+2$. Write $Y=2k-1-a>0$. Using $2i-2=t_1+2n+q$ gives
+\[
+ W^2-st_1=a^2,\qquad X^2-st_0=Y^2,\qquad s(2i-2)-XW=aY>0 .
+\]
+The difference of the squared sides of~\eqref{eq:interp-target} is $(uY-fa)^2$. It vanishes at $f=Y/(2k-1)$, and these fractions are dense in $(0,1)$.
+
+To realize the stop, start with $P(2L,L)$ and $P(2L',L')$, where $L=2k-1$ and $L'=Lq+2a$. Each peel subtracts $(3,2)$ from the parameters up to translation, as long as the next set is planar. The interpolated mass for the first set is $T(x)=2(2L-3x)(L-2x)-(L-2x)^2$, since its derivative is minus twice the interpolated boundary count. Thus $T(x)/T(0)$ depends only on $x/L$. At the first hollow set $H$, reached after $k-1$ peels, the second coordinate is
+\[
+ (k-1)L'/L=(k-1)q+a-1+f .
+\]
+After $(k-1)q+a-1$ complete peels the second set is a translate of $S$ and its next peel is still planar. This verifies the claimed stop.
+\end{proof}
+
+\section{Rational heights, conservation and stability}\label{sec:algo-stab}
+
+\subsection{A deterministic construction with rational heights}
+
+\begin{proof}[Proof of Theorem~\ref{thm:algo-stab}]
+(1) We give a polynomial algorithm, allowing the entire grid of layer pairs and all choices of the last two cuts. We first find a lower bound attained or exceeded by a specified construction, then realize its separated scales by rational heights.
+
+\emph{Terminal options.} Compute the chains $(A_i)_{i=0}^{p_A}$ and $(B_j)_{j=0}^{p_B}$ by repeated convex hulls, retaining boundary sites on edges when counting $b$. Whenever one member of a pair is a planar hollow set $H$ and the other a planar set $S$, consider every directed boundary edge of $H$ as a possible horizontal direction. For an edge vector $v$, use the rational similarity
+\[
+ (x,y)\longmapsto(v_x x+v_y y,-v_y x+v_x y).
+\]
+This preserves incidence and order. It suffices to try both orientations of each edge by Lemma~\ref{lem:bisect}. If $S^\circ$ is a segment, include its direction as well, so that Step~1 of Theorem~\ref{thm:interp} is available. For every direction evaluate~\eqref{eq:bandswitch} on all tuples
+\[
+ (j,\ldots,j,l),\quad 0\le j\le l\le d
+\]
+with $j=l$ for $K=1$. Every schedule in Sections~\ref{sec:endpoint} and~\ref{sec:interp} uses only these tuples, since the first $K-1$ cuts coincide. For a planar hollow set paired with a segment use the segment's direction and the single-row construction after Theorem~\ref{thm:bandswitch}. Try either choice of $H$ when both are hollow. At every grid vertex also allow the trivial lower bound zero, realized or exceeded by generic perturbations of squared-norm heights.
+
+\emph{Backward recurrence.} Let $C_{ij}$ be the best of these direct bounds at $(A_i,B_j)$. Compute
+\[
+ D_{ij}=\max\{ C_{ij},\ D_{i+1,j}+b(B_j),\ D_{i,j+1}+b(A_i)\},
+\]
+omitting out-of-range terms. Keep the maximizing option, including at a vertex with a direct construction. Each entry is realized or exceeded by a regular fine subdivision, by the collar construction in Theorem~\ref{thm:ksummand}(1). To see why the array suffices, interpolate $D$ in place of $R$ in Proposition~\ref{prop:transport}. Both partial derivative inequalities follow from the recurrence. If the common remaining fraction vanishes, nonnegativity suffices. At a positive terminal with the other coordinate integral, the direct options dominate the expected bound of Theorem~\ref{thm:endpoint}. At a fractional terminal write $X=D_{p_A,j}$, $W=D_{p_A,j+1}$, after relabeling. Then $X\ge W+s+2$ by the recurrence, and each entry dominates every direct estimate used there and in Theorem~\ref{thm:interp}. For a singleton successor $W=0$. All other steps of that comparison use only these lower estimates and integrality. Thus~\eqref{eq:interp-target} holds for these entries as well, giving $D_{00}\ge\lceil\sqrt{\tau(A)\tau(B)}\rceil$. Following the selected options gives a sequence of peels and one terminal construction. The grid, the number of directions and cuts per vertex, and all the convex hull and row computations have polynomial size and cost using rational arithmetic.
+
+\emph{One rational parameter for the liftings.} Encode the selected construction by a list of rational height vectors in decreasing order of significance. For each peel in forward order append two vectors supported on the removed collar, its indicator and its squared norms. Append the terminal vectors on the remaining sites. For~\eqref{eq:bandswitch} these are the vertical functions with slopes given by chronological ranks, the inner-strip function with slopes $i$ on $H$ and zero on $S$, then the horizontal squares on $S$ and on $H$, separately. Use the same construction with a single row for a segment, or a squared-norm vector for the trivial option. Finally append the individual coordinate vectors of all Cayley sites in a fixed order. Each vector has polynomial bit length, since its entries use only rational similarities, squared coordinates and sums of at most $N$ rank-weighted row increments.
+
+Multiply the successive vectors by $1,\rho,\rho^2,\ldots$ and sum. For sufficiently small $\rho>0$ the terminal construction applies, since each successive scale is negligible compared to the previous one. In reverse order of peeling, divide by the scale of the squared norms of the current collar. Its constant height is now $\rho^{-1}$ and the remaining core heights are bounded. The finitely many affine simplex witnesses on the core are bounded too, since the possible bases are fixed and their coefficients depend linearly on the heights. For a lower-dimensional core use witnesses on its affine span extended constantly in the orthogonal direction. These witnesses preserve the core. The starting slopes of the outward rays in the collar proof can also be kept bounded. Tangential tie slopes are bounded by the bounded heights divided by fixed segment lengths. A bounded normal component then excludes nonmaximizing sites in either fiber, since all positive projection gaps are fixed. The resulting collar argument gives all the claimed additional cells. Full-dimensional core simplices already cover every core vertex, as do the relative simplices in the degenerate case. The last individual vectors ensure genericity as follows.
+
+Enumerate the minimally affinely dependent subsets of the Cayley configuration in $\mathbb R^3$. Each has at most five sites. For each choose a nonzero rational affine dependence and pair it with the height vector to get a polynomial in $\rho$. It is nonzero because of the distinct final powers assigned to individual sites. Write its first nonzero term as $c_j\rho^j$. Choose a common $\rho=2^{-b}$ with $b\ge1$ so that for every polynomial
+\[
+ \rho\sum_{i>j}|c_i|<|c_j|/2 .
+\]
+This guarantees the same signs as for an arbitrarily small positive parameter. They determine the lower simplices, since testing the height of another site against the affine plane on a basis uses the unique dependence in the basis plus that site, after deleting zero coefficients. Thus the computed rational lifting gives the same triangulation. All dependence coefficients come from determinants of bounded order, the degrees are $O(N)$, and the rational sums in the test have polynomial bit size. The first positive integer $b$ passing all these tests is polynomially bounded, so evaluating the heights also takes polynomial time. Enumerating all bases and testing the remaining sites recovers the subdivision within the same polynomial-time bound.
+
+\subsection*{First-layer curvature stability (Part~(2))}
+Retaining the AM--GM residual in Proposition~\ref{prop:transport} via $a_r x'_r=(1-\sigma)\tau(A_r)$ gives
+\[
+ x'_1 a_2+x'_2 a_1-2(1-\sigma)\sqrt{\tau(A)\tau(B)}
+ \ =\ \bigl(\sqrt{x'_1 a_2}-\sqrt{x'_2 a_1}\bigr)^2
+ \ =\ (1-\sigma)\frac{\bigl(a_2\sqrt{\tau(A)}-a_1\sqrt{\tau(B)}\bigr)^2}{a_1 a_2}.
+\]
+On $x_1\in[0,1]$, $\frac{d}{dx_1}(a_1(x_1)^2)=2a_1(b(A^\circ)-b(A))=(b(A)-b(A^\circ))T'_1(x_1)$, so $a_1(x_1)^2=b(A)^2-(b(A)-b(A^\circ))(\tau(A)-T_1(x_1))$. Substituting $s=1-(1-\sigma)^2$ ($ds=2(1-\sigma)\,d\sigma$) on $[0,s_1]\subseteq[0,1-(1-\sigma^*)^2]$ sets $a_1=\sqrt{\tau(A)}\,\alpha_A(s)$ and $a_2=\sqrt{\tau(B)}\,\alpha_B(s)$ with $\alpha_P(s)=\sqrt{(\hat b_0^P)^2-(b(P)-b(P^\circ))s}\in(0,\overline\alpha_P]$ for $s<s_1$ and $\alpha_A(s)^2-\alpha_B(s)^2=\Delta_0-\Delta_1 s$. At a singleton endpoint the integral is taken by a limit. Thus
+\[
+ R(A,B)-\sqrt{\tau(A)\tau(B)}\ \ge\ \frac{\sqrt{\tau(A)\tau(B)}}{2}\int_0^{s_1}\frac{(\Delta_0-\Delta_1 s)^2}{\alpha_A(s)\alpha_B(s)(\alpha_A(s)+\alpha_B(s))^2}\,ds;
+\]
+bounding $\alpha_P(s)\le\overline\alpha_P$, integrating $\int_0^{s_1}(\Delta_0-\Delta_1 s)^2\,ds=s_1[(\Delta_0-\tfrac12\Delta_1 s_1)^2+\tfrac{1}{12}\Delta_1^2 s_1^2]$, and completing the square $(\Delta_0-\tfrac12 t)^2+\tfrac{1}{12}t^2=\tfrac13(t-\tfrac32\Delta_0)^2+\tfrac14\Delta_0^2\ge\tfrac14\Delta_0^2$ gives~\eqref{eq:stab}. On product grids $A=X_A\times Y_A$ and $B=X_B\times Y_B$, ordering all $n_1$ $y$-strips of $A$ before all $n_2$ $y$-strips of $B$ yields $R(A,B)\ge m_1 n_2+m_2 n_1=2\sqrt{m_1 n_1 m_2 n_2}+(\sqrt{m_1 n_2}-\sqrt{m_2 n_1})^2$, matching total mixed area on consecutive integer grids, where every nondegenerate mixed cell has integer area at least one.
+\end{proof}
+
+\subsection{Counting vertices and comparing layer profiles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+(1) \emph{Boundary-edge and interior-vertex conservation.} Define the Minkowski hull $P:=\conv(\sum_{r=1}^k A_r)=\sum_{r=1}^k\conv A_r$. Each $1$-dimensional facet $F=F(P,u)$ ($u\in S^1$) splits as $F=\sum_{r=1}^k F(\conv A_r,u)$, where $T_{A_r}$ subdivides $F(\conv A_r,u)$ into $b_r(u)\ge 0$ elementary collinear boundary segments of $A_r$. Restricting $M$ to $F$ yields a fine $1$D mixed subdivision shuffling those $\sum_{r=1}^k b_r(u)$ segments, so summing around $\partial P$ gives $b(V(M))=\sum_{r=1}^k b(A_r)$.
+
+Splitting each parallelogram in $\bigcup_{r<s}M_{r,s}$ along one diagonal produces a triangulation of $P$ with vertex set $V(M)$ and $\tau(V(M))=\sum_{r=1}^k\tau(A_r)+2\sum_{r<s}|M_{r,s}(M)|$. Applying $2|S|-2=\tau(S)+b(S)$ to $S=V(M)$ and to each $S=A_r$ gives
+\[
+ 2|V(M)|-2
+ \ =\ \sum_{r=1}^k\bigl(\tau(A_r)+b(A_r)\bigr)+2\sum_{1\le r<s\le k}|M_{r,s}(M)|
+ \ =\ \sum_{r=1}^k(2|A_r|-2)+2\sum_{1\le r<s\le k}|M_{r,s}(M)|;
+\]
+dividing by~$2$ and substituting $|V(M)|=|V^\circ(M)|+\sum_r b(A_r)$ and $|A_r|=|A_r^\circ|+b(A_r)$ proves~\eqref{eq:conservation}. At $k=2$, vertices of $M\cong 2(\mathcal T\cap\{\lambda=\tfrac12\})$ correspond to midpoints of mixed $1$-simplices $[(a,0),(b,1)]\in\mathcal T$ (pairwise distinct because open $1$-simplices of $\mathcal T$ are disjoint in $\mathbb R^3$), giving $|V(M)|=f_1^{(1,1)}(\mathcal T)$, while $3$-simplices of $\mathcal T$ have types $(3,1)$, $(1,3)$, $(2,2)$ numbering $\tau(A)$, $\tau(B)$, $|M_{11}(M)|$, giving $f_3(\mathcal T)=\tau(A)+\tau(B)+|M_{11}(M)|$.
+
+(2) \emph{Surplus from the layer profiles.} Because $\tau(A_i)-\tau(A_{i+1})=b(A_i)+b(A_{i+1})$ holds across every peel $0\le i<p_A$ (including singleton or collinear terminal cores), $\alpha_A(s)^2=b(A_i)^2/\tau(A)-\kappa_i^A(s-s_i^A)$ is continuous on $[0,s_A^*]$. Along $s=1-T_A(x)/\tau(A)$, $ds=\frac{2a_A(x)}{\tau(A)}\,dx$ and $\alpha_A(s)=\frac{a_A(x)}{\sqrt{\tau(A)}}$, whence $\alpha_A(s)^{-1}\,ds=\frac{2}{\sqrt{\tau(A)}}\,dx$ integrates to $2/\sqrt{\tau(A)}$ on each shell $[i,i+1]$ and to $2x_A(s)/\sqrt{\tau(A)}$ on $[0,x_A(s)]$. Extending $s=1-(1-\sigma)^2$ across all of $[0,\sigma^*]$ and retaining $\mathcal S_{\mathrm{term}}(A,B)=V(x_1(\sigma^*),x_2(\sigma^*))-(1-\sigma^*)^2\sqrt{\tau(A)\tau(B)}\ge 0$ yields~\eqref{eq:onion}.
+
+To evaluate the integral, merge the two sets of breakpoints and rescale each of the at most $p_A+p_B$ intervals to $[0,1]$. The integrand is a linear combination of $1$, $\sqrt{P/Q}$ and $\sqrt{Q/P}$, where $P=\alpha_A^2$ and $Q=\alpha_B^2$ are affine on this interval. An elementary primitive follows by writing $\sqrt{P/Q}=P/\sqrt{PQ}$ and integrating a linear polynomial divided by the square root of a polynomial of degree at most two. For example, if $PQ$ is quadratic, split $P$ into a multiple of $(PQ)'$ and a constant, then complete the square in $PQ$ for the constant term. At a common zero the ratio is constant, and an isolated zero of the denominator gives at most an integrable inverse square root.
+
+For the stated lower bound, apply Cauchy--Schwarz on $[0,s]$ to
+\[
+ \alpha_A^{-1}-\alpha_B^{-1}
+ =\frac{\alpha_B-\alpha_A}{\sqrt{\alpha_A\alpha_B(\alpha_A+\alpha_B)}}
+   \sqrt{\alpha_A^{-1}+\alpha_B^{-1}} .
+\]
+The two squared norms are bounded by $2\mathcal D_{\mathrm{onion}}(A,B)/(\underline\alpha_A+\underline\alpha_B)$ and $2(\hat p_A(s)+\hat p_B(s))$, respectively. The integral of the left-hand side is $2(\hat p_A(s)-\hat p_B(s))$, proving the claim.
+
+(3) \emph{Sumset bounds and lattice polygons.} For $k=2$,~\eqref{eq:conservation} and~\eqref{eq:onion} on an optimal regular $M^*$ give $|(A+B)^\circ|=|V^\circ(M^*)|+i_{\mathrm{omit}}(M^*)\ge|A^\circ|+|B^\circ|-1+\lceil\sqrt{\tau(A)\tau(B)}(1+\mathcal D_{\mathrm{onion}}(A,B))+\mathcal S_{\mathrm{term}}(A,B)\rceil$. Inducting on $k\ge 2$ for $S_m=A_1+\cdots+A_m$ via $|S_{m+1}^\circ|\ge|S_m^\circ|+|A_{m+1}^\circ|-1+\sqrt{\tau(S_m)\tau(A_{m+1})}$ and Theorem~\ref{thm:equality}(1) ($\sqrt{\tau(S_m)}\ge\sum_{r=1}^m\sqrt{\tau(A_r)}$) proves~\eqref{eq:gg}; adding $b(\sum A_r)\ge\sum b(A_r)$ gives the total sumset bound (both sharp on $A_r=\{0,\ldots,m\}\times\{0,1\}$ and repeated copies of any full rectangular integer grid). For any lattice polygon $P_0\subset\mathbb R^2$ and $p,q\in\mathbb Z_{\ge 1}$, setting $A=(pP_0)\cap\mathbb Z^2$, $B=(qP_0)\cap\mathbb Z^2$, and $C=((p+q)P_0)\cap\mathbb Z^2$ gives $b(C)=(p+q)b(P_0\cap\mathbb Z^2)=b(A)+b(B)$ and, by Pick's theorem ($2|S|-b(S)-2=\tau(S)=2\Area(\conv S)$), $|C|-|A|-|B|+1=2pq\Area(P_0)=\sqrt{\tau(A)\tau(B)}$. Theorem~\ref{thm:algo-stab}(1) constructs $M$ with $|M_{11}|\ge\sqrt{\tau(A)\tau(B)}$, so~\eqref{eq:conservation} gives $|V(M)|\ge|C|$ inside $V(M)\subseteq A+B\subseteq C$, forcing $V(M)=A+B=C$ and $|M_{11}|=2pq\Area(P_0)=\sum_{\sigma\in M_{11}}\Area(\sigma)$, hence $\Area(\sigma)=1$ for every $\sigma\in M_{11}$.
+
+(4) \emph{Independent dilations and upper bounds.} Replacing $\mu$ by $T^{-\top}\mu$ and setting $\tilde\omega_r(\lambda_r T a+c_r)=\lambda_r\omega_r(a)$, $\tilde\alpha_r=\lambda_r\alpha_r-\langle T^{-\top}\mu,c_r\rangle$ scales lower-hull residuals by $\lambda_r>0$, preserving regular subdivisions; at $k=2$, the projective map $[x:y:z:1]\mapsto[x:y:z/\lambda_B:(1-z)\lambda_A^{-1}+z\lambda_B^{-1}]$ has positive denominator on $z\in[0,1]$, and carries $\Cay(A,B)$ to $\Cay(\lambda_A A,\lambda_B B)$, preserving all geometric triangulations. The common linear transformation and independent translations on the two fibers extend affinely. Applying~\eqref{eq:conservation} to $(A,\lambda B)$ for all $\lambda>0$ alongside $\Area(e_A+e_B)\ge\Delta_{\min}(A,B)$ proves~\eqref{eq:sandwich} (and pins $R=R_{\mathrm{all}}=2pq\Area(P_0)$ on $((pP_0)\cap\mathbb Z^2,\lambda((qP_0)\cap\mathbb Z^2))$ via $\tilde\lambda=\lambda^{-1}$).
+\end{proof}
+
+\section{Equality separation, local insertion, and three-body facet conflicts}\label{sec:equality}
+
+\subsection{Deficit decomposition and strict separation of equality loci}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+(1)--(2) Splitting each parallelogram across all $\binom{k}{2}$ families $M_{r,s}$ along one diagonal yields a triangulation of $\conv(A_1+\cdots+A_k)$ with vertex set $V(M)$ and $\tau(V(M))=\sum_{r=1}^k\tau(A_r)+2\sum_{r<s}|M_{r,s}|$. Since $|\sum A_r|-|V(M)|=b_{\mathrm{omit}}(M)+i_{\mathrm{omit}}(M)$ and $b(\sum A_r)-b(V(M))=b_{\mathrm{omit}}(M)$, Euler's formula gives $\tau(\sum A_r)-\tau(V(M))=b_{\mathrm{omit}}(M)+2i_{\mathrm{omit}}(M)$, proving~\eqref{eq:deficit}. Sequential application of Theorem~\ref{thm:conj5} (via~\eqref{eq:deficit} at $k=2$) gives $\sqrt{\tau(A_1+\cdots+A_k)}\ge\sum_{r=1}^k\sqrt{\tau(A_r)}$ unconditionally, and assertion~(2) follows by taking an optimal $M$. Under its hypothesis the sum over all pairs in~\eqref{eq:deficit} is nonnegative and the two omission counts are nonnegative. Equality therefore requires all three contributions to vanish.
+
+(3) Fix $\lambda_1,\ldots,\lambda_k>0$ and write $P_r=\lambda_r A_*$. Equating coefficients of $\mu_r\mu_s$ in the homogeneous area polynomial $\Area(\sum_{r=1}^k\mu_r\conv P_r)$ across barycentric slices $\mu\in\relint\Delta_{k-1}$ of $\Cay(P_1,\ldots,P_k)$ yields
+\[
+ \sum_{\sigma\in M_{r,s}}\Area(\sigma)\ =\ 2\operatorname{MV}(\conv P_r,\conv P_s)\ =\ 9\lambda_r\lambda_s\qquad(1\le r<s\le k).
+\]
+For the six edges of the unique triangulation of $A_*$, every nonzero determinant of two edge vectors has magnitude at least three, by direct calculation. Thus $|M_{r,s}|\le3$ for every pair. To attain all the bounds at once, give the center $(1,1)$ height $-1$ and the corners height zero, and multiply the heights on each copy by $\lambda_r$. In every two-fiber restriction the common normal diagram gives three coarse cells $(\lambda_r+\lambda_s)F$, one for each triangle $F$ of the fan. Small generic perturbations simultaneously refine these subdivisions, since a basis violating a lower-face inequality strictly before perturbation still violates it afterwards. In each coarse cell the two copies of $F$ contribute one pure triangle each. The remaining area is $2\lambda_r\lambda_s\Area(F)=3\lambda_r\lambda_s$, so exactly one mixed cell occurs there. The two-fiber correspondence gives $R_k=3\binom{k}{2}$.
+
+For $\lambda_r\ne\lambda_s$ the sixteen sums from that pair are all distinct, since no two different unoriented edges of the four-point configuration are parallel. Nine sums of two corners are boundary sites, and the seven involving the center are interior. Thus $\tau=21>12$, and the two-set inequality propagates strictness to the whole tuple. For equal dilations normalize them to one. Three centers can be replaced by one of each corner. In a sum of $k$ sites the remaining number $j$ of centers can be taken in $\{0,1,2\}$ and is determined by either coordinate modulo three. Hence the number of sums is $\sum_{j=0}^2\binom{k-j+2}{2}$, with $3k$ boundary sites. Euler's formula gives $\tau=3k^2$.
+
+For the grids of the statement the mixed area coefficient is $2\lambda pqmn$ and each mixed parallelogram has area at least $\lambda$. Theorem~\ref{thm:conj5} gives the matching lower bound $2pqmn$. When $\lambda\ne1$, the first coordinate sumset has more than $(p+q)m+1$ elements. Indeed, the partial sums of $pm$ increments of size one and $qm$ of size $\lambda$ form a strictly increasing list, and interchanging two adjacent unequal increments supplies one further value. The same holds in the second coordinate. As a Cartesian product of two sets of sizes $a,b\ge2$ has $\tau=2(a-1)(b-1)$, the triangulation-count inequality is strict.
+\end{proof}
+
+\begin{proposition}[Obstructions to local site insertion]\label{prop:obstruction}
+A rule that only subdivides pure triangles of the second summand, leaving every mixed and other pure cell unchanged, cannot in general certify Conjecture~5 after inserting an interior site. For example, let $A_k=\partial([0,k]^2)\cap\mathbb Z^2$, $B_0=\{0,1\}^2$ and $B=B_0\cup\{(\tfrac25,\tfrac37)\}$. Every compatible fine subdivision of $(A_k,B_0)$ has at most $2k$ mixed cells, whereas $(A_k,B)$ requires $\lceil\sqrt{16k-8}\rceil>2k$ for $k=1,2$. Moreover, if a directed strip $e_j+[u,w]$ with $\det(e_j,w-u)>0$ is bent through $b_*$, retaining positive orientation of both new parallelograms requires $\det(e_j,b_*-u)>0$ and $\det(e_j,w-b_*)>0$ for each directed edge vector $e_j$.
+\end{proposition}
+
+\begin{proof}
+Every original parallelogram has integer area at least one. The mixed area coefficient is $2k$, while $\tau(A_k)=4k-2$ and $\tau(B)=4$. Subdividing only pure triangles leaves the mixed count fixed. For the strip assertion the two displayed determinants are exactly the signed areas of the two proposed parallelograms. These are local necessary conditions only.
+\end{proof}
+
+\subsection{Hybrid multi-summand bounds and the staircase cap \texorpdfstring{$|M_{1,2}|\le 6$}{|M1,2| <= 6}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ksummand}(2)(c) and~(3)]
+\emph{Part~(2)(c).} Use the critical direction in the hypothesis for $H=A_1$ and let the other sets have $r_m+1$ horizontal rows. Draw the ordered band times $T_1,\ldots,T_K$ of Theorem~\ref{thm:endpoint} independently of the uniform offsets $U_m$ in the proof of part~(2)(b). Order all band and strip jumps by time, resolving equal band times by band index. Assign slopes using these global ranks and the inner-strip slopes on $H$ as in Theorem~\ref{thm:bandswitch}. Take the row-square scales in increasing order of summand index and perturb generically. The two-fiber argument and the calculation for part~(2)(b) apply unchanged to pairs of companions.
+
+For $A_m$ with $m\ge2$, the cuts in the pair with $H$ are $J_m(T_i)$, weakly increasing because the same offset is used throughout this summand. For $u_0=1,u_r=0$ the mean horizontal term is $r_m\mathbb E T_K\ge r_m A_H$. For the synchronized uniform schedule it is $r_m(u_0+u_r)/2=r_m A_H$. The row-width contribution has expectation at least
+\[
+ \sum_{j=0}^{r_m}v^{(m)}_j
+ \int_0^1(1-|r_mt-j|)_+\sum_{i=1}^K r_i^H f_i(t)\,dt
+ \ \ge\ \frac{B_H}{2r_m}\tau(A_m),
+\]
+where $r_i^H$ counts strips in band $i$ of $H$. We used the density bound, discarded any nonnegative atomic contribution, and used slice completeness for the last inequality. Thus $\mathbb E|M_{1,m}|\ge\sqrt{\tau(H)\tau(A_m)}$ by $2A_HB_H\ge\tau(H)$. Summing expectations proves~\eqref{eq:kconj5}.
+
+\emph{Part~(3).} Let $\mathcal T$ be any triangulation of $\Cay(B_m,A_2,A'_3,\ldots,A'_k)$ inducing $T_{B_m}$ on $B_m$, whose $4m$ triangles are $U_{2i+1}=[p_m,l_i,r_i]$, $L_{2i+1}=[q_m,l_i,r_i]$, $U_{2i}=[p_m,r_{i-1},l_i]$, and $L_{2i}=[q_m,r_{i-1},l_i]$ ($p_m=(-1,m+1)$, $q_m=(m+1,-1)$, $l_i=(i,i)$, $r_i=(i,i+1)$). Every $F\in T_{B_m}$ belongs to a unique pure $(k+1)$-simplex $F*\{a_2(F)\}*\mathop{*}_{t\ge3}\{a_t(F)\}\in\mathcal T$. Order $A_2=\{a_0,a_1,a_2\}$ by $a_0=(-1,-2)$, $a_1=(0,0)$, $a_2=(2,1)$ with $\operatorname{rk}(a_\nu)=\nu\in\{0,1,2\}$; because $a_1-a_0=(1,2)$ and $a_2-a_1=(2,1)$ lie in $\mathbb R_{>0}^2$, every $N\in\mathbb R_{\ge 0}^2\setminus\{0\}$ satisfies $\langle N,a_0\rangle<\langle N,a_1\rangle<\langle N,a_2\rangle$.
+
+Slice $\mathcal T$ at weights $\mu_1=1-\varepsilon-(k-2)\eta$, $\mu_2=\varepsilon$, $\mu_t=\eta$ for $t\ge3$, with $0<\eta\ll\varepsilon\ll1$. At an interior edge $e=F_-\cap F_+$ of $T_{B_m}$ use a short transverse segment in the direction $n_e$ normal from $F_-$ to $F_+$ through an interior point of $e$. For sufficiently small positive weights, the segment joins the two pure translates and encounters between them precisely the cells whose first component is $e$. Indeed, all cells are within $O(\varepsilon)$ of their first components, and every translate of $e$ by the other weighted summands crosses this segment away from its ends. Perturb the segment generically to avoid lower-dimensional faces. The sequence of common labeled faces then records a walk on the sites of $A_2$. A cell of type $(1,2)$ advances strictly in $\langle n_e,\cdot\rangle$ on $A_2$, whereas a cell of type $(1,t)$ for $t\ge3$ holds its $A_2$ label fixed. Consequently the number of $(1,2)$ cells using $e$ is at most the increase in the rank of the $A_2$ label between $F_-$ and $F_+$ when $n_e$ has nonnegative components, and at most its decrease when the components are nonpositive. On boundary edges the same walk ends at the exposed label of $A_2$, namely $a_0$ or $a_2$ for the corresponding outward normal.
+
+Inspecting normals on $T_{B_m}$, upper spokes $s_j:U_j\to U_{j+1}$, lower spokes $s'_j:L_j\to L_{j+1}$, and vertical rungs $v_i:U_{2i+1}\to L_{2i+1}$ lie in $\mathbb R_{\ge 0}^2\setminus\{0\}$, whereas horizontal rungs $h_i:U_{2i}\to L_{2i}$ have normal $(0,-1)\in-\mathbb R_{\ge 0}^2\setminus\{0\}$. Writing $u_j=\operatorname{rk}(a_2(U_j))$ and $\ell_j=\operatorname{rk}(a_2(L_j))$, all $4m$ ranks interleave into one monotone chain:
+\[
+ 0\ \le\ u_1\ \le\ \ell_1\ \le\ \ell_2\ \le\ u_2\ \le\ u_3\ \le\ \ell_3\ \le\ \ell_4\ \le\ u_4\ \le\ \cdots\ \le\ \ell_{2m}\ \le\ u_{2m}\ \le\ 2.
+\]
+Partitioning all $6m+2$ edges of $T_{B_m}$ into three disjoint telescoping chains bounds $|M_{1,2}|$:
+\begin{itemize}\raggedright
+\item \emph{Chain~I} ($e_{p,0}$, $\{v_i,s'_{2i+1},h_{i+1}\}_{i=0}^{m-1}$, $\{s_{2i}\}_{i=1}^{m-1}$, $e_{p,m}$): sum $\le u_1+(u_{2m}-u_1)+(2-u_{2m})=2$;
+\item \emph{Chain~II} ($e_{q,0}$, $\{s'_{2i}\}_{i=1}^{m-1}$, $e_{q,m}$): sum $\le\ell_1+(\ell_{2m}-\ell_1)+(2-\ell_{2m})=2$ via $\ell_{2i-1}\le\ell_{2i}$;
+\item \emph{Chain~III} ($\{s_{2i+1}\}_{i=0}^{m-1}$): sum $\le u_{2m}-u_1\le 2$ via $u_{2i}\le u_{2i+1}$.
+\end{itemize}
+Thus $|M_{1,2}|\le6$ for all $m\ge1$.
+
+\emph{Regularity of the staircase.} Abbreviate the poles as $p=p_m,q=q_m$. In coordinates $t=x+y-m$, $b=y-x$, the poles have $(t,b)=(0,\pm D)$ with $D=m+2$, and the staircase has $t_i=i-m$, $b_i\in\{0,1\}$. Give the poles height zero and set
+\[
+ h_i=h(z_i)=L^{|i-m|}-2
+\]
+for sufficiently large $L$. Test one pole at a time, writing $d_i=D-b_i$ for the upper pole and $d_i=D+b_i$ for the lower. A plane through this lifted pole has equation $h=\alpha t+\beta(D\mp b)$. Thus supporting planes correspond to supporting lines for the points $(t_i/d_i,h_i/d_i)$, together with the opposite pole projected to $(0,0)$. The first coordinates strictly increase since
+\[
+ t_{i+1}d_i-t_i d_{i+1}=d_i+t_i(d_i-d_{i+1})\ge D-1-m>0 .
+\]
+Consecutive triples form a strictly convex chain for large $L$. In the difference of successive slopes the largest power of $L$ comes from the farther endpoint of the triple, with positive coefficient, or from both endpoints at a central triple. There are finitely many triples. The opposite pole lies strictly above every lower supporting line because the central point is $(0,-1/d_m)$. This proves the lower-face test for both fans. They give the prescribed triangulation, since their $4m$ triangles already account for $\tau(B_m)$.
+
+\emph{Two regular witnesses.} Use the dual scores $\langle\mu,b\rangle-h(b)$, maximizing over $B_m$. For either triangle summand the heights $\langle\mu_*,a\rangle$ place its dual apex at $\mu_*$. Each transverse change of the maximizing site on one of its dual rays gives a mixed cell. A generic small shift of the apex preserves any strict intermediate winners and gives a fine subdivision.
+
+For $A_3$ take $\mu_*$ far along $(-1,-1)$. Along the ray in direction $(1,1)$ the whole staircase is traversed, since $x+y=i$ and the heights $h_i$ are strictly convex in $i$. The poles have the same $x+y$ as $z_m$ and larger height. This gives at least $2m$ changes.
+
+For $A_2$ let $\mu_0$ be the dual vertex of $[q,z_0,z_1]$ and put $\mu_*=\mu_0+(0,-\varepsilon)$ for small $\varepsilon>0$. The three scores relative to the original tie are $\varepsilon,0,-\varepsilon$, respectively, while other sites remain strictly below nearby. On the ray $(-2,1)$ the winner goes from $q$ to $z_0$ to $z_1$ at parameters $\varepsilon/(2m+3)$ and $\varepsilon$. On the ray $(-1,2)$ the corresponding parameters are $\varepsilon/(m+3)$ and $\varepsilon/2$. Both rays eventually select $p$ strictly, so each has at least three changes. Together with the upper bound this proves sharpness.
+
+\emph{A regular upper bound at $m=10$.} Translate the dual coordinates so that the $A_3$ apex is the origin, absorbing the translation into the heights on $B_{10}$. Its three rays point along $(1,1),(-2,-1),(-1,-2)$. Fineness implies a unique winner at the apex and only transverse two-site ties along the rays. All mixed cells occur at such changes. The three lists of numbers
+\[
+ x+y,\qquad 2x+y,\qquad x+2y
+\]
+are each strictly increasing on $z_0,\ldots,z_{20}$. Give each list ranks $0,\ldots,20$ in this order. The poles add no new ranks, with triples $(10,6,14)$ at $p$ and $(10,14,6)$ at $q$. By comparing the slopes of affine scores, the first rank increases strictly at each change on the first ray, and the corresponding ranks decrease strictly on the two negative rays. Thus a starting winner $z_i$ allows at most $(20-i)+i+i=20+i$ changes, and a pole allows at most $30$.
+
+If there were $40$ changes, $z_{20}$ would win at the apex and both negative rays would visit every rank in descending order. Ranks $9$ through $12$ are unique on each list. Write $h_i$ now for the heights in this arbitrary lifting. Along $(-2,-1)$ the values of $2x+y$ at $z_9,z_{10},z_{11}$ are $13,15,16$. The order of the changes then forces
+\[
+ 0<b=h_{10}-h_{11}<\tfrac12(h_9-h_{10})=a/2,\qquad h_{12}<h_{10}.
+\]
+Along $(-1,-2)$ the values of $x+2y$ at $q,z_9,z_{10}$ are $9,14,15$. At parameter $a$ the last two exchange dominance and $q$ is strictly below them. Hence $h(q)>h_9+5a=h_{10}+6a>h_{10}+12b$.
+
+But $[q,z_{11}]$ is a required lower edge. Its interior meets the open chord joining $z_{10}$ to $z_{12}$ at
+\[
+ \frac{q+12z_{11}}{13}=\frac{7z_{10}+6z_{12}}{13}.
+\]
+The edge must be strictly below this chord, by simpliciality. Thus $h(q)+12h_{11}<7h_{10}+6h_{12}<13h_{10}$, contradicting $h(q)>h_{10}+12b$. This proves the bound $39$ for the prescribed triangulation. Theorem~\ref{thm:conj5} allows the triangulation to vary and requires only $\lceil2\sqrt m\rceil$ mixed cells in this example.
+\end{proof}
+
+\section{Tropical intersections, real roots and higher dimensions}\label{sec:viro}\label{sec:3d}
+
+\subsection{Active-support tropical curves and Viro--Sturmfels real roots}
+
+\begin{proof}[Proof of Theorem~\ref{thm:viro}]
+(1) \emph{Tropical transversality.}
+Choose a full regular fine subdivision attaining $R(A,B)$.
+The maximum exists by finiteness and Theorem~\ref{thm:conj5} gives its
+lower bound. Every site is a lower vertex of its lifted support, so
+its dominance cell has interior. The dual curves of the two
+triangulations are trivalent, with $\tau(A)$ and $\tau(B)$ vertices.
+No lattice smoothness assumption is needed.
+For any $\mu\in\mathbb R^2$, $\conv((A(\mu)\times\{0\})\cup(B(\mu)\times\{1\}))$ is a lower face of $\mathcal T$, hence a simplex of size $|A(\mu)|+|B(\mu)|\le 4$; thus $\mu\in\mathcal T(F_A)\cap\mathcal T(F_B)$ forces $|A(\mu)|=|B(\mu)|=2$, giving a bijection $e_A+e_B\in M_{11}\leftrightarrow\mu_\sigma\in\mathcal T(F_A)\cap\mathcal T(F_B)$ with transverse crossing ($e_A\not\parallel e_B$).
+
+(2)--(3) \emph{Local continuation and $\mathbb F_2$ orthant expectation.} Fix signs $\sigma_A:A\to\{\pm 1\}$, $\sigma_B:B\to\{\pm 1\}$ and consider the exponential system
+\[
+ f_t(u)\ =\ \sum_{a\in A}\sigma_A(a)e^{-t\omega_A(a)+\langle u,a\rangle}\ =\ 0,\qquad
+ g_t(u)\ =\ \sum_{b\in B}\sigma_B(b)e^{-t\omega_B(b)+\langle u,b\rangle}\ =\ 0\qquad(u\in\mathbb R^2).
+\]
+Near $\mu_\sigma$ ($\sigma=(e_A,e_B)\in M_{11}$, $e_A=[a_1,a_2]$, $e_B=[b_1,b_2]$), substituting $u=t\mu_\sigma+v$ and rescaling by $e^{t F_A(\mu_\sigma)-\langle v,a_1\rangle}$ and $e^{t F_B(\mu_\sigma)-\langle v,b_1\rangle}$ yields $\bigl(\sigma_A(a_1)+\sigma_A(a_2)e^{\langle v,a_2-a_1\rangle},\sigma_B(b_1)+\sigma_B(b_2)e^{\langle v,b_2-b_1\rangle}\bigr)+O(e^{-\eta_\sigma t})=(0,0)$ ($\eta_\sigma>0$). Whenever $\sigma$ is \emph{bichromatic} ($\sigma_A(a_1)\sigma_A(a_2)=\sigma_B(b_1)\sigma_B(b_2)=-1$), the leading system has the unique real zero $v=0$ with $|\det J_0|=|\det(a_2-a_1,b_2-b_1)|>0$. Treat the finitely many decaying coefficients of the remaining
+terms as independent parameters. The implicit function theorem at
+the zero parameter yields a nearby simple zero for every sufficiently
+large $t$. Since the mixed slopes are distinct, fixed-radius balls
+around the centers $t\mu_\sigma$ are eventually disjoint. Taking a
+maximum of the finitely many thresholds gives a common $t$. This is
+an existence statement for the parameter $e^{-t}$.
+
+When $A,B\subset\mathbb Z^2$, a point $z=((-1)^{\eta_1}e^{u_1},(-1)^{\eta_2}e^{u_2})\in(\mathbb R^*)^2$ ($\eta\in\mathbb F_2^2$) twists signs by $(-1)^{\langle\eta,a\rangle}$, so $\sigma$ is bichromatic in orthant $\eta$ iff
+\[
+ \begin{pmatrix}(a_2-a_1)^\top\\(b_2-b_1)^\top\end{pmatrix}\eta\ \equiv\ \begin{pmatrix}1-\chi_A\\1-\chi_B\end{pmatrix}\pmod 2,\qquad (-1)^{\chi_A}=\sigma_A(a_1)\sigma_A(a_2).
+\]
+Here $\chi_B$ is defined analogously. With independent uniform signs
+each orthant gives a bichromatic pair with probability $1/4$. Summing
+over the four orthants gives one guaranteed root per cell in expectation.
+Conditional expectation fixes the signs one site at a time. For each
+choice it suffices to inspect the four orthants and enumerate the
+remaining signs of at most four endpoints per mixed cell. Thus, given
+the cell list, $O((|A|+|B|)|M_{11}|)$ elementary sign tests suffice to
+guarantee at least $|M_{11}|$ transverse roots for sufficiently large $t$.
+The count is $R(A,B)$ for a maximizing subdivision. This complexity
+does not include computing an optimizer or a numerical threshold for $t$.
+For the full lattice supports of $P$ and $cP$, Pick's theorem gives
+$2\operatorname{MV}(P,cP)=c\tau(A)=\sqrt{\tau(A)\tau(B)}$, attaining
+the Bernstein bound.
+
+\emph{Planar $4$-coloring and caterpillar $2$-colorability.} For arbitrary $A,B\subset\mathbb R^2$ on $(\mathbb R_{>0})^2$, proper $4$-colorings of the planar graphs $T_A,T_B$ averaged over the $3\times 3=9$ balanced $(2,2)$-color bipartitions make each edge bichromatic in $2$ of $3$ partitions, achieving average $\tfrac23\cdot\tfrac23|M_{11}|=\tfrac49|M_{11}|$. When $A,B$ are slice-complete across $r_A+1,r_B+1$ horizontal lines, drawing $(U,V)\sim\operatorname{Unif}(0,1)^2$ with strip times $T_{A,i}=(i-1+U)/r_A$ and $T_{B,j}=(j-1+V)/r_B$ yields a monotone schedule $\pi^*$ with Group~1+2 count $W(\pi^*)\ge\lceil\frac{r_B}{2r_A}\tau(A)+\frac{r_A}{2r_B}\tau(B)\rceil\ge\lceil\sqrt{\tau(A)\tau(B)}\rceil$. Shifting quadratic centers $x_{0,A}<\min_A x$ and $x_{0,B}<\min_B x$ in $\omega_A=f_A(y)+\varepsilon_A(x-x_{0,A})^2+\delta\psi_A$, $\omega_B=f_B(y)+\varepsilon_B(x-x_{0,B})^2+\delta\psi_B$ ($M\gg\varepsilon_B\gg\varepsilon_A\gg\delta>0$) restricts Group~1 to horizontal row edges of $A$ and the leftmost vertical spine of $B$, and Group~2 to the rightmost vertical spine of $A$ and horizontal row edges of $B$. Both active subgraphs are acyclic caterpillar forests, hence $2$-colorable with $100\%$ bichromatic efficiency in $(\mathbb R_{>0})^2$.
+\end{proof}
+
+\subsection{Disjoint projections, odd-dimensional disproof, and convex-position bounds}
+
+\begin{lemma}[Disjoint-projection lemma]\label{lem:disjoint-proj}
+Let $A\subset\mathbb R^d$ ($d\ge 2$) be a full-dimensional finite set with $\max_{a\in A}\|a\|\le R_A$, and let $\tilde\Delta_d\subset\mathbb R^d$ be a $d$-simplex. Let $c_0(\tilde\Delta_d)>0$ be the minimum, over all $1\le k\le d-1$ and all $(d-k)$-faces $\tilde F$ of $\tilde\Delta_d$, of the Euclidean distance in $\aff\tilde F$ from the barycenter $q_{\tilde F}$ of $\tilde F$ to $\partial_{\aff\tilde F}\tilde F$. For any $N_B>R_A/c_0(\tilde\Delta_d)$, let $B$ be the vertices of $N_B\tilde\Delta_d$. Then for every compatible mixed subdivision $M$ of $\conv(A+B)$, every $1\le k\le d-1$, and every $(d-k)$-face $F_B$ of $\conv B$, writing $W=(\operatorname{span}(F_B-F_B))^\perp\cong\mathbb R^k$, the orthogonal projections $\{\pi_W(\sigma_A):\sigma_A+F_B\in M_{k,d-k}\}$ are nondegenerate $k$-simplices with pairwise disjoint open interiors in $\pi_W(\conv A)$.
+\end{lemma}
+
+\begin{proof}
+Write $V=W^\perp$ and $F_B=\{q_W\}+F_B^V$, where $B_V(q_*,N_B c_0)\subset\relint F_B^V$ for $q_*=\pi_V(N_B q_{\tilde F})$. Since $N_B c_0>R_A\ge\max_{p\in\conv A}\|\pi_V(p)\|$, we have $q_*\in\pi_V(p)+\relint F_B^V$ for all $p\in\conv A$. If $\sigma_1+F_B$ and $\sigma_2+F_B$ are distinct cells in $M_{k,d-k}$ and $w^*\in\intr_W\pi_W(\sigma_1)\cap\intr_W\pi_W(\sigma_2)$, setting $p_i=(\pi_W|_{\sigma_i})^{-1}(w^*)\in\relint\sigma_i$ gives $(w^*+q_W)+q_*\in(p_1+\relint F_B)\cap(p_2+\relint F_B)\subseteq\intr(\sigma_1+F_B)\cap\intr(\sigma_2+F_B)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3ddisproof}]
+(1) Translating $A_m$ by $-(m/2,m/2,m/2)$ leaves the
+counts unchanged and bounds its radius by $\sqrt3\,m/2$.
+For $\Delta_3=\conv\{0,e_1,e_2,e_3\}$ a coordinate face has
+barycenter at distance $1/(3\sqrt2)$ from its hypotenuse. The sloping
+face has inradius $1/\sqrt6$, and each edge has half-length at least $1/2$.
+Thus $6m\,c_0(\Delta_3)=\sqrt2\,m>\sqrt3\,m/2$, as required in
+Lemma~\ref{lem:disjoint-proj}. Because $A_m$ is the affine join of two subdivided skew edges, $T_{A_m}$ is unique with $|T_{A_m}|=m^2$ and triangle area-normals $n_{\mathrm{I}}=(0,-m,j)$ or $n_{\mathrm{II}}=(-m,0,-i)$.
+\begin{itemize}\raggedright
+\item For $k=1$, projecting $A_m$ onto the four face normals $e_1,e_2,e_3,(1,1,1)$ of $B_m$ yields $m+1,m+1,2,2m+1$ points, capping disjoint intervals at $|M_{1,2}|\le 4m+1$.
+\item For $k=2$, projecting onto $e_1^\perp,e_2^\perp$ gives hull area $\tfrac12 m^2$ and triangle areas $\tfrac12 m$ ($\le m$ triangles each); projecting onto $e_3^\perp$ gives $2m+1$ boundary points of a triangle ($\tau=2m-1$); and the three remaining edge directions give at most $2m+2$
+boundary sites each. Indeed the quotients by $e_1-e_3$, $e_2-e_3$
+and $e_1-e_2$ have coordinates $(x+z,y)$, $(x,y+z)$ and $(x+y,z)$,
+respectively. In the first quotient two sites coincide. In each case
+the two projected segments lie in the boundary of a triangle or
+quadrilateral. Split any collinear edge overlaps and complete the
+noncrossing projected edges to a triangulation. Each original triangle
+contains a triangle of this refinement. Hence each of these three
+directions accounts for at most $2m$ triangles. Summing gives
+$|M_{2,1}|\le 10m-1$.
+\end{itemize}
+These bounds give $\|M\|\le m^2+42m+1$. For $m\ge2740$,
+$x=m^{1/3}>13.99$ and $x+1/x>14$, so $3m(x+1/x)>42m$.
+
+For the smaller example let $P=\conv(A_m)/m$ and
+$Q=\conv(B_{\mathrm{magic}})$. Vary the positive slice ratio in the
+Cayley triangulation. This scales the second summand by $t$ while
+preserving the labeled cells, so we may compare coefficients in
+$6\Vol_3(10mP+tQ)$. The outward facet cross products of $P$ and $Q$ are
+\[
+\begin{aligned}
+P:\ & (0,-1,0),\quad (0,1,-1),\quad (-1,0,0),\quad (1,0,1),\\
+Q:\ & (0,0,1),\quad (-1,0,2),\quad (0,-1,2),\quad (1,1,-5).
+\end{aligned}
+\]
+Their support values on the other polytope are $(0,2,0,4)$ and
+$(1,2,2,1)$. The first variation of volume sums the product of facet
+area and normal displacement. Here each cross product has length
+twice the facet area. Applying the formula in both orders gives
+coefficients $3(10m)^2\cdot6=1800m^2$ at $t$ and $3(10m)\cdot6=180m$
+at $t^2$.
+
+A prism contributes three times the absolute pairing of its triangle
+cross product with its edge vector. For a $(2,1)$ cell the cross product
+is, up to sign, $100 n_{\mathrm{I}}$ or $100 n_{\mathrm{II}}$.
+Pairing with the six edges of $Q$ gives either zero or magnitude
+at least $100m$, so $|M_{2,1}|\le6m$.
+Of the $(1,2)$ cells let $S$ use elementary edges on the two lines and
+$C$ use edges between them. Each line has $m$ elementary edges, each
+transverse to two facets of $Q$, giving $S\le4m$. Their contributions
+are 30 each. The remaining edge vectors $10(-i,j,m)$ have absolute
+pairings $10$ times $m,i+2m,2m-j,5m+i-j$ with the displayed normals.
+Thus $S+mC\le6m$, giving $S+C\le6+(1-1/m)S\le4m+2$. This implies
+the stated upper bound.
+
+(2) For $r\ge 2$ and $d=2r-1$, set $A_{d,m}=\bigcup_{s=1}^r L_s\subset[0,m]^d\cap\mathbb Z^d$ with $L_1=\{ie_1:0\le i\le m\}$ and $L_s=\{m\tilde e_s+je_s:0\le j\le m\}$ ($\tilde e_1=0$, $\tilde e_s=e_{r+s-1}$ for $2\le s\le r$). Then $T_{A_{d,m}}$ is unique with $|T_{A_{d,m}}|=m^r$. Any $k$-simplex $\sigma_A\in F_k(T_{A_{d,m}})$ ($1\le k\le 2r-2$) meets $a=|S_2|$ segments in a unit interval and $b=|S_1|$ segments in a single vertex ($a+b\le r$, $2a+b=k+1$). Simplices with $a+b\le r-1$ number $O_r(m^{r-1})$ in all of $T_{A_{d,m}}$. When $a+b=r$, we have $a=k+1-r$ and $k-a=r-1$. For each $(k,S_2,S_1)$ with $a+b=r$ and each $(d-k)$-face index set $I\subset\{0,\ldots,d\}$ ($|I|=d-k+1$, $i_0=\min I$), the determinant polynomial $P_{I,S_2,S_1}(Q):=\det(\{(0,e_s)\}_{s\in S_2},\{(1,\tilde e_s)\}_{s\in S_2\cup S_1},\{(0,q_i-q_{i_0})\}_{i\in I\setminus\{i_0\}})$ is not identically zero. Indeed the unit directions and
+the lifted offset representatives are independent, and the $d-k$ free
+differences can be chosen to complete a basis. The finitely many
+nonvanishing conditions, including affine independence of $Q$, have
+a common integer solution since the integer grid is Zariski dense.
+Thus some $d$-simplex $Q^{(0)}\in(\mathbb Z^d)^{d+1}$ makes every $P_{I,S_2,S_1}(Q^{(0)})$ a nonzero integer. Scaling the first $r$ coordinates of $Q^{(0)}$ by $C=C(r)\ge 1$ large defines $\tilde\Delta_d=Q^{(C)}$ satisfying
+\[
+\begin{aligned}
+ &\bigl|\det\bigl(\{(0,e_s)\}_{s\in S_2},\,\{(1,\tilde e_s)\}_{s\in S_2},\,\{(1,\tilde e_s+t_s e_s)\}_{s\in S_1},\\
+ &\qquad\qquad \{(0,q_i^{(C)}-q_{i_0}^{(C)})\}_{i\in I\setminus\{i_0\}}\bigr)\bigr|
+ \ =\ C^b\bigl|P_{I,S_2,S_1}(Q^{(0)})+O(C^{-1})\bigr|\ \ge\ 1
+\end{aligned}
+\]
+uniformly for $t\in[0,1]^b$. Take $B_{d,m}$ to be the vertices
+of $N_B\tilde\Delta_d$ with an integer $N_B>\sqrt d\,m/c_0(\tilde\Delta_d)$.
+Rescaling the $k-a=r-1$ offset differences by $m$ gives $\Vol_k(\pi_W(\sigma_A))\ge c_1(r)m^{r-1}$ inside $\Vol_k(\pi_W(\conv A_{d,m}))\le d^{k/2}m^k$, so Lemma~\ref{lem:disjoint-proj} yields $O_r(m^{k-r+1})=O_r(m^{r-1})$ cells of the spanning type
+for each choice of face, since $k\le2r-2$. The remaining simplices
+already number $O_r(m^{r-1})$, and the second summand has boundedly
+many faces. Conversely, $\partial T_{A_{d,m}}$ consists of $g_{d-1}=2r m^{r-1}$ boundary $(d-1)$-simplices whose outward normals are non-orthogonal to the edges of $B_{d,m}$ (and to $e_1-e_2$ on $B_m$ in $d=3$); orient one such edge so that at least half the normals
+evaluate positively. In the dual of a regular triangulation of $A$,
+every boundary simplex gives a ray with its outward normal as
+direction. Take the difference of heights of the two edge endpoints
+sufficiently large that their tie plane meets each of the selected
+rays in its relative interior. Give the other simplex vertices
+sufficiently large heights to keep the two endpoints strictly below
+them at those finitely many crossings. The crossings persist under
+a small generic perturbation. Each simplex vertex remains exposed
+because it is extreme. We obtain at least $r m^{r-1}$ cells of type
+$(d-1,1)$, proving both lower bounds in (1) and (2).
+
+(3) Pull from a vertex $a_0$ of $\conv A$ and refine the remaining
+faces regularly using a common order. All sites are extreme.
+Write $T=|T_A|$ and $g=g_{d-1}(\partial T_A)$. Each maximal simplex
+cones a boundary simplex not containing $a_0$ to $a_0$.
+The link of $a_0$ in the triangulated boundary is a $(d-2)$-sphere with at least $d$ maximal faces,
+so $g\ge T+d$. For each boundary normal the $d+1$ values at the
+simplex vertices are not all equal. At least $d$ of the $d(d+1)$
+directed edges give a strict increase, and exactly half do so under
+the stated genericity assumption. Averaging and applying the preceding
+ray construction gives at least $g/(d+1)$ cells of type $(d-1,1)$,
+or $g/2$ under genericity. All other mixed types occur at least once,
+since the corresponding mixed volumes of full-dimensional bodies
+are positive. Summing with the binomial weights gives the stated
+bounds. In dimension three under genericity, with $s=T^{1/3}\ge1$,
+\[
+ \tfrac52s^3+\tfrac{17}2-(s+1)^3
+ =\tfrac32(s-\tfrac74)^2(s+\tfrac32)+\tfrac9{32}s+\tfrac{39}{64}>0 .
+\]
+
+For $C_4(n)$ under the same genericity assumption, keep the actual
+facet count. Its facets are pairs of disjoint cyclic edges, hence
+$g=n(n-3)/2$ and each vertex belongs to $2(n-3)$ facets.
+Thus $T=(n-3)(n-4)/2$ and $\|M\|\ge T+11+2g$.
+Put $x=T^{1/4}\ge1$. As $n-3\ge 1/2+\sqrt2\,x^2$,
+\[
+ T+11+2g-(x+1)^4\ge 2x^4-4x^3-\tfrac12x^2-4x+12.
+\]
+For $z=x-2\ge-1$ the right side equals
+$z^2(2z^2+12z+47/2)+10z+2\ge(27/2)z^2+10z+2>0$.
+
+For the collar assertion start with the prescribed full regular core
+subdivision and give each outer site $a$ height
+$M_*+\varepsilon\|a\|^2+\delta\psi(a)$, with $M_*$ sufficiently large
+and $\delta$ sufficiently small and generic. This preserves the finite
+set of old maximal-cell witnesses. At each outer site the strictly
+convex term exposes the site on its supporting face, and a large
+outward slope separates that face from every other site. Along each
+boundary dual ray of $T'_B$ start at a finite point where a unique
+core site minimizes. A collar site must eventually win since the
+core is strictly interior. The first such change gives a transverse
+mixed cell of type $(1,d-1)$ for generic choices. The rays correspond
+to distinct boundary simplices, proving the claim.
+\end{proof}
+
+\begin{remark}[Even dimensions]\label{rem:even}
+The odd-dimensional construction uses an affine join of $r$
+segments of dimension $2r-1$. A companion manuscript~\cite{DexterIV}
+adds a planar factor to obtain counterexamples to~\eqref{eq:bmrss5}
+in every even dimension $d\ge6$. Dimension four remains open.
+\end{remark}
+
+\section*{Verification and contributions}
+The geometric constructions and limiting arguments are written proofs.
+The three Lean files check selected implications, including the
+algebra in the terminal comparison subject to its row estimates.
+They do not construct the subdivision or certify the full theorem.
+The companion lists the exact arithmetic checks and the finite
+numerical experiments separately.
+
+\textit{AI contribution disclosure.} Cole Dexter selected the problem
+and directed the research. Gemini~4 Carbon, operating through
+Antigravity, developed the initial lifting, stability and application
+arguments, the original algorithms, checks, Lean files and manuscript.
+GPT~6.2 Astra and Codex agents developed the occupied-layer transport
+and two-row estimates for the companion project~\cite{DexterAstra}.
+Codex agents reviewed and revised the terminal comparison, schedules,
+staircase construction and higher-dimensional estimates, and supplied
+additional algebraic certificates and counterexample checks.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{BH}
+K.~J. B\"or\"oczky and B.~Hoffman,
+A note on triangulations of sumsets,
+\emph{Involve} \textbf{8} (2015), 75--85.
+\href{https://arxiv.org/abs/1311.0531}{arXiv:1311.0531};
+\href{https://doi.org/10.2140/involve.2015.8.75}{doi:10.2140/involve.2015.8.75}.
+
+\bibitem{BMRSS}
+K.~J. B\"or\"oczky, M.~Matolcsi, I.~Z. Ruzsa, F.~Santos, and O.~Serra,
+Triangulations and a discrete Brunn--Minkowski inequality in the plane,
+\emph{Discrete Comput. Geom.} \textbf{64} (2020), 396--426.
+\href{https://arxiv.org/abs/1812.04117}{arXiv:1812.04117};
+\href{https://doi.org/10.1007/s00454-019-00131-9}{doi:10.1007/s00454-019-00131-9}.
+
+\bibitem{DLRS}
+J.~A. De~Loera, J.~Rambau, and F.~Santos,
+\emph{Triangulations: Structures for Algorithms and Applications},
+Algorithms and Computation in Mathematics 25, Springer, Berlin, 2010.
+\href{https://doi.org/10.1007/978-3-642-12971-1}{doi:10.1007/978-3-642-12971-1}.
+
+\bibitem{DexterAstra}
+C.~Dexter and GPT~6.2~Astra,
+The planar Brunn--Minkowski inequality for triangulation counts,
+preprint, December 2026.
+\href{https://github.com/cole-dexter/research/blob/4a407e027fe29c31706961c33323d3562995904c/papers/planar-triangulation-inequality.pdf}{Repository preprint}.
+
+\bibitem{GG}
+R.~J. Gardner and P.~Gronchi,
+A Brunn--Minkowski inequality for the integer lattice,
+\emph{Trans. Amer. Math. Soc.} \textbf{353} (2001), 3995--4024.
+\href{https://doi.org/10.1090/S0002-9947-01-02763-5}{doi:10.1090/S0002-9947-01-02763-5}.
+
+\bibitem{HRS}
+B.~Huber, J.~Rambau, and F.~Santos,
+The Cayley trick, lifting subdivisions and the Bohne--Dress theorem
+on zonotopal tilings, \emph{J. Eur. Math. Soc.} \textbf{2} (2000), 179--198.
+\href{https://doi.org/10.1007/s100970050003}{doi:10.1007/s100970050003}.
+
+\bibitem{DexterIV}
+C.~Dexter, Gemini~4~Carbon and GPT-6,
+Obstructions to discrete Brunn--Minkowski inequalities for mixed subdivisions,
+\href{https://github.com/cole-dexter/research/blob/main/papers/mixed-cell-obstructions.md}{repository preprint}, December 2026.
+
+\bibitem{Koelman}
+R.~J. Koelman,
+A criterion for the ideal of a projectively embedded toric surface to be generated by quadrics,
+\emph{Beitr\"age Algebra Geom.} \textbf{34} (1993), 57--62.
+
+\bibitem{Sturmfels}
+B.~Sturmfels,
+On the number of real roots of a sparse polynomial system,
+\emph{Hamiltonian and Gradient Flows, Algorithms and Control},
+Fields Inst. Commun. \textbf{3} (1995), 137--143.
+\href{https://doi.org/10.1090/fic/003/10}{doi:10.1090/fic/003/10}.
+
+\bibitem{Sturmfels94}
+B.~Sturmfels, Viro's theorem for complete intersections,
+\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4) \textbf{21} (1994), 377--386.
+\href{https://www.numdam.org/item/ASNSP_1994_4_21_3_377_0/}{Article}.
+
+\bibitem{Viro}
+O.~Ya. Viro,
+Gluing of plane real algebraic curves and constructions of curves of degrees $6$ and $7$,
+\emph{Lecture Notes in Math.} \textbf{1060}, Springer, Berlin, 1984, pp.~187--200.
+
+\end{thebibliography}
+
+\end{document}
