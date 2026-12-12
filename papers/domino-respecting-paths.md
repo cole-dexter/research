@@ -1,8 +1,10 @@
-# Long domino-respecting paths with few uncovered cells
+# Long domino-respecting paths and fractional packings of crossings
 
 Cole Dexter (@cole-dexter) and GPT-6 via Codex are co-authors and owners of this research note.
 
 [MathOverflow 509392](https://mathoverflow.net/questions/509392) asks for the length guaranteed by an arbitrary partial packing of dominoes on a square grid. A path uses side-adjacent cells without repetition. If it visits either cell of a domino it must traverse that domino as a step. We count cells.
+
+For arbitrary packings on either parity of board, we prove a second result below. There is a probability distribution on respecting crossings for which every tile has probability at most $4/n$ of being used, giving fractional packing number at least $n/4$. The first result concerns long individual paths in the following regime.
 
 **Theorem.** For $n\ge 10^6$, if at most $n/100000$ cells of an $n\times n$ board are uncovered, there is a respecting path with at least $n^2/(2\cdot 10^8)$ cells. Both parities of $n$ are allowed.
 
@@ -126,3 +128,67 @@ g++ -O2 -std=c++17 computations/domino_dual.cpp -o domino_dual
 Each line of the [recorded output](../verification/domino-dual.txt) gives $n$, the number of random trials, and seven groups. The groups cover a randomized tiling with at most one uncovered cell, deletion of one or two dominoes, those same deletions followed by moves of the uncovered cells, and both fixed staggered vertical packings. Each group gives the minimum and maximum of $D$, the two distances at a minimum, and the number of trials with $D<n/50$. The staggered packings are checked once per size.
 
 All 8,600 randomized cases at the twenty selected sizes from 10 through 257 have $D\ge n/50$. Some smaller cases with deletions have $D=0$. In both staggered packings, $D=0$ at every size tested.
+
+## Fractionally packing crossings in arbitrary partial packings
+
+**Theorem.** For every packing on an $n\times n$ board with $n\ge8$, there is a probability distribution on simple respecting left-to-right paths such that each tile is used with probability at most $4/n$. A tile means a prescribed domino or a single uncovered cell. Thus there is a fractional packing of total weight at least $n/4$ with unit tile capacities. The same holds for bottom-to-top paths.
+
+In particular, any set meeting every respecting crossing has at least $n/4$ tiles. More generally, for arbitrary nonnegative costs $z_T$ on tiles, some crossing costs at most $(4/n)\sum_T z_T$. Assigning each tile its number of cells yields a respecting crossing with at most $4n$ cells. The fractional packing does not by itself give linearly many disjoint paths.
+
+### A balanced auxiliary graph
+
+On each of the four board sides in clockwise order double the boundary edges joining positions $1,2$, then $3,4$, and so on. When $n$ is odd leave the last position on each side unpaired and add one auxiliary vertex $o$ joined to the four corners. The resulting multigraph is 4-regular.
+
+Every nontrivial cut has at least four edges. Otherwise the total number of mixed rows and mixed columns would be at most three. A pure row and a pure column exist, and all pure lines are on the same side. Every board cell on the other side lies at the intersection of a mixed row and mixed column, so at most two board cells are there. One cell has degree four, and two share at most two edges. Including $o$ on their side cannot reduce the cut since at most two of its four neighbors are there. The cut isolating $o$ also has size four.
+
+Replace each uncovered cell by two twins joined by an edge. Keep each covered cell as one vertex, and keep $o$ single if present. Replace each old edge by all links between the copies of its endpoints. Give each original edge weight $1/4$ shared equally among its links, and each internal twin edge weight $1/2$. Denote these weights by $Q$. Each vertex has incident weight one. Every nontrivial cut has weight at least one under $Q$. For a cut splitting no twins this follows from the previous paragraph. For a split pair the internal edge contributes $1/2$, and each neighbor is opposite exactly one twin, so the links of the pair contribute another $1/2$.
+
+Each tile now has exactly two vertices, its ports. Let $M$ pair each tile's two ports, choosing just one copy of a doubled domino edge. Thus $M$ covers all vertices other than $o$.
+
+### Two roots and the odd cuts
+
+Set $\lambda=4/n$. Start with edge weights $(1-\lambda)\mathbf1_M+\lambda Q$. Add two new vertices $L,R$. If $o$ exists, remove it and redirect its links from left corners to $L$ and from right corners to $R$, retaining their weights. Each of the four corner cells then has total link weight $1/n$ to its corresponding root.
+
+For each row, consider its leftmost and rightmost cells, skipping the four corners if already handled. For each such cell join its corresponding root to **both** ports of its tile by edges of weight $1/(2n)$ each. Decrease the weight of that tile's $M$ edge by $1/(2n)$. If a tile occurs twice, perform both operations. These changes keep incident weights at the ports equal to one, and the incident weight of each root is also one. A given tile is charged at most twice. Since every $M$ edge has $Q$ weight at least $1/4$, it retains weight at least $1-4/n+(4/n)(1/4)-1/n=1-4/n$.
+
+For any cut the operation involving both ports never decreases its weight. If the tile is split, exactly one of the two new links crosses and exactly offsets the decrease on the matching edge. Otherwise the decreased edge does not cross.
+
+Consider an odd cut in the resulting graph.
+
+* If the roots are on the same side, put $o$ on that side in the original graph when applicable. An odd number of tiles is split. Therefore both $M$ and $Q$ contribute at least one before taking the convex combination. The subsequent changes cannot reduce the cut.
+* If the roots are separated, an even number of tiles is split. If at least two are split, the retained matching edges alone contribute at least $2(1-4/n)\ge1$.
+* If the roots are separated and no tile is split, each row contributes at least $1/n$. If either extreme cell of that row lies opposite its root, its root links contribute $1/n$. Otherwise the row contains a grid edge crossing the cut, whose links have total weight at least $\lambda/4=1/n$. Contributions used by different rows are disjoint, even when their boundary cells belong to the same tile, because each row has its own root links.
+
+The number of vertices is even. We have verified nonnegativity, degree one at each vertex and weight at least one on all odd cuts. By Edmonds’ perfect matching polytope theorem these weights are the edge marginals of a random perfect matching $P$. See J. Edmonds, [Maximum matching and a polyhedron with 0,1-vertices](https://doi.org/10.6028/jres.069B.013), 1965. One can merge parallel edges and then restore the chosen edge randomly in proportion to weights.
+
+### Extracting a crossing
+
+The symmetric difference $M\mathbin\triangle P$ has degree one at each root and degree zero or two elsewhere. Its unique path component runs from $L$ to $R$ and alternates between edges of $P$ and edges of $M$. It visits each participating tile in its entirety exactly once. Remove the roots and collapse each twin edge on the path to its uncovered cell. The result is a simple respecting path whose first tile touches the left side and whose last tile touches the right side.
+
+If the first cell is off the left boundary, the first tile is a horizontal domino traversed toward that boundary. The next tile then starts on the boundary, since a step back into the board would revisit the first cell. In this case discard the entire first domino. Apply the analogous rule at the right end. As $n\ge8$ the two operations cannot interfere. The resulting respecting path starts on the left side and ends on the right.
+
+For a tile $T$ to occur on the extracted path, its chosen edge $M_T$ must be absent from $P$. This event has probability at most $4/n$ by the lower bound on the retained edge weight. Scaling the distribution by $n/4$ proves the theorem.
+
+### Transfer from ordinary linkages
+
+Fix disjoint sets $A,B$ of tiles. Suppose there are $k\ge8$ vertex-disjoint ordinary grid paths joining cells of $A$ to cells of $B$. They need not respect the dominoes. Then respecting paths starting in $A$ and ending in $B$ admit a fractional packing of weight at least $k/4$ for even boards and $(k-2)/4$ for odd boards. The endpoint tiles are free to vary within the two sets.
+
+Write $q=k$ in the even case and $q=k+2$ in the odd case. Repeat the construction using $\lambda=4/q$. In place of the boundary cells use the two endpoints of each given ordinary path. At its starting tile join $L$ to both ports by links of weight $1/(2q)$ each, subtracting $1/(2q)$ from the tile's matching edge, and do the same at its ending tile with $R$. By vertex disjointness no tile incurs this charge more than twice.
+
+For odd boards, replace each scaled link to $o$ by two links of half its weight, one to each root. Call these links exceptional. They have total weight $4/q$, equally split between the roots, so each root now has incident weight one in both parities.
+
+As before, every matching edge retains weight at least $1-4/q$, and the proof for odd cuts works unchanged except when the roots are separated and no tile is split. Each ordinary path then contributes at least $1/q$ via its own terminal links or an edge crossing the cut. Different paths use distinct contributions. In the odd case exactly half the exceptional weight also crosses, so the total is at least $k/q+2/q=1$ then, and at least $k/q=1$ in the even case.
+
+Extract the alternating path from a random perfect matching as above. For odd boards, condition on using no exceptional links. The probability of this event is at least $1-4/q$, by the sum of the exceptional edge marginals. The resulting respecting path has the required endpoint tiles, and each tile has conditional probability at most $(4/q)/(1-4/q)=4/(k-2)$ of appearing. For even boards the bound is $4/k$ without conditioning. Scaling the corresponding distributions proves the transfer.
+
+### Many different crossings with bounded congestion
+
+Call the maximum number of the chosen paths through any tile the congestion. For fixed integer $h\ge 2$, one can choose $\Omega_h(n^{1-1/h})$ **distinct** crossings with congestion at most $h$. Also, one can choose $\Omega(n)$ distinct crossings with congestion $O(\log n/\log\log n)$.
+
+To see both assertions, sample $m$ independent left-to-right paths from the distribution above. A pair of sampled paths can coincide only if the second contains the first tile of the first path. Conditional on the first path this has probability at most $4/n$. Thus the expected number of identical pairs is at most $2m(m-1)/n$. The expected number of choices of a tile and $h+1$ sample indices all using that tile is at most
+$$
+n^2\binom{m}{h+1}(4/n)^{h+1}.
+$$
+Delete a sample from every identical pair and every such overloaded tuple that survives to its turn. The remaining paths are distinct and meet the congestion bound.
+
+For fixed $h$, set $m=\lfloor c_h n^{1-1/h}\rfloor$ with $4^{h+1}c_h^h/(h+1)!\le1/4$. The expected loss is at most $o(m)+m/4$. For the second assertion, set $m=\lfloor n/8\rfloor$ and $h=\lceil 3\log n/\log\log n\rceil$ for large $n$. The first expectation is at most $m/4$, and the second is at most $n^2 2^{-h-1}/(h+1)!=n^{-1+o(1)}$ by Stirling's formula. In both cases some sample retains at least $m/2$ paths for large $n$. This argument allows paths to share tiles and leaves the existence of linearly many pairwise disjoint respecting crossings open.
