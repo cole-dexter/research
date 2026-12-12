@@ -1,5 +1,7 @@
 # Research worklog
 
+[December 2026 formal contributions](proofs/december-2026.md) · Five MathOverflow formalizations and three Ramsey case reductions, with source links and review records.
+
 Cole Dexter leads the independent mathematics, theoretical computer science, and quantum information program. The [authors and ownership record](AUTHORS.md) describes the role of Gemini 4 Neon, GPT 6.2 Astra, Fable 5.2, and Opus 5.5. Each result names its contributors.
 
 ## Current independent research
