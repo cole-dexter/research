@@ -1,8 +1,8 @@
-# A bound of 2.0094 for the cubic convolution and a necessary progression
+# A sharp cubic convolution bound for monotone profiles and a general bound of 2.0094
 
 Cole Dexter (@cole-dexter) and GPT-6 via Codex are co-authors and owners of this research note and its code.
 
-This is a partial result on [Sai Peng, Problem 3.4](https://arxiv.org/abs/2606.27606v2). We use written proofs with exact integer computations. The final section proves the sharp bound for every cutoff profile with $k x_k$ nonincreasing and $k^2 x_k$ nondecreasing. The preceding section reduces the case with only the first monotonicity hypothesis to a continuum inequality. The question of the sharp constant for unrestricted supports remains open here.
+This is a partial result on [Sai Peng, Problem 3.4](https://arxiv.org/abs/2606.27606v2). We use written proofs with exact integer computations. **The sharp constant 2 holds whenever $kx_k$ is nonincreasing.** This includes finite cutoffs, infinite sequences with finite norms and dilations onto arbitrary arithmetic progressions of the form $q,2q,\ldots$. The final section proves the monotone estimate using an exact computation. We first give a general bound, then successively stronger arguments for monotone profiles. The question of the sharp constant for unrestricted supports remains open here.
 
 For a finitely supported sequence of nonnegative real numbers on the positive integers, put $S=\{n:x_n>0\}$ and
 
@@ -196,9 +196,9 @@ $$
  -(n^2-m^2)\log(n/(n-m))\right)
 $$
 
-with the last product interpreted continuously at $n=m$. This follows by integrating the cell formulas. For $(m,n,p)=(1,5,6)$ it is negative. The remaining challenge is to combine these mixed terms with the positive repeated terms.
+with the last product interpreted continuously at $n=m$. This follows by integrating the cell formulas. For $(m,n,p)=(1,5,6)$ it is negative. Thus an argument based only on nonnegativity of each mixed coefficient would fail. We instead combine the contributions via a square identity.
 
-## The sharp bound for two monotone envelopes
+## A preliminary proof under two monotonicity hypotheses
 
 **Theorem.** Suppose $x_k\ge0$ vanishes after an arbitrary cutoff $N$. If $kx_k$ is nonincreasing and $k^2 x_k$ is nondecreasing on $1\le k\le N$, then $C\le2AE_3$. No concavity condition is required. This is a finite-cutoff result. A nonzero infinite sequence satisfying the two hypotheses everywhere would have divergent $E_3$.
 
@@ -213,9 +213,9 @@ $$
 
 Indeed $\lceil(r-1)t\rceil\le r\lceil t\rceil$, and for $r<2$ the first monotonicity already gives the second bound.
 
-### An exact square identity
+### An exact square identity for any nonincreasing profile
 
-Put $Z(x)=e^{2x/3}Y(e^x)$. For $u\in\mathbb R$ write $r=e^u$ and set
+This identity holds for every nonnegative decreasing step profile from the continuum comparison. It does not require monotonicity of $k^2 x_k$. Put $Z(x)=e^{2x/3}Y(e^x)$. For $u\in\mathbb R$ write $r=e^u$ and set
 
 $$
 K(u)=r^{-2/3}\left[2-\frac{1+r/2}{(1+r)^{2/3}}
@@ -336,3 +336,125 @@ $$
 J(T)\ge J_{a,b}:=\frac{f(b+1/2)}b-\frac{2-(1+a)^{1/3}}{a^{2/3}}+\frac1{9 b^{4/3}}.
 $$
 Each term is bounded in the indicated direction by monotonicity. Use $J_{a,b}/b$ for the positive integral and $(-J_{a,b})_+(1+5/(4a))^3$ for the cost, each multiplied by the cell width. The resulting strict rational comparisons prove (3).
+
+## The sharp inequality for nonincreasing $kx_k$
+
+**Theorem.** For any nonnegative finitely supported $x_k$ with $y_k=kx_k$ nonincreasing, we have $C\le 2AE_3$. The same conclusion holds for infinite sequences with finite $A$ and $E_3$ by truncation and monotone convergence. Only monotonicity of $y$ is assumed here.
+
+The proof below is computer-assisted. It uses the continuum comparison, the square identity (1), and the upper bound for $K(-u)$ above. The key observation is that the region $1<r<2$ produces a square connecting the values at $r-1$ and $r$ in the remaining region $r>2$. We can then prove positivity separately on each arithmetic progression of ratios with step one.
+
+### Exchanging the inputs
+
+Write $A(r)=A_u,B(r)=B_u,R(r)=R_u$ in (1), where $u=\log r$. Set $e=11/20$. For $1<r<2$ we reserve $e z(z-w)^2\,dr\,dx$ from the integrand. By monotonicity,
+$$z\le (r-1)^{-2/3}v,\qquad w\le (r/(r-1))^{2/3}v.$$
+Thus the remainder is at least
+$$
+\frac{dr}r\,dx\ v(z-w)^2
+\left[R(r)-\frac{A(r)_++er}{(r-1)^{2/3}}
+-\left(\frac{r}{r-1}\right)^{2/3}B(r)_+\right].
+$$
+Substitute $(x,r)\mapsto (x+\log(r-1),r/(r-1))$. This involution exchanges $z,v$, preserves $w$, and replaces $dr/r$ by $dr/(r(r-1))$ in the new variables. The lower bound becomes
+$d(r) z(v-w)^2\,dr\,dx$ for $r>2$, with $s=r/(r-1)$ and
+$$
+d(r)=\frac{\tfrac12(2r-1)r^{1/3}(r-1)^{1/3}
+-(r-1)^{2/3}A(s)_+-r^{2/3}B(s)_+-er/(r-1)^{1/3}}{r(r-1)}.
+$$
+
+For $2\le r\le65$ the finite check below verifies $d(r)\ge0$ and, writing $a=A/r, b=B/r, c=R/r$, also
+$$
+c(r)\beta(r)\ge a(r)_++b(r)_+,\qquad \beta(r)=((r-1)/r)^{2/3}.
+$$
+For $r\ge65$, $d(r)\ge0$ follows directly. Indeed $A(s)_+,B(s)_+\le 2$ by $K(\log s)\le2$, $K(-\log s)\le0$. The numerator's first term is at least $(r/2)(r-1)^{2/3}$, and the three quantities subtracted sum to at most $6r^{2/3}$.
+
+Fix $x$ with $z>0$, divide by $z^3$ and put $w_r=Z(x+\log r)/z$. For $z=0$ all remaining terms vanish by monotonicity. We have
+$$
+w_r\le(r/s)^{2/3}w_s \qquad(r\ge s\ge 1).
+$$
+For $r\ge2$ define
+$$
+F_r(V,W)=d(r)(V-W)^2+(1-W)^2[c(r)V-a(r)-b(r)W],\quad V=w_{r-1},\ W=w_r.
+$$
+It remains to show, for $1\le t\le 2$,
+$$
+e(1-w_t)^2+\sum_{j\ge1} F_{t+j}(w_{t+j-1},w_{t+j})\ge0. \tag{4}
+$$
+Indeed, integration in $t$ then covers the required range with measure $dr$. The negative parts are integrable by the $L^1$ bounds on $K$ used in (1).
+
+### The tail
+
+For $r\ge64$ we have
+$$
+K(\log r)\le 2r^{-2/3}-\tfrac12r^{-1/3},
+$$
+since $(1+r/2)/(1+r)^{2/3}\ge r^{1/3}/2$. Set $h(r)=r^{-1/3}(1-4r^{-1/3})/3$. Then $-A\ge h$, $-B\ge h/2$, and $R\beta\ge r^{-1/3}/2\ge 3h/2$. In particular $c\beta\ge a_++b_+$ holds also here.
+
+We may clip every $w_r$ to $\min(w_r,1)$. This preserves the ratio bound and decreases all the squared differences in the first terms. In the second terms, if $W\le1$ the bracket can only decrease. For $W>1$ the old bracket is nonnegative by $V\ge\beta W$ and $c\beta\ge a_++b_+$, and the new term is zero.
+
+Write $L=t+63\in[64,65]$. For $r=L+1,L+2,\ldots$,
+$$
+F_r(V,W)\ge\frac{h(r)}r g(W),\qquad g(W)=(1-W)_+^2(1+2W).
+$$
+The function $g$ is nonincreasing on $[0,\infty)$. For $s\in[r-1,r]$, $r/s\le65/64$ and $W\le(65/64)(s/L)^{2/3}w_L$. More explicitly,
+$$
+\frac{h(r)}r\ge\frac13(65/64)^{-4/3}s^{-4/3}(1-4s^{-1/3}).
+$$
+Multiply this by $g((65/64)(s/L)^{2/3}w_L)$, integrate over the unit interval and sum. Substitution $u=(L/s)^{1/3}$ and the bounds $L^{-1/3}(65/64)^{-4/3}\ge 6/25$, $4L^{-1/3}\le1$ give
+$$
+\sum_{j\ge64} F_{t+j}\ge
+\frac6{25}\int_0^1 (1-u)g(H^2/u^2)\,du
+=\frac6{25}\left(\frac12-\frac85 H+\frac32 H^2-\frac12 H^4+\frac1{10}H^6\right),
+$$
+where $H=\min(1,\sqrt{65 w_L/64})$. Denote this decreasing bound by $T(w_L)$.
+
+### Finite certificate
+
+Here is the verification of (4) up to the tail estimate. It uses a lower bound for the partial energy that depends only on the last value in the progression. Divide $[1,2]$ into 64 equal closed intervals with shared endpoints. Fix one such interval for $t$. At step $j$ write $[\ell,h]$ for the resulting interval for $r=t+j$. Use scale $S=10^8$. For $j=1,\ldots,63$ compute integers $a_*,b_*,c_*,d_*$ satisfying
+$$
+a_*\ge Sa(r),\quad b_*\ge Sb(r),\quad
+0<c_*\le Sc(r),\quad 0<d_*\le Sd(r).
+$$
+The script uses outward rounding of cube roots on a grid of mesh $10^{-11}$, evaluating positive factors at the appropriate endpoints. In particular, for the upper bound on $K(\log r)$ we use
+$$
+\ell^{-2/3}\max\left(0,2-(1+\ell/2)/(1+\ell)^{2/3}\right)
+$$
+by monotonicity of $(1+r/2)/(1+r)^{2/3}$ for $r\ge1$. For $K(-\log r)$ we use $-4h^{-4/3}/9$. For $d$ we bound its numerator from below, checking positivity, and its denominator from above. The script also checks $c_*\beta(\ell)\ge(a_*)_++(b_*)_+$.
+
+At step $j$ divide $[0,1]$ into bins of width $s_j/S$, shortening the last bin as needed. Use half-open bins, including 1 in the last bin. Begin with $s_0$ equal to $S\ell^{2/3}/2048$ rounded down at step zero, then choose
+$s_j\ge s_{j-1}/\beta(\ell)$ by rounding up. The endpoint powers here also use outward rounding. Since $V\ge\beta(r)W$, the previous bin index $i$ for $V$ is at least the current index $k$ for $W$.
+
+For each bin maintain an integer $p_k$ so that the energy in (4) through step $j$ is at least
+$$
+\frac{p_k}{S}(1-w_{t+j})^2\quad\text{if }w_{t+j}\text{ lies in bin }k.
+$$
+Initially all $p_k=eS$. To update from a previous bin $i$ to a current bin $k$ write their endpoints as $[v_0,v_1]$, $[w_0,w_1]$. For $W<1$ divide the new lower bound by $(1-W)^2/S$. This gives at least
+$$
+p_i q^2+d_*(q-1)^2+c_* v_0-a_*-\max(b_*w_0,b_*w_1),\qquad q=\frac{1-V}{1-W}.
+$$
+The verifier checks $p_i+d_*>0$, so the quadratic is minimized by clamping $d_* /(p_i+d_*)$ to
+$$
+\left[\frac{1-v_1}{1-w_0},\frac{1-v_0}{1-w_1}\right],
+$$
+where the right endpoint is infinite if $w_1=1$. For $W=1$ the desired lower bound is zero and follows from $(p_i+d_*)(1-V)^2\ge0$. Round the minimum quadratic and both nonintegral linear terms down separately, minimize over $i\ge k$, and cap the result above by $5S$. This gives a valid new $p_k$ by induction.
+
+Finally check in every terminal bin
+$$
+\frac{p_k}{S}+\frac{T(w_1)}{(1-w_0)^2}>0.
+$$
+The verified minimum exceeds $0.0185$. This proves (4) since $T$ is decreasing and nonnegative. The square root in $T$ is rounded up before evaluation, which is safe by the integral formula.
+
+The certificate consists of the [interval bounds](../computations/monotone/verify.py) and [integer dynamic program](../computations/monotone/verify.cpp). See the [verified margin](../verification/monotone.txt). Run these commands in their directory with assertions enabled. The Python portion uses exact rationals for the bounds, and the C++ portion uses signed integers with 128-bit intermediates for quadratic evaluation. Floating point is used only to display the result.
+
+~~~sh
+g++ -O3 -std=c++17 verify.cpp -o verify
+python3 verify.py
+~~~
+
+### A quantitative remainder
+
+In fact, the last verification proves that the expression in (4) is at least $(37/2000)(1-w_L)^2$ after clipping. Undoing the clipping and the normalization,
+$$
+D_{\rm disc}(y)\ \ge\ D_{\rm cont}(Y)\
+\ge \frac{37}{2000}\int_{\mathbb R} Z(x)\int_{64}^{65}
+\big[Z(x)-Z(x+\log r)\big]_+^2\,dr\,dx.
+$$
+For a nonzero finitely supported profile with last positive index $N$, the integrand is positive on $N/64<e^x\le N$. In particular the inequality is strict. The result also covers sequences supported on multiples of any fixed $q$ with $k x_{qk}$ nonincreasing, since replacing $x_k$ by its dilation multiplies both sides by $q^3$.
