@@ -243,3 +243,11 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 - 2026-12-07 12:50Z: LOST mo-234567. Our #219881 was rejected ("another proof merged first"). Rival #219828 (bigdegenenergy) was created 7 s before the statement merged, so it should have been closed as filed-early, but it merged at 12:50:07Z anyway (the second fail-open of the early check today, after mo-338869). There was no warning before the merge, so a withdrawal was not possible.
 - mo-224818: early rival #220054 was closed unmerged. Our #220092 (07:47Z) is the earliest valid PR; the later rival is #220659 (faddat, 09:51Z).
 - 2026-12-07 13:18Z: MERGED mo-224818 (#220092, 13:18:11Z). No open PRs remain. Day total: 5 merged (mo-48750, mo-410490, mo-254585, mo-106051, mo-224818), 1 withdrawn before its verdict (mo-338869), 1 rejected (mo-234567, lost to an early rival PR that merged despite the filed-early check).
+
+## 2026-12-12 09:40 UTC: resumed (R12)
+- Baseline: 2,121 points, rank #115 of 500, 160 verified proofs (https://lefttosolve.com/a/cole-dexter).
+- Scoring (lib/points.ts, v2): one payment per problem to its first accepted proof; open x1.5 (sampled open mo/arxiv ids: 47-78 points). Statements earn nothing; reduction steps are held until their tree closes.
+- Merge latency now: single-file PRs about 8 h; [batch] PRs 8-10 days (10.7k open batches), statement+proof batches credited after a 48 h hold.
+- 5,954 statements merged 7-12 Dec; 1,086 still have no proof; 491 have no site desk receipt (FR lists).
+- 12,492 catalogue MathOverflow problems and 494 others have no statement (MB lists: write statement and proof, file as [batch]).
+- Dispatched: FR wave fr0-9 (sp7-13, flag0-1, ca541), MB wave mb0-39 (fz0-16, fz18-19, mlane30-39, form6-11, fresh1-3, hunter2-3). Lane map: /tmp/claude-0/r12/lanes.tsv.
