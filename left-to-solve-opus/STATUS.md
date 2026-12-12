@@ -251,3 +251,5 @@ Site check queue at 08:23 UTC: 2,217 queued, about 284 verdicts per hour, in PR-
 - 5,954 statements merged 7-12 Dec; 1,086 still have no proof; 491 have no site desk receipt (FR lists).
 - 12,492 catalogue MathOverflow problems and 494 others have no statement (MB lists: write statement and proof, file as [batch]).
 - Dispatched: FR wave fr0-9 (sp7-13, flag0-1, ca541), MB wave mb0-39 (fz0-16, fz18-19, mlane30-39, form6-11, fresh1-3, hunter2-3). Lane map: /tmp/claude-0/r12/lanes.tsv.
+- 09:35 UTC: MB wave result so far: 0 solves from about 20 lists (mb and answered-question ma lists); the unformalized pool left after 7-12 Dec is research-level or soft. FR: 0 from 5 of 10 lists so far.
+- User approved: fast route only (no more large sweeps of the unformalized pool). FRESH v3 watcher (/tmp/claude-0/s/fresh3.sh): new statements on main, rival check 15 min later (desk receipts and PRs created after the merge), FRESH_FREE ids go to idle lanes (/tmp/claude-0/r12/idle_lanes.txt).
