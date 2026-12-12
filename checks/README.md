@@ -21,6 +21,7 @@ python3 -I checks/ame-six-support.py
 | Subject | Programs | What the check covers |
 | --- | --- | --- |
 | Planar geometry | [Triangulation inequality](planar-triangulation-inequality/) | [Finite integer comparisons in the proof](../papers/planar-triangulation-inequality.md#reproduce-the-checks) |
+| Convex geometry | [Mixed subdivisions](mixed-subdivisions/) | [Twelve finite and symbolic checks for Papers I–IV](../papers/mixed-subdivisions.md) |
 | Phylogenetic trees | [Ordered leaf attachment](ola-tree-encodings/check_ola_bounds.cpp) | [Finite move bounds and examples](../papers/ola-tree-encodings.md#verification-and-reproduction) |
 | Quantum information | [Bell probabilities](qutrit-bell-schmidt-number/check.py) · [Rényi thresholds](renyi-subadditivity-rank-thresholds/check_thresholds.py) | [Line tests and examples](../papers/qutrit-bell-schmidt-number.md#reproduction-and-scope) · [Rank thresholds](../papers/renyi-subadditivity-rank-thresholds.md) |
 | Graph theory | [Graph atlas](extremal-graph-localization/graph_atlas_check.py) | [Metric dimensions through seven vertices and additional ear tests](extremal-graph-localization/graph_atlas_check.md) |

@@ -1,0 +1,1099 @@
+\newcommand{\DoNotLoadEpstopdf}{} % All figures use TikZ.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=1.05in,top=0.88in,bottom=0.95in,
+            includehead,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\linespread{1.07}
+\setlength{\jot}{5pt}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \setlength{\topskip}{16pt}%
+  \begin{center}\normalfont\Large\bfseries \@title\par\end{center}}
+\makeatother
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\alls}{R_{\mathrm{all}}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+
+\title[Obstructions to simultaneous lifting]{Obstructions to simultaneous lifting in planar mixed subdivisions}
+\author{Cole Dexter}
+\author{Gemini 4 Carbon}
+\hypersetup{
+  pdftitle={Obstructions to simultaneous lifting in planar mixed subdivisions},
+  pdfauthor={Cole Dexter and Gemini 4 Carbon},
+  pdfsubject={Discrete and computational geometry, tropical geometry}
+}
+\date{Repository preprint, December 11, 2026}
+\subjclass[2020]{Primary 52B55, Secondary 05C22, 14T10, 90C05}
+\keywords{Cayley trick, mixed subdivision, regular triangulation, directed cycle, regular lifting}
+
+\begin{document}
+
+\begin{abstract}
+Can failure of simultaneous regular lifting for prescribed mixed cells
+of a planar mixed subdivision always be witnessed by a bounded number
+of cells? For $N\ge7$ sites in total, the largest inclusion-minimal
+obstruction has size between
+$\lfloor(N-1)/2\rfloor$ and $N-3$. The lower bound holds with integer
+coordinates, no three sites collinear in either layer and no parallel
+segments between layers. We also realize the acyclic subgraphs of
+any oriented simple planar graph as the regularly realizable subfamilies
+of mixed cells of a single triangulation. In these constructions the
+minimum loss in a regular lifting equals a directed cycle packing
+number. For a triangle summand we exhibit a different obstruction.
+Three cells on the two longest monotone paths are realizable in pairs
+but incompatible together, despite the absence of directed cycles.
+A linear feasibility test decides simultaneous exposure and yields
+a full regular triangulation whenever the prescribed empty tetrahedra
+are feasible.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Prescribing cells}\label{sec:intro}
+
+Let $A,B\subset\R^2$ be finite noncollinear sets. Put
+\[
+ Z=\Cay(A,B)=(A\times\{0\})\cup(B\times\{1\}),\qquad N=|A|+|B|.
+\]
+A \emph{full} triangulation of $\conv Z$ has vertex set $Z$.
+Intersect it with the plane $z=1/2$ and double the first two coordinates.
+The result is a compatible fine mixed subdivision of $\conv(A+B)$,
+in the sense of the Cayley correspondence~\cite{HRS}. We use this
+definition throughout, including the labels inherited from the
+tetrahedra. The marginal triangulations on the two layers may vary.
+A tetrahedron with two sites on each layer gives a mixed parallelogram
+$[a,a']+[b,b']$. The other tetrahedra give translated triangles.
+
+A height $h:Z\to\R$ induces a \emph{regular} triangulation when the
+lower facets of the lifted points project to its maximal simplices.
+In particular, a tetrahedron $T$ occurs precisely when its affine
+interpolant $L_T$ satisfies
+\begin{equation}\label{eq:strict}
+             h(v)>L_T(v)\qquad(v\in Z\setminus T).
+\end{equation}
+Here we identify a simplex with its vertex set and require strictness
+for a specified lower facet. A site is \emph{exposed} if an affine
+function agrees with its height there and is strictly below every
+other lifted site.
+
+Let $R(A,B)$ denote the maximum mixed-cell count over full regular
+triangulations. Write $\alls(A,B)$ for the maximum over all full
+triangulations. The question of finding many mixed cells is
+motivated by the planar discrete Brunn--Minkowski problem of
+B\"or\"oczky, Matolcsi, Ruzsa, Santos and Serra~\cite[Conjecture~5]{BMRSS}.
+Here we ask which \emph{specified} cells can occur together. This
+distinction matters even when one is free to change both marginal
+triangulations.
+
+Our first results concern mixed cells of a \emph{single} full
+triangulation, so they are already geometrically compatible.
+The remaining issue is regularity. For fixed $N$ a linear alternative
+bounds the size of a minimal obstruction by $N-3$. One might hope
+for a bound independent of the number of sites, since the Cayley
+configuration has dimension three. In fact the size grows linearly.
+\begin{itemize}
+\item Theorem~\ref{thm:orient} and Corollary~\ref{cor:planar} encode
+orientations of planar graphs by marked mixed cells. The minimal
+obstructions are precisely simple directed cycles, choosing one
+marked cell for each arrow. Corollary~\ref{cor:retain} gives an exact
+formula for the minimum weight that must be discarded.
+\item Theorem~\ref{thm:helly} constructs a minimal obstruction of
+size $\lfloor(N-1)/2\rfloor$ for every $N\ge7$. The construction
+persists on an open set, including configurations in which no
+bottom segment is parallel to a top segment.
+\end{itemize}
+
+For a triangle summand, each mixed step carries a natural orientation
+given by the normal of the corresponding triangle edge. Here a directed
+cycle obstructs regularity but other obstructions occur as well.
+
+\begin{theorem}\label{thm:main}
+There is a planar set $A$ of six sites and a triangle $\Delta$ for which
+a full triangulation of $\Cay(A,\Delta)$ contains three mixed
+tetrahedra with the following properties.
+\begin{enumerate}
+\item They belong to two monotone paths from a common anchor. The
+directed graph of all mixed steps in this triangulation is acyclic.
+\item Each pair occurs in some full regular triangulation. No regular
+triangulation contains all three.
+\end{enumerate}
+With a seventh site in $A$, the same obstruction occurs on the two
+longest paths of a subdivision with an interior anchor and three
+nonempty paths. In both constructions one can require that no three
+sites in either layer be collinear and no segment in one layer be
+parallel to a segment in the other.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is in
+Section~\ref{sec:obstruction}. Section~\ref{sec:counts} explains why
+retaining a specified set of cells differs from optimizing their number.
+Section~\ref{sec:interpretations} gives interpretations in terms of
+affine regions, demand and solution branches.
+
+\section{Strict exposure and full triangulations}\label{sec:lp}
+
+Call a tetrahedron $T$ \emph{empty} if $Z\cap\conv T=T$. A candidate
+mixed tetrahedron is empty exactly when its two defining segments
+contain no further sites in their respective layers. Nonparallelism of
+the two segments is equivalent to affine independence of its four sites.
+
+\begin{lemma}[Completion]\label{lem:completion}
+Suppose a finite family $S$ of empty tetrahedra satisfies
+\eqref{eq:strict} for one height function. Then a full regular
+triangulation contains every member of $S$.
+\end{lemma}
+
+\begin{proof}
+If $S$ is empty, a small generic perturbation of the squared Euclidean
+norm exposes all sites and gives a triangulation. Otherwise define
+\[
+ F(x)=\max_{T\in S}\bigl(L_T(x)+\eta\,\operatorname{dist}(x,\conv T)\bigr)
+ \qquad (x\in\R^3).
+\]
+Distance to a convex set is convex, so $F$ is convex. At a vertex of
+any target, every term from a target containing that vertex equals its
+original height. All other terms are strictly smaller for sufficiently
+small $\eta>0$ by \eqref{eq:strict} and finiteness. Thus $F$ preserves
+all target heights. At a site outside a particular $T$, emptiness gives
+positive distance to $\conv T$, hence $F(v)>L_T(v)$.
+
+Now use heights $F(v)+\varepsilon\|v\|^2$ with $\varepsilon>0$ small.
+A supporting plane to $F$ at $v$, plus the tangent plane to the
+quadratic term there, exposes $v$ with gap at least
+$\varepsilon\|w-v\|^2$ at $w\ne v$. The target interpolants vary
+continuously, so all target inequalities persist. A sufficiently small
+generic perturbation preserves these finitely many strict inequalities
+and exposures and gives a simplicial lower subdivision.
+\end{proof}
+
+For a direct test, put $r_v=(x_v,y_v,z_v,1)$ for the homogeneous
+row of $v$. Let $B_T$ be the matrix of the four rows indexed by $T$
+in a fixed order, and let $h_T$ be the corresponding height column.
+The gaps have the form
+\[
+       g_{T,v}(h)=h(v)-r_vB_T^{-1}h_T.
+\]
+Let $D$ be the matrix of all such rows for $T\in S,\ v\in Z\setminus T$.
+
+\begin{proposition}[Certificates]\label{prop:cert}
+For a prescribed family $S$ of $m$ empty tetrahedra, exactly one of
+the two systems below is feasible.
+\begin{align}
+   Dh&\ge\mathbf1,\quad h\in\R^N, \label{eq:primal}\\
+   \lambda&\ge0,\quad D^{\mathsf T}\lambda=0,\quad
+   \mathbf1^{\mathsf T}\lambda=1. \label{eq:alternative}
+\end{align}
+The first alternative is equivalent to realizability in a full regular
+triangulation. For rational input, the decision and a rational
+certificate for the applicable alternative take polynomial time in
+the binary input size.
+\end{proposition}
+
+\begin{proof}
+Divide a common strict lifting by its least positive slack to obtain
+\eqref{eq:primal}. No scaling is needed when $D$ has no rows.
+Lemma~\ref{lem:completion} gives the required completion. Conversely,
+the heights of a realizing triangulation satisfy every strict
+inequality. Applying Farkas' lemma to $-Dh\le-\mathbf1$ with unrestricted
+$h$ gives, in the infeasible case, nonnegative multipliers annihilating
+the columns and having strictly negative weighted right-hand side.
+Normalize that right-hand side to $-1$ to obtain
+\eqref{eq:alternative}. The matrix has $m(N-4)$ rows. The inverses have
+fixed dimension, so their entries have polynomial encoding length.
+Rational linear programming supplies the stated complexity~\cite{Schrijver}.
+\end{proof}
+
+\subsection{Constructing heights with all sites exposed}
+A height returned by \eqref{eq:primal} need not itself expose unused
+sites. One may avoid distance calculations by solving an expanded
+rational linear system. Introduce four unrestricted plane coefficients
+$c_T$ for each target and four $d_u$ for each site $u$. Require
+\begin{align*}
+ r_vc_T&=h(v) &&(v\in T),&
+ r_vc_T&\le h(v)-1 &&(v\notin T),\\
+ r_ud_u&=h(u) &&(u\in Z),&
+ r_vd_u&\le h(v)-\tfrac12 &&(v\ne u).
+\end{align*}
+There are $5N+4m$ variables and $N(m+N)$ rows counting equalities
+once. Each exposed full triangulation realizing $S$ supplies such
+heights after scaling, and small perturbations of a feasible solution
+retain all targets and sites. To see the latter quantitatively, a
+perturbation $\delta$ changes a target gap by at most
+\[
+       (1+\|r_v B_T^{-1}\|_1)\|\delta\|_\infty .
+\]
+Take the maximum of the parenthesized quantities and $1$, denoted by
+$C$. Requiring $\|\delta\|_\infty<\min(1/8,1/(2C))$ preserves all target
+gaps. Translating each site plane vertically by $\delta(u)$ decreases
+its other slacks by at most $2\|\delta\|_\infty$.
+
+For a deterministic rational perturbation, number the sites from $1$
+to $N$ and use $\delta_i=t^i$ for small positive rational $t$. Each
+equality $g_{T,v}(h+\delta)=0$ for any affinely independent four-set
+$T$ and fifth site $v$ excludes at most $N$ choices of $t$, since the
+coefficient of $t^v$ is $1$. There are $O(N^5)$ such equalities.
+A uniform rational grid of more than $N$ times their number of
+points in the indicated open interval therefore suffices. Testing the
+grid has polynomial bit cost. This produces a full simplicial lifting
+without computing a triangulation of either layer in advance.
+
+\section{Realizing directed cycles by mixed cells}\label{sec:cycles}
+
+We first construct subdivisions where prescribed mixed cells impose
+exactly the order relations of an oriented graph. Santos
+\cite[Propositions~1.2--1.3]{Santos} describes the refinements of a
+product triangulation with an interval using orientations acyclic
+on each simplex. Subdividing both copies at face centers would allow arbitrary orientations on the original edges by directing all new edges toward the centers. Here we only change one layer. Adding a site inside each top
+triangle permits \emph{arbitrary} orientations, even cycles within a
+single triangle. The question of global acyclicity then describes
+which subfamilies of the mixed cells admit a common lifting.
+
+Let $\mathcal T$ be a full regular triangulation of a planar set $P$.
+Use $A=P$ and
+\[
+ B=P\cup\{c_F:F\in\mathcal T,\ \dim F=2\},\qquad
+                  c_F\in\operatorname{int}F .
+\]
+Write $a_i=(p_i,0)$, $b_i=(p_i,1)$ and $s_F=(c_F,1)$ for the sites
+of $Z$. Orient the edges of $\mathcal T$ arbitrarily. For every
+incidence of an edge $i\to j$ with a triangle $F$ mark the tetrahedron
+\[
+                T_{F,ij}=\{a_i,a_j,b_i,s_F\}.
+\]
+
+\begin{theorem}[Oriented edges]\label{thm:orient}
+The marked tetrahedra are exactly the mixed cells of a full
+triangulation. A subfamily occurs in a full regular triangulation
+if and only if its arrows form an acyclic graph, counting a repeated
+arrow just once. In the affirmative case both marginal triangulations
+can be kept fixed.
+\end{theorem}
+
+\begin{proof}
+Partition the prism into $F\times[0,1]$ for the triangles $F$.
+Split each side rectangle on $i\to j$ along the diagonal $b_i a_j$.
+Cone from $s_F$ to the bottom triangle and to both triangles of
+each side. These cones cover the prism over $F$ and meet face to face,
+since the apex is in the relative interior of its top face.
+Neighboring prisms use the same diagonal. Each incidence gives one
+mixed cell $T_{F,ij}$ and one tetrahedron $\{a_j,b_i,b_j,s_F\}$.
+The top triangulation joins each $c_F$ to the three corners of $F$.
+
+In a lifting of $T_{F,ij}$, strictness at $b_j$ and the rectangle
+identity $b_j=b_i+a_j-a_i$ give
+\begin{equation}\label{eq:order}
+               h(a_i)-h(b_i)>h(a_j)-h(b_j).
+\end{equation}
+These inequalities exclude every directed cycle.
+
+Conversely, let $f_i$ induce $\mathcal T$ and let $f_F$ be its affine
+interpolant on $F$. Start with heights
+\[
+ h(a_i)=h(b_i)=f_i,\qquad h(s_F)=f_F(c_F)-\delta,\qquad 0<\delta\ll1.
+\]
+On the top layer the plane through $b_i,b_j,s_F$ is strictly below
+all other sites. Indeed it is below the third corner of $F$ by $\delta$
+divided by the barycentric coordinate of $c_F$ at that corner.
+At $\delta=0$ the inequalities at all other top sites were already
+strict, including the centers in the interiors of other triangles.
+This proves the assertion for all incidences simultaneously, and
+establishes the stated top triangulation. Extend this plane
+independently of $z$. Its only extra equality outside $T_{F,ij}$ is
+at $b_j$.
+
+Choose numbers $u_i$ strictly decreasing along the required arrows
+by a topological ordering. Change the heights of the $a_i$ to
+$f_i+\varepsilon u_i$ with $0<\varepsilon\ll\delta$. By
+\eqref{eq:order} the gap at $b_j$ is now
+$\varepsilon(u_i-u_j)>0$ on every requested incidence. All other
+strict inequalities persist, including those defining the two
+marginal triangulations. A small generic perturbation finishes the
+construction.
+\end{proof}
+
+\begin{corollary}[Planar graphs]\label{cor:planar}
+For every orientation of a finite simple planar graph there is a
+family of mixed cells of one full triangulation, one per edge, whose
+regularly realizable subfamilies correspond exactly to its acyclic
+subgraphs. The supports can be taken integral.
+\end{corollary}
+
+\begin{proof}
+We recall why a planar graph can be included in the edges of a
+regular planar triangulation. Enlarge the graph to a simple plane
+triangulation if necessary and take a circle packing with these
+tangencies~\cite{Nachmias}. For centers $p_i$ and radii $r_i$ use
+heights $f_i=\|p_i\|^2-r_i^2$. At a tangency point $x$ the numbers
+\[
+              f_i-2\pair{x}{p_i}+\|x\|^2=\|x-p_i\|^2-r_i^2
+\]
+vanish at the two corresponding indices and are positive elsewhere,
+since the disks have disjoint interiors. Thus each required edge is a
+strict lower edge. These exposures survive small rational approximations
+of the centers and heights, adjusting each exposing slope continuously
+to maintain its one tie. Perturbing the heights generically gives a
+regular triangulation using all centers, since each lies on a retained
+edge. Apply Theorem~\ref{thm:orient} with rational $c_F$, choosing one
+incidence per required edge. Clearing denominators gives integral
+supports.
+\end{proof}
+
+\subsection{The exact cost of retaining prescribed cells}
+
+Give any subfamily in Theorem~\ref{thm:orient} nonnegative integer
+weights, totaling $W$. Form a plane directed multigraph $D$ by
+replacing each selected incidence by as many parallel copies of its
+arrow as its weight. Omit zero weights.
+
+\begin{corollary}[Retention]\label{cor:retain}
+The maximum weight of selected cells retained by a full regular
+triangulation is $W-\nu(D)$, where $\nu(D)$ is the maximum number
+of pairwise arc-disjoint directed cycles. If the shortest directed
+cycle has length $g$, at least $\lceil(1-1/g)W\rceil$ can be retained.
+In particular one can retain at least $\lceil 2W/3\rceil$. The
+fraction $1-1/g$ is sharp for each $g\ge3$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:orient} the loss is the minimum number of arcs
+whose deletion makes $D$ acyclic. Indeed, keeping one copy of an
+arrow permits keeping all its copies. For a plane digraph this minimum
+equals $\nu(D)$ by the planar dual of the Lucchesi--Younger
+theorem~\cite{LY}. To recall the duality, orient each dual arc from
+the left face to the right face. A simple directed cycle gives a
+directed cut in the dual, separating the faces inside from those
+outside. Conversely the primal edges of a directed dual cut have
+balanced in- and out-degrees around each vertex, by counting changes
+of side among its incident faces. Hence they decompose into directed
+cycles. Meeting every directed cut in the dual is thus equivalent to
+meeting every directed cycle in the primal, and the maximum numbers
+of disjoint such sets agree. The cited theorem equates the minimum
+cut transversal and maximum disjoint cut packing in the dual.
+Now $g\nu(D)\le W$ and there are no loops or oppositely directed
+parallel arcs. If $D$ is acyclic all the weight can be retained.
+A directed $g$-cycle with unit weights in Corollary~\ref{cor:planar}
+attains equality.
+\end{proof}
+
+\section{How many cells can a minimal obstruction require?}\label{sec:helly}
+
+Call a family \emph{minimally incompatible} if it has no common full
+regular realization but every proper subfamily does. Among mixed
+cells of one full triangulation let $H(N)$ denote the largest size
+of such a family on $N$ sites, allowing the two layer sizes to vary.
+The linear alternative gives a general upper bound. We give a
+geometric lower bound that survives perturbations destroying every
+parallelism between the layers.
+
+\begin{theorem}\label{thm:helly}
+For every $N\ge7$,
+\[
+        \left\lfloor\frac{N-1}{2}\right\rfloor\le H(N)\le N-3 .
+\]
+The lower bound holds with integer data, no three collinear sites in
+either layer and no parallel segments between the layers.
+\end{theorem}
+
+\begin{proof}
+The rows of $D$ in Proposition~\ref{prop:cert} annihilate the
+four-dimensional space of affine height functions. If their convex
+hull contains zero, Carath\'eodory's theorem in dimension $N-4$
+gives at most $N-3$ rows already certifying this fact. Taking the
+targets of those rows gives the upper bound.
+
+For the lower bound first put $N=2m+1$, $m\ge3$. Use two
+counterclockwise copies of a regular $m$-gon centered at zero with
+vertices $u_i$ in the bottom layer and $v_i=u_i$ in the top layer,
+and one interior top site $c=0$. Denote their Cayley sites by
+$a_i,b_i,s$, respectively, with indices modulo $m$. Our targets are
+\[
+                       T_i=\{a_i,a_{i+1},b_i,s\}.
+\]
+Every proper subfamily satisfies the strict lifting test. Give the
+$b_i$ height zero and $s$ height $-1$. At bottom heights zero the
+plane of $T_i$ on both layers is $n_i\cdot x-1$, where
+$n_i\cdot u_i=n_i\cdot u_{i+1}=1$ is the supporting equation
+of the polygon edge. The only extra tie is at $b_{i+1}$.
+Small bottom heights strictly decreasing along the selected arrows
+remove these ties by \eqref{eq:order}. Fix one such choice for each
+omission of a single target. All these strict witnesses persist in an
+open neighborhood of the configuration.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.77cm,>=Latex,every node/.style={font=\small}]
+\begin{scope}[scale=.82]
+\draw[blue!72!black,thick] (-2,-2) rectangle (2,2);
+\draw[red!70!black,dashed,thick,rotate=-12] (-2,-2) rectangle (2,2);
+\draw[blue!72!black,very thick,->] (-2,-2) -- (2,-2);
+\draw[red!70!black,very thick,->] (-2.372,-1.540) -- (1.540,-2.372);
+\fill (0,0) circle (1.5pt) node[above] {$c$};
+\draw[gray,->] (0,0) -- (-2.372,-1.540);
+\node[below] at (-2,-2) {$u_i$};
+\node[right] at (2,-2) {$u_{i+1}$};
+\node[left] at (-2.372,-1.540) {$v_i$};
+\node[below] at (1.54,-2.372) {$v_{i+1}$};
+\end{scope}
+\begin{scope}[shift={(3.8,.34)}]
+\draw[blue!72!black,very thick,->] (0,0) -- (5.194,0)
+ node[midway,above] {$\alpha_i (u_{i+1}-u_i)$};
+\draw[black!75,thick,->] (5.194,0) -- (3.912,-.832)
+ node[midway,right=3pt] {$\beta_i(v_i-c)$};
+\draw[red!70!black,very thick,->] (0,0) -- (3.912,-.832)
+ node[midway,below=4pt] {$v_{i+1}-v_i$};
+\end{scope}
+\end{tikzpicture}
+\caption{Clockwise rotation of the upper polygon, with the angle
+exaggerated. Each upper edge vector is a positive combination of
+the corresponding lower edge vector and the outward radial vector
+at its start.}
+\label{fig:turn}
+\end{figure}
+
+\smallskip
+\noindent\emph{Rotating the upper layer.}
+Rotate its outer vertices clockwise through a sufficiently small
+positive angle, as in Figure~\ref{fig:turn}. Write
+\begin{equation}\label{eq:rotation}
+  v_{i+1}-v_i=\alpha_i(u_{i+1}-u_i)+\beta_i(v_i-c).
+\end{equation}
+At zero rotation the coefficients are $1,0$. Under the rotation
+$\alpha_i$ stays positive and $\beta_i$ becomes positive. Indeed
+the determinant of the bottom edge with the rotated edge is negative,
+as is its determinant with $v_i-c$. By symmetry the coefficients are
+independent of $i$. Hence the strict inequalities
+\[
+ \alpha_i>0,\qquad \beta_i>0,\qquad
+      \frac{1+\beta_i}{\alpha_i}>\frac{1}{\alpha_{i-1}}
+\]
+persist under sufficiently small further changes of the coordinates.
+
+Suppose a full regular triangulation retained all $T_i$. Subtract
+an affine function exposing $s$ so that $h(s)=0$ and $h(b_i)>0$
+for every $i$. On the supporting plane of $T_i$, the two differences
+on the right of \eqref{eq:rotation} have height increments
+$h(a_{i+1})-h(a_i)$ and $h(b_i)$, respectively. Strictness at
+$b_{i+1}$ gives
+\[
+ h(a_{i+1})-h(a_i)
+     < \frac{h(b_{i+1})-(1+\beta_i)h(b_i)}{\alpha_i}.
+\]
+The left sides sum to zero and the right sides have a negative sum.
+Equivalently the potential
+$h(a_i)-(1+\beta_i)h(b_i)/\alpha_i$ would strictly decrease around
+the cycle. This contradiction survives throughout the indicated
+neighborhood.
+
+\smallskip
+\noindent\emph{Compatibility after the rotation.}
+It remains to put all $T_i$ in a single unrestricted triangulation.
+The lateral facets are the triangles
+\[
+        a_i a_{i+1} b_{i+1},\qquad a_i b_i b_{i+1}.
+\]
+Indeed the outward normal of the bottom edge selects $v_{i+1}$
+over $v_i$ by \eqref{eq:rotation}, since $v_i-c$ has positive
+projection on this normal. The top edge normal similarly selects
+$u_i$ over $u_{i+1}$. All other vertices in the opposite polygon
+were strictly lower in the corresponding projection at zero rotation,
+and every lateral facet contains a polygon edge.
+
+Cone from $s$ to these facets and to any triangulation of the bottom
+polygon. For each $i$ replace the two tetrahedra over its lateral
+facets by three tetrahedra, one of them $T_i$. Explicitly, the
+affine dependence on the five sites is
+\[
+ \alpha_i a_{i+1}+(1+\beta_i)b_i
+                =\alpha_i a_i+b_{i+1}+\beta_i s .
+\]
+All coefficients are positive, and these sites span dimension three.
+The two existing tetrahedra each omit a site on the left. The three
+new ones each omit a site on the right. These are the two
+triangulations of the same circuit~\cite{DLRS}. Indeed any convex
+representation can be shifted along the dependence until one
+coefficient on a chosen side vanishes. The endpoint of this shift is
+unique, so the resulting simplices meet along common faces.
+Every four of these five sites are independent, hence the boundary triangles
+remain unchanged. The replacements therefore fit together. This
+proves compatibility, with each $T_i$ empty as required.
+
+Take rational coordinates in the resulting open set, avoiding the
+finitely many collinearities and cross-layer parallelisms, and clear
+denominators. For $N=2m+2$ adjoin one exterior site, extending by
+placing as in Corollary~\ref{cor:extend} below. This preserves both
+the obstruction and all proper realizations.
+\end{proof}
+
+\section{An acyclic obstruction}\label{sec:obstruction}
+
+Let $B=\Delta$ be the vertices of a triangle. For a mixed tetrahedron
+$[u,v]+e$ in the slice notation, let $n_e$ be an outward normal to
+the edge $e$ of $\Delta$. Orient the corresponding step $u\to v$ so
+$\pair{n_e}{v-u}>0$. A path of such steps for a fixed $e$ is
+strictly monotone in that projection. The three directions come from
+the three rays of the dual tropical line.
+
+\begin{lemma}[Cycle obstruction]\label{lem:cycle}
+Any set of simultaneously liftable mixed cells for $(A,\Delta)$
+has an acyclic directed graph on $A$.
+\end{lemma}
+\begin{proof}
+There is a unique $\mu_*\in\R^2$ for which
+$h(b,1)-\pair{\mu_*}{b}$ is constant over $\Delta$.
+For a mixed facet with top edge $e$, the horizontal slope of its
+supporting plane must tie the two endpoints of $e$ strictly below
+the third corner. Thus that slope is $\mu_*+t n_e$ with $t>0$.
+Along its oriented bottom step the quantity
+$h(a,0)-\pair{\mu_*}{a}$ increases by $t\pair{n_e}{v-u}>0$.
+It cannot increase around a directed cycle.
+\end{proof}
+
+Already for $m=3$, exchanging the layers in the polygon construction
+of Theorem~\ref{thm:helly} gives three incompatible targets oriented
+from $c$ to $v_i$ for $i=0,1,2$. Indeed the bottom polygon edge
+normal before the exchange has positive scalar product with $v_i-c$.
+These targets involve all three normals. We next restrict the obstruction
+to two normals and require even the full directed graph to be acyclic.
+
+\subsection{The configurations}
+Number the bottom sites $0,\ldots,5$ and the top sites $6,7,8$.
+Use top coordinates $(-1,0),(0,-1),(0,0)$ in this order.
+The two choices for the bottom layer are
+\begin{equation}\label{eq:coords}
+\begin{array}{c|rrrrrr}
+  &0&1&2&3&4&5\\ \hline
+ A  &(0,0)&(5,5)&(9,5)&(2,3)&(1,4)&(8,6)\\
+ A' &(0,0)&(10,10)&(18,4)&(4,6)&(1,8)&(16,12).
+\end{array}
+\end{equation}
+For $A'$ the three projections $x,y,-x-y$ each take six distinct
+values. Thus no bottom segment is parallel to a top edge. Write $0178$
+for the tetrahedron on sites $0,1,7,8$, and similarly for the other
+four-digit strings.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.46cm,y=.37cm,>=Latex, every node/.style={font=\small}]
+\coordinate (v0) at (0,0);
+\coordinate (v1) at (10,10);
+\coordinate (v2) at (18,4);
+\coordinate (v3) at (4,6);
+\coordinate (v4) at (1,8);
+\coordinate (v5) at (16,12);
+\coordinate (v9) at (-1,-2);
+\draw[gray] (v0)--(v2)--(v5)--(v4)--cycle;
+\draw[gray] (v1)--(v3) (v1)--(v4) (v1)--(v5);
+\draw[gray,densely dashed] (v2)--(v9)--(v4);
+\foreach \i/\j in {0/1,1/2}
+  \draw[very thick,blue!70!black,->,shorten >=1.8pt] (v\i)--(v\j);
+\foreach \i/\j in {0/3,3/4,4/5}
+  \draw[very thick,red!75!black,->,shorten >=1.8pt] (v\i)--(v\j);
+\draw[thick,dashed,->,shorten >=1.8pt] (v0)--(v9);
+\foreach \i/\where in {0/left,1/above,2/right,3/above,4/left,5/above,9/left}
+  \fill (v\i) circle[radius=1.55pt] node[\where] {$\i$};
+\end{tikzpicture}
+\caption{The bottom triangulation on $A'$. The paths $012$ and
+$0345$ correspond to the top edges $78$ and $68$. Dashed edges show
+the extension by site $9$, including the new path $09$ for edge $67$.}
+\label{fig:paths}
+\end{figure}
+
+\begin{lemma}\label{lem:tri}
+For either row of \eqref{eq:coords}, the twelve tetrahedra in
+Table~\ref{tab:vol} form a full triangulation. With $A'$ one can
+adjoin the bottom site $9=(-1,-2)$ and the three tetrahedra
+$0679,0279,0469$ to obtain a full triangulation on the enlarged set.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The tetrahedra and their normalized volumes (six times volume).}
+\label{tab:vol}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+ &0678&0178&1278&0368&3468&4568&0127&0346&0138&1348&1458&1258\\
+\midrule
+$A$  &1&5&4&3&1&2&20&5&5&5&1&4\\
+$A'$ &1&10&8&6&2&4&140&26&20&24&6&52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We give the finite determinant check in detail so the triangulations
+can be verified independently. For sites $a,b,c,d$ in three dimensions
+use $|\det(b-a,c-a,d-a)|$ for normalized volume. The rows of the
+table sum to $56$ and $299$. The three extra tetrahedra have volumes
+$3,32,6$, giving $340$ in the extension. Every listed volume is positive
+and all sites occur.
+
+For the hull volume, take each triple of noncollinear sites and form
+the plane through them. Keep the set of sites on the plane if the
+remaining sites are all on one side, removing duplicate sets. For each
+of the three configurations all retained sets omitting $0$ are triples.
+Coning these triangles to $0$ gives total normalized volumes
+$56,299,340$, respectively.
+
+We also check pairwise intersections. For two listed tetrahedra $S,T$,
+start with the symmetric difference $U=S\mathbin{\triangle} T$ of the
+index sets. Form all differences of two sites in $S\cup T$ and take
+cross products of pairs of these differences. For each resulting
+normal $n$ test the two orders $(P,Q)=(S,T),(T,S)$. Put
+\[
+ c=\max_{p\in P}\pair{n}{p},\qquad d=\min_{q\in Q}\pair{n}{q}.
+\]
+If $c<d$, the hulls are disjoint. If $c=d$, delete from $U$ all
+vertices $v$ with $\pair n v\ne c$. Indeed any point common to the
+two hulls must lie on the separating plane, so the coefficient of
+each deleted vertex in any convex representation in its tetrahedron
+is zero. A pair passes when a strict gap is found or $U$ becomes
+empty. In the latter case the intersection is exactly the convex
+hull of the shared sites.
+
+\begin{samepage}
+The following pseudocode reproduces the pair check.
+The loop uses both signs for each normal.
+\begin{verbatim}
+for S,T in unordered_pairs(tetrahedra):
+    U = symmetric_difference(S,T)
+    D = [p-q for p,q in unordered_pairs(union(S,T))]
+    for a,b in unordered_pairs(D):
+        for n in [cross(a,b), cross(b,a)]:
+            c = max(dot(n,p) for p in S)
+            d = min(dot(n,q) for q in T)
+            if c < d: U = empty_set
+            if c == d: U = {v in U : dot(n,v) == c}
+    assert U == empty_set
+\end{verbatim}
+\end{samepage}
+The checks pass for all $66$ pairs in each initial example and all
+$105$ pairs in the extension. The cells thus meet in
+common faces and have disjoint interiors. Since they lie in the hull
+and their volumes sum to its volume, their closed union covers it.
+\end{proof}
+
+\subsection{Three cells that cannot be retained together}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In Table~\ref{tab:vol}, the mixed cells are precisely the steps
+$0\to1\to2$ paired with $78$ and $0\to3\to4\to5$ paired with $68$.
+Their projections increase in $x$ and $y$ respectively. The remaining
+direction $(-1,-1)$ is already maximized at $0$. After adjoining $9$
+to $A'$, the new mixed step is $0\to9$ paired with $67$. All three
+paths now have positive lengths, and $0$ is interior because
+$6a_2+32a_4+140a_9=0$ with $a_2,a_4,a_9$ noncollinear.
+Directly taking the planar determinants of the triples in $A'\cup\{a_9\}$
+gives no zero, and the three projections still have distinct values
+on this enlarged set. Each directed graph is a union of paths disjoint
+except at their common start.
+
+Consider just the three targets
+\[
+             T_1=0178,\qquad T_2=0368,\qquad T_3=4568.
+\]
+Subtract an affine function so that $h_0=h_6=h_7=h_8=0$.
+This normalization is possible since $0678$ is affinely independent.
+Write $H=h_1$. The plane of $0178$ is $Hx/x_1$, so strictness at
+site $6$ gives $H>0$. Evaluating at sites $3$ and $5$ yields
+\[
+               h_3>\tfrac25 H,\qquad h_5>\tfrac85 H .
+\]
+The plane of $0368$ is $h_3 y/y_3$, forcing
+$h_4>\tfrac43 h_3>\tfrac8{15}H$. The plane of $4568$ is independent
+of $x$ because $6$ and $8$ have equal heights. On the bottom layer
+$y_1=(y_4+y_5)/2$, so strictness at site $1$ gives
+\begin{equation}\label{eq:contradiction}
+           H>\frac{h_4+h_5}{2}>\frac{16}{15}H .
+\end{equation}
+This contradiction uses only the three prescribed facets.
+
+To check minimality, keep the normalization and take $H=10$, $h_2=30$.
+The following heights work on both rows of~\eqref{eq:coords}.
+For the extension also take $h_9=30$. The last column is a common
+lower bound on the off-facet gaps of the two indicated tetrahedra,
+obtained by substitution in their planes.
+\[
+\begin{array}{c|rrr|c}
+ \text{targets} & h_3&h_4&h_5&\text{gap}\\ \hline
+ T_1,T_2&5&8&18&5/6\\
+ T_1,T_3&5&5/2&17&1/4\\
+ T_2,T_3&3&5&10&1/2
+\end{array}
+\]
+By Lemma~\ref{lem:completion} these strict exposures suffice for
+full regular realizations of each pair.
+\end{proof}
+
+\begin{corollary}\label{cor:extend}
+For any $a\ge6$ and $b\ge3$ there are integer supports of sizes
+$a,b$ and three mixed cells of a common full triangulation that are
+pairwise, but not jointly, realizable by full regular triangulations.
+\end{corollary}
+\begin{proof}
+Start with $A'$ and $\Delta$. To enlarge either layer, choose an
+integer site strictly outside its planar convex hull, avoiding all
+lines through two old sites of that layer and all lines through an
+old site parallel to a segment of the opposite layer. Such choices
+exist outside a finite union of lines. The new site is exterior to
+the three-dimensional hull. Keep the old triangulation and cone the
+strictly visible boundary triangles to the new site. These cones
+fill the added part of the hull and intersect along common faces.
+Indeed, a ray from the new point first meets the old hull on the visible
+boundary, with limiting rays covering the boundary of the added
+part. The coplanar base is retained. This is the placing construction
+for extending a triangulation~\cite{DLRS}.
+
+For each pair of targets choose the new height strictly above their
+two interpolants. Their strict inequalities persist and the completion
+lemma applies. Restricting any proposed joint lifting to the original
+sites would still give \eqref{eq:contradiction}. Iteration proves the
+claim.
+\end{proof}
+
+\section{Changing the paths}\label{sec:counts}
+
+\subsection{A different regular triangulation}
+On the first row of~\eqref{eq:coords}, the heights in site order
+\[
+                     (2,46,105,16,21,110,0,0,0)
+\]
+give seven regular mixed cells, whereas Table~\ref{tab:vol} contains
+only five. For a direct check, the strict lower tetrahedra are
+\[
+\begin{array}{rrrrrrr}
+0127&0137&0346&0368&0378&0678&1258\\
+1278&1348&1378&1456&1468&1568&3468 .
+\end{array}
+\]
+Their minimum off-facet slack is $1/5$ by the gap formula of
+Section~\ref{sec:lp}. Their normalized volumes sum to $56$ and
+they use all sites. This difference illustrates why
+incompatibility of particular cells is distinct from a gap between
+the maxima. Corollary~\ref{cor:extend} makes no assertion of strict
+inequality between the maxima at additional support sizes.
+
+For a triangle summand write $K=\alls(A,\Delta)$. The companion
+paper~\cite[Theorem~A]{DexterII} gives
+\[
+ R(A,\Delta)\ \ge\
+       \min\{K,\lceil 2K/3\rceil+1\}.
+\]
+The underlying distinction is that preserving the \emph{visits}
+on two paths allows additional sites between consecutive visits.
+Thus a retained visit need not retain either adjacent step. The
+inequalities in \eqref{eq:contradiction} arise precisely from requiring
+specific adjacencies. This numerical comparison concerns a different
+problem from Corollary~\ref{cor:retain}, which retains a fraction of
+the \emph{specified} cells for a class with a larger second support.
+
+\subsection{A single direction}
+For each triangle edge $e$ put
+$d_e=|\{\pair{n_e}{a}:a\in A\}|$.
+
+\begin{proposition}\label{prop:one}
+For every $A$ and $\Delta$ as above,
+\[
+  \max_e(d_e-1)\le R(A,\Delta)\le\alls(A,\Delta)
+          \le\sum_e(d_e-1).
+\]
+For each $e$ a regular lifting attains $d_e-1$ cells with that top edge.
+\end{proposition}
+
+\begin{proof}
+Choose one representative $a_i$ from each successive level
+$u_i=\pair{n_e}{a_i}$, with $u_0<\cdots<u_{d_e-1}$.
+Each segment $[a_{i-1},a_i]$ is empty. Give its endpoints the heights
+$(u_j-u_0)^2$ and put all top heights equal to zero. The affine chord
+$\ell_i$ of the quadratic at $u_{i-1},u_i$ has positive slope and
+lies strictly below the quadratic at all other selected levels.
+For any vertex $b$ of $e$ the plane
+\[
+ L_i(x,z)=\ell_i(\pair{n_e}{x})-z\ell_i(\pair{n_e}{b})
+\]
+agrees at the two top sites of $e$ and is strictly negative at the
+remaining corner. Give every unselected bottom site a height above
+all these planes. The completion lemma supplies a regular realization
+with the $d_e-1$ required cells.
+
+For the upper bound, consider an arbitrary full triangulation and
+all mixed tetrahedra with top edge $e$. Slice near the top layer at
+$z=1-\varepsilon$. In the slice the tetrahedron on $[u,v]$ and $e$
+gives $\varepsilon[u,v]+(1-\varepsilon)e$. Take the line perpendicular
+to $e$ through $(1-\varepsilon)$ times its midpoint. For sufficiently
+small $\varepsilon>0$, every tangential displacement from
+$\varepsilon[u,v]$ can be absorbed in the relative interior of the
+scaled edge. Thus on this line each open cell cuts out, up to a
+common translation and scaling, precisely the open interval between
+the two projected bottom endpoints. These intervals are disjoint
+and have endpoints among $d_e$ levels. There are at most
+$d_e-1$ of them. Sum over the three edges.
+\end{proof}
+
+\subsection{Feasible augmentation}
+There are at most $K=\binom{|A|}{2}\binom{|B|}{2}$ candidates.
+Starting with a feasible family, scan the remaining candidates and
+keep each if \eqref{eq:primal} remains feasible. Infeasibility persists
+on adding constraints, so a complete scan produces an inclusion-maximal
+family. For a triangle summand, starting with the largest
+single-direction construction above preserves its guarantee.
+A round of local search may delete one member at a time from a fixed
+incumbent, rescan, then keep the best result. For $s$ initial families
+this costs at most $s(1+K)K$ feasibility tests for the initial scans
+and one such round per family, in addition to checking the seeds.
+This is polynomial for polynomially many seeds and rational data.
+A failed insertion certifies only incompatibility with the retained cells.
+
+For the particular family of Theorem~\ref{thm:orient}, feasibility
+of a partial selection reduces to testing for cycles. In general
+the certificate in Proposition~\ref{prop:cert} can involve many cells,
+as Theorem~\ref{thm:helly} shows.
+
+\section{What a coherent lifting counts}\label{sec:interpretations}
+
+\subsection{Affine regions and uniquely demanded bundles}
+Fix heights inducing a full regular triangulation and let $m$ be
+its number of mixed cells. Define
+\[
+ f(x)=\max_{a\in A}(\pair{a}{x}-h(a,0))
+      +\max_{b\in B}(\pair{b}{x}-h(b,1)).
+\]
+For the connection between maxout regions and upper vertices of
+Minkowski sums see Mont\'ufar, Ren and Zhang~\cite[Proposition~2.7
+and Theorem~3.6]{MRZ}. Here we fix the supports and coherent lifting.
+
+\begin{proposition}\label{prop:regions}
+The number of maximal full-dimensional affine regions of $f$ is
+$|A|+|B|-1+m$.
+\end{proposition}
+\begin{proof}
+The two individual maxima partition the slope plane into $|A|$ and
+$|B|$ open dominance cells together with their boundaries, since
+every site is exposed. Their crease graphs are dual to the two planar
+triangulations. A simultaneous tie gives a lower face of the Cayley
+configuration by adjusting the coefficient of $z$ to match the two
+minima. A triangulation allows only two sites from each support at
+such a tie, with nonparallel differences. Thus all intersections are
+transverse, away from graph vertices, and correspond bijectively to
+the $m$ mixed cells.
+
+Take a disk large enough to include all finite vertices and crossings
+and meet every full-dimensional region. Include its boundary circle
+in each graph, subdividing at the ray endpoints. These graphs are
+connected because the dual graphs of the triangulations are connected.
+In the union, $E-V$ is the sum of its values for the two individual
+graphs plus $m$. The common circle contributes zero and each crossing
+adds two edges and one vertex. Euler's formula in the disk gives
+$1+E-V$ regions, hence the asserted count. Each interior boundary
+between adjacent regions changes one winning slope, so the regions
+are maximal for the output function.
+\end{proof}
+
+Implementing maxima by $\max(u,v)=v+\max(0,u-v)$ can introduce
+additional internal activation patterns. In a two-agent demand model
+with integral menus $A,B$, valuations $-h$ on their respective layers
+and prices $p=-x$, the same dominance cells give unique demands
+on open price regions~\cite{BK}. Two distinct winning pairs cannot
+have the same sum, since their affine functions would have the same slope
+and could not each be strictly largest somewhere. Thus
+Proposition~\ref{prop:regions} also counts distinct aggregate bundles
+uniquely demanded on open regions under these hypotheses.
+Lemma~\ref{lem:cycle} obstructs rationalization of specified ties for
+a triangular second menu.
+
+The full triangulation hypothesis matters. For
+$A=B=\{0,(1,0),(0,1)\}$ with zero valuations, the crease graphs
+coincide. Three aggregate bundles occur on open regions and six are
+demanded at zero price. Substituting zero transverse crossings in the
+generic formula would give five.
+
+\subsection{Slopes and algebraic branches}
+Take integral supports and rational heights, still inducing a full
+regular triangulation. Consider the Laurent polynomials
+\[
+ F_t(z)=\sum_{a\in A}c_a t^{h(a,0)}z^a,\qquad
+ G_t(z)=\sum_{b\in B}d_b t^{h(b,1)}z^b
+\]
+with nonzero complex coefficients. We use the standard polyhedral
+lifting and patchworking arguments of~\cite{HS,Sturmfels,RealRoots}.
+For a Puiseux solution with nonzero coordinates write
+$z_i=t^{-\mu_i}(w_i+o(1))$ with $w_i\ne0$. The slope $\mu$ is the
+negative of the usual valuation vector.
+
+\begin{proposition}\label{prop:roots}
+The distinct slopes of complex torus solution branches are exactly
+the $m$ mixed-cell slopes. At a cell with edge differences $u,v$ the
+number of branches at that slope is $|\det(u,v)|$. For real
+coefficients, real branches correspond to real solutions of the
+leading binomial system.
+\end{proposition}
+\begin{proof}
+Cancellation requires at least two minima of $h(a,0)-\pair{\mu}{a}$
+and of $h(b,1)-\pair{\mu}{b}$. As in Proposition~\ref{prop:regions},
+each minimum is attained twice and the differences are independent.
+The leading system is $w^u=\alpha,\ w^v=\beta$ for nonzero coefficient
+ratios. Integer changes of monomial coordinates and equations reduce
+the exponent matrix to Smith normal form, giving $|\det(u,v)|$ complex
+torus solutions. Each is simple by the logarithmic Jacobian.
+The two linear tie equations give rational $\mu$. After rescaling by
+$t^{-\mu}$, dividing out the minimum powers and clearing denominators
+in the parameter, the implicit function theorem gives one branch at
+each leading solution. Uniqueness gives the real assertion by complex
+conjugation.
+\end{proof}
+
+Bihan's bound for nondegenerate tropical intersections in the plane is
+$|A+B|-|A|-|B|+1$~\cite{Bihan}. Even one intersection can support
+multiple real branches. On $A=B=\{(0,0),(2,0),(0,2)\}$ take
+\[
+                -1+x^2+ty^2=0,\qquad -1+tx^2+y^2=0 .
+\]
+The only simultaneous leading tie is at $\mu=0$. The first tropical
+curve has vertex $(0,1/2)$ and the second $(1/2,0)$, with downward,
+leftward and upper-right diagonal rays. The four independent sign
+choices $x=\pm(1+t)^{-1/2},\ y=\pm(1+t)^{-1/2}$ give four real
+branches for $0<t<1$, all with that slope. Their Jacobian determinant
+is $4xy(1-t^2)\ne0$.
+
+One can also select signs for a given lifting. In each real orthant
+a mixed cell contributes one branch precisely when the two leading
+terms of each polynomial have opposite effective signs there. For
+independent uniform coefficient signs this event has probability
+$1/4$ in each orthant. Summing over four orthants gives expectation
+one per cell, so some sign choice gives at least $m$ simple real
+torus roots for all sufficiently small positive $t$. Conditional
+expectation finds signs in $O(Nm)$ elementary sign tests given the
+mixed cells, by evaluating the two choices at each site and enumerating
+the remaining signs of at most four endpoints per cell.
+
+For a separate positive-root guarantee, properly four-color each
+planar triangulation~\cite{FourColor}. In each layer choose uniformly
+one of the three partitions of four colors into two unordered pairs,
+giving the two pairs opposite signs. Each edge is bichromatic with
+probability $2/3$. Independent choices for the two layers give
+expectation $4m/9$ in the positive orthant, so one of the nine choices
+gives at least $\lceil4m/9\rceil$ simple positive roots. These statements
+hold for sufficiently small $t$. Certifying solutions at an assigned
+parameter requires a separate argument.
+
+\section*{Verification and contributions}
+
+The accompanying checks use integer or rational arithmetic for
+the configurations in Section~\ref{sec:obstruction} and for examples
+of the perturbed polygons in Section~\ref{sec:helly}. The Lean file
+checks the decrease of the polygon potential under the stated
+inequalities, the telescoping cycle contradiction and the Euler count
+given the graph data. The
+geometric constructions require the written proofs.
+
+\textit{AI contribution disclosure.} Cole Dexter directed the project.
+Gemini~4 Carbon, operating through Antigravity, developed the initial
+path approach, the computational experiments and the Lean calculations.
+GPT~6.2 Astra, operating through OpenAI Codex, contributed to the
+earlier planar triangulation program. During revision, GPT-6 through
+OpenAI Codex identified the obstruction on two
+paths, developed the oriented graph and perturbed polygon constructions,
+and assisted with the proofs, exact checks, exposition and references.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{BK}
+E.~Baldwin and P.~Klemperer,
+Understanding preferences: \textquotedblleft Demand types\textquotedblright,
+and the existence of equilibrium with indivisibilities,
+\emph{Econometrica} \textbf{87} (2019), 867--932.
+\href{https://doi.org/10.3982/ECTA13693}{doi:10.3982/ECTA13693}.
+
+\bibitem{Bihan}
+F.~Bihan, Irrational mixed decomposition and sharp fewnomial bounds
+for tropical polynomial systems,
+\emph{Discrete Comput. Geom.} \textbf{55} (2016), 907--933.
+\href{https://doi.org/10.1007/s00454-016-9780-8}{doi:10.1007/s00454-016-9780-8}.
+
+\bibitem{BMRSS}
+K.~J. B\"or\"oczky, M.~Matolcsi, I.~Z. Ruzsa, F.~Santos, and O.~Serra,
+Triangulations and a discrete Brunn--Minkowski inequality in the plane,
+\emph{Discrete Comput. Geom.} \textbf{64} (2020), 396--426.
+\href{https://doi.org/10.1007/s00454-019-00131-9}{doi:10.1007/s00454-019-00131-9}.
+
+\bibitem{DLRS}
+J.~A. De~Loera, J.~Rambau, and F.~Santos,
+\emph{Triangulations: Structures for Algorithms and Applications},
+Algorithms and Computation in Mathematics 25, Springer, Berlin, 2010.
+
+\bibitem{DexterII}
+C.~Dexter and Gemini~4~Carbon,
+The sharp regularity gap for planar mixed subdivisions with a triangular
+summand, \href{https://github.com/cole-dexter/research/blob/main/papers/regularity-gap-and-higher-products.md}{repository preprint}, December 2026.
+
+\bibitem{HRS}
+B.~Huber, J.~Rambau, and F.~Santos,
+The Cayley trick, lifting subdivisions and the Bohne--Dress theorem
+on zonotopal tilings, \emph{J. Eur. Math. Soc.} \textbf{2} (2000), 179--198.
+\href{https://doi.org/10.1007/s100970050003}{doi:10.1007/s100970050003}.
+
+\bibitem{HS}
+B.~Huber and B.~Sturmfels, A polyhedral method for solving sparse
+polynomial systems, \emph{Math. Comp.} \textbf{64} (1995), 1541--1555.
+\href{https://doi.org/10.1090/S0025-5718-1995-1297471-4}{doi:10.1090/S0025-5718-1995-1297471-4}.
+
+\bibitem{LY}
+C.~L. Lucchesi and D.~H. Younger,
+A minimax theorem for directed graphs,
+\emph{J. London Math. Soc.} (2) \textbf{17} (1978), 369--374.
+\href{https://doi.org/10.1112/jlms/s2-17.3.369}{doi:10.1112/jlms/s2-17.3.369}.
+
+\bibitem{MRZ}
+G.~Mont\'ufar, Y.~Ren, and L.~Zhang, Sharp bounds for the number of
+regions of maxout networks and vertices of Minkowski sums,
+\emph{SIAM J. Appl. Algebra Geom.} \textbf{6} (2022), 618--649.
+\href{https://doi.org/10.1137/21M1413699}{doi:10.1137/21M1413699}.
+
+\bibitem{Nachmias}
+A.~Nachmias, The circle packing theorem, in
+\emph{Planar Maps, Random Walks and Circle Packing},
+Springer, Cham, 2020, 33--46.
+\href{https://doi.org/10.1007/978-3-030-27968-4_3}{doi:10.1007/978-3-030-27968-4\_3}.
+
+\bibitem{FourColor}
+N.~Robertson, D.~P. Sanders, P.~Seymour, and R.~Thomas,
+The four-colour theorem, \emph{J. Combin. Theory Ser. B}
+\textbf{70} (1997), 2--44.
+
+\bibitem{Santos}
+F.~Santos, Non-connected toric Hilbert schemes,
+\emph{Math. Ann.} \textbf{332} (2005), 645--665.
+\href{https://arxiv.org/abs/math/0204044}{arXiv:math/0204044}.
+\href{https://doi.org/10.1007/s00208-005-0643-5}{doi:10.1007/s00208-005-0643-5}.
+
+\bibitem{Schrijver}
+A.~Schrijver, \emph{Theory of Linear and Integer Programming},
+Wiley, Chichester, 1986.
+
+\bibitem{Sturmfels}
+B.~Sturmfels, Viro's theorem for complete intersections,
+\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4) \textbf{21} (1994), 377--386.
+\href{https://www.numdam.org/item/ASNSP_1994_4_21_3_377_0/}{Numdam}.
+
+\bibitem{RealRoots}
+B.~Sturmfels, On the number of real roots of a sparse polynomial system,
+in \emph{Hamiltonian and Gradient Flows, Algorithms and Control},
+Fields Institute Communications 3, Amer. Math. Soc., 1995, 137--143.
+\href{https://doi.org/10.1090/fic/003/10}{doi:10.1090/fic/003/10}.
+
+\end{thebibliography}
+\end{document}

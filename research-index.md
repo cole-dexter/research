@@ -8,7 +8,7 @@ This index covers selected questions in mathematics, theoretical computer scienc
 
 | Browse by subject | Selected results |
 | --- | --- |
-| Geometry and combinatorics | [Planar triangulations](#completed-answers-to-named-questions) · [Square arrays](#square-arrays-and-the-recurrence-for-oeis-a146123) · [PackIt!](papers/packit-half-gap.md) |
+| Geometry and combinatorics | [Planar triangulations](#completed-answers-to-named-questions) · [Mixed subdivisions](#mixed-subdivisions-and-convex-geometry) · [Square arrays](#square-arrays-and-the-recurrence-for-oeis-a146123) · [PackIt!](papers/packit-half-gap.md) |
 | Trees and graphs | [Leaf attachment encodings](#ordered-leaf-attachment-encodings-of-phylogenetic-trees) · [Metric dimensions](#extremal-vertex-and-edge-metric-dimensions-of-leafless-graphs) · [Triangle-regular graphs](#minimum-orders-for-three-small-triangle-regular-parameter-pairs) |
 | Quantum information | [Qutrit pairs](#schmidt-number-three-for-bell-diagonal-qutrit-pairs) · [Rényi entropy](#sharp-rank-thresholds-for-rényi-entropy-subadditivity) · [Entanglement support](#support-of-four-maximally-entangled-six-level-systems) |
 | Algorithms and words | [Scenario scheduling](#the-sharp-approximation-factor-for-worst-case-scenario-scheduling) · [Breakout schedules](#optimal-breakout-schedules-with-adjacent-group-sizes) · [Edit distances](papers/three-run-hamming-levenshtein.md) |
@@ -21,6 +21,10 @@ For verification, start with the [technical notes](notes/README.md) or [publicat
 ### The planar triangulation inequality · Matolcsi and Ruzsa
 
 Cole Dexter and GPT 6.2 Astra give a written proof that the square root of the triangulation count is superadditive under Minkowski addition for arbitrary finite noncollinear planar sets. The proof compares successive occupied convex layers, then bounds the first terminal layer. Two exact integer implementations verify the finite comparisons, and Lean verifies ten scalar lemmas. [Original conjecture](https://arxiv.org/abs/1812.04117) · [Joint PDF](papers/planar-triangulation-inequality.pdf) · [arXiv-format PDF](papers/arxiv/planar-triangulation-inequality.pdf) · [Sources, prior work and replay instructions](papers/planar-triangulation-inequality.md) · [Technical archive](notes/planar-triangulation/README.md)
+
+### Mixed subdivisions and convex geometry
+
+The [series guide](papers/mixed-subdivisions.md) distinguishes the original triangle-count problem from the mixed-cell question. [Paper I](papers/mixed-subdivision-conjecture.md) gives a regular construction for the planar conjecture. [Paper II](papers/regularity-gap-and-higher-products.md) determines the sharp ratio with a triangular summand. [Paper III](papers/coherent-tropical-optimization.md) constructs arbitrarily large minimal obstructions to keeping prescribed cells. [Paper IV](papers/mixed-cell-obstructions.md) gives counterexamples in dimension three and every dimension at least five. Dimension four is open.
 
 ### Square arrays and the recurrence for OEIS A146123
 

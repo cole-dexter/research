@@ -1,0 +1,460 @@
+\newcommand{\DoNotLoadEpstopdf}{} % All figures use TikZ.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=1.05in,top=0.88in,bottom=0.95in,
+            includehead,headheight=14pt,headsep=18pt,footskip=24pt]{geometry}
+\linespread{1.07}
+\setlength{\jot}{5pt}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \setlength{\topskip}{16pt}%
+  \begin{center}\normalfont\Large\bfseries \@title\par\end{center}}
+\makeatother
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dist}{\operatorname{dist}}
+
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\nrm}[1]{\lVert#1\rVert}
+\title[Obstructions to mixed-cell inequalities]{Obstructions to discrete Brunn--Minkowski inequalities for mixed subdivisions}
+\author{Cole Dexter}
+\author{Gemini 4 Carbon}
+\author{GPT-6}
+\hypersetup{
+  pdftitle={Obstructions to discrete Brunn-Minkowski inequalities for mixed subdivisions},
+  pdfauthor={Cole Dexter, Gemini 4 Carbon and GPT-6},
+  pdfsubject={Discrete geometry and additive combinatorics}
+}
+\date{Repository preprint, December 11, 2026}
+\subjclass[2020]{52B55, 52C10, 05B45, 11B30}
+\keywords{mixed subdivision, triangulation, Cayley trick, Brunn--Minkowski inequality, projective incidence}
+
+\begin{document}
+\begin{abstract}
+For finite full-dimensional supports in dimension $d$, can one choose triangulations of both supports and a fine mixed subdivision whose binomially weighted number of cells is at least the $d$th power of the sum of the $d$th roots of the triangulation sizes?
+We give counterexamples for $d=3$ and every $d\ge5$. One support can be any fixed full-dimensional finite set. Even the best contribution of the mixed cells is of smaller order than the required contribution, allowing nonregular subdivisions. For even $d\ge6$ the construction joins a planar set of many sites but few projected directions to subdivided segments. We give matching bounds up to constants for this class against a simplex. In dimension four we prove the inequality for every planar--segment join against a simplex in generic relative position. We characterize asymptotic failure by a vanishing ratio for such joins in terms of six pencils of lines in the real projective plane. The general four-dimensional inequality remains open.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Which dimensions admit an obstruction?}
+Let $A,B\subset\RR^d$ be finite and affinely spanning. A full triangulation uses all sites. Write $T_A,T_B$ for the numbers of top simplices in full triangulations of their hulls. For a compatible fine mixed subdivision $M$ write $m_k$ for the number of maximal cells $\sigma+\rho$ with $\dim \sigma=k$, $\dim\rho=d-k$, where the simplices belong to the respective triangulations. The weighted count is
+\[
+ \nrm M=T_A+T_B+\wt(M),\qquad
+ \wt(M)=\sum_{k=1}^{d-1}\binom dk m_k.
+\]
+Here the two pure contributions are $m_d=T_A$ and $m_0=T_B$.
+B\"or\"oczky, Matolcsi, Ruzsa, Santos and Serra~\cite[eq.~(5)]{BMRSS}
+asked which triangulations admit a subdivision with
+\begin{equation}\label{eq:bm}
+ \nrm M\ \ge\ (T_A^{1/d}+T_B^{1/d})^d .
+\end{equation}
+We study the existence question, allowing both full triangulations to vary.
+The mixed contribution required in~\eqref{eq:bm} is
+\[
+ H_d(T_A,T_B)=(T_A^{1/d}+T_B^{1/d})^d-T_A-T_B.
+\]
+The continuous Brunn--Minkowski theorem gives a volume comparison. Even for lattice inputs that comparison alone cannot disprove~\eqref{eq:bm}. Each full lattice simplex has normalized volume at least one, so
+\[
+ d!\,\Vol(\conv(A+B))\ge
+ \big((d!\,\Vol(\conv A))^{1/d}+(d!\,\Vol(\conv B))^{1/d}\big)^d
+ \ge (T_A^{1/d}+T_B^{1/d})^d .
+\]
+We bound the number of possible cells by studying directions in small quotients.
+
+\begin{theorem}\label{thm:main}
+Suppose $d=3$ or $d\ge5$. For every fixed finite affinely spanning $B\subset\RR^d$ there are finite affinely spanning $A_j\subset\RR^d$ with all sites on the boundary and with a common size $T_j\to\infty$ for all full triangulations of each $A_j$, such that
+\[
+ \max_M \wt(M)=o(T_j^{1-1/d}).
+\]
+The maximum includes nonregular subdivisions. Consequently, for all sufficiently large $j$, every choice of full triangulations and compatible subdivision violates~\eqref{eq:bm}. There are examples with both supports integral.
+\end{theorem}
+
+Indeed $H_d(T_j,T_B)\ge dT_j^{1-1/d}$.
+The odd-dimensional counterexamples with a simplex partner originate in the companion work~\cite{Planar}. We give a short counting argument that works with any fixed partner. The even-dimensional construction requires a different factor. In dimension $d=2s+2$ we join a plane to $s$ lines. For a rational partner our planar factor has order $N^3$ sites but only $O(N^2)$ projected directions at each of finitely many centers. With $N$ intervals on each line the comparison is
+\[
+ T_j\asymp N^{s+3},\qquad
+ \max_M\wt(M)\asymp N^{s+2},\qquad
+ T_j^{1-1/d}\asymp N^{s+2+(s-1)/(2s+2)} .
+\]
+The last exponent gain is positive exactly for $s>1$.
+Thus the simple distinction between odd and even dimensions does not hold. In dimension four we obtain the following complementary result.
+
+\begin{theorem}\label{thm:generic}
+Let $A$ be the affine join of any noncollinear finite planar set and a subdivided segment in $\RR^4$. For simplex partners $B$ outside a finite union of proper algebraic sets, a regular subdivision satisfies~\eqref{eq:bm}.
+\end{theorem}
+
+For exceptional orientations we give a two-sided estimate and an incidence criterion in Section~\ref{sec:four}. Throughout, a simplex partner means the set of its vertices. All the results here are independent of the proposed planar resolution in~\cite{Planar}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Dimension & Construction & Mixed contribution versus target\\
+\midrule
+$2r-1$, $r\ge2$ & $r$ lines & $O(N^{r-1})$ versus $\Omega(N^{r-r/(2r-1)})$\\
+$2s+2$, $s\ge2$ & Plane and $s$ lines & $O(N^{s+2})$ versus $\Omega(N^{s+2+(s-1)/(2s+2)})$\\
+$4$ & Plane and one line & Equal exponents for the same construction\\
+\bottomrule
+\end{tabular}
+\caption{The scale of the obstruction for a fixed rational partner. Each line carries $N$ intervals. The estimates concern the contribution above the pure terms.}
+\end{table}
+
+\section{How many cells can share a face?}\label{sec:projection}
+
+We use the Cayley correspondence~\cite{Cayley,DLRS}. A triangulation of
+$(A\times\{0\})\cup(B\times\{1\})$ using all points induces both full triangulations. A top simplex is the join of simplices in the two layers, and slicing it gives their Minkowski sum up to the slice weights. Its two direction spaces are complementary. Each top simplex on either end belongs to one maximal Cayley simplex, giving the asserted pure counts. Conversely the same description applies to labeled fine mixed subdivisions with compatible faces. Regular subdivisions arise by projecting lower faces of a lifting. At slope $u$ the selected sites in either layer minimize $h(x)-u\cdot x$ within that layer. For two complementary simplices with strict inequalities at all other sites, their ties determine $u$ by an invertible linear system. Therefore a small perturbation preserves these cells, allowing generic lifts.
+
+\begin{lemma}\label{lem:quot}
+Fix a simplex $F$ of the $B$ triangulation of dimension $d-k$, with $1\le k<d$. Project parallel to $\lin(F-F)$ onto a $k$-space. The $k$-simplices $\sigma$ such that $\sigma+F$ occurs project to nondegenerate simplices with disjoint interiors.
+\begin{enumerate}
+\item At most two such simplices contain any $k$ given vertices.
+\item If $k\ge2$ and $k-1$ vertices are fixed, collapse the affine span of their projections to the origin of a plane. The number of simplices containing them is at most the number of distinct directed rays through the nonzero images of possible remaining sites.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Nondegeneracy follows by complementarity. An interior overlap yields $x,x'$ in the relative interiors of two distinct simplices with $x-x'\in\lin(F-F)$. For $y\in\relint F$ and $t$ sufficiently large,
+\[
+ x+ty=x'+t\big(y+(x-x')/t\big)
+\]
+lies in two cell interiors, impossible since the same Cayley triangulation slices to a subdivision for the weights $1/(1+t),t/(1+t)$.
+
+For the first assertion the projected fixed vertices span a facet. Two simplices with this facet on the same side would overlap near its relative interior. For the second, the two new vertices project further to independent vectors in the plane. The open cones they generate have disjoint interiors. Indeed lift a common interior direction to the $k$-space. A sufficiently small step along this lift from a relative interior point of the common face belongs to both simplex interiors. The two new barycentric coordinates become positive while the others stay positive. The open cones cut out disjoint arcs shorter than a semicircle. Assign each arc its initial ray in counterclockwise order. This is injective.
+\end{proof}
+
+\begin{remark}\label{rem:scale}
+For the counterexamples one can even avoid the simultaneous slicing property. Shrink $A$ by a common positive factor until its diameter is less than the smallest relative inradius among all positive-dimensional simplices on $B$. In the overlap argument take $t=1$ and a relative incenter of $F$. Thus the upper bounds apply also under the cellwise definition in~\cite{BMRSS}, using only disjoint interiors, the dimension rule and the stated pure counts. The shrinkage leaves all projections used for counting unchanged up to scale. With rational inputs it can be rational. One may also make the translates $A+b$ pairwise disjoint.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\begin{scope}[shift={(-3.2,0)}]
+\fill[teal!18] (-1.6,0)--(1.6,0)--(-.4,1.45)--cycle;
+\fill[blue!12] (-1.6,0)--(1.6,0)--(.6,-1.25)--cycle;
+\draw[thick] (-1.6,0)--(-.4,1.45)--(1.6,0)--(.6,-1.25)--cycle;
+\draw[very thick,teal!70!black] (-1.6,0)--(1.6,0);
+\node[below] at (0,-1.53) {\small A shared facet};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+\foreach \a/\b in {10/70,70/155,185/238,260/342}{
+\fill[teal!18] (0,0)--(\a:1.36) arc (\a:\b:1.36)--cycle;
+\draw[thick,teal!70!black,->] (0,0)--(\a:1.56);
+\draw[teal!70!black] (0,0)--(\b:1.56);}
+\fill (0,0) circle (2pt);
+\node[below] at (0,-1.53) {\small A shared codimension-two face};
+\end{scope}
+\end{tikzpicture}
+\caption{The two completion bounds after projection. In the plane each shaded sector uses its own initial ray, including when two sectors share a boundary.}
+\end{figure}
+
+\section{A two-sided estimate for joins}\label{sec:join}
+
+In an affine join we take the union of finite sets in independent affine positions. This means the dimension of the hull of the union is the sum of the dimensions plus one less than the number of factors. Each factor is a face. Every full triangulation is the join of its restrictions. In fact, to attain full dimension a simplex must take a top simplex from each factor. Conversely choose a top simplex of each restriction and a point in its relative interior. A convex combination with all weights positive determines these points and weights uniquely by affine independence of the factors. Any maximal simplex covering it must therefore use each chosen simplex.
+
+\subsection{Odd dimensions}
+
+Take $d=2r-1$ and let $A$ be the join of $r$ subdivided segments of $N$ intervals each. Every full triangulation has $T_A=N^r$. Fix a simplex $F$ on $B$ as in Lemma~\ref{lem:quot}. In a mixed cell with partner $F$ some segment is missing or contributes just one site. Otherwise the first simplex has dimension $d$. A segment offers $2N+2$ choices of faces including the empty face. Fix the deficient segment and the faces on the others. If a singleton is needed, at most two choices complete the simplex by Lemma~\ref{lem:quot}. Summing over the $r$ indices and finitely many possible $F$ gives
+\[
+ \wt(M)=O_{r,B}(N^{r-1}),\qquad
+ r(1-1/d)-(r-1)=\frac{r-1}{2r-1}>0
+\]
+for $r\ge2$. This proves the odd part of Theorem~\ref{thm:main}. The factors and the partner can be taken integral.
+
+\subsection{The planar factor}
+
+Now let $d=2s+2$, $s\ge1$. Join a noncollinear planar set $X$ of $n$ sites to $s$ subdivided segments $L_i$ with $m_i\ge1$ intervals. Let $b$ count the sites on the boundary of the planar hull. Write
+\[
+ \tau=2n-b-2,\qquad P=\prod_{i=1}^s m_i,\qquad T_A=\tau P.
+\]
+The formula for $\tau$ follows from Euler's formula and counts triangles in every full planar triangulation. Use coordinates $(x,y,z)\in\RR^2\times\RR^s\times\RR^s$ with $X$ in $\{(x,0,0)\}$ and $L_i$ in $\{(0,t e_i,e_i):t\in\RR\}$. Such coordinates always exist by an affine change applied to both inputs. Put
+\[
+ H=\aff\Big(\bigcup_i L_i\Big),\qquad
+ R(x,y,z)=(x_1,x_2,1-\textstyle\sum_i z_i).
+\]
+Thus $H=R^{-1}(0)$ has dimension $2s-1$. Write $R_0$ for the linear part.
+For each difference $v$ of two sites of $B$ with $\eta=R_0v\ne0$, map $X$ by $R$ and then quotient by $\RR\eta$. Let $D_v$ count the distinct directed rays from zero through the nonzero images in this plane. Opposite rays are counted separately. Set $D=\max_v D_v$. Such differences exist since $B$ spans, and $D\ge2$ since $R(X)$ spans $\RR^3$ linearly.
+
+\begin{theorem}[Join estimate]\label{thm:join}
+For these $A,B$ let $W_{\rm reg}$ and $W_{\rm all}$ denote the maxima of $\wt(M)$ over regular and over all compatible fine mixed subdivisions using all sites. With
+\[
+ \J=\tau\sum_{i=1}^s \frac{P}{m_i}+DP
+\]
+there exist positive constants $c_s$ and $C_{s,|B|}$ depending only on the indicated parameters such that
+\[
+ c_s\J\ \le\ W_{\rm reg}\ \le\ W_{\rm all}\ \le\ C_{s,|B|}\J .
+\]
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Fix $F$ as in Lemma~\ref{lem:quot}. The chosen planar triangulation has at most $7n$ faces including the empty face, by the planar edge bound. A line factor offers $2m_i+2\le4m_i$ choices. If factor $i$ is missing or supplies a singleton, fix all other choices. The singleton has at most two completions. Hence at most
+$21n\,4^{s-1}\sum_i P/m_i$ such cells occur for this $F$.
+
+Otherwise fix an elementary interval on every line. Together they span $H$. At most two planar sites can occur since the cell is mixed. With no planar site there is at most one completion and with one there are at most two by the first part of Lemma~\ref{lem:quot}. With two, the simplex has dimension $2s+1=d-1$, so $F$ is an edge of direction $v$. If $R_0v=0$, the edge is parallel to $H$ and transversality fails. Otherwise projecting along this edge and then collapsing the common face is precisely the quotient used in defining $D_v$, up to a linear isomorphism. Both maps send $H$ to zero and their common linear kernel is $\lin(H-H)+\RR v$. The second part of Lemma~\ref{lem:quot} gives at most $D$ completions.
+This accounts for at most $(3+D)P$ cells. Now $n\le\tau+2\le3\tau$, there are at most $2^{|B|}$ choices of $F$, and every weight is at most $2^d$.
+\end{proof}
+
+\begin{lemma}[Refining an exposed product]\label{lem:refine}
+Start with $A$ flat. At a slope $u$ suppose the minimizing face of $A$ is $G$ and the minimizing sites of $B$ form a simplex $F$ with complementary direction space. Giving $A$ a sufficiently small multiple of heights inducing a full regular triangulation produces one cell with partner $F$ for each top simplex of the restriction to $G$. The assertion holds simultaneously for any finite list of such products.
+\end{lemma}
+\begin{proof}
+Take a slope exposing the chosen simplex within $G$. Extend its restriction on $\lin(G-G)$ by zero on $\lin(F-F)$. Add the scaled extension to $u$. It selects the simplex while retaining the ties on $F$ and the strict inequalities off both faces. Finiteness allows one sufficiently small scale. Generic perturbation preserves the resulting complementary simplices.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:join}]
+For each $i$ choose a facet $G$ obtained by replacing $L_i$ by an endpoint. It has $\tau P/m_i$ top simplices. Take a generic full regular lifting of $B$, for instance a small generic perturbation of squared norms. Add a linear function so the lowest site does not maximize the outward normal $u$ of $G$. A large positive multiple of $u$ as linear functional suffices. Along the slope ray $\lambda u$, the initial minimizer must change at some positive $\lambda$. Genericity makes the first tie an edge transverse to $G$. With $A$ initially flat Lemma~\ref{lem:refine} gives $m_{d-1}\ge\tau P/m_i$.
+
+We next show $m_{d-1}\ge(D-1)P$ in a possibly different regular subdivision. Choose $v$ attaining $D$ and take consecutive sites $b_1,b_2$ of $B$ on a line of this direction. Give them equal lowest heights, strictly below the other sites, inducing a full regular triangulation on $B$. To see existence, start with squared distance to $[b_1,b_2]$, add a small multiple of squared distance to its midpoint, and perturb generically subject to the tie. Strict convexity exposes every site. Such perturbations can be generic since an affine dependence cannot have support only on this pair.
+
+Write $y_x$ for the planar quotient image of $x\in X$. Give all line sites height zero. On $X$ use
+\[
+ h(x)=\nrm{y_x}_2+\delta(1+\nrm{x-c}_2^2),
+ \qquad 0<\delta\ll1 ,
+\]
+where $c$ is generic in its plane. Each site is exposed there by strict convexity. Order the nonzero rays cyclically. At least $D-1$ successive gaps are smaller than $\pi$ since the images span the plane. For each such gap the linear form taking value one at its two bounding unit vectors is strictly below one at every other represented unit vector. Indeed all of them lie outside the open short arc cut off by this chord. For $\delta>0$ each ray has a unique representative minimizing $h(x)/\nrm{y_x}_2$. Indeed each forbidden equality is a proper polynomial condition on $c$. Adjust the two values of the linear form to these minima. For small $\delta$ all other rays remain strictly above the form, and zero images have positive height. A sufficiently small generic perturbation on $X$ retains these properties while inducing a full triangulation.
+
+Pull the adjusted form back to an affine function on $\RR^d$. It vanishes on $H$ and its slope annihilates $v$. Thus the two representatives and all line sites are tied. Scale the heights on $X$ and all witness functions together sufficiently far down so that $b_1,b_2$ still tie strictly below all other sites of $B$ at these slopes.
+
+Finally give each line a still smaller strictly convex lift. For any choice of one interval per line the corresponding affine interpolants extend uniquely to $H$ by the join property. Extend this affine function to vanish on the two selected planar representatives and with slope annihilating $v$. This is possible since the two quotient images are independent. Adding the extension to the previous witness singles out these intervals, preserves the tie on $B$ and all other strict inequalities. Finitely many witnesses and a final generic perturbation give the claimed $(D-1)P$ cells. All sites are used because every factor has a full triangulation. The maximum dominates each of the $s+1$ bounds separately and $D-1\ge D/2$. This proves the lower bound.
+\end{proof}
+
+\section{Counterexamples in every even dimension from six on}\label{sec:counter}
+
+\subsection{Rational partners}
+
+Let $s\ge2$ and take $m_i=N$ for every $i$. For integers $N\ge2$ choose the planar factor
+\[
+ X_N=\{(a/c,b/c):1\le a,b\le N,\ N\le c<2N,\ \gcd(a,b)=1\},
+\]
+with integer indices. The ratio $a/b$ identifies the coprime pair, hence different triples give distinct sites. Fewer than $3N^2/4$ pairs fail coprimality, by the union bound and
+$\sum_{j=2}^\infty j^{-2}<1/4+\int_2^\infty t^{-2}\,dt$.
+Thus $N^3/4\le n\le N^3$. The sites at $c=N$ from $(1,1),(2,1),(1,2)$ are noncollinear. Use equal subdivisions $t=j/N$ for $0\le j\le N$ on each line. All sites of the join lie on its boundary.
+
+For each contributing partner direction let $\eta$ be a primitive integral representative of the direction of $R_0v$. Choose $h$ with $\eta_h\ne0$. Two quotient coordinates of the image of $p=(a,b,c)$ are
+\begin{equation}\label{eq:minor}
+ (\eta_h p_j-\eta_j p_h)_{j\ne h}.
+\end{equation}
+They determine the ray since $R(x,0,0)=p/c$ and $c>0$. These integers have absolute value at most $4\nrm{\eta}_\infty N$. Thus $D=O_B(N^2)$, uniformly over the finitely many partner directions. Theorem~\ref{thm:join} now gives
+\[
+ T_A\asymp N^{s+3},\qquad
+ W_{\rm all}\asymp W_{\rm reg}\asymp N^{s+2}.
+\]
+In contrast,
+\begin{equation}\label{eq:gain}
+ (s+3)\left(1-\frac{1}{2s+2}\right)-(s+2)
+ =\frac{s-1}{2s+2}>0 .
+\end{equation}
+This proves the even-dimensional assertion of Theorem~\ref{thm:main} for rational $B$. A common dilation clears denominators. In fact the same $A_N$ works eventually for each fixed rational partner, with a threshold depending on that partner.
+
+\begin{corollary}[An explicit threshold]\label{cor:threshold}
+For the standard simplex take $N\ge3$ with
+\[
+ N^{s-1}>(8C_s)^{2s+2},\qquad C_s=2^{2d+1}(21s\,3^{s-1}+84).
+\]
+Every compatible subdivision of the preceding example violates~\eqref{eq:bm}.
+\end{corollary}
+\begin{proof}
+For this simplex $\nrm{\eta}_\infty\le1$, so $D\le81N^2$.
+A missing line or deletion of a singleton leaves at most $3N$ choices on every other line since $2N+2\le3N$. The upper-bound proof gives $W_{\rm all}\le C_s N^{s+2}$, using $n\le N^3$. Since $\tau\ge n-2\ge N^3/8$, the target mixed term is at least $(d/8)N^{s+2+(s-1)/(2s+2)}$, which suffices.
+\end{proof}
+
+\subsection{Projective points with few directions at prescribed real centers}
+
+To treat arbitrary real partners we replace the integers by a coefficient box adapted to the finitely many projections. We first need many distinct projective points. The neighboring-slope argument of Solymosi~\cite{Sol} gives the following third-moment estimate.
+
+\begin{lemma}\label{lem:slopes}
+Let $U\subset(0,\infty)$ have $L$ elements and $|U+U|=KL$. Then
+\[
+ \card{\{(a/c,b/c):a,b,c\in U\}}\ \ge\ \frac{L^3}{32K^2}.
+\]
+\end{lemma}
+\begin{proof}
+For a positive slope $t$ let $r(t)=|\{a\in U:ta\in U\}|$.
+For dyadic $q\le L$ list the slopes with $q\le r(t)<2q$ in increasing order. Each consecutive pair yields at least $q^2$ distinct sums of two points of $U\times U$, one on each ray. Independence of the two rays gives uniqueness within each pair. Positivity places the resulting slopes strictly between the two original slopes, hence the sums from different consecutive pairs are disjoint. There are at most $1+|U+U|^2/q^2\le2|U+U|^2/q^2$ slopes on the list. Therefore
+\[
+ \sum_{t:r(t)>0} r(t)^3
+ \le 16|U+U|^2\sum_{q=1,2,4,\ldots\le L} q
+ \le32K^2 L^3 .
+\]
+Two triples have the same projective image precisely when one is a positive multiple of the other. The left side counts the ordered pairs of such triples. Cauchy--Schwarz on the fiber sizes proves the result.
+\end{proof}
+
+\begin{proposition}\label{prop:real}
+For any finite list of nonzero vectors $\eta$ in $\RR^3$ and any $\varepsilon>0$, there are arbitrarily large $L$ and sets $X$ of $\asymp L^3$ points in the affine chart $p_3=1$ whose projections modulo each $\RR\eta$ determine $O(L^{2+\varepsilon})$ directed rays. The constants may depend on the list and $\varepsilon$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal C$ contain the coordinates of the given vectors. Write $V_j$ for the rational span of monomials of total degree at most $j$ in these numbers, including $1$. Its dimension $k_j$ is at most $\binom{j+|\mathcal C|}{|\mathcal C|}$. Hence for some $j$,
+$k'=k_{j+1}\le(1+\varepsilon/2)k_j$, since otherwise growth would be exponential. Fix such a $j$. Choose a basis $\beta_1,\ldots,\beta_k$ of $V_j$ over $\QQ$, with $k=k_j$, changing signs so that all basis elements are positive. Put
+\[
+ U=\Big\{\sum_{i=1}^k n_i\beta_i : n_i\in\{N+1,\ldots,2N\}\Big\},
+ \qquad L=N^k.
+\]
+Then $|U|=L$ and $|U+U|\le2^k L$. By Lemma~\ref{lem:slopes}, the set $X$ of images $(a/c,b/c,1)$ for $a,b,c\in U$ has order $L^3$. Fixing $c$ already gives a planar grid, so $X$ spans the chart for $N\ge2$.
+
+In a fixed rational basis of $V_{j+1}$, all products $\gamma\beta_i$ for $\gamma\in\mathcal C$ have rational coordinates with a common denominator. Each coordinate of any element of $\gamma U-\gamma' U$ has magnitude $O(N)$ in units of the reciprocal of that denominator. Consequently each of the two entries in~\eqref{eq:minor} takes $O(N^{k'})$ values. The resulting $O(N^{2k'})=O(L^{2+\varepsilon})$ possible vectors suffice.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Use Proposition~\ref{prop:real} for all nonzero $R_0v$ arising from differences in $B$. Choose $0<\varepsilon<(s-1)/(2s+2)$ and $m_i=L$. Then $T_A\asymp L^{s+3}$, whereas Theorem~\ref{thm:join} gives $W_{\rm all}=O(L^{s+2+\varepsilon})$. Apply~\eqref{eq:gain}. This also works for any prescribed finite list of partners, by taking the union of the direction lists.
+\end{proof}
+
+\section{Dimension four and six pencils of lines}\label{sec:four}
+
+Put $s=1$ and $m=m_1$. Let $B$ be a simplex. Theorem~\ref{thm:join} yields
+\begin{equation}\label{eq:four}
+ W_{\rm reg}\asymp W_{\rm all}\asymp n+mD,\qquad T_A=\tau m\asymp nm .
+\end{equation}
+The comparison constants are absolute. We first characterize the possibility of making the mixed contribution a vanishing fraction of the required one.
+
+In $\pp^2(\RR)$ fix the six centers
+\[
+ \mathcal C_*=\{[e_1],[e_2],[e_3],[e_1-e_2],[e_1-e_3],[e_2-e_3]\}.
+\]
+For a finite set $Z$ write $p(Z)$ for the largest, over these six centers, of the number of distinct lines joining the center to a different point of $Z$. Lines through a common center form a pencil.
+
+\begin{theorem}[Six-pencil criterion]\label{thm:six}
+The following are equivalent.
+\begin{enumerate}
+\item There is a sequence of planar--segment joins and simplex partners in $\RR^4$ with $T_A\to\infty$ and $W_{\rm all}/H_4(T_A,1)\to0$.
+\item There are finite sets $Z\subset\pp^2(\RR)$ with $|Z|/p(Z)^{3/2}$ arbitrarily large.
+\end{enumerate}
+The equivalence also holds with $W_{\rm reg}$ in place of $W_{\rm all}$.
+\end{theorem}
+\begin{proof}
+Project $B$ by $R_0$. Choose four affinely independent images, possible since the image spans $\RR^3$ affinely. Their six difference directions are projectively equivalent to $\mathcal C_*$, taking the three differences from the first point as basis. View $R(X)$ in this same projective chart, and denote the transformed set by $Z$. Each line counted at a center corresponds to at least one of the directed rays in the associated quotient. Therefore $p(Z)\le D$. By~\eqref{eq:four} and $H_4(T_A,1)\asymp(nm)^{3/4}$, the product
+\[
+ \frac{n}{(nm)^{3/4}}
+ \left(\frac{mD}{(nm)^{3/4}}\right)^3
+ =\frac{D^3}{n^2}
+\]
+tends to zero under the first condition.
+
+Conversely, choose a projective change of coordinates taking $Z$ into the chart $p_3=1$, transforming the centers by the same map. For large ratios $Z$ cannot be collinear, since a center outside such a line sees all points separately. Use the resulting affine sites as $X$. Choose a basis $w_1,w_2,w_3$ representing the transformed coordinate vectors by applying one common linear representative of the change. Lift $0,w_1,w_2,w_3$ through $R_0$ and add another lift of zero differing along the kernel. These five points form a simplex and give exactly the six required centers after ignoring a zero difference in the image. Now $D\le2p(Z)$, as each projective line accounts for at most two directed rays. Set $m=\lceil n/p(Z)\rceil$. By~\eqref{eq:four} the ratio is $O(p(Z)^{3/4}/n^{1/2})$, which can be arbitrarily small.
+\end{proof}
+
+The criterion concerns a vanishing ratio. It does not rule out a strict failure by a bounded factor. The rational examples in Section~\ref{sec:counter} have $|Z|\asymp N^3$ and $p(Z)=O(N^2)$. The logarithmic improvement for a particular arrangement of four pencils in Roche-Newton and Warren~\cite[Theorem~2]{RNW} does not supply a simultaneous covering for these six centers.
+
+\begin{corollary}\label{cor:range}
+For arbitrary simplex orientations the inequality holds for all sufficiently large $\tau$ if $m\le3\tau^{1/3}$ or $m\ge C\tau^{9/11}$ for a sufficiently large absolute constant $C$.
+\end{corollary}
+\begin{proof}
+For the second range apply the four-pencil incidence bound of~\cite[Theorem~1]{RNW} to four noncollinear centers among the six. Omitting the centers themselves loses at most four sites. Each pencil uses at most $D$ lines and can be padded to $D$ if necessary. Thus $n=O(D^{11/6})$ and $D\gg\tau^{6/11}$. The radial construction in Theorem~\ref{thm:join} gives $m_3\ge(D-1)m$. Its ratio to $(\tau m)^{3/4}$ is at least a positive constant times $m^{1/4}\tau^{-9/44}$, which suffices on increasing $C$.
+
+For the first range start with $A$ flat. Choose $v$ in the relative interior of the normal cone of $\conv X$. Use heights $v\cdot b'$ on $B$ with a small generic perturbation. In the two-dimensional normal space project $B$ orthogonally, retaining these heights. Any lower triangle in the projection has slope near $v$, by solving a fixed nonsingular system for each possible triangle. It gives a transverse product with $\conv X$. Repeated projections are separated by the perturbation. The site of least height cannot maximize both normals of the two facets through $\conv X$, since $v$ is a positive combination of them and its value is nonconstant on $B$. The first change on one of those facet rays therefore gives a second product as in Theorem~\ref{thm:join}. Lemma~\ref{lem:refine} gives $m_2,m_3\ge\tau$ together. Now $H_4(\tau m,1)\le (4\cdot3^{3/4}+o(1))\tau<10\tau$.
+\end{proof}
+
+\section{A simultaneous lift in dimension four}\label{sec:generic}
+
+We prove Theorem~\ref{thm:generic} without asymptotic estimates. Write $S=L_1$. Choose a facet $G$ obtained by joining $\conv X$ to one endpoint of $S$. Write $u$ for its outward normal and put $V=\lin(X-X)^\perp$. The following sufficient hypotheses on the five simplex vertices hold in generic relative position.
+\begin{enumerate}
+\item There is a labeling with $u\cdot b_1<\cdots<u\cdot b_5$.
+\item The orthogonal projections of $b_2,b_3,b_4$ to $V$ are affinely independent.
+\item For $v=b_2-b_1$, $R_0v\ne0$ and $D_v=n$.
+\end{enumerate}
+Indeed take the first two conditions over all possible orderings, excluding equal normal values and collinearity of any projected triple. For the third, it suffices to exclude the conditions that $R_0v$ belong to the span of $R(x),R(x')$ for any distinct planar sites and any choice of the two simplex vertices. These spans are proper planes since the last coordinate is one. All exclusions are proper algebraic conditions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:generic}]
+Start with $A$ flat. Choose $w\in V$ in the relative interior of the normal cone of $\conv X$, sufficiently close to $u$ to preserve the strict ordering. Assign heights
+\[
+ h_B(b_1)=h_B(b_2)=0,\quad
+ h_B(b_j)=w\cdot(b_j-b_2)\quad(j=3,4),\quad
+ h_B(b_5)>w\cdot(b_5-b_2).
+\]
+At slope $w$, precisely $b_2,b_3,b_4$ minimize, giving a transverse triangle against $X$. At slope $\lambda u$ for small positive $\lambda$, $b_2$ uniquely minimizes, while for large $\lambda$ the minimizer is $b_5$. Arrange an ordinary two-site tie at the first change. Indeed the second hypothesis makes the map from $w\in V$ to the two heights at $b_3,b_4$ invertible, so these heights and the last can vary in an open set avoiding triple ties on the positive ray. The first two sites cannot tie there. This gives a transverse edge against $G$.
+
+Now perform the radial construction of Theorem~\ref{thm:join} for the pair $b_1,b_2$, which tie strictly below the other sites at slope zero. The heights of $A$ may be scaled together arbitrarily far down after the interval refinements, preserving the radial witnesses scaled with them. Lemma~\ref{lem:refine} therefore retains the two preceding products in refined form. The tetrahedra on $G$ use just one endpoint of $S$, whereas the radial ones use intervals. Hence in a single subdivision
+\[
+ m_3\ge(n-1)m+\tau,\qquad m_2\ge\tau,\qquad m_1\ge1.
+\]
+For the last bound, slice at variable positive weights. In $\Vol(\conv A+t\conv B)$ each cell of type $(k,4-k)$ contributes a positive constant times $t^{4-k}$. The coefficient of $t^3$ is positive by positivity of mixed volumes for full-dimensional bodies~\cite{Schneider}.
+
+Set $T=\tau m$ and $z=T^{1/4}\ge1$. Since $b\ge3$, $4(n-1)m\ge2T+6m$. Using $6m+10\tau\ge2\sqrt{60T}$ gives
+\[
+\begin{aligned}
+ \wt(M)-H_4(T,1)
+ &\ge 2T+6m+10\tau+4-4z^3-6z^2-4z\\
+ &\ge 2z^2(z-1)^2+(2\sqrt{60}-8)z^2-4z+4>0 .
+\end{aligned}
+\]
+This proves the result for every size.
+\end{proof}
+
+\section{What remains in dimension four}
+Theorem~\ref{thm:main} rules out a general positive answer in even dimensions. The unresolved dimension above the plane is four. Continuity of volume cannot extend Theorem~\ref{thm:generic} to all partners. At an exceptional direction projected rays can merge, and the corresponding pairs of simplices lose transversality. Theorem~\ref{thm:six} isolates the incidence question for one family. Even a uniform $O(p^{3/2})$ upper bound for six pencils in that arrangement would leave open a strict violation by a constant factor, as well as configurations outside the join family.
+
+\section*{Verification and contributions}
+The proof above is independent of numerical experiments. The accompanying exact checks enumerate small rational and quadratic-field boxes, verify explicit large parameter inequalities by integer arithmetic and enumerate sample lower hulls. The Lean calculations verify selected numerical implications, conditional on their counting hypotheses. The arguments about cells, projections and realizability are written proofs.
+
+\textit{AI contribution disclosure.} Cole Dexter selected the question and directed the project. Gemini~4 Carbon developed the initial examples and research plan through Antigravity. GPT~6.2 Astra contributed to the earlier planar work through OpenAI Codex. GPT-6 and collaborating Codex agents developed the projection arguments, the even-dimensional counterexamples, the extension to real partners and the simultaneous lift. They also prepared the manuscript and verification files.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BMRSS}
+K.~J. B\"or\"oczky, M.~Matolcsi, I.~Z. Ruzsa, F.~Santos and O.~Serra,
+Triangulations and a discrete Brunn--Minkowski inequality in the plane,
+\emph{Discrete Comput. Geom.} \textbf{64} (2020), 396--426.
+\href{https://arxiv.org/abs/1812.04117}{arXiv:1812.04117}.
+
+\bibitem{DLRS}
+J.~A. De~Loera, J.~Rambau and F.~Santos,
+\emph{Triangulations: Structures for Algorithms and Applications},
+Algorithms and Computation in Mathematics 25, Springer, 2010.
+
+\bibitem{Planar}
+C.~Dexter and Gemini~4~Carbon,
+Regular mixed subdivisions and the planar discrete Brunn--Minkowski inequality,
+\href{https://github.com/cole-dexter/research/blob/main/papers/mixed-subdivision-conjecture.md}{repository preprint}, December 2026.
+
+\bibitem{Cayley}
+B.~Huber, J.~Rambau and F.~Santos,
+The Cayley trick, lifting subdivisions and the Bohne--Dress theorem on zonotopal tilings,
+\emph{J. Eur. Math. Soc.} \textbf{2} (2000), 179--198.
+
+\bibitem{RNW}
+O.~Roche-Newton and A.~Warren,
+Improved bounds for pencils of lines,
+\href{https://arxiv.org/abs/1805.09188v1}{arXiv:1805.09188v1}, 2018.
+
+\bibitem{Schneider}
+R.~Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Encyclopedia of Mathematics and its Applications 151,
+Cambridge University Press, 2014.
+
+\bibitem{Sol}
+J.~Solymosi,
+Bounding multiplicative energy by the sumset,
+\emph{Adv. Math.} \textbf{222} (2009), 402--408.
+\href{https://arxiv.org/abs/0806.1040}{arXiv:0806.1040}.
+\end{thebibliography}
+\end{document}

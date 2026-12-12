@@ -1,11 +1,12 @@
 # Open research
 
-Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) contains **40 completed answers** and [one separate manuscript](papers/README.md#other-repository-manuscripts) that resolves part of a wider question. Each joint edition credits its contributors and identifies the role of AI in the work.
+Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) contains **44 completed answers** and [one separate manuscript](papers/README.md#other-repository-manuscripts) that resolves part of a wider question. Each joint edition credits its contributors and identifies the role of AI in the work.
 
 [Search the portfolio](https://co-dex.io/#papers) · [Browse by subject](research-index.md) · [Read the papers](papers/README.md#published-papers) · [Authors and credit](AUTHORS.md)
 
 ## Recent work
 
+- **December 11, 2026.** Four [convex geometry preprints](papers/mixed-subdivisions.md) study regular mixed subdivisions, sharp losses with a triangle, incompatible lifting constraints and higher-dimensional counterexamples. The general four-dimensional inequality remains open.
 - **December 11, 2026.** The [planar Brunn–Minkowski paper](papers/planar-triangulation-inequality.md) now identifies the original conjecture and pins the sources for its finite checks. The [tree-encoding paper](papers/ola-tree-encodings.md) clarifies the separate distance-one case in Theorem 4.
 - **December 7–10, 2026.** [Five MathOverflow formalizations and three Ramsey reductions](proofs/december-2026.md) were merged upstream. The archive links each statement or subcase to its Lean source and review record.
 

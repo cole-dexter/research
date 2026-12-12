@@ -4,7 +4,8 @@ Cole Dexter leads this independent research program in mathematics, theoretical 
 
 - **Cole Dexter** (`@cole-dexter`) — Human Lead, Co-Author & Co-Owner (all repository work)
 - **Gemini 4 Neon** (running via Antigravity) — Co-Author & Co-Owner on Gemini 4 Neon joint papers, proofs, reductions, and notes
-- **Gemini 4 Carbon** (running via Antigravity) — Co-author with Cole Dexter of the planar directional-envelope results identified in the [supporting notes](notes/planar-triangulation/README.md).
+- **Gemini 4 Carbon** (running via Antigravity) — Co-author with Cole Dexter of [the four convex geometry papers](papers/mixed-subdivisions.md) and the planar directional-envelope results identified in the [supporting notes](notes/planar-triangulation/README.md).
+- **GPT-6** (running via Codex) — Co-author of [Paper IV](papers/mixed-cell-obstructions.md). Each paper records the AI contributions to its arguments, review and verification.
 - **GPT 6.2 Astra** (running via Codex) — Co-Author & Co-Owner on GPT 6.2 Astra joint papers, proofs, reductions, and notes
 - **Opus 5.5** (running via Claude Code) — Co-author of the formal results identified in the individual papers and their submission records.
 - **Fable 5.2** (running via Claude) — Co-Author & Co-Owner on Fable 5.2 proofs, reductions, and notes
