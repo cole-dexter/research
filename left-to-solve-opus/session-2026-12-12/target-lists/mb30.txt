@@ -1,0 +1,62 @@
+mse-380643 | Is "P vs NP" problem solved?
+oeis-a230059 | A230059: Conjectural number of irreducible zeta values of weight 2*n+1 and depth three.
+mo-321267 | Open Problems in Random Graphs
+arxiv-1804.00336 | Schwartz space of parabolic basic affine space and asymptotic Hecke algebras
+arxiv-1904.00359 | Volterra type integration operators from Bergman spaces to Hardy spaces
+arxiv-2007.13365 | Cohomological Hall algebras and perverse coherent sheaves on toric Calabi-Yau 3-folds
+arxiv-2106.11340 | Heights on stacks and a generalized Batyrev-Manin-Malle conjecture
+arxiv-2208.08325 | Algebraic Cycles and values of Green's functions
+arxiv-2310.17564 | Knots bounding non-isotopic ribbon disks
+arxiv-2408.04513 | Extensions of divergence-free fields in $\mathrm{L}^{1}$-based function spaces
+arxiv-2509.13491 | Notes on symplectic action on $(2,1)$-cycles on $K3$ surfaces
+arxiv-2607.20886 | Maximal topological complexity of monotone symplectic 4-manifolds
+mo-342020 | Monotonicity Theorem of inverse Kazhdan Lusztig polynomials
+mo-252128 | Variance and expectation of timed-change squared Bessel process
+mo-478543 | (Sub)Optimality of random transport
+mo-283119 | Elliptic operator becomes Fredholm
+mo-370516 | Is Sydler's theorem concerning Dehn invariants constructive?
+mo-71603 | Perturbative solution to an Eigenvalue Problem with a continuous spectrum
+mo-403010 | Relative Kolmogorov complexity
+mo-248759 | What is the value of the fourth cohomology class of $\mathrm{Co}_0$ induced by the 24-dimensional representation?
+mo-98144 | What happens when infinite values of $\zeta_{H}(s,z)$ approach $\zeta(s)$ ?
+mo-390895 | Generalized Fokker-Planck equation
+mo-246798 | Is there a version of the Return Times Theorem for Dunford-Schwartz operators?
+mo-484256 | Could this closed-form expression for the integral of the Riemann $\xi$-function along the critical line provide new insights?
+mo-265239 | A question on groupoids and measurable fields of Hilbert spaces
+mo-102353 | Finite subgroups (lattices) in the large N limit of SU(N)
+mo-320588 | On the convergence of MIller's Algorithm for special function evaluation (hypergeometric 1F1)
+mo-514650 | Positivity of $\beta$-double Grothendieck polynomials in terms of double Schubert polynomials
+mo-464376 | Adding partitions of one but not the other kind
+mo-409981 | On ways to measure the difference between two planar convex regions
+mo-346489 | Graphs with the same Laplacian eigenvalues
+mo-261189 | Length *vs* table of characters
+mo-177494 | Existence of a family of elliptic curves with large torsion subgroup
+mo-77855 | Axiom of class collection
+mo-461433 | Relations between two definitions of harmonic measure
+mo-396893 | Is there a real $x$ which is eventually writable from an ordinal parameter $\alpha < \omega_1$, but not from $\omega_1$?
+mo-321194 | Enumerating all partitions induced by Voronoi diagrams for clustering
+mo-277309 | Lie Groupoid of a Transitive Lie algebroid
+mo-211703 | Trace spaces on convex polyhedra: compatibility conditions at edges
+mo-122420 | Koszul algebras deformations
+mo-70394 | The character of a separable degree-$p$ extension of a local field of residual characteristic $p$ ?
+mo-500868 | Inverse limit of homology groups of the unit group of number fields
+mo-47819 | On the relation of special values of motivic L functions and partial zetas
+mo-451119 | A question related to the jumps of a Levy process
+mo-430132 | Is orthogonal polygon with crossings count NP-complete?
+mo-409354 | On the solvability of a nonlinear differential system
+mo-383557 | Serge Lang's proof of Brauer-Siegel theorem
+mo-361507 | Regarding $F_4$ and $G_2$ Lie algebras, do there exist $F_n$ or $G_n$ families of Lie algebras?
+mo-337908 | Introduction to Hida Theory
+mo-317060 | Minimal index of number fields of small degree
+mo-294613 | L-functions and Hecke theory for general number fields
+mo-268347 | Anyone got two Galois reps to compare?
+mo-238301 | Iwasawa lambda Invariant for CM type fields
+mo-206740 | Explicit formula for the moment problem with Carleman's conditions
+mo-154138 | n-dimensional local fields
+mo-114291 | Free groups and their analouges in Free Pro-p Groups
+mo-12785 | Polytopes related to the conjugation action of a Lie group on multiple copies of itself?
+mo-492706 | When is every $s$-pure exact sequence pure, and every $s$-flat module flat?
+mo-446253 | Bounded cohomology and unitary representations
+mo-417957 | Dual space of Carleman functions
+mo-378927 | wave equation with L^2 boundary data via spectral decomposition
+mo-328708 | Controlling a Schwartz kernel near the diagonal

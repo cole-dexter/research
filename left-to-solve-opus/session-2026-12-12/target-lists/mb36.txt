@@ -1,0 +1,62 @@
+mse-4945262 | Is there a "nice" description of Bousfield localisation at $H \mathbb{Z}$?
+oeis-a291620 | A291620: Branch term sn(b), b > 1 of equivalence classes of prime sequences {sn(k)} for k > 0 derived by records of first differences of Ro
+mo-341362 | What is the state of research on finding all prime knots with 17 crossings?
+arxiv-1805.08745 | Categorified algebra and equivariant homotopy theory
+arxiv-1905.03386 | Singular fibres of very general Lagrangian fibrations
+arxiv-2009.07381 | Torus actions, Morse homology, and the Hilbert scheme of points on affine space
+arxiv-2108.13413 | $\mathrm{SU}(r)$ Vafa-Witten invariants, Ramanujan's continued fractions, and cosmic strings
+arxiv-2209.14695 | Non-abelian Hodge moduli spaces and homogeneous affine Springer fibers
+arxiv-2312.05064 | Sharp bounds on the height of K-semistable Fano varieties II, the log case
+arxiv-2411.17909 | Stable Reduction via the Log Canonical Model
+arxiv-2510.05627 | Volume functions and boundary data of 3-dimensional hyperbolic manifolds
+arxiv-2609.17321 | A class formula for effective Anderson motives
+mo-51123 | Analytic continuation of $_4F_3(1)$
+mo-55995 | Finite subgroup of GL_2(C).
+mo-361376 | Rates of convergence to Tracy-Widom?
+mo-250179 | Is there an established notion of 'signed treewidth' for signed graphs?
+mo-338121 | Practical calculation of minimum weight vertex-disjoint cycle covers
+mo-60518 | balls in arrangements of hyperplanes
+mo-392733 | Classification of maximal point groups
+mo-223747 | Rank gradient in free products amalgamating a finite subgroup
+mo-69495 | Is there a problem with the Wishart distribution?
+mo-365060 | Ekedahl sieve for composite moduli
+mo-218425 | Spacing of the largest singular values of Wishart matrix
+mo-451151 | Could the patterns in the roots of the Riemann-Liouville differintegral for $(s-1)\,\zeta(s)$ be explained?
+mo-241616 | Distribution of Random Knots from Braids
+mo-85330 | Has anyone used reflection in bootstrapping methods for one parameter hypothesis tests?
+mo-282060 | Efficient numeric routines for computing $_2F_0$
+mo-506780 | Can the Meissel-Lehmer method count the primes $\pi(x/d)$ for all $d\leq x^{1/3}$ in $\widetilde{O}(x^{2/3})$ time and $\widetilde{O}(x^{1/3})$ space?
+mo-444961 | Counterexamples to the definable (P,Q)-Theorem
+mo-40439 | Generating random smooth numbers (or, "What do random smooth numbers look like?")
+mo-332490 | Integrality of integral polytope?
+mo-251890 | Topologies on compactly supported functions
+mo-163537 | Lanczos algorithm with thick restart on a dynamic matrix
+mo-71551 | How to interpret sections over the $\mathrm{SU}(2)$ character variety as sections over the $\mathrm{SL}(2,\mathbb{C})$ character variety?
+mo-452404 | Harrington's notes on McLaughlin/Arithmetically incomparable singletons
+mo-377927 | Can one show corbordism invariance of the Crane-Yetter state-sum using simplicial methods / are there 'Pachner-like' moves for cobordisms?
+mo-309630 | Beyond smoothness-the clear picture about the notion of a differential form
+mo-264582 | Différences between KKO and KKR in Kasparov theory
+mo-198226 | Does the stable category of a nice exact category embed in (the underlying category of) a derivator?
+mo-118465 | Rank growth of elliptic curves after cubic extensions
+mo-60234 | characterization of Hörmander multipliers
+mo-497904 | J. Hadamard's 1893 paper in J. Math Pures Appl
+mo-475104 | What tools can show that (possibly irregular) dodecahedra do not fill space?
+mo-447767 | Determinacy coincidence at $\omega_1$: is CH needed?
+mo-426083 | Numerical coincidence for the first Riemann zero
+mo-407448 | Does the $\mathbb{F}_1$ point of view lead to any testable predictions?
+mo-379917 | Minimal orders of symmetric groups whose subgroup is isomorphic to a sporadic group
+mo-358951 | Are there extensions of Hilb's and Laplace's formulas to Jacobi polynomials with $\alpha,\beta\le-1$?
+mo-335328 | Intrinsic volume - is there a simplified formula?
+mo-315345 | Number fields ordered by discriminant
+mo-291760 | subgroups of $\mathrm{Sp}_{2g}(\mathbb{Z}_2)$ whose mod-2 image is the symmetric group
+mo-264220 | Moments of derivatives of $L$-functions
+mo-231337 | The density of quartic polynomials whose Galois group is a subgroup of $D_4$
+mo-196756 | Sample based inversion of the Radon transform
+mo-151024 | Epsilon factors for tamely ramified extensions of local fields
+mo-107819 | Kaplansky's theorem and Axiom of choice
+mo-98655 | Statistic for goodness of fit to a multidimensional distribution with geometric tails?
+mo-489304 | Steve Mitchell's notes on Quillen's work on the Atiyah-Swan conjecture
+mo-439222 | Is the face poset of a compact intersection of cylinders and half-spaces shellable?
+mo-410764 | What do Macdonald polynomials hint about $\operatorname{Rep}(S_\infty)$?
+mo-371827 | How absolute is NIP in a model?
+mo-325539 | Can we "invert" Diophantine equations such as $x^3+y^3+z^3=k$ in to halting probabilities for some universal Turing machine?

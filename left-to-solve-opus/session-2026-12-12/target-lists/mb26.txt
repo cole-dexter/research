@@ -1,0 +1,62 @@
+mse-3676029 | Interpretation and Implications of the Abundance Conjecture
+oeis-a216700 | A216700: Violations of Rosser's rule: numbers n such that the Gram block [ g(n), g(n+k) ) contains fewer than k points t such that Z(t) = 0
+mo-288450 | Common insights into hypothetical complexity of graph problems
+arxiv-1803.03342 | Chern characters in equivariant basic cohomology
+arxiv-1903.02701 | Kähler manifolds and cross quadratic bisectional curvature
+arxiv-2007.02995 | On the cone of effective surfaces on $\overline{\mathcal A}_3$
+arxiv-2105.10975 | On $p$-adic families of special elements for rank-one motives
+arxiv-2206.15373 | Three-point bounds for sphere packing
+arxiv-2308.16164 | Hodge structures not coming from geometry
+arxiv-2407.02734 | A Reidemeister Theorem for Solid Ribbon Torus Links
+arxiv-2508.12062 | Curve semistable Higgs bundles and smooth projective varieties whose canonical bundle is ample
+arxiv-2606.11951 | On Skorokhod Problems for Reflected and Singular Stochastic Heat Equations
+mo-424795 | Expected minimal distance of eigenvalues
+mo-431180 | Square-and-equilateral-triangle aperiodic tiling with $\leq 4$ prototiles?
+mo-108472 | Brownian motion inside a domain
+mo-353013 | 3-uniform hypergraphs and their circuit space
+mo-413362 | Electrifications of quasi-geodesics in relatively hyperbolic groups
+mo-83468 | Undecidability [sic] in set theory [per se]
+mo-420987 | The mower's challenge
+mo-270411 | Stepanov phase transition in random graph
+mo-10972 | Complexity class of problems solvable using Q&A site
+mo-402657 | Integrals involving $1/|\zeta(1+i t)|^2$: closed expressions?
+mo-262958 | Fast algorithm for large-scale, asymmetric transportation linear program
+mo-507766 | Is there a quantitative Mautner phenomenon?
+mo-288165 | Modified Wigner semicircle law
+mo-117674 | spectrum of a polygon and zeta function
+mo-337275 | If M times circle admits a locally CAT(0)-metric, then M also carries a locally CAT(0)-metric?
+mo-72474 | Axioms for zeta functions
+mo-469940 | Largest primitive subgroup of $\mathrm{GL}_8(\mathbb{C})$ of order $2^a 3^b 5^c$
+mo-413396 | A prime generating algorithm
+mo-350221 | Roughness of a differentiable function
+mo-267116 | Degree of a local cut point in the boundary of a hyperbolic group
+mo-182619 | Counting rooted labelled trees with fixed height AND fixed # of vertices
+mo-85984 | Density of strictly ergodic measures in the d-bar topology
+mo-479512 | incidence coefficients in homological integration theory
+mo-403123 | Three questions from Kentaro Sato's paper about the n-fold large cardinal hierarchy
+mo-331545 | Finite difference for a highly nonlinear equation - The wind within the forest
+mo-280449 | Extensions of fast-growing hierarchy
+mo-224521 | Proving moduli of uniform continuity in RCA_0
+mo-132679 | What can be done with computability logic that previous logic systems can't?
+mo-74329 | relation between period of Katz and Hida-Tilouine and period of CM elliptic curves
+mo-503853 | A finiteness question concerning adelic Galois cohomology
+mo-481780 | The unique weak solution to some SDE yields the unique strong solution?
+mo-458089 | Can the nowhere dense sets be more complicated than the meager sets?
+mo-433103 | Best smoothing for the Prime Number Theorem?
+mo-410531 | The binary additive divisor problem in arithmetic progressions
+mo-386754 | density of lattices
+mo-362487 | Functions preserving almost disjoint of partitions
+mo-339867 | Embedding a continuous-time martingale in Brownian motion
+mo-320518 | Condition on a Fontaine Laffaille module which prescribes the image of the associated Galois representation
+mo-296247 | Use GAP program to obtain explicit cocycles in group cohomology
+mo-270497 | Relation between valuation of p-adic regulator of totally real field and its finite p-unramified abelian extensions
+mo-240055 | horocycle flow and the prime number theorem
+mo-207984 | Value of prolate speroidal wave function at 0
+mo-157686 | The distribution of Jump gaps of Levy process
+mo-116544 | What is the simplest known arithmetic definition of exponentiation?
+mo-173500 | About the restriction of a modular representation to a decomposition subgroup
+mo-499190 | Does a quasiperiodic tiling need to preserve vertices as vertices as the inflation proceeds?
+mo-455034 | Approximating $L^p$ functions by eigenfunctions of Laplacian
+mo-419941 | Harish-Chandra–Itzykson–Zuber integral with two terms
+mo-380550 | Brauer group of the Henselization
+mo-335178 | Complexity of scissors congruence?

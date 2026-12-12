@@ -1,0 +1,62 @@
+mse-3630788 | Open questions in Probability
+oeis-a215702 | A215702: Number of primes of the form 1 + b^4096 for 1 < b < 10^n.
+mo-283568 | Intrinsic vs Extrinsic geometry of convex surfaces
+arxiv-1802.04840 | The $S^1$-Equivariant signature for semi-free actions as an index formula
+arxiv-1903.00669 | Kullback-Leibler Divergence for Bayesian Nonparametric Model Checking
+arxiv-2006.05225 | A Nonvanishing Conjecture for Cotangent Bundles
+arxiv-2105.06472 | On Inhibition of Rayleigh--Taylor Instability by Horizontal Magnetic Field in an Inviscid MHD Fluid with Velocity Damping
+arxiv-2206.08246 | Weak solutions of Mullins-Sekerka flow as a Hilbert space gradient flow
+arxiv-2308.15929 | Asymptotic stability of a wide class of stationary solutions for the Hartree and Schrödinger equations for infinitely many particles
+arxiv-2406.16735 | The $L^p$ Poisson-Neumann problem and its relation to the Neumann problem
+arxiv-2508.04938 | Perfect t-embeddings of doubly periodic Aztec diamonds
+arxiv-2606.09614 | The $L^p$ Neumann problem for parabolic operators with coefficients satisfying small Carleson condition
+mo-440673 | Does the integral $\int_0^{\infty}e^{cx^2+dx}dx/(a+bx)$ have a closed form?
+mo-433461 | For fixed $f \in L^2$ and $T>0$, choose $g$ so that $ \mathbb{E}^x[g(T-\tau)\chi_{X_\tau=1}]=-\mathbb{E}^x[f(X_T)\chi_{\tau \ge T}]$
+mo-116009 | Independence using reflecting brownian motion
+mo-378846 | How to solve tiling problem with dancing links?
+mo-422802 | Gauge invariance of a QFT path integral
+mo-85591 | "Liftings" of L^\infty functions
+mo-42484 | Can any antidifference (indefinite sum) of a function be expressed in elementary functions and generalized polygamma function if its integral can be e
+mo-277367 | On $H_p$ problem in finite $p$-group
+mo-10991 | Can "premodular" be relaxed as a condition for uniqueness of Bruguieres/Mueger modularization?
+mo-404744 | Can Frobenius traces jump like crazy in non-geometric Galois representations?
+mo-263173 | Obtaining the Hilbert symbol from cup product on motivic cohomology
+mo-509942 | Calculation with Galois cohomology over a local field
+mo-289063 | How many positions of a tile can occur in a periodic tiling?
+mo-118931 | Stabilization in Banach algebras
+mo-340075 | Dimension of Alexandrov space which is homeomorphic to a manifold
+mo-74049 | Invariant functor for admissible representations of reductive groups over local fields
+mo-471414 | How powerful are sequences of Steiner symmetrizations?
+mo-414317 | Convex planar regions with optimal average 'centralness' and 'depth'
+mo-350709 | Relationship between eigenvectors of projected and original matrix
+mo-270703 | Finiteness properties of mapping class groups
+mo-182790 | A taut string of equilateral triangles
+mo-87082 | The version of Montel's theorem used in the proof of Jenkins-Strebel differential
+mo-480941 | Any platform places to share code (simulations) about math/physics objects?
+mo-404425 | $n$-ineffable and $n$-Ramsey hierarchies
+mo-332427 | A simple proof for a case where: $\mathbf{L}_\mu \models ZF^-$?
+mo-281435 | 2TQFT and commutative Frobenius algebras
+mo-224745 | Does Kähler structure on X imply Kähler structure on the loop space of X?
+mo-132994 | Extending the Shimura Lift to Non-Cuspidal Classical Modular Forms of Higher Level
+mo-75518 | Lefschetz fixed point formula for arithmetic quotients in presence of torsion
+mo-504279 | Alternative to the parity vector to describe the iterations in the $3\cdot x+1$ problem
+mo-482996 | When is the image of $\operatorname{Gal}(\bar K/K)$ open in $\operatorname{Aut}(V)$, where $V$ is the vector space coming from a $p$-adic Tate module?
+mo-458199 | Eric T. Sawyer's proof of Fourier restriction conjecture
+mo-433150 | How to best approximate $1/\zeta(s)$ by a finite sum
+mo-410708 | Relationship between fine Selmer groups and class groups
+mo-390160 | A question on the Robba ring
+mo-362493 | Explicit homeomorphism between $L^p$ and Sobolev Space
+mo-340094 | How the hyperbolic metric changes when we add a puncture?
+mo-320673 | p-Variation distance defines semi-martingales
+mo-297463 | Maximal subgroups of infinite index and profinite completion
+mo-271623 | What are the best current bounds on $\times a \times b$?
+mo-240074 | What is the precise relationship between primitive Hida families and the connected components of the ordinary locus of the eigencurve?
+mo-208205 | Minimal rank of a permutation resolution of a $G$-lattice
+mo-157802 | A construction with Hyperspace of continums
+mo-119585 | derivatives of Artin L-functions
+mo-173668 | What is the explicit eigenvalues of Hilbert modular forms?
+mo-500406 | Unipotent almost characters
+mo-457346 | Regularity of linear Bellman equation
+mo-420476 | Does the incompressible Navier-Stokes equation have a smooth solution if the initial vorticity is smooth and $p$ integrable for any $p$?
+mo-381139 | Covering image of a connected CW-complex need not be a CW-complex
+mo-335205 | Finding a presentation matrix with low dimension

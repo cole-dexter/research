@@ -1,0 +1,63 @@
+mse-1294014 | Is it possible to show that a particular theorem or its negation is provable, without knowing which of the two is true?
+mse-89895 | Panel structure on epi F**
+oeis-a342559 | A342559: Number of equal spheres setting a new density record in relation to the volume of the spherical layer that is occupied by the sphe
+mo-401358 | Heuristics for the very little torsion in the cohomology of Shimura variety
+arxiv-1806.11180 | Open class determinacy is preserved by forcing
+arxiv-1910.06877 | Toric regulators
+arxiv-2011.01932 | Contactless rebound of elastic bodies in a viscous incompressible fluid
+arxiv-2110.14561 | Relative stable pairs and a non-Calabi-Yau wall crossing
+arxiv-2211.17233 | Coherent cohomology of Shimura varieties, motivic cohomology, and archimedean $L$-packets
+arxiv-2403.03443 | Hook restriction coefficients
+arxiv-2503.11610 | Singular Log Structures and Log Crepant Log Resolutions I
+arxiv-2511.12584 | $(-1)$-Shifted Darboux theorem of derived schemes in characteristic $p>2$
+arxiv-2610.20801 | Nilpotent Deformation Theory via Ultrasolid Algebra
+mo-428503 | Non-crossing and crossing bijection in higher genus
+mo-360147 | Spherical harmonics expansion
+mo-425441 | Bounding integral expression with BV norm of integrand
+mo-215550 | Embedding graphs into hyperbolic spaces
+mo-188257 | Lebesgue point and regularity of functions
+mo-259540 | homomesy and asymptotic behaviour
+mo-496347 | Is this operation on Stanley Diagrams known?
+mo-344880 | Sequence of harmonic measure
+mo-185090 | What is God's number for the WrapSlide puzzle?
+mo-501687 | Where does Concorde spend its time
+mo-350431 | Second moment estimates for $\zeta(s)$: different methods?
+mo-172978 | Iwasawa theory: Do these $\mu$-invariants of a number field coincide?
+mo-428356 | Endpoints of intrinsic diameter of a convex polyhedron
+mo-210138 | Stationary distribution of last passage percolation
+mo-481436 | Conditional Expectation in Diffusion Process
+mo-208976 | Is the Jordan decomposition of a self-adjoint functional constructive?
+mo-488927 | Koebe's proof of the circle packing theorem
+mo-437857 | An 'onion-structure' for roots of a series associated to prime numbers?
+mo-388606 | Asymptotic lower and upper bounds for the eigenvalues of hadamard product $W \circ W$, where $W$ is a large Wishart matrix
+mo-321774 | Confirming existence in polynomial time while solution finding is NP-complete
+mo-235288 | Throwing darts at a barn and putting a bullseye around them in higher dimensions
+mo-154628 | Computing the Abelianization of an Automorphism Group
+mo-512297 | What is a good approximating space for the following space of pairs of functions?
+mo-439662 | Small noise limits with irregular drift
+mo-370597 | Maximal length of trajectories in billiard
+mo-302838 | p-adic L-functions for (dual of) fine Selmer Groups
+mo-258246 | An inverse spectral problem for Jacobi matrices (or orthogonal polynomials)
+mo-179660 | Trapping a particle
+mo-105573 | Ricci-invariant class of metrics
+mo-515349 | Is this prime-supported discrete mean-square estimate over the zeros of the Riemann zeta function already known?
+mo-492388 | Does cocountable topology on $\mathbb{R}$ have the $2$-Markov Menger property?
+mo-471689 | The maximal $p$-abelian $p$-ramified extension of the cyclotomic $\mathbb{Z}_p$-extension
+mo-445326 | What is this correspondence between composition algebras over R and superstring theories?
+mo-423221 | Time derivative of relative entropy in this setting
+mo-403149 | Rigid monohedral tilers
+mo-377107 | Whither Kronecker's Jugendtraum?
+mo-352928 | Measure invariant under circle maps
+mo-332406 | Describing hull of vertex intersections of two convex bounded polytopes?
+mo-312076 | Discrepancy related independent vector from tensor product?
+mo-289460 | A special kind of Thue equation
+mo-257383 | Galois representations in cohomology of quaternion Shimura varieties
+mo-226213 | Numerical inversion involved confluent hypergeometric (1F1) (or Kummer function)
+mo-188901 | Zeta functions with Brauer class
+mo-140595 | Sequences and pseudocharacter in compact spaces
+mo-65405 | Induced pretopologies on sSet
+mo-74255 | Determination of the quotient of an affine variety by a reductive group by computer
+mo-481624 | Analytic functions and Hyperfunction as TVS
+mo-436256 | Making a space UMD via interpolation
+mo-403982 | When is the following a formula for local cohomology?
+mo-365481 | Logical axioms used in the construction of counterexamples to ISP

@@ -1,0 +1,62 @@
+mse-283960 | Question regarding the status of Erdős' conjectures
+oeis-a194697 | A194697: a(n) = 2*A194695(n).
+mo-239671 | Can we solve the FGF problem by finding an appropriate action?
+mo-99352 | Important open questions in the field of Tropical geometry
+arxiv-1901.07252 | Gradings of Lie algebras, magical spin geometries and matrix factorizations
+arxiv-2005.01534 | Fibers over infinity of Landau-Ginzburg models
+arxiv-2104.05842 | Lower bounds for Galois orbits of special points on Shimura varieties: a point-counting approach
+arxiv-2205.04817 | Trisections obtained by trivially regluing surface-knots
+arxiv-2306.00274 | Optimal Rate-Matrix Pruning For Large-Scale Heterogeneous Systems
+arxiv-2406.10516 | The tautological ring of $\overline{\mathcal{M}}_{g,n}$ is rarely Gorenstein
+arxiv-2506.14545 | On the Residue Sequence in Logarithmic Topological Cyclic Homology
+arxiv-2604.26696 | Scalar-flat Kähler surfaces whose Weyl tensor annihilates the Ricci form
+mo-152180 | A definite integral of hypergeometric function 2F1
+mo-58663 | Sparse representation of a distribution with independent and correlated variables
+mo-18932 | What are Mean Values of Ideal Densities in Galois Extensions?
+mo-406661 | Axiomatizing projective Hilbert spaces
+mo-433768 | Riesz representation theorem for duals of spaces of continuously differentiable functions
+mo-95260 | delay differential equation
+mo-431253 | Aperiodic tilings of the plane by squares and rhombi
+mo-287559 | Are the centralizers of involutions in finite simple groups known?
+mo-130132 | Casselman-Shalika formula for split reductive groups
+mo-417294 | Non-commutative knot invariants
+mo-280326 | Is there a pair of pants decomposition analogue for orbifolds?
+mo-65029 | Exceptional Set in Egoroff's Theorem
+mo-322983 | A notion of largeness somewhere between $\mathrm{IP}_+$ and $\mathrm{IP}_+^*$
+mo-133642 | Inertia group vs. differential equations
+mo-359378 | Basis pursuit algorithms for exponentially large matrices?
+mo-82244 | Two different ways to count Mersenne Primes
+mo-475828 | Sum of independent Wisharts
+mo-415502 | Branch cuts, inverse Fourier transform and large time asymptotics
+mo-359798 | Separating a Riemann-Hilbert problem
+mo-282111 | Does there exist curve (for example, in $\mathbb R^2$) that either touches itself or intersects itself at every one of its points?
+mo-198959 | Staircase Schur functions squared
+mo-99632 | Maps of algebraic curves (and their Jacobian)
+mo-484505 | Infinitary provability logics
+mo-407021 | Ordinal notations in α-recursion theory
+mo-33585 | dg objects: Z-graded vs. Z/2Z-graded
+mo-282262 | Change of Morse complex when changing the metric
+mo-229636 | Ricci soliton on contact manifolds
+mo-135849 | Index of the Hecke algebra with operators omitted
+mo-81798 | Are advanced number-theoretic techniques related to undecidability?
+mo-508345 | On groups acting nicely on a contractible space
+mo-484596 | Is there any analogue of moduli space of bundles for graphs ? (Generalization of Sandpile/Jacobian group = rank 1 bundles)
+mo-458947 | From large deviations to finite time probability tails
+mo-433745 | How to perform this Gaussian matrix integral?
+mo-413658 | Is Definable Partition Principle not equivalent to AC over ZF?
+mo-393579 | Can we obtain stronger estimates in Bombieri-Vinogradov Theorem with moduli restricted to scarce sets of order $\log{\log{x}}?$
+mo-363613 | Infinite-dimensional torsion-free $F_\infty$-group not containing $F$
+mo-342473 | What is known about the mode of the number of divisors $\le x$?
+mo-321705 | $p$-primary torsion of an elliptic curve in the cyclotomic $\mathbb{Z}_p$-extension of a $p$-adic field
+mo-300964 | Which spaces are still Lindelöf after forcing with a Suslin tree?
+mo-272869 | Nick Katz observation: "the rationality of the zeta function!"
+mo-243528 | A variant of the equidistribution of primes in an imaginary quadratic number ring
+mo-211034 | Explicit bounds for exceptional zeros and/or $L(1,\chi)$ for real $\chi$
+mo-164203 | Explicit descriptions of self-replicating pro-$p$ groups
+mo-121491 | Newton point and Newton polygon stratifications
+mo-2100 | Is there a coalgebraic characterisation of the hyperfinite II_1 factor?
+mo-50236 | For which dg-algebras is a dg-module with bounded cohomology quasi-isomorphic to a bounded dg-module?
+mo-460399 | What are the current open problems in dilation theory?
+mo-422715 | Complex Hölder space
+mo-385231 | Has this Banach algebra been studied?
+mo-337656 | What does a Bryant sphere in dimension 2 look like?

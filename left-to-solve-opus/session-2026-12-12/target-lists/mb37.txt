@@ -1,0 +1,62 @@
+mse-4973515 | Could the Relativity of Time Impact the P vs NP Problem?
+oeis-a292217 | A292217: Conjectured list of numbers in increasing order that belong to sociable cycles of length greater than 2 in which the sum of the cy
+mo-345913 | Is it an open problem whether fast-growing hierarchies can be defined without fundamental sequences?
+arxiv-1805.09362 | Positively curved Riemannian orbifolds and Alexandrov spaces with circle symmetry in dimension 4
+arxiv-1906.01533 | Successive minimum spanning trees
+arxiv-2009.08622 | Conjecture: 100% of elliptic surfaces over $\mathbb{Q}$ have rank zero
+arxiv-2109.04106 | Function recovery on manifolds using scattered data
+arxiv-2210.13675 | Galois descent for motives: the K3 case
+arxiv-2312.13256 | Extended Baxter relations and QQ-systems for quantum affine algebras
+arxiv-2412.04298 | Infinitely refinable generalization of quad-mesh rigid origami: from linear and equimodular couplings
+arxiv-2510.05817 | Hecke combinatorics, Kåhrstr{ö}m's conditions and Kostant's problem
+arxiv-2609.19698 | Determination of the potential by a fixed angle scattering data
+mo-475779 | Steiner symmetrization of smooth function on non-simply connected regions
+mo-508282 | Involutions and idoneal numbers
+mo-361148 | Explicit constant for Carbery–Wright inequality
+mo-233637 | invariants that can be measured by Local Cohomology
+mo-321364 | Mutual information between continuous and discrete variables from numerical data
+mo-57093 | FLM-like construction of VOA for other simple groups
+mo-381742 | Existence, Uniqueness, and "ODE Characterization" of Minimizers for Variational Functionals from Large Deviations
+mo-222958 | Can one force there to be an elementary embedding $j:V_{\lambda}\rightarrow V_{\lambda}$ for some inaccessible $\lambda$?
+mo-67779 | Two-variable p-adic L-functions of elliptic curves
+mo-364509 | Topologically mixing cellular automata on groups
+mo-217902 | Relationship between the conductor of an order and the conductor of a number field extension
+mo-449424 | Is fundamental group of a finite volume, negatively curved, cusped manifold a non-uniform lattice?
+mo-235875 | Classifying countable sets of weighted dots on a real line
+mo-84586 | Implementation of the bounded-distance decoder of Leech-lattice?
+mo-272476 | Why we study Endo-Trivial Modules?
+mo-498132 | h-vectors of simplicial complexes of fans
+mo-443733 | Computing residues at $\infty$
+mo-403924 | How are symmetric functions related to Koszul duality?
+mo-33173 | Global dimensions of orders over non-Gorenstein centers
+mo-251389 | Minimizer of a class of SDEs
+mo-160426 | An inequality about Goldbach conjecture
+mo-6309 | Anosov diffeomorphisms and the chaotic hypothesis
+mo-450169 | How can we prove that a stochastic process converges to a deterministic value?
+mo-377207 | Zero-sharp and sets of indiscernibles
+mo-309387 | Transgression image and Serre spectral sequence for tori
+mo-263082 | How to choose contour for rational approximation
+mo-196250 | stationary tower forcing
+mo-118124 | Matrix model or cocycle twist construction for q-deformations of compact simple Lie groups in $q=-1$?
+mo-60219 | Lower bounds on sums of S-units
+mo-497041 | $p$-adic distribution of $j$-invariants with formal CM
+mo-474604 | A question regarding weak Whitney embedding theorem
+mo-446886 | Ramanujan's pi formulas with a twist (nine years later)
+mo-425757 | p-adic Hecke operators in the Iwahori-Hecke algebra $C_c(J\backslash G(F)/J)$
+mo-406879 | Can we define surface integral on 'bad surface'?
+mo-378824 | Two cardinal characteristics of the continuum, related to the Bohr topology on integers
+mo-356525 | How does Langlands define Artin L-functions?
+mo-334710 | Conjectured count of monogenic rings of fixed rank
+mo-315187 | When can one expect that the $\mu$-invariant of a $\mathbb{Z}_p$-extension of a number field is zero?
+mo-291318 | Support of measure with CUE-characteristic polynomial density
+mo-264018 | Minkowski determinant inequality for the Fuglede-Kadison determinant
+mo-230978 | to what extent is a reductive group hyperbolic?
+mo-196581 | How comes vanishing of the real part of function involving zeta is very well approximated by algebraic curve?
+mo-150851 | Time change for non-homogeneous Markov processes
+mo-107357 | Group presentations with few relations and undecidable word problem
+mo-95911 | Classifying spaces of a profinite groups
+mo-489076 | When does $A/I$ embed in $A^*$?
+mo-439133 | Alternate proof in Fulton–Harris of representation theoretic version of Littlewood–Richardson rule
+mo-409294 | Tensor product of representations on a compact quantum group
+mo-370309 | Commutative algebras associated to simple Lie algebras
+mo-324651 | 1D Schrödinger Equation with Measure-Valued Coefficients

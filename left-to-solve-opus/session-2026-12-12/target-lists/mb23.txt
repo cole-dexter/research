@@ -1,0 +1,62 @@
+mse-359158 | How to classify principal bundles over a 2 dimensional surface?
+oeis-a202054 | A202054: Smallest x such that Mordell's elliptic curve x^3-y^2=d (for positive d) has an integral point in the quadratic extension sqrt(A20
+mo-251145 | What arguments do exist against defining completeness in NP using injective Karp reductions?
+arxiv-1801.03467 | Infinity-operads and Day convolution in Goodwillie calculus
+arxiv-1902.02282 | Riemann curvature tensor on ${\sf RCD}$ spaces and possible applications
+arxiv-2006.03013 | On the derived category of the Iwahori-Hecke algebra
+arxiv-2104.11438 | Change point inference in ergodic diffusion processes based on high frequency data
+arxiv-2205.11430 | Conjectures on the Khovanov Homology of Torus Knots, Twist Knots, and Legendrian Simple Knots
+arxiv-2307.15148 | Isotropic and numerical equivalence for Chow groups and Morava K-theories
+arxiv-2406.14032 | Can the quadratrix truly square the circle?
+arxiv-2507.02452 | An Improved Lower Bound for the Critical Parameter of the Stavskaya's Process via a Generalized Recurrent Method
+arxiv-2605.14086 | What can Topology tell us about Logical Complexity?
+mo-49356 | Finding a 5-cycle in a sparse graph efficiently.
+mo-445269 | Slick proofs using the Henstock–Kurzweil integral?
+mo-182662 | Iwasawa's mu-invariant for noncyclotomic $\mathbf{Z}_p$ extensions of cyclotomic fields?
+mo-395188 | Iterating Diophantine equations over Q to quickly get a large interval with just integer solutions
+mo-426562 | What's the worst case for strongly regular graph's isomorphism algorithm?
+mo-93406 | Proof that derivative of Hurwitz Zeta by the first argument is not expressable in terms of Hurwitz Zeta
+mo-428798 | Unit distance graphs with large minimum degree
+mo-284067 | Superextendibles defined analogously to superstrong cardinals: Where are they consistency strength-wise?
+mo-126556 | Lyapunov exponents for PDEs
+mo-407624 | Bounds on error term in prime number theorem directly from exponential sum estimates
+mo-272953 | Are there any solvers to Chance Constrained Programming Problems
+mo-511040 | lattices and vertex operator algebras
+mo-314484 | Integration on a family of differential forms
+mo-123163 | Riemannian metric on a space of "not-quite-smooth" (hyper)surfaces?
+mo-344874 | Please identify this triangle septic
+mo-75941 | Finding the cohomology class of an irreducible representation of a normal subgroup
+mo-472915 | Involution centralizers in $\mathrm{PCSO}^{+}(8,3)$
+mo-41501 | Shortest morphing between shapes embedded in $\mathbb{R}^3$
+mo-353835 | Linear-time logspace encodable error correcting code with constant
+mo-279708 | Have there been further developments on this scheme for polytope approximations to the unit ball of $\ell_p^n$?
+mo-191790 | On the computational complexity of the Hilbert polynomial of numerical semigroup rings
+mo-96504 | Pseudo-differential operators which are independent of lower order perturbations
+mo-483823 | Eigenfunctions of the Laplacian on $\Bbb R^d$ in Fourier space
+mo-406159 | 2-shifted Poisson bracket on Lie algebra cohomology
+mo-335432 | multivalued holomorphic function on Riemann surfaces
+mo-281684 | rigid collapse to $\aleph_1$
+mo-228310 | Abelian varieties with CM
+mo-135225 | Hecke Characters
+mo-77507 | Braid groups and $GL_n(\mathbb{F}_1[t])$
+mo-506511 | Finitely presented relatively free groups
+mo-484201 | When could a diligent calculus student compute all Picard iterates algebraically?
+mo-458928 | A computation of nearby cycles
+mo-433333 | Chain complex of the Salvetti complex of an Artin group
+mo-413074 | Non-commutative harmonic analysis on the discrete Heisenberg group
+mo-391662 | Riemann-Siegel formula for Dirichlet characters
+mo-363419 | Are all intermediate growth branch groups just-infinite?
+mo-341563 | Fourier transform of $I_Y$, $Y=\{\text{numbers with many prime factors}\}$
+mo-321002 | Are there "elementary" proofs of the openness of norm subgroups and of the norm limitation theorem?
+mo-297737 | Analytic class number formula for orders
+mo-272560 | Class number parity for certain CM fields
+mo-243342 | Preservation of Baumgartner's I-ultrafilters under various forcings
+mo-209849 | Tail bounds for suprema of random processes
+mo-162284 | Is there an explicit description of maximal extension of $\mathbb{Q}$ unramified at a particular prime?
+mo-121061 | Restricted Burnside Problem: Zelmanov's Lie algebra deep result
+mo-202688 | Global dimension of graded Lie algebra
+mo-500942 | Direct integral representations of Banach spaces
+mo-458609 | On the predual of the James tree space $\mathit{JT}$
+mo-421572 | Besov space norms
+mo-382544 | When are classes with prescribed reducts "pseudo"-elementary?
+mo-337266 | Smooth structure for probability measures on separable Hilbert space

@@ -1,0 +1,62 @@
+mse-4932316 | The n-th number open problems
+oeis-a284516 | A284516: Lexicographically earliest sequence of unique numbers such that for each digit "d" the gap to the nearest other digit "d" is equal
+mo-335820 | A cohomology associated to a (not necessarily integrable) distribution (Hilbert 16th problem and dynamical Lefschetz trace formula 2)
+arxiv-1805.06860 | Quantum Transport in a Low-Density Periodic Potential: Homogenisation via Homogeneous Flows
+arxiv-1905.00814 | Of commutators and Jacobians
+arxiv-2009.05864 | Distributions Supported on Fractal Sets and Solutions to the Kadomtsev--Petviashvili Equation
+arxiv-2108.13284 | A note on the maximal perimeter and maximal width of a convex small polygon
+arxiv-2208.13758 | Manifold diagrams and tame tangles
+arxiv-2312.03981 | Fundamental groups of log Calabi-Yau surfaces
+arxiv-2411.17604 | The period-index problem for hyperkähler manifolds
+arxiv-2510.02761 | Burgers equation with a twist: A study on rotational-form equations
+arxiv-2609.17148 | A Hodge module construction of relative Du Bois complexes
+mo-80345 | Terrain Generation: Infinite 2D space filled with Diffusion-limited aggregation clusters?
+mo-75689 | Uniform distribution with respect to Hausdorff measure
+mo-362570 | Differentiable dependence on the initial condition of the solution of a SDE
+mo-253518 | Is the Graph Isomorphism problem in βP class?
+mo-343804 | Topological Hochschild homology of Azumaya algebra
+mo-61795 | Symmetric functions and regularity (II)
+mo-395374 | Nesterov, 1983 Paper translation from russian to english
+mo-224548 | Time Hierarchy Theorem and P vs NP
+mo-71047 | p-adic Gross - Zagier
+mo-372292 | Kac-Rice formula and Borell-TIS inequalities for gradient-flow of centered gaussian random field
+mo-229329 | Malliavin differentiability of solutions to SDEs
+mo-456431 | Graph Laplacians, Riemannian manifolds, and object collisions
+mo-248389 | When is the entropy of a $\sigma$-algebra finite?
+mo-90246 | theorems equivalent to the parallel postulate
+mo-283304 | Convex caps with prescribed edges and curvature
+mo-506997 | Presentation of the mod-2 cohomology ring of the exceptional Coxeter group H_4
+mo-447962 | Measure of subsets in $\mathbb S^d$ defined by multiplicities of real roots
+mo-404856 | Plausible ways to discover higher order fourier analysis
+mo-333226 | Karamata's proof of Hardy-Littlewood Tauberian theorem
+mo-252758 | Are there any improvements on the estimate of oscillatory integral with one-side folds?
+mo-167365 | Regularity assumption in the simple trace formula
+mo-72522 | A question on part of "An introduction to teichmuller spaces" by Imayoshi-Taniguchi
+mo-452529 | A $\Pi^0_1$ class of $\alpha$-subgenerics for all $\alpha < w_1^{CK}$
+mo-378825 | Variational formulation of an elliptic pde
+mo-313775 | Do we need the Weber function to generate ray class fields of imaginary quadratic fields of class number one?
+mo-26692 | P-adic L-functions of nonabelian twists of elliptic curves
+mo-201815 | A priori estimates for a nonlinear elliptic problem singular on the boundary
+mo-11925 | Mathematical modeling - how to calculate the displacement at any point in a membrane
+mo-61568 | What do Multilinear Forms tell us about Representations?
+mo-497927 | Brute-force bounds on $\psi(x) = \sum_{n\leq x} \Lambda(n)$
+mo-475352 | $\mathrm{Tor}$'s for submodules of division rings
+mo-448241 | A weaker version of a theorem of P. Hall on noetherianity of $G$-modules
+mo-426217 | How to define $U_q \mathfrak{g}$ without generators and relations?
+mo-407472 | What is known about the cohomology of the U-duality group?
+mo-380223 | How are Clifford algebras and spinors used to study the Ising model?
+mo-359195 | Isomorphic free groups have bijective generating sets
+mo-335793 | Left passage probability of $SLE_8$?
+mo-315393 | Easy cases of Herbrand's theorem
+mo-292426 | Mordell-Weil rank of abelian varieties
+mo-264315 | Cycle length and total count of Gauss reduced indefinite binary quadratic forms
+mo-233806 | Quantum Groups and quantum spaces - From algebra to Analysis
+mo-199185 | Degenerate linear recurrence sequences
+mo-151947 | New conditions to ensure martingality of stochastic exponential?
+mo-108383 | Numerical methods for Eisenstein series
+mo-99947 | solving a sum of Hypergeometric function 2F3
+mo-489485 | Connections between the efg theorem and Clifford's theorem
+mo-443188 | All $L^pL^q$ estimates for the heat equation on $\mathbb R$ (with gain of derivatives)
+mo-411984 | Finding uniform polytopes in 3D versus in 4D
+mo-374449 | Poisson summation formula for infinite dimensional spaces
+mo-326372 | Asymptotically discrete ultrafilters

@@ -1,0 +1,62 @@
+mse-3611711 | Open problems in Functions of One Complex Variable?
+oeis-a205301 | A205301: Last occurrence of n partitions in A204814.
+mo-277495 | Limit cycles as closed geodesics(2)
+arxiv-1801.08973 | Flagged higher categories
+arxiv-1903.00610 | Seshadri constants for vector bundles
+arxiv-2006.04842 | Mather classes and conormal spaces of Schubert varieties in cominuscule spaces
+arxiv-2105.04695 | Known cases of the Hodge conjecture
+arxiv-2205.12814 | The isomorphism problem for Grassmannian Schubert varieties
+arxiv-2308.00494 | The Non-cutoff Boltzmann Equation in Bounded Domains
+arxiv-2406.14346 | Atomic Toposes with Co-Well-Founded Categories of Atoms
+arxiv-2507.02588 | Non-archimedean topological mirror symmetry for $SL_n$ and $PGL_n$ Higgs bundles
+arxiv-2606.02390 | Symmetric ribbon numbers of low-complexity knots
+mo-462618 | Diameter of the "Masterball-puzzle" permutation groups by a kind of Cartier-Foata enumeration?
+mo-438200 | Explicit constructions of Ramanujan graphs
+mo-124903 | Liverani's CLT (a question)
+mo-388583 | Finding roots of equation with gamma functions
+mo-425228 | Schauder basis of the Hardy space of semi-martingales
+mo-85790 | symmetric difference of temperate zone and inscribed disk
+mo-426736 | Discreteness of the higher inductive-inductive Cauchy real numbers in real cohesive homotopy type theory
+mo-278993 | Can we describe the nonabelian exterior square of a finite 2-generated metabelian group?
+mo-114697 | An invariant method of stationary phase
+mo-405366 | An inequality for Ext
+mo-267630 | Casimir operators for Jacobi Lie algebra
+mo-510841 | Oscillatory integrals and stationary phase
+mo-290794 | Wherefore art thou a Borcherds Product?
+mo-122026 | Galois classes of L-functions
+mo-342988 | Statistical model vs. statistical learning theory
+mo-75906 | Sampling from a partition of a hypercube by convex polytopes.
+mo-471912 | Lattice in a simply connected nilpotent Lie group
+mo-414606 | Yamanouchi ribbon tableaux?
+mo-351533 | Relations between double coinvariants and affine Springer fibers
+mo-271067 | Monstrous Langlands-McKay or what is bijection between conjugacy classes and irreducible representation for sporadic simple groups?
+mo-191539 | Recognizing sequences sortable by transpositions?
+mo-92307 | Khovanov-Rozansky $sl_2$ homology and the "original" Khovanov homology.
+mo-481051 | Direct construction of an arithmetically high degree below $0^{(\omega)}$
+mo-404791 | How to use Manuel Lerman's framework of priority method as blackbox?
+mo-333910 | The Dirichlet space of martingales
+mo-281548 | The finite axiomatizability of $\mathsf{KP}$ revisited
+mo-226485 | Packing measure and Kleinian groups
+mo-133935 | Perverse sheaves for easy stratifications
+mo-76777 | Varieties corresponding to a given Galois representation
+mo-506002 | p-adic Lang-Rohrlich conjecture
+mo-483855 | Quantitative multivariate CLT from quantitative CLT of linear combinations
+mo-458380 | Calculate $D_{\mathrm{cris}}(V)$ for a crystalline representation
+mo-433179 | Question about a paper by Franca and LeClair in analytic number theory
+mo-411930 | What is this particular distribution in random matrix theory?
+mo-390165 | Are class numbers of number fields with prime degree often $1$?
+mo-363209 | Non-integer conditional moment of exponential functional of Brownian motion
+mo-340152 | Failure of local Fontaine Mazur
+mo-32068 | The Gömböc and monostatic objects
+mo-297619 | Is martingale solution equivalent to weak solution for SDE driven by stable process
+mo-272525 | Fefferman's article: Pointwise convergence of Fourier series, II
+mo-241868 | Generalized singular numbers and the Haagerup $L^p$ spaces
+mo-209416 | Best known bounds on certain exponential sums
+mo-159189 | More on Moonshine for the Thompson group and weakly holomorphic weight one half modular forms
+mo-120147 | realcompact space
+mo-17577 | Path integrals, localisation
+mo-500549 | Helffer-Sjöstrand calculus for generalized eigenvectors in rigged Hilbert spaces
+mo-457388 | Elliptic regularity and Sobolev spaces
+mo-420743 | Can every non-hemi uniform polytope tile hyperbolic space?
+mo-38179 | Generic Rank of R^{1/p}
+mo-336807 | A group-theoretical analogous of Temperley-Lieb-Jones subfactor planar algebras

@@ -1,0 +1,62 @@
+mse-3775949 | What are the currently conjectures around symmetric group?
+oeis-a224316 | A224316: Number of permutations w in Sn whose Kazhdan-Lusztig polynomial P{id,w}(1) <= 3.
+mo-307620 | Weak Leopoldt Conjecture for the Split Prime $\mathbb{Z}_p$-extension
+arxiv-1803.05743 | An equivariant Iwasawa main conjecture for local fields
+arxiv-1903.04594 | Complete open Kahler manifolds with nonnegative bisectional curvature and non-maximal volume growth
+arxiv-2007.12119 | Deformation and Unobstructedness of Determinantal Schemes
+arxiv-2106.00383 | The Landau and Non-cutoff Boltzmann Equation in Union of Cubes
+arxiv-2207.08754 | Countable ranks at the first and second projective levels
+arxiv-2310.02413 | A generalized spectral correspondence
+arxiv-2407.10190 | Periodic frames
+arxiv-2509.06150 | On the Jacobian polygon and Łojasiewicz exponent of isolated complex hypersurface singularities
+arxiv-2607.05592 | Polarised noncrossing partititions and the coherent self-dual $ω$-equivalence
+mo-412573 | Combinatorics for the action of Virasoro / Kac–Schwarz operators: partition polynomials of free probability theory
+mo-384681 | Fast sampling of matroids
+mo-510858 | Intersection of two independent random walks on infinite vertex-transitive graphs
+mo-330429 | Graeco-Latin squares and outer-automorphisms
+mo-397275 | Feynman-Kac formula for the GFF
+mo-77777 | Iterated Kumaraswamy distributions
+mo-415486 | poset of lattice properties
+mo-261940 | Quantitative form of Wielandt's theorem
+mo-106557 | Boundary Value Problem in the space of Distributions
+mo-397754 | What is the sequence of badly approximable numbers to omit in Hurwitz' second Theorem for Diophantine Approximation to obtain better constants?
+mo-253849 | On stochastic integration
+mo-486425 | Edge universality for Wigner matrix
+mo-278831 | Where can I find explicit description of reduction theory?
+mo-110141 | A primal-dual (double) circle packing (coin graph) question
+mo-329975 | Inductive limit commutes with topological tensor product
+mo-515286 | Given a polygon, to decide whether it can be cut into two mutually congruent polygons
+mo-466919 | How to know if a random natural number is a probable semiprime?
+mo-412710 | Orbits of group representation over $\mathbb{F}_2$
+mo-349838 | Given $\theta$, find $f$ such that $\int_{\mathbb{T}} \text{e}^{i\theta} \cos(h \cdot f) = 0,$ for all $h \in \mathbb{N}$
+mo-263835 | Conditional proof of ternary Goldbach
+mo-181388 | $L^p$ estimates for Ornstein-Uhlenbeck: what is known beyond hypercontractivity?
+mo-84679 | Best reading on "writing on dirty paper" ?
+mo-476903 | Simulation of SDEs using Karhunen Loeve expansion
+mo-397823 | Numerical scheme for convex optimization
+mo-323241 | Partial well-ordering of formulas
+mo-279800 | Equations satisfied by finite modular lattices
+mo-222297 | An intrinsic supergeometric description of the Green–Schwarz supersymmetric action
+mo-128873 | Tits-Kantor-Koecher construction for Jordan algebra of symmetric bilinear form
+mo-70829 | Implementation for computing Shintani domains
+mo-501900 | What do know about the exceptional set in Goldbach under various hypothesis
+mo-479458 | The error term of ternary-Goldbach problem
+mo-454096 | Lattice point counts on the determinantal variety
+mo-431759 | Faltings' Cartier duality for A-modules in terms of Hopf algebras
+mo-409690 | Exactness of a term after taking Pontryagin dual: a step in the proof of Poitou-Tate duality
+mo-386403 | Classifying/enumerating vertex-transitive simplicial polytopes
+mo-361933 | Closed curves with minimal total curvature in the unit circle
+mo-338466 | Is this subset of a rigid space an admissible open?
+mo-320418 | Map from coproduct of products to product of coproducts
+mo-294752 | Is this correct: Inflection points of Euler number graph in Island-Mainland transition correspond to spanning cluster site percolation threshold?
+mo-269413 | Spaces locally modelled on $L^2(\mathbb R)$
+mo-238718 | Unbounded towers and combinatorial cardinal characteristics of the continuum
+mo-207945 | Evolution operator for a linear parabolic equation
+mo-155938 | Ring class fields of orders
+mo-115874 | Hilbert/Narrow Hilbert Class Field for Function Fields
+mo-142815 | Path integrals for stochastic equations
+mo-496171 | Identity of the Green function for fractional Laplacian
+mo-449727 | Extending Gromov's inequality
+mo-418430 | Relationship between Hardy-Orlicz space and the corresponding Orlicz space
+mo-379013 | $G$-equivariant intersection theory using differential topology?
+mo-333048 | Small energy implies a lifting $\rho e^{i\theta}$

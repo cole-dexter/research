@@ -1,0 +1,62 @@
+mse-3713941 | Current Open Problems Similar to the Basel Problem?
+oeis-a223730 | A223730: Multiplicities for representations of positive numbers n as primitive sums of three nonzero squares.
+mo-291868 | Open problems in the theory of manifolds relating to construction
+arxiv-1803.04590 | Causality and Legendrian linking for higher dimensional spacetimes
+arxiv-1903.03604 | Non-Abelian Zeta Function, Fokker-Planck Equation and Projectively Flat Connection
+arxiv-2007.04501 | Non-uniform dependence on initial data for the Camassa-Holm equation in the critical Besov space
+arxiv-2105.11704 | Resolution a la Kronheimer of $\mathbb{C}^3/Γ$ singularities and the Monge-Ampere equation for Ricci-flat Kaehler metrics in view of D3-brane solution
+arxiv-2207.07559 | Polyhedral approximations of Riemannian manifolds
+arxiv-2309.00799 | An Elementary Construction of Modified Hamiltonians and Modified Measures of 2D Kahan Maps
+arxiv-2407.04623 | Balanced metrics and Gauduchon cone of locally conformally Kahler manifolds
+arxiv-2508.17672 | New inner models from second order logics
+arxiv-2606.25715 | Gap-Aware Exact Nonnegative Matrix Factorization: A Two-Sided SVD Gauge and a Three-Regime W-Rank Taxonomy
+mo-414216 | Find all integer solutions to the following easy-looking Diophantine equations
+mo-423122 | Fusing the $\mathrm{PGL}(2,11)$ conjugacy classes of $\mathrm{Aut}(M_{12})$
+mo-71364 | 10 factors for x^2 coefficient in quadratic sieve?
+mo-341990 | Progress on the result about montonicity of Kazhdan Lustzig polynomials
+mo-404005 | What is the 'right' definition of zero measure subsets of Banach spaces?
+mo-81797 | Distribution of the computable numbers on the real number line
+mo-419943 | Primes as expected values?
+mo-262598 | Smallest number $n$ for which we don't know the classification of all groups of order $n$
+mo-109443 | Fourier transform of $e^{it|\xi|^{\alpha}}$
+mo-400861 | Do random asymmetric games have more complicated strategies than random symmetric games?
+mo-259842 | Class number formula for binary hermitian forms
+mo-499712 | Rigorous analysis of an elliptic integration arising from physics
+mo-280106 | Moments of a Normal-Wishart distribution
+mo-115747 | What distribution(s) of delays make(s) timing attacks hardest?
+mo-336047 | Products of functions in fractional-order Sobolev spaces
+mo-53174 | A general theory of multiplicity-free actions of $G\times H$?
+mo-467697 | The criterion for dimensional conjecture for universal Galois deformation rings
+mo-413124 | Optimal intersections between planar convex regions
+mo-350085 | How to describe the power operation on Lie groups?
+mo-264815 | Riemann's explicit formula for square-free numbers
+mo-181727 | Examples for Markov generators with pure point spectrum
+mo-84694 | Are the Drinfeld compact quantum groups simply connected ?
+mo-478277 | Finding an overtwisted disk in a contact surgery diagram
+mo-401542 | Properties of finite dimensional, real division algebras that yield only $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$ and $\mathbb{O}$
+mo-330618 | Computing the difficult integral $\int_0^\infty J_0(x)^4\log(x)dx$
+mo-280281 | Provability in $S^1_2$
+mo-223515 | How to calculate log or exp of a value in GF(2^n) using log/exp table of GF((2^k)^m) where n=k*m?
+mo-132441 | Is the dual of $A^1(\Omega)$ known for arbitrary domains ?
+mo-72683 | Levy jump measure vs. Levy measure vs. sum of jumps
+mo-503485 | Reverse mathematics of $\mathbb{\Sigma^1_2}$-measurability
+mo-481043 | Existence of symmetric total measures
+mo-457855 | Are analytic solutions for the Navier-Stokes equations sufficient?
+mo-432251 | Zeros of inverse of dilogarithm
+mo-409727 | Conditional results on average size of Mertens' function
+mo-386608 | Multiplication law in a division algebra of dimension 9 over a non-archimedean local field
+mo-362045 | Elementary Iwasawa module
+mo-338883 | Local Class field theory for curves over $p$-adic fields
+mo-320502 | Pisot conjugates
+mo-296210 | working with symmetric groups presented via nonstandard generators
+mo-269442 | Has the Roelcke completion of a topological group any reasonable algebraic structure?
+mo-239668 | Is the analogue of the Simple Continued Fraction in p-adic number fields useful?
+mo-20798 | What is the distribution of the $L^\infty$ norm of minimal polynomials of numbers in a number field?
+mo-156002 | random maass waveforms
+mo-116244 | The natural generalization of Euler's derivation of the Basel sum
+mo-153787 | The "Level N modular equation for delta" in characteristics 3, 5, 7 and 13
+mo-497827 | Difference between Besov and Triebel-Lizorkin spaces
+mo-455015 | Klyachko-type inequalities for shifted Schur structure constants
+mo-41918 | Artin approximation theorem for analytic functions over a field of zero characteristic
+mo-379665 | Pocket billiards with balls in general position
+mo-334436 | Fractional Hajłasz-Besov-like similar to the Korevaar-Schoen-Sobolev spaces?

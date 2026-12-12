@@ -1,0 +1,63 @@
+mse-22106 | Best place to find open questions / latest research
+oeis-a081053 | A081053: Sum of a prime and the square of a prime.
+mo-102742 | weak hopf conjecture
+mo-503553 | Stolz conjecture
+arxiv-1810.09760 | Local curvature estimates for the Ricci-harmonic flow
+arxiv-1912.03534 | Generalized localization for spherical partial sums of the multiple Fourier series and integrals
+arxiv-2102.13422 | Existence and multiplicity of bound state solutions to a Kirchhoff type equation with a general nonlinearity
+arxiv-2201.09002 | Isolated Points on $X_1(\ell^n)$ with rational $j$-invariant}
+arxiv-2303.13454 | Towards the depth zero stable Bernstein center conjecture
+arxiv-2404.10465 | The Beauville-Voisin-Franchetta conjecture and LLSS eightfolds
+arxiv-2505.14672 | Complete quasimaps to $\mathsf{Bl}_{\mathbb{P}^s}(\mathbb{P}^r)$
+arxiv-2602.03283 | Orthogonal Approximate Message Passing Algorithms for Rectangular Spiked Matrix Models with Rotationally Invariant Noise
+wpc-strong-cosmic-censorship | Strong cosmic censorship conjecture (Christodoulou's formulation)
+mo-268789 | The number of simplicial and general $d$-polytopes with $d+3$ labelled vertices
+mo-228441 | Is there a Havel-Hakimi for geometric graphs?
+mo-310460 | Generating a Penrose tessellation around a given tile
+mo-72775 | Counting the independent sets of a comparability graph with maximum degree 3. Is it #P−complete ?
+mo-10958 | ANOVA analysis with no homogeneity of variances
+mo-165477 | Estimating total variation distance from a given distribution
+mo-47657 | Differential ideal membership problem
+mo-313823 | Computational complexity of sizes and number of orbits of a group acting on a set
+mo-151404 | How many sporadic simple groups are there, really?
+mo-463426 | Simple linear asymptotics for leaving time of particle in open-boundary TASEP
+mo-331720 | Conditional bound on RH for $\Re\left(\sum_{p\leq\sqrt{x}}\frac{(1/2)}{p^{1+2it}}\right)$
+mo-124851 | Books request on nonlinear recurrence relations.
+mo-384778 | Methods for multivariate polynomial equations over large finite fields
+mo-164362 | What is the projective dual of a planar graph?
+mo-414562 | Functional equation with Fourier transform and $\frac{1}{x} f(\frac{1}{x}) $
+mo-121838 | PROPs representations, free module analog
+mo-482894 | "Bad" valid edge contractions
+mo-424229 | How much "finitary combinatorics" can be emulated by an infinite Dedekind-finite set?
+mo-372557 | Color algebras and color involutions
+mo-294432 | minimum size of undecidable quadratic diophantine problems
+mo-222101 | Equidistribution of Brillouin zones
+mo-132634 | Restriction map between spaces of automorphic forms
+mo-495420 | Is there a simple criterion to determine when all weak solutions of an elliptic system are smooth?
+mo-424258 | Computational Theory problem
+mo-352685 | Advantage of fractional Fourier transform over multiscale wavelet
+mo-289876 | Large cardinals and elementary embeddings for infinitary languages
+mo-244240 | Integrable systems and Arnol'd - Liouville theorem
+mo-153264 | Duality between orbifold and quasi-Hopf algebra (twisted quantum doubles)
+mo-95052 | On randomly colored random chords
+mo-512667 | Finite generation of pro-p Galois groups
+mo-487924 | Is there a "multiple" Igusa zeta function?
+mo-466255 | Constructing a cyclic extension $L$ with given local behavior of a global field $K$ such that $L$ is normal over a subfield $F$ of $K$
+mo-43702 | What is the Shafarevich-Tate group of GL(2)?
+mo-41704 | Locally-trivial-cycles analogy for Arakelov classes instead of ideal classes?
+mo-396784 | Can maximal filters of nowhere meager subsets of Cantor space be countably complete?
+mo-369172 | Hitting measure/overshoot for random walk in $\mathbb{Z}$ with heavy-tail
+mo-346777 | J. F. Adams Proof of Cellular Approximation Theorem
+mo-325248 | Behavior of L-function in families of elliptic curves
+mo-306693 | The third (co)homology group
+mo-284314 | Diagonal cycles, Beilinson-Flach elements and p-adic L-functions
+mo-248964 | Other than the Higman group, what other candidates do we have for non-sofic groups?
+mo-220069 | Profinite topology on free metabelian group
+mo-176392 | On Skinner and Urban's $p$-adic L functions
+mo-127232 | Harmonic analysis on the Heisenberg group
+mo-307106 | What is the Jarlskog invariant, conceptually?
+mo-510658 | A Baire Boolean ring of size $\omega_1$ without SCP?
+mo-470537 | Which ζ-function controls the density of base=2 Miller–Rabin pseudoprimes?
+mo-428069 | Fourier transform of the hyperboloid
+mo-392172 | Removing Noetherian condition from cohomology and base change
+mo-355946 | I found a (probably new) family of real analytic closed Bezier-like curves; is it publishable?

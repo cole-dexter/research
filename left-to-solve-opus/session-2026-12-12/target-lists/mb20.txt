@@ -1,0 +1,62 @@
+mse-2728171 | The étale topos of a scheme is the classifying topos of...?
+oeis-a194696 | A194696: a(n) = 2*A194693(n).
+mo-220235 | What is behind the Hodge conjecture?
+mo-8729 | Are the C(S^n, S^n)'s homeomorphic ?
+arxiv-1812.06588 | A note on a conjecture for the critical curve of a weakly coupled system of semilinear wave equations with scale-invariant lower order terms
+arxiv-2004.06768 | d-elliptic loci in genus 2 and 3
+arxiv-2103.16001 | Classical Poincar{é} conjecture via 4D topology
+arxiv-2205.02109 | The van Est Map on Geometric Stacks
+arxiv-2305.12968 | Rigorous asymptotic analysis for the Riemann problem of the defocusing nonlinear Schrödinger hydrodynamics
+arxiv-2406.05635 | Gauss curvature flow to the $L_p$-Gaussian chord Minkowski problem
+arxiv-2506.09139 | Towards the $p$-adic derived Hecke algebra for weight one forms
+arxiv-2604.17737 | Some experimental results on stable equivalence of GST Links for the Generalized Property R Conjecture
+mo-264486 | What is vague convergence and what does it accomplish?
+mo-84687 | Characteristic  polynomials of certain random symmetric matrices and the complexity of random Morse functions
+mo-210921 | Does knowing $g, g^r, g^{r^2}, g^{r^3}, \dotsc$ sometimes offer a significant advantage in finding $r$?
+mo-412407 | Analogue of Kolmogorov/Arnold superposition for general manifolds?
+mo-447970 | You have $n$ rectangles of area $1$ and variable height. Pack as many as possible in a semicircle of area $n$. How many leftovers will there be?
+mo-98789 | Stability of the spectrum for perturbations of the boundary
+mo-432424 | Two questions about $\mathbf{PSL}(V)$ with $V$ a vector space over a division ring
+mo-288338 | Algebra for the Baby
+mo-134493 | Quantum Cellular Automata on Riemannian manifolds and geometric group theory
+mo-417791 | Finding a certain value of $\Gamma_p$
+mo-281070 | 3-Gerstenhaber algebra structure on the cohomology of deformation complexes?
+mo-67506 | Is there a probabilistic interpretation of Dedekind zeta functions?
+mo-331556 | Commuting flows problem for non-Lipschitz vector fields
+mo-137801 | Possible Hausdorff dimension of intersection of Besicovitch-Eggleston like sets
+mo-388588 | Hemispherical space filling hilbert curve
+mo-84413 | Calderón's complex interpolation: what is the corresponding classical theorem?
+mo-476344 | Tutte polynomials of square grid graphs
+mo-417682 | A weak analogue of smooth manifolds (reformulated)
+mo-364094 | Detect cycle in graph in logspace and linear time?
+mo-282369 | Selmer Group of number fields and Ideal lattices
+mo-199085 | Is there a ``Ladner's Theorem" for the PH-vs-PSPACE scenario?
+mo-101651 | inverse M-matrix times mixed-sign vector
+mo-484582 | Relation between $\mathcal{M}(\omega^{CK}_1, X)$ and $L_{\omega^{CK}_1}[X]$
+mo-408681 | Auslander-Reiten quiver of quiver algebra kQ where Q is of extended dynkin type D4~
+mo-336749 | Homotopy transfer of cyclic L-infinity algebras
+mo-282469 | hyperbolic "Green function" on a product of upper half-planes
+mo-229719 | What is the correct generalization of the Wirtinger derivatives to arbitrary Clifford algebras?
+mo-136828 | A non-separating surface in a 3-Manifold with Semibundle structure
+mo-83228 | Showing a solution of elliptic PDe is non-degenerate
+mo-508600 | Which processes admit good conditional growth rates bounds?
+mo-484670 | Connections between Jacobian of algebraic curve and its "tropical limit" - Jacobian/Sandpile group of a graph
+mo-459259 | How to write the division values of $\operatorname{sn}(u;k)$ as rational functions of theta functions with zero argument?
+mo-434052 | When can the trace on cohomology be computed as the Euler characteristic of fixed points?
+mo-413670 | Semistable model of product of modular curves
+mo-394064 | Construction of maximal abelian extensions of totally real fields complex-analytically
+mo-364311 | On a revised quantum Riemann hypothesis
+mo-342611 | Model for Shimura curves
+mo-321806 | From which layer we can apply Iwasawa's class number formula in Z_p extension?
+mo-301240 | Is there a model of set theory in which $\mathfrak p< \mathfrak b < \mathfrak q$?
+mo-273939 | Are Robin's Theorem and refined versions of it related to group theory?
+mo-243588 | Is there a natural way to generalize the so-called Bhargava-Shankar height for counting binary forms?
+mo-211035 | Ramanujan conjecture and covariance of Kloosterman sums
+mo-164989 | More information on Kruskal's treatment of Surreal numbers as an asymptotic behavior of a real valued function
+mo-121796 | Reconstructing a Lie group Banach representation from the Lie algebra rep. on analytic vectors
+mo-239671 | Can we solve the FGF problem by finding an appropriate action?
+mo-503448 | Killing the idempotent algebra $A\langle \frac{1}{f}\rangle$
+mo-461233 | The connection of Faltings height and Tate module
+mo-422884 | Lyapunov function utility in stochastic optimal control
+mo-385928 | module of differential and Weil restriction
+mo-341772 | Maximum Principles in Parabolic PDE with Neumann Condition

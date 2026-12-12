@@ -1,0 +1,63 @@
+mse-1817572 | Classification of irreducible (g,K)-modules for other g than sl2
+oeis-a060699 | A060699: a(n) = floor(A^(C^n)), where A = 2.084551112207285611..., C = 1.221.
+oeis-a392406 | A392406: a(n) is the maximum possible number of extensions of a sequence of any n integers, where an extension is the runs-resistance of th
+mo-475326 | Open problems in differential algebra and affine algebraic geometry
+arxiv-1809.02106 | Rank 2 local systems and abelian varieties
+arxiv-1911.12701 | Moduli theory, stability of fibrations and optimal symplectic connections
+arxiv-2012.10995 | A Surface Degeneration With Non-Collapsible Contractible Dual Complex
+arxiv-2112.12891 | Degenerations, fibrations and higher rank Landau-Ginzburg models
+arxiv-2302.10044 | Numerical Evidence for a refinement of Deligne's Period Conjecture for Jacobians of Curves
+arxiv-2404.02253 | Inflations for representations of shifted quantum affine algebras
+arxiv-2504.16771 | Projective Variety Recovery from Unknown Linear Projections
+arxiv-2512.22946 | Determining habitat anomalies in cross-diffusion predator-prey chemotaxis models
+arxiv-2611.12751 | Functorial Homological Mirror Symmetry for Acyclic Cluster Varieties
+mo-262988 | midpoint between two normal distributions for the Rao-Fisher metric
+mo-253296 | Unveiling hidden structures
+mo-37411 | A question about  indecomposable continua.
+mo-88611 | Decomposition of an integral operator into a composition
+mo-143288 | Preconditioner for finding the smallest eigenpairs of a large, but structured, matrix
+mo-17959 | Effect on connectivity when partitioning a graph
+mo-485088 | The orders of solvable Burnside groups
+mo-327817 | Smallest singular value distribution
+mo-164903 | Approximation of curves
+mo-477302 | Ring structure on Brauer group
+mo-337196 | Generalized Greenberg's conjecture for imaginary quadratic fields
+mo-141670 | Characterization of non-commutative local rings of orders 64 and 128
+mo-403332 | The Fourier transform of a compactly supported smooth function on Lie groups over $\mathbb{Q}_S$, where $S$ contains finitely many primes and $\infty$
+mo-173038 | Berkovich Analytification of the transseries
+mo-429235 | Proof that elements of Beppo-Levi-like spaces are functions (and not just distributions)?
+mo-146752 | Subclasses of distributions
+mo-486429 | Is there a method to determine whether a given function on $\Bbb R^n$ is harmonic or not under any metric?
+mo-425677 | Bailey's lemma in number theory
+mo-37725 | Generating random polygons from a given triangulation of points
+mo-303977 | Wasserstein distance to the set of Gaussians, relation to Boltzman dissipation rate
+mo-227033 | Restriction of $H^3(M_{24}, U(1))$ to $M_{12} \rtimes \mathbb{Z}_2$
+mo-137834 | Obtaining a pointwise bound on the convolution of two singular measures
+mo-500383 | Fadell-Neuwirth fibration for simplicial variant of Fulton-MacPherson compactification
+mo-426476 | Does Tarski's squaring theorem imply Axiom of Choice in NFU?
+mo-356867 | "Local" compactness properties beyond $\mathcal{L}_{\omega_1,\omega}$?
+mo-295795 | Complexity of $\Vdash_{\mathbb{P}}$ when $\mathbb{P}$ is a class definable iteration
+mo-250205 | Complications barring differential rings with an infinite number of derivations
+mo-160553 | Adding Generic Reals to Forcing Extensions
+mo-99575 | Is there a theory of Maaß forms over finite fields ?
+mo-513451 | Class number one problem for non-Galois cubic fields
+mo-488946 | Hard word problems for natural groups
+mo-467389 | Expansion of an ODE near irregular singularity
+mo-440960 | Is there a nice characterisation of when a sub-$\sigma$-algebra induces a measurable conditioning operation on the space of probability measures?
+mo-419384 | $\zeta(s) = \sum_{n\leq x} n^{-s} - x^{1-s}/(1-s) + ...$ through bounded-order Euler-Maclaurin?
+mo-401135 | the (non-existent) group of conformal transformations
+mo-371011 | Kubilius model in higher sieve dimension?
+mo-350789 | Proving that central zero of an L-function is multiple
+mo-326605 | Transversal deviation in first passage percolation
+mo-308587 | Order of magnitude of extremely abundant numbers and RH
+mo-286295 | limiting behaviour of integrated sign of small increments of a Gaussian process
+mo-252872 | In which sense does the quadratic variation depend on the considered filtration?
+mo-222747 | Modify exponential family representation to a semimartingale
+mo-180701 | State-of-the-art for the descent principle in relation to surfaces over a number field
+mo-133218 | Textbooks on Algorithmic Number Theory
+mo-333084 | Polynomial time decodable binary linear codes achieving $GV$ bound?
+mo-57990 | How to sample a 3-vector with given 2-margins?
+mo-477409 | Dual space of local Sobolev space on a manifold
+mo-431739 | Presentation complex and arbitrary $2$-dimensional CW-complex with same fundamental group
+mo-396320 | Action of diagonal automorphisms on the set of irreducible characters of $D_n(q)$
+mo-359756 | The bidual of the space of divergence-free vector fields

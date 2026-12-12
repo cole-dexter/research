@@ -1,0 +1,62 @@
+mse-2633765 | à la Shafarevich conjecture for the moduli space of Calabi-Yau manifolds
+oeis-a180638 | A180638: Phan Thành Nam's upper bound on the number of non-relativistic electrons bound to a nucleus of charge n.
+mo-191191 | Open problems in compressed sensing
+mo-72206 | Open problems in "Algebraic geometry by robin hartshorne"
+arxiv-1812.02032 | On the structure and slopes of Drinfeld cusp forms
+arxiv-2003.14154 | Local Langlands correspondences in $\ell$-adic coefficients
+arxiv-2103.06223 | Intersection K-theory
+arxiv-2204.13146 | Dimensional Reduction of B-Fields in F-theory
+arxiv-2305.07823 | Bistable wavefronts in the delayed Belousov-Zhabotinsky reaction
+arxiv-2405.09198 | Particle transport based study of nucleation in a ferromagnetic three-state spin system with conservative dynamics
+arxiv-2506.03319 | A Linear Kernel for Independent Set Reconfiguration in Planar Graphs
+arxiv-2603.22610 | Admissible pairs and $p$-adic Hodge structures III: Variation and unlikely intersection
+mo-352785 | Number of orders of distances between points on a line
+mo-138346 | Usefulness of polynomial ideals for graphs
+mo-245651 | Effective Lindemann–Weierstrass theorem
+mo-432324 | Intersection of subspace and subcubes
+mo-452079 | Analyzable functions and accelero-summation
+mo-102369 | MCMC with progressive demollification of delta distributions
+mo-436281 | Equivalence between two Sobolev norms on manifolds
+mo-296153 | "Shape Aware" Trees
+mo-139449 | Numerical solution to diffusion-like equation with negative diffusion coefficient region?
+mo-422613 | Finiteness of $\ell^2$-Betti numbers
+mo-283095 | What are algebraic systems and algebraic closure as defined by Kenjiro Shoda? Which are his main results on them?
+mo-82442 | Whitney approximation without second countable
+mo-347210 | Delayed Pólya's urn process
+mo-140287 | Fourier multiplier with a singularity on a convex curve
+mo-403309 | Recurrence relation for the moments of the GOE
+mo-88044 | Generalizations of Gram-Charlier and Edgeworth series?
+mo-478267 | Koszul duality of dg modules over polynomial algebra
+mo-419290 | Approximating the "magic" tree rotation: P or NP?
+mo-364707 | Federer's questions on the mass and comass norms
+mo-285448 | Error term for Vinogradov's three prime theorem
+mo-19982 | Upper bound on greatest prime of bad reduction for a plane curve
+mo-103984 | Interplay between two definitions of the transfer homomorphism.
+mo-486415 | What characterizes "every new real is generic"?
+mo-415296 | Covering number estimates on closed Riemannian manifolds
+mo-33741 | How to enumerate curves with a singularity once you know the corresponding Thom Polynomial?
+mo-284782 | Model ${\sf ZF}$ that "spreads" members of ${\cal P}(X)$
+mo-233860 | Lie algebra (co)homology of the Lie algebra of differential operators
+mo-140551 | Is there a monster behind the trees?
+mo-86833 | Measure Theoretic view of Hardy Littlewood Circle Method
+mo-50970 | p-adic L-functions of rational CM elliptic curves
+mo-485444 | How to evaluate species of the trivial source ring at modules which are not trivial source modules?
+mo-460945 | Computing the Dieudonné module of $\mu_p$ from Fontaine's Witt Covector
+mo-434336 | First order formula describing connected components
+mo-414996 | Have there been recent developments of Booker's approach to L-functions as distributions?
+mo-394751 | "Non-critical" zeros of $\zeta$ and the $\zeta$-cycles of Connes and Consani
+mo-365715 | The contraction principle in quasi metric spaces
+mo-343377 | Dependence of X in definition of Shimura variety
+mo-322657 | Class field theory and the class group
+mo-301936 | What is known about the homomorphisms from local to global Weil groups?
+mo-277743 | When are two pregeometries equivalent?
+mo-244110 | characteristic ideal of the Iwasawa module
+mo-212619 | Root number of an anticyclotomic twist
+mo-16746 | Killing Fields to Laplacian
+mo-122035 | Where does the name Euler System come from?
+mo-261219 | Homotopy equivalence of Kasparov's $KK$-Theory
+mo-504362 | Lower bounds for $\|f*g\|_1$ with mean-zero Lipschitz functions on $[0,1]$
+mo-463904 | Weakly null sequences in projective tensor products II
+mo-424663 | Example when Lorentz-Shimogaki condition satisfied with a specific Young's function
+mo-386527 | Heat equation damps backward heat equation?
+mo-345199 | Asymptotic stability of associated primes of graded local cohomology modules

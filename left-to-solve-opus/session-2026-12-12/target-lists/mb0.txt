@@ -1,0 +1,63 @@
+mse-107395 | Open problems with practical outcome in a visible future?
+mse-5131524 | How did Birch and Swinnerton-Dyer arrive at their conjecture?
+oeis-a335297 | A335297: Integers k such that for all m>k, d(m)/m < d(k)/k where d(j) = Min_{p & q odd primes, 2*j = p+q, p <= q} (q-p)/2.
+mo-375607 | Profound but not popular mathematical topics and notions
+arxiv-1806.03035 | Examples and non-examples of polyhedral Kähler surfaces
+arxiv-1907.09056 | A Remark on the Matter-Vacuum Matching Problem for Axisymmetric Metrics Governed by the Einstein-Euler Equations
+arxiv-2010.11135 | Filling braided links with trisected surfaces
+arxiv-2109.14517 | Shuffle algebras for quivers and R-matrices
+arxiv-2211.13845 | Derived quot schemes
+arxiv-2401.09156 | Symmetric varieties for endoscopic groups
+arxiv-2412.18558 | A new way to prove configuration reducibility using gauge theory
+arxiv-2510.16190 | Ribbonlength upper bounds for small crossing knots and links
+arxiv-2610.03384 | Nahm-Kirchhoff Moduli Spaces, Hyperkähler Quotient and 2D Field theories
+mo-306699 | Is there a fast algorithm to test positivity of all principal minors of non-symmetric matrix?
+mo-424363 | Applying 1D integral to matrix integral
+mo-47862 | Functions which form continuous curve with its own iterations
+mo-286696 | Constrained optimization over a trace functional
+mo-219113 | On factorization algorithms for $\mathcal{O}[x]$
+mo-288450 | Common insights into hypothetical complexity of graph problems
+mo-50421 | From power series to differential equations
+mo-364543 | Can a generic rope exert the same force as a rope with loops?
+mo-198774 | Solving a set of equations in a finite symmetric group
+mo-55535 | inferring the slope of a digitized line
+mo-363030 | Bounds for associated Legendre polynomials
+mo-187009 | Constructivity of zeros demanded by topological degree
+mo-437505 | Quantizing the size of a pro-$p$ group
+mo-229398 | Iwasawa theory, $\mathbb{Z}_p^{2}$-extension, Greenberg module
+mo-59448 | orthonormal basis of eigenvectors for laplacian on a concave polygon
+mo-255793 | Noncompactness of the Sobolev embedding in the critical exponent case
+mo-491140 | Given an n, which unit area planar convex region has the smallest maximal area inscribed n-gon?
+mo-441214 | How is SVD made resilient to high condition number?
+mo-392596 | Cutting convex polygons into triangles of same diameter
+mo-325147 | Fastest Algorithm to calculate Graph pebbling number?
+mo-245739 | Wiener-Ikehara Theorem and Signal Processing
+mo-158286 | Littlewood-Richardson rule for Schubert polynomials
+mo-53353 | Proving $\int_0^\infty \sin x/x \, dx=\pi/2$ by test functions and distributions
+mo-442780 | Ergodicity in irrational polygons and rational polyhedra
+mo-375435 | Estimating the hitting time for a SDE solution
+mo-304620 | The maximal unramified extension is the intersection of the maximal unramified extension of a localization?
+mo-259820 | Is the fusion argument on trees of uncountable height consistent?
+mo-184422 | non(Meager) in Random times Random extension
+mo-111110 | Embedding of F(4) in OSp(8|4)?
+mo-57764 | What happens geometrically when you take associated-graded (or complete, ...) of a group ring at its augmentation ideal?
+mo-495992 | Functional equation of twisted Asai L-function
+mo-473987 | A set theoretic approach to the Riemann hypothesis
+mo-445570 | Rates of convergence in the functional CLT/weak invariance principle for martingale triangular arrays
+mo-424481 | Status of Mazur's dimension conjecture on universal deformation rings
+mo-405137 | Family of residual representations compatible with a motive
+mo-378037 | Maximal abelian subgroups of the full collineation group $\mathrm{P\Gamma L}_3(q)$
+mo-353949 | Regular growth of ranks in Iwasawa tower
+mo-333428 | Adelic Mellin transform with nontrivial character
+mo-313952 | Class fields without class field theory
+mo-290333 | Hochschild cohomology of a universal enveloping algebra of a Lie algebra
+mo-261669 | Number Theory Problem for 1st/2nd Year Graduate Student
+mo-229050 | Cosemi-simple FRT Hopf Algebras
+mo-194231 | What is the Fourier transform of this function?
+mo-143201 | Rational iterations on $\mathbb{P}^1$ defined over $\mathbb{Q}$ and possessing a totally $2$-adic point of a high finite order
+mo-101917 | Ruelle inequality on a noncompact space
+mo-90909 | Problem with Shelah and Stern's paper on the Hanf number of the theory of Banach spaces
+mo-484277 | Longest TSP in the unitary disc
+mo-438515 | Is an equilateral triangle constructible in a Tarski plane?
+mo-405263 | Schauder basis in the Arens-Eells space
+mo-366810 | Explicit tensor product decomposition for the representations of PSL(2,q)

@@ -1,0 +1,62 @@
+mse-4248961 | Open problems in Proof theory and Logic
+oeis-a256060 | A256060: Queen Dido's puzzle (the founding of Carthage): a(n) is twice the maximal area of a polygon with 1) vertices on integral Cartesian
+mo-327040 | Is the exact solution of the wave equation for the scattering of waves by a disk/cylinder an open problem?
+arxiv-1804.07423 | The first cohomology, derivations and the reductivity of a (meromorphic open-string) vertex algebra
+arxiv-1904.12523 | Geodesic completeness of the $H^{3/2}$ metric on $\mathrm{Diff}(S^{1})$
+arxiv-2008.07289 | On finitely many resonances emerging under distant perturbations in multi-dimensional cylinders
+arxiv-2107.10826 | Double Rim Hook Cluster Algebras
+arxiv-2208.11465 | Low regularity theory for the inverse fractional conductivity problem
+arxiv-2311.01234 | Velocity averaging under minimal conditions for deterministic and stochastic kinetic equations with irregular drift
+arxiv-2409.02341 | Combinatorial description of Lusztig $q$-weight multiplicity
+arxiv-2509.24357 | Enumeration of Elliptic Curves via Elliptic Gromov-Witten Invariants of Four Dimensional Projective Fano Hypersurfaces
+arxiv-2607.26439 | Small Brownian Loops Hitting SLE$_2$: An Exact Natural-Content Limit
+mo-159342 | Coloring vertices in a cubic lattice graph and counting edges between vertices of identical and vertices of distinct coloration
+mo-127968 | Efficient (divergent) summation for sum of zetas at negative arguments?
+mo-469838 | The realization space of non-convex polyhedra - What is known?
+mo-265431 | Shape rotate, intersect; repeat: disk or empty set?
+mo-363002 | Monotile that tiles when you apply a rubber band
+mo-70103 | Extension of a homeomorphism
+mo-398074 | Relation between Laver generic reals
+mo-235019 | Probabilistic distribution of sandpile model type
+mo-78925 | Brownian particle with jump boundary condition
+mo-380869 | A Hadamard product representation for Keiper's $\tau$-function?
+mo-23969 | initial condition of a diffusion approximation
+mo-481769 | How to apply Pohlig Hellman using a very limited set of auxiliary inputs in that case?
+mo-262960 | Markov chain approximates a fractional diffusion
+mo-10013 | Term to describe how much harder an optimization problem can become after constraining a small part of the domain?
+mo-300904 | Character theoretic proof of the Littlewood–Richardson rule?
+mo-513401 | Mellin transform of product of two Whittaker functions
+mo-451217 | Supremum process of a Cauchy RV
+mo-406348 | Curvature function as a random variable with uniform distribution
+mo-340124 | The topological complexity of polytopes
+mo-256770 | Probabilistic proof for "regularity"
+mo-169001 | Carleman estimates on monotonicity formulas
+mo-75729 | Topological dynamics and Turing complete automata
+mo-458298 | Can Friedman's property fail at or above a supercompact cardinal?
+mo-395684 | A mean field SDE with hitting time
+mo-317195 | Generalizations of the "Curious Tiger" Polygon
+mo-271562 | Existence of elliptic surface on Riemann surface with marked points
+mo-209527 | Fixed points in the Bruhat-Tits building
+mo-121033 | Classical limit and Drinfelds realization of quantum groups
+mo-69826 | Find a second integral for Arnold's example
+mo-498670 | Pro-objects in a (2,1)-category of rings
+mo-476742 | Computing the truncations (“ancestors”) of a surreal number from its Hahn series representation (“normal form”)
+mo-450336 | Request for article in Rev. Roumaine Math. Pures Appl. (1981)
+mo-428405 | Does $\mathit{Suz}$ contain $M_{13}$?
+mo-408465 | Transcendentality of Coleman integral
+mo-381950 | Finite groups arising as Galois groups of maximal unramified extension of number fields
+mo-359966 | Asymptotic behaviour of solutions to system of ODEs
+mo-337684 | Rigid cohomology with support and dagger spaces
+mo-317039 | Compactification of Tychonoff spaces without full axiom of choice
+mo-294598 | Which continuous function is optimal for sieving?
+mo-265137 | Do the "Nielsen" IA-automorphisms of a profinite free group $\widehat{F}$ of rank 2 form a normal subgroup of $\mathrm{Aut}(\widehat{F})$?
+mo-235682 | Mahler's theorem in the primes
+mo-203729 | Existence and uniqueness of solutions for a nonlinear elliptic PDE
+mo-153254 | Integrality of normalised L-values
+mo-111199 | The influence of $\chi(s)$ on complex zeros of $\frac{\zeta(\overline{s})}{\zeta(1-s)} \pm \frac{\zeta(s)}{\zeta(1-\overline{s})}$
+mo-120786 | Family of hypersurfaces in (C^*)^2 corresponding to tropical family
+mo-491745 | How fast can we solve SVP using an SVP$_{\gamma}$ subroutine?
+mo-443831 | Asymptotic expansion of Jacobi function
+mo-414581 | A concrete description of the projective tensor product of Lipschitz spaces
+mo-376590 | Non uniqueness of center of the Banach-Mazur compactum
+mo-328252 | What is the suitable tensor product for Holder spaces

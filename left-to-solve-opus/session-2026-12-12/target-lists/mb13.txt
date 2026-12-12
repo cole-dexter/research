@@ -1,0 +1,63 @@
+mse-2279379 | What is the latest verified research on the 3x+1 Problem?
+oeis-a103990 | A103990: Reduced numerators of the hypercube line-picking integrand sqrt(Pi)*I(n,0).
+mo-104573 | Open problems in sub-Riemannian geometry
+mo-50570 | Real approximation for homogeneous spaces of linear algebraic groups
+arxiv-1810.10088 | Detecting $β$ elements in iterated algebraic K-theory
+arxiv-1912.09786 | Hodge ideals of free divisors
+arxiv-2103.00094 | Monoidal Abelian Envelopes with a quotient property
+arxiv-2202.03361 | Holomorphic anomaly equations for the Hilbert scheme of points of a K3 surface
+arxiv-2303.13687 | Sampling Algebra Structures on Minimal Free Resolutions
+arxiv-2404.11749 | Weyl group twists and representations of quantum affine Borel algebras
+arxiv-2505.16109 | Absolutely summing Carleson embeddings on weighted Fock spaces with $A_{\infty}$-type weights
+arxiv-2602.15211 | $\mathcal L$-invariants and deep congruences between newforms
+wpc-thomas-yau-conjecture | Thomas–Yau conjecture
+mo-254379 | Fuzzy layers in graphs and neural networks
+mo-220910 | Simpler proofs of certain Ramsey numbers
+mo-308112 | Can we transform $\int_\rho^1 (W_t - W_{t-\rho}) \,dW_t$ to make its law $\rho$-invariant?
+mo-51343 | generalization of (Rogers) dilogarithm
+mo-92320 | union of Stone-Cech remainders
+mo-145385 | Classification of maximal nonuniform Fuchsian lattices existent?
+mo-472595 | Stability of Hölder constants of frozen Itô stochastic integrals
+mo-308750 | Checking a Guarding for the Art Gallery Problem
+mo-149658 | Space of differential operators
+mo-457951 | Is there an infinite dimensional Stein's lemma?
+mo-300231 | Is there an Itō formula for random functions in infinite-dimensions?
+mo-115772 | Measurability issues in the proof of Fujisaki, Kallianpur and Kunita for stochastic filtering
+mo-375256 | Generalized Hardy operator and Lorentz gamma spaces
+mo-157952 | The Haar integral on uniform spaces
+mo-414321 | What is the formal definition of a stochastic PDE and a solution to a stochastic PDE?
+mo-99930 | Bloch-Kato conjecture and Wiles' numerical criterion
+mo-48219 | Building Lie-like algebras from modules over semisimple Lie algebras
+mo-423859 | Exact classifications of numerical sequences in combinatorics
+mo-372018 | Failure of Strichartz estimates for the wave equation: elaboration of a counter-example
+mo-291186 | Skewes' number and the ratio $\frac{\operatorname{li}(x^{1/2})}{\operatorname{li}(x)-\pi(x)}$
+mo-218560 | Will the following construction leads to an counterexample of strong mapping conjecture on realizable oriented matroids?
+mo-132221 | Quasicompactness of transfer operators associated to IID matrix products
+mo-491354 | Does Chekanov–Eliashberg DGA have Functoriality?
+mo-423538 | Constructing Ray class fields of $\mathbb{Q}(i)$ and division points of lemniscate
+mo-352072 | Algorithm to construct basis for Kac-Moody algebra
+mo-289823 | Large cardinals and reflection properties
+mo-242645 | When are maximal compacts same as maximal parahorics?
+mo-152982 | Commutators for quantum Lie algebras
+mo-92417 | $n$-th return of a random walk on $\Bbb Z^d$
+mo-512547 | Find Maass form with exact properties
+mo-486532 | What is the status of Mahler’s open problems (from 1946) about the irreducibility of star bodies?
+mo-464512 | Lie algebra cohomology of formal non-commutative vector fields
+mo-437005 | In search of a quick proof that groups acting freely on $\mathbb R$-trees are linear
+mo-416850 | A space with independent tightness
+mo-396694 | Universally measurable but not analytically measurable set
+mo-368683 | Is there a period ring B_dif?
+mo-346158 | On the meromorphic continuation of a multiple Dirichlet series
+mo-324934 | Universal and strong $Q$-sets
+mo-306466 | Parabolic variational inequality: regularity of the time derivative in $L^2(0,T;H)$?
+mo-284091 | Distribution of elements in ideal class groups of imaginary quadratic orders
+mo-248923 | Riemann hypothesis and additive structure of the integers
+mo-219176 | Normalizer of a reflection supgroup of a finite complex reflection group
+mo-17599 | Existence of multi-variable $p$-adic $L$-functions
+mo-126195 | Stable commutator length of elements in free groups.
+mo-302027 | Pure infiniteness of tensor product $C^\ast$-algebras
+mo-509459 | Mixed reiteration theorem for the complex method
+mo-470309 | Dual of homogeneous Triebel-Lizorkin
+mo-427494 | Request for a paper by Wightman and Gårding
+mo-392128 | Producing a minimiser for the Kantorovich problem from a minimiser of the Beckmann flow problem
+mo-353571 | Two algebraic guises of Alternating Sign Matrices: any connection?

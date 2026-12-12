@@ -1,0 +1,63 @@
+mse-191023 | Strict positivity on the diagonal of a particular integral kernel: A question from Simon's Schrödinger Semigroups
+oeis-a068307 | A068307: From Goldbach problem: number of decompositions of n into a sum of three primes.
+oeis-a395976 | A395976: Numerators of rational coefficients related to asymptotic of A336293.
+mo-47942 | Nonnegative to Positive Curvature.
+arxiv-1810.03220 | Towards a specialization map modulo semi-orthogonal decompositions
+arxiv-1911.12787 | Flags of sheaves, quivers and symmetric polynomials
+arxiv-2101.05338 | Newton-Okounkov bodies and Picard numbers on surfaces
+arxiv-2112.14943 | Non-jumping Turán densities of hypergraphs
+arxiv-2303.03823 | Desingulization of Quasi-smooth Derived Schemes and Virtual Fundamental Classes
+arxiv-2404.05727 | Hodge-Chern classes and strata-effectivity in tautological rings
+arxiv-2504.18903 | Numerical analysis of an H(div)-conforming divergence-free DG method with a second-order explicit Runge-Kutta scheme for incompressible flows
+arxiv-2601.04353 | Torelli loci, product cycles, and the homomorphism conjecture for $\mathcal{A}_g$
+arxiv-2611.22801 | Invariant distributions and common denominators in the Bernstein center
+mo-145356 | what's the best way to characterise the distribution of prime elements in simple perfect squared squares
+mo-25294 | how to sample a conditioned diffusion
+mo-35616 | State of the Art in Stable limits, embeddings, etc
+mo-86067 | Bound on coefficients in Young tableuax
+mo-133430 | Is the $d$-dimensional Arrangement of Trees still $NP$-hard?
+mo-169068 | Reynolds operator from the potential theoretic point of view
+mo-483888 | Classification of centralizers of elements of finite simple groups of Lie type
+mo-321481 | 3 questions around the Stone space of the free $\sigma$-algebra on $\omega_1$ free generators
+mo-161533 | Arctic Circle Theorems and the Wave Equation
+mo-476921 | What makes the surreals special among other surreal-like fields?
+mo-336148 | Research in compactifications of locally compact spaces
+mo-134019 | Numerical multivariate definite integration
+mo-392447 | The mystery of the jumps of functions with the prescribed jumps: Eisenstein series and hidden symmetries(?)
+mo-172927 | a question about Tsirelson's space
+mo-427058 | Sharpest version of semiclassical Calderon-Vaillancourt theorem
+mo-137841 | Could a non-algebraically closed PAC field be a finite extension of an ordered field?
+mo-48636 | Irreducible representations of W-algebra in case $\mathfrak sl_3$
+mo-425432 | Is the Kalman Filter computationally optimal for Kalman filtering?
+mo-376071 | What are the known convex polyhedra with congruent faces?
+mo-299043 | Compactness of semigroups of one-dimensional diffusions
+mo-225911 | How effective is using local property to test Shannon capacity?
+mo-135203 | Is there an Arctic Circle phenomenon for Amman-Beenker tilings?
+mo-500059 | Singular support of the IC sheaf of a Schubert variety
+mo-426091 | Constructing ordered fields with lattice structure from ordered fields without lattice structure, and vice versa, in constructive mathematics
+mo-355859 | Strengthening of Shoenfield's result on the recursive omega-rule
+mo-293570 | Exceptional Quantum Groups as FRT-Algebras
+mo-249126 | Strong solution for geometric brownian motion with varying drift and volatility
+mo-160177 | What is geometric engineering in quantum field theory?
+mo-96651 | The approximation to perturbed KdV Equation
+mo-513303 | Numerically computing the prime zeta function with splitting conditions
+mo-488591 | Sum of representations of primes by quaternary quadratic form
+mo-467188 | Gaussian primes in translations of lattices in $\mathbb{Z}[i]$
+mo-439747 | Abelianization of the inertia group
+mo-417600 | Which pentagon gives least packing density?
+mo-401032 | Joint mean values of arithmetic functions in sequences and families of sequences
+mo-370589 | Definition of Euler system of cyclotomic units
+mo-350101 | Fully explicit version of Atkinson's formula?
+mo-326517 | Exclusion processes from point of view of a tagged particle
+mo-307916 | Universally meager spaces and large cardinals
+mo-286001 | Easy parts for Hilbert class field?
+mo-251501 | $p$-divisible groups and Breuil-Kisin modules with coefficients
+mo-221597 | Apparent disparity between the results of two papers (nearest neighbours)
+mo-179717 | First passage percolation on a random geometric graph in the large connectivity limit
+mo-130517 | Simplifying an algebraic integer expression
+mo-331595 | Stationary phase method on supermanifolds
+mo-56281 | Domination in Nice Lattices
+mo-477147 | On the natural map $\mathrm{Br}(R) \rightarrow \mathrm{Br}(S)$ of Brauer groups
+mo-430996 | Proof of density of smooth functions in $H(\operatorname{curl})$ with $L^2$ tangential trace
+mo-395779 | Is Broué's abelian defect conjecture true for finite groups with abelian TI Sylow p-subgroups?
+mo-358152 | cuspidal unipotent representation in small characteristic

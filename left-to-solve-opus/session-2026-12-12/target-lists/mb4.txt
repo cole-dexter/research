@@ -1,0 +1,63 @@
+mse-1457065 | What does the Grothendieck's period conjecture mean?
+oeis-a000373 | A000373: Conjectured dimension of a module associated with the free commutative Moufang loop with n generators.
+oeis-a353794 | A353794: a(n) = A353791(sigma(A003961(n))), where A353791(n) = A003958(n) * A064989(n).
+mo-420253 | $\mathbf{P} = \mathbf{NP}$, what's the problem?
+arxiv-1807.11126 | Gelfand-Tsetlin degeneration of shift of argument subalgebras in types B and C
+arxiv-1910.07390 | Computational homogenization of time-harmonic Maxwell's equations
+arxiv-2011.02192 | $\mathfrak{sl}(2)$-type singular fibres of the symplectic and odd orthogonal Hitchin system
+arxiv-2111.08218 | The tightest knot is not necessarily the smallest
+arxiv-2212.10781 | On $J$-folded alcove paths and combinatorial representations of affine Hecke algebras
+arxiv-2403.09103 | Affine Frobenius Brauer Categories
+arxiv-2503.11988 | On completeness of local intertwining periods
+arxiv-2511.21014 | Stated Skeins and DAHAs
+arxiv-2610.25732 | Characteristic cycles and non-acyclicity classes for constructible étale sheaves
+mo-322075 | "Locally Nonplanar" graph
+mo-324281 | $r$-differential posets: current state of the art
+mo-418244 | A plane ray which limits onto itself
+mo-202581 | Criterion for weak convergence of probability measures on S' or D'
+mo-182939 | Does this permanent have a closed form?
+mo-252055 | When an Erdos-Renyi graph is locally tree like?
+mo-492841 | To partition the surface of a cube into connected congruent sets
+mo-336605 | Are all exceptional Schur covers sub-sporadic?
+mo-180168 | Solving polynomials of arbitrary degree
+mo-499544 | Is Fontaine-Laffaille theory compatible with reduction mod $p$?
+mo-348295 | Error term when truncating series for $1/\zeta(s)$
+mo-165204 | Question about doubly transitive groups with an n-cycle
+mo-426670 | Preconditioners for $Ax=y$ that rely on hierarchical statistical modeling
+mo-206512 | Finding an explicit constant in finite element error estimates
+mo-477841 | What's the asymptotic behaviour of $_1F_1(a,b,az)$ when $a\to\infty$?
+mo-184964 | Real points of zero-dimensional real algebraic varieties
+mo-488800 | Does the decomposability of $\mathbb{R} \setminus \mathbb{Q}$ imply the decomposability of $\mathbb{R} \setminus \{0\}$?
+mo-437030 | Almost conjugate subgroups of compact simple Lie groups
+mo-384371 | Maximum entropy distribution in the hyperbolic plane with given "mean" and "variance"
+mo-321704 | Connection Problem for the Confluent Heun Equation
+mo-234393 | k-Almost Primes in short intervals
+mo-154432 | Articles on (Strongly Regular) Graphs and Covering Arrays / Covering Designs?
+mo-509837 | Current knowledge on the cohomology of surface (pure) braid groups
+mo-437148 | What is the relationship between the Leech lattice and Dedekind eta function?
+mo-370185 | Forcing, constructibility, and random functions
+mo-302767 | How disconnected can a Seifert surface be?
+mo-257729 | The club filter in definable preorders
+mo-176907 | Interpretation of Hochschild Homology groups
+mo-103761 | Fast-growing hierarchy and Turing machines
+mo-515310 | Relation between the proportion of zeros of $\xi'$ on the critical line and the proportion of zeros of $\zeta$ on the critical line
+mo-491146 | Simple way to simulate SDE solutions?
+mo-471281 | Is $F: \mathbb T \times \mathbb R^d \times \Omega \to \mathbb R^d$ (constructed from Itô integral) Borel measurable in the product $\sigma$-algebra?
+mo-444915 | When does the set of Frobenius conjugacy classes happen to be the whole infinite Galois group?
+mo-422978 | Regularised value of cardinality of non trivial Zeta zeros:
+mo-402945 | Is the order of 2-torsion of Shafarevich-Tate group of $E/\mathbb{Q}$ always a square?
+mo-376384 | Galois groups as group schemes : a remark of Grothendieck to Serre
+mo-352788 | The "core" of complete Erdős space
+mo-331284 | Average minimal index of cyclic cubic fields
+mo-311911 | Can we abelianize quasi-isomorphisms of dga?
+mo-289321 | Identifying an ideal class, identify its norm form, and vice versa
+mo-255531 | Matrices with i.i.d. Heavy tail Columns
+mo-225332 | Grothendieck - A group as a sheaf over simplicial complexes
+mo-187535 | dual composition of binary relations
+mo-140510 | pullback of Lie algebra cocycles along Cartan connections
+mo-55881 | Fontaine's classification of p-divisible groups
+mo-71791 | Local freeness of direct images
+mo-481427 | About Carleson measures on the Hardy space on the bidisc
+mo-433731 | Evaluations of Kazhdan-Lusztig polynomials at $q=-1$ and $q=1$
+mo-403119 | What are the stable cohomology classes of the "orthogonal groups" of finite abelian groups?
+mo-363000 | A.C.M. van Rooij's *Non-archimedean functional analysis* (1978) is very out-of-print! Anyone know of any good alternatives?

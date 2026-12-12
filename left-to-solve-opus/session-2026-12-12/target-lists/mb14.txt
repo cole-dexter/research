@@ -1,0 +1,62 @@
+mse-229733 | Which side has winning strategy in Go?
+oeis-a104772 | A104772: If n<=2 then n else (if n is odd then 2*a(n+1) else p*q, where n=p+q, p<=q, primes).
+mo-118545 | What are the major open problems in design theory nowaday?
+mo-510194 | A mysterious statement by Martin and Solovay
+arxiv-1810.10450 | Bridge trisections in rational surfaces
+arxiv-1912.11702 | Conjectural large genus asymptotics of Masur-Veech volumes and of area Siegel-Veech constants of strata of quadratic differentials
+arxiv-2103.01509 | Hecke operators and analytic Langlands correspondence for curves over local fields
+arxiv-2202.13584 | Fractional integration with singularity on the light-cone
+arxiv-2304.01129 | Diffusive Limit of the Boltzmann Equation in Bounded Domains
+arxiv-2404.12179 | Local factors and Cuntz-Pimsner algebras
+arxiv-2505.21028 | Exploration of offsets of Cayley ovals and their singularities
+arxiv-2602.23173 | Invertible Calabi-Yau Orbifolds over Finite Fields II
+mo-140552 | Dependence of the constant in Korn's inequality on the domain
+mo-176680 | Computing the chromatic polynomial of graph modulo $x-3$
+mo-308070 | When does an "$\mathbb{R}$-generated" space have a short description?
+mo-495083 | Best time complexity upper bounds for Graph Isomorphism problem of several graphs / digraphs classes of bounded degrees
+mo-91414 | When are parabolic Kazhdan-Lusztig polynomials nonzero?
+mo-124552 | standard practice for large dense truncated svd computations?
+mo-472444 | Bottleneck for the search of a graph of chromatic number 6
+mo-308004 | Strongly reducible but not effectively interpretable
+mo-145781 | Representing quasianalytic functions in several variables
+mo-455708 | Grouping the zeros of imaginary parts derivatives of zeta on horizontal lines
+mo-297890 | Gamma convergence for control problems with changing domains
+mo-107779 | Series acceleration for more complicated types of oscillating series
+mo-365847 | Approximation in fractional Sobolev space
+mo-155661 | Largest permutation groups without "non-mixing" subgroups
+mo-407338 | Is there a classification of the first geodesic nets?
+mo-98088 | Node-Weighted Euclidean Steiner Trees
+mo-481673 | Two new formulas to solve the Bring quintic using only Jacobi $\vartheta_3(q)$ and $\vartheta_4(q)$?
+mo-423530 | The index of an order defined by a binary form
+mo-370969 | System of linear equations in positive characteristic
+mo-291164 | When does the function $F(x)=\frac{\operatorname{li}(x^{1/2})}{\operatorname{li}(x)-\pi(x)}$ reach $F(x) > 8$?
+mo-206630 | Uniform generation of Symmetric Plane Partitons
+mo-12667 | Term for the diameter of the complement of a graph?
+mo-490096 | Microsupport and Whitney stratification
+mo-421544 | Why can't $L_\beta$ contain a real coding a well-ordering of order-type $\beta$, when $\beta$ is a gap ordinal?
+mo-351894 | $\lt_{ip}$ is a well-defined well-ordering of iterable set premice
+mo-289296 | turning left modules into right modules over bialgebroids
+mo-239240 | Explicit calculations of small homotopy limits of CDGAs
+mo-151725 | Schwartz kernel of a pseudodifferential operator with singular symbols
+mo-89228 | Online Number Theory Video?
+mo-511945 | Is $H^3(k,\mathbb{Z})$ trivial?
+mo-486520 | Local Tate-Nakayama isomorphism made explicit
+mo-463947 | Which countable sets don't drastically change the definable topologies on $\mathbb{R}$?
+mo-435291 | Lubin--Tate formal group construction in local class field theory using group cohomology
+mo-415169 | Generalizing Voronoi summation and the inverse Mellin transform of $(2^{1-s} \pi^{-s} \cos(\frac{\pi s}{2})\Gamma(s))^n$
+mo-396645 | Is the term "Borel transform" appropriate here?
+mo-368174 | On isospectral planar domains (and a paper by Buser, Conway, Doyle and Semmler)
+mo-345763 | Largest observed value of $S(t)$
+mo-324638 | Curvature of tautological connections over the space of connections
+mo-304128 | Tarski number is not a quasi isometric invariant, an example?
+mo-281682 | Explicit Siegel-Walfisz theorem
+mo-248145 | Elementary classes of groups
+mo-218650 | Maximum relator and hyperbolicity
+mo-173722 | Power series defined by Witt vectors / Teichmüller representatives of p-adics
+mo-126184 | Alternating sums of the non-trivial zeros of $\zeta(s)$.
+mo-283719 | Eta quotient minimal polynomials - how to understand patterns?
+mo-507170 | Can these periods be cast as one-dimensional integrals?
+mo-468966 | $K_0$-basis modules with a unique extension related to parking functions
+mo-426513 | Reflexivity for the compact open topology on a topological $\mathbb{R}$-vector space
+mo-391926 | Computing theta functions of lattices in practice
+mo-353561 | Representation theory of 3-step nilpotent finite groups

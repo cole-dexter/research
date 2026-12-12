@@ -1,0 +1,62 @@
+mse-380216 | The classifying space of a gauge group
+oeis-a228803 | A228803: Denominators of rational numbers having continued fraction consisting entirely of 1s and 2s.
+mo-308587 | Order of magnitude of extremely abundant numbers and RH
+arxiv-1803.10716 | Orbifold hyperbolicity
+arxiv-1903.10072 | On the adjoint Markov policies in stochastic differential games
+arxiv-2007.13267 | Limit set of branching random walks on hyperbolic groups
+arxiv-2106.02518 | Cohomological DT invariants from localization
+arxiv-2208.01665 | K-theory Soergel Bimodules
+arxiv-2310.09288 | Free boundary regularity of vacuum states for incompressible viscous flows in unbounded domains
+arxiv-2408.02616 | Towards refined curve counting on the Enriques surface II: Motivic refinements
+arxiv-2509.11701 | The rectangle condition does not detect the strong irreducibility
+arxiv-2607.16364 | $0$-cycles and sheaves on abelian surfaces
+mo-397315 | Decomposition of non negative Radon measure into $L^1$ and $H^{-1}$ functions
+mo-269738 | Attempts to Solve the Euclidean TSP in the Complex Plane
+mo-500179 | Are $s$-harmonic functions analytic?
+mo-311641 | Combinatorial region-halfplane incidence structures
+mo-385777 | High-probability lower bound for norm of least squares solution when both design matrix $X$ and response vector $y$ are random (and independent)
+mo-76459 | Abelian sandpile models
+mo-40623 | Riccati differential equation and descent
+mo-254252 | Is this a quasi-crystal and/or a fractal?
+mo-103384 | Mean number of $n$-simplices per $(n-2)$-simplex in a triangulated $n$-manifold
+mo-393175 | Dense and decodable lattices in high dimensions
+mo-248678 | How many primes decomposed completely in an infinite tamely ramified Galois extension of a global field?
+mo-485705 | Sublocales corresponding to filters
+mo-277737 | How to solve this operator equation numerically?
+mo-107817 | Could unramified Galois groups satisfy a version of property tau?
+mo-328196 | What is the connection between Frechet Lie groups and Lie algebras?
+mo-515092 | To partition polygons into triangles that are all acute
+mo-465844 | Finding the paper "Polynomial Inequalities" by Borislav Bojanov
+mo-411941 | Which convex bodies roll straight?
+mo-349647 | Equiangular lines with symmetry requirements
+mo-263075 | Randomness in Commutative Algebra
+mo-178956 | Upper bound on the number of ismorphism classes of bilinear forms on $\mathbb{Z}^n$
+mo-84004 | White noise in Lie group
+mo-463856 | Poisson quantization vs quantization in atomic physics
+mo-397367 | Smallest modular tensor category with a multiplicity
+mo-321556 | Isoperimetric inequality for closed curves in $\mathbb{R}^n$
+mo-279733 | Local upper estimates for Neumann heat kernels
+mo-217707 | The least admissible above a dominating real
+mo-126338 | If M is an inner model containing all the reals, might every game in M be determined in V?
+mo-70727 | Erlangen program carried out explicitely?
+mo-500913 | On 'Walls' with 'non-tiles' - a variant of the Heesch problem
+mo-479441 | Distribution of this integral of Fourier multiplier
+mo-453664 | Joint tail for Brownian motion $P[B_{t_1}>g_1,...,B_{t_n}>g_n]$
+mo-431591 | Regular coherence of tensor algebras
+mo-409408 | The Tate-Nakayama theorem and inflation
+mo-383573 | Average size of class groups of cyclotomic fields: three perspectives
+mo-361680 | Opers and global differential operators
+mo-338182 | On $\sum_{\substack{1\leq d\mid n\\d<f(n)}}d$ and odd perfect numbers, for $f(n)$ the greatest prime factor or $\operatorname{rad}(n)$, respectively
+mo-317181 | How does the $\lambda$ invariant propagate with extra ramification?
+mo-294647 | Who proved the reflection principle in random walks and Brownian motion?
+mo-268889 | Gap two Sierpinski set?
+mo-238411 | Special fibre of Shimura curves over totally real number fields
+mo-206815 | The Prime Shuffle Puzzle
+mo-154174 | Automorphism group of simple lie type group
+mo-114515 | theta series of neighbours
+mo-133134 | First integrals of a 3D incompressible flow
+mo-495139 | Largest function spaces closed under multiplication and singular integrals
+mo-447358 | The ideal structure of the Haagerup tensor product of $C^{\ast}$-algebras
+mo-418164 | Quasi-syntomic descent and prismatic F-crystals
+mo-378937 | Opposite of the curl operator and Biot-Savart kernel
+mo-331657 | Graded commutative PBW bases

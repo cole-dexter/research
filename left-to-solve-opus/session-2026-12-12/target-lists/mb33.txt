@@ -1,0 +1,62 @@
+mse-4805933 | Galois theory in combinatorics
+oeis-a271082 | A271082: Triangle read by rows, the coefficients of the (3x+1)-polynomials.
+mo-333087 | Why to believe the Fargues geometrization conjecture?
+arxiv-1804.09702 | On Short Sums Involving Fourier Coefficients of Maass Forms
+arxiv-1904.12647 | Unitary quantum groups vs quantum reflection groups
+arxiv-2008.10661 | The virtual K-theory of Quot schemes of surfaces
+arxiv-2107.12555 | Iwasawa Theory for $p$-torsion Class Group Schemes in Characteristic $p$
+arxiv-2208.11952 | At the edge of a cloud of Brownian particles
+arxiv-2311.02464 | On Learning the Distribution of a Random Spatial Field in a Location-Unaware Mobile Sensing Setup
+arxiv-2410.16075 | Orbifold singularity formation along ancient and immortal Ricci flows
+arxiv-2509.26295 | P-adic Gamma classes and overconvergent Frobenius structures for quantum connections
+arxiv-2608.14410 | One-sided type-D Ricci-flat multi-centre metrics
+mo-143516 | NP-hardness of sparsest cut
+mo-125849 | Nontrivial lower bounds on Cheeger inequalities for Markov chains
+mo-436769 | Joint distribution of drawdown time and value of geometric Brownian motion
+mo-264738 | Can this nonlinear vector equation be solved analytically?
+mo-350906 | double shuffle lie algebra
+mo-69641 | recursive sum of products of bessel functions
+mo-396317 | Finite simple groups of automorphisms of finite simple Lie algebras
+mo-23259 | Thom first isotopy lemma in o-minimal structures
+mo-77206 | Mathematical Programming with other Algebras than Linear
+mo-378822 | Loeb measures and non-standard hull of Banach spaces
+mo-235375 | theta functions and Brownian motion
+mo-479581 | Existence of ergodic subgroup invariant to a product measure
+mo-253676 | Integrating an n-fold Cauchy product of a Fourier series
+mo-96459 | Deforming Fredholm sections
+mo-295633 | Saddle-point method for complex functional of real field
+mo-508711 | Geometric lemma in Mockenhaupt-Seeger-Sogge
+mo-449400 | What can be possible conditions for the solution of an autonomous ODE to be conservative with respect to the initial data?
+mo-406231 | Hilbert 10th problem for genus 2 equations
+mo-337233 | What subalgebras of $\mathfrak{so}(2n)$ or $\mathfrak{sp}(2n)$ are orthogonal to the centre of $\mathfrak{gl}(n)$?
+mo-255272 | Definition of the Stratonovich integral in Hilbert spaces
+mo-168645 | paper by Nakata on 2-adic Galois representations
+mo-75052 | Lyapunov Exponent using OpenTSTool
+mo-457876 | What are the ‘refinements’ in Christ's method of refinements?
+mo-383858 | Uniform incomparable consistency strengths
+mo-316576 | Numerical instability of the axis-angle representation of rotations in 3D
+mo-271192 | Decidability and Cluster algebras
+mo-206746 | Does $H_*(A^-_0(K))=\mathbb{F}[U]$ imply that $K$ is an L-space knot?
+mo-120958 | How to understand Givental's I- and J-functions?
+mo-65633 | Framework for primes vs random matrices
+mo-498281 | If the Riemann hypothesis is false, how short is the proof?
+mo-476392 | When is there a Lipschitz Kantorovich Potential?
+mo-450051 | Singularity category of a hypersurface associated to $M_{11}$
+mo-427555 | Fundamental group of adeles
+mo-408270 | Nonassociative quaternion algebras
+mo-380999 | Borel complexity of special unions of Polish spaces
+mo-359888 | Motive to motive via Langlands
+mo-337031 | Is the space of $p$-geometric rough paths is Homeomorphic to Frechet Space
+mo-317033 | sequences in non-abelian group cohomology
+mo-293640 | Module algebras and comodule algebras
+mo-264605 | Does this bound on an average over character sums have a more direct proof?
+mo-235363 | What is the Cantor-Bendixson rank of the space of first order theories?
+mo-203396 | Pro-G_p*G_q topology, profinite topology
+mo-152806 | Langlands program beyond CM fields?
+mo-110331 | Local curvature in a Cayley complex
+mo-105713 | Are the eigenvalues of Hecke operators distinct?
+mo-491702 | Additive combinatorics and the Waring-Goldbach problem
+mo-443705 | About isometric Banach algebra isomorphisms and WAP functionals
+mo-414254 | Cotangent complex of a formal thickening
+mo-375052 | Deep Holes of the tensor product of two lattices
+mo-327888 | A characterization of nuclear functionals in terms of continuity with respect to some special topologies on $B(X)$?

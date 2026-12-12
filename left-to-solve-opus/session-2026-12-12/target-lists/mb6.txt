@@ -1,0 +1,63 @@
+mse-1494496 | Is it possible for extremely ingenious but elementary proofs for famous problems to exist?
+oeis-a038360 | A038360: Ranks of certain relations among Euler sums of weight n.
+oeis-a363059 | A363059: Numbers k such that the number of divisors of k^2 equals the number of divisors of phi(k), where phi is the Euler totient function
+mo-455750 | Has there been any progress on this open problem about co-well-poweredness of accessible categories?
+arxiv-1808.03245 | Refined $\mathrm{SU}(3)$ Vafa-Witten invariants and modularity
+arxiv-1910.10347 | Simplicity of tensor products of Kirillov--Reshetikhin modules: nonexceptional affine and G types
+arxiv-2012.00062 | Peacock patterns and resurgence in complex Chern-Simons theory
+arxiv-2112.04281 | Kuperberg Dreams
+arxiv-2301.05310 | Optimization of Hybrid Power Plants: When Is a Detailed Electrolyzer Model Necessary?
+arxiv-2403.12708 | On the openness of the idempotent barycenter map related to a t-norm
+arxiv-2504.02720 | On the topology of real algebraic stacks
+arxiv-2512.04807 | Existence and uniqueness of the canonical Brownian motion in non-simple conformal loop ensemble gaskets
+arxiv-2610.31826 | Chern-Schwartz-MacPherson classes of symmetric powers and applications
+mo-152632 | Integration on Compact Semirings
+mo-321163 | Program to solve Optimization Problem
+mo-398216 | Marginalization of Wishart distribution
+mo-141245 | Main problems on lattice-basis reduction algorithms (such as LLL)?
+mo-178873 | Interpolation between $L_p$ and $B^s_{q,q}$
+mo-201925 | Smoothing operator raising the smoothness exactly by one
+mo-48971 | Has anyone found a way to determine the invariant measure of a one-dimensional jump-diffusion?
+mo-33365 | Wolfram's 2-state 3-symbol Turing machine
+mo-178234 | Mapping graphs to ordinals
+mo-490102 | Dehn function of a group from a non-proper action
+mo-33928 | A question about connected inner limiting sets
+mo-145278 | Parametric Solvable Septics?
+mo-426112 | Definition clarification: "regular directed distributions"
+mo-195210 | Centralizers of elements in free group algebras
+mo-43335 | hardness of identifying the number of local maxima for mixture of Gaussians
+mo-180443 | Kálmán filter with delayed (outdated) information
+mo-487417 | Complex traces in positive characteristic — is there a deeper meaning?
+mo-433548 | Is there any analogue of $\pi$ for non-Archimedean Euclidean fields?
+mo-379807 | What values are representable by Hackenbush stalks?
+mo-310338 | $\mathrm{NP}$-complete problems in graph theory: undirected vs. directed
+mo-230608 | Systematic treatment of folding and valued graphs
+mo-149232 | Minimum of the product of linear forms over a lattice
+mo-506993 | (Non)existence of Schrödinger operators with eigenvalues of infinite multiplicity at the bottom of the essential spectrum
+mo-432216 | Surjection of a short exact sequence induced by spectral sequence (from paper of Schneider/Stuhler)
+mo-36837 | When can I use Fourier Series to solve the heat/wave equation on $[0,L]$?
+mo-299416 | Dual of the space of all bounded holomorphic functions
+mo-254671 | Well-posedness of a stochastic differential equation in the Stratonovich sense
+mo-173128 | Forcing, cuts, and Dedekind-finite cardinalities
+mo-100876 | Proof of the existence of hyperimmune-free degrees
+mo-514319 | Uniform proof that absolute values extend to finite extensions
+mo-490801 | Understand the $\ell^2$-Betti numbers of the middle group of a short exact sequence
+mo-469975 | Roth's theorem for primes in a given arithmetic progression to a large modulus
+mo-442444 | Hyperbolic groups and residual finiteness
+mo-421524 | Analogs of the Weil conjectures for non-archimedian fields
+mo-402123 | Existence of a proper Morse function
+mo-37380 | In a locally contractible space can we find local bases of contractible sets whose closures are locally contractible?
+mo-352578 | Topology is to semi-decidability, coarse structures are to what?
+mo-330263 | Exponential sums with prime power modulus
+mo-311079 | Constructing a noncommutative algebra from a commutative algebra
+mo-287711 | Small cardinals related to topological convergence
+mo-253672 | Computing the Moebius function $\mu$
+mo-224679 | Universal Witt vectors in full complete closed p-adic space omega?
+mo-184208 | density of zeroes of Epstein zeta functions on vertical strips
+mo-136668 | A question on discrete numerical simulation on fluids mechanics
+mo-439102 | On equipartitions of surfaces of 3D convex regions
+mo-65154 | Norms in Galois extensions
+mo-479986 | Quillen-Suslin theorem for non-strict polydiscs in the sense of Berkovich
+mo-432963 | Does the Segment-Circle Axiom imply the Circle-Circle Axiom in a non-Euclidean Tarski plane?
+mo-401674 | A sequence of functions solving $-\Delta u_n + V u_n = u_{n-1}|_{\partial M}$
+mo-361646 | $\mathfrak{sl}_3$ webs without faces having a multiple of 4 sides

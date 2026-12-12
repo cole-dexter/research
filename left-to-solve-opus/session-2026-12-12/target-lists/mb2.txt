@@ -1,0 +1,63 @@
+mse-1259182 | Open problems in Banach spaces? universal spaces
+mse-861865 | Research Topics Needed
+oeis-a341516 | A341516: The Collatz or 3x+1 function T (A014682) conjugated by unary-binary-encoding (A156552).
+mo-392994 | Factoring integers of the form $n=p q^2$ using elliptic curves
+arxiv-1806.08731 | The maximum genus problem for locally Cohen-Macaulay space curves
+arxiv-1909.08885 | Blow-up for Strauss type wave equation with damping and potential
+arxiv-2010.14837 | On the inductive McKay--Navarro condition for finite groups of Lie type in their defining characteristic
+arxiv-2110.07148 | Denominators in Lusztig's asymptotic Hecke algebra via the Plancherel formula
+arxiv-2211.16302 | Open $r$-spin theory III: a prediction for higher genus
+arxiv-2403.02779 | Reverse inequalities for quasi-Riesz transform on the Vicsek cable system
+arxiv-2501.16859 | Jordan-Hölder property for shifted quantum affine algebras
+arxiv-2511.06984 | On a class of integrable deformations of the integrable hierarchy of topological type associated to a semisimple Frobenius manifold
+arxiv-2610.19585 | A short open space curve of unit width
+mo-415921 | Flat polynomials with factors of big height
+mo-378894 | Minimizing a certain norm of the identity operator on $\mathbb R^2$
+mo-429500 | the growth rate of poly-$\mathbb{Z}$ group
+mo-232921 | Functional limit theorem under random change of time
+mo-203476 | What is known about the complexity of this covering problem?
+mo-272100 | Reduction of integral for geodesic area to elliptic integrals
+mo-498919 | A lower bound on the number of involutions in nonabelian finite simple groups
+mo-348715 | Metric ($f$-divergence) on space of probability measures that satisfies pythagorean theorem
+mo-186183 | When is the ratio of Jacobi theta functions algebraic?
+mo-514279 | Efforts to obtain explicit results from “effectively computable” results
+mo-352180 | What is a sufficient set of links in a simplicial complex to represent any PL manifold?
+mo-176352 | weak convergence of the solutions to stochastic heat equation
+mo-430497 | How to construct this non-geometric mod $p$ Galois representation?
+mo-224086 | Is there any probabilistic characterization for generalized solvable groups?
+mo-500224 | Beardon's version of Poincaré's theorem for fundamental polygons
+mo-222236 | Coordinate chart of concave functions near a regular point in Alexandrov spaces
+mo-489507 | I can make any Schubert-Schur product combinatorially Schubert positive if …
+mo-437865 | Computing sums with linear conditions quickly
+mo-388669 | Variation in decidability of diophantine equations with field extension
+mo-323474 | Chromatic polynomial and the circle
+mo-23984 | Universal characterization and explicit description of elements of the group von Neumann algebra and the crossed product
+mo-155125 | Perturbations of positive-definite self-adjoint operators
+mo-51449 | Homogeneous linear stochastic DE with noncommuting coefficients
+mo-440338 | A question about computability and Turing machines
+mo-370616 | Rational cohomology of p-adic general linear groups
+mo-303549 | Leray spectral sequence for continuous functions on pairs of topological spaces
+mo-258710 | Axioms of Choice in constructive mathematics
+mo-181118 | A Question Regarding Weak Diamond
+mo-107497 | when is the property "being algebraically maximal" a first order property ?
+mo-515519 | On the recent irrationality proof for $\zeta(5)$
+mo-495016 | Sheaf theory and number theory in the seventies
+mo-472504 | First-Order Definability of Rings of Integers in Big Fields
+mo-445442 | Extreme confusion with the Gaussian measure on $\mathcal{S}'(\mathbb{R}^n)$ supported on $C^\infty(\mathbb{R}^n)$ and the issue of Borel sets
+mo-423339 | defining the upper ramification numbering
+mo-403293 | Solution of parabolic partial differential equation using singular perturbation method
+mo-377447 | Finding the nearest Apollonian gasket
+mo-353644 | Asymptotic of an integral
+mo-332562 | Unbalanced colourings of Penrose tiles
+mo-312742 | character table of $2D_{8}(2)$
+mo-290207 | Is there an algorithm for numerical approximation of (naive) period integrals
+mo-258879 | Ref Request: Extension Operators for Slobodeckii Spaces of Higher Order
+mo-226619 | Which Coxeter groups can be realized as affine reflection groups?
+mo-191485 | Centralizers in virtually special groups
+mo-141822 | Implications of a recent result on Benford's law
+mo-96482 | Actions of finite groups on exotic smooth manifolds of dimension >4
+mo-82257 | Invariant linear manifolds for multiplication by the independent variable in L^2 (R)
+mo-483253 | Gowers' dichotomy for quotients
+mo-436666 | On local-to-global theorem of $\mathrm{CD}^*(K,N)$ spaces
+mo-404060 | Weaker analogues of amenability for groups of piecewise projective homeomorphisms
+mo-366676 | $K$-group of category of bounded chain complexes of Projective modules with finite length homologies

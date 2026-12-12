@@ -1,0 +1,63 @@
+mse-1463216 | Asymptotic value of card drawing game
+oeis-a006991 | A006991: Primitive congruent numbers.
+oeis-a362939 | A362939: a(n) = minimum number of pieces needed to dissect a regular n-sided polygon into a rectangle (conjectured).
+mo-430672 | Are there any open sourced or crowd source math research projects?
+arxiv-1807.11828 | New Interior Transmission Problem Applied to a Single Floquet-Bloch Mode Imaging of Local Perturbations in Periodic Media
+arxiv-1910.07739 | Conjectures, consequences, and numerical experiments for p-adic Artin L-functions
+arxiv-2011.11069 | An asymptotic Alexander-Hirschowitz theorem for surfaces
+arxiv-2111.08989 | Wave scattering in layered orthotropic media I: a stable PML and a high-accuracy boundary integral equation method
+arxiv-2212.12198 | The half-quantum flag variety and representations for small quantum groups
+arxiv-2403.11242 | Transverse Magnetic ENZ Resonators: Robustness and Optimal Shape Design
+arxiv-2503.16881 | Weak admissibility of exponentially twisted cohomology associated with some nondegenerate functions
+arxiv-2512.03250 | Relative Thom Conjectures, symplectic and beyond
+arxiv-2610.27967 | The Fourier restriction problem for biradial functions
+mo-188 | What's the correct notion of determinant of a bilinear pairing?
+mo-324003 | Growth functions of finite group - computation, typical behaviour, surveys?
+mo-41725 | Factoring blocks of numbers
+mo-155179 | Potentially identity elements in an Abelian group
+mo-178876 | Positivity of the top Lyapunov exponent
+mo-237919 | Can there be a numerical system in which logarithms can be expressed in terms of exponentials in closed form?
+mo-491104 | Good Besicovich/Kakeya sets in high dimension
+mo-334232 | Does WRT invariant detect hyperelliptic involution on the genus 2 surface?
+mo-179803 | Ferenczi: minimal, uniquely ergodic, sublinear complexity systems are not strongly mixing
+mo-49577 | Voronoi polygons of general point patterns forced to honeycomb?
+mo-344508 | How do sets with unit fractional Hausdorff measure of dimension $>1$ look like?
+mo-16417 | Finitarily Markovian Finite Factors of Bernoulli Schemes
+mo-4266 | Sobolev norms of eigenfunctions
+mo-199579 | Which (polytopal) fans/polytopes are secondary?
+mo-458162 | Generalizations of Chevalley–Shephard–Todd's Theorem?
+mo-184288 | A Banach space with all Hilbertian subspaces complemeneted
+mo-487672 | Computing determinants of endomorphisms of Drinfeld Modules
+mo-436125 | Is this notion of "concrete bijection" transitive?
+mo-381940 | Are there any other regular compounds?
+mo-314621 | The set of homogeneous solutions of a clopen contains an hyperarithmetical set
+mo-233537 | Solving the sextic equation using univariate analytic functions and arithmetic operations
+mo-153629 | About sign changes of Li(x)-π(x)
+mo-509242 | Characterization of Bessel potential space embedding
+mo-433156 | What's the order type of the following set?
+mo-369217 | Regular representations of Galois groups
+mo-301750 | On the connections between Ruijsenaars-Schneider systems and other areas
+mo-256170 | Are there any natural theories T for which P=NP implies T proves P=NP?
+mo-176735 | Cheeger inequality for the maximal eigenvalue
+mo-101303 | Unitary Representations of $GL_2({\mathbb Q}_p)$
+mo-514833 | Why totally real cubic field, $3$ completely splits with $A'_0\ne 0$ is very rare?
+mo-490824 | Is the Burnside group exact?
+mo-470939 | What error term to expect
+mo-442843 | A variant of hidden subgroup problem (HSP)
+mo-421634 | Alternative formulation of the Ferrero-Washington Theorem
+mo-402194 | Stable homotopy type of $BG^{\wedge}_p$ in algebraic terms
+mo-374992 | Question about Ribet's converse to Herbrand
+mo-352615 | Analytic continuation of $f(x)=\sqrt{\frac{1-x}{1-x^p}}$ over the p-adics
+mo-330957 | Cubic, abelian analogue of a result of Mertens-Siegel
+mo-311810 | Results conditional on Langland's conjectures?
+mo-288976 | Question about the term $\sum_{ \rho} \frac{X^{\rho}}{\rho}$ in the explicit formula of $\sum_{n \leq X} \Lambda(n) \chi(n)$
+mo-255209 | Relationship among class field theory, modularity theorem, and the langlands program
+mo-225283 | The existence of zero-divisors in the universal enveloping algebra of an infinite-dimensional Lie algebra
+mo-184267 | Numerical Methods for stochastic PDE, from rough paths to backward equations
+mo-137193 | How can we describe explicitly the "infinitely complex differentiable" complex-valued local martingales?
+mo-456606 | Fokker Planck equation in the Stratonovich approach
+mo-66398 | WLD Banach spaces
+mo-480761 | Necessary condition for invertible knot concordance from both ends
+mo-433042 | Sufficient conditions for the weight function to have compact embedding of a weighted Sobolev space
+mo-402126 | The busy Star Guardian
+mo-362984 | Besov or Triebel-Lizorkin spaces versus Lorentz spaces

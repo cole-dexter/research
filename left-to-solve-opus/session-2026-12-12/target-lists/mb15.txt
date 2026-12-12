@@ -1,0 +1,62 @@
+mse-2302051 | The Classifying Topos of Local Rings and Algebraic Geometry
+oeis-a126236 | A126236: Maximum length of a codeword in Huffman encoding of n symbols, where the k-th symbol has frequency k.
+mo-133771 | Does this modified Hasse principle hold for curves?
+mo-510717 | What effects might be considered for each of the $(m,d)$ cases in EDMP?
+arxiv-1810.10492 | Reducing mod p complex representations of finite reductive groups
+arxiv-2001.07356 | Stability of the saddle solutions for the Allen-Cahn equation
+arxiv-2103.02853 | A multivariate normal approximation for the Dirichlet density and some applications
+arxiv-2203.13730 | Orbifold resolution via hyperkahler quotients: the $D_2$ ALF manifold
+arxiv-2304.01381 | Free resolutions constructed from bigradings on Lie algebras
+arxiv-2404.18535 | Adaptive (re)operations facilitate environmental flow maintenance downstream of multi-purpose reservoirs
+arxiv-2505.21477 | Variétés réelles connexes non stablement rationnelles
+arxiv-2603.02868 | The stabilizing effect of the microstructure on the 3D magneto-micropolar equations
+mo-99732 | Itô's Formula on a bounded Domain
+mo-176316 | What's the big deal about $M_{13}$?
+mo-283645 | 2-complexes which are coarse-grained graphs
+mo-48717 | Escher, Conway,  Kali, etc.
+mo-77005 | What is the smallest rectangle that will contain all squares of size 1 to 33?
+mo-106862 | Estimating the volume of a semialgebraic set from above
+mo-471894 | Convex polygons that can be cut into sets of m mutually congruent convex pieces in exactly n ways
+mo-307504 | Dependency of the Wasserstein distance on the parameter: a differential perspective
+mo-141883 | What are the best bounds to date on the maximum girth of a cubic graph?
+mo-450210 | Can the stabiliser of a 'parabolic end' of a group stabilise an invariant line?
+mo-290596 | conformal mapping and rational function
+mo-102857 | Integration on high dimensional sphere
+mo-365429 | Independence results on pure algebra
+mo-148551 | Questions on de Branges' work on the Riemann hypothesis
+mo-406391 | A randomized version of straight-edge and compass construction
+mo-92176 | Best known constant for parallel sorting
+mo-481281 | Combinatorial rule for Schubert times Coxeter-Schubert
+mo-423396 | The Grassmann twist-map, an associated semi-group action, and RSK
+mo-368095 | Estimating a combinatorial summation regarding multinomial distribution
+mo-286612 | $q$-analog of an integral from quantum field theory?
+mo-203826 | Recognizing Schwartz regular distributions
+mo-123126 | Do isogenies with rational kernels tend to be surjective?
+mo-488016 | Second Quantization with Coulomb potential
+mo-420581 | Discrete logarithms and primitive elements in finite fields
+mo-350614 | What's the role of commutation relations in stochastic mechanics?
+mo-287871 | Can Woodin's fast function forcing kill Shelah cardinals?
+mo-235759 | A three-rope tangle that is equal to its mirror tangle
+mo-146099 | The Fuchsian monodromy problem
+mo-87864 | Diffusion processes in wide generality
+mo-510832 | Is the $\sqrt{x}$-normalization and logarithmic scaling canonical in the explicit formula?
+mo-486496 | Factoring integers by counting number of prime factors in number fields
+mo-463806 | Multi-scale 3- and 5-arm exponents for critical planar percolation
+mo-434864 | $L(1,\chi_d)$ for even d
+mo-415124 | Question about infinitude of $m$-irregular primes
+mo-396531 | Is there a relation or formula between the correlations of the nontrivial zeros of the Riemann zeta function and the correlations between high points
+mo-366361 | Best known upper bound for Dedekind zeta function on line $\sigma=1$ in the $t$ aspect
+mo-344466 | Solutions to holonomic $D$-modules: when are they square-integrable?
+mo-324409 | Minimum Simple Burger-Mozes Type Group
+mo-302523 | On the convergence problem of box counting for the Rössler attractor
+mo-281065 | On the divisor function in a summation
+mo-247677 | Roots of exceptional complex reflection groups
+mo-218055 | Entropy of the Scenery factor in the $T,T^{-1}$ transformation (RWRS)
+mo-173631 | Arithmetic analogs of vertex algebras?
+mo-124515 | linear forms in abelian logarithms and a conjecture of Lang
+mo-282156 | On the coherence of a Néron-ring
+mo-506915 | Finite generation of the ring of representations
+mo-466391 | About the naturality of Krasnoselskii genus on Variational Methods
+mo-426111 | Chow ring of an affine line with a double origin
+mo-391742 | Minimal set generators ideal submaximal minors
+mo-353374 | Banach lattices $X$ for which $L_p(\mu)\subset X$ or $X\subset L_q(\mu)$

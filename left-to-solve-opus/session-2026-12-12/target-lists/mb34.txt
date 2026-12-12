@@ -1,0 +1,62 @@
+mse-4847208 | Does the idea of creating a perfectly random problem to solve this have any merit, or is it completely useless quackery?
+oeis-a278832 | A278832: Maximal material difference at the end of the n-th ply of a chess game.
+mo-33396 | Razborov's response to Almost Natural Proofs
+arxiv-1805.05724 | Simple transitive $2$-representations of left cell $2$-subcategories of projective functors for star algebras
+arxiv-1905.00085 | Regularity of elliptic and parabolic systems
+arxiv-2009.05372 | Blow-up results for semilinear damped wave equations in Einstein-de Sitter spacetime
+arxiv-2108.05286 | The canonical representation of the Drinfeld curve
+arxiv-2208.12072 | Singularities of local models
+arxiv-2311.12479 | Representations of the super-Yangian of type $B(n,m)$
+arxiv-2410.18008 | Birational geometry of blowups via Weyl chamber decompositions and actions on curves
+arxiv-2510.01330 | Finiteness and injectivity of Prym maps for cyclic coverings
+arxiv-2609.13483 | On Donkin's Tilting Module Conjecture IV: New Frontiers
+mo-85105 | Maximum number of 4-colorings of planar graphs (precise version)
+mo-115003 | Practical way to check for geometric convergence
+mo-370966 | Chernoff-type bounds for continuous-space Markov chains
+mo-26346 | Limit Distribution of Topological Form of Polyhedra with Large Number of Edges
+mo-344519 | Is the commensurator of a tree lattice a simple group?
+mo-66795 | a little question about Heegaard splitting
+mo-396018 | Happy ending problem – Why not a proof by induction?
+mo-227370 | Blossoms and Colorings
+mo-71086 | Mod p theta correspondence
+mo-376962 | Is there a Hausdorff space whose "covering problem" has intermediate complexity?
+mo-232690 | How to obtain a quantization of the algebra of functions of a given space?
+mo-477815 | System of quadratic inequations
+mo-252909 | Generalization of trace and associated determinant
+mo-95942 | The Dunkl intertwining operator $V_k$ on $C(\mathbb{R}^d)$
+mo-293377 | Existence of solution to a martingale optimal transport type problem
+mo-508381 | Constructing hard to solve TSP instances
+mo-448775 | Why wavelet methods are not popular anymore in nonparametric statistics?
+mo-405591 | Research on graph theory
+mo-335530 | Functional Weak Convergence of Maximum Likelihood Estimator
+mo-253673 | Modular parametrization abelian varieties
+mo-167796 | Relation between Maier's theorem and a conjecture of Montgomery and Soundararajan
+mo-72587 | What are dressing transformations, in the context of Poisson-Lie groups?
+mo-456476 | 3-divisibility of Manin constant for elliptic curves with 3-torsion
+mo-379748 | Games and the right mathematical framework for GANs
+mo-313858 | Lipschitz property of holonomies fails when stable leaves $W^s(x)$ inside the leaves $W^{ss}(x)$
+mo-269876 | Finite State Markov Chain for randomly sampled data
+mo-203174 | Greenberg and Iwasawa Theory
+mo-120046 | What else does the Tate-Nakayama lemma tell us about class field theory?
+mo-64693 | Phase perturbations in oscillatory integrals
+mo-498149 | Course notes for Galois Representations of Frazer Jarvis from 2006
+mo-476322 | Characterisation of Bessel process
+mo-448374 | Do closed subsets of the generalised Cantor space have an analogue of the perfect set property?
+mo-426791 | Can Picard’s existence and uniqueness theorem be proved by using the implicit function theorem？
+mo-408158 | Closedness of a subset of probability measures on $C([0,1])$
+mo-380895 | Two generalizations of the Verblunsky Theorem
+mo-359497 | The numerical evaluations of special values of $L$-functions associated to modular forms
+mo-335904 | Second order non-instantaneous impulsive evolution equations
+mo-315620 | What is the current status on the corank conjecture for Selmer groups (2)?
+mo-293584 | A formal group scheme in explicit local class field theory
+mo-264567 | Is conjugacy problem hard in braid group?
+mo-234352 | Property of a derivative in global field
+mo-200083 | Grothendieck's Period Conjecture and the missing p-adic Hodge Theories
+mo-152717 | Stochastic calculus for several inputs
+mo-109096 | Honeycomb-type properties of the Delaunay triangulation and Voronoi diagram
+mo-104535 | Are there $p$-adic modular forms for non-congruence subgroups?
+mo-490872 | Multiplicities of Specht modules for sub-FI-module of FI#-module
+mo-443566 | Sweeping out the disk: what comes out?
+mo-413955 | Interpolation of Sobolev/Besov spaces in the limiting case q = ∞
+mo-374867 | Are these two versions of Sobolev embedding related?
+mo-327592 | Algorithm to compute the largest submodule of two given modules, containing a common submodule

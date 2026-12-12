@@ -1,0 +1,62 @@
+mse-5116875 | Exotic Smooth/PL Structures on Projective Spaces
+oeis-a333586 | A333586: Skewes numbers for prime n-tuples p1, p2, ..., pn, with p2 - p1 = 2.
+mo-34980 | How can an approach to $P$ vs $NP$ based on descriptive complexity avoid being a natural proof in the sense of Raborov-Rudich?
+arxiv-1806.00267 | Moduli spaces of abstract and embedded Kummer varieties
+arxiv-1907.02782 | A note on optimal $H^1$-error estimates for Crank-Nicolson approximations to the nonlinear Schrödinger equation
+arxiv-2010.05596 | Topological recursion and uncoupled BPS structures I: BPS spectrum and free energies
+arxiv-2109.10564 | Unique continuation for the heat operator with potentials in weak spaces
+arxiv-2211.04174 | Edgeworth Expansion by Stein's Method
+arxiv-2401.04387 | On the ill-posedness for the Navier--Stokes equations in the weakest Besov spaces
+arxiv-2412.13310 | A type-theoretic definition of lax $(\infty,\infty)$-limits
+arxiv-2510.08786 | The p-adic distance of special points to subvarieties
+arxiv-2609.34437 | Higher dimensional local class field theory
+mo-435255 | Discrete isoperimetric problems
+mo-479007 | Is the exponent of $2$ in the Pythagorean theorem the "same $2$" as $[\mathbb{C} : \mathbb{R}]$?
+mo-291168 | Spectrum of magnetic Laplacian
+mo-227091 | Laplace transform of a integral function of CIR/CEV process
+mo-296970 | Discrete Gaussian free field for a closed manifold
+mo-507071 | Where do these characters come from?
+mo-366771 | Are these two kernels isomorphic groups?
+mo-199039 | Support of a Measure with Characteristic Functional Continuous in $L_p$, $1\leq p <2$?
+mo-56242 | Question on a result stated in Iwaniec's "Topics in Classical Automorphic Forms" Ch. 12
+mo-36336 | Bounding archimedean lengths of fundamental units
+mo-194549 | Integral over a point process. Asymptotic of the dispersion
+mo-439707 | Continuity of density of SDE
+mo-233460 | regular triangulations of the product of two simplices
+mo-62358 | Legendre Function "Types"
+mo-261512 | Geometry of the positive definite cone, versus homogenization of elliptic PDEs
+mo-497052 | Distribution of the numbers of prime factors of large integers
+mo-441249 | Pancake sorting problem – Is computing f(n) NP-hard?
+mo-395845 | Proof that any hyperbolic group has Rapid Decay property
+mo-325642 | Structural Stability on Compact $2$-Manifolds with Boundary
+mo-248003 | Directed cage graphs
+mo-158669 | Algorithms to compute largest gap between smallest nonzero eigenvalues of sparse symmetric matrix
+mo-53360 | Is there a manifold structure on a space of conformal maps?
+mo-445277 | Possible extensions of a conjecture (perhaps now a theorem) proposed by Sylvester
+mo-375916 | The entropy of a partition of unity
+mo-307288 | Time functions of non-deterministic Turing machines
+mo-260002 | Rabin's proofs of emptiness and complementation problems for automata on infinite trees
+mo-188088 | Dehn twist about an arbitrary curve
+mo-111370 | Can there be a global linear ordering of the universe without a global well-ordering of the universe?
+mo-59193 | Fourier coefficients of newforms
+mo-49616 | How to use the Lefschetz trace formula on infinite dimensional spaces?
+mo-474295 | Kolmogorov complexity of Brownian motion
+mo-445592 | Naïve definition of a measure on a fractal
+mo-424809 | What are the good maximal compact subgroups in $p$-adic unitary groups?
+mo-405376 | Estimating $\left| \sum_{n \leq x, n \neq p} \frac{\Lambda(n)}{n^{\sigma + it} \log n} \frac{\log x/n}{ \log n} \right|$ on RH
+mo-378108 | Can you define the absolute Galois groupoid in von Neumann–Bernays–Gödel set theory?
+mo-355788 | A Jacobian of the Cayley graph
+mo-333797 | Is there a converse to Vatsal's theorem on congruence of p-adic L-functions?
+mo-314625 | Gelfand spectrum as a measure space
+mo-290985 | Functions specializing to theta functions of lattices of different dimensions and to a rational function
+mo-262366 | Techniques for estimating mixing times of Metropolis-Sampling on uncountable state spaces
+mo-22949 | Computation of low weight Siegel modular forms
+mo-195364 | Consequences failure of $\tau$ conjecture
+mo-143839 | Zeros of Ramanujan tau L-function
+mo-104453 | Explicit defining equations for the Leopoldt locus
+mo-91256 | Hartshorne's proof of the birational invariance of the geometric genus
+mo-485143 | For which natural numbers $n$ do there exist natural numbers $a,b,c$ such that $\dfrac{a}{2b+3c}+\dfrac{b}{2c+3a}+\dfrac{c}{2a+3b} = n?$
+mo-438613 | Is the hypotenuse operation associative in every Tarski plane?
+mo-406067 | Undecidability for hyperbolic Wang-tilings - pentagons, heptagons, octagons, oh my!
+mo-369835 | Semigroups associated to binary necklaces and their semigroup algebra
+mo-323910 | Sheaves on Rectifiable Sets

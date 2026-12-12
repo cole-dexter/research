@@ -1,0 +1,62 @@
+mse-2378141 | A characterization of the "Direct Integral" construction in terms of the properties it satisfies?
+oeis-a162175 | A162175: Primes classified by weight.
+mo-149815 | Automorphisms of the L-function associated to an elliptic $\mathbb{Q}$-curve
+mo-513661 | Was a computational hardness argument ever used to solve a mathematical conjecture?
+arxiv-1811.01541 | Towards conservativity of $\mathbb{G}_m$-stabilization
+arxiv-2002.01904 | An upper bound conjecture for the Yokota invariant
+arxiv-2103.02890 | Boundedness of area operators on Bergman spaces
+arxiv-2204.02069 | Mirror symmetry on levels of non-abelian Landau--Ginzburg orbifolds
+arxiv-2304.08367 | Ill-posedness of the two-dimensional stationary Navier--Stokes equations on the whole plane
+arxiv-2404.19439 | Invariant divisors and equivariant line bundles
+arxiv-2505.22380 | Intrinsic enumerative mirror symmetry: Takahashi's log mirror symmetry for $(\mathbb{P}^2,E)$ revisited
+arxiv-2603.08404 | Instanton construction of the mapping cone Thom-Smale complex
+mo-433126 | An atlas for the enumeration of planar maps
+mo-175747 | Measures, orthogonal to holomorphic functions
+mo-272240 | When is the minimal Martin boundary closed?
+mo-467351 | Implementation of Friedman's algorithm of reconstructing simple polytopes
+mo-70151 | A Question on Koszul duality and $B(\infty)$ structures on $HH^*$
+mo-104870 | distribution of the coordinates of the second eigenvalues of a large d-regular graph
+mo-470403 | Special value of the Artin--Mazur zeta function in arithmetic dynamics
+mo-306866 | Fast algorithms for external angle computations
+mo-141337 | Where can I look up some Schubert calculus numbers?
+mo-447793 | What are all the order types of maximal chains of $\Delta^0_2$ sets?
+mo-288509 | On groups without word growth $\succeq\exp(n^{1/2})$
+mo-89469 | Possible homogeneity of infinite dimensional Sierpinski carpet analogues?
+mo-360367 | On submodules of vector fields
+mo-143402 | Closed-form expressions for dual norms of real normed vector spaces
+mo-404393 | Scissor congruence for foliated polygons
+mo-91483 | Best lower bound for proof complexity of graph asymmetry
+mo-480598 | Primitive multiplier of a Ramanujan series
+mo-419812 | Sharp Dirichlet heat kernel estimates in exterior domains?
+mo-366115 | A canonical map from a Euclidean cone-manifold $M^3$ to $\mathbb{E}^3/\mathrm{Hol}(M)$
+mo-285605 | Does the Riemann characterization of the hypergeometric function have a q-analog?
+mo-201745 | Transitive closure of balanced bounded mass transport
+mo-119318 | "Soft" Voronoi cells or statistical criterias
+mo-487352 | Indiscernibles in the patterns of resemblance universe
+mo-419638 | Cardinality of proper classes
+mo-3471 | Are the asymptotics of Fourier coefficients to periodic solutions of ODE known?
+mo-285766 | The Strong Compactness Cardinal of $n$-th Order Logic
+mo-235670 | (Co-) Homology of free nilpotent Lie Algebras
+mo-143455 | n odd: $\bf\Delta^1_n$ wadge degrees are $< \bf\delta^1_{n+1}$
+mo-86990 | Effective lower bound for class numbers of cyclotomic fields
+mo-510189 | Is the following newly discovered tiling really non-MLD with Penrose P3?
+mo-486397 | Pro-l group inside a pro-unipotent group
+mo-461831 | Are higher Chow groups and motivic cohomology isomorphic for smooth schemes over a Dedekind domain?
+mo-434583 | Philosophy behind Zhang's 2022 preprint on the Landau–Siegel zero
+mo-41511 | Most "natural" proof of the existence of Hilbert class fields
+mo-395934 | Seeking a precedent – two-stage Gaussian integration?
+mo-366237 | Are the ordinates of the non-trivial zeros of $\zeta(s)$ uniformly distributed around the mid points of Gram point intervals they can be mapped to?
+mo-344331 | Sum of inverses of zeros of $L$-functions
+mo-323524 | Arbitrary distortion of cyclic subgroups of solvable groups
+mo-302393 | The Rise and Fall of Dictators & How it Depends on Our Choice
+mo-280886 | Computing weight of Galois represenetations
+mo-245276 | An asymptotic formula involving the $2$-torsion subgroup of the class group of real quadratic fields
+mo-215445 | Applications and main properties of hyperfunctions
+mo-172318 | $L^\infty_\mathrm{loc}$ assumption in global existence for Boltzmann equation
+mo-123843 | Generalized pure braid groups
+mo-270682 | Representation of elements in affinoid algebra
+mo-505932 | Does there exist some result about vector-valued non-commutative measure spaces?
+mo-464374 | Find reasonable definition for endpoint Lorentz function spaces $L^{\infty,q}$ via the idea from endpoint Triebel-Lizorkin ${\scr F}_{\infty,q}^s$
+mo-426108 | Distributions taking values in a TVS which is not locally convex
+mo-391321 | Torsion-free subgroups in arbitrary lattices
+mo-351244 | What is the meaning of the coefficients of the Alekseev-Torossian associator

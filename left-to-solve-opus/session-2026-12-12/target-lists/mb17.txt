@@ -1,0 +1,62 @@
+mse-2577336 | Is there a closed form for $\,_4 F_3(1,1,1,3; 3/2,5/2,5/2;1)$?
+oeis-a171110 | A171110: Gromov-Witten invariants for genus 2.
+mo-182 | Is there a finite-index finite-depth II$_1$ subfactor which is more than $7$-super-transitive?
+mo-54143 | What's the Kirby Diagram of a universal $\mathbb{R}^4$?
+arxiv-1811.05050 | Incorrigible Representations
+arxiv-2002.09852 | Training Linear Neural Networks: Non-Local Convergence and Complexity Results
+arxiv-2103.04202 | Spectral stability for a class of fourth order Steklov problems under domain perturbations
+arxiv-2204.10300 | The McKay Conjecture and central isomorphic character triples
+arxiv-2304.12167 | Unit inclusion in a non-semisimple braided tensor category and non-compact relative TQFTs
+arxiv-2405.06612 | Non-finite type étale sites over fields
+arxiv-2505.23497 | Hermitian modular forms and algebraic modular forms on $SO(6)$
+arxiv-2603.17939 | A Real Shafarevich Conjecture for Universal Covers
+mo-422540 | Continuity of Radon transform w.r.t the angle
+mo-153994 | Reflexive (hyperbolic) graphs
+mo-260027 | When do almost all these invariants of tensors vanish?
+mo-437858 | Weaker versions of the Riemann series theorem in constructive mathematics
+mo-46930 | In search for isotropic graphs: Straight lines and parallels
+mo-104559 | When is Prim(A) of an infinite discrete group hausdorff ?
+mo-450149 | Relation between the additive Haar measure on $(K,+)$ and the multiplicative Haar measure on $K^{*}$ for a global field $K$
+mo-297275 | Interactions between pseudoline arrangements and braid groups?
+mo-140760 | Prokhorov's theorem for finite signed measures?
+mo-428174 | Find $\mathbb{Z}$-basis of module over Dedekind domain provided its pseudobasis
+mo-284024 | How important is the Atangana-Baleanu fractional derivative, the main recent development in fractional calculus?
+mo-84271 | Distribution of the sizes of conjugacy classes in the symmetric group.
+mo-353437 | A new "adversarial" Wasserstein distance?
+mo-143126 | complex contour integral calculation after Möbius transformation
+mo-403684 | $k[X_1,\ldots,X_n]/Q$ is UFD for non-singular quadratic form $Q$ and $n\ge 5$
+mo-88569 | Deformation of the product of symmetric functions
+mo-480365 | How dense are quotients of smooth numbers?
+mo-419790 | Proof of an explicit formula for $\pi_0(x)$
+mo-365467 | Best known primality test for the whole intervals of integers up to $10^{20}$ — like the sieve of Eratosthenes
+mo-285581 | Holonomic modules and Holonomic functions
+mo-201128 | Mass Transportation Through Wonderful Roller
+mo-106299 | Question regarding a statement in `A proof of Jantzen conjectures'
+mo-486459 | Hölder type estimate for Besov functions
+mo-415866 | Direct proof that the set of badly approximable numbers have full Hausdorff dimension without using Schmidt games
+mo-339510 | Integrability/regularity of Lyapunov exponents
+mo-285000 | Stochastic calculus using non-Brownian motion.
+mo-23504 | Minimal Backtracking Proof Tree
+mo-143046 | Softwares to draw euclidean polyhedral surfaces
+mo-86943 | Is there a PDE for this phenomenon?
+mo-51002 | Cyclotomic periods in Cohen ring of norm field
+mo-485760 | Orthogonal analogue of Deligne's non-residually finite extensions of $\mathrm{Sp}_{2g}(\mathbb{Z})$
+mo-461276 | Approximating $\zeta'/\zeta$ (and its derivatives) by a finite sum
+mo-434405 | Can one define in ZFC a directed system of embeddings on the class of all linear orders realizing the surreal line as the direct limit?
+mo-415015 | 2-ball billiards in a circle
+mo-395689 | Certificate for computation of ideal class group
+mo-366175 | On the difference between Malliavin derivative and Gross-Sobolev derivative
+mo-344212 | Division in the universal enveloping algebra
+mo-322989 | Classification of mod p Galois Representations for l not equal to p
+mo-302380 | The Fock space vs the Hilbert space in the context of quantum field theory
+mo-280625 | Endomorphism rings of a compatible system of Galois representations
+mo-244475 | approaches to Apollonius circle problems
+mo-212831 | Possible $\mathsf{NP}$ complete problem from number theory
+mo-167498 | Global Artin reciprocity law from Local class field theory
+mo-123347 | Constructing black noise with non-standard analysis
+mo-267963 | Canonical models of Shimura varieties for GL2
+mo-504613 | Is convolution in $\ell_1(\mathbb Z)$ an open map?
+mo-464092 | Exact structures on representations of a finite group
+mo-424684 | Decidability of the solvability of quadratic systems
+mo-391114 | Representability of flat cohomology by a group scheme
+mo-34829 | A morphism from proper to affine is constant?

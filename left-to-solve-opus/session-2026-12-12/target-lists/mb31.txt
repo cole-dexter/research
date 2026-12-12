@@ -1,0 +1,62 @@
+mse-3880570 | Open questions in algebraic geometry that need insights from computations
+oeis-a237628 | A237628: a(n) is the smallest product of prime numbers such that all numbers from 6 and 2n can be written as the sum of two prime factors (
+mo-324214 | Open problems in Sobolev spaces
+arxiv-1804.02424 | On topological invariants of algebraic threefolds with ($\mathbb Q$-factorial) singularities
+arxiv-1904.12086 | Global mild solutions of the Landau and non-cutoff Boltzmann equations
+arxiv-2008.02299 | Secondary fan, theta functions and moduli of Calabi-Yau pairs
+arxiv-2107.05921 | Families of Canonical Local Periods on Spherical Varieties
+arxiv-2208.09404 | Locally conformally symplectic deformation of Gromov non-squeezing
+arxiv-2310.19770 | Lagrangian subvarieties of hyperspherical varieties
+arxiv-2408.06233 | Generic motives and motivic cohomology of fields
+arxiv-2509.15018 | An Intrinsic $L_{\infty}$-Algebra on the Khovanov-Sano Complex
+arxiv-2607.21328 | Magnetic relaxation for the MHD equations via the stable manifold method
+mo-202443 | Is it true that centrality measures in SNA are indicative for most important vertices only?
+mo-208867 | Eliminating Gibbs phenomenon, and approximating with jumping functions in Fourier Analysis : An attempt and a question in this regard
+mo-473747 | Geometric interpretation of trace of a linear operator
+mo-280987 | What is the relationship between the Khovanov-Rozansky homology of a digraph and that of a link?
+mo-365675 | On folding a polygonal sheet
+mo-70757 | Reflection spectrum from a Fibonacci quasicrystal
+mo-401739 | Variational principle for relativistic gas dynamics
+mo-243658 | Group of Lie type as expanders: explicit estimates
+mo-91110 | Exotic uniform algebras
+mo-389682 | Spectral gap of $AA^{T}$ for Bernoulli random matrix A
+mo-244263 | Efficient Dirichlet approximation (continued fractions?) over a number field
+mo-481899 | Representation of Dirac-delta distribution in subspace of functions
+mo-263321 | Is flatness of Wigner Ville Distribution of error function in Fourier Approximation possible? Is it required?
+mo-101104 | Fourier analysis on crystallographic groups
+mo-307478 | Solving elliptic equation in rational functions
+mo-513893 | Collapsing ranks in leafless graphs without choice
+mo-451749 | Graph-theoretic quasi-crystals?
+mo-406991 | Rigid points of $\mathrm{Co}_0$
+mo-345869 | Explicit form of S-matrix on the line
+mo-258067 | Algorithm for Finding the Center of an Optimal Stereographic Projection
+mo-177123 | Are there workable numerical approaches for the pentagon equation?
+mo-76890 | How to estimate the pressure?
+mo-459341 | Local systems on $\mathbb P^1$ and on the formal punctured disc
+mo-396891 | Uncountable homogeneous rectangles for subsets of $\omega_2\times\omega_2$
+mo-319445 | α-Mahlo vs weakly compact cardinals
+mo-275576 | What Turing degree would allow you to "compute" the axioms of ZFC in some countable model of ZFC?
+mo-20990 | Is the classification of supercuspidal representations a wild problem?
+mo-122362 | First Order PDE Solution Method Issues
+mo-70217 | K-theory and rings of integers
+mo-499442 | Randomness in $\omega^\omega$ and other measure relativization
+mo-478013 | Computing the second Vassiliev invariant only using the configuration spaces of triples and quadruples of points on a knot
+mo-451026 | Do the difficulties in generalising Henstock-Kurzweil still exist if every subset of $\mathbb R^n$ is Lebesgue measurable?
+mo-429384 | Infinitely ramified $p$-adic representations as limits of finitely ramified $p$-adic representations
+mo-408535 | Explicit Chebotarev in function fields
+mo-383063 | Isotopy Classes and Embeddability of Products in $\mathbb{R}^2$
+mo-361038 | Čech functions and the axiom of choice
+mo-337774 | Cheap bound on $\zeta'(s)/\zeta(s)$ or $L'(s,\chi)/L(s,\chi)$?
+mo-317056 | Topological characterization of closed surfaces
+mo-294612 | Integrals of real analytic functions
+mo-265791 | complex numbers over algebraic numbers, continuous cohomology
+mo-236521 | Modify Process to a Semimartingale
+mo-204298 | What is the kernel of the map $Out(\widehat{F_2})\rightarrow GL_2(\widehat{\mathbb{Z}})$?
+mo-153870 | Amenable groups acting on the real line, that are not subexponentially-amenable
+mo-112241 | Finiteness property of the general linear group over a polynomial ring in multi-variable?
+mo-12554 | cell complexes and higher graph theory
+mo-492013 | Derived linear dual of Banach space(Frechet space) in condensed $\mathbb{R}$ vector space
+mo-44530 | Unicity of branched covering of sphere, and Hurwitz numbers
+mo-417146 | Covering number $C^k$-balls in $C(\mathbb{R}^n)$
+mo-378388 | Hilbert transform on weighted Sobolev spaces
+mo-32857 | Lipschitz orthonormal frames on submanifolds of $\mathbf{R}^n$ ?

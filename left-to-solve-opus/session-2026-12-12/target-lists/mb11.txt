@@ -1,0 +1,63 @@
+mse-2012619 | Name for Unsolved Problem
+oeis-a072564 | A072564: Numbers m such that the absolute values of the real and imaginary part of zeta(1/2 + m*i) are both < 1.
+oeis-a399821 | A399821: Maximum number of elements in an admissible tuple with consecutive gaps at most 2n.
+mo-484182 | Maximum number of connected components of surfaces in three dimensions, what is known?
+arxiv-1810.09054 | A conjectural extension of the Kazhdan-Lusztig equivalence
+arxiv-1911.13095 | Crandall-Lions Viscosity Solutions for Path-Dependent PDEs: The Case of Heat Equation
+arxiv-2102.07942 | Dirac index of some unitary representations of $Sp(2n, \mathbb{R})$ and $SO^*(2n)$
+arxiv-2201.06132 | Lipschitz geometry of pairs of normally embedded Hölder triangles
+arxiv-2303.05215 | Higher Chow groups with finite coefficients and refined unramified cohomology
+arxiv-2404.05878 | Log Calabi-Yau pairs of birational complexity zero
+arxiv-2505.07144 | A remarkable functor on $G$-modules
+arxiv-2601.11271 | A de Rham weight part of Serre's conjecture and generalized mod $p$ BGG decompositions
+wpc-langlands-functoriality | Langlands functoriality conjecture
+mo-50467 | Statistical estimation of singular values and vectors
+mo-249888 | Algorithm for counting the number of strings at a particular edit distance
+mo-355091 | Counting prime ideals and an explicit Landau prime ideal theorem
+mo-74069 | Polynomials in graphs
+mo-121786 | Characterizing the Dual of $W_0^{s,p}$
+mo-168885 | d-regular partitions and permutations
+mo-48088 | Unique equilibrium states for systems without specification
+mo-314423 | Permutations and framed braids as cyclic operads
+mo-16125 | Closed form Information measure on a dataset
+mo-474963 | Measure theory for non-Hausdorff topological spaces
+mo-335867 | Integration with values in a topological vector space
+mo-128882 | Fastest Digit Extraction for Any Irrational Number
+mo-386363 | When exactly is the principal AGM equal to the optimal AGM?
+mo-168141 | branching schubert calculus
+mo-425773 | Question on G. Perelman's paper "Elements of Morse theory on Aleksandrov spaces"
+mo-123415 | Optimal control
+mo-483788 | Bipartite Representation of a Directed Graph
+mo-424831 | Smallest eigenvalue separation in the Gaussian ensemble of random matrices
+mo-375807 | Finding the decorated permutation of a non-reduced plabic graph
+mo-295329 | First appearance of "structure tree"?
+mo-225625 | Kostka polynomials in root systems other than A
+mo-133615 | fixed vector of a generic representation of GL(n,F)
+mo-497312 | Discrete Fourier transform converges to torus and real Fourier transforms in what sense?
+mo-425345 | The meaning of $L_{\chi}^2(G(\mathbb Q) \backslash G(\mathbb A)^1)$
+mo-352959 | Transverse knots with knot types of strongly quasi-positive knots
+mo-290554 | Poincare constant on non-convex domain
+mo-244255 | Computing 3-term connection coefficients for wavelets
+mo-155439 | Algebraic equations for modular parameterizations
+mo-96352 | Lubin-Tate vs cohomological approach to local CFT
+mo-512887 | Groups whose Schreier graphs have few ends
+mo-488075 | An almost Koszul algebra
+mo-467044 | Analytic number theory and condensed mathematics
+mo-439440 | Which cardinal $\kappa\geq \omega_1$ is critical for the following property...?
+mo-417353 | Majorizing $|\{\alpha\}-1/2|$ by trigonometric polynomials
+mo-397598 | Explicit invariant map in local class field theory
+mo-369606 | Monster group as automorphism group of a distributive lattice
+mo-347021 | Are $p$-adic analytic Lie extensions asymptotically bad?
+mo-326158 | Satake correspondence for groups over finite field
+mo-307620 | Weak Leopoldt Conjecture for the Split Prime $\mathbb{Z}_p$-extension
+mo-284560 | Image of the ideal class group of an imaginary quadratic field under a homomorphism
+mo-250234 | Equality of Hecke L-functions
+mo-220960 | Propagation of modularity and the Artin conjecture
+mo-177326 | Can $Ded(\kappa)$ be a supremum?
+mo-128756 | How much do idempotent ultrafilters generate in terms of semigroups?
+mo-313236 | Is the category of inclusion prespectra bicomplete?
+mo-514535 | Does condensed mathematics recover Helemskii's homological algebra of topological vector spaces?
+mo-474143 | Distributions of random walks on boundaries of balls in hyperbolic metric spaces
+mo-429121 | Constant in Naor and Neiman's Assouad Theorem
+mo-394677 | Generalized prime number theorem and Riemann Hypothesis for non-number math objects
+mo-357298 | Cwikel–Lieb–Rosenbljum inequality including zero resonances

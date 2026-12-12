@@ -1,0 +1,62 @@
+mse-3477463 | $2$'nd Law of thermodynamics in a relativistic gas?
+oeis-a201278 | A201278: a(n) specifies the quadratic extension sqrt(a(n)) for A201047(n).
+mo-2460 | Important (interesting) unsolved problems
+arxiv-1801.02513 | Genus zero Gopakumar-Vafa type invariants for Calabi-Yau 4-folds
+arxiv-1902.02275 | Cyclotomic expansions of HOMFLY-PT colored by rectangular Young diagrams
+arxiv-2005.08253 | Uniform Steiner bundles
+arxiv-2104.07119 | Multidimensional scaling and visualization of patterns in distribution of nontrivial zeros of the zeta-function
+arxiv-2205.05951 | A geometric realization of the center of the small quantum group
+arxiv-2307.06194 | On the Lau group scheme
+arxiv-2406.13309 | On the Invalidity of Lemma 2.5 in our previous work on the Powell Conjecture
+arxiv-2506.21166 | Morphisms on the modular curve $X_0(p)$ and degree $6$ points
+arxiv-2605.10506 | Global uniform regularity for the 3D compressible MHD equations near a background magnetic field
+mo-510933 | Asymmetric power-sum equation with unequal cardinalities
+mo-484641 | $\int_0^\infty \left|\int_x^\infty \cos(2\pi t)\cdot \left(\frac{1}{t+1/4}-\frac{1}{t-1/4}\right) dt \right| dx={}$?
+mo-184197 | Numerical solution of SDEs with colored noise
+mo-401255 | Asymptotics of holonomic recurrences and the Birkhoff-Trjitzinsky method
+mo-427887 | Minimax estimation rate of sparse vector $w_\star$, w.r.t. mixed norm $\|\hat w_n-w_\star\| := \|\hat w_n - w_\star\|_2 + \|\hat w_n-w_\star\|_q$
+mo-95225 | Ideal theoretic proof of the second inequality of global class field theory
+mo-429410 | $2^2 \cdot U_6(2)$ and $2^2.2^{1+20}U_6(2)$ in $\mathbb{M}$
+mo-284663 | A quantity associated with a smooth groupoid
+mo-128912 | Shortest loop containing 0 in continuum percolation
+mo-409414 | Probability that a drifted Gaussian process does not hit zero
+mo-277077 | Equivalence of Itō and Stratonovich equations and how we ensure that the latter are well-defined
+mo-57629 | Where can I find analogues of combinatorial central limit theorems for other groups
+mo-314812 | Projective modules over maximal orders of central simple algebras
+mo-127213 | Good bounds for the number of $n$-dimensional crystallographic groups ?
+mo-349048 | Wrapping juggling balls
+mo-79821 | Conditional expectations onto masas in type III factors
+mo-474505 | Additive characters from coarse quotient maps
+mo-415335 | Completeness of the space $L^p$ and the Axiom of Countable Choice
+mo-354978 | Recent work on Pseudo-Laplacian and Pseudo-cuspform in the spirit of Riemann Hypothesis after the work of Bombieri and Garrett
+mo-280055 | Closed form for 2D lattice sum
+mo-193677 | What mathematical models can analyze and optimize systems based on gossip?
+mo-97974 | Set of physical states of FQHE on closed Riemann surface = ?
+mo-484062 | Diamonds on supercompact $\kappa$ after a $\kappa$-c.c. forcing
+mo-406294 | Is there a correspondence between principles of omniscience and computability classes?
+mo-335719 | Open restriction and Fourier transform on irreducible subquotients of perverse cohomologies
+mo-281999 | Two definitions of conformal inclusion
+mo-229044 | Malliavin derivative under change of measure
+mo-135713 | a question on CM elliptic curves
+mo-79565 | Forcing the nonexistence of a certain set
+mo-508118 | Is there a proof of Schafer's theorem for alternative divisible rings of characteristic 2?
+mo-484290 | Moment of Hermite's function of Gaussian
+mo-458936 | Non-abelian ray class fields for local fields
+mo-433491 | Successive minima, polar lattices and local fields
+mo-413249 | Sum of Kloosterman sums with oscillating factor
+mo-393231 | Computability assertions for Riemann zeta zeros
+mo-363586 | Path integrals on statistical mechanics
+mo-342242 | Is there an equivariant simplicial deformation retract of Teichmüller space?
+mo-321674 | Rational points on a curve of genus $\geq 2$
+mo-297841 | Countable elementary sub-structure of the automorphism group of the binary rooted tree
+mo-272605 | Computation Hasse unit index for biquadratic fields
+mo-243515 | Adiabatic elimination of a variable in a system of nonlinear stochastic ODEs?
+mo-210509 | Looking for an effective irrationality measure of $\pi$
+mo-163405 | "Almost" prime k-tuples in intervals
+mo-121251 | Why has Sacks' "Measure-theoretic uniformity" not been more influential?
+mo-209979 | Hodge–Tate structures of modular forms
+mo-501437 | Calculating an Induced Map on Local Cohomology Modules
+mo-458679 | Major indices of standard tableaux of shapes obtained from addable cells of a given Young diagram
+mo-421732 | Is the Grassmannian of a Banach space an infinite dimensional manifold?
+mo-384280 | Okada-Schur functions and the Martin boundary of the Young-Fibonacci lattice
+mo-337325 | What is the Wiener measure of the set of curves with given Hölder constant on a Riemannian manifold?
