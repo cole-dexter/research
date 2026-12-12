@@ -1,0 +1,4 @@
+Interior cells verified 8064
+Terminal cells verified 6144
+Terminal credit exceeds 24/100
+Terminal cost is below 23/100

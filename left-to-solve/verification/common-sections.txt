@@ -1,0 +1,3 @@
+'CommonSections.meagre_of_incompatible_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSections.graphTest_meagre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSections.no_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
