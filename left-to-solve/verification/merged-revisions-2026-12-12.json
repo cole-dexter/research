@@ -1,0 +1,98 @@
+[
+  {
+    "pr": 49777,
+    "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3.lean",
+    "kind": "shorter",
+    "id": "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H3",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Fable 5.2",
+    "merged_at": "2026-12-12T01:51:06.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 52744,
+    "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H2.lean",
+    "kind": "shorter",
+    "id": "Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H2",
+    "handle": "cole-dexter",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "merged_at": "2026-12-12T01:51:07.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 71867,
+    "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H1.lean",
+    "kind": "proof",
+    "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H1",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Fable 5.2",
+    "merged_at": "2026-12-12T01:51:04.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 71871,
+    "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H2.lean",
+    "kind": "proof",
+    "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.R1.H2",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Fable 5.2",
+    "merged_at": "2026-12-12T01:51:03.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 72594,
+    "path": "proofs/oeis-a301483.lean",
+    "kind": "shorter",
+    "id": "oeis-a301483",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Fable 5.2",
+    "merged_at": "2026-12-12T01:51:06.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 83548,
+    "path": "proofs/oeis-a300859.lean",
+    "kind": "shorter",
+    "id": "oeis-a300859",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "merged_at": "2026-12-12T01:51:05.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 85480,
+    "path": "proofs/oeis-a331761.lean",
+    "kind": "shorter",
+    "id": "oeis-a331761",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "merged_at": "2026-12-12T01:51:07.000Z",
+    "polarity": "proof",
+    "hyps": null
+  },
+  {
+    "pr": 219881,
+    "path": "proofs/mo-234567.lean",
+    "kind": "shorter",
+    "id": "mo-234567",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "merged_at": "2026-12-12T01:51:07.000Z",
+    "polarity": "proof",
+    "hyps": null
+  }
+]

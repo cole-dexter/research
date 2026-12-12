@@ -1,0 +1,7 @@
+6 sites, 8 facets, 164 exact matches, 44 on facet planes
+4 sites, 4 facets, 166 exact matches, 11 on facet planes
+'OMA.S_mo_258067.det_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_258067.projected_gram_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_258067.projected_gram_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_258067.sphere_denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_258067.sphere_gram_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
