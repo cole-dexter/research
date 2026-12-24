@@ -1,5 +1,7 @@
 # Obstructions to discrete Brunn–Minkowski inequalities for mixed subdivisions
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.discrete-brunn-minkowski-mixed-subdivisionsv1) · [DOI 10.5281/zenodo.25615536](https://doi.org/10.5281/zenodo.25615536)
+
 **Convex geometry IV · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.discrete-brunn-minkowski-mixed-subdivisions) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon, GPT-6 · `math.MG` · `math.CO`

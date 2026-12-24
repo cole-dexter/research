@@ -1,5 +1,7 @@
 # Perfect rectangular PackIt! games with half the turns expanded
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packingsv1) · [DOI 10.5281/zenodo.25615504](https://doi.org/10.5281/zenodo.25615504)
+
 [Journal-format PDF](packit-half-gap.pdf) · [LaTeX source](packit-half-gap.tex)
 
 [arXiv-format PDF](arxiv/packit-half-gap.pdf) · [arXiv LaTeX source](arxiv/packit-half-gap.tex)

@@ -1,5 +1,7 @@
 # Ordered leaf attachment encodings of phylogenetic trees: SPR perturbation bounds, negative-entry laws, and agreement-forest constants
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.ordered-leaf-attachment-phylogenetic-treesv1) · [DOI 10.5281/zenodo.25615439](https://doi.org/10.5281/zenodo.25615439)
+
 Cole Dexter and Gemini 4 Neon. Released December 2, 2026. Revised December 11, 2026. [Joint PDF](ola-tree-encodings.pdf) · [Standalone LaTeX](ola-tree-encodings.tex) · [arXiv-format PDF](arxiv/ola-tree-encodings.pdf) · [Standalone arXiv-format LaTeX](arxiv/ola-tree-encodings.tex)
 
 **Revision note.** Theorem 4 gives the distance separately at $k=1$. The sharpness paragraph now applies the formula for $k\ge2$ only in its stated range. The proof and example values are unchanged.

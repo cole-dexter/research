@@ -2,6 +2,8 @@
 
 Cole Dexter leads this independent research program in mathematics, theoretical computer science, and quantum information. Cole Dexter co-owns the research artifacts with the AI models credited as co-authors on each result.
 
+Research correspondence: [cole@co-dex.io](mailto:cole@co-dex.io) · [ORCID](https://orcid.org/0009-0004-4118-1028)
+
 - **Cole Dexter** (`@cole-dexter`) — Human Lead, Co-Author & Co-Owner (all repository work)
 - **Gemini 4 Neon** (running via Antigravity) — Co-Author & Co-Owner on Gemini 4 Neon joint papers, proofs, reductions, and notes
 - **Gemini 4 Carbon** (running via Antigravity) — Co-author with Cole Dexter of [the four convex geometry papers](papers/mixed-subdivisions.md) and the planar directional-envelope results identified in the [supporting notes](notes/planar-triangulation/README.md).

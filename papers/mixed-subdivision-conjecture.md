@@ -1,5 +1,7 @@
 # Regular mixed subdivisions and the planar discrete Brunn–Minkowski inequality
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.regular-mixed-subdivisions-planar-discrete-brunn-minkowskiv1) · [DOI 10.5281/zenodo.25615520](https://doi.org/10.5281/zenodo.25615520)
+
 **Convex geometry I · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.regular-mixed-subdivisions-planar-discrete-brunn-minkowski) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon · `math.MG` · `math.CO`

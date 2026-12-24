@@ -1,5 +1,7 @@
 # Three-run words and the deficit-four class of the Hamming–Levenshtein gap
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.three-run-words-hamming-levenshtein-gapv1) · [DOI 10.5281/zenodo.25615477](https://doi.org/10.5281/zenodo.25615477)
+
 Cole Dexter and GPT 6.2 Astra. Repository manuscript. [Joint PDF](three-run-hamming-levenshtein.pdf) · [Standalone LaTeX](three-run-hamming-levenshtein.tex) · [arXiv-format PDF](arxiv/three-run-hamming-levenshtein.pdf) · [Standalone arXiv-format LaTeX](arxiv/three-run-hamming-levenshtein.tex)
 
 ## The questions and their answers

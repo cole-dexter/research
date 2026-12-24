@@ -1,5 +1,7 @@
 # Sharp joint-rank thresholds for Rényi subadditivity and entanglement distribution
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.renyi-subadditivity-entanglement-distributionv1) · [DOI 10.5281/zenodo.25615426](https://doi.org/10.5281/zenodo.25615426)
+
 Cole Dexter and GPT 6.2 Astra · December 1, 2026
 
 In the protocol of Zuppardo and collaborators, Alice sends a quantum carrier C to Bob and retains A. For a pure three-party state, if A is a qutrit or the Schmidt rank across A:BC is at most three, the gain in logarithmic negativity cannot exceed the logarithmic negativity carried by C. This proves the conjecture immediately following Theorem 2 and Eq. (15) of their 2016 paper. The authors proved the qubit case and gave a four-level counterexample in Eq. (17). The present conclusion is theoretical. [Joint PDF](renyi-subadditivity-rank-thresholds.pdf) · [Joint TeX](renyi-subadditivity-rank-thresholds.tex) · [Single-author PDF](arxiv/renyi-subadditivity-rank-thresholds.pdf) · [Original paper](https://doi.org/10.1103/PhysRevA.93.012305)

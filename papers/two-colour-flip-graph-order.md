@@ -1,5 +1,7 @@
 # The minimum order of two-colour flip graphs
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-orderv1) · [DOI 10.5281/zenodo.25615499](https://doi.org/10.5281/zenodo.25615499)
+
 **Co-authors and owners** are Cole Dexter (@cole-dexter) and GPT 6.2 Astra.
 
 [Joint edition PDF](two-colour-flip-graph-order.pdf) · [LaTeX source](two-colour-flip-graph-order.tex) · [arXiv-format PDF](arxiv/two-colour-flip-graph-order.pdf) · [arXiv-format LaTeX source](arxiv/two-colour-flip-graph-order.tex)

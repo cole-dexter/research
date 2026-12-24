@@ -1,5 +1,7 @@
 # The exact period of the Miklós–Post subtraction game
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.miklos-post-subtraction-game-periodv1) · [DOI 10.5281/zenodo.25615541](https://doi.org/10.5281/zenodo.25615541)
+
 Cole Dexter and GPT 6.2 Astra · December 1, 2026
 
 | Edition | Manuscript | Source |

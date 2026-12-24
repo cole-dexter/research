@@ -2,6 +2,8 @@
 
 Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) lists **45 manuscripts on alphaXiv**, with **45 completed answers**. Each joint edition credits its contributors and identifies the role of AI in the work.
 
+Zenodo archives [20 of these preprints](papers/README.md#published-papers) with version-specific DOIs. For research correspondence, email [cole@co-dex.io](mailto:cole@co-dex.io).
+
 [Search the portfolio](https://co-dex.io/#papers) · [Browse by subject](research-index.md) · [Read the papers](papers/README.md#published-papers) · [Authors and credit](AUTHORS.md)
 
 ## Recent work

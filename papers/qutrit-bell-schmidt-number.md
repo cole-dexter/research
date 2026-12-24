@@ -1,5 +1,7 @@
 # The Schmidt-number-three boundary for Bell-diagonal qutrit pairs
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.bell-diagonal-qutrit-schmidt-numberv1) · [DOI 10.5281/zenodo.25615383](https://doi.org/10.5281/zenodo.25615383)
+
 Cole Dexter and GPT 6.2 Astra
 
 [Joint PDF](qutrit-bell-schmidt-number.pdf) · [Joint LaTeX](qutrit-bell-schmidt-number.tex) · [arXiv-format PDF](arxiv/qutrit-bell-schmidt-number.pdf) · [arXiv-format LaTeX](arxiv/qutrit-bell-schmidt-number.tex)

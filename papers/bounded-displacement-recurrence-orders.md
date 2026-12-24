@@ -1,5 +1,7 @@
 # Kotesovec’s width-seven recurrence conjecture for bounded-displacement derangements
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrencev1) · [DOI 10.5281/zenodo.25615492](https://doi.org/10.5281/zenodo.25615492)
+
 [Journal-format PDF](bounded-displacement-recurrence-orders.pdf) · [LaTeX source](bounded-displacement-recurrence-orders.tex)
 
 [arXiv-format PDF](arxiv/bounded-displacement-recurrence-orders.pdf) · [arXiv LaTeX source](arxiv/bounded-displacement-recurrence-orders.tex)

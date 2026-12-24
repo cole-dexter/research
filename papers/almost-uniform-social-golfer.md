@@ -1,5 +1,7 @@
 # Exact round counts for social golfer schedules with adjacent group sizes
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.social-golfer-adjacent-group-sizesv1) · [DOI 10.5281/zenodo.25615469](https://doi.org/10.5281/zenodo.25615469)
+
 Cole Dexter and GPT 6.2 Astra are the coauthors and owners of the joint edition.
 
 [Joint PDF](almost-uniform-social-golfer.pdf) · [Joint LaTeX](almost-uniform-social-golfer.tex) · [arXiv-format PDF with AI disclosure](arxiv/almost-uniform-social-golfer.pdf) · [arXiv-format LaTeX](arxiv/almost-uniform-social-golfer.tex)

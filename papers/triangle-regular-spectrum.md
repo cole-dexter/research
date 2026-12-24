@@ -1,5 +1,7 @@
 # Forbidden triangle degrees at deficits of order r³ᐟ²
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficitsv1) · [DOI 10.5281/zenodo.25615507](https://doi.org/10.5281/zenodo.25615507)
+
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 [Joint paper (PDF)](triangle-regular-spectrum.pdf) · [LaTeX](triangle-regular-spectrum.tex) · [arXiv-format PDF with AI disclosure](arxiv/triangle-regular-spectrum.pdf) · [arXiv-format LaTeX](arxiv/triangle-regular-spectrum.tex) · [Proof and replay guide](../notes/triangle-regular-spectrum.md)

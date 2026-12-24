@@ -1,5 +1,7 @@
 # The sharp regularity gap for planar mixed subdivisions with a triangular summand
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.planar-mixed-subdivisions-triangular-summandv1) · [DOI 10.5281/zenodo.25615528](https://doi.org/10.5281/zenodo.25615528)
+
 **Convex geometry II · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.planar-mixed-subdivisions-triangular-summand) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon · `math.MG` · `math.CO`

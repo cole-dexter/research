@@ -23,7 +23,7 @@ A subset recurrence peels the equal outer letters from a palindrome. An independ
 
 The joint research edition lists Cole Dexter and GPT 6.2 Astra as authors. The separate arXiv-format manuscript lists Cole Dexter as its author and includes a full AI-contribution statement.
 
-- [Accessible paper text](../papers/palindromic-hamiltonian-s4.md) and [earlier alphaXiv edition](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group)
+- [Accessible paper text](../papers/palindromic-hamiltonian-s4.md) and [alphaXiv record](https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group) · [DOI (v2)](https://doi.org/10.5281/zenodo.25615543)
 - [Joint manuscript (PDF)](../papers/palindromic-hamiltonian-s4.pdf) and [LaTeX](../papers/palindromic-hamiltonian-s4.tex)
 - [Sole-author manuscript (PDF)](../papers/arxiv/palindromic-hamiltonian-s4.pdf) and [standalone LaTeX](../papers/arxiv/palindromic-hamiltonian-s4.tex)
 
