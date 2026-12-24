@@ -11,7 +11,7 @@
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!45!black, urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
-  pdftitle={A counterexample to Meng's projective cube bound and a classification of the multiplier bound},
+  pdftitle={Extremal projective eight-cube-free sets modulo 72 and Meng's multiplier bound},
   pdfauthor={Cole Dexter, Gemini 4 Neon, and GPT 6.2 Astra}
 }
 
@@ -32,7 +32,7 @@
 \newcommand{\1}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 
-\title[Meng's cube and multiplier bounds]{A counterexample to Meng's projective cube bound and a classification of the multiplier bound}
+\title[Meng's cube and multiplier bounds]{Extremal projective eight-cube-free sets modulo 72 and Meng's multiplier bound}
 
 \author{Cole Dexter}
 
@@ -41,7 +41,7 @@
 \author{Gemini 4 Neon}
 \author{GPT 6.2 Astra}
 
-\date{November 29, 2026, revised December 24, 2026}
+\date{November 29, 2026, third version, December 24, 2026}
 
 \subjclass[2020]{Primary 11B75; Secondary 05D10, 11B30, 68V20}
 
@@ -50,7 +50,7 @@
 \begin{document}
 
 \begin{abstract}
-Meng conjectured that a subset of a cyclic group of order $N$ containing no projective $d$-cube has size at most $(d-1)N/d$ whenever $d$ divides $N$. We disprove this conjecture. In the cyclic group of order 72, deleting the eight residues $0,6,24,30,36,42,48,66$ leaves 64 elements and no projective eight-cube, exceeding the proposed bound of 63. We give a reproducible exhaustive proof and lift the example to every order $72q$. In dimension four we prove the sharp bound $3N/4$ when $4$ divides $N$, and the same inequality for all orders. For the related problem of avoiding the multiples $x,2x,\ldots,(d-1)x$, we show that the proposed bound holds for all orders divisible by $d$ exactly when $2\le d\le4$. The multiplier classification and the dimension-four result have Lean proofs. The eight-cube counterexample uses a separate finite computation.
+The largest projective eight-cube-free subset of the cyclic group of order 72 has exactly 64 elements. There are exactly three such maximum sets, forming two orbits under multiplication by units. Starting from Ethan Wang's example, we prove the upper bound by a weighted count and classify the equality cases by finite enumeration. We also give a construction for the known failures of Meng's projective cube bound in dimension five and every dimension at least seven. In dimension six we prove the sharp bound $5N/6$ when $N$ is a multiple of six divisible by neither five nor eight. The unrestricted dimension-six case remains open here. For the separate problem of avoiding $x,2x,\ldots,(d-1)x$, we prove that the proposed bound holds at all multiples of $d$ exactly for $2\le d\le4$.
 \end{abstract}
 
 \maketitle
@@ -89,9 +89,28 @@ Crucially, Meng~\cite[Section~3]{Meng2026} proved that \emph{Conjecture~10 impli
 Using this strategy, Meng~\cite[Theorems~5, 9, and Section~4]{Meng2026} proved both conjectures when: (i)~$d = 3$, (ii)~$d$ is the smallest prime factor of $N$, or (iii)~$N = p^\ell$ is a prime power.
 Comparing Conjecture~10 with Corollary~14 of~\cite{Meng2026} (which shows that $\{x, (d-1)x\}$-free subsets have density at most $\frac{k}{k+1} \le \frac{d-1}{d}$ where $k = \gcd(d-1, N)$), Meng noted that one might expect forbidding $\{x, 2x, \dots, (d-1)x\}$ to impose the same maximum density $\frac{d-1}{d}$.
 
-Our main result on projective cubes is a counterexample to Conjecture~4 at $(d,N)=(8,72)$, given in Section~\ref{sec:72}.
+Section~\ref{sec:72} gives the exact maximum and all extremizers for $(d,N)=(8,72)$. Section~\ref{sec:dimensions} disproves Conjecture~4 for $d=5$ and all $d\ge7$, leaving only $d=6$ undecided.
 
-The IIIS Lean project formalized Meng's diagonal reduction, three positive regimes and sharp examples~\cite{IIIS}. On July~26, 2026, hypnopump published a Lean refutation of Conjecture~10 at $(5,40)$, gave the infinite family $(5,40q)$ and the cube in Theorem~\ref{thm:minimal-40}, and supplied further counterexamples at $(7,63)$ and $(8,48)$~\cite{Hypnopump}. The present paper determines every dimension in which Conjecture~10 holds and settles the four-dimensional case of Conjecture~4 for every modulus.
+\paragraph{Related work and correction to the preceding version.}
+Z.~Wang's September 2026 repository record~\cite{Ziyu} announces
+counterexamples to Meng's conjecture. E.~Wang~\cite{Ethan} gave the
+exact eight deleted residues used in Theorem~\ref{thm:72}, their
+pullbacks and a Lean verification on December 1. The preceding version
+of this paper missed that attribution. We use his example as the lower
+bound and determine the maximum and every equality case.
+
+The abstract of O{\l}\'owko~\cite{Olowko} reports the dimension-four
+bound, counterexamples for $d=5$ and every $d\ge7$, asymptotic bounds
+and partial results for $d=6$. The December 15 repository
+note~\cite{ThreeResidues} gives the same modulus-$16$ construction
+and disjoint-block argument used below, including the example at $80$.
+We give a self-contained derivation of the dimension ranges and make
+no priority claim for them. For Z.~Wang we could consult only the
+bibliographic record, and for O{\l}\'owko the indexed abstract.
+In dimension three, Ran{\dj}elovi\'c~\cite{Rand} proves a uniform gap
+below $2/3$ for orders not divisible by three.
+
+\paragraph{Earlier multiplier results.} The IIIS Lean project formalized Meng's diagonal reduction, three positive regimes and sharp examples~\cite{IIIS}. On July~26, 2026, hypnopump published a Lean refutation of Conjecture~10 at $(5,40)$, gave the infinite family $(5,40q)$ and the cube in Theorem~\ref{thm:minimal-40}, and supplied further counterexamples at $(7,63)$ and $(8,48)$~\cite{Hypnopump}. The present paper determines every dimension in which Conjecture~10 holds and settles the four-dimensional case of Conjecture~4 for every modulus.
 
 \begin{theorem}[Complete Dichotomy for Meng's Conjecture~10]\label{thm:dichotomy}
 Let $d \ge 2$ be an integer. The statement
@@ -643,12 +662,218 @@ An eight-cube in the inverse image would therefore give one in $A$.
 Each of the $72-8=64$ allowed residues has exactly $q$ lifts.
 \end{proof}
 
-The density is $8/9$, exceeding $7/8$ by $1/72$. This refutes the
-universal assertion without determining the exact maximum at modulus
-$72$ or classifying all dimensions. A second implementation using
-cyclic bit shifts is supplied in
+The density is $8/9$, exceeding $7/8$ by $1/72$.
+A second implementation using cyclic bit shifts is supplied in
 \href{https://github.com/cole-dexter/research/blob/main/proofs/meng-cube-free/verify_72.py}{\texttt{verify\_72.py}}.
-The enumeration is separate from the Lean results below.
+
+\subsection{The exact maximum at modulus 72}
+\begin{theorem}\label{thm:max72}
+The largest projective $8$-cube-free subset of $\Z_{72}$ has size $64$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:72} gives the lower bound. Suppose $C$ is $8$-cube-free
+and $D=\Z_{72}\setminus C$ has at most seven elements. For every $x$,
+the set $E(x)=\{jx:1\le j\le7\}$ must meet $D$. Otherwise, at most
+$8|D|<72$ values of $y$ have $y+jx\in D$ for some $0\le j\le7$.
+Any remaining $y$ completes a cube with seven copies of $x$.
+
+For $g\mid72$ write $P_g=\{z:\gcd(z,72)=g\}$ and
+$b_g=|D\cap P_g|/|P_g|$. Average $|E(x)\cap D|\ge1$ over $x\in P_g$.
+Multiplication by units acts transitively on each $P_h$ and carries
+$E(x)$ to $E(ux)$ for a unit $u$. Indeed, a unit modulo $72/h$ lifts to
+one modulo $72$ by choosing a nonzero residue at any missing prime.
+Consequently, each distinct member of $E(g)$ of gcd $h$ contributes
+$b_h$ to the average. Here are the five averages and their weights.
+\[
+\begin{array}{ccl}
+g & w_g & \text{average (each at least one)}\\ \hline
+1 &12&3b_1+b_2+b_3+b_4+b_6\\
+4 &2 &3b_4+2b_8+b_{12}+b_{24}\\
+8 &2 &5b_8+2b_{24}\\
+9 &3 &4b_9+2b_{18}+b_{36}\\
+72&3 &b_{72}
+\end{array}
+\]
+The weighted sum is at least $22$. In increasing divisor order
+$1,2,3,4,6,8,9,12,18,24,36,72$, its coefficients are
+\[
+ (36,12,12,18,12,14,12,2,6,6,3,3)
+ \le (72,36,24,18,12,18,12,6,6,6,3,3)
+\]
+coordinatewise. The right side lists $3|P_h|$. Thus $22\le3|D|\le21$,
+a contradiction.
+\end{proof}
+
+\subsection{All equality cases at order 72}
+\begin{theorem}\label{thm:equality}
+Exactly three subsets of $\Z_{72}$ of size $64$ are projective
+eight-cube-free. Their complements are
+\[
+ C\cup T,\quad C=\{0,6,30,42,66\},\qquad
+ T\in\big\{\{12,36,48\},\{24,36,60\},\{24,36,48\}\big\}.
+\]
+The first two are negatives of each other. The third is fixed by
+multiplication by every unit.
+\end{theorem}
+
+\begin{proof}[Proof by exhaustive enumeration]
+With eight deletions, the translate argument still applies since
+$8\cdot8<72$. Hence we need only consider complements meeting every
+$E(x)$. The following Python code generates all such complements of
+size at most eight. A call either records a solution or branches over
+all ways to hit the first unmet requirement. Every feasible extension
+contains at least one of these choices. The preceding upper bound
+excludes solutions of smaller size.
+\begin{verbatim}
+edges = {frozenset(j*x % 72 for j in range(1,8)) for x in range(72)}
+found = set()
+def hit(D, todo):
+    if not todo:
+        found.add(D)
+    elif len(D) < 8:
+        for y in todo[0]:
+            hit(D | {y}, [e for e in todo if y not in e])
+hit(frozenset(), sorted(edges, key=lambda e: (len(e), sorted(e))))
+print(len(found))
+\end{verbatim}
+
+The output is $21$. Multiplying by units preserves both conditions.
+The table lists one representative $C\cup T$ per orbit. The orbit
+sizes can be checked by multiplying each representative by the
+residues coprime to $72$ and discarding duplicates. Each list in the
+last column generates a cube in the complement of $C\cup T$, as one
+checks by taking its $255$ nonempty indexed sums.
+\[
+\begin{array}{ccl}
+T&\text{orbit size}&\text{eight generators, if present}\\ \hline
+9,12,48&8&(1,1,1,1,1,13,18,18)\\
+9,24,48&4&(1,1,1,1,1,13,18,18)\\
+12,18,48&4&(1,1,53,53,53,53,53,58)\\
+12,36,48&2&\text{none}\\
+18,24,48&2&(1,1,1,1,1,50,53,53)\\
+24,36,48&1&\text{none}
+\end{array}
+\]
+The last row is Theorem~\ref{thm:72}. Replacing $B$ in that proof by
+$C\cup\{12,36,48\}$ gives counts
+\[
+ (1,64,1826,26622,156880,154320,64420,2952,0).
+\]
+Thus precisely the two indicated orbits survive.
+\end{proof}
+
+The accompanying \texttt{orbits.py} checks the table. A separate
+C++ program enumerates every choice of seven additional deletions
+besides zero and uses indexed subset sums to check the survivors.
+Both return the same three complements.
+
+\section{Which dimensions admit counterexamples?}\label{sec:dimensions}
+\begin{theorem}\label{thm:dimensions}
+For every $d=5$ or $d\ge7$, infinitely many multiples $N$ of $d$
+admit a projective $d$-cube-free set of size greater than $(d-1)N/d$.
+For $2\le d\le4$ the bound holds. The case $d=6$ remains unresolved here.
+\end{theorem}
+
+\begin{proof}
+In dimension two a nonempty sum-free set is disjoint from its translate
+by any of its members. Dimension three is Meng's theorem, and dimension
+four follows from Theorem~\ref{thm:d4-cube}.
+
+First suppose $F\subseteq\Z_m$ is $h$-cube-free and omits $b$ residues.
+For a positive integer $k$, form $G\subseteq\Z_{km}$ by including every
+residue outside $k\Z_{km}$ and precisely the residues $kf$ with $f\in F$
+inside it. This set still omits only $b$ residues. Among any $k$ terms
+some nonempty sublist sums to zero modulo $k$, by comparing the $k+1$
+partial sums starting at zero. From $kh$ terms one can therefore extract
+$h$ disjoint nonempty blocks with sums in $k\Z_{km}$, discarding at
+most $k$ terms per step. If all nonempty subset sums belonged to $G$,
+dividing these block sums by $k$ in the subgroup would give an
+$h$-cube in $F$. Thus $G$ is $d$-cube-free for all $d\ge kh$.
+It violates the density bound precisely when $db<km$. Pulling back
+under reduction from $\Z_{qdkm}$ for any positive integer $q$ enforces
+divisibility by $d$ and preserves both density and cube-freeness.
+
+For $r=4,6,8,10$ take $m=4r$, $h=r+1$ and omit $0,r,3r$.
+To check these four sets, use the code in Section~\ref{sec:72} with
+$B=\{0,r,3r\}$, modulus $4r$ in both places, a count list of length
+$r+2$ and stopping depth $r+1$. The counts at the last two depths
+are as follows. The final row uses Theorem~\ref{thm:72}.
+\[
+\begin{array}{rrr|rr|l}
+m&h&b& h-1\text{ terms}& h\text{ terms}&
+   \text{dimensions covered}\\ \hline
+16&5&3&80&0&5k\le d<16k/3\\
+24&7&3&236&0&7k\le d<8k\\
+32&9&3&784&0&9k\le d<32k/3\\
+40&11&3&1472&0&11k\le d<40k/3\\
+72&8&8&2040&0&8k\le d<9k
+\end{array}
+\]
+The rows for $24$ and $72$ cover $[7k,9k)$ together. For $k\ge4$
+these intervals overlap since $7(k+1)\le9k$, covering every
+$d\ge28$. For $k=1,2,3$ they cover $7,8$, $14$ through $17$, and
+$21$ through $26$. The row for $16$ supplies $5$, the row for $32$
+supplies $9,10,18,19,20,27$, and the row for $40$ supplies $11,12,13$.
+\end{proof}
+
+For example, the five-dimensional construction starts in $\Z_{16}$
+and yields $65$ residues in $\Z_{80}$ against a proposed bound of $64$.
+The lower bounds use finite enumeration, separate from the Lean proofs.
+The accompanying script \texttt{dimensions.py}
+replays all five enumerations and checks the weights and interval coverage.
+
+\subsection{A positive range in dimension six}
+\begin{proposition}
+If $6\mid N$, $8\nmid N$ and $5\nmid N$, the maximum size of a
+projective six-cube-free subset of $\Z_N$ is $5N/6$.
+\end{proposition}
+\begin{proof}
+It suffices to prove the upper bound after replacing $N$ by
+$M=\operatorname{lcm}(N,108)$, since inverse images preserve density
+and cube-freeness. Then $4\mid M$, $8\nmid M$, $27\mid M$ and $5\nmid M$.
+For a six-cube-free set in $\Z_M$ with complement $D$ of size less
+than $M/6$, every $x$ has $jx\in D$ for some $1\le j\le5$, by the same
+extension argument as in Theorem~\ref{thm:max72}.
+
+Index each residue by its valuations at $2$ and $3$, capped at $2$ and
+$3$ respectively (use the caps for zero). Give it the following weight,
+with the $2$-index labeling rows and the $3$-index labeling columns:
+\[
+ W=\begin{pmatrix}4&0&3&0\\2&2&0&0\\0&2&0&0\end{pmatrix}.
+\]
+The row proportions are $(1/2,1/4,1/4)$ and those of
+the columns are $(2/3,2/9,2/27,1/27)$, independently. Hence the total
+weight is $2M$. Each residue $y$ receives weight from every solution
+of $jx=y$ for $1\le j\le5$, counting multiplicities. Its load is bounded by the corresponding entry of
+\[
+ 2W+\begin{pmatrix}0&0&0\\2&0&0\\2&2&2\end{pmatrix}W
+ +3\begin{pmatrix}0&4&0&3\\0&2&2&0\\0&0&2&0\end{pmatrix}
+ =\begin{pmatrix}8&12&6&9\\12&10&12&0\\12&12&12&0\end{pmatrix}.
+\]
+Indeed $1$ and $5$ preserve both indices bijectively. Multiplication by
+$2$ and $4$ gives the middle matrix of preimage counts, and multiplication by
+$3$ has three preimages per target divisible by three. For a target
+in the last column all its preimages are in column $2$ or $3$
+(indexing from zero), and those in column $3$ have weight zero.
+If $81\mid M$, targets divisible by $81$ have only zero-weight
+preimages under multiplication by $3$. Thus the displayed matrix
+is an entrywise upper bound in all cases.
+Consequently $2M\le12|D|$, a contradiction. Meng's construction attains the bound.
+\end{proof}
+
+\paragraph{Additional finite check.}
+For every positive multiple $N$ of six through $120$, exhaustive
+search also gives maximum $5N/6$. To reproduce this check, run
+\texttt{finite6.py} in the
+\href{https://github.com/cole-dexter/research/tree/main/proofs/meng-cube-free}{verification directory}.
+Start with zero in the complement and allow at most $N/6-1$ deletions
+in total. Branch on an unhit progression $\{x,2x,3x,4x,5x\}$
+as in Theorem~\ref{thm:equality}. Once all are hit, search the
+remaining set for a six-cube by the recursion of Section~\ref{sec:72}.
+If one is found, branch on its nonempty sums: every feasible
+extension must hit them. A disjoint family of unmet requirements
+larger than the remaining budget excludes a branch. No feasible
+complement survives. Meng's construction gives equality.
 
 \section{Formal Verification in Lean~4}\label{sec:lean}
 
@@ -688,7 +913,7 @@ All-generator dichotomy & \code{meng\_conjecture\_10\_complete\_resolution} \\
 \section*{Author contributions}
 Cole Dexter and Gemini~4 Neon (Antigravity) developed the principal results in the original paper, including the $3$-adic weight, the finite cyclic constructions in all dimensions $d\ge5$, and the original Lean proof. GPT~6.2 Astra (Codex agents) traced the July counterexample and the valuation antecedents, reconciled the two generator conventions, contributed the companion Lean proofs and independent finite checks, and revised the attribution and verification statements. Cole Dexter, Gemini~4 Neon and GPT~6.2 Astra jointly own this revised manuscript.
 
-For the December 24 revision, at Cole Dexter's request, GPT-6 in Codex searched for projective cube counterexamples, found the example modulo $72$, checked it by independent enumerations and drafted Section~\ref{sec:72} and the accompanying changes.
+For the December 24 revision, at Cole Dexter's request, GPT-6 in Codex searched for projective cube counterexamples, recovered the previously published example modulo $72$, checked it by independent enumerations and drafted Section~\ref{sec:72} and the accompanying changes. In a further revision GPT-6 in Codex derived the weighted upper bound, found the additional examples, developed the dimension argument and the dimension-six partial result, classified the equality cases, checked the finite calculations and updated the attribution and exposition.
 
 \begin{thebibliography}{12}
 
@@ -757,6 +982,30 @@ Jahresber. Dtsch. Math.-Ver. \textbf{25} (1916), 114--117.
 T.~Tao and V.~H. Vu,
 \emph{Additive Combinatorics},
 Cambridge Stud. Adv. Math., vol.~105, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{Ziyu}
+Z.~Wang, \emph{Counterexamples to Meng's Cube-Free-Set Conjecture},
+Zenodo, September 20, 2026.
+\href{https://doi.org/10.5281/zenodo.22852407}{doi:10.5281/zenodo.22852407}.
+
+\bibitem{Ethan}
+E.~Wang, \emph{A counterexample to Meng's projective cube conjecture},
+December 1, 2026.
+\href{https://github.com/Not-Ethan/meng-cube-counterexample/tree/fe3472c114ea986fad564406dff78c4a611ccbc5}{Manuscript, verification code and Lean project}.
+
+\bibitem{Olowko}
+K.~O{\l}\'owko, \emph{On the Maximum Density of Projective Cube-Free Sets in Cyclic Groups},
+Zenodo, December 7, 2026.
+\href{https://doi.org/10.5281/zenodo.24917763}{doi:10.5281/zenodo.24917763}.
+
+\bibitem{ThreeResidues}
+\texttt{sparklesviii23}, \emph{A projective cube obstruction in cyclic groups with three forbidden residues},
+December 15, 2026.
+\href{https://github.com/sparklesviii23/solved-conjectures/tree/ba6de1d071a45a6eb42fec38ebaff2638709ffd9/results/number-theory/meng-2026-conjecture-4}{Result 269 and verification files}.
+
+\bibitem{Rand}
+\v{Z}.~Ran{\dj}elovi\'c, \emph{3-Cube-Free Sets in Cyclic Groups},
+November 2026. \href{https://arxiv.org/abs/2611.23559}{arXiv:2611.23559}.
 
 \end{thebibliography}
 

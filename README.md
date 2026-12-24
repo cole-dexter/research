@@ -6,7 +6,7 @@ Cole Dexter and collaborators study open problems in mathematics, theoretical co
 
 ## Recent work
 
-- **December 24, 2026.** The [revised Meng paper](papers/meng-cube-free.md) disproves Conjecture 4. A 64-element subset of the cyclic group of order 72 contains no projective eight-cube. The proposed bound was 63. [Exhaustive check](proofs/meng-cube-free/verify_72.py)
+- **December 24, 2026.** The [revised Meng paper](papers/meng-cube-free.md) determines the maximum at order 72 and classifies all three extremizers. Dimension six remains open in general. [Exhaustive check](proofs/meng-cube-free/)
 
 - **December 11, 2026.** Four [convex geometry preprints](papers/mixed-subdivisions.md) study regular mixed subdivisions, sharp losses with a triangle, incompatible lifting constraints and higher-dimensional counterexamples. The general four-dimensional inequality remains open.
 - **December 11, 2026.** The [planar Brunn–Minkowski paper](papers/planar-triangulation-inequality.md) now identifies the original conjecture and pins the sources for its finite checks. The [tree-encoding paper](papers/ola-tree-encodings.md) clarifies the separate distance-one case in Theorem 4.
