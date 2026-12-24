@@ -41,7 +41,7 @@ def main():
     catalog = CATALOG.read_text()
     refs = set(local_links(CATALOG))
     completed = catalog.split("## Published Papers\n", 1)[1].split(
-        "## Other repository manuscripts\n", 1)[0]
+        "## Verification and rebuilds\n", 1)[0]
     titles = re.findall(r"^\| \*\*\[.*?\]\(([\w-]+)\.pdf\)\*\*", completed, re.M)
     slugs = {p.stem for folder in (PAPERS, PAPERS / "arxiv")
              for ext in ("*.pdf", "*.tex") for p in folder.glob(ext)}
@@ -58,9 +58,8 @@ def main():
         if count != 1 or title not in slugs:
             errors.append(f"Unexpected title entry {title} ({count})")
 
-    published = catalog.split("## Published Papers\n", 1)[1].split("## Verification and rebuilds\n", 1)[0]
-    records = re.findall(r"\[alphaXiv\]\((https://www\.alphaxiv\.org/abs/[^)]+)\)", published)
-    rows = [line for line in published.splitlines() if line.startswith("| **[")]
+    records = re.findall(r"\[alphaXiv\]\((https://www\.alphaxiv\.org/abs/[^)]+)\)", completed)
+    rows = [line for line in completed.splitlines() if line.startswith("| **[")]
     if (len(records) != len(slugs) or len(records) != len(set(records)) or len(records) != len(rows)
             or any(row.count("[alphaXiv](") != 1 for row in rows)):
         errors.append("Check alphaXiv records for missing or duplicate links")

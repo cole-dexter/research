@@ -11,7 +11,7 @@
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!45!black, urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
-  pdftitle={A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound},
+  pdftitle={A counterexample to Meng's projective cube bound and a classification of the multiplier bound},
   pdfauthor={Cole Dexter}
 }
 
@@ -32,13 +32,13 @@
 \newcommand{\1}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 
-\title[Meng's multiplier and four-dimensional cube-free bounds]{A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound}
+\title[Meng's cube and multiplier bounds]{A counterexample to Meng's projective cube bound and a classification of the multiplier bound}
 
 \author{Cole Dexter}
 
 \email{\href{https://github.com/cole-dexter}{github.com/cole-dexter}}
 
-\date{November 29, 2026}
+\date{November 29, 2026, revised December 24, 2026}
 
 \subjclass[2020]{Primary 11B75; Secondary 05D10, 11B30, 68V20}
 
@@ -47,8 +47,7 @@
 \begin{document}
 
 \begin{abstract}
-Yuchen Meng asked whether a subset of $\Z_N$ omitting at least one of $x,2x,\ldots,(d-1)x$ for every nonzero $x$ has size at most $(d-1)N/d$ whenever $d\mid N$. We prove that the bound holds for precisely the dimensions $2\le d\le4$. For $d=4$, a $3$-adic weight gives $4|A|\le3N$ for every modulus when the multiplier condition includes zero. Rounding gives the nonzero-generator bound when $4\mid N$. Meng's reduction gives $4|A|\le3N$ for every projective $4$-cube-free set at every modulus. For every $d\ge5$, finite cyclic versions of Chapman's integer valuation construction give counterexamples on infinitely many moduli. In July 2026, hypnopump had already refuted the multiplier conjecture at $(5,40)$, lifted that example to every $(5,40q)$, and exhibited examples for $d=7,8$. We give the dimension classification, formal proofs in Lean, and a separate finite computation for the smallest counterexample modulus and the extremal problems at $(5,40)$.
-
+Meng conjectured that a subset of a cyclic group of order $N$ containing no projective $d$-cube has size at most $(d-1)N/d$ whenever $d$ divides $N$. We disprove this conjecture. In the cyclic group of order 72, deleting the eight residues $0,6,24,30,36,42,48,66$ leaves 64 elements and no projective eight-cube, exceeding the proposed bound of 63. We give a reproducible exhaustive proof and lift the example to every order $72q$. In dimension four we prove the sharp bound $3N/4$ when $4$ divides $N$, and the same inequality for all orders. For the related problem of avoiding the multiples $x,2x,\ldots,(d-1)x$, we show that the proposed bound holds for all orders divisible by $d$ exactly when $2\le d\le4$. The multiplier classification and the dimension-four result have Lean proofs. The eight-cube counterexample uses a separate finite computation.
 \end{abstract}
 
 \maketitle
@@ -82,10 +81,12 @@ Motivated by a conjecture of Eberhard and Pohoata~\cite[Conjecture~3]{Meng2026} 
   \item \textbf{Conjecture~10 (\cite{Meng2026}):} \emph{If $A \subseteq \ZN$ is nonzero-generator multiple-free and $d \mid N$, then $|A| \le \frac{d-1}{d} N$.}
 \end{itemize}
 
-Meng~\cite[Theorem~6]{Meng2026} proved that the bound $\frac{d-1}{d}N$ in Conjecture~4 is tight whenever $d \mid N$ via $A = \{a \in \ZN : a \not\equiv 0 \pmod d\}$.
+Meng~\cite[Theorem~6]{Meng2026} constructed a $d$-cube-free set of size $\frac{d-1}{d}N$ whenever $d \mid N$, namely $A = \{a \in \ZN : a \not\equiv 0 \pmod d\}$.
 Crucially, Meng~\cite[Section~3]{Meng2026} proved that \emph{Conjecture~10 implies Conjecture~4}: if $A \subseteq \ZN$ is $d$-cube-free and fails to be $\{x, 2x, \dots, (d-1)x\}$-free, then picking $x$ with $\{x, \dots, (d-1)x\} \subseteq A$ and considering the $d$-cubes $\{x, \dots, x, y\}$ for all $y \in \ZN$ forces $A \cap (A - x) \cap \dots \cap (A - (d-1)x) = \emptyset$, hence $|A| \le \frac{d-1}{d}N$.
 Using this strategy, Meng~\cite[Theorems~5, 9, and Section~4]{Meng2026} proved both conjectures when: (i)~$d = 3$, (ii)~$d$ is the smallest prime factor of $N$, or (iii)~$N = p^\ell$ is a prime power.
 Comparing Conjecture~10 with Corollary~14 of~\cite{Meng2026} (which shows that $\{x, (d-1)x\}$-free subsets have density at most $\frac{k}{k+1} \le \frac{d-1}{d}$ where $k = \gcd(d-1, N)$), Meng noted that one might expect forbidding $\{x, 2x, \dots, (d-1)x\}$ to impose the same maximum density $\frac{d-1}{d}$.
+
+Our main result on projective cubes is a counterexample to Conjecture~4 at $(d,N)=(8,72)$, given in Section~\ref{sec:72}.
 
 The IIIS Lean project formalized Meng's diagonal reduction, three positive regimes and sharp examples~\cite{IIIS}. On July~26, 2026, hypnopump published a Lean refutation of Conjecture~10 at $(5,40)$, gave the infinite family $(5,40q)$ and the cube in Theorem~\ref{thm:minimal-40}, and supplied further counterexamples at $(7,63)$ and $(8,48)$~\cite{Hypnopump}. The present paper determines every dimension in which Conjecture~10 holds and settles the four-dimensional case of Conjecture~4 for every modulus.
 
@@ -139,7 +140,7 @@ However, $A_{40}$ is not $5$-cube-free: the multiset $S = \{1, 1, 1, 5, 8\}$ sat
 \]
 \end{theorem}
 
-The July search identified $40$ as the smallest counterexample modulus. Section~\ref{sec:examples} explains the exact finite checks for both choices of generator and the separate maximum of $32$ for $5$-cube-free sets at $N=40$. The general projective cube question for $d\ge5$ remains open.
+The July search identified $40$ as the smallest counterexample modulus. Section~\ref{sec:examples} explains the exact finite checks for both choices of generator and the separate maximum of $32$ for $5$-cube-free sets at $N=40$. Theorem~\ref{thm:72} disproves Conjecture~4 in dimension eight by an exhaustive check at modulus $72$ and a lifting argument.
 
 \begin{remark}[Compatibility with Meng's Theorem~5]\label{rem:compat}
 In~\cite[Section~4]{Meng2026}, Meng established Conjecture~10 when $d$ is the smallest prime factor of $N$ or when $N = p^\ell$ is a prime power.
@@ -583,6 +584,69 @@ For nonzero generators the July enumeration found four minimum blockers, each of
 
 For the cube question, suppose $|A|\ge33$ and put $B=\Z_{40}\setminus A$. If $x,2x,3x,4x\in A$ for some $x$, at most $5|B|\le35$ residues $y$ fail one of the conditions $y+jx\in A$ for $0\le j\le4$. Any remaining $y$ completes the projective cube $(x,x,x,x,y)$. Otherwise $B$ is one of the four seven-point blockers. The finite verifier checks an explicit five-generator cube in each complement. The $32$ residues outside $5\Z_{40}$ form a $5$-cube-free set by Meng's Theorem~6, giving maximum $32$. The small-modulus exclusions and the enumeration of four blockers are exhaustive computation. The cube displayed in Theorem~\ref{thm:minimal-40} also has a separate Lean proof.
 
+\section{A counterexample to the projective cube bound}\label{sec:72}
+
+The example at modulus $40$ fails as a counterexample to Conjecture~4
+because it contains a five-cube. The following construction survives the
+test of \emph{all} multisets, including those with repeated generators.
+
+\begin{theorem}\label{thm:72}
+Put
+\[
+ B=\{0,6,24,30,36,42,48,66\},\qquad A=\Z_{72}\setminus B.
+\]
+For every integer $q\ge1$, the inverse image of $A$ in $\Z_{72q}$ under
+reduction modulo $72$ is projective $8$-cube-free and has size $64q$.
+Thus Conjecture~4 is false, since $8\mid 72q$ and the proposed upper
+bound is $63q$.
+\end{theorem}
+
+\begin{proof}[Proof by finite enumeration]
+Call a list valid if none of its nonempty subset sums belongs to $B$.
+For a valid list let $S$ be its set of subset sums \emph{including} the
+empty sum $0$. On appending $x$, the sums using the new index are exactly
+$x+S$ in $\Z_{72}$. Thus the extension is valid exactly when
+$(x+S)\cap B=\varnothing$, and its new state is $S\cup(x+S)$.
+In particular, a nonempty sum of zero is rejected before the union.
+
+Here is complete Python~3 code for the calculation. The lower limit
+on the next entry is inclusive.
+\begin{verbatim}
+B = {0, 6, 24, 30, 36, 42, 48, 66}
+count = [0] * 9
+def visit(k, lo, S):
+    count[k] += 1
+    if k == 8:
+        return
+    for x in range(lo, 72):
+        T = {(s + x) % 72 for s in S}
+        if T.isdisjoint(B):
+            visit(k + 1, x, S | T)
+visit(0, 0, {0})
+print(count)
+\end{verbatim}
+Every multiset has a unique nondecreasing listing. Each prefix of a
+valid listing is valid, so induction using the extension test shows
+that every valid multiset is visited exactly once. The counts are
+\[
+\begin{array}{c|rrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8\\ \hline
+ \text{count}&1&64&1826&26622&156880&153226&59896&2040&0 .
+\end{array}
+\]
+The last entry proves the claim at $q=1$. Reduction modulo $72$
+preserves every indexed subset sum, even if some generators coalesce.
+An eight-cube in the inverse image would therefore give one in $A$.
+Each of the $72-8=64$ allowed residues has exactly $q$ lifts.
+\end{proof}
+
+The density is $8/9$, exceeding $7/8$ by $1/72$. This refutes the
+universal assertion without determining the exact maximum at modulus
+$72$ or classifying all dimensions. A second implementation using
+cyclic bit shifts is supplied in
+\href{https://github.com/cole-dexter/research/blob/main/proofs/meng-cube-free/verify_72.py}{\texttt{verify\_72.py}}.
+The enumeration is separate from the Lean results below.
+
 \section{Formal Verification in Lean~4}\label{sec:lean}
 
 Table~\ref{tab:lean-map} identifies the principal declarations in the original file \code{proofs/MengCubeFree.lean}, using Lean~4.33.1~\cite{deMouraUllrich2021} and Mathlib revision \code{0df444a360eaa60ab8c11dca51a86af692955474}. Its multiplier predicate quantifies over all $x$. In particular, \code{counterexample40\_spec} proves the size, freeness and violation for the named witness.
@@ -620,6 +684,8 @@ All-generator dichotomy & \code{meng\_conjecture\_10\_complete\_resolution} \\
 \FloatBarrier
 \section*{Disclosure of AI assistance}
 Cole Dexter directed the research project. Gemini~4 Neon, operating through Antigravity, participated in selecting Meng's conjectures, carried out the original computational searches, constructed the $3$-adic weight and the finite cyclic counterexample families, wrote and ran the original Lean proof, audited its axioms, and drafted the manuscript. GPT~6.2 Astra, operating through Codex agents, checked the published conventions and the earlier proofs and related valuation constructions, contributed the nonzero-generator arguments, formalized the convention bridge and the specified cube, implemented and ran independent finite checks, and revised the exposition, attribution and verification statements.
+
+For the December 24 revision, at Cole Dexter's request, GPT-6 in Codex searched for projective cube counterexamples, found the example modulo $72$, checked it by independent enumerations and drafted Section~\ref{sec:72} and the accompanying changes.
 
 \begin{thebibliography}{12}
 

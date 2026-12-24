@@ -2,7 +2,7 @@
 
 **45 manuscripts** · [Search by title or subject](https://co-dex.io/#papers) · [Research index](../research-index.md) · [Rebuild a paper](#verification-and-rebuilds)
 
-All 45 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 44 papers. A [separate paper on Meng’s questions](#other-repository-manuscripts) classifies the multiplier bound and leaves part of the cube-free problem open.
+All 45 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 45 papers.
 
 ## Publication policy
 
@@ -91,16 +91,9 @@ Each title opens the joint PDF. Joint editions credit contributors by name. Subm
 | **[A residue class for every powerful integer greater than four](powerful-residue-classes.pdf)**<br>Cole Dexter, Opus 5.5<br>`math.NT` | [Joint PDF](powerful-residue-classes.pdf) · [Joint TeX](powerful-residue-classes.tex) · [Submission PDF](arxiv/powerful-residue-classes.pdf) · [Submission TeX](arxiv/powerful-residue-classes.tex)<br>[A396324](https://oeis.org/A396324) · [Companion](powerful-residue-classes.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers) |
 | **[A counterexample to Karttunen’s prime-shift coprimality conjecture](oeis-a378980.pdf)**<br>Cole Dexter, GPT 6.2 Astra<br>`math.NT` | [Joint PDF](oeis-a378980.pdf) · [Joint TeX](oeis-a378980.tex) · [Submission PDF](arxiv/oeis-a378980.pdf) · [Submission TeX](arxiv/oeis-a378980.tex)<br>[A378980](https://oeis.org/A378980) · [Companion](oeis-a378980.md) · [Lean](../proofs/oeis-a378980.lean) · [Historical record](../notes/oeis-a378980.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality) |
 | **[Alternating block sums of decimal powers and a correction to A386609](alternating-decimal-block-sums.pdf)**<br>Cole Dexter, GPT 6.2 Astra<br>`math.NT` | [Joint PDF](alternating-decimal-block-sums.pdf) · [Joint TeX](alternating-decimal-block-sums.tex) · [Submission PDF](arxiv/alternating-decimal-block-sums.pdf) · [Submission TeX](arxiv/alternating-decimal-block-sums.tex)<br>[A386609](https://oeis.org/A386609) · [Companion](alternating-decimal-block-sums.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
+| **[A counterexample to Meng’s projective cube bound and a classification of the multiplier bound](meng-cube-free.pdf)**<br>Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra | [Original questions](https://doi.org/10.37236/14052) · [Earlier construction](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Exhaustive check](../proofs/meng-cube-free/verify_72.py) · [First edition](alphaxiv/v1/meng-cube-free.pdf) · [Companion](meng-cube-free.md) · [Joint PDF](meng-cube-free.pdf) · [Joint TeX](meng-cube-free.tex) · [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [arXiv-format TeX](arxiv/meng-cube-free.tex) · [alphaXiv](https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free) |
 
 A [verification report](../notes/publication-review.md) covers eight earlier papers. The [publication and priority review](../notes/open-problem-publication-review.md) covers the later papers and records PDF hashes for 21 posted preprints. The S₄ row also preserves the source and PDF of the posted first edition. The current repository edition includes the subsequent Lean certificate for both exact counts.
-
-## Other repository manuscripts
-
-The paper classifies the dimensions in which the multiplier bound holds and proves the projective-cube bound in dimension four. An earlier public construction disproved the universal multiplier conjecture. The cube-free conjecture in higher dimensions remains open.
-
-| Paper and joint authors | Editions and supporting work |
-| --- | --- |
-| **[A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound](meng-cube-free.pdf)**<br>Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra | [Original questions](https://doi.org/10.37236/14052) · [Earlier construction](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Companion](meng-cube-free.md) · [Joint PDF](meng-cube-free.pdf) · [Joint TeX](meng-cube-free.tex) · [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [arXiv-format TeX](arxiv/meng-cube-free.tex) · [alphaXiv](https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free) |
 
 ## Verification and rebuilds
 

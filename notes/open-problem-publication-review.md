@@ -94,7 +94,9 @@ Each public landing page names Cole Dexter. Each public PDF linked below matched
 | [A186564](https://www.alphaxiv.org/abs/2611.ternary-width-seven-commuting-subblocks.pdf) | `math.CO` | math.CO, Mathematics | `a437fd0aa82ffaacf36f6a94ff9d49a8de6c0bc61326a0d51e7ec7241ed743b5` |
 | [A296362](https://www.alphaxiv.org/abs/2611.corrected-quasipolynomial-monohedral-disk-tilings.pdf) | `math.CO` | math.CO, Mathematics | `5842c52fbd3e82756c346aab9c9c7d8bd72536722e10a9647e0ae2e2ea8fa347` |
 
-## Results held back
+## Results held back at the time of this review
+
+**December 24 update.** The [revised Meng manuscript](../papers/meng-cube-free.md) now disproves Conjecture 4 at dimension eight. The assessment below describes the earlier version.
 
 - **Meng’s cube-free set questions.** The paper proves the four-dimensional case of Conjecture 4. Conjecture 10 already had a public counterexample. The subsequent dimension classification extends that work. [Meng](https://doi.org/10.37236/14052) · [Earlier public counterexample](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559)
 - **Eytzinger inversions, A369802.** An earlier public Lean proof treats the same insertion argument. [Earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/34366) · [Project submission](https://github.com/lefttosolve2/open-math-agents/pull/77515)

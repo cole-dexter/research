@@ -1,8 +1,12 @@
-# A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound
+# A counterexample to Meng’s projective cube bound and a classification of the multiplier bound
+
+**December 24, 2026 revision.** In $\mathbb Z_{72}$, remove $0,6,24,30,36,42,48,66$. The remaining 64 residues contain no projective eight-cube, exceeding Meng’s proposed maximum of 63. Reduction modulo 72 gives examples of size $64q$ in every $\mathbb Z_{72q}$ for $q\ge1$. This disproves Conjecture 4. The exact maximum at 72 and a classification by dimension are separate questions.
+
+The [exhaustive checker](../proofs/meng-cube-free/verify_72.py) visits nondecreasing multisets, allowing repeats. It rejects each extension whose new subset sums hit a deleted residue, including zero. The counts for lengths 0 through 8 are 1, 64, 1,826, 26,622, 156,880, 153,226, 59,896, 2,040 and 0. Run `python3 -I proofs/meng-cube-free/verify_72.py` from the repository root. Section 6 gives an independent implementation using sets. GPT-6 in Codex found and checked the example and drafted this revision at Cole Dexter’s request. The Lean proofs cover earlier results. [First edition](../papers/alphaxiv/v1/meng-cube-free.pdf) · [First edition source](../papers/alphaxiv/v1/meng-cube-free.tex)
 
 Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra are co-authors and owners of this revised research note. Cole Dexter and Gemini 4 Neon produced the dimension-four bound, the constructions in all dimensions $d\ge5$ and the original Lean proof. GPT 6.2 Astra contributed to the priority and convention audit, the supplementary verification and this revision. [Joint paper and arXiv-format edition](../papers/meng-cube-free.md) · [Original Cole Dexter and Gemini 4 Neon publication](https://github.com/cole-dexter/research/tree/9fcb59f3d312575286471a34e831f42244dd4e75)
 
-For each integer $d\ge2$, ask whether **every** cyclic group of positive order $N$ divisible by $d$ satisfies Meng’s proposed bound $d|A|\le(d-1)N$ for a subset $A$ avoiding all multiplier patterns $\{x,2x,\dots,(d-1)x\}$. The answer is yes exactly for $d\le4$. For $d=4$, every projective-cube-free set satisfies $4|A|\le3N$ for every $N\ge1$. For each fixed $d\ge5$, the multiple-free counterexamples exist at arbitrarily large multiples of $d$. The general cube-free conjecture in these dimensions remains open. [Meng, Conjectures 4 and 10](https://doi.org/10.37236/14052)
+For each integer $d\ge2$, ask whether **every** cyclic group of positive order $N$ divisible by $d$ satisfies Meng’s proposed bound $d|A|\le(d-1)N$ for a subset $A$ avoiding all multiplier patterns $\{x,2x,\dots,(d-1)x\}$. The answer is yes exactly for $d\le4$. For $d=4$, every projective-cube-free set satisfies $4|A|\le3N$ for every $N\ge1$. For each fixed $d\ge5$, the multiple-free counterexamples exist at arbitrarily large multiples of $d$. [Meng, Conjectures 4 and 10](https://doi.org/10.37236/14052)
 
 ## Conjectures and prior results
 
