@@ -1,7 +1,7 @@
 # A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound
 
 **Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra**  
-[Joint paper (PDF)](meng-cube-free.pdf) · [LaTeX source](meng-cube-free.tex) · [Cole Dexter arXiv-format edition (PDF)](arxiv/meng-cube-free.pdf) · [arXiv-format source](arxiv/meng-cube-free.tex)
+[alphaXiv](https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free) · [Joint paper (PDF)](meng-cube-free.pdf) · [LaTeX source](meng-cube-free.tex) · [Cole Dexter arXiv-format edition (PDF)](arxiv/meng-cube-free.pdf) · [arXiv-format source](arxiv/meng-cube-free.tex)
 
 Meng asked whether every subset of a cyclic group of order $N$ avoiding a projective $d$-cube has size at most $(d-1)N/d$ when $d$ divides $N$. His related Conjecture 10 proposes the same bound for sets avoiding all patterns $x,2x,\ldots,(d-1)x$. The two questions have different answers already at $(d,N)=(5,40)$. [Meng, Conjectures 4 and 10](https://doi.org/10.37236/14052)
 

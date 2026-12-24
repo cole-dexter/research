@@ -58,16 +58,20 @@ def main():
         if count != 1 or title not in slugs:
             errors.append(f"Unexpected title entry {title} ({count})")
 
-    records = re.findall(r"\[alphaXiv\]\((https://www\.alphaxiv\.org/abs/[^)]+)\)", completed)
-    rows = [line for line in completed.splitlines() if line.startswith("| **[")]
-    if (len(records) != len(set(records)) or len(records) != len(rows)
+    published = catalog.split("## Published Papers\n", 1)[1].split("## Verification and rebuilds\n", 1)[0]
+    records = re.findall(r"\[alphaXiv\]\((https://www\.alphaxiv\.org/abs/[^)]+)\)", published)
+    rows = [line for line in published.splitlines() if line.startswith("| **[")]
+    if (len(records) != len(slugs) or len(records) != len(set(records)) or len(records) != len(rows)
             or any(row.count("[alphaXiv](") != 1 for row in rows)):
         errors.append("Check alphaXiv records for missing or duplicate links")
     counts = (len(slugs), len(titles), len(records))
     for count, phrase in zip(counts, ("manuscripts", "papers.", "have a [public alphaXiv")):
         if f"{count} {phrase}" not in catalog:
             errors.append(f"Update the catalog introduction for {count} {phrase}")
-    if f"**{len(titles)} completed answers**" not in (ROOT / "README.md").read_text():
+    overview = (ROOT / "README.md").read_text()
+    if f"**{len(records)} manuscripts on alphaXiv**" not in overview:
+        errors.append("Update the alphaXiv count in README.md")
+    if f"**{len(titles)} completed answers**" not in overview:
         errors.append("Update the completed paper count in README.md")
     if errors:
         raise SystemExit("\n".join(errors))

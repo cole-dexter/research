@@ -2,7 +2,7 @@
 
 **45 manuscripts** · [Search by title or subject](https://co-dex.io/#papers) · [Research index](../research-index.md) · [Rebuild a paper](#verification-and-rebuilds)
 
-The [completed catalog](#published-papers) contains 44 papers. All 44 have a [public alphaXiv record](#papers-with-alphaxiv-records). A [separate paper on Meng’s questions](#other-repository-manuscripts) classifies the multiplier bound and leaves part of the cube-free problem open.
+All 45 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 44 papers. A [separate paper on Meng’s questions](#other-repository-manuscripts) classifies the multiplier bound and leaves part of the cube-free problem open.
 
 ## Publication policy
 
@@ -96,7 +96,11 @@ A [verification report](../notes/publication-review.md) covers eight earlier pap
 
 ## Other repository manuscripts
 
-**A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound** — Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra. The paper classifies the dimensions in which the multiplier bound holds and proves the projective-cube bound in dimension four. An earlier public construction disproved the universal multiplier conjecture. The cube-free conjecture in higher dimensions remains open. [Original questions](https://doi.org/10.37236/14052) · [Earlier construction](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Companion](meng-cube-free.md) · [Joint PDF](meng-cube-free.pdf) · [Joint TeX](meng-cube-free.tex) · [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [arXiv-format TeX](arxiv/meng-cube-free.tex)
+The paper classifies the dimensions in which the multiplier bound holds and proves the projective-cube bound in dimension four. An earlier public construction disproved the universal multiplier conjecture. The cube-free conjecture in higher dimensions remains open.
+
+| Paper and joint authors | Editions and supporting work |
+| --- | --- |
+| **[A dimension classification for Meng’s multiplier bound and the four-dimensional cube-free bound](meng-cube-free.pdf)**<br>Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra | [Original questions](https://doi.org/10.37236/14052) · [Earlier construction](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Companion](meng-cube-free.md) · [Joint PDF](meng-cube-free.pdf) · [Joint TeX](meng-cube-free.tex) · [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [arXiv-format TeX](arxiv/meng-cube-free.tex) · [alphaXiv](https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free) |
 
 ## Verification and rebuilds
 
