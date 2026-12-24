@@ -1,5 +1,7 @@
 # Counting words at every fixed Hamming–Levenshtein gap
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.counting-words-hamming-levenshtein-gapv1) · [DOI 10.5281/zenodo.25615473](https://doi.org/10.5281/zenodo.25615473)
+
 Cole Dexter and GPT 6.2 Astra · December 1, 2026
 
 For each positive gap $i$ and each alphabet size $s\ge2$, Theorem 1 gives an explicit finite sum for the number of length-$n$ words at that gap. For every sufficiently large length this count is a quasipolynomial in $n$. Its degree on every residue class is exactly $\lfloor i/2\rfloor+1$. This answers the fixed-gap enumeration asked in Question 6.2 of Alfuraidan, Algarni and Echi. [Joint PDF](fixed-hamming-levenshtein-levels.pdf) · [Joint TeX](fixed-hamming-levenshtein-levels.tex) · [Single-author PDF](arxiv/fixed-hamming-levenshtein-levels.pdf) · [Original question, page 15](https://www.rairo-ita.org/articles/ita/pdf/2026/01/ita20250087.pdf#page=15)

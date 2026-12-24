@@ -1,5 +1,7 @@
 # Extremal vertex and edge metric dimensions of leafless graphs
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.vertex-edge-metric-dimensions-leafless-graphsv1) · [DOI 10.5281/zenodo.25615487](https://doi.org/10.5281/zenodo.25615487)
+
 Cole Dexter and GPT 6.2 Astra. December 1, 2026.
 
 [Joint preprint (PDF)](extremal-graph-localization.pdf) · [LaTeX source](extremal-graph-localization.tex) · [Sole-author edition with AI disclosure (PDF)](arxiv/extremal-graph-localization.pdf) · [Sole-author LaTeX](arxiv/extremal-graph-localization.tex)

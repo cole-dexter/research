@@ -1,5 +1,7 @@
 # A tight approximation threshold for worst-case total completion time under scenarios
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.worst-case-completion-time-scenariosv1) · [DOI 10.5281/zenodo.25615453](https://doi.org/10.5281/zenodo.25615453)
+
 Cole Dexter and GPT 6.2 Astra are the coauthors and owners of the joint edition.
 
 [Joint PDF](minmax-scenario-completion.pdf) · [Joint LaTeX](minmax-scenario-completion.tex) · [arXiv-format PDF with AI disclosure](arxiv/minmax-scenario-completion.pdf) · [arXiv-format LaTeX](arxiv/minmax-scenario-completion.tex)

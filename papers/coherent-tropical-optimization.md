@@ -1,5 +1,7 @@
 # Obstructions to simultaneous lifting in planar mixed subdivisions
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.simultaneous-lifting-planar-mixed-subdivisionsv1) · [DOI 10.5281/zenodo.25615532](https://doi.org/10.5281/zenodo.25615532)
+
 **Convex geometry III · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.simultaneous-lifting-planar-mixed-subdivisions) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon · `math.MG` · `math.CO`

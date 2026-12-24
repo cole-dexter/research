@@ -1,5 +1,7 @@
 # Matchings in a triangular patch of the honeycomb lattice
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchingsv1) · [DOI 10.5281/zenodo.25615547](https://doi.org/10.5281/zenodo.25615547)
+
 **Co-authors and owners** — Cole Dexter (@cole-dexter) and GPT 6.2 Astra
 
 [Download the paper (PDF)](fixed-lozenge-polynomials.pdf) · [LaTeX source](fixed-lozenge-polynomials.tex) · [arXiv-format PDF with AI disclosure](arxiv/fixed-lozenge-polynomials.pdf) · [arXiv-format LaTeX](arxiv/fixed-lozenge-polynomials.tex)

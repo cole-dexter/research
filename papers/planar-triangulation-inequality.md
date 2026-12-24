@@ -1,5 +1,7 @@
 # The planar Brunn–Minkowski inequality for triangulation counts
 
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.planar-brunn-minkowski-triangulation-countsv1) · [DOI 10.5281/zenodo.25615516](https://doi.org/10.5281/zenodo.25615516)
+
 Cole Dexter and GPT 6.2 Astra. First released December 3, 2026. Revised December 11, 2026. [Joint PDF](planar-triangulation-inequality.pdf) · [Standalone LaTeX](planar-triangulation-inequality.tex) · [Sole-author arXiv-format PDF](arxiv/planar-triangulation-inequality.pdf) · [Standalone arXiv-format LaTeX](arxiv/planar-triangulation-inequality.tex)
 
 ## The question and result
