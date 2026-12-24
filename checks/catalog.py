@@ -59,14 +59,12 @@ def main():
             errors.append(f"Unexpected title entry {title} ({count})")
 
     records = re.findall(r"\[alphaXiv\]\((https://www\.alphaxiv\.org/abs/[^)]+)\)", completed)
-    external = completed.split("### Papers with alphaXiv records\n", 1)[1]
-    rows = [line for line in external.splitlines() if line.startswith("| **[")]
+    rows = [line for line in completed.splitlines() if line.startswith("| **[")]
     if (len(records) != len(set(records)) or len(records) != len(rows)
             or any(row.count("[alphaXiv](") != 1 for row in rows)):
         errors.append("Check alphaXiv records for missing or duplicate links")
-    counts = (len(slugs), len(titles), len(titles)-len(records), len(records))
-    for count, phrase in zip(counts, ("manuscripts", "papers.", "are [repository",
-                                      "have a [public alphaXiv")):
+    counts = (len(slugs), len(titles), len(records))
+    for count, phrase in zip(counts, ("manuscripts", "papers.", "have a [public alphaXiv")):
         if f"{count} {phrase}" not in catalog:
             errors.append(f"Update the catalog introduction for {count} {phrase}")
     if f"**{len(titles)} completed answers**" not in (ROOT / "README.md").read_text():

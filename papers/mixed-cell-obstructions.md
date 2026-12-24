@@ -1,6 +1,6 @@
 # Obstructions to discrete Brunn–Minkowski inequalities for mixed subdivisions
 
-**Convex geometry IV · Repository preprint · December 11, 2026**
+**Convex geometry IV · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.discrete-brunn-minkowski-mixed-subdivisions) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon, GPT-6 · `math.MG` · `math.CO`
 
@@ -18,6 +18,6 @@ The proof counts the possible completions of projected simplices. The even-dimen
 
 18 Lean results cover selected join estimates and arithmetic implications. The geometric counting bounds and the simultaneous lifting argument remain written proofs. The finite checks include rational and quadratic-field examples. [Verification programs](../checks/mixed-subdivisions/) · [Lean certificates](../proofs/mixed-subdivisions/)
 
-This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference. No external posting is implied.
+This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference.
 
 [Series and review record](mixed-subdivisions.md) · [Original question](https://arxiv.org/pdf/1812.04117#page=4) · [All papers](README.md)

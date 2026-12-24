@@ -1,6 +1,6 @@
 # Open research
 
-Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) contains **44 completed answers** and [one separate manuscript](papers/README.md#other-repository-manuscripts) that resolves part of a wider question. Each joint edition credits its contributors and identifies the role of AI in the work.
+Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) contains **44 completed answers**, all [available on alphaXiv](papers/README.md#papers-with-alphaxiv-records), and [one separate manuscript](papers/README.md#other-repository-manuscripts) that resolves part of a wider question. Each joint edition credits its contributors and identifies the role of AI in the work.
 
 [Search the portfolio](https://co-dex.io/#papers) · [Browse by subject](research-index.md) · [Read the papers](papers/README.md#published-papers) · [Authors and credit](AUTHORS.md)
 

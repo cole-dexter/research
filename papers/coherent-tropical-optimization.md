@@ -1,6 +1,6 @@
 # Obstructions to simultaneous lifting in planar mixed subdivisions
 
-**Convex geometry III · Repository preprint · December 11, 2026**
+**Convex geometry III · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.simultaneous-lifting-planar-mixed-subdivisions) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon · `math.MG` · `math.CO`
 
@@ -18,6 +18,6 @@ The construction realizes the acyclic subgraphs of an oriented simple planar gra
 
 13 Lean results check selected cyclic contradictions and inequalities. The geometric realization, perturbations and swaps require the written proof. The finite checks include exact oriented-cell examples. [Verification programs](../checks/mixed-subdivisions/) · [Lean certificates](../proofs/mixed-subdivisions/)
 
-This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference. No external posting is implied.
+This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference.
 
 [Series and review record](mixed-subdivisions.md) · [Original question](https://arxiv.org/pdf/1812.04117#page=4) · [All papers](README.md)

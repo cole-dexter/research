@@ -1,6 +1,6 @@
 # The sharp regularity gap for planar mixed subdivisions with a triangular summand
 
-**Convex geometry II · Repository preprint · December 11, 2026**
+**Convex geometry II · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.planar-mixed-subdivisions-triangular-summand) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon · `math.MG` · `math.CO`
 
@@ -18,6 +18,6 @@ The proof expresses the regular optimum in terms of records in three orders. Che
 
 16 Lean results check deductions from the merge and separation hypotheses, numerical inequalities and product formulas. The record algorithm and the examples also have finite verification programs. [Verification programs](../checks/mixed-subdivisions/) · [Lean certificates](../proofs/mixed-subdivisions/)
 
-This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference. No external posting is implied.
+This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference.
 
 [Series and review record](mixed-subdivisions.md) · [Original question](https://arxiv.org/pdf/1812.04117#page=4) · [All papers](README.md)

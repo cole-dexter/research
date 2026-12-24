@@ -1,6 +1,6 @@
 # Regular mixed subdivisions and the planar discrete Brunn–Minkowski inequality
 
-**Convex geometry I · Repository preprint · December 11, 2026**
+**Convex geometry I · [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.regular-mixed-subdivisions-planar-discrete-brunn-minkowski) · December 11, 2026**
 
 Cole Dexter, Gemini 4 Carbon · `math.MG` · `math.CO`
 
@@ -18,6 +18,6 @@ Compare the outer layers, then follow the transitions between parallel rows in S
 
 53 Lean results cover selected steps, including the comparison assuming the row estimates. The geometric construction and the separation of the lifting scales are written arguments. [Verification programs](../checks/mixed-subdivisions/) · [Lean certificates](../proofs/mixed-subdivisions/)
 
-This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference. No external posting is implied.
+This is an AI-assisted research preprint. Both editions disclose the contributions. Internal checks do not establish peer review or priority. The submission edition is provided for reference.
 
 [Series and review record](mixed-subdivisions.md) · [Original question](https://arxiv.org/pdf/1812.04117#page=4) · [All papers](README.md)
