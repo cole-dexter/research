@@ -1,22 +1,22 @@
 # Research papers
 
-**46 manuscripts** · [Search by title or subject](https://co-dex.io/#papers) · [Research index](../research-index.md) · [Rebuild a paper](#verification-and-rebuilds)
+**55 manuscripts** · [Search by title or subject](https://co-dex.io/#papers) · [Research index](../research-index.md) · [Rebuild a paper](#verification-and-rebuilds)
 
-All 46 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 46 papers. For 21 preprints, the DOI links to the exact alphaXiv version archived on Zenodo under CC BY 4.0.
+All 55 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 55 papers. For 23 preprints, the DOI links to the exact alphaXiv version archived on Zenodo under CC BY 4.0.
 
 Research correspondence: [cole@co-dex.io](mailto:cole@co-dex.io).
 
 ## Publication policy
 
-The completed catalog is reserved for full answers to the questions identified in each entry. [Partial results](../research-index.md#work-in-progress), [formal contributions](../proofs/december-2026.md), [technical notes](../notes/README.md), [proofs](../proofs/README.md) and [supporting computations](../computations/README.md) have separate guides.
+The completed catalog includes full answers to the questions identified in each entry and finished, scoped public-data and numerical studies. [Partial results](../research-index.md#work-in-progress), [formal contributions](../proofs/december-2026.md), [technical notes](../notes/README.md), [proofs](../proofs/README.md) and [supporting computations](../computations/README.md) have separate guides.
 
-Each title opens the joint PDF where available, or the sole-author submission PDF. Joint editions credit contributors by name. Submission editions are prepared in arXiv format with Cole Dexter as author and an AI contribution disclosure. A submission file alone gives no evidence of an arXiv posting or peer review. The multiplane lens paper has only a sole-author submission edition, with a source archive and no separate joint edition. External preprint links identify the posted versions. [Authorship and credit](../AUTHORS.md)
+Each title opens the joint PDF where available, or the sole-author submission PDF. Joint editions credit contributors by name. Submission editions are prepared in arXiv format with Cole Dexter as author and an AI contribution disclosure. A submission file alone gives no evidence of an arXiv posting or peer review. The multiplane lens paper and the studies in the preprints directory have only sole-author submission editions, with source archives and no separate joint editions. External preprint links identify the posted versions. [Authorship and credit](../AUTHORS.md)
 
 ## Published Papers
 
 ### Papers with alphaXiv records
 
-[Geometry and combinatorics](#geometry-and-combinatorics) · [Quantum information and biology](#quantum-information-and-biology) · [Algorithms and words](#algorithms-and-words) · [Combinatorics and sequences](#combinatorics-and-sequences) · [Graph theory](#graph-theory) · [Number theory and analysis](#number-theory-and-analysis) · [Gravitational lensing](#gravitational-lensing)
+[Geometry and combinatorics](#geometry-and-combinatorics) · [Quantum information and biology](#quantum-information-and-biology) · [Algorithms and words](#algorithms-and-words) · [Combinatorics and sequences](#combinatorics-and-sequences) · [Graph theory](#graph-theory) · [Number theory and analysis](#number-theory-and-analysis) · [Gravitational lensing](#gravitational-lensing) · [Public-data studies](#public-data-studies) · [Reviewed short manuscripts](#reviewed-short-manuscripts)
 
 #### Geometry and combinatorics
 
@@ -101,6 +101,29 @@ Each title opens the joint PDF where available, or the sole-author submission PD
 | Paper, author and subject | Edition, question and supporting work |
 | --- | --- |
 | **[Eighteen images from three point masses at three distances, and other exact counts and bounds for multiplane lenses](../physics/multiplane-lens-images/paper/lens_images.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>`astro-ph` | [Submission PDF with supplement](../physics/multiplane-lens-images/paper/lens_images.pdf) · [Submission source archive](../physics/multiplane-lens-images/paper/lens_images_arxiv_source.tar.gz)<br>[Companion and scope](../physics/multiplane-lens-images/README.md) · [Data package](../physics/multiplane-lens-images/lens_images_data.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617348) |
+
+#### Public-data studies
+
+Five completed, AI-assisted empirical studies; none is peer reviewed. Findings concern the specified datasets, versions and comparisons, rather than global claims beyond the evidence. [Findings, scope and archive limitations](../preprints/README.md).
+
+| Paper, author and subject | Edition and supporting work |
+| --- | --- |
+| **[Rain that did not fall: NOAA's global daily gauge analysis since June 2025](../preprints/noaa-daily-rain-errors/cpc_unified_rain.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Hydroclimatology | [Submission PDF with supplement](../preprints/noaa-daily-rain-errors/cpc_unified_rain.pdf) · [Submission source archive](../preprints/noaa-daily-rain-errors/cpc_unified_rain_arxiv_source.tar.gz)<br>[Replication package](../preprints/noaa-daily-rain-errors/cpc_unified_rain_data.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.noaa-cpc-unified-rain-errorsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617786) |
+| **[Long regional errors in the history of the CPC Global Unified Temperature record, ending abruptly in August 2015 and August 2020](../preprints/noaa-daily-temperature-errors/cpc_temperature_errors.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Climatology | [Submission PDF with supplement](../preprints/noaa-daily-temperature-errors/cpc_temperature_errors.pdf) · [Submission source archive](../preprints/noaa-daily-temperature-errors/cpc_temperature_errors_arxiv_source.tar.gz)<br>[Replication package](../preprints/noaa-daily-temperature-errors/cpc_temperature_errors_reproduction.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.noaa-cpc-daily-temperature-errorsv1) |
+| **[A break in January 2014 in NOAA's GHCN_CAMS monthly land temperature analysis](../preprints/noaa-monthly-temperature-break/ghcn_cams_break.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Climatology | [Submission PDF with supplement](../preprints/noaa-monthly-temperature-break/ghcn_cams_break.pdf) · [Submission source archive](../preprints/noaa-monthly-temperature-break/ghcn_cams_break_arxiv_source.tar.gz)<br>[Replication package](../preprints/noaa-monthly-temperature-break/ghcn_cams_break_replication.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.noaa-ghcn-cams-2014-temperature-breakv1) |
+| **[DR Congo's cassava output probably did not double in 2010: two sets of figures joined in FAO statistics, and the effect on world totals](../preprints/fao-dr-congo-crops/dr_congo_crops.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Agricultural statistics | [Submission PDF with supplement](../preprints/fao-dr-congo-crops/dr_congo_crops.pdf) · [Submission source archive](../preprints/fao-dr-congo-crops/dr_congo_crops_arxiv_source.tar.gz)<br>[Replication package](../preprints/fao-dr-congo-crops/dr_congo_crops_replication.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.fao-dr-congo-cassava-statisticsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617799) |
+| **[What GBIF's 2026 change of taxonomy did to species names, country counts and ranges: a measurement on fixed records, with advice on who should re-run](../preprints/gbif-taxonomy-change/gbif_taxonomy_switch.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Biodiversity informatics | [Submission PDF with supplement](../preprints/gbif-taxonomy-change/gbif_taxonomy_switch.pdf) · [Submission source archive](../preprints/gbif-taxonomy-change/gbif_taxonomy_switch_arxiv_source.tar.gz)<br>[Replication package](../preprints/gbif-taxonomy-change/gbif_taxonomy_switch_reproducibility.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.gbif-taxonomy-2026-changev1) |
+
+#### Reviewed short manuscripts
+
+AI-assisted scientific preprints with scoped empirical or numerical findings, selected independent checks and stated limitations. They have not been peer reviewed. [Findings and supporting archives](../preprints/README.md#reviewed-short-manuscripts).
+
+| Paper, author and subject | Edition and supporting work |
+| --- | --- |
+| **[A catalogue discrepancy in two glitches of PSR J1341-6220 and its implications for glitch statistics](../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Pulsar astronomy | [Submission PDF](../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes.pdf) · [Submission source archive](../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes_arxiv_source.tar.gz)<br>[Replication package](../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes_replication.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.pulsar-glitch-catalogue-discrepancyv1) |
+| **[Post-Newtonian linear stability of the figure-eight and four other zero-angular-momentum three-body orbits](../preprints/relativistic-three-body-orbits/relativistic_orbits.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Celestial mechanics | [Submission PDF](../preprints/relativistic-three-body-orbits/relativistic_orbits.pdf) · [Submission source archive](../preprints/relativistic-three-body-orbits/relativistic_orbits_arxiv_source.tar.gz)<br>[Replication package](../preprints/relativistic-three-body-orbits/relativistic_orbits_reproduction.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.relativistic-three-body-orbitsv1) |
+| **[Recomputing NOAA's minor high-tide flood thresholds on the 2002–2020 tidal baseline could halve counted flood days](../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Coastal flooding | [Submission PDF](../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf) · [Submission source archive](../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days_arxiv_source.tar.gz)<br>[Replication package](../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days_reproduction.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.noaa-tidal-flood-baselinev1) |
+| **[Recovering withdrawn USGS aftershock forecasts for retrospective evaluation](../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>Seismology | [Submission PDF](../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive.pdf) · [Submission source archive](../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive_arxiv_source.tar.gz)<br>[Replication package](../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive_replication.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.usgs-aftershock-forecast-archivev1) |
 
 A [verification report](../notes/publication-review.md) covers eight earlier papers. The [publication and priority review](../notes/open-problem-publication-review.md) covers the later papers and records PDF hashes for 21 posted preprints. The S₄ row also preserves the source and PDF of the posted first edition. The current repository edition includes the subsequent Lean certificate for both exact counts.
 

@@ -1,12 +1,16 @@
 # Open research
 
-Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information, mathematical biology and gravitational lensing. The [catalog](papers/README.md) lists **46 manuscripts on alphaXiv**, with **46 completed answers**. Joint editions credit their contributors, and the multiplane lens preprint has a sole-author submission edition with explicit AI disclosure.
+Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information, mathematical biology, gravitational lensing, celestial mechanics and empirical public-data studies. The [catalog](papers/README.md) lists **55 manuscripts on alphaXiv**, with **55 completed manuscripts** (including scoped public-data and numerical studies). Joint editions credit their contributors, and the multiplane lens preprint and the studies in the preprints directory have sole-author submission editions with explicit AI disclosure.
 
-Zenodo archives [21 of these preprints](papers/README.md#published-papers) with version-specific DOIs. For research correspondence, email [cole@co-dex.io](mailto:cole@co-dex.io).
+Zenodo archives [23 of these preprints](papers/README.md#published-papers) with version-specific DOIs. For research correspondence, email [cole@co-dex.io](mailto:cole@co-dex.io).
 
 [Search the portfolio](https://co-dex.io/#papers) · [Browse by subject](research-index.md) · [Read the papers](papers/README.md#published-papers) · [Authors and credit](AUTHORS.md)
 
 ## Recent work
+
+- **December 25, 2026.** New [reviewed short manuscripts](preprints/README.md#reviewed-short-manuscripts) compare pulsar glitch catalogues, numerically examine relativistic three-body orbit stability, recalculate NOAA high-tide flood days against a newer baseline, and examine archive selection in retrospective USGS aftershock forecast evaluation. These are scoped AI-assisted preprints, not peer-reviewed publications.
+
+- **December 25, 2026.** Five [public-data studies](preprints/README.md) document NOAA temperature and precipitation discrepancies, GBIF taxonomy changes on fixed records, and a likely discontinuity in FAO cassava statistics. All are AI-assisted preprints with scope and replication limitations stated; none is peer reviewed. Two are archived on Zenodo.
 
 - **December 25, 2026.** The [multiplane gravitational lensing preprint](physics/multiplane-lens-images/README.md) gives exact maxima of 14 and 18 nondegenerate images for two lens configurations and improves a general lower bound. It is an AI-assisted sole-author preprint, not peer reviewed. [alphaXiv](https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617348)
 
