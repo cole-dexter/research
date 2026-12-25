@@ -1,8 +1,8 @@
 # Research papers
 
-**45 manuscripts** · [Search by title or subject](https://co-dex.io/#papers) · [Research index](../research-index.md) · [Rebuild a paper](#verification-and-rebuilds)
+**46 manuscripts** · [Search by title or subject](https://co-dex.io/#papers) · [Research index](../research-index.md) · [Rebuild a paper](#verification-and-rebuilds)
 
-All 45 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 45 papers. For 20 preprints, the DOI links to the exact alphaXiv version archived on Zenodo under CC BY 4.0.
+All 46 have a [public alphaXiv record](#published-papers). The [completed catalog](#papers-with-alphaxiv-records) contains 46 papers. For 21 preprints, the DOI links to the exact alphaXiv version archived on Zenodo under CC BY 4.0.
 
 Research correspondence: [cole@co-dex.io](mailto:cole@co-dex.io).
 
@@ -10,13 +10,13 @@ Research correspondence: [cole@co-dex.io](mailto:cole@co-dex.io).
 
 The completed catalog is reserved for full answers to the questions identified in each entry. [Partial results](../research-index.md#work-in-progress), [formal contributions](../proofs/december-2026.md), [technical notes](../notes/README.md), [proofs](../proofs/README.md) and [supporting computations](../computations/README.md) have separate guides.
 
-Each title opens the joint PDF. Joint editions credit contributors by name. Submission editions are prepared in arXiv format with Cole Dexter as author and an AI contribution disclosure. A submission file alone gives no evidence of an arXiv posting or peer review. External preprint links identify the posted versions. [Authorship and credit](../AUTHORS.md)
+Each title opens the joint PDF where available, or the sole-author submission PDF. Joint editions credit contributors by name. Submission editions are prepared in arXiv format with Cole Dexter as author and an AI contribution disclosure. A submission file alone gives no evidence of an arXiv posting or peer review. The multiplane lens paper has only a sole-author submission edition, with a source archive and no separate joint edition. External preprint links identify the posted versions. [Authorship and credit](../AUTHORS.md)
 
 ## Published Papers
 
 ### Papers with alphaXiv records
 
-[Geometry and combinatorics](#geometry-and-combinatorics) · [Quantum information and biology](#quantum-information-and-biology) · [Algorithms and words](#algorithms-and-words) · [Combinatorics and sequences](#combinatorics-and-sequences) · [Graph theory](#graph-theory) · [Number theory and analysis](#number-theory-and-analysis)
+[Geometry and combinatorics](#geometry-and-combinatorics) · [Quantum information and biology](#quantum-information-and-biology) · [Algorithms and words](#algorithms-and-words) · [Combinatorics and sequences](#combinatorics-and-sequences) · [Graph theory](#graph-theory) · [Number theory and analysis](#number-theory-and-analysis) · [Gravitational lensing](#gravitational-lensing)
 
 #### Geometry and combinatorics
 
@@ -95,6 +95,13 @@ Each title opens the joint PDF. Joint editions credit contributors by name. Subm
 | **[Alternating block sums of decimal powers and a correction to A386609](alternating-decimal-block-sums.pdf)**<br>Cole Dexter, GPT 6.2 Astra<br>`math.NT` | [Joint PDF](alternating-decimal-block-sums.pdf) · [Joint TeX](alternating-decimal-block-sums.tex) · [Submission PDF](arxiv/alternating-decimal-block-sums.pdf) · [Submission TeX](arxiv/alternating-decimal-block-sums.tex)<br>[A386609](https://oeis.org/A386609) · [Companion](alternating-decimal-block-sums.md) · [alphaXiv](https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers) |
 | **[Extremal projective eight-cube-free sets modulo 72 and Meng’s multiplier bound](meng-cube-free.pdf)**<br>Cole Dexter, Gemini 4 Neon and GPT 6.2 Astra | [Original questions](https://doi.org/10.37236/14052) · [Earlier construction](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Exhaustive check](../proofs/meng-cube-free/) · [First edition](alphaxiv/v1/meng-cube-free.pdf) · [Companion](meng-cube-free.md) · [Joint PDF](meng-cube-free.pdf) · [Joint TeX](meng-cube-free.tex) · [arXiv-format PDF](arxiv/meng-cube-free.pdf) · [arXiv-format TeX](arxiv/meng-cube-free.tex) · [alphaXiv](https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free) |
 
+
+#### Gravitational lensing
+
+| Paper, author and subject | Edition, question and supporting work |
+| --- | --- |
+| **[Eighteen images from three point masses at three distances, and other exact counts and bounds for multiplane lenses](../physics/multiplane-lens-images/paper/lens_images.pdf)**<br>Cole Dexter (sole author; AI disclosed)<br>`astro-ph` | [Submission PDF with supplement](../physics/multiplane-lens-images/paper/lens_images.pdf) · [Submission source archive](../physics/multiplane-lens-images/paper/lens_images_arxiv_source.tar.gz)<br>[Companion and scope](../physics/multiplane-lens-images/README.md) · [Data package](../physics/multiplane-lens-images/lens_images_data.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617348) |
+
 A [verification report](../notes/publication-review.md) covers eight earlier papers. The [publication and priority review](../notes/open-problem-publication-review.md) covers the later papers and records PDF hashes for 21 posted preprints. The S₄ row also preserves the source and PDF of the posted first edition. The current repository edition includes the subsequent Lean certificate for both exact counts.
 
 ## Verification and rebuilds
@@ -107,4 +114,4 @@ To compile both current editions, install `latexmk` and a pdfLaTeX distribution 
 papers/build.sh renyi-subadditivity-rank-thresholds
 ```
 
-To check local documentation links, edition pairs and publication counts without rebuilding the PDFs, run `python3 -I checks/catalog.py` at the repository root.
+To check local documentation links, edition pairs, sole-author submissions and publication counts without rebuilding the PDFs, run `python3 -I checks/catalog.py` at the repository root.

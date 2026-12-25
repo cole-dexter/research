@@ -1,12 +1,14 @@
 # Open research
 
-Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information and mathematical biology. The [catalog](papers/README.md) lists **45 manuscripts on alphaXiv**, with **45 completed answers**. Each joint edition credits its contributors and identifies the role of AI in the work.
+Cole Dexter and collaborators study open problems in mathematics, theoretical computer science, quantum information, mathematical biology and gravitational lensing. The [catalog](papers/README.md) lists **46 manuscripts on alphaXiv**, with **46 completed answers**. Joint editions credit their contributors, and the multiplane lens preprint has a sole-author submission edition with explicit AI disclosure.
 
-Zenodo archives [20 of these preprints](papers/README.md#published-papers) with version-specific DOIs. For research correspondence, email [cole@co-dex.io](mailto:cole@co-dex.io).
+Zenodo archives [21 of these preprints](papers/README.md#published-papers) with version-specific DOIs. For research correspondence, email [cole@co-dex.io](mailto:cole@co-dex.io).
 
 [Search the portfolio](https://co-dex.io/#papers) · [Browse by subject](research-index.md) · [Read the papers](papers/README.md#published-papers) · [Authors and credit](AUTHORS.md)
 
 ## Recent work
+
+- **December 25, 2026.** The [multiplane gravitational lensing preprint](physics/multiplane-lens-images/README.md) gives exact maxima of 14 and 18 nondegenerate images for two lens configurations and improves a general lower bound. It is an AI-assisted sole-author preprint, not peer reviewed. [alphaXiv](https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617348)
 
 - **December 24, 2026.** The [revised Meng paper](papers/meng-cube-free.md) determines the maximum at order 72 and classifies all three extremizers. Dimension six remains open in general. [Exhaustive check](proofs/meng-cube-free/)
 

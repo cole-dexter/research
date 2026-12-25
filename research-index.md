@@ -2,7 +2,7 @@
 
 [December 2026 formal contributions](proofs/december-2026.md) · Five MathOverflow formalizations and three Ramsey case reductions, with source links and review records.
 
-This index covers selected questions in mathematics, theoretical computer science and quantum information. The [manuscript catalog](papers/README.md#published-papers) lists both editions of each paper and links to public preprint records where available.
+This index covers selected questions in mathematics, theoretical computer science, quantum information and gravitational lensing. The [manuscript catalog](papers/README.md#published-papers) lists available editions of each paper and links to public preprint records where available.
 
 [Completed answers](#completed-answers-to-named-questions) · [Work in progress](#work-in-progress) · [Historical credit](#left-to-solve-credit)
 
@@ -12,11 +12,16 @@ This index covers selected questions in mathematics, theoretical computer scienc
 | Trees and graphs | [Leaf attachment encodings](#ordered-leaf-attachment-encodings-of-phylogenetic-trees) · [Metric dimensions](#extremal-vertex-and-edge-metric-dimensions-of-leafless-graphs) · [Triangle-regular graphs](#minimum-orders-for-three-small-triangle-regular-parameter-pairs) |
 | Quantum information | [Qutrit pairs](#schmidt-number-three-for-bell-diagonal-qutrit-pairs) · [Rényi entropy](#sharp-rank-thresholds-for-rényi-entropy-subadditivity) · [Entanglement support](#support-of-four-maximally-entangled-six-level-systems) |
 | Algorithms and words | [Scenario scheduling](#the-sharp-approximation-factor-for-worst-case-scenario-scheduling) · [Breakout schedules](#optimal-breakout-schedules-with-adjacent-group-sizes) · [Edit distances](papers/three-run-hamming-levenshtein.md) |
+| Gravitational lensing | [Multiplane point-mass image counts](#multiplane-point-mass-image-counts) |
 | Number theory and permutations | [Prime shifts](papers/oeis-a378980.md) · [Recurrence orders](papers/bounded-displacement-recurrence-orders.md) · [Odd-power sums](papers/pain-odd-powers.md) |
 
 For verification, start with the [technical notes](notes/README.md) or [publication review](notes/open-problem-publication-review.md). The guides to [Lean proofs](proofs/README.md), [checks](checks/README.md), [computations](computations/README.md) and [certificates](certificates/README.md) describe which claims each file supports.
 
 ## Completed answers to named questions
+
+### Multiplane point-mass image counts
+
+The preprint proves exact maxima of 14 nondegenerate images for one point mass in one plane and two in another, and 18 for three masses in three planes. It also gives a lower bound of 10g − 6 for one mass in front of or behind g masses, for g ≥ 2. The broader maxima remain open. The author is Cole Dexter, with AI contribution disclosed; the paper is a preprint and has not been peer reviewed. [Companion and verification](physics/multiplane-lens-images/README.md) · [Paper](physics/multiplane-lens-images/paper/lens_images.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617348)
 
 ### The planar triangulation inequality · Matolcsi and Ruzsa
 
