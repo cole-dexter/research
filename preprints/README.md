@@ -21,10 +21,18 @@ The four manuscripts below have completed an additional AI-assisted scientific r
 | **Recomputing NOAA's minor high-tide flood thresholds on the 2002–2020 tidal baseline could halve counted flood days** | Counterfactual recalculation cuts annualized flood days by a median of about 52% across 117 qualifying gauges in 2016–2025; it is not a forecast of NOAA policy. | [PDF](noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf) · [LaTeX source](noaa-tidal-flood-baseline/tidal_baseline_flood_days_arxiv_source.tar.gz) · [Replication package](noaa-tidal-flood-baseline/tidal_baseline_flood_days_reproduction.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.noaa-tidal-flood-baselinev1) |
 | **Recovering withdrawn USGS aftershock forecasts for retrospective evaluation** | Among 285 initial generic-model forecasts in the retrospective subset, restoring withdrawn products changes the binary magnitude-5 observed-to-expected ratio from 0.33 to 0.64. This is an archive-selection sensitivity, not forecast calibration, prospective validation or safety advice. | [PDF](usgs-aftershock-forecasts/aftershock_forecast_archive.pdf) · [LaTeX source](usgs-aftershock-forecasts/aftershock_forecast_archive_arxiv_source.tar.gz) · [Replication package](usgs-aftershock-forecasts/aftershock_forecast_archive_replication.zip) · [alphaXiv](https://www.alphaxiv.org/abs/2612.usgs-aftershock-forecast-archivev1) |
 
+## Proposed short paper
+
+Not posted yet and not peer reviewed. Data and code are available from the author.
+
+| Paper | Finding | Files |
+| --- | --- | --- |
+| **When the United Nations re-estimated past life expectancy in 2022, the apparent accuracy of its earlier prediction intervals fell for countries without long death records** | Judged by the 2024 edition, earlier 80% intervals held 51% of the values, against 75% before the re-estimate. The general idea was already in print. | [PDF](un-life-expectancy-revisions/life_expectancy_revisions.pdf) · [LaTeX source](un-life-expectancy-revisions/life_expectancy_revisions_arxiv_source.tar.gz) |
+
 **Use of AI.** Anthropic Claude AI tools performed the original analyses and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks, editorial corrections and preparation of final reproducibility archives. No human expert has reviewed the papers. Each paper says so. Cole Dexter is the author and takes responsibility for the content.
 
 Data and code: [cole@co-dex.io](mailto:cole@co-dex.io).
 
-**Licence.** © 2026 Cole Dexter. The nine papers above, with their accompanying materials and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Licence.** © 2026 Cole Dexter. The papers above, with their accompanying materials and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The replication archives contain author-produced analysis code and derived tables; third-party input datasets retain their original attribution and licence terms. Exact source versions and remaining replay limitations are documented in the archives.
