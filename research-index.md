@@ -2,9 +2,9 @@
 
 [December 2026 formal contributions](proofs/december-2026.md) · Five MathOverflow formalizations and three Ramsey case reductions, with source links and review records.
 
-This index covers selected questions in mathematics, theoretical computer science, quantum information, gravitational lensing and public-data studies. The [manuscript catalog](papers/README.md#published-papers) lists available editions of each paper and links to public preprint records where available.
+This index covers selected questions in mathematics, theoretical computer science, quantum information, gravitational lensing, celestial mechanics and public-data studies. The [manuscript catalog](papers/README.md#published-papers) lists available editions of each paper and links to public preprint records where available.
 
-[Completed answers](#completed-answers-to-named-questions) · [Public-data studies](#public-data-studies) · [Work in progress](#work-in-progress) · [Historical credit](#left-to-solve-credit)
+[Completed answers](#completed-answers-to-named-questions) · [Public-data studies](#public-data-studies) · [Reviewed short manuscripts](#reviewed-short-manuscripts) · [Work in progress](#work-in-progress) · [Historical credit](#left-to-solve-credit)
 
 | Browse by subject | Selected results |
 | --- | --- |
@@ -12,6 +12,7 @@ This index covers selected questions in mathematics, theoretical computer scienc
 | Trees and graphs | [Leaf attachment encodings](#ordered-leaf-attachment-encodings-of-phylogenetic-trees) · [Metric dimensions](#extremal-vertex-and-edge-metric-dimensions-of-leafless-graphs) · [Triangle-regular graphs](#minimum-orders-for-three-small-triangle-regular-parameter-pairs) |
 | Quantum information | [Qutrit pairs](#schmidt-number-three-for-bell-diagonal-qutrit-pairs) · [Rényi entropy](#sharp-rank-thresholds-for-rényi-entropy-subadditivity) · [Entanglement support](#support-of-four-maximally-entangled-six-level-systems) |
 | Algorithms and words | [Scenario scheduling](#the-sharp-approximation-factor-for-worst-case-scenario-scheduling) · [Breakout schedules](#optimal-breakout-schedules-with-adjacent-group-sizes) · [Edit distances](papers/three-run-hamming-levenshtein.md) |
+| Reviewed short manuscripts | [Astronomy, coastal flooding and seismology](#reviewed-short-manuscripts) |
 | Public-data studies | [NOAA, GBIF and FAO](#public-data-studies) |
 | Gravitational lensing | [Multiplane point-mass image counts](#multiplane-point-mass-image-counts) |
 | Number theory and permutations | [Prime shifts](papers/oeis-a378980.md) · [Recurrence orders](papers/bounded-displacement-recurrence-orders.md) · [Odd-power sums](papers/pain-odd-powers.md) |
@@ -163,6 +164,15 @@ Five completed empirical preprints assess specific public datasets, with AI cont
 - [NOAA CPC daily precipitation](preprints/noaa-daily-rain-errors/cpc_unified_rain.pdf): clusters of false rain in the daily gauge analysis beginning June 12, 2025, inherited by other products. [DOI (v1)](https://doi.org/10.5281/zenodo.25617786).
 - [GBIF taxonomy change](preprints/gbif-taxonomy-change/gbif_taxonomy_switch.pdf): on matched fixed records, the change renamed 2.8% of July-named records and left 0.35% without a species; the study discusses when to rerun analyses.
 - [FAO DR Congo cassava statistics](preprints/fao-dr-congo-crops/dr_congo_crops.pdf): evidence points to a statistical discontinuity rather than a physical doubling in 2010; four of five bridge scenarios lower published world-output growth. [DOI (v1)](https://doi.org/10.5281/zenodo.25617799).
+
+## Reviewed short manuscripts
+
+These published AI-assisted preprints state the evidence and its limitations; none is peer reviewed. [Papers, sources and replication packages](preprints/README.md#reviewed-short-manuscripts).
+
+- [Pulsar glitch sizes](preprints/pulsar-glitch-sizes/pulsar_glitch_sizes.pdf): Existing timing analyses disagree about two glitch sizes; substituting later reported values changes selected statistical results. No new arrival-time fit is claimed.
+- [Relativistic three-body orbits](preprints/relativistic-three-body-orbits/relativistic_orbits.pdf): Numerical calculations and independent 1PN replay identify spectral-instability boundaries for five selected orbits. The boundaries are sampled, not certified, and 2PN estimates are local for three of the longer orbits.
+- [NOAA high-tide flood thresholds](preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf): Counterfactual recalculation cuts annualized flood days by a median of about 52% across 117 qualifying gauges in 2016–2025; it is not a forecast of NOAA policy.
+- [USGS aftershock forecast archives](preprints/usgs-aftershock-forecasts/aftershock_forecast_archive.pdf): Among 285 initial generic-model forecasts in the retrospective subset, restoring withdrawn products changes the binary magnitude-5 observed-to-expected ratio from 0.33 to 0.64. This is an archive-selection sensitivity, not forecast calibration, prospective validation or safety advice.
 
 ## Work in progress
 

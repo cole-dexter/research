@@ -37,6 +37,22 @@ SINGLE_EDITIONS = {
         "../preprints/gbif-taxonomy-change/gbif_taxonomy_switch_arxiv_source.tar.gz",
         "../preprints/gbif-taxonomy-change/gbif_taxonomy_switch_reproducibility.zip",
     ),
+    "../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes.pdf": (
+        "../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes_arxiv_source.tar.gz",
+        "../preprints/pulsar-glitch-sizes/pulsar_glitch_sizes_replication.zip",
+    ),
+    "../preprints/relativistic-three-body-orbits/relativistic_orbits.pdf": (
+        "../preprints/relativistic-three-body-orbits/relativistic_orbits_arxiv_source.tar.gz",
+        "../preprints/relativistic-three-body-orbits/relativistic_orbits_reproduction.zip",
+    ),
+    "../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf": (
+        "../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days_arxiv_source.tar.gz",
+        "../preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days_reproduction.zip",
+    ),
+    "../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive.pdf": (
+        "../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive_arxiv_source.tar.gz",
+        "../preprints/usgs-aftershock-forecasts/aftershock_forecast_archive_replication.zip",
+    ),
 }
 
 
