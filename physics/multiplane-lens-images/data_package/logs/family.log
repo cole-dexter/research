@@ -1,0 +1,11 @@
+g 2 back (5, 2, 3) expect 5 |f(u0)|<1.4e-180 |R1|<2.0e-180 |R2/2| 0.707 min|det| 1 | lens: 1-beta 1.0e-02 mu 1.0e-10 families [4, 4, 6] certified (14, 7, 7) target 14 0.0s
+g 3 back (10, 4, 6) expect 10 |f(u0)|<5.3e-180 |R1|<1.9e-179 |R2/2| 5 min|det| 0.9 | lens: 1-beta 1.0e-02 mu 1.0e-10 families [9, 9, 6] certified (24, 12, 12) target 24 0.0s
+g 4 back (15, 6, 9) expect 15 |f(u0)|<9.6e-180 |R1|<2.4e-179 |R2/2| 1.22 min|det| 0.6 | lens: 1-beta 1.0e-06 mu 1.0e-18 families [14, 14, 6] certified (34, 17, 17) target 34 0.1s
+g 5 back (20, 8, 12) expect 20 |f(u0)|<9.3e-180 |R1|<2.1e-179 |R2/2| 1.73 min|det| 0.042 | lens: 1-beta 3.2e-08 mu 1.0e-21 families [19, 19, 6] certified (44, 22, 22) target 44 0.1s
+g 6 back (25, 10, 15) expect 25 |f(u0)|<1.3e-179 |R1|<3.8e-179 |R2/2| 2.23 min|det| 0.0022 | lens: 1-beta 1.0e-09 mu 1.0e-24 families [24, 24, 6] certified (54, 27, 27) target 54 0.1s
+g 7 back (30, 12, 18) expect 30 |f(u0)|<1.4e-179 |R1|<5.1e-179 |R2/2| 2.71 min|det| 0.0099 | lens: 1-beta 1.0e-08 mu 1.0e-22 families [29, 29, 6] certified (64, 32, 32) target 64 0.2s
+g 8 back (35, 14, 21) expect 35 |f(u0)|<1.7e-179 |R1|<6.7e-179 |R2/2| 3.21 min|det| 0.0014 | lens: 1-beta 1.0e-09 mu 1.0e-24 families [34, 34, 6] certified (74, 37, 37) target 74 0.3s
+g 9 back (40, 16, 24) expect 40 |f(u0)|<1.3e-179 |R1|<5.7e-179 |R2/2| 3.71 min|det| 0.00018 | lens: 1-beta 1.0e-10 mu 1.0e-26 families [39, 39, 6] certified (84, 42, 42) target 84 0.3s
+g 10 back (45, 18, 27) expect 45 |f(u0)|<1.7e-179 |R1|<7.8e-179 |R2/2| 4.21 min|det| 2.3e-05 | lens: 1-beta 1.0e-11 mu 1.0e-28 families [44, 44, 6] certified (94, 47, 47) target 94 0.4s
+g 11 back (50, 20, 30) expect 50 |f(u0)|<1.9e-179 |R1|<9.6e-179 |R2/2| 4.71 min|det| 2.9e-06 | lens: 1-beta 1.0e-12 mu 1.0e-30 families [49, 49, 6] certified (104, 52, 52) target 104 0.5s
+g 12 back (55, 22, 33) expect 55 |f(u0)|<1.9e-179 |R1|<1.1e-178 |R2/2| 5.21 min|det| 3.5e-07 | lens: 1-beta 1.0e-13 mu 1.0e-32 families [54, 54, 6] certified (114, 57, 57) target 114 0.6s

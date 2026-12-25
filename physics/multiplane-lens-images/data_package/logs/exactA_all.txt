@@ -1,0 +1,4 @@
+cert/lens14_34images.json A images 34 + 17 - 17 undecided 0 roots 42 min|det| 2.283047386201872e-05 1s
+cert/lens13_24images.json A images 24 + 12 - 12 undecided 0 roots 25 min|det| 0.13914935531556433 0s
+cert/lens111_18images.json A images 18 + 9 - 9 undecided 0 roots 21 min|det| 0.16656149312972243 0s
+cert/lens111_18a.json A images 18 + 9 - 9 undecided 0 roots 21 min|det| 0.12426949070404382 0s

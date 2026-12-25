@@ -1,0 +1,13 @@
+fam_g4             listed 34, proved 34 (+17, -17), smallest |det J| 1.82e-10, 0.0 s
+fam_g5             listed 44, proved 44 (+22, -22), smallest |det J| 2.56e-16, 0.0 s
+fam_g6             listed 54, proved 54 (+27, -27), smallest |det J| 3.28e-18, 0.1 s
+fam_g8             listed 74, proved 74 (+37, -37), smallest |det J| 4.65e-22, 0.1 s
+lens1111           listed 38, proved 38 (+19, -19), smallest |det J| 0.000171, 0.0 s
+lens111_18a        listed 18, proved 18 (+9, -9), smallest |det J| 0.124, 0.0 s
+lens111_18images   listed 18, proved 18 (+9, -9), smallest |det J| 0.167, 0.0 s
+lens121            listed 30, proved 30 (+15, -15), smallest |det J| 0.0163, 0.0 s
+lens12_14images    listed 14, proved 14 (+7, -7), smallest |det J| 0.132, 0.0 s
+lens131            listed 50, proved 50 (+25, -25), smallest |det J| 0.000305, 0.1 s
+lens13_24images    listed 24, proved 24 (+12, -12), smallest |det J| 0.139, 0.0 s
+lens14_34images    listed 34, proved 34 (+17, -17), smallest |det J| 2.28e-05, 0.0 s
+lens21_14images    listed 14, proved 14 (+7, -7), smallest |det J| 0.0955, 0.0 s
