@@ -1,6 +1,8 @@
 # Images made by point-mass lenses at several distances
 
-**Status, December 25, 2026: manuscript ready to post. Not yet on alphaXiv, Zenodo or arXiv, and not peer reviewed.**
+**Status, December 25, 2026: published as a preprint on alphaXiv and archived on Zenodo. Not posted to arXiv and not peer reviewed.**
+
+[alphaXiv v1](https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1) · [DOI (v1)](https://doi.org/10.5281/zenodo.25617348) (PDF and data package; CC BY 4.0)
 
 [Paper (PDF, with supplement)](paper/lens_images.pdf) · [arXiv source](paper/lens_images_arxiv_source.tar.gz) · [Text](paper/manuscript.md) · [Supplement](paper/supplement.md) · [Data package](data_package/README.md) ([zip](lens_images_data.zip))
 

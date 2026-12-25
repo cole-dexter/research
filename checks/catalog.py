@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / "papers"
 SNAPSHOTS = ROOT / "physics/aklt-square/research/src"
 CATALOG = PAPERS / "README.md"
+# Explicit sole-author submissions retained in their research directories.
+# Do not fabricate a second edition or duplicate the publication files.
+SINGLE_EDITIONS = {
+    "../physics/multiplane-lens-images/paper/lens_images.pdf":
+        "../physics/multiplane-lens-images/paper/lens_images_arxiv_source.tar.gz",
+}
 
 
 def local_links(page):
@@ -42,7 +48,7 @@ def main():
     refs = set(local_links(CATALOG))
     completed = catalog.split("## Published Papers\n", 1)[1].split(
         "## Verification and rebuilds\n", 1)[0]
-    titles = re.findall(r"^\| \*\*\[.*?\]\(([\w-]+)\.pdf\)\*\*", completed, re.M)
+    titles = re.findall(r"^\| \*\*\[.*?\]\(([^)]+\.pdf)\)\*\*", completed, re.M)
     slugs = {p.stem for folder in (PAPERS, PAPERS / "arxiv")
              for ext in ("*.pdf", "*.tex") for p in folder.glob(ext)}
     for slug in sorted(slugs):
@@ -54,20 +60,35 @@ def main():
                     errors.append(f"Unlisted or absent edition {path}")
                 elif ext == "pdf" and not file.read_bytes().startswith(b"%PDF-"):
                     errors.append(f"Invalid PDF header {path}")
+    for pdf, source in SINGLE_EDITIONS.items():
+        for path in (pdf, source):
+            file = PAPERS / path
+            if path not in refs or not file.is_file():
+                errors.append(f"Unlisted or absent single edition {path}")
+            elif path.endswith(".pdf") and not file.read_bytes().startswith(b"%PDF-"):
+                errors.append(f"Invalid PDF header {path}")
+    expected_titles = {f"{slug}.pdf" for slug in slugs} | SINGLE_EDITIONS.keys()
     for title, count in Counter(titles).items():
-        if count != 1 or title not in slugs:
+        if count != 1 or title not in expected_titles:
             errors.append(f"Unexpected title entry {title} ({count})")
+    for title in sorted(expected_titles - set(titles)):
+        errors.append(f"Missing title entry {title}")
 
     records = re.findall(r"\[alphaXiv\]\((https://www\.alphaxiv\.org/abs/[^)]+)\)", completed)
     rows = [line for line in completed.splitlines() if line.startswith("| **[")]
-    if (len(records) != len(slugs) or len(records) != len(set(records)) or len(records) != len(rows)
+    if (len(records) != len(expected_titles) or len(records) != len(set(records)) or len(records) != len(rows)
             or any(row.count("[alphaXiv](") != 1 for row in rows)):
         errors.append("Check alphaXiv records for missing or duplicate links")
-    counts = (len(slugs), len(titles), len(records))
+    counts = (len(expected_titles), len(titles), len(records))
     for count, phrase in zip(counts, ("manuscripts", "papers.", "have a [public alphaXiv")):
         if f"{count} {phrase}" not in catalog:
             errors.append(f"Update the catalog introduction for {count} {phrase}")
+    doi_records = re.findall(r"\[DOI \(v\d+\)\]\((https://doi\.org/10\.5281/zenodo\.\d+)\)", completed)
+    if len(doi_records) != len(set(doi_records)) or f"For {len(doi_records)} preprints" not in catalog:
+        errors.append("Check Zenodo DOI records and catalog count")
     overview = (ROOT / "README.md").read_text()
+    if f"[{len(doi_records)} of these preprints]" not in overview:
+        errors.append("Update the Zenodo preprint count in README.md")
     if f"**{len(records)} manuscripts on alphaXiv**" not in overview:
         errors.append("Update the alphaXiv count in README.md")
     if f"**{len(titles)} completed answers**" not in overview:
@@ -75,8 +96,9 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"{pages} first-party Markdown documents, {links} local link paths")
-    print(f"{len(slugs)} manuscripts in two editions, {len(titles)} completed answers, "
-          f"{len(records)} distinct alphaXiv records")
+    print(f"{len(slugs)} manuscripts in two editions, {len(SINGLE_EDITIONS)} sole-author submission(s), "
+          f"{len(titles)} completed answers, {len(records)} distinct alphaXiv records, "
+          f"{len(doi_records)} version-specific Zenodo DOIs")
 
 
 if __name__ == "__main__":
