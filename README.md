@@ -33,6 +33,7 @@ Other starting points include [graph localization](papers/extremal-graph-localiz
 | If you want to… | Start here |
 | --- | --- |
 | Find a manuscript or its original question | [Papers and editions](papers/README.md) · [Build a PDF](papers/README.md#verification-and-rebuilds) |
+| Read finished studies of public climate, crop and biodiversity data | [Preprints on public data](preprints/README.md) |
 | Check the scope of a result | [Research index](research-index.md) · [Technical notes](notes/README.md) · [Publication reviews](notes/open-problem-publication-review.md) |
 | Inspect a formal statement or replay a proof | [Lean guide](proofs/README.md) · [Example replay](proofs/renyi-subadditivity-rank-thresholds/README.md) |
 | Run an independent calculation | [Checks](checks/README.md) · [Computations](computations/README.md) · [Certificates](certificates/README.md) |
