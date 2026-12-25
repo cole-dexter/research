@@ -1,0 +1,5 @@
+'QuadraticDistance.primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDistance.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDistance.segment_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDistance.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDistance.exit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

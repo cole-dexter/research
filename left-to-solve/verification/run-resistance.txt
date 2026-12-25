@@ -1,0 +1,8 @@
+Survivors by length 2 4 8 10 15 23 28 39 50 61 75 89 91 94 100 107 106 108 102 101 97 85 79 69 60 52 40 28 20 12 9 5 2 1 0
+Maximum weight 48
+One surviving word of that weight 1122212112212112211121121122111211
+Small-prefix exclusions 8 6 1 1
+A  checked 12582908  max difference for n >= 19  -17
+B  checked 3914683  max difference for n >= 19  -23
+C  checked 6088465  max difference for n >= 19  0
+Maxima for 2 through 18 5 5 7 9 13 15 17 19 21 23 25 27 29 31 33 35 37

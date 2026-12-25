@@ -1,0 +1,2 @@
+'BringOrbit.bring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BringOrbit.stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]

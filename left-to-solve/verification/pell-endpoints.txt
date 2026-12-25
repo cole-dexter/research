@@ -1,0 +1,33 @@
+Pell endpoints for A260896
+Lean 4.33.1 with Mathlib in formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+The supporting file proofs/pell-endpoints.lean compiled without diagnostics.
+Lean dependencies for the public lemmas
+'PellEndpoints.interval_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.trace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.trace_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.trace_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.norm_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.norm_one_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.norm_neg_one_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellEndpoints.scale' depends on axioms: [propext]
+
+python3 -I computations/pell/verify.py
+582 distinct certified progressions
+28 first terms verified directly with exact integers
+Density from moduli up to 10^12 = 301029543086948219951/259649602679465332031250
+Full density is strictly between 0.00115936839 and 0.00115936842
+
+python3 -I computations/pell/gaps.py
+B=7, r=30241, D=49, exact integer witness verified
+B=10, r=129025, D=49, exact integer witness verified
+B=20, r has 22 bits, D=49, trace certificate verified
+B=50, r has 63 bits, D=2401, trace certificate verified
+B=100, r has 102 bits, D=2401, trace certificate verified
+B=500, r has 454 bits, D=117649, trace certificate verified
+B=1000, r has 869 bits, D=117649, trace certificate verified
+B=5000, r has 4094 bits, D=5764801, trace certificate verified
+r=12, 1 distinct multipliers checked directly
+r=348, 2 distinct multipliers checked directly

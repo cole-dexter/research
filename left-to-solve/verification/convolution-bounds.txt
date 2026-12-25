@@ -1,0 +1,8 @@
+Scale 10000000
+Unrestricted diagonal 20094000
+Minimum final pivot after 128 edges 10641156
+Required tail threshold 10047000
+Sharp diagonal 20000000
+Minimum final pivot in the 8192 short interval checks 3524914
+Constant tail pivot after 26 edges 8339326
+Run starting at the step, pivot after 27 edges 8573457

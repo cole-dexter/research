@@ -1,0 +1,2 @@
+N=20 verified all 30 distinct admissible roots.
+N=30 verified all 45 distinct admissible roots.

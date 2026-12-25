@@ -1,0 +1,3 @@
+'PartialCode.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalCode.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCode.GoldbachEquivalence.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]

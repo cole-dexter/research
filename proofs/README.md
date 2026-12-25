@@ -1,5 +1,7 @@
 # Lean proofs
 
+[Left to Solve archive](../left-to-solve/) · Browse submissions, source versions, manuscripts and verification records by problem.
+
 [December 2026 formal contributions](december-2026.md) · Five MathOverflow formalizations and three Ramsey case reductions, with source links and review records.
 
 The [research index](../research-index.md) describes the questions and results. Use the project guides below to find the exact Lean statements, prerequisites and commands. The scope of each formalization varies.
