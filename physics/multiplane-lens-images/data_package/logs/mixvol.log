@@ -1,0 +1,5 @@
+K 1 corner [(Fraction(2, 1), 2), (Fraction(2, 1), 2), (Fraction(2, 1), 2)]
+K 2 corner [(Fraction(6, 1), 6), (Fraction(6, 1), 6), (Fraction(6, 1), 6)]
+K 2 eq1 [(Fraction(6, 1), 6), (Fraction(6, 1), 6), (Fraction(6, 1), 6)]
+K 3 corner [(Fraction(18, 1), 18), (Fraction(18, 1), 18)]
+K 3 eq1 [(Fraction(18, 1), 18)]
