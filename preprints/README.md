@@ -12,18 +12,19 @@ Five completed public-data studies by Cole Dexter, posted on alphaXiv as version
 
 ## Reviewed short manuscripts
 
-The three manuscripts below have completed an additional AI-assisted scientific review, selected independent numerical replays and correction. They are approved for alphaXiv posting; version-specific links will be added after publication. They are not peer reviewed. DOI registration is deferred pending author review.
+The four manuscripts below have completed an additional AI-assisted scientific review, selected independent numerical replays and correction. They are approved for alphaXiv posting; version-specific links will be added after publication. They are not peer reviewed. DOI registration is deferred pending author review.
 
 | Paper | Finding | Files |
 | --- | --- | --- |
 | **A catalogue discrepancy in two glitches of PSR J1341-6220 and its implications for glitch statistics** | Existing timing analyses disagree about two glitch sizes; substituting later reported values changes selected statistical results. No new arrival-time fit is claimed. | [PDF](pulsar-glitch-sizes/pulsar_glitch_sizes.pdf) · [LaTeX source](pulsar-glitch-sizes/pulsar_glitch_sizes_arxiv_source.tar.gz) · [Replication package](pulsar-glitch-sizes/pulsar_glitch_sizes_replication.zip) |
 | **Post-Newtonian linear stability of the figure-eight and four other zero-angular-momentum three-body orbits** | Numerical calculations and independent 1PN replay identify spectral-instability boundaries for five selected orbits. The boundaries are sampled, not certified, and 2PN estimates are local for three of the longer orbits. | [PDF](relativistic-three-body-orbits/relativistic_orbits.pdf) · [LaTeX source](relativistic-three-body-orbits/relativistic_orbits_arxiv_source.tar.gz) · [Replication package](relativistic-three-body-orbits/relativistic_orbits_reproduction.zip) |
 | **Recomputing NOAA's minor high-tide flood thresholds on the 2002–2020 tidal baseline could halve counted flood days** | Counterfactual recalculation cuts annualized flood days by a median of about 52% across 117 qualifying gauges in 2016–2025; it is not a forecast of NOAA policy. | [PDF](noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf) · [LaTeX source](noaa-tidal-flood-baseline/tidal_baseline_flood_days_arxiv_source.tar.gz) · [Replication package](noaa-tidal-flood-baseline/tidal_baseline_flood_days_reproduction.zip) |
+| **Recovering withdrawn USGS aftershock forecasts for retrospective evaluation** | Ordinary versus expanded archive searches differ; restoring withdrawn products changes retrospective issued-probability score ratios. This is not a prospective validation or safety recommendation. | [PDF](usgs-aftershock-forecasts/aftershock_forecast_archive.pdf) · [LaTeX source](usgs-aftershock-forecasts/aftershock_forecast_archive_arxiv_source.tar.gz) · [Replication package](usgs-aftershock-forecasts/aftershock_forecast_archive_replication.zip) |
 
 **Use of AI.** Anthropic Claude AI tools performed the original analyses and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks, editorial corrections and preparation of final reproducibility archives. No human expert has reviewed the papers. Each paper says so. Cole Dexter is the author and takes responsibility for the content.
 
 Data and code: [cole@co-dex.io](mailto:cole@co-dex.io).
 
-**Licence.** © 2026 Cole Dexter. The eight papers above, with their accompanying materials and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Licence.** © 2026 Cole Dexter. The nine papers above, with their accompanying materials and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The replication archives contain author-produced analysis code and derived tables; third-party input datasets retain their original attribution and licence terms. Exact source versions and remaining replay limitations are documented in the archives.
