@@ -15,7 +15,28 @@ CATALOG = PAPERS / "README.md"
 # Do not fabricate a second edition or duplicate the publication files.
 SINGLE_EDITIONS = {
     "../physics/multiplane-lens-images/paper/lens_images.pdf":
-        "../physics/multiplane-lens-images/paper/lens_images_arxiv_source.tar.gz",
+        ("../physics/multiplane-lens-images/paper/lens_images_arxiv_source.tar.gz",
+         "../physics/multiplane-lens-images/lens_images_data.zip"),
+    "../preprints/noaa-daily-rain-errors/cpc_unified_rain.pdf": (
+        "../preprints/noaa-daily-rain-errors/cpc_unified_rain_arxiv_source.tar.gz",
+        "../preprints/noaa-daily-rain-errors/cpc_unified_rain_data.zip",
+    ),
+    "../preprints/noaa-daily-temperature-errors/cpc_temperature_errors.pdf": (
+        "../preprints/noaa-daily-temperature-errors/cpc_temperature_errors_arxiv_source.tar.gz",
+        "../preprints/noaa-daily-temperature-errors/cpc_temperature_errors_reproduction.zip",
+    ),
+    "../preprints/noaa-monthly-temperature-break/ghcn_cams_break.pdf": (
+        "../preprints/noaa-monthly-temperature-break/ghcn_cams_break_arxiv_source.tar.gz",
+        "../preprints/noaa-monthly-temperature-break/ghcn_cams_break_replication.zip",
+    ),
+    "../preprints/fao-dr-congo-crops/dr_congo_crops.pdf": (
+        "../preprints/fao-dr-congo-crops/dr_congo_crops_arxiv_source.tar.gz",
+        "../preprints/fao-dr-congo-crops/dr_congo_crops_replication.zip",
+    ),
+    "../preprints/gbif-taxonomy-change/gbif_taxonomy_switch.pdf": (
+        "../preprints/gbif-taxonomy-change/gbif_taxonomy_switch_arxiv_source.tar.gz",
+        "../preprints/gbif-taxonomy-change/gbif_taxonomy_switch_reproducibility.zip",
+    ),
 }
 
 
@@ -60,8 +81,8 @@ def main():
                     errors.append(f"Unlisted or absent edition {path}")
                 elif ext == "pdf" and not file.read_bytes().startswith(b"%PDF-"):
                     errors.append(f"Invalid PDF header {path}")
-    for pdf, source in SINGLE_EDITIONS.items():
-        for path in (pdf, source):
+    for pdf, supporting_files in SINGLE_EDITIONS.items():
+        for path in (pdf, *supporting_files):
             file = PAPERS / path
             if path not in refs or not file.is_file():
                 errors.append(f"Unlisted or absent single edition {path}")
@@ -91,13 +112,13 @@ def main():
         errors.append("Update the Zenodo preprint count in README.md")
     if f"**{len(records)} manuscripts on alphaXiv**" not in overview:
         errors.append("Update the alphaXiv count in README.md")
-    if f"**{len(titles)} completed answers**" not in overview:
+    if f"**{len(titles)} completed manuscripts**" not in overview:
         errors.append("Update the completed paper count in README.md")
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"{pages} first-party Markdown documents, {links} local link paths")
     print(f"{len(slugs)} manuscripts in two editions, {len(SINGLE_EDITIONS)} sole-author submission(s), "
-          f"{len(titles)} completed answers, {len(records)} distinct alphaXiv records, "
+          f"{len(titles)} completed manuscripts, {len(records)} distinct alphaXiv records, "
           f"{len(doi_records)} version-specific Zenodo DOIs")
 
 
