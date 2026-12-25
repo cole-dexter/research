@@ -13,3 +13,5 @@ Finished manuscripts by Cole Dexter that are ready to post, as of December 25, 2
 **Use of AI.** AI tools (Anthropic's Claude) did the analysis, wrote the text and made all checks. No human expert has reviewed the papers. Each paper says so. Cole Dexter is the author and takes responsibility for the content.
 
 Data and code: [cole@co-dex.io](mailto:cole@co-dex.io).
+
+**Licence.** © 2026 Cole Dexter. The five papers above, with their supplements and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
