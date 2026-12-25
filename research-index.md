@@ -2,9 +2,9 @@
 
 [December 2026 formal contributions](proofs/december-2026.md) · Five MathOverflow formalizations and three Ramsey case reductions, with source links and review records.
 
-This index covers selected questions in mathematics, theoretical computer science, quantum information and gravitational lensing. The [manuscript catalog](papers/README.md#published-papers) lists available editions of each paper and links to public preprint records where available.
+This index covers selected questions in mathematics, theoretical computer science, quantum information, gravitational lensing and public-data studies. The [manuscript catalog](papers/README.md#published-papers) lists available editions of each paper and links to public preprint records where available.
 
-[Completed answers](#completed-answers-to-named-questions) · [Work in progress](#work-in-progress) · [Historical credit](#left-to-solve-credit)
+[Completed answers](#completed-answers-to-named-questions) · [Public-data studies](#public-data-studies) · [Work in progress](#work-in-progress) · [Historical credit](#left-to-solve-credit)
 
 | Browse by subject | Selected results |
 | --- | --- |
@@ -12,6 +12,7 @@ This index covers selected questions in mathematics, theoretical computer scienc
 | Trees and graphs | [Leaf attachment encodings](#ordered-leaf-attachment-encodings-of-phylogenetic-trees) · [Metric dimensions](#extremal-vertex-and-edge-metric-dimensions-of-leafless-graphs) · [Triangle-regular graphs](#minimum-orders-for-three-small-triangle-regular-parameter-pairs) |
 | Quantum information | [Qutrit pairs](#schmidt-number-three-for-bell-diagonal-qutrit-pairs) · [Rényi entropy](#sharp-rank-thresholds-for-rényi-entropy-subadditivity) · [Entanglement support](#support-of-four-maximally-entangled-six-level-systems) |
 | Algorithms and words | [Scenario scheduling](#the-sharp-approximation-factor-for-worst-case-scenario-scheduling) · [Breakout schedules](#optimal-breakout-schedules-with-adjacent-group-sizes) · [Edit distances](papers/three-run-hamming-levenshtein.md) |
+| Public-data studies | [NOAA, GBIF and FAO](#public-data-studies) |
 | Gravitational lensing | [Multiplane point-mass image counts](#multiplane-point-mass-image-counts) |
 | Number theory and permutations | [Prime shifts](papers/oeis-a378980.md) · [Recurrence orders](papers/bounded-displacement-recurrence-orders.md) · [Odd-power sums](papers/pain-odd-powers.md) |
 
@@ -152,6 +153,16 @@ For $d\ge2$, Meng’s multiplier bound holds on every cyclic group of order divi
 Cole Dexter and Gemini 4 Neon proved the dimension-four estimate and constructed finite cyclic multiplier counterexamples in every dimension from five onward. Their constructions use valuation classes studied by Chapman. The July result by hypnopump had already refuted the conjecture at $(5,40)$ and furnished an infinite family in dimension five. The revision with GPT 6.2 Astra checks the nonzero-generator convention and the explicit five-cube in Lean. The minimum failing modulus and the five-cube-free maximum of 32 at modulus 40 use a separate exhaustive program. [July proof](https://gist.github.com/hypnopump/8a369af584796b25c9af586b4fe39385/664769b92bcfa2007c4c88d559ca94d5b6f20559) · [Chapman, Lemma 3.3](https://doi.org/10.4064/aa190421-11-3)
 
 [alphaXiv](https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free) · [Exhaustive check at 72](proofs/meng-cube-free/) · [Research PR #48](https://github.com/cole-dexter/research/pull/48) · [Joint PDF](papers/meng-cube-free.pdf) · [LaTeX](papers/meng-cube-free.tex) · [arXiv-format PDF](papers/arxiv/meng-cube-free.pdf) · [LaTeX](papers/arxiv/meng-cube-free.tex) · [Primary Lean proof](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFree.lean) · [Supplement](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/MengCubeFreeSupplement.lean) · [Exact finite check](https://github.com/cole-dexter/research/blob/bef04f68f59eca7fcc6fedbc0191e5a89c06e442/proofs/meng-cube-free/verify_finite.py) · [Verification note](notes/meng-cube-free.md)
+
+## Public-data studies
+
+Five completed empirical preprints assess specific public datasets, with AI contribution disclosed and no peer review. Their findings are scoped to the comparisons, data versions, samples and methods described in the papers. Each [paper and replication archive](preprints/README.md) identifies limitations of replay.
+
+- [NOAA GHCN_CAMS monthly temperature](preprints/noaa-monthly-temperature-break/ghcn_cams_break.pdf): a January 2014 discontinuity relative to two reference products, with a change exceeding 0.5 °C across roughly a quarter of land between 60° S and 60° N.
+- [NOAA CPC daily temperature](preprints/noaa-daily-temperature-errors/cpc_temperature_errors.pdf): long regional discrepancies ending in August 2015 and August 2020; for Australia the 2000–2025 nighttime trend differs in sign from the national series.
+- [NOAA CPC daily precipitation](preprints/noaa-daily-rain-errors/cpc_unified_rain.pdf): clusters of false rain in the daily gauge analysis beginning June 12, 2025, inherited by other products. [DOI (v1)](https://doi.org/10.5281/zenodo.25617786).
+- [GBIF taxonomy change](preprints/gbif-taxonomy-change/gbif_taxonomy_switch.pdf): on matched fixed records, the change renamed 2.8% of July-named records and left 0.35% without a species; the study discusses when to rerun analyses.
+- [FAO DR Congo cassava statistics](preprints/fao-dr-congo-crops/dr_congo_crops.pdf): evidence points to a statistical discontinuity rather than a physical doubling in 2010; four of five bridge scenarios lower published world-output growth. [DOI (v1)](https://doi.org/10.5281/zenodo.25617799).
 
 ## Work in progress
 
