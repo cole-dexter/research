@@ -12,7 +12,7 @@ Finished manuscripts by Cole Dexter that are ready to post, as of December 25, 2
 
 ## Second group: short papers
 
-These four are also ready to post, as of December 25, 2026. None is posted yet, and none has been peer reviewed. Data and code are available from the author; no replication package is included here.
+These five are also ready to post, as of December 25, 2026. None is posted yet, and none has been peer reviewed. Data and code are available from the author; no replication package is included here.
 
 | Paper | Finding | Files |
 | --- | --- | --- |
@@ -20,11 +20,12 @@ These four are also ready to post, as of December 25, 2026. None is posted yet, 
 | **Post-Newtonian linear stability of the figure-eight and four other zero-angular-momentum three-body orbits** | Four of the five orbits lose linear stability under relativistic corrections far weaker than those that destabilize the figure-eight. | [PDF](relativistic-three-body-orbits/relativistic_orbits.pdf) · [LaTeX source](relativistic-three-body-orbits/relativistic_orbits_arxiv_source.tar.gz) |
 | **Do not recompute NOAA's high-tide flood thresholds from the 2002-2020 tidal baseline: it would halve reported flood days** | Applying the threshold formula to the planned baseline would lower counted flood days by a median of 52% at 117 US gauges, with no change in the water. | [PDF](noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf) · [LaTeX source](noaa-tidal-flood-baseline/tidal_baseline_flood_days_arxiv_source.tar.gz) |
 | **When the United Nations re-estimated past life expectancy in 2022, the apparent accuracy of its earlier prediction intervals fell for countries without long death records** | Judged by the 2024 edition, earlier 80% intervals held 51% of the values, against 75% before the re-estimate. The general idea was already in print. | [PDF](un-life-expectancy-revisions/life_expectancy_revisions.pdf) · [LaTeX source](un-life-expectancy-revisions/life_expectancy_revisions_arxiv_source.tar.gz) |
+| **Withdrawn USGS aftershock forecasts are missing from a normal ComCat search: the effect on scores, and how to recover them** | A normal search leaves out 108 of 349 forecasts, more often when a larger earthquake followed. One documented query option returned all of them. | [PDF](usgs-aftershock-forecasts/aftershock_forecast_archive.pdf) · [LaTeX source](usgs-aftershock-forecasts/aftershock_forecast_archive_arxiv_source.tar.gz) |
 
 **Use of AI.** Anthropic Claude AI tools performed the original analyses and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks, editorial corrections and preparation of final reproducibility archives. No human expert has reviewed the papers. Each paper says so. Cole Dexter is the author and takes responsibility for the content.
 
 Data and code: [cole@co-dex.io](mailto:cole@co-dex.io).
 
-**Licence.** © 2026 Cole Dexter. The nine papers above, with their supplements and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Licence.** © 2026 Cole Dexter. The papers above, except the one on aftershock forecasts, whose licence is not chosen yet, with their supplements and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The replication archives contain author-produced analysis code and derived tables; third-party input datasets retain their original attribution and licence terms. Exact source versions and remaining replay limitations are documented in the archives.
