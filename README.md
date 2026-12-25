@@ -8,7 +8,7 @@ Zenodo archives [23 of these preprints](papers/README.md#published-papers) with 
 
 ## Recent work
 
-- **December 25, 2026.** New [reviewed short manuscripts](preprints/README.md#reviewed-short-manuscripts) compare pulsar glitch catalogues, numerically examine relativistic three-body orbit stability recalculate NOAA high-tide flood days against a newer baseline, and examine archive selection in retrospective USGS aftershock forecast evaluation. These are scoped AI-assisted preprints, not peer-reviewed publications.
+- **December 25, 2026.** New [reviewed short manuscripts](preprints/README.md#reviewed-short-manuscripts) compare pulsar glitch catalogues, numerically examine relativistic three-body orbit stability, recalculate NOAA high-tide flood days against a newer baseline, and examine archive selection in retrospective USGS aftershock forecast evaluation. These are scoped AI-assisted preprints, not peer-reviewed publications.
 
 - **December 25, 2026.** Five [public-data studies](preprints/README.md) document NOAA temperature and precipitation discrepancies, GBIF taxonomy changes on fixed records, and a likely discontinuity in FAO cassava statistics. All are AI-assisted preprints with scope and replication limitations stated; none is peer reviewed. Two are archived on Zenodo.
 
