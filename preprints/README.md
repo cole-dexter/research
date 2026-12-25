@@ -26,6 +26,6 @@ These five are also ready to post, as of December 25, 2026. None is posted yet, 
 
 Data and code: [cole@co-dex.io](mailto:cole@co-dex.io).
 
-**Licence.** © 2026 Cole Dexter. The papers above, except the one on aftershock forecasts, whose licence is not chosen yet, with their supplements and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Licence.** © 2026 Cole Dexter. The papers above, with their supplements and LaTeX sources, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The replication archives contain author-produced analysis code and derived tables; third-party input datasets retain their original attribution and licence terms. Exact source versions and remaining replay limitations are documented in the archives.
